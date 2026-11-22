@@ -141,6 +141,9 @@
     'nonlinear-waves': ['hamiltonian-mechanics', 'optics'],
     'wind-turbines': ['helicopter-rotors'],
     'microprocessors': ['switching-converters'],
+    'spectral-graph-theory': ['markov-chains', 'partial-differential-equations', 'complex-systems'],
+    'radiation-antennas': ['optics', 'fourier-analysis', 'microwave-ovens'],
+    'jet-engines': ['adaptive-cycle-engines', 'turbochargers', 'piston-engines'],
     'approximation-theory': ['fourier-analysis', 'optimization', 'complex-analysis'],
     'particle-physics': ['group-theory', 'lie-groups', 'nuclear-physics'],
     'bicycles': ['control-theory', 'gears-mechanisms', 'dynamical-systems', 'friction'],
@@ -254,6 +257,9 @@
     'approximation-theory': ['numerical-analysis', 'functional-analysis'], // Interpolation and norms
     'particle-physics': ['quantum-mechanics', 'special-relativity', 'representation-theory'], // Four-vectors, SU(3) weights
     'bicycles': ['classical-mechanics', 'rigid-body-dynamics'],          // Torque balance, gyroscopes and rolling
+    'spectral-graph-theory': ['graph-theory', 'linear-algebra'],          // Graphs, eigenvalues of symmetric matrices
+    'radiation-antennas': ['electromagnetism', 'special-relativity'],     // Fields of charges, retardation and the Lorentz factor
+    'jet-engines': ['thermodynamics', 'aerodynamics'],                    // First law and cycles, airfoils and cascades
     'data-storage': ['electric-motors', 'semiconductor-physics', 'probability-inference'], // Voice-coil actuator, trapped charge, normal distributions
     'camera-lenses': ['optics'],                                         // Thin lenses and diffraction
     'noise-cancelling': ['acoustics', 'control-theory'],                 // Superposition of waves, loop gain and stability
