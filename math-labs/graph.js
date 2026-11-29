@@ -180,7 +180,10 @@
     'heat-transfer': ['thermodynamics', 'disc-brakes', 'pressure-cookers', 'induction-cooktops', 'led-lighting'],
     'viscous-flow': ['fluid-dynamics', 'espresso-machines', 'ballpoint-pens', 'car-suspension', 'murrays-law'],
     'phase-transitions': ['thermodynamics', 'heat-transfer', 'pressure-cookers', 'espresso-machines', 'statistical-mechanics'],
-    'linkages': ['gears-mechanisms', 'umbrellas', 'sewing-machines', 'robot-kinematics', 'piston-engines']
+    'linkages': ['gears-mechanisms', 'umbrellas', 'sewing-machines', 'robot-kinematics', 'piston-engines'],
+    'computational-complexity': ['optimization', 'number-theory'],
+    'scattering-theory': ['fourier-analysis', 'nuclear-physics', 'particle-physics'],
+    'suspension-bridges': ['continuum-mechanics', 'dynamical-systems'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -293,7 +296,10 @@
     'heat-transfer': ['thermodynamics'],
     'viscous-flow': ['fluid-dynamics'],
     'phase-transitions': ['thermodynamics'],
-    'linkages': ['gears-mechanisms']
+    'linkages': ['gears-mechanisms'],
+    'computational-complexity': ['logic-computability', 'graph-theory'],   // Turing machines, decidability, and graphs
+    'scattering-theory': ['classical-mechanics', 'quantum-mechanics'],   // Central-force orbits and the Schrodinger equation
+    'suspension-bridges': ['structural-mechanics'],   // Cables in tension, statics of the saddle, and damped oscillation
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [];
