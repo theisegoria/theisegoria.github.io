@@ -30290,5 +30290,690 @@
         "url": "https://www.damtp.cam.ac.uk/user/tong/aqm.html"
       }
     ]
+  },
+  {
+    "slug": "tensor-calculus",
+    "title": [
+      "Tensors: objects that transform correctly",
+      "テンソル：正しく変換される量"
+    ],
+    "description": [
+      "A vector is an arrow, and an arrow does not care which coordinates you describe it in. Its components do: change the basis and every number in the list changes, in a definite way that leaves the arrow alone. A tensor is anything whose components change in that disciplined way, and tensor calculus is the bookkeeping that keeps the disciplines straight. The bookkeeping has three ideas. In a basis that is not orthonormal there are two honest ways to give a vector components, along the basis or against it, and the metric \\(g_{ij}=\\mathbf e_i\\cdot\\mathbf e_j\\) converts one into the other. In curvilinear coordinates the basis vectors themselves turn and stretch from point to point, so the derivative of a vector field needs a correction, the Christoffel symbols, which the metric alone determines. And on a curved surface the correction cannot be removed everywhere at once: a vector carried round a loop without ever being turned comes back rotated, by an angle equal to the curvature enclosed. These experiments put each idea under your hand: a skewed basis whose two kinds of components you can watch disagree and then agree through the metric, a sphere on which a vector is parallel transported round a circle of latitude by integrating the transport equation, and the polar plane, where a perfectly constant field has components that change and the Christoffel symbols cancel the change exactly.",
+      "ベクトルは矢印であり、矢印はどの座標で表されるかを気にしません。気にするのは成分のほうです。基底を取り替えると、成分の並びはどの数も変わりますが、その変わり方は矢印そのものを動かさない決まった変わり方です。成分がこの規律正しい変わり方をするものすべてをテンソルといい、テンソル解析はその規律を正しく保つための記帳法です。記帳法の考え方は三つあります。正規直交でない基底では、ベクトルに成分を与える正直な方法が二つあり、基底に沿って測るか、基底に対して測るかで、計量 \\(g_{ij}=\\mathbf e_i\\cdot\\mathbf e_j\\) が一方を他方に変換します。曲線座標では基底ベクトル自身が点ごとに向きと長さを変えるので、ベクトル場の微分には補正が必要になります。それがクリストッフェル記号で、計量だけから決まります。そして曲がった面では、この補正を至るところで一度に消すことはできません。一度も回さずにループを一周させたベクトルは、囲んだ曲率に等しい角度だけ回って戻ってきます。ここでの実験では、それぞれの考え方を手で動かせます。二種類の成分が食い違い、計量を通して一致する様子を見る斜めの基底、輸送方程式を積分して緯度の円に沿ってベクトルを平行移動する球面、そして完全に一定の場の成分が変化し、クリストッフェル記号がその変化をちょうど打ち消す極座標の平面です。"
+    ],
+    "group": "geometry",
+    "prerequisite": [
+      "Linear algebra (bases, matrices, inverses), multivariable calculus, differential geometry (metrics and surfaces)",
+      "線形代数（基底、行列、逆行列）、多変数の微積分、微分幾何（計量と曲面）"
+    ],
+    "source": "S. M. Carroll · Lecture Notes on General Relativity, chapters 1 to 3 (arXiv:gr-qc/9712019)",
+    "url": "https://arxiv.org/abs/gr-qc/9712019",
+    "labs": [
+      {
+        "id": "covariant-contravariant",
+        "title": [
+          "1. Two kinds of components, and the metric between them",
+          "1. 二種類の成分と、それをつなぐ計量"
+        ],
+        "body": [
+          "Give the plane a basis \\(\\mathbf e_1,\\mathbf e_2\\) that is neither unit length nor perpendicular. A vector \\(\\mathbf v\\) can be given components in two ways. The contravariant components \\(v^i\\) are the numbers that rebuild it, \\(\\mathbf v=v^1\\mathbf e_1+v^2\\mathbf e_2\\): read them off with the parallelogram rule, sliding along one basis direction until you meet the other. The covariant components \\(v_i=\\mathbf v\\cdot\\mathbf e_i\\) are what you get by dropping perpendiculars, scaled by the basis length. For an orthonormal basis the two lists agree; otherwise they do not, and the metric \\(g_{ij}=\\mathbf e_i\\cdot\\mathbf e_j\\) converts one into the other, \\(v_i=g_{ij}v^j\\). The dual basis \\(\\mathbf e^i\\), each perpendicular to the other basis vector, makes the picture symmetric: \\(\\mathbf v=v_i\\mathbf e^i\\). Drag the two basis vectors and the vector, and watch the indices go up and down while the length \\(v_iv^i\\) stays fixed.",
+          "平面に、長さが 1 でも直交でもない基底 \\(\\mathbf e_1,\\mathbf e_2\\) を入れます。ベクトル \\(\\mathbf v\\) には成分を二通りに与えられます。反変成分 \\(v^i\\) は、\\(\\mathbf v=v^1\\mathbf e_1+v^2\\mathbf e_2\\) のようにベクトルを組み立て直す数で、平行四辺形の規則で読み取ります。一方の基底の向きに沿って滑らせ、もう一方に出会うまで進むのです。共変成分 \\(v_i=\\mathbf v\\cdot\\mathbf e_i\\) は、垂線を下ろして得られる長さに基底の長さを掛けたものです。正規直交基底なら二つの並びは一致しますが、そうでなければ一致せず、計量 \\(g_{ij}=\\mathbf e_i\\cdot\\mathbf e_j\\) が \\(v_i=g_{ij}v^j\\) によって一方を他方に変換します。双対基底 \\(\\mathbf e^i\\) は、それぞれがもう一方の基底ベクトルに垂直で、これを使うと \\(\\mathbf v=v_i\\mathbf e^i\\) となり、図は対称になります。二つの基底ベクトルとベクトルをドラッグして、添字が上がったり下がったりしても長さ \\(v_iv^i\\) が変わらない様子を見てください。"
+        ],
+        "formula": "\\mathbf v=v^i\\mathbf e_i=v_i\\mathbf e^i,\\qquad v_i=\\mathbf v\\cdot\\mathbf e_i=g_{ij}v^j,\\qquad g_{ij}=\\mathbf e_i\\cdot\\mathbf e_j,\\qquad \\mathbf e^i\\cdot\\mathbf e_j=\\delta^i_j,\\qquad \\mathbf e^i=g^{ij}\\mathbf e_j,\\qquad \\mathbf e'_i=A^j{}_i\\,\\mathbf e_j\\ \\Rightarrow\\ v'_i=A^j{}_i\\,v_j,\\quad v'^i=(A^{-1})^i{}_j\\,v^j",
+        "example": [
+          "Take \\(\\mathbf e_1=(2,0)\\), \\(\\mathbf e_2=(1,1)\\) and \\(\\mathbf v=(3,2)\\). Rebuilding \\(\\mathbf v=v^1\\mathbf e_1+v^2\\mathbf e_2\\) gives \\(v^2=2\\) and \\(2v^1+2=3\\), so \\(v^1=0.5\\). Dropping perpendiculars gives \\(v_1=\\mathbf v\\cdot\\mathbf e_1=6\\) and \\(v_2=\\mathbf v\\cdot\\mathbf e_2=5\\). The metric is \\(g=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}\\), and indeed \\(4(0.5)+2(2)=6\\), \\(2(0.5)+2(2)=5\\). The dual basis is \\(\\mathbf e^1=(0.5,-0.5)\\), \\(\\mathbf e^2=(0,1)\\), and \\(v_iv^i=6(0.5)+5(2)=13=|\\mathbf v|^2\\).",
+          "\\(\\mathbf e_1=(2,0)\\)、\\(\\mathbf e_2=(1,1)\\)、\\(\\mathbf v=(3,2)\\) とします。\\(\\mathbf v=v^1\\mathbf e_1+v^2\\mathbf e_2\\) と組み立て直すと \\(v^2=2\\)、\\(2v^1+2=3\\) なので \\(v^1=0.5\\) です。垂線を下ろすと \\(v_1=\\mathbf v\\cdot\\mathbf e_1=6\\)、\\(v_2=\\mathbf v\\cdot\\mathbf e_2=5\\) です。計量は \\(g=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}\\) で、確かに \\(4(0.5)+2(2)=6\\)、\\(2(0.5)+2(2)=5\\) となります。双対基底は \\(\\mathbf e^1=(0.5,-0.5)\\)、\\(\\mathbf e^2=(0,1)\\) で、\\(v_iv^i=6(0.5)+5(2)=13=|\\mathbf v|^2\\) です。"
+        ],
+        "caution": [
+          "The covariant component \\(v_1\\) is not the length of the perpendicular projection onto \\(\\mathbf e_1\\); it is that length times \\(|\\mathbf e_1|\\). Upper and lower indices are paired only with each other: a sum like \\(v^iv^i\\) depends on the basis and means nothing. The figure is drawn in the ordinary Euclidean plane, so the dot product used for \\(g_{ij}\\) is the familiar one.",
+          "共変成分 \\(v_1\\) は \\(\\mathbf e_1\\) への垂直な射影の長さそのものではなく、その長さに \\(|\\mathbf e_1|\\) を掛けたものです。上付きと下付きの添字は互いにしか組になりません。\\(v^iv^i\\) のような和は基底によって変わり、意味をもちません。図は通常のユークリッド平面に描いているので、\\(g_{ij}\\) に使う内積はおなじみのものです。"
+        ],
+        "question": [
+          "Why does doubling the first basis vector halve one kind of component and double the other?",
+          "一つめの基底ベクトルを 2 倍にすると、一方の種類の成分は半分に、もう一方は 2 倍になるのはなぜですか？"
+        ],
+        "answer": [
+          "The vector itself has not changed. To rebuild it with a basis vector twice as long you need half as many of them, so \\(v^1\\) halves: it varies against the basis, contravariantly. The dot product \\(\\mathbf v\\cdot\\mathbf e_1\\) grows with \\(\\mathbf e_1\\), so \\(v_1\\) doubles: it varies with the basis, covariantly.",
+          "ベクトルそのものは変わっていません。2 倍の長さの基底ベクトルで組み立て直すには半分の個数で足りるので、\\(v^1\\) は半分になります。基底と逆向きに変わる、つまり反変です。内積 \\(\\mathbf v\\cdot\\mathbf e_1\\) は \\(\\mathbf e_1\\) とともに大きくなるので \\(v_1\\) は 2 倍になります。基底と同じ向きに変わる、つまり共変です。"
+        ],
+        "params": [
+          [
+            "a",
+            "Length \\(|\\mathbf e_1|\\)",
+            "長さ \\(|\\mathbf e_1|\\)",
+            0.5,
+            2.5,
+            0.05,
+            1.4
+          ],
+          [
+            "b",
+            "Length \\(|\\mathbf e_2|\\)",
+            "長さ \\(|\\mathbf e_2|\\)",
+            0.5,
+            2.5,
+            0.05,
+            1.2
+          ],
+          [
+            "phi",
+            "Angle between \\(\\mathbf e_1\\) and \\(\\mathbf e_2\\) (°)",
+            "\\(\\mathbf e_1\\) と \\(\\mathbf e_2\\) のなす角（°）",
+            25,
+            155,
+            1,
+            60
+          ],
+          [
+            "vx",
+            "Vector \\(\\mathbf v\\), \\(x\\) component",
+            "ベクトル \\(\\mathbf v\\) の \\(x\\) 成分",
+            -2.5,
+            2.5,
+            0.05,
+            1.6
+          ],
+          [
+            "vy",
+            "Vector \\(\\mathbf v\\), \\(y\\) component",
+            "ベクトル \\(\\mathbf v\\) の \\(y\\) 成分",
+            -2.5,
+            2.5,
+            0.05,
+            1.2
+          ]
+        ],
+        "source": "S. M. Carroll · Lecture Notes on General Relativity, chapters 1 to 3 (arXiv:gr-qc/9712019)",
+        "url": "https://arxiv.org/abs/gr-qc/9712019"
+      },
+      {
+        "id": "parallel-transport-sphere",
+        "title": [
+          "2. Parallel transport on a sphere: Christoffel symbols and holonomy",
+          "2. 球面上の平行移動：クリストッフェル記号とホロノミー"
+        ],
+        "body": [
+          "On a sphere with coordinates \\((\\theta,\\varphi)\\) the metric is \\(ds^2=d\\theta^2+\\sin^2\\theta\\,d\\varphi^2\\), and the coordinate basis vectors change from point to point: \\(\\mathbf e_\\varphi\\) shrinks towards the poles and both turn as you move. To carry a vector along a curve \"without turning it\" you must undo that change, which is what the Christoffel symbols do. They are computed from the metric alone, and for the sphere the only non-zero ones are \\(\\Gamma^\\theta_{\\varphi\\varphi}=-\\sin\\theta\\cos\\theta\\) and \\(\\Gamma^\\varphi_{\\theta\\varphi}=\\cot\\theta\\). The figure integrates the transport equation round the circle of colatitude \\(\\theta_0\\), with the Christoffel symbols obtained by differentiating the metric numerically, and draws the vector at every stage. It comes home rotated by \\(2\\pi(1-\\cos\\theta_0)\\), the solid angle of the cap inside the loop. Beside it the tangent cone that touches the sphere along the loop is unrolled flat: on the flat paper transport is ordinary parallelism, and the rotation is the gap left when the cone is cut open. Drag the gold point to move the loop.",
+          "座標 \\((\\theta,\\varphi)\\) をもつ球面の計量は \\(ds^2=d\\theta^2+\\sin^2\\theta\\,d\\varphi^2\\) で、座標基底ベクトルは点ごとに変わります。\\(\\mathbf e_\\varphi\\) は極に近づくほど縮み、動くにつれてどちらも向きを変えます。ベクトルを曲線に沿って「回さずに」運ぶには、この変化を打ち消さなければなりません。それをするのがクリストッフェル記号です。クリストッフェル記号は計量だけから計算され、球面で 0 でないのは \\(\\Gamma^\\theta_{\\varphi\\varphi}=-\\sin\\theta\\cos\\theta\\) と \\(\\Gamma^\\varphi_{\\theta\\varphi}=\\cot\\theta\\) だけです。図では、計量を数値的に微分してクリストッフェル記号を求め、余緯度 \\(\\theta_0\\) の円に沿って輸送方程式を積分し、各段階のベクトルを描いています。ベクトルは、ループの内側の帽子の立体角 \\(2\\pi(1-\\cos\\theta_0)\\) だけ回って戻ってきます。その横には、ループに沿って球面に接する接円錐を平らに開いた図があります。平らな紙の上では、輸送はふつうの平行移動で、回転は円錐を切り開いたときにできるすき間です。金色の点をドラッグすると、ループが動きます。"
+        ],
+        "formula": "\\Gamma^a_{bc}=\\tfrac12\\,g^{ad}\\bigl(\\partial_b g_{dc}+\\partial_c g_{db}-\\partial_d g_{bc}\\bigr),\\qquad \\frac{dV^a}{dt}+\\Gamma^a_{bc}\\,V^b\\,\\frac{dx^c}{dt}=0,\\qquad \\Gamma^\\theta_{\\varphi\\varphi}=-\\sin\\theta\\cos\\theta,\\quad \\Gamma^\\varphi_{\\theta\\varphi}=\\cot\\theta,\\qquad \\alpha=\\iint_{\\text{cap}}K\\,dA=2\\pi(1-\\cos\\theta_0)",
+        "example": [
+          "Along the loop \\(\\theta=\\theta_0\\), \\(\\varphi=t\\), the transport equation reads \\(\\dot V^\\theta=\\sin\\theta_0\\cos\\theta_0\\,V^\\varphi\\) and \\(\\dot V^\\varphi=-\\cot\\theta_0\\,V^\\theta\\). In the unit frame \\(a=V^\\theta\\), \\(b=\\sin\\theta_0\\,V^\\varphi\\) this is \\(\\dot a=\\cos\\theta_0\\,b\\), \\(\\dot b=-\\cos\\theta_0\\,a\\): the vector turns against the frame at rate \\(\\cos\\theta_0\\). At \\(\\theta_0=60^\\circ\\) it falls behind by \\(\\pi\\) in one loop and comes back reversed, and the cap has area \\(2\\pi(1-0.5)=\\pi\\). At latitude \\(45^\\circ\\) north (\\(\\theta_0=45^\\circ\\)) the rotation is \\(2\\pi(1-0.7071)=1.840\\) rad \\(=105.4^\\circ\\), the same as a Foucault pendulum there turning by \\(360^\\circ\\sin45^\\circ=254.6^\\circ\\) relative to the ground in a sidereal day.",
+          "ループ \\(\\theta=\\theta_0\\)、\\(\\varphi=t\\) に沿って、輸送方程式は \\(\\dot V^\\theta=\\sin\\theta_0\\cos\\theta_0\\,V^\\varphi\\)、\\(\\dot V^\\varphi=-\\cot\\theta_0\\,V^\\theta\\) となります。単位枠 \\(a=V^\\theta\\)、\\(b=\\sin\\theta_0\\,V^\\varphi\\) で書くと \\(\\dot a=\\cos\\theta_0\\,b\\)、\\(\\dot b=-\\cos\\theta_0\\,a\\) で、ベクトルは枠に対して速さ \\(\\cos\\theta_0\\) で回ります。\\(\\theta_0=60^\\circ\\) では一周で \\(\\pi\\) だけ遅れて逆向きで戻り、帽子の面積は \\(2\\pi(1-0.5)=\\pi\\) です。北緯 \\(45^\\circ\\)（\\(\\theta_0=45^\\circ\\)）では回転は \\(2\\pi(1-0.7071)=1.840\\) rad \\(=105.4^\\circ\\) で、そこでのフーコーの振り子が 1 恒星日に地面に対して \\(360^\\circ\\sin45^\\circ=254.6^\\circ\\) 回るのと同じことです。"
+        ],
+        "caution": [
+          "Holonomy is defined modulo \\(2\\pi\\): for a loop south of the equator the cap is more than a hemisphere and the vector visibly turns by \\(2\\pi(1-\\cos\\theta_0)-2\\pi\\). The loop is traversed with increasing \\(\\varphi\\), anticlockwise seen from above the north pole; reversing it reverses the rotation. Parallel transport keeps the length \\(g_{ab}V^aV^b\\) because the Christoffel symbols come from the metric. A circle of latitude is not a geodesic, except the equator, so its own tangent does not stay tangent.",
+          "ホロノミーは \\(2\\pi\\) を法として定まります。赤道より南のループでは帽子は半球より大きく、ベクトルは見かけ上 \\(2\\pi(1-\\cos\\theta_0)-2\\pi\\) だけ回ります。ループは \\(\\varphi\\) が増える向き、つまり北極の上から見て反時計回りにたどります。逆にたどれば回転も逆になります。クリストッフェル記号が計量から来ているので、平行移動は長さ \\(g_{ab}V^aV^b\\) を保ちます。緯度の円は赤道を除いて測地線ではないので、その接ベクトル自身は接ベクトルのままではいられません。"
+        ],
+        "question": [
+          "Why does a vector carried round the equator come back unchanged?",
+          "赤道に沿って運んだベクトルが変わらずに戻るのはなぜですか？"
+        ],
+        "answer": [
+          "The equator is a geodesic, so its tangent is parallel transported into itself and any vector keeps a fixed angle with it. The formula agrees: \\(2\\pi(1-\\cos90^\\circ)=2\\pi\\), a whole turn, which is no rotation at all.",
+          "赤道は測地線なので、その接ベクトルは自分自身へ平行移動され、どのベクトルも接ベクトルと一定の角をなし続けます。式も一致します。\\(2\\pi(1-\\cos90^\\circ)=2\\pi\\) はちょうど一回転で、回転していないのと同じです。"
+        ],
+        "params": [
+          [
+            "th0",
+            "Colatitude of the loop \\(\\theta_0\\) (°)",
+            "ループの余緯度 \\(\\theta_0\\)（°）",
+            10,
+            170,
+            1,
+            50
+          ],
+          [
+            "psi",
+            "Starting direction, from north (°)",
+            "出発時の向き、北から（°）",
+            0,
+            355,
+            5,
+            30
+          ]
+        ],
+        "source": "S. M. Carroll · Lecture Notes on General Relativity, chapters 1 to 3 (arXiv:gr-qc/9712019)",
+        "url": "https://arxiv.org/abs/gr-qc/9712019"
+      },
+      {
+        "id": "polar-christoffel",
+        "title": [
+          "3. A constant field in polar coordinates",
+          "3. 極座標で見た一定の場"
+        ],
+        "body": [
+          "Polar coordinates on the flat plane have metric \\(ds^2=dr^2+r^2d\\theta^2\\). Nothing is curved, yet the coordinate basis is not constant: \\(\\mathbf e_r\\) turns as \\(\\theta\\) changes and \\(\\mathbf e_\\theta\\) both turns and grows with \\(r\\). The Christoffel symbols record exactly this, \\(\\partial_b\\mathbf e_c=\\Gamma^a_{bc}\\mathbf e_a\\), and from the metric they are \\(\\Gamma^r_{\\theta\\theta}=-r\\) and \\(\\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=1/r\\). Take a field that is the same arrow everywhere. Its components \\(V^r\\), \\(V^\\theta\\) change as you go round a circle, because the basis does; the covariant derivative \\(\\nabla_bV^a=\\partial_bV^a+\\Gamma^a_{bc}V^c\\) adds back the basis change and gives zero, as it must for a field that does not change. Switch to a constant rank-2 tensor, drawn as the ellipse it makes from a small circle: its mixed components \\(T^a{}_b\\) wander too, but the trace and the determinant, which do not depend on the basis, stay flat. Drag the gold point.",
+          "平らな平面の極座標の計量は \\(ds^2=dr^2+r^2d\\theta^2\\) です。何も曲がっていないのに、座標基底は一定ではありません。\\(\\mathbf e_r\\) は \\(\\theta\\) が変わると向きを変え、\\(\\mathbf e_\\theta\\) は向きを変えるうえに \\(r\\) とともに長くなります。クリストッフェル記号はまさにこれを記録したもので、\\(\\partial_b\\mathbf e_c=\\Gamma^a_{bc}\\mathbf e_a\\) です。計量から計算すると \\(\\Gamma^r_{\\theta\\theta}=-r\\)、\\(\\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=1/r\\) となります。どこでも同じ矢印である場を考えます。その成分 \\(V^r\\)、\\(V^\\theta\\) は、基底が変わるので、円を一周するあいだに変化します。共変微分 \\(\\nabla_bV^a=\\partial_bV^a+\\Gamma^a_{bc}V^c\\) は基底の変化を足し戻し、変化しない場にふさわしく 0 を与えます。一定の 2 階テンソルに切り替えると、小さな円から作る楕円として描かれます。その混合成分 \\(T^a{}_b\\) もさまよいますが、基底によらないトレースと行列式は平らなままです。金色の点をドラッグしてください。"
+        ],
+        "formula": "g_{ab}=\\begin{pmatrix}1&0\\\\0&r^2\\end{pmatrix},\\qquad \\Gamma^r_{\\theta\\theta}=-r,\\quad \\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=\\frac1r,\\qquad \\partial_b\\mathbf e_c=\\Gamma^a_{bc}\\,\\mathbf e_a,\\qquad \\nabla_bV^a=\\partial_bV^a+\\Gamma^a_{bc}V^c,\\qquad T'^a{}_b=\\frac{\\partial x'^a}{\\partial x^c}\\frac{\\partial x^d}{\\partial x'^b}\\,T^c{}_d,\\quad T'^a{}_a=T^c{}_c",
+        "example": [
+          "The constant field \\(\\mathbf V=\\partial_x\\) at \\(r=2\\), \\(\\theta=30^\\circ\\) has \\(V^r=\\cos\\theta=0.866\\) and \\(V^\\theta=-\\sin\\theta/r=-0.25\\). Along the circle \\(\\partial_\\theta V^r=-\\sin\\theta=-0.5\\), while \\(\\Gamma^r_{\\theta\\theta}V^\\theta=(-2)(-0.25)=0.5\\), so \\(\\nabla_\\theta V^r=0\\); likewise \\(\\partial_\\theta V^\\theta=-\\cos\\theta/r=-0.433\\) is cancelled by \\(\\Gamma^\\theta_{\\theta r}V^r=0.433\\). For the tensor \\(T=\\mathrm{diag}(2,0.5)\\) in Cartesian components, the same point gives \\(T^r{}_r=1.625\\), \\(T^\\theta{}_\\theta=0.875\\), \\(T^r{}_\\theta=-1.299\\), \\(T^\\theta{}_r=-0.325\\): trace \\(2.5\\) and determinant \\(1.625(0.875)-(-1.299)(-0.325)=1.000\\), as in Cartesian.",
+          "一定の場 \\(\\mathbf V=\\partial_x\\) は、\\(r=2\\)、\\(\\theta=30^\\circ\\) で \\(V^r=\\cos\\theta=0.866\\)、\\(V^\\theta=-\\sin\\theta/r=-0.25\\) です。円に沿って \\(\\partial_\\theta V^r=-\\sin\\theta=-0.5\\) ですが、\\(\\Gamma^r_{\\theta\\theta}V^\\theta=(-2)(-0.25)=0.5\\) なので \\(\\nabla_\\theta V^r=0\\) です。同様に \\(\\partial_\\theta V^\\theta=-\\cos\\theta/r=-0.433\\) は \\(\\Gamma^\\theta_{\\theta r}V^r=0.433\\) で打ち消されます。デカルト成分で \\(T=\\mathrm{diag}(2,0.5)\\) のテンソルは、同じ点で \\(T^r{}_r=1.625\\)、\\(T^\\theta{}_\\theta=0.875\\)、\\(T^r{}_\\theta=-1.299\\)、\\(T^\\theta{}_r=-0.325\\) となり、トレースは \\(2.5\\)、行列式は \\(1.625(0.875)-(-1.299)(-0.325)=1.000\\) で、デカルト座標と同じです。"
+        ],
+        "caution": [
+          "These are the components in the coordinate basis, where \\(\\mathbf e_\\theta\\) has length \\(r\\); physics texts often quote the unit-vector components \\(\\hat V^\\theta=rV^\\theta\\), which differ by that factor. Christoffel symbols are not the components of a tensor: they vanish in Cartesian coordinates and not in polar ones, on the same flat plane. At \\(r=0\\) the polar chart breaks down and \\(\\Gamma^\\theta_{r\\theta}\\) diverges.",
+          "ここでの成分は座標基底での成分で、\\(\\mathbf e_\\theta\\) の長さは \\(r\\) です。物理の教科書では単位ベクトルでの成分 \\(\\hat V^\\theta=rV^\\theta\\) がよく使われ、その因子だけ違います。クリストッフェル記号はテンソルの成分ではありません。同じ平らな平面で、デカルト座標では 0 になり、極座標では 0 になりません。\\(r=0\\) では極座標が破綻し、\\(\\Gamma^\\theta_{r\\theta}\\) は発散します。"
+        ],
+        "question": [
+          "If the plane is flat, why are the polar Christoffel symbols not zero?",
+          "平面が平らなのに、極座標のクリストッフェル記号が 0 でないのはなぜですか？"
+        ],
+        "answer": [
+          "Christoffel symbols describe how the coordinate basis changes, not whether space is curved. The polar basis turns and stretches, so they are non-zero; curvature is measured by the Riemann tensor built from them and their derivatives, and for the plane it vanishes in every coordinate system.",
+          "クリストッフェル記号が表すのは座標基底の変わり方であって、空間が曲がっているかどうかではありません。極座標の基底は向きを変え、伸びるので、0 ではなくなります。曲率はクリストッフェル記号とその微分から作るリーマンテンソルで測られ、平面ではどの座標系でも 0 になります。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Field",
+            "場",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Constant vector",
+                "一定のベクトル"
+              ],
+              [
+                "Constant tensor",
+                "一定のテンソル"
+              ]
+            ]
+          ],
+          [
+            "r",
+            "Radius \\(r\\) of the point",
+            "点の半径 \\(r\\)",
+            0.4,
+            3,
+            0.05,
+            1.8
+          ],
+          [
+            "th",
+            "Angle \\(\\theta\\) of the point (°)",
+            "点の角度 \\(\\theta\\)（°）",
+            0,
+            360,
+            1,
+            35
+          ],
+          [
+            "fa",
+            "Direction of the field (°)",
+            "場の向き（°）",
+            0,
+            180,
+            5,
+            20
+          ]
+        ],
+        "source": "S. M. Carroll · Lecture Notes on General Relativity, chapters 1 to 3 (arXiv:gr-qc/9712019)",
+        "url": "https://arxiv.org/abs/gr-qc/9712019"
+      }
+    ]
+  },
+  {
+    "slug": "geophysical-fluids",
+    "title": [
+      "Geophysical fluids: rotation and the weather",
+      "地球流体：回転と天気"
+    ],
+    "description": [
+      "The air and the oceans live on a spinning planet, and on the scales of weather that rotation matters more than almost anything else. Seen from the ground, moving air is pushed sideways by the Coriolis effect, so wind does not blow from high pressure to low pressure as common sense says it should: it blows along the isobars, round the lows and highs on a weather map. The same rotation sets the size of ocean eddies and the time it takes a current to swing round. And the convection that drives storms is chaotic, which puts a limit on how far ahead the weather can be forecast. These experiments put a puck on a spinning parabolic turntable, the laboratory model of the Earth, and watch it in the rotating frame and from the room; balance the pressure force against the Coriolis force on a weather map and release a parcel of air to see it find that balance; and follow Lorenz’s three-equation model of convection to its butterfly-shaped attractor, where two almost identical states part company.",
+      "大気と海は回転する惑星の上にあり、天気の大きさでは、その回転がほかの何よりも大きくものをいいます。地上から見ると、動く空気はコリオリ効果で横に押されるので、風は常識が言うように高気圧から低気圧へまっすぐには吹きません。等圧線に沿って、天気図の低気圧や高気圧のまわりを吹くのです。同じ回転が、海の渦の大きさや、海流が向きを変えるのにかかる時間を決めます。そして嵐を動かす対流はカオス的で、それが天気をどこまで先まで予報できるかに限界を与えます。ここでの実験では、地球の実験室モデルである回転する放物面のターンテーブルにパックを置き、回転系と部屋の両方から見ます。天気図の上で気圧の力とコリオリ力を釣り合わせ、空気塊を放してその釣り合いを見つける様子を追います。そして、ローレンツの 3 つの方程式からなる対流のモデルを、ほとんど同じ 2 つの状態が別れていく蝶の形のアトラクターまでたどります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Fluid dynamics (pressure, the equations of motion), classical mechanics (rotating frames), ordinary differential equations",
+      "流体力学（圧力、運動方程式）、古典力学（回転座標系）、常微分方程式"
+    ],
+    "source": "J. Marshall and R. A. Plumb · Atmosphere, Ocean and Climate Dynamics, with the MIT Weather in a Tank experiments",
+    "url": "https://weathertank.mit.edu/",
+    "labs": [
+      {
+        "id": "coriolis-turntable",
+        "title": [
+          "1. The rotating turntable: Coriolis force and inertial circles",
+          "1. 回転するターンテーブル：コリオリ力と慣性円"
+        ],
+        "body": [
+          "Spin a turntable anticlockwise at rate \\(\\Omega\\) and slide a frictionless puck across it. From the room nothing happens that Newton would not expect, but a camera riding on the table sees two fictitious forces: the Coriolis force \\(-2\\boldsymbol\\Omega\\times\\mathbf u\\), at right angles to the motion, and the centrifugal force \\(\\Omega^2\\mathbf r\\), outwards. On a flat table both act and the path in the rotating frame is a complicated outward curl. Give the table a parabolic surface \\(h=\\Omega^2r^2/2g\\), the shape a liquid takes when it spins, and gravity down the slope cancels the centrifugal force exactly. Only the Coriolis force is left: the velocity turns to the right at the rate \\(f=2\\Omega\\) without changing its size, and the puck runs round an inertial circle of radius \\(U/f\\) every \\(2\\pi/f\\). The Earth is the same: the planet has flattened until gravity balances the centrifugal force, so horizontal motion feels only the local vertical part of the rotation, \\(f=2\\Omega\\sin\\varphi\\) at latitude \\(\\varphi\\).",
+          "ターンテーブルを反時計回りに角速度 \\(\\Omega\\) で回し、摩擦のないパックをすべらせます。部屋から見るとニュートンの予想どおりのことしか起こりませんが、テーブルに乗ったカメラには 2 つの見かけの力が見えます。運動に直角なコリオリ力 \\(-2\\boldsymbol\\Omega\\times\\mathbf u\\) と、外向きの遠心力 \\(\\Omega^2\\mathbf r\\) です。平らなテーブルでは両方がはたらき、回転系での経路は外へ巻いていく複雑な曲線になります。テーブルの表面を、液体を回したときにできる放物面 \\(h=\\Omega^2r^2/2g\\) にすると、斜面を下る重力が遠心力をちょうど打ち消します。残るのはコリオリ力だけで、速度は大きさを変えずに \\(f=2\\Omega\\) の割合で右へ向きを変え、パックは \\(2\\pi/f\\) ごとに半径 \\(U/f\\) の慣性円を回ります。地球も同じです。惑星は重力が遠心力と釣り合うまで扁平になったので、水平な運動が感じるのは回転のうち鉛直な成分だけで、緯度 \\(\\varphi\\) では \\(f=2\\Omega\\sin\\varphi\\) です。"
+        ],
+        "formula": "\\frac{d\\mathbf u}{dt}=-2\\boldsymbol\\Omega\\times\\mathbf u+\\Omega^2\\mathbf r-g\\nabla h,\\qquad h=\\frac{\\Omega^2r^2}{2g}\\ \\Rightarrow\\ \\dot u=fv,\\ \\ \\dot v=-fu,\\quad f=2\\Omega,\\qquad R=\\frac Uf,\\quad T=\\frac{2\\pi}f,\\qquad f_\\oplus=2\\Omega_\\oplus\\sin\\varphi",
+        "example": [
+          "On a table turning at \\(\\Omega=1.5\\) rad/s, \\(f=3\\ \\mathrm{s^{-1}}\\): a puck launched at 15 cm/s runs round a circle of radius \\(5\\) cm every \\(2.09\\) s, twice per turn of the table. On the Earth, \\(\\Omega_\\oplus=7.292\\times10^{-5}\\ \\mathrm{s^{-1}}\\), so at latitude \\(45^\\circ\\) \\(f=1.031\\times10^{-4}\\ \\mathrm{s^{-1}}\\): the inertial period is \\(16.9\\) hours, and a current of 10 m/s that nothing else pushes swings round a circle of radius \\(97\\) km.",
+          "\\(\\Omega=1.5\\) rad/s で回るテーブルでは \\(f=3\\ \\mathrm{s^{-1}}\\) です。15 cm/s で打ち出したパックは \\(2.09\\) s ごとに半径 \\(5\\) cm の円を回り、テーブルが 1 回転する間に 2 周します。地球では \\(\\Omega_\\oplus=7.292\\times10^{-5}\\ \\mathrm{s^{-1}}\\) なので、緯度 \\(45^\\circ\\) では \\(f=1.031\\times10^{-4}\\ \\mathrm{s^{-1}}\\) です。慣性周期は \\(16.9\\) 時間で、ほかに何も押さない 10 m/s の流れは半径 \\(97\\) km の円を描きます。"
+        ],
+        "caution": [
+          "The dish is a paraboloid only for one rotation rate, here always the rate shown, and the cancellation is exact only for small slopes: at the rim the slope reaches \\(\\Omega^2R/g\\), and corrections of that size squared are neglected. The puck has no friction and stops when it reaches the rim. On the Earth the horizontal part of the rotation, \\(2\\Omega\\cos\\varphi\\), also acts, but only on vertical motion, which is weak in the weather.",
+          "皿が放物面になるのは 1 つの回転数についてだけで、ここでは常に表示中の回転数に合わせています。また打ち消し合いが厳密なのは傾きが小さいときだけです。縁では傾きが \\(\\Omega^2R/g\\) に達し、その 2 乗程度の補正は無視しています。パックには摩擦がなく、縁に届くと止まります。地球では回転の水平成分 \\(2\\Omega\\cos\\varphi\\) もはたらきますが、効くのは鉛直方向の運動に対してだけで、天気ではそれは弱いものです。"
+        ],
+        "question": [
+          "Why do inertial circles turn clockwise in the northern hemisphere?",
+          "北半球で慣性円が時計回りなのはなぜですか？"
+        ],
+        "answer": [
+          "The Earth turns anticlockwise seen from above the north pole, so the Coriolis force \\(-2\\boldsymbol\\Omega\\times\\mathbf u\\) points to the right of the motion. A velocity that keeps turning to the right goes round clockwise. In the southern hemisphere \\(\\sin\\varphi<0\\), the force is to the left, and the circles turn anticlockwise.",
+          "地球は北極の上から見て反時計回りに回っているので、コリオリ力 \\(-2\\boldsymbol\\Omega\\times\\mathbf u\\) は運動の右向きです。右へ曲がり続ける速度は時計回りに回ります。南半球では \\(\\sin\\varphi<0\\) で、力は左向きになり、円は反時計回りになります。"
+        ],
+        "params": [
+          [
+            "dish",
+            "Surface",
+            "表面",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Parabolic dish",
+                "放物面の皿"
+              ],
+              [
+                "Flat table",
+                "平らなテーブル"
+              ]
+            ]
+          ],
+          [
+            "Om",
+            "Rotation rate \\(\\Omega\\) (rad/s)",
+            "回転の角速度 \\(\\Omega\\)（rad/s）",
+            0.5,
+            3,
+            0.05,
+            1.5
+          ],
+          [
+            "r0",
+            "Launch radius \\(r_0\\) (cm)",
+            "打ち出す半径 \\(r_0\\)（cm）",
+            0,
+            20,
+            0.5,
+            10
+          ],
+          [
+            "U",
+            "Launch speed on the table \\(U\\) (cm/s)",
+            "テーブルに対する打ち出しの速さ \\(U\\)（cm/s）",
+            0,
+            40,
+            0.5,
+            15
+          ],
+          [
+            "alpha",
+            "Launch direction (°)",
+            "打ち出す向き（°）",
+            0,
+            355,
+            5,
+            90
+          ]
+        ],
+        "source": "J. Marshall and R. A. Plumb · Atmosphere, Ocean and Climate Dynamics, with the MIT Weather in a Tank experiments",
+        "url": "https://weathertank.mit.edu/"
+      },
+      {
+        "id": "geostrophic-wind",
+        "title": [
+          "2. Geostrophic balance: why the wind blows along the isobars",
+          "2. 地衡風の釣り合い：風が等圧線に沿って吹くわけ"
+        ],
+        "body": [
+          "Air is pushed from high pressure towards low pressure by the force \\(-\\nabla p/\\rho\\) per unit mass. On a rotating planet, as soon as it starts to move the Coriolis force turns it to the right (in the northern hemisphere), and it keeps turning until the two forces point in opposite directions. Then the wind blows at right angles to the pressure gradient, along the isobars, at the geostrophic speed \\(|\\nabla p|/\\rho f\\): closer isobars mean stronger wind. Round a low the air circles anticlockwise in the northern hemisphere and clockwise in the southern; Buys Ballot’s rule says that with the wind at your back the low is on your left (north) or right (south). A parcel released from rest does not settle at once: it overshoots and oscillates about the balance with the inertial period \\(2\\pi/f\\). The balance holds when the Rossby number \\(U/fL\\) is small, which fails near the equator where \\(f\\to0\\). Near the ground friction slows the wind, the Coriolis force weakens with it, and the wind turns across the isobars into the low.",
+          "空気は、単位質量あたり \\(-\\nabla p/\\rho\\) の力で高圧から低圧へ押されます。回転する惑星では、動き出すとすぐにコリオリ力が空気を（北半球では）右へ曲げ、2 つの力が反対向きになるまで曲げ続けます。すると風は気圧傾度に直角、つまり等圧線に沿って、地衡風速 \\(|\\nabla p|/\\rho f\\) で吹きます。等圧線が混んでいるほど風は強くなります。低気圧のまわりでは、空気は北半球で反時計回り、南半球で時計回りに回ります。バイス・バロットの法則では、風を背に受けると低気圧は左手（北半球）または右手（南半球）にあります。静止状態から放した空気塊はすぐには落ち着かず、釣り合いを行き過ぎて、慣性周期 \\(2\\pi/f\\) でそのまわりを振動します。この釣り合いはロスビー数 \\(U/fL\\) が小さいときに成り立ち、\\(f\\to0\\) となる赤道付近では成り立ちません。地面近くでは摩擦が風を弱め、それとともにコリオリ力も弱まり、風は等圧線を横切って低気圧へ吹き込みます。"
+        ],
+        "formula": "f\\,\\hat{\\mathbf k}\\times\\mathbf u_g=-\\frac1\\rho\\nabla p\\ \\Rightarrow\\ u_g=-\\frac{1}{\\rho f}\\frac{\\partial p}{\\partial y},\\ \\ v_g=\\frac{1}{\\rho f}\\frac{\\partial p}{\\partial x},\\qquad |\\mathbf u_g|=\\frac{|\\nabla p|}{\\rho|f|},\\qquad \\mathrm{Ro}=\\frac{U}{fL},\\qquad f\\hat{\\mathbf k}\\times\\mathbf u+k\\mathbf u=-\\frac{\\nabla p}{\\rho}\\ \\Rightarrow\\ \\tan\\alpha=\\frac kf",
+        "example": [
+          "Isobars 4 hPa apart and 300 km apart give \\(|\\nabla p|=1.33\\times10^{-3}\\) Pa/m. At latitude \\(45^\\circ\\) (\\(f=1.031\\times10^{-4}\\ \\mathrm{s^{-1}}\\)) with \\(\\rho=1.2\\ \\mathrm{kg/m^3}\\), the geostrophic wind is \\(1.33\\times10^{-3}/(1.2\\times1.031\\times10^{-4})=10.8\\) m/s. For a system of size \\(L=500\\) km the Rossby number is \\(0.21\\), small enough for the balance to hold. The same gradient at \\(10^\\circ\\) would need \\(43.9\\) m/s, and there the balance is no longer a good description. Surface friction \\(k=3\\times10^{-5}\\ \\mathrm{s^{-1}}\\) at \\(45^\\circ\\) turns the wind \\(16^\\circ\\) across the isobars and slows it to \\(10.3\\) m/s.",
+          "4 hPa ごとの等圧線が 300 km 間隔なら \\(|\\nabla p|=1.33\\times10^{-3}\\) Pa/m です。緯度 \\(45^\\circ\\)（\\(f=1.031\\times10^{-4}\\ \\mathrm{s^{-1}}\\)）、\\(\\rho=1.2\\ \\mathrm{kg/m^3}\\) では、地衡風は \\(1.33\\times10^{-3}/(1.2\\times1.031\\times10^{-4})=10.8\\) m/s です。大きさ \\(L=500\\) km の系では、ロスビー数は \\(0.21\\) で、釣り合いが成り立つほど小さい値です。同じ傾度が \\(10^\\circ\\) にあれば \\(43.9\\) m/s が必要になり、そこではもはや釣り合いはよい記述ではありません。緯度 \\(45^\\circ\\) で地表の摩擦 \\(k=3\\times10^{-5}\\ \\mathrm{s^{-1}}\\) があると、風は等圧線を \\(16^\\circ\\) 横切り、\\(10.3\\) m/s に弱まります。"
+        ],
+        "caution": [
+          "The map uses one value of \\(f\\) for the whole region (an f-plane), so the variation of \\(f\\) with latitude and the Rossby waves it causes are left out. Curved flow round a strong low also feels a centrifugal term (the gradient wind), which makes the real wind there weaker than geostrophic; the Rossby number in the readout says when this matters. Friction is a linear drag standing in for the turbulent boundary layer, whose wind turns with height in an Ekman spiral.",
+          "地図では領域全体で 1 つの \\(f\\) を使っています（f 平面）。そのため、緯度による \\(f\\) の変化と、それが生むロスビー波は含まれていません。強い低気圧のまわりの曲がった流れには遠心力の項（傾度風）もはたらき、実際の風はそこで地衡風より弱くなります。それが効くかどうかは、表示のロスビー数でわかります。摩擦は、乱流の境界層を線形の抵抗で置き換えたものです。実際の境界層では、風は高さとともにエクマンらせんを描いて向きを変えます。"
+        ],
+        "question": [
+          "Why can weather maps of the tropics not be read like maps of middle latitudes?",
+          "熱帯の天気図を中緯度の天気図と同じように読めないのはなぜですか？"
+        ],
+        "answer": [
+          "Near the equator \\(f=2\\Omega\\sin\\varphi\\) is close to zero, so the Rossby number is large and the Coriolis force cannot balance the pressure force. Winds there are not tied to the isobars, and small pressure differences can drive strong flows directly from high to low pressure.",
+          "赤道付近では \\(f=2\\Omega\\sin\\varphi\\) がほぼ 0 なので、ロスビー数が大きく、コリオリ力は気圧の力と釣り合えません。そこでは風は等圧線に縛られず、小さな気圧差でも高圧から低圧へ直接、強い流れが生じます。"
+        ],
+        "params": [
+          [
+            "lat",
+            "Latitude \\(\\varphi\\) (°)",
+            "緯度 \\(\\varphi\\)（°）",
+            -80,
+            80,
+            1,
+            45
+          ],
+          [
+            "dp",
+            "Pressure anomaly \\(\\Delta p\\) (hPa)",
+            "気圧の偏差 \\(\\Delta p\\)（hPa）",
+            5,
+            40,
+            1,
+            16
+          ],
+          [
+            "k",
+            "Surface friction \\(k\\) (\\(10^{-5}\\ \\mathrm{s^{-1}}\\))",
+            "地表の摩擦 \\(k\\)（\\(10^{-5}\\ \\mathrm{s^{-1}}\\)）",
+            0,
+            10,
+            0.5,
+            0
+          ]
+        ],
+        "source": "J. Marshall and R. A. Plumb · Atmosphere, Ocean and Climate Dynamics, with the MIT Weather in a Tank experiments",
+        "url": "https://weathertank.mit.edu/"
+      },
+      {
+        "id": "lorenz-convection",
+        "title": [
+          "3. The Lorenz system: convection, chaos and the limits of forecasting",
+          "3. ローレンツ系：対流、カオス、予報の限界"
+        ],
+        "body": [
+          "A layer of fluid heated from below conducts heat quietly until the temperature difference, measured by the Rayleigh number, passes a critical value; then it overturns in rolls. In 1963 Edward Lorenz kept only three numbers from the equations of this convection: \\(x\\), how fast the rolls turn; \\(y\\), the temperature difference between rising and sinking fluid; and \\(z\\), how far the vertical temperature profile is distorted. With \\(\\rho\\) the Rayleigh number over its critical value, rest is stable for \\(\\rho<1\\); at \\(\\rho=1\\) it gives way to steady rolls turning one way or the other, the fixed points \\(C_\\pm\\); at the Hopf value \\(\\rho_H\\) these too become unstable, and for \\(\\sigma=10\\), \\(\\beta=8/3\\), \\(\\rho=28\\) the solution wanders for ever on a butterfly-shaped strange attractor, the rolls reversing at irregular moments. Volumes in \\((x,y,z)\\) shrink at the constant rate \\(\\sigma+1+\\beta\\), yet nearby solutions separate like \\(e^{\\lambda t}\\) with \\(\\lambda\\approx0.906\\). That combination, contraction onto a thin set with stretching along it, is chaos, and it is why a weather forecast, however good its model, loses track of the real atmosphere after a finite time.",
+          "下から温められた流体の層は、温度差（レイリー数で測ります）が臨界値を超えるまでは静かに熱を伝導しますが、超えるとロールを巻いて対流を始めます。1963 年、エドワード・ローレンツは、この対流の方程式から 3 つの数だけを残しました。ロールが回る速さ \\(x\\)、上昇する流体と下降する流体の温度差 \\(y\\)、鉛直方向の温度分布のゆがみ \\(z\\) です。レイリー数をその臨界値で割ったものを \\(\\rho\\) とすると、\\(\\rho<1\\) では静止状態が安定です。\\(\\rho=1\\) で静止状態はどちらかの向きに回る定常なロール、つまり固定点 \\(C_\\pm\\) に道を譲ります。ホップ分岐点 \\(\\rho_H\\) でこれらも不安定になり、\\(\\sigma=10\\)、\\(\\beta=8/3\\)、\\(\\rho=28\\) では解は蝶の形のストレンジ・アトラクターの上をいつまでもさまよい、ロールは不規則な瞬間に向きを変えます。\\((x,y,z)\\) の体積は一定の割合 \\(\\sigma+1+\\beta\\) で縮みますが、近い解どうしは \\(\\lambda\\approx0.906\\) で \\(e^{\\lambda t}\\) のように離れていきます。薄い集合への収縮と、その上での引き伸ばしの組み合わせがカオスであり、どんなによいモデルを使っても、天気予報が有限の時間で現実の大気を見失うのはこのためです。"
+        ],
+        "formula": "\\dot x=\\sigma(y-x),\\quad \\dot y=x(\\rho-z)-y,\\quad \\dot z=xy-\\beta z,\\qquad C_\\pm=\\bigl(\\pm\\sqrt{\\beta(\\rho-1)},\\ \\pm\\sqrt{\\beta(\\rho-1)},\\ \\rho-1\\bigr),\\qquad \\rho_H=\\frac{\\sigma(\\sigma+\\beta+3)}{\\sigma-\\beta-1},\\qquad \\nabla\\cdot\\mathbf F=-(\\sigma+1+\\beta),\\qquad |\\delta(t)|\\approx|\\delta_0|e^{\\lambda t}",
+        "example": [
+          "For \\(\\sigma=10\\), \\(\\beta=8/3\\), \\(\\rho=28\\): \\(C_\\pm=(\\pm8.485,\\pm8.485,27)\\), and \\(\\rho_H=10\\times15.667/6.333=24.74\\), so both steady rolls are unstable. A volume of initial states shrinks by \\(e^{-13.67}=1.2\\times10^{-6}\\) in one time unit. An error of \\(10^{-5}\\) grows to \\(1\\), the size of a typical difference between weather states, in about \\(\\ln(10^5)/0.906=12.7\\) time units, and making the initial error ten times smaller adds only \\(\\ln10/0.906=2.5\\).",
+          "\\(\\sigma=10\\)、\\(\\beta=8/3\\)、\\(\\rho=28\\) では \\(C_\\pm=(\\pm8.485,\\pm8.485,27)\\)、\\(\\rho_H=10\\times15.667/6.333=24.74\\) なので、2 つの定常なロールはどちらも不安定です。初期状態の体積は 1 時間単位で \\(e^{-13.67}=1.2\\times10^{-6}\\) 倍に縮みます。\\(10^{-5}\\) の誤差は、およそ \\(\\ln(10^5)/0.906=12.7\\) 時間単位で、天気の状態どうしの典型的な違いの大きさである \\(1\\) に育ち、初期誤差を 10 分の 1 にしても延びるのは \\(\\ln10/0.906=2.5\\) だけです。"
+        ],
+        "caution": [
+          "Three modes are a drastic truncation: real convection at \\(\\rho=28\\) is not chaotic in this way, and the Lorenz equations are a caricature that captured a general truth rather than a model of any particular flow. The Lyapunov exponent is computed from the linearised equations over 150 time units, so it varies by a few hundredths with the starting point. Between \\(\\rho\\approx24.06\\) and \\(24.74\\) chaos and steady rolls coexist, and which one appears depends on where the solution starts.",
+          "3 つのモードだけというのは大胆な切り捨てです。\\(\\rho=28\\) の実際の対流がこのようにカオス的になるわけではなく、ローレンツ方程式は特定の流れのモデルというより、一般的な真実をとらえた戯画です。リアプノフ指数は線形化した方程式を 150 時間単位にわたって追って計算しているので、出発点によって 100 分の数程度ばらつきます。\\(\\rho\\approx24.06\\) と \\(24.74\\) の間ではカオスと定常なロールが共存し、どちらが現れるかは解の出発点によります。"
+        ],
+        "question": [
+          "If volumes shrink, why do nearby solutions not come together?",
+          "体積が縮むのに、近い解どうしが近づかないのはなぜですか？"
+        ],
+        "answer": [
+          "The shrinking is not the same in every direction. Along the attractor a small displacement is stretched by \\(e^{\\lambda t}\\), while across it displacements are squeezed much faster, so the total volume still falls at the rate \\(\\sigma+1+\\beta\\). The attractor is the thin, endlessly folded set that is left.",
+          "縮み方はどの方向でも同じではありません。アトラクターに沿った小さなずれは \\(e^{\\lambda t}\\) で引き伸ばされ、アトラクターを横切る方向のずれはそれよりずっと速く押しつぶされるので、全体の体積はやはり \\(\\sigma+1+\\beta\\) の割合で減ります。アトラクターは、そうして残る、薄く限りなく折りたたまれた集合です。"
+        ],
+        "params": [
+          [
+            "rho",
+            "Rayleigh ratio \\(\\rho\\)",
+            "レイリー数の比 \\(\\rho\\)",
+            0.5,
+            50,
+            0.1,
+            28
+          ],
+          [
+            "sigma",
+            "Prandtl number \\(\\sigma\\)",
+            "プラントル数 \\(\\sigma\\)",
+            4,
+            20,
+            0.1,
+            10
+          ],
+          [
+            "sep",
+            "Initial separation \\(\\log_{10}|\\delta_0|\\)",
+            "初期のずれ \\(\\log_{10}|\\delta_0|\\)",
+            -10,
+            -1,
+            1,
+            -5
+          ]
+        ],
+        "source": "J. Marshall and R. A. Plumb · Atmosphere, Ocean and Climate Dynamics, with the MIT Weather in a Tank experiments",
+        "url": "https://weathertank.mit.edu/"
+      }
+    ]
+  },
+  {
+    "slug": "astrodynamics",
+    "title": [
+      "Astrodynamics: getting from orbit to orbit",
+      "アストロダイナミクス：軌道から軌道へ"
+    ],
+    "description": [
+      "A spacecraft in orbit cannot simply steer toward where it wants to go. Between engine firings it coasts on a Kepler ellipse fixed by its position and velocity, and the only way to reach another orbit is to change that velocity at the right place, by the right amount, in the right direction. The price of every manoeuvre is its change in velocity, delta-v, because the rocket equation turns delta-v into propellant exponentially: the 3.9 km/s needed to go from a low orbit to the geostationary one costs about 70 per cent of the spacecraft’s mass with a good storable engine. That is why mission design is a hunt for cheap routes. The vis-viva equation gives the speed anywhere on an orbit from its size alone, so it prices any transfer. Two burns on a half-ellipse, the Hohmann transfer, are the cheapest way between nearby circles, yet beyond a radius ratio of 11.94 a detour far outward can be cheaper. Turning an orbit’s plane is so expensive at low altitude that rockets launch eastward from sites near the equator and make the turn at the slow, distant apogee. And a planet’s gravity can hand a spacecraft speed for free, by turning its velocity in the planet’s frame while the planet carries it along. These experiments price the transfers, tilt the orbits and fly a spacecraft past Jupiter.",
+      "軌道上の宇宙機は、行きたい方向へそのまま舵を切ることはできません。エンジンを噴射していない間は、位置と速度で決まるケプラーの楕円の上を慣性で進むだけです。別の軌道へ移る唯一の方法は、正しい場所で、正しい量だけ、正しい向きに速度を変えることです。すべての軌道変更の値段は速度の変化量、デルタ v です。ロケット方程式がデルタ v を推進剤の量へ指数関数的に変えるからです。低軌道から静止軌道へ移るのに必要な 3.9 km/s には、性能のよい貯蔵可能推進剤のエンジンでも宇宙機の質量の約 70% を費やします。そのため軌道計画は安い経路探しになります。活力積分（vis-viva の式）は軌道の大きさだけから軌道上の任意の点の速さを与えるので、どんな遷移にも値段をつけられます。半楕円の上で 2 回噴射するホーマン遷移は近い円軌道どうしを結ぶ最も安い方法ですが、半径の比が 11.94 を超えると、いったん遠くへ回り道するほうが安くなることがあります。軌道面を回す費用は低高度ではとても高いので、ロケットは赤道に近い発射場から東へ打ち上げ、遅くて遠い遠地点で面を回します。そして惑星の重力は、惑星の座標系で速度の向きを変え、その間に惑星が宇宙機を運ぶことで、ただで速さを与えてくれます。ここでの実験では、遷移に値段をつけ、軌道を傾け、宇宙機に木星のそばを通過させます。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Newtonian mechanics and orbital motion, vectors, trigonometry",
+      "ニュートン力学と軌道運動、ベクトル、三角法"
+    ],
+    "source": "MIT OpenCourseWare · 16.346 Astrodynamics (R. H. Battin); also H. D. Curtis, Orbital Mechanics for Engineering Students",
+    "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/",
+    "labs": [
+      {
+        "id": "hohmann-transfer",
+        "title": [
+          "1. Hohmann and bi-elliptic transfers: the price of a bigger orbit",
+          "1. ホーマン遷移と二楕円遷移：大きな軌道の値段"
+        ],
+        "body": [
+          "Between burns a spacecraft follows a Kepler ellipse, and the vis-viva equation gives its speed at distance \\(r\\) from the semi-major axis \\(a\\) alone. To climb from a circle of radius \\(r_1\\) to one of radius \\(r_2\\), the Hohmann transfer fires prograde once to stretch the circle into an ellipse whose far point touches \\(r_2\\), coasts half an orbit, and fires prograde again at apoapsis to round the orbit off. Each burn is tangential, so no velocity is wasted turning. Measured in units of the starting circular speed, the cost depends only on \\(R=r_2/r_1\\). A bi-elliptic transfer goes out beyond the target to \\(r_b\\), where the spacecraft is so slow that raising its periapsis is cheap, and then brakes at \\(r_2\\). It needs three burns and far more time, but beyond \\(R=11.94\\) a distant enough \\(r_b\\) wins, and beyond \\(R=15.58\\), where the Hohmann cost itself peaks, every bi-elliptic transfer wins. The rocket equation turns the total into propellant.",
+          "噴射と噴射の間、宇宙機はケプラーの楕円を進み、距離 \\(r\\) での速さは活力積分によって長半径 \\(a\\) だけから決まります。半径 \\(r_1\\) の円軌道から半径 \\(r_2\\) の円軌道へ上がるホーマン遷移では、まず進行方向に 1 回噴射して円を楕円に引き伸ばし、その遠い点が \\(r_2\\) に届くようにします。半周だけ慣性で進み、遠点でもう一度進行方向に噴射して軌道を円にします。どちらの噴射も接線方向なので、向きを変えるために速度を無駄にしません。最初の円軌道速度を単位にすると、費用は \\(R=r_2/r_1\\) だけで決まります。二楕円遷移は目標よりさらに外の \\(r_b\\) まで出ていきます。そこでは宇宙機がとても遅いので、近点を上げるのが安く済みます。その後 \\(r_2\\) で減速します。噴射は 3 回でずっと時間がかかりますが、\\(R=11.94\\) を超えると十分遠くの \\(r_b\\) を選べば安くなり、ホーマン遷移の費用そのものが最大になる \\(R=15.58\\) を超えると、どの二楕円遷移も安くなります。ロケット方程式が総量を推進剤の量に変えます。"
+        ],
+        "formula": "v^2=\\mu\\Bigl(\\frac2r-\\frac1a\\Bigr),\\qquad \\Delta v_1=\\sqrt{\\frac{\\mu}{r_1}}\\Bigl(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\Bigr),\\quad \\Delta v_2=\\sqrt{\\frac{\\mu}{r_2}}\\Bigl(1-\\sqrt{\\frac{2r_1}{r_1+r_2}}\\Bigr),\\qquad t=\\pi\\sqrt{\\frac{(r_1+r_2)^3}{8\\mu}},\\qquad \\frac{m_0}{m_f}=e^{\\Delta v/I_{sp}g_0}",
+        "example": [
+          "From a 300 km orbit (\\(r_1=6678\\) km, \\(v_{c1}=7.726\\) km/s) to geostationary radius \\(r_2=42164\\) km with \\(\\mu=398600.4418\\ \\mathrm{km^3/s^2}\\): the transfer ellipse has \\(a=24421\\) km, the speed at perigee is 10.152 km/s, so \\(\\Delta v_1=2.426\\) km/s; at apogee it is 1.608 km/s against the circular 3.075 km/s, so \\(\\Delta v_2=1.467\\) km/s. The total is 3.893 km/s and the coast takes 5.28 h. With an apogee engine of \\(I_{sp}=320\\) s the mass ratio is \\(e^{3.893/3.138}=3.46\\): 71% of the starting mass is propellant. For \\(R=20\\), a bi-elliptic transfer out to \\(r_b=3r_2\\) saves 108 m/s over Hohmann (4.023 against 4.131 km/s) but takes 13.2 days instead of 1.07.",
+          "\\(r_1\\)=6678 km から（\\(v_{c1}=7.726\\) km/s）静止軌道の半径 \\(r_2=42164\\) km へ、\\(\\mu=398600.4418\\ \\mathrm{km^3/s^2}\\) で移ります。遷移楕円は \\(a=24421\\) km で、近地点での速さは 10.152 km/s なので \\(\\Delta v_1=2.426\\) km/s です。遠地点では 1.608 km/s で、円軌道速度 3.075 km/s との差から \\(\\Delta v_2=1.467\\) km/s です。合計は 3.893 km/s、慣性飛行は 5.28 時間かかります。\\(I_{sp}=320\\) s のアポジエンジンなら質量比は \\(e^{3.893/3.138}=3.46\\) で、最初の質量の 71% が推進剤です。\\(R=20\\) では、\\(r_b=3r_2\\) まで出る二楕円遷移はホーマン遷移より 108 m/s 安くなります（4.023 km/s 対 4.131 km/s）が、1.07 日ではなく 13.2 日かかります。"
+        ],
+        "caution": [
+          "Burns are treated as impulsive (instantaneous); a real burn of several minutes loses a little to gravity. The Earth is a point mass with no atmosphere, oblateness or Moon. Hohmann is the cheapest two-impulse transfer between coplanar circles, not the cheapest of all manoeuvres. The bi-elliptic times assume \\(r_b\\) is reached; for large \\(r_b\\) the Moon and the Sun would disturb the orbit badly.",
+          "噴射は瞬間的（インパルス的）として扱います。実際の数分間の噴射では、重力によるわずかな損失があります。地球は大気も扁平さも月もない質点とします。ホーマン遷移は同一平面上の円軌道どうしの 2 回噴射の遷移の中で最も安いもので、あらゆる軌道変更の中で最も安いわけではありません。二楕円遷移の所要時間は \\(r_b\\) に到達できるものとしていますが、\\(r_b\\) が大きいと月や太陽が軌道を大きく乱します。"
+        ],
+        "question": [
+          "Why are both Hohmann burns made in the direction of motion?",
+          "ホーマン遷移の 2 回の噴射がどちらも進行方向なのはなぜですか？"
+        ],
+        "answer": [
+          "A burn along the velocity changes only the speed, and by vis-viva the speed at a point sets the size of the orbit. Any sideways component would also turn the velocity, which costs delta-v without making the orbit bigger.",
+          "速度に沿った噴射は速さだけを変え、活力積分によればある点での速さが軌道の大きさを決めます。横向きの成分があると速度の向きも変わり、軌道を大きくしないのにデルタ v を費やします。"
+        ],
+        "params": [
+          [
+            "h1",
+            "Initial altitude (km)",
+            "最初の高度（km）",
+            200,
+            1000,
+            10,
+            300
+          ],
+          [
+            "r2",
+            "Target radius \\(r_2\\) (km)",
+            "目標の半径 \\(r_2\\)（km）",
+            8000,
+            200000,
+            1,
+            42164
+          ],
+          [
+            "mode",
+            "Transfer",
+            "遷移",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Hohmann",
+                "ホーマン"
+              ],
+              [
+                "Bi-elliptic",
+                "二楕円"
+              ]
+            ]
+          ],
+          [
+            "k",
+            "Bi-elliptic \\(r_b/r_2\\)",
+            "二楕円の \\(r_b/r_2\\)",
+            1,
+            8,
+            0.05,
+            3
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 16.346 Astrodynamics (R. H. Battin); also H. D. Curtis, Orbital Mechanics for Engineering Students",
+        "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/"
+      },
+      {
+        "id": "plane-change",
+        "title": [
+          "2. Plane changes: why rockets launch east and turn at apogee",
+          "2. 軌道面の変更：ロケットが東へ打ち上げ、遠地点で向きを変える理由"
+        ],
+        "body": [
+          "A launch due east from latitude \\(\\varphi\\) puts the spacecraft in an orbit inclined at \\(i=\\varphi\\), the lowest inclination it can reach; any other azimuth \\(\\beta\\) gives more, through \\(\\cos i=\\cos\\varphi\\sin\\beta\\), and an eastward launch also borrows the ground’s rotation, \\(465\\cos\\varphi\\) m/s. A geostationary satellite must end up over the equator, so a launch from Cape Canaveral leaves \\(28.5^\\circ\\) to remove. Turning a velocity \\(v\\) through \\(\\Delta i\\) without changing its size costs \\(2v\\sin(\\Delta i/2)\\), proportional to the speed, so the turn is made where the spacecraft is slowest: at the apogee of the transfer orbit, where it is also about to fire to circularise. One burn then does both jobs, and the law of cosines prices it. Moving a few degrees of the turn into the perigee burn costs almost nothing there, because it is small next to the speed change, and it thins the apogee triangle: the total falls by about 25 m/s from the Cape.",
+          "緯度 \\(\\varphi\\) から真東に打ち上げると、宇宙機は傾斜角 \\(i=\\varphi\\) の軌道に入ります。これが到達できる最小の傾斜角で、他の方位角 \\(\\beta\\) では \\(\\cos i=\\cos\\varphi\\sin\\beta\\) により傾斜角は大きくなります。東向きの打ち上げは地面の自転 \\(465\\cos\\varphi\\) m/s も借りられます。静止衛星は最後には赤道の上にいなければならないので、ケープカナベラルから打ち上げると \\(28.5^\\circ\\) の傾きを取り除く必要があります。速度 \\(v\\) の大きさを変えずに向きを \\(\\Delta i\\) だけ回す費用は \\(2v\\sin(\\Delta i/2)\\) で、速さに比例します。そこで、宇宙機が最も遅い場所、すなわち遷移軌道の遠地点で向きを変えます。そこではちょうど円軌道化の噴射も行います。1 回の噴射で両方の仕事をこなし、その費用は余弦定理で求まります。回転のうち数度を近地点の噴射に移しても、そこでは速さの変化に比べて小さいのでほとんど費用はかからず、遠地点の三角形が細くなります。ケープからの場合、総量は約 25 m/s 下がります。"
+        ],
+        "formula": "\\Delta v_{\\rm turn}=2v\\sin\\frac{\\Delta i}{2},\\qquad \\Delta v=\\sqrt{v_1^2+v_2^2-2v_1v_2\\cos\\Delta i},\\qquad \\sin\\beta=\\frac{\\cos i}{\\cos\\varphi},\\qquad v_{\\rm rot}=465.1\\cos\\varphi\\ \\mathrm{m/s}",
+        "example": [
+          "From a 300 km parking orbit to geostationary orbit, the apogee speed is \\(v_a=1.608\\) km/s and the target speed \\(v_{c2}=3.075\\) km/s. From Kourou (\\(5.2^\\circ\\)) the apogee burn is \\(\\sqrt{1.608^2+3.075^2-2(1.608)(3.075)\\cos5.2^\\circ}=1.481\\) km/s and the trip costs 3.906 km/s. From Cape Canaveral (\\(28.5^\\circ\\)) it is 1.830 km/s and 4.256 km/s; removing \\(2.2^\\circ\\) at perigee lowers this to 4.231 km/s. Making the whole \\(28.5^\\circ\\) turn in the parking orbit instead would cost \\(2(7.726)\\sin14.25^\\circ=3.803\\) km/s on its own. Kourou also gains 463 m/s from the Earth’s rotation against 409 m/s at the Cape, and a launch from the Cape to the \\(51.6^\\circ\\) orbit of the space station flies at azimuth \\(45.0^\\circ\\).",
+          "高度 300 km の待機軌道から静止軌道へ移るとき、遠地点速度は \\(v_a=1.608\\) km/s、目標の速さは \\(v_{c2}=3.075\\) km/s です。クールー（\\(5.2^\\circ\\)）からなら遠地点の噴射は \\(\\sqrt{1.608^2+3.075^2-2(1.608)(3.075)\\cos5.2^\\circ}=1.481\\) km/s で、全体で 3.906 km/s かかります。ケープカナベラル（\\(28.5^\\circ\\)）からなら 1.830 km/s と 4.256 km/s で、近地点で \\(2.2^\\circ\\) を取り除くと 4.231 km/s に下がります。代わりに \\(28.5^\\circ\\) の回転をすべて待機軌道で行うと、それだけで \\(2(7.726)\\sin14.25^\\circ=3.803\\) km/s かかります。クールーは地球の自転から 463 m/s を得ますが、ケープでは 409 m/s です。ケープから傾斜角 \\(51.6^\\circ\\) の宇宙ステーションの軌道へ打ち上げるときの方位角は \\(45.0^\\circ\\) です。"
+        ],
+        "caution": [
+          "Burns are impulsive and the parking orbit is circular at 300 km; real geostationary transfers often use higher perigees, supersynchronous apogees or several apogee burns. The rotation boost is the eastward ground speed only; the azimuth formula ignores the rotation’s small effect on the inclination actually reached. Sites: Cape Canaveral \\(28.5^\\circ\\) N, Kourou \\(5.2^\\circ\\) N, Tanegashima \\(30.4^\\circ\\) N, Baikonur \\(45.9^\\circ\\) N.",
+          "噴射はインパルス的とし、待機軌道は高度 300 km の円軌道とします。実際の静止トランスファーでは、近地点を高くしたり、遠地点を静止軌道より高くしたり、遠地点で何回かに分けて噴射したりすることがよくあります。自転による加速は地面の東向きの速さだけで、方位角の式は、実際に得られる傾斜角への自転のわずかな影響を無視しています。発射場：ケープカナベラル北緯 \\(28.5^\\circ\\)、クールー北緯 \\(5.2^\\circ\\)、種子島北緯 \\(30.4^\\circ\\)、バイコヌール北緯 \\(45.9^\\circ\\)。"
+        ],
+        "question": [
+          "Why not remove the inclination right after launch?",
+          "打ち上げ直後に傾きを取り除かないのはなぜですか？"
+        ],
+        "answer": [
+          "In low orbit the spacecraft moves at 7.7 km/s, and turning a velocity costs \\(2v\\sin(\\Delta i/2)\\). At the transfer apogee it moves at only 1.6 km/s, and the turn can share the circularisation burn, so the same change of plane costs a small fraction there.",
+          "低軌道では宇宙機は 7.7 km/s で動いており、速度の向きを回す費用は \\(2v\\sin(\\Delta i/2)\\) です。遷移軌道の遠地点では 1.6 km/s しかなく、回転を円軌道化の噴射と共有できるので、同じ面の変更がずっと少ない費用で済みます。"
+        ],
+        "params": [
+          [
+            "lat",
+            "Launch latitude \\(\\varphi\\) (°)",
+            "発射場の緯度 \\(\\varphi\\)（°）",
+            0,
+            60,
+            0.1,
+            28.5
+          ],
+          [
+            "inc",
+            "Parking-orbit inclination \\(i\\) (°)",
+            "待機軌道の傾斜角 \\(i\\)（°）",
+            0,
+            90,
+            0.1,
+            28.5
+          ],
+          [
+            "alpha",
+            "Turn at perigee \\(\\alpha\\) (°)",
+            "近地点での回転 \\(\\alpha\\)（°）",
+            0,
+            15,
+            0.1,
+            0
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 16.346 Astrodynamics (R. H. Battin); also H. D. Curtis, Orbital Mechanics for Engineering Students",
+        "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/"
+      },
+      {
+        "id": "gravity-assist",
+        "title": [
+          "3. Gravity assist: speed from a passing planet",
+          "3. スイングバイ：通り過ぎる惑星から速さをもらう"
+        ],
+        "body": [
+          "Seen from the planet, a flyby is an ordinary hyperbola: the spacecraft falls in, swings round periapsis and climbs out again with exactly the speed \\(v_\\infty\\) it arrived with, its direction turned through \\(\\delta\\). The closer the pass and the slower the approach, the smaller the eccentricity and the larger the turn. Seen from the Sun, the planet is moving at \\(V_p\\), and the spacecraft’s velocity is \\(\\mathbf V_p+\\mathbf v_\\infty\\) before and after. Turning \\(\\mathbf v_\\infty\\) changes the length of that sum, so the spacecraft leaves the encounter faster or slower than it came, and its orbital energy about the Sun changes by \\(\\mathbf V_p\\cdot\\Delta\\mathbf v_\\infty\\). Passing behind the planet speeds the spacecraft up; passing in front slows it down. The energy comes from the planet, whose orbit changes by an immeasurably small amount.",
+          "惑星から見ると、フライバイはありふれた双曲線です。宇宙機は落ち込み、近点のまわりを回り、到着したときとちょうど同じ速さ \\(v_\\infty\\) で、向きだけを \\(\\delta\\) 回して登っていきます。近くを通るほど、またゆっくり近づくほど、離心率は小さく、曲がる角は大きくなります。太陽から見ると惑星は \\(V_p\\) で動いており、宇宙機の速度は前も後も \\(\\mathbf V_p+\\mathbf v_\\infty\\) です。\\(\\mathbf v_\\infty\\) の向きを変えるとこの和の長さが変わるので、宇宙機は来たときより速く、または遅く遭遇を終え、太陽のまわりの軌道エネルギーは \\(\\mathbf V_p\\cdot\\Delta\\mathbf v_\\infty\\) だけ変わります。惑星の後ろを通ると速くなり、前を通ると遅くなります。エネルギーは惑星から来ており、惑星の軌道は測れないほどわずかに変わります。"
+        ],
+        "formula": "e=1+\\frac{r_pv_\\infty^2}{\\mu},\\qquad \\sin\\frac{\\delta}{2}=\\frac1e,\\qquad |\\mathbf v_\\infty^{\\rm out}|=|\\mathbf v_\\infty^{\\rm in}|,\\qquad \\mathbf v=\\mathbf V_p+\\mathbf v_\\infty,\\qquad \\Delta\\Bigl(\\tfrac12v^2\\Bigr)=\\mathbf V_p\\cdot\\bigl(\\mathbf v_\\infty^{\\rm out}-\\mathbf v_\\infty^{\\rm in}\\bigr),\\qquad |\\Delta\\mathbf v|=2v_\\infty\\sin\\frac{\\delta}{2}",
+        "example": [
+          "A spacecraft arriving at Jupiter on a Hohmann transfer from Earth moves at about 7.4 km/s, slower than Jupiter’s 13.07 km/s, so it meets the planet from ahead with \\(v_\\infty\\approx5.6\\) km/s. Passing at \\(r_p=4R_J\\) (\\(\\mu_J=1.26687\\times10^8\\ \\mathrm{km^3/s^2}\\), \\(R_J=71492\\) km), \\(e=1.0708\\) and \\(\\delta=138.1^\\circ\\). The velocity relative to Jupiter changes by \\(2(5.6)\\sin69.05^\\circ=10.46\\) km/s, and the heliocentric speed rises from \\(13.07-5.6=7.47\\) to 17.64 km/s: the specific energy grows by \\(127.7\\ \\mathrm{km^2/s^2}\\). Solar escape at Jupiter’s distance needs \\(\\sqrt2\\times13.07=18.48\\) km/s, so this spacecraft is still bound to the Sun, now on an orbit reaching far beyond Saturn.",
+          "地球からホーマン遷移で木星に到着する宇宙機の速さは約 7.4 km/s で、木星の 13.07 km/s より遅いので、前方から \\(v_\\infty\\approx5.6\\) km/s で木星に出会います。\\(r_p=4R_J\\)（\\(\\mu_J=1.26687\\times10^8\\ \\mathrm{km^3/s^2}\\)、\\(R_J=71492\\) km）を通ると、\\(e=1.0708\\)、\\(\\delta=138.1^\\circ\\) です。木星に対する速度は \\(2(5.6)\\sin69.05^\\circ=10.46\\) km/s 変わり、太陽中心の速さは \\(13.07-5.6=7.47\\) km/s から 17.64 km/s に上がります。比エネルギーは \\(127.7\\ \\mathrm{km^2/s^2}\\) 増えます。木星の距離で太陽系を脱出するには \\(\\sqrt2\\times13.07=18.48\\) km/s が必要なので、この宇宙機はまだ太陽に束縛されていますが、土星よりずっと遠くまで届く軌道に乗ります。"
+        ],
+        "caution": [
+          "Patched conics: inside Jupiter’s sphere of influence only Jupiter pulls, outside only the Sun, and the planet moves in a straight line at its mean orbital speed during the few days of the encounter. The flyby is drawn in Jupiter’s orbital plane. Jupiter’s radiation belts make passes inside about \\(4R_J\\) dangerous for real spacecraft.",
+          "円錐曲線の接続による近似です。木星の影響圏の中では木星だけが、外では太陽だけが引き、数日間の遭遇の間、惑星は平均公転速度で直線上を動くものとします。フライバイは木星の公転面の中で描いています。木星の放射線帯のため、実際の宇宙機にとって約 \\(4R_J\\) より内側を通るのは危険です。"
+        ],
+        "question": [
+          "Does a gravity assist break the conservation of energy?",
+          "スイングバイはエネルギー保存則を破るのですか？"
+        ],
+        "answer": [
+          "No. In the planet’s frame the spacecraft’s energy is unchanged. In the Sun’s frame the spacecraft gains exactly what the planet loses; the planet is so massive that its speed changes by far less than anything measurable.",
+          "いいえ。惑星の座標系では宇宙機のエネルギーは変わりません。太陽の座標系では、宇宙機は惑星が失った分だけちょうど得ます。惑星はとても重いので、その速さの変化は測定できるどんな量よりもずっと小さくなります。"
+        ],
+        "params": [
+          [
+            "vinf",
+            "Approach speed \\(v_\\infty\\) (km/s)",
+            "接近速度 \\(v_\\infty\\)（km/s）",
+            1,
+            15,
+            0.1,
+            5.6
+          ],
+          [
+            "phi",
+            "Approach direction (°, from \\(\\mathbf V_p\\))",
+            "接近の向き（°、\\(\\mathbf V_p\\) から）",
+            0,
+            359,
+            1,
+            180
+          ],
+          [
+            "rp",
+            "Periapsis \\(r_p\\) (Jupiter radii)",
+            "近点距離 \\(r_p\\)（木星半径）",
+            1.1,
+            30,
+            0.1,
+            4
+          ],
+          [
+            "side",
+            "Turn",
+            "曲がる向き",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Anticlockwise",
+                "反時計回り"
+              ],
+              [
+                "Clockwise",
+                "時計回り"
+              ]
+            ]
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 16.346 Astrodynamics (R. H. Battin); also H. D. Curtis, Orbital Mechanics for Engineering Students",
+        "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/"
+      }
+    ]
   }
 ]

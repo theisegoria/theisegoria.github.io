@@ -184,6 +184,9 @@
     'computational-complexity': ['optimization', 'number-theory'],
     'scattering-theory': ['fourier-analysis', 'nuclear-physics', 'particle-physics'],
     'suspension-bridges': ['continuum-mechanics', 'dynamical-systems'],
+    'tensor-calculus': ['general-relativity', 'differential-forms', 'continuum-mechanics'],
+    'geophysical-fluids': ['dynamical-systems', 'heat-transfer'],
+    'astrodynamics': ['dynamical-systems', 'general-relativity', 'hamiltonian-mechanics'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -300,6 +303,9 @@
     'computational-complexity': ['logic-computability', 'graph-theory'],   // Turing machines, decidability, and graphs
     'scattering-theory': ['classical-mechanics', 'quantum-mechanics'],   // Central-force orbits and the Schrodinger equation
     'suspension-bridges': ['structural-mechanics'],   // Cables in tension, statics of the saddle, and damped oscillation
+    'tensor-calculus': ['linear-algebra', 'differential-geometry'],   // Bases, matrices, and curved surfaces
+    'geophysical-fluids': ['fluid-dynamics', 'classical-mechanics'],   // Euler's equations and rotating frames
+    'astrodynamics': ['classical-mechanics'],   // Newtonian gravity and Kepler orbits
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [];
