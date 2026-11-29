@@ -251,7 +251,41 @@
     const q = (i, j) => G[j * NA + i];
     return (1 - t) * ((1 - s) * q(i0, j0) + s * q(i0 + 1, j0)) + t * ((1 - s) * q(i0, j0 + 1) + s * q(i0 + 1, j0 + 1));
   }
-  const XA = (a) => (a - 4.5) * 0.9, YN = (n) => (n - 30) * 0.075, ZH = 1.45;
+  const XA = (a) => (a - 4.5) * 0.9, YN = (n) => (n - 30) * 0.075, ZH = 1.45, Z0 = 0.03, ZF = 0.004;
+  /* The figure's surface passes through every grid estimate. Between them it is a monotone cubic (Fritsch and Carlson's
+     PCHIP), first along alpha in each row, then along n: smooth, and it never overshoots the data it joins. */
+  function pchipSlopes(xs, ys) {
+    const n = xs.length, d = new Array(n).fill(0); if (n < 2) return d;
+    const h = [], del = []; for (let i = 0; i < n - 1; i++) { h.push(xs[i + 1] - xs[i]); del.push((ys[i + 1] - ys[i]) / h[i]); }
+    if (n === 2) { d[0] = d[1] = del[0]; return d; }
+    for (let i = 1; i < n - 1; i++) { if (del[i - 1] * del[i] > 0) { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; d[i] = (w1 + w2) / (w1 / del[i - 1] + w2 / del[i]); } }
+    const end = (h0, h1, d0, d1) => { const q = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1); if (q * d0 <= 0) return 0; if (d0 * d1 <= 0 && Math.abs(q) > 3 * Math.abs(d0)) return 3 * d0; return q; };
+    d[0] = end(h[0], h[1], del[0], del[1]); d[n - 1] = end(h[n - 2], h[n - 3], del[n - 2], del[n - 3]);
+    return d;
+  }
+  function pchipEval(xs, ys, d, x) {
+    const n = xs.length; if (n === 1) return ys[0];
+    x = clamp(x, xs[0], xs[n - 1]);
+    let i = Math.min(n - 2, Math.max(0, Math.floor(((x - xs[0]) / (xs[n - 1] - xs[0])) * (n - 1)))); while (i > 0 && x < xs[i]) i--; while (i < n - 2 && x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, u = 1 - t;
+    return (1 + 2 * t) * u * u * ys[i] + t * u * u * h * d[i] + t * t * (3 - 2 * t) * ys[i + 1] - t * t * u * h * d[i + 1];
+  }
+  // the interpolant of a grid quantity over the first `rows` computed rows: (alpha, n) -> value
+  function gridField(G, rows, f = (x) => x) {
+    const R = []; for (let j = 0; j < rows; j++) { const ys = AS.map((_, i) => f(G[j * NA + i])); R.push({ ys, d: pchipSlopes(AS, ys) }); }
+    const ns = NS.slice(0, rows); let lastA = NaN, col = null, cd = null;
+    return (a, n) => {
+      if (a !== lastA) { lastA = a; col = R.map((r) => pchipEval(AS, r.ys, r.d, a)); cd = pchipSlopes(ns, col); }
+      return pchipEval(ns, col, cd, n);
+    };
+  }
+  // first alpha at which a row of the field falls through 1/2
+  function halfPoint(P, n) {
+    let prev = P(2, n);
+    for (let a = 2.02; a <= 7.0001; a += 0.02) { const q = P(a, n); if (prev >= 0.5 && q < 0.5) return a - 0.02 + (0.02 * (prev - 0.5)) / (prev - q); prev = q; }
+    return NaN;
+  }
+  const ZT = [[[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, '1']], [5, 10, 20, 50, 100, 200, 300].map((c) => [(Math.log10(c) - LO) / (HI - LO), String(c)])];
   D['sat-threshold'] = {
     three: true,
     render(ctx, v) {
@@ -261,24 +295,25 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        st.cap1 = L.h('p', 'lab-cap', st.c1); st.v3 = L.h('div', '', st.c1);
+        st.cap1 = L.h('p', 'lab-cap', st.c1); st.v3 = L.h('div', '', st.c1); st.bar = L.h('div', '', st.c1);
         st.cap2 = L.h('p', 'lab-cap', st.c2); st.g2 = L.h('div', '', st.c2);
         st.cap3 = L.h('p', 'lab-cap', st.c2); st.g3 = L.h('div', '', st.c2);
         st.leg = L.h('div', '', st.frame);
       }
       const a = v.a, n = v.n, ai = Math.round((a - 2) / 0.2), ni = Math.round((n - 10) / 5), hMode = v.h, m = Math.round(a * n);
       const ready = job.done >= NA * NN, pct = Math.round((100 * job.done) / (NA * NN));
-      const zOf = (aa, nn) => { const p = gridAt(GP, aa, nn), c = gridAt(GM, aa, nn); if (!Number.isFinite(p)) return 0; return hMode === 0 ? ZH * p : ZH * costN(c); };
-      L.setText(st.cap1, T(tx`Random 3-SAT formulas with \(n\) variables and \(m=\alpha n\) clauses, ${TRIALS} per point, each solved by a real DPLL search in your browser${ready ? '' : ` (${pct}% done)`}. Height: ${hMode === 0 ? 'the fraction that are satisfiable' : 'the median number of search nodes (log scale)'}; colour: the median search cost, from cool (cheap) to gold (expensive). The orange sheet is \(\alpha_c\approx4.267\). Drag the gold marker.`, tx`変数 \(n\) 個、節 \(m=\alpha n\) 個のランダム 3-SAT 論理式を各点 ${TRIALS} 個ずつ作り、ブラウザの中で本物の DPLL 探索で解いています${ready ? '' : `（${pct}% 完了）`}。高さは${hMode === 0 ? '充足可能な割合' : '探索ノード数の中央値（対数目盛）'}、色は探索コストの中央値で、寒色が安く金色が高くつくことを表します。オレンジの面は \(\alpha_c\approx4.267\) です。金色の印をドラッグしてください。`));
-      L.setText(st.cap2, T(tx`Fraction satisfiable against \(\alpha\) for every \(n\) (grey), with \(n=${n}\) in blue. The drop sharpens as \(n\) grows; at these small sizes the 50% point still sits above \(4.267\).`, tx`すべての \(n\) について、充足可能な割合を \(\alpha\) に対して描いています（灰色）。\(n=${n}\) を青で示します。\(n\) が大きくなるほど落ち込みは急になります。この程度の小さな大きさでは、50% の点はまだ \(4.267\) より上にあります。`));
+      L.setText(st.cap1, T(tx`Random 3-SAT formulas with \(n\) variables and \(m=\alpha n\) clauses, ${TRIALS} per grid point (the dots), each solved by a real DPLL search in your browser${ready ? '' : ` (${pct}% done)`}. Height: ${hMode === 0 ? 'the fraction that are satisfiable' : 'the median number of search nodes (log scale)'}; colour: the median search cost. The sheet joins the ${NA}\(\times\)${NN} estimates smoothly and passes through each one; the scatter is sampling noise. The teal line is where half the formulas are satisfiable: it drifts toward the orange sheet \(\alpha_c\approx4.267\) as \(n\) grows. Drag the gold marker.`, tx`変数 \(n\) 個、節 \(m=\alpha n\) 個のランダム 3-SAT 論理式を格子点（点）ごとに ${TRIALS} 個ずつ作り、ブラウザの中で本物の DPLL 探索で解いています${ready ? '' : `（${pct}% 完了）`}。高さは${hMode === 0 ? '充足可能な割合' : '探索ノード数の中央値（対数目盛）'}、色は探索コストの中央値です。曲面は ${NA}\(\times\)${NN} 個の推定値をなめらかにつなぎ、すべての点を通ります。でこぼこは標本のばらつきです。青緑の線は論理式の半分が充足可能になる位置で、\(n\) が大きくなるとオレンジの面 \(\alpha_c\approx4.267\) に近づいていきます。金色の印をドラッグしてください。`));
+      L.setText(st.cap2, T(tx`Fraction satisfiable against \(\alpha\) for every \(n\) (grey), with \(n=${n}\) in blue. The drop sharpens as \(n\) grows; the teal dots are the 50% points, from \(n=10\) on the right to \(n=50\), still above \(4.267\) at these small sizes.`, tx`すべての \(n\) について、充足可能な割合を \(\alpha\) に対して描いています（灰色）。\(n=${n}\) を青で示します。\(n\) が大きくなるほど落ち込みは急になります。青緑の点は 50% の点で、右端の \(n=10\) から \(n=50\) へと並び、この程度の小さな大きさではまだ \(4.267\) より上にあります。`));
       L.setText(st.cap3, T(tx`Median DPLL search nodes against \(\alpha\) (log scale). Easy on both sides, hardest near the threshold, and the peak grows quickly with \(n\).`, tx`DPLL の探索ノード数の中央値を \(\alpha\) に対して描いています（対数目盛）。両側では易しく、しきい値の近くで最も難しくなり、その山は \(n\) とともに急速に高くなります。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();
       const g = L.fig(st.g2, { x: [2, 7], y: [0, 1.04], aspect: 0.52, maxH: 230, xlabel: tx`\(\alpha=m/n\)`, ticksY: [[0, '0'], [0.5, '0.5'], [1, '1']] });
       g.vline(ALPHA_C, { c: 'c2', dash: '5 4', w: 1.5 });
       g.text(ALPHA_C, 0.9, tx`\(4.267\)`, { anchor: 'start', dx: 5, small: true, c: 'c2' });
       g.hline(0.5, { c: 'muted', dash: '2 4', w: 1 });
-      const h = L.fig(st.g3, { x: [2, 7], y: [LO, HI], aspect: 0.52, maxH: 230, xlabel: tx`\(\alpha=m/n\)`, ticksY: [[1, '10'], [2, '100']] });
+      const h = L.fig(st.g3, { x: [2, 7], y: [LO, HI], aspect: 0.52, maxH: 230, xlabel: tx`\(\alpha=m/n\)`, ticksY: [[Math.log10(5), '5'], [1, '10'], [Math.log10(30), '30'], [2, '100'], [HI, '300']] });
       h.vline(ALPHA_C, { c: 'c2', dash: '5 4', w: 1.5 });
+      const rows = Math.min(NN, Math.floor(job.done / NA));
+      const half = (j) => { for (let i = 1; i < NA; i++) { const p0 = GP[j * NA + i - 1], p1 = GP[j * NA + i]; if (p0 >= 0.5 && p1 < 0.5) return AS[i - 1] + (0.2 * (p0 - 0.5)) / (p0 - p1); } return NaN; };
       for (let j = 0; j < NN; j++) {
         if (!rowReady(j) || j === ni) continue;
         g.line(AS.map((x, i) => [x, GP[j * NA + i]]), { c: 'muted', w: 1.1, op: 0.55 });
@@ -288,11 +323,12 @@
       if (rowReady(ni)) {
         const ps = AS.map((x, i) => GP[ni * NA + i]), ms = AS.map((x, i) => GM[ni * NA + i]);
         g.line(AS.map((x, i) => [x, ps[i]]), { c: 'c1', w: 2.6 }); h.line(AS.map((x, i) => [x, Math.log10(ms[i])]), { c: 'c2', w: 2.6 });
-        g.dot(a, ps[ai], { c: 'hl', r: 5.5 }); h.dot(a, Math.log10(ms[ai]), { c: 'hl', r: 5.5 });
-        for (let i = 1; i < NA; i++) if (ps[i - 1] >= 0.5 && ps[i] < 0.5) { a50 = AS[i - 1] + (0.2 * (ps[i - 1] - 0.5)) / (ps[i - 1] - ps[i]); break; }
+        a50 = half(ni);
         peak = Math.max(...ms); peakA = AS[ms.indexOf(peak)];
       }
-      st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c1', label: T(tx`fraction satisfiable, \(n=${n}\)`, tx`充足可能な割合、\(n=${n}\)`) }, { c: 'c2', label: T(tx`median search nodes, \(n=${n}\)`, tx`探索ノード数の中央値、\(n=${n}\)`) }, { c: 'muted', label: T(tx`other \(n\) from 10 to 50`, tx`10 から 50 までの他の \(n\)`) }, { c: 'c2', dash: true, label: T(tx`\(\alpha_c\approx4.267\) (statistical physics)`, tx`\(\alpha_c\approx4.267\)（統計物理による値）`) }]);
+      for (let j = 0; j < rows; j++) { const x = half(j); if (Number.isFinite(x)) g.dot(x, 0.5, { c: 'c3', r: j === ni ? 4.4 : 3 }); }
+      if (rowReady(ni)) { g.dot(a, GP[ni * NA + ai], { c: 'hl', r: 5.5 }); h.dot(a, Math.log10(GM[ni * NA + ai]), { c: 'hl', r: 5.5 }); }
+      st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c1', label: T(tx`fraction satisfiable, \(n=${n}\)`, tx`充足可能な割合、\(n=${n}\)`) }, { c: 'c2', label: T(tx`median search nodes, \(n=${n}\)`, tx`探索ノード数の中央値、\(n=${n}\)`) }, { c: 'muted', label: T(tx`other \(n\) from 10 to 50`, tx`10 から 50 までの他の \(n\)`) }, { c: 'c3', label: T('half satisfiable (50% contour)', '半分が充足可能（50% の等高線）') }, { c: 'c2', dash: true, label: T(tx`\(\alpha_c\approx4.267\) (statistical physics)`, tx`\(\alpha_c\approx4.267\)（統計物理による値）`) }]);
       const one = dpll(n, random3SAT(n, m, cellSeed(n, ai, 0)));
       ctx.readout([
         { k: T('variables, clauses', '変数、節'), v: tx`\(n=${n},\ m=${m}\)` },
@@ -300,43 +336,154 @@
         { k: T(tx`50% point and hardest \(\alpha\) for \(n=${n}\)`, tx`\(n=${n}\) での 50% の点と最も難しい \(\alpha\)`), v: rowReady(ni) ? T(tx`\(${Number.isFinite(a50) ? fmt(a50, 3) : '-'}\), \(${fmt(peakA, 2)}\) (${peak} nodes)`, tx`\(${Number.isFinite(a50) ? fmt(a50, 3) : '-'}\)、\(${fmt(peakA, 2)}\)（${peak} ノード）`) : T('computing', '計算中') },
         { k: T('first formula here: verdict, nodes, vs brute force', 'ここでの最初の論理式：判定、ノード数、総当たりとの比較'), v: T(tx`${one.sat ? 'satisfiable' : 'unsatisfiable'}, ${one.nodes} nodes vs \(2^{${n}}=${sci(2 ** n)}\)`, tx`${one.sat ? '充足可能' : '充足不能'}、${one.nodes} ノード、総当たりは \(2^{${n}}=${sci(2 ** n)}\)`), tone: one.sat ? 'good' : 'warn' },
       ], T('Below the threshold a solution is easy to stumble on; far above it a contradiction is found quickly. The hard formulas sit at the threshold, where a formula is barely satisfiable or barely not. The value 4.267 comes from the cavity method of statistical physics; the proven bounds are only 3.52 and 4.49.', 'しきい値より下では解はすぐ見つかり、はるか上では矛盾がすぐ見つかります。難しい論理式は、ぎりぎり充足可能か、ぎりぎり充足不能かというしきい値の近くに集まります。4.267 という値は統計物理のキャビティ法によるもので、証明されている範囲は 3.52 から 4.49 までにすぎません。'));
-      const colourAt = (S, aa, nn) => { const c = gridAt(GM, aa, nn); return Number.isFinite(c) ? S.cmap.warm(costN(c)) : S.colour('muted'); };
+      const phone = (ctx.host.clientWidth || 900) < 560;
+      // cost colours: the kit's violet-orange-gold ramp; the dark theme's pastel tokens are deepened so the ramp keeps its contrast when lit
+      const ramp = (S, t) => { const c = S.cmap.warm(t); return S.dark ? c.multiplyScalar(0.74) : c; };
+      const X0 = XA(2), X1 = XA(7), Y0 = YN(10), Y1 = YN(50), ZTOP = Z0 + ZH;
+      // the colour key for the surface, in HTML under the canvas
+      const costBar = (S) => {
+        if (st.barFor === S) return; st.barFor = S; st.bar.replaceChildren();
+        const w = L.h('div', '', st.bar); w.style.cssText = 'display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 12px;margin:0 4px 12px;font-size:.8rem;color:var(--lab-muted)';
+        L.setText(L.h('span', '', w), T('surface colour: median search nodes (log scale)', '曲面の色：探索ノード数の中央値（対数目盛）'));
+        const box = L.h('div', '', w); box.style.cssText = 'position:relative;flex:1 1 190px;min-width:170px;max-width:300px;height:30px;margin:3px 8px 0';
+        const stops = L.seq(17, (i) => '#' + ramp(S, i / 16).getHexString());
+        const strip = L.h('div', '', box); strip.style.cssText = `height:11px;border-radius:3px;box-shadow:0 0 0 1px var(--lab-grid);background:linear-gradient(90deg,${stops.join(',')})`;
+        for (const c of [5, 10, 20, 50, 100, 300]) {
+          const f = (Math.log10(c) - LO) / (HI - LO), tk = L.h('span', '', box, String(c));
+          tk.style.cssText = `position:absolute;top:11px;left:${(100 * f).toFixed(2)}%;transform:translateX(-50%);padding-top:6px;font:11px var(--lab-mono,monospace);line-height:1`;
+          const mk = L.h('i', '', tk); mk.style.cssText = 'position:absolute;left:50%;top:0;width:1px;height:4px;background:var(--lab-muted)';
+        }
+      };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.78, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [1.6, -8.6, 5.6] : [1.4, -7.0, 4.3], target: [-0.2, 0.3, 0.4], fov: 32,
+        host: st.v3, aspect: 0.8, maxH: 540, camera: phone ? [2.45, -8.85, 6.1] : [2.3, -8.3, 5.5], target: [-0.1, 0.0, phone ? 0.6 : 0.36], fov: 32, keyDir: [0.22, -0.4, 1.3],
         label: T('3D surface of random 3-SAT over clause ratio and size. Drag to rotate; drag the gold marker.', '節の比と大きさの上に描いたランダム 3-SAT の曲面（3D）。ドラッグで回転、金色の印をドラッグできます。'),
         init(S) {
-          st.flat = false;
-          st.surf = S.surface(() => [0, 0, 0], { u: [2, 7], v: [10, 50], nu: 100, nv: 64, rough: 0.55, coat: 0.25, colour: () => S.cols.c1, wire: true, wireEvery: 4, wireEveryV: 8 });
-          st.sheet = S.surface((u, w) => [XA(ALPHA_C), u, w], { u: [YN(10) - 0.08, YN(50) + 0.08], v: [0, ZH * 1.08], nu: 2, nv: 2, c: 'c2', opacity: 0.22, rough: 0.3 }); st.sheet.castShadow = false;
-          st.rowTube = S.tube([[0, 0, 0], [0.01, 0, 0]], { r: 0.017, c: 'ink', n: 120, rough: 0.4 });
-          const fr = [], z0 = 0.002;
-          for (const aa of [2, 3, 4, 5, 6, 7]) fr.push([[XA(aa), YN(10), z0], [XA(aa), YN(50), z0]]);
-          for (const nn of [10, 30, 50]) fr.push([[XA(2), YN(nn), z0], [XA(7), YN(nn), z0]]);
-          fr.push([[XA(2), YN(50), 0], [XA(2), YN(50), ZH]], [[XA(2), YN(50), ZH], [XA(2.15), YN(50), ZH]], [[XA(2), YN(50), ZH / 2], [XA(2.1), YN(50), ZH / 2]]);
-          S.lines(fr, { c: 'muted', opacity: 0.5 });
-          for (const aa of [2, 3, 4, 5, 6, 7]) S.label(String(aa), [XA(aa), YN(10) - 0.2, 0], { small: true });
-          S.label(tx`\(\alpha=m/n\)`, [XA(4.5), YN(10) - 0.48, 0], { small: true });
-          for (const nn of [10, 30, 50]) S.label(String(nn), [XA(7) + 0.22, YN(nn), 0], { small: true });
-          S.label(tx`\(n\)`, [XA(7) + 0.22, YN(50) + 0.42, 0], { small: true });
-          st.zlab = S.label('', [XA(2) - 0.12, YN(50), ZH + 0.12], { small: true, align: 'end' });
-          S.label(tx`\(\alpha_c\approx4.267\)`, [XA(ALPHA_C), YN(50) + 0.1, ZH * 1.12], { small: true, c: 'c2' });
-          st.hdl = S.handle([0, 0, 0], { r: 0.075, c: 'hl', label: tx`\((\alpha,n)\)`, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => {
+          st.flat = false; S._floorZ = 0; st.mode = st.quad = st.fitK = st.dataKey = undefined;
+          const THREE = S.THREE, flat = (l) => { l.material.polygonOffset = false; return l; };   // lines in free air need no depth bias
+          st.surf = S.surface(() => [0, 0, 0], { u: [2, 7], v: [0, 1], nu: 150, nv: 96, rough: 0.86, coat: 0, colour: () => S.cols.c1 });
+          st.iso = S.lines([], { c: 'ink', opacity: S.dark ? 0.34 : 0.3, w: 1 });
+          st.cross = S.lines([], { c: 'ink', opacity: S.dark ? 0.16 : 0.13, w: 1 });
+          st.dots = S.points([[0, 0, 0]], { c: 'ink', r: phone ? 0.013 : 0.011, max: NA * NN, rough: 0.7, coat: 0 }); st.dots.castShadow = false;
+          st.rowTube = S.tube([[0, 0, 0], [0.01, 0, 0]], { r: 0.013, c: 'ink', n: 250, rough: 0.4 }); st.rowTube.castShadow = false;
+          // the 50% contour: on the surface, and dropped onto the floor beside the alpha_c line
+          st.half = S.tube([[0, 0, 0], [0.01, 0, 0]], { r: 0.017, c: 'c3', rough: 0.35 }); st.half.castShadow = false;
+          st.halfPts = S.points([[0, 0, 0]], { c: 'c3', r: 0.034, max: NN, rough: 0.35 }); st.halfPts.castShadow = false;
+          st.halfFloor = flat(S.lines([], { c: 'c3', opacity: 0.95, w: 2 }));
+          // the threshold: a sheet with a crisp outline, its trace on the floor and on the surface
+          const sheet = new THREE.Mesh(new THREE.PlaneGeometry(Y1 - Y0, ZTOP * 1.06), new THREE.MeshBasicMaterial({ color: S.colour('c2'), transparent: true, opacity: S.dark ? 0.2 : 0.16, depthWrite: false, side: THREE.DoubleSide }));
+          sheet.rotation.set(Math.PI / 2, Math.PI / 2, 0); sheet.position.set(XA(ALPHA_C), 0, ZTOP * 0.53); sheet.userData.noOcclude = true; sheet.raycast = () => {}; S.add(sheet);
+          const xc = XA(ALPHA_C);
+          flat(S.lines([[[xc, Y0, ZF], [xc, Y1, ZF]], [[xc, Y1, ZF], [xc, Y1, ZTOP * 1.06]], [[xc, Y1, ZTOP * 1.06], [xc, Y0, ZTOP * 1.06]], [[xc, Y0, ZTOP * 1.06], [xc, Y0, ZF]]], { c: 'c2', opacity: 0.95, w: 1.7 }));
+          st.cut = S.lines([], { c: 'c2', opacity: 0.95, w: 1.7 });
+          // floor grid and the four walls; only the two walls behind the surface are shown (see layout)
+          const fl = [], bd = [[[X0, Y0, ZF], [X1, Y0, ZF]], [[X1, Y0, ZF], [X1, Y1, ZF]], [[X1, Y1, ZF], [X0, Y1, ZF]], [[X0, Y1, ZF], [X0, Y0, ZF]]];
+          for (const aa of [3, 4, 5, 6]) fl.push([[XA(aa), Y0, ZF], [XA(aa), Y1, ZF]]);
+          for (const nn of [20, 30, 40]) fl.push([[X0, YN(nn), ZF], [X1, YN(nn), ZF]]);
+          const gridOp = S.dark ? 0.6 : 0.95;
+          flat(S.lines(fl, { c: 'grid', opacity: gridOp, w: 1.1 })); flat(S.lines(bd, { c: 'muted', opacity: 0.7, w: 1.2 }));
+          const fillMat = new THREE.MeshBasicMaterial({ color: S.colour('ink'), transparent: true, opacity: S.dark ? 0.05 : 0.03, depthWrite: false, side: THREE.DoubleSide });
+          const wall = (isX, at) => {
+            const grid = flat(S.lines([], { c: 'grid', opacity: gridOp, w: 1.1 })), edge = flat(S.lines([], { c: 'muted', opacity: 0.7, w: 1.2 }));
+            const fill = new THREE.Mesh(new THREE.PlaneGeometry(isX ? Y1 - Y0 : X1 - X0, ZH + Z0), fillMat); fill.userData.noOcclude = true; fill.raycast = () => {};
+            if (isX) { fill.rotation.set(Math.PI / 2, Math.PI / 2, 0); fill.position.set(at, 0, ZTOP / 2); } else { fill.rotation.set(Math.PI / 2, 0, 0); fill.position.set(0, at, ZTOP / 2); }
+            S.add(fill);
+            const pt = (s, z) => (isX ? [at, s, z] : [s, at, z]), s0 = isX ? Y0 : X0, s1 = isX ? Y1 : X1;
+            const w = { set(mode) {
+              const gs = []; for (const [t] of ZT[mode]) gs.push([pt(s0, Z0 + ZH * t), pt(s1, Z0 + ZH * t)]);
+              for (const q of (isX ? [20, 30, 40].map(YN) : [3, 4, 5, 6].map(XA))) gs.push([pt(q, 0), pt(q, ZTOP)]);
+              grid.update(gs); edge.update([[pt(s0, 0), pt(s0, ZTOP)], [pt(s1, 0), pt(s1, ZTOP)], [pt(s0, ZTOP), pt(s1, ZTOP)]]);
+            }, show(on) { grid.visible = edge.visible = fill.visible = on; } };
+            return w;
+          };
+          st.wallX = [wall(true, X0), wall(true, X1)]; st.wallY = [wall(false, Y0), wall(false, Y1)];
+          // tick labels; layout() moves them to the edges nearest the camera
+          const tick = (s, o = {}) => S.label(s, [0, 0, 0], { small: true, align: 'middle', dx: 0, dy: 7, c: 'muted', ...o });
+          st.tA = [2, 3, 4, 5, 6, 7].map((aa) => [aa, tick(String(aa))]); st.tAt = tick(tx`\(\alpha=m/n\)`, { c: 'ink' });
+          st.tN = [10, 20, 30, 40, 50].map((nn) => [nn, tick(String(nn))]); st.tNt = tick(tx`\(n\)`, { c: 'ink' });
+          st.tZ = L.seq(7, () => tick('')); st.tZt = tick('', { c: 'ink', dy: -4 });
+          st.lblC = S.label(tx`\(\alpha_c\approx4.267\)`, [xc, Y1, ZTOP * 1.06 + 0.05], { small: true, c: 'c2', align: 'middle', dx: 0 });
+          st.lblHi = S.label('', [0, 0, 0], { small: true, align: 'middle', dx: 0 }); st.lblLo = S.label('', [0, 0, 0], { small: true, align: 'middle', dx: 0 }); st.lblMid = S.label('', [0, 0, 0], { small: true, align: 'middle', dx: 0 });
+          st.lblWait = S.label(T('computing…', '計算中…'), [0, 0, 0], { small: true, align: 'middle', dx: 0, c: 'muted' });
+          // the marker, with a plumb line to the floor and leaders to the two scales
+          st.lead = flat(S.lines([], { c: 'hl', opacity: 0.95, w: 1.6 }));
+          st.hdl = S.handle([0, 0, 0], { r: 0.07, c: 'hl', plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => {
             const na = clamp(Math.round((q.x / 0.9 + 4.5) / 0.2) * 0.2, 2, 7), nn = clamp(Math.round((q.y / 0.075 + 30) / 5) * 5, 10, 50);
             st.ctx.set('a', Math.round(na * 10) / 10, true); st.ctx.set('n', nn);
             return [XA(na), YN(nn), st.hz ?? 0];
           } });
+          st.layout = (force) => {
+            const cam = S.camera.position, fx = cam.x >= 0 ? 0 : 1, fy = cam.y >= 0 ? 0 : 1, key = fx * 2 + fy;
+            if (!force && key === st.quad) return; st.quad = key;
+            st.wallX.forEach((w, k) => w.show(k === fx)); st.wallY.forEach((w, k) => w.show(k === fy));
+            const xF = fx ? X1 : X0, xN = fx ? X0 : X1, yN = fy ? Y0 : Y1, sx = fx ? -1 : 1, sy = fy ? -1 : 1, gap = phone ? 0.24 : 0.2;
+            for (const [aa, lb] of st.tA) lb.set([XA(aa), yN + sy * gap, 0]);
+            st.tAt.set([XA(4.5), yN + sy * (phone ? 0.62 : 0.5), 0]);
+            for (const [nn, lb] of st.tN) lb.set([xN + sx * gap, YN(nn), 0]);
+            st.tNt.set([xN + sx * (phone ? 0.6 : 0.5), YN(30), 0]);
+            const mode = st.mode ?? 0, zt = ZT[mode].filter((q, i) => !phone || i % 2 === 0);
+            st.tZ.forEach((lb, i) => { const q = zt[i]; lb.show(!!q); if (q) lb.set([xF - sx * gap * 0.8, yN + sy * gap * 0.3, Z0 + ZH * q[0]], q[1]); });
+            // the scale's title sits over the top of the vertical scale, growing into the picture
+            const left = sx * (S.camera.position.y < 0 ? 1 : -1) > 0; st.tZt.o.align = left ? 'start' : 'end'; st.tZt.o.dx = left ? -22 : 22;
+            st.tZt.set([xF, yN, ZTOP + 0.12], mode === 0 ? T('fraction satisfiable', '充足可能な割合') : T('median search nodes', '探索ノード数の中央値'));
+            st.leads();
+            S.invalidate();
+          };
+          st.leads = () => {
+            if (!st.leadAt) return;
+            const cam = S.camera.position, xN = cam.x >= 0 ? X1 : X0, yN = cam.y >= 0 ? Y1 : Y0, [hx, hy, zs] = st.leadAt;
+            st.lead.update([[[hx, hy, ZF], [hx, hy, zs]], [[hx, hy, ZF], [hx, yN, ZF]], [[hx, hy, ZF], [xN, hy, ZF]]]);
+          };
+          S.controls.addEventListener('change', () => st.layout());
         },
         update(S, vv) {
-          const zf = (aa, nn) => { const p = gridAt(GP, aa, nn), c = gridAt(GM, aa, nn); if (!Number.isFinite(p)) return 0; return vv.h === 0 ? ZH * p : ZH * costN(c); };
-          st.surf.update((aa, nn) => [XA(aa), YN(nn), zf(aa, nn)], (aa, nn) => colourAt(S, aa, nn));
-          st.rowTube.update(L.seq(101, (i) => { const aa = 2 + i * 0.05; return [XA(aa), YN(vv.n), zf(aa, vv.n) + 0.018]; }));
-          st.hz = zf(vv.a, vv.n) + 0.06;
-          st.hdl.setPlane([0, 0, 1], [0, 0, st.hz]); st.hdl.at([XA(vv.a), YN(vv.n), st.hz]);
-          st.zlab.set([XA(2) - 0.12, YN(50), ZH + 0.12], vv.h === 0 ? T('all satisfiable', 'すべて充足可能') : T('300 nodes', '300 ノード'));
+          costBar(S);
+          const mode = vv.h, k = Math.min(NN, Math.floor(job.done / NA));
+          if (st.mode !== mode) { st.mode = mode; st.wallX.forEach((w) => w.set(mode)); st.wallY.forEach((w) => w.set(mode)); st.layout(true); }
+          const has = k >= 1, P = has ? gridField(GP, k) : null, C = has ? gridField(GM, k, Math.log10) : null, nTop = has ? NS[k - 1] : 10;
+          const cN = (aa, nn) => clamp((C(aa, nn) - LO) / (HI - LO), 0, 1);
+          const zf = (aa, nn) => Z0 + ZH * (mode === 0 ? clamp(P(aa, nn), 0, 1) : cN(aa, nn));
+          const pt = (aa, nn, lift = 0) => [XA(aa), YN(nn), zf(aa, nn) + lift];
+          // the sheet and everything drawn on it change only with the data or the height mode, not with the marker
+          const fresh = st.dataKey !== k + ':' + mode; st.dataKey = k + ':' + mode;
+          if (fresh) {
+            st.surf.visible = k >= 2;
+            if (k >= 2) st.surf.update((aa, t) => pt(aa, 10 + t * (nTop - 10)), (aa, t) => ramp(S, cN(aa, 10 + t * (nTop - 10))));
+            // lines of constant n (each is a curve of the panels on the right) and of whole alpha, and the grid estimates
+            const iso = [], cross = [], dots = [];
+            for (let j = 0; j < k; j++) { for (let i = 0; i < 250; i++) iso.push([pt(2 + i * 0.02, NS[j], 0.007), pt(2 + (i + 1) * 0.02, NS[j], 0.007)]); for (let i = 0; i < NA; i++) dots.push([XA(AS[i]), YN(NS[j]), Z0 + ZH * (mode === 0 ? GP[j * NA + i] : costN(GM[j * NA + i])) + 0.004]); }
+            if (k >= 2) for (const aa of [3, 4, 5, 6]) for (let i = 0; i < 64; i++) { const n0 = 10 + ((nTop - 10) * i) / 64, n1 = 10 + ((nTop - 10) * (i + 1)) / 64; cross.push([pt(aa, n0, 0.007), pt(aa, n1, 0.007)]); }
+            st.iso.update(iso); st.cross.update(cross); st.dots.visible = has; if (has) st.dots.update(dots);
+            // the threshold's trace on the surface
+            const cut = []; if (k >= 2) for (let i = 0; i < 64; i++) { const n0 = 10 + ((nTop - 10) * i) / 64, n1 = 10 + ((nTop - 10) * (i + 1)) / 64; cut.push([pt(ALPHA_C, n0, 0.009), pt(ALPHA_C, n1, 0.009)]); }
+            st.cut.update(cut);
+            // the 50% contour
+            const hp = [], hf = [], hd = [];
+            if (has) {
+              const steps = Math.max(1, (k - 1) * 10);
+              for (let i = 0; i <= steps; i++) { const nn = k === 1 ? 10 : 10 + ((nTop - 10) * i) / steps, a5 = halfPoint(P, nn); if (Number.isFinite(a5)) { hp.push(pt(a5, nn, 0.014)); if (k > 1 && i % 10 === 0) hd.push(pt(a5, nn, 0.014)); } }
+              for (let i = 0; i + 1 < hp.length; i++) hf.push([[hp[i][0], hp[i][1], ZF], [hp[i + 1][0], hp[i + 1][1], ZF]]);
+              if (k === 1 && hp.length) hd.push(hp[0]);
+            }
+            st.half.visible = hp.length >= 2; if (hp.length >= 2) st.half.update(hp);
+            st.halfFloor.update(hf); st.halfPts.visible = hd.length > 0; if (hd.length) st.halfPts.update(hd);
+          }
+          // the selected row, the marker and its leaders
+          const rowOK = rowReady(Math.round((vv.n - 10) / 5));
+          st.rowTube.visible = rowOK; if (rowOK) st.rowTube.update(L.seq(251, (i) => pt(2 + i * 0.02, vv.n, 0.012)));
+          const hx = XA(vv.a), hy = YN(vv.n), zs = rowOK ? zf(vv.a, vv.n) : Z0;
+          st.hz = zs + 0.05; st.hdl.setPlane([0, 0, 1], [0, 0, st.hz]); st.hdl.at([hx, hy, st.hz]);
+          st.leadAt = [hx, hy, zs]; st.leads();
+          // words on the plateaus, and on the part of the floor still being computed
+          const done = k >= NN, lab = (lb, on, aa, nn, s) => { lb.show(on); if (on) lb.set(pt(aa, nn, 0.1), s); };
+          lab(st.lblHi, done && !phone, 3.0, 30, mode === 0 ? T('all satisfiable', 'すべて充足可能') : T('easy', '易しい'));
+          lab(st.lblLo, done && !phone, 6.35, mode === 0 ? 30 : 20, mode === 0 ? T('all unsatisfiable', 'すべて充足不能') : T('easy', '易しい'));
+          lab(st.lblMid, done && mode === 1, 4.7, 50, T('hardest', '最も難しい'));
+          st.lblWait.show(!done); if (!done) st.lblWait.set([0, (YN(nTop) + Y1) / 2, 0]);
+          if (st.fitK !== k) { st.fitK = k; S.fitStage?.(); }
           S.invalidate();
         },
         fallback() {
-          st.flat = true; st.v3.replaceChildren();
+          st.flat = true; st.v3.replaceChildren(); st.bar.replaceChildren();
           const f2 = L.fig(st.v3, { x: [2, 7], y: [10, 50], aspect: 0.7, maxH: 420, xlabel: tx`\(\alpha=m/n\)`, ylabel: tx`\(n\)` });
           f2.raster((x, y) => { const p = gridAt(GP, x, y); return Number.isFinite(p) ? (hMode === 0 ? p : costN(gridAt(GM, x, y))) : 0; }, { cmap: hMode === 0 ? 'seq' : 'warm', res: 4 });
           f2.vline(ALPHA_C, { c: 'c2', dash: '5 4', w: 1.8 });
@@ -344,7 +491,6 @@
         },
       });
       st.ctx = ctx;
-      void zOf;
     },
   };
 

@@ -25,6 +25,7 @@
    *    approximation) has A2* < 0 at every speed; a bluff H-section has A2* rising through zero with the reduced speed. */
   const RAT = { zd: 0.052, hc: 0.008, Ls: 0.3 };   // deck height, cable clearance at midspan and side span, as fractions of L
   const BW = 30, CY = 15;                          // deck width and cable-plane offset (m)
+  const AMP_V = 0.03, AMP_T = 25 * Math.PI / 180;   // drawn amplitude of a mode: heave as a fraction of the span, twist in radians
 
   // half-span solution of H y'' = wd + wc sqrt(1 + y'^2); returns y and slope at N + 1 points from midspan to tower
   function halfCable(L, H, wd, wc, N = 200) {
@@ -136,77 +137,192 @@
     E_SIG, lambda2, symRoot, family, shapeFn, modes, FL, mu, theodorsen, A2plate, A2H, A2, reducedSpeed, zetaAero, zetaNet, onset, theta, simulate };
   (window.LabModels = window.LabModels || {})['suspension-bridges'] = M;
 
-  /* ---------------- the 3D bridge ---------------- */
-  const SEC = [[-14, 0], [-7, 0.12], [0, 0.16], [7, 0.12], [14, 0], [15.4, -0.5], [16.1, -1.7], [14.6, -3.4], [9.5, -4.2], [-9.5, -4.2], [-14.6, -3.4], [-16.1, -1.7], [-15.4, -0.5]];
-  // build a bridge for span L (m) and sag ratio n; scene units are metres times k = 10 / L. cable(x) gives the cable height
-  // above its lowest point. The returned object deforms the main span with defl(x) -> [dz (m), twist (rad)].
-  function buildBridge(S, L, n, cable) {
-    const TH = S.THREE, g = geom(L, n), k = 10 / L, grp = new TH.Group(), geos = [], q = clamp(L / 1280, 0.35, 1.4);   // q scales the heavy parts with the cable force
-    const mt = {
-      conc: S.mat('#c9c5bc', { rough: 0.82, coat: 0.05 }), concD: S.mat('#a9a59c', { rough: 0.9, coat: 0 }), steel: S.mat('#9aa1a8', { metal: 0.85, rough: 0.34 }),
-      water: S.mat('#4a6e82', { rough: 0.7, coat: 0 }), land: S.mat('#80876c', { rough: 0.95, coat: 0 }), saddle: S.mat('#6f757b', { metal: 0.8, rough: 0.4 }),
+  /* ---------------- the 3D bridge ----------------
+   * A scale model on a plinth: a strait cut out of its banks, two steel towers on caissons, a truss-stiffened deck,
+   * gravity anchorages, and the cable and deck shapes taken from the model above. Scene units are metres times
+   * k = 10 / L, so the main span is always 10 units long. */
+  const HEX = { paint: '#b6472c', paintD: '#93381f', conc: '#c6c2b8', concD: '#a8a49a', asphalt: '#3d4044', mark: '#e9e6dc', yellow: '#d9b23c', plinth: '#5d5953' };
+  const RC = 0.017;                                // main cable radius in scene units (about four times life size at L = 1280 m)
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const heavy = (L) => clamp(L / 1280, 0.35, 1.4); // tower, pier and anchorage sections grow with the cable force
+  // instanced square bars between pairs of points (truss members, bracing)
+  function bars(TH, mat, max) {
+    const im = new TH.InstancedMesh(new TH.BoxGeometry(1, 1, 1), mat, Math.max(1, max));
+    const M4 = new TH.Matrix4(), Q = new TH.Quaternion(), A = new TH.Vector3(), B = new TH.Vector3(), Dv = new TH.Vector3(), Sc = new TH.Vector3(), Y = new TH.Vector3(0, 1, 0);
+    let i = 0;
+    im.begin = () => { i = 0; };
+    im.put = (a, b, w, h = w) => {
+      if (i >= max) return;
+      A.set(a[0], a[1], a[2]); B.set(b[0], b[1], b[2]); Dv.subVectors(B, A); const len = Dv.length(); if (len < 1e-9) return;
+      Q.setFromUnitVectors(Y, Dv.multiplyScalar(1 / len)); A.add(B).multiplyScalar(0.5); Sc.set(w, len, h); M4.compose(A, Q, Sc); im.setMatrixAt(i++, M4);
     };
-    const add = (m) => { m.castShadow = true; m.receiveShadow = true; grp.add(m); geos.push(m.geometry); return m; };
+    im.end = () => { im.count = i; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere?.(); };
+    im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true;
+    return im;
+  }
+  // the ground the bridge stands on: depends on the span only through the scale, so it is kept while the sag changes
+  function buildSite(S, L) {
+    const TH = S.THREE, g = geom(L, 0.1), k = 10 / L, q = heavy(L), X = L / 2 + g.Ls, zd = g.zd, fb = S.noise.fbm3;
+    const XB = X + 0.1 * L, YB = 0.17 * L, ZB = -0.04 * L, grp = new TH.Group(), geos = [], mats = [];
+    const shore = (y, sg) => L / 2 + 0.115 * L + 0.07 * L * (fb(y / (0.16 * L) + (sg > 0 ? 3.1 : 9.7), 1.3, 0.5, 3) - 0.5);
+    const mEnd = X + 58 * q - 14;
+    // height of the ground in metres (negative under water)
+    const hT = (x, y) => {
+      const sg = x < 0 ? -1 : 1, ax = Math.abs(x), ay = Math.abs(y), s = ax - shore(y, sg);
+      if (s < 0) return Math.max(-0.024 * L, s * 0.24);
+      let h = (zd - 3) * (1 - Math.exp(-s / (0.05 * L))) * (0.72 + 0.56 * fb(x / (0.075 * L) + 20, y / (0.075 * L), 2.2, 4));
+      h += 0.012 * L * (fb(x / (0.02 * L), y / (0.02 * L), 5.1, 3) - 0.5) * smooth(0, 0.04 * L, s);
+      if (ax < mEnd) h = Math.min(h, zd - 13 + 26 * smooth(17, 34, ay));        // the cutting under the side span and the anchorage
+      else { const wr = 1 - smooth(15, 38, ay); h = h * (1 - wr) + (zd - 1.3) * wr; }   // the approach road at grade
+      return h;
+    };
+    const C = (hx) => new TH.Color(hx), cRock = C('#8d877b'), cRockD = C('#6f6a61'), cScrub = C('#6f7752'), cGrass = C('#9a9565'), cSand = C('#b3aa90'), cShal = C('#4f8389'), cDeep = C('#1f4458'), tmp = new TH.Color();
+    const landCol = (x, y, h) => {
+      const d = 0.012 * L, sl = Math.hypot(hT(x + d, y) - h, hT(x, y + d) - h) / d, nz = fb(x / (0.03 * L) + 7, y / (0.03 * L), 0.7, 4);
+      tmp.copy(cScrub).lerp(cGrass, smooth(0.35, 0.7, nz));
+      tmp.lerp(nz > 0.5 ? cRock : cRockD, smooth(0.32, 0.75, sl + 0.25 * (nz - 0.5)));
+      tmp.lerp(cSand, 1 - smooth(0.4, 3.5, h));
+      return tmp;
+    };
+    const put = (m, cast) => { m.castShadow = !!cast; m.receiveShadow = true; grp.add(m); geos.push(m.geometry); mats.push(m.material); return m; };
+    put(S.surface((u, v) => [u * k, v * k, hT(u, v) * k], { u: [-XB, XB], v: [-YB, YB], nu: 236, nv: 56, add: false, rough: 0.94, coat: 0, colour: (u, v, p) => landCol(u, v, p[2] / k) }), true);
+    // calm water: one flat sheet, tinted by depth, a little glossy
+    put(S.surface((u, v) => [u * k, v * k, 0], { u: [-XB, XB], v: [-YB, YB], nu: 150, nv: 36, add: false, rough: 0.4, coat: 0.3, coatRough: 0.25, colour: (u, v) => tmp.copy(cShal).lerp(cDeep, smooth(0, 0.02 * L, -hT(u, v))) }), false);
+    // the cut faces of the plinth
+    const top = (x, y) => Math.max(0, hT(x, y)), wallM = { add: false, c: HEX.plinth, rough: 0.85, coat: 0.05, nv: 1 };
+    for (const sy of [-1, 1]) put(S.surface((u, v) => [u * k, sy * YB * k, (ZB + v * (top(u, sy * YB) - ZB)) * k], { ...wallM, u: [-XB, XB], nu: 236 }), true);
+    for (const sx of [-1, 1]) put(S.surface((u, v) => [sx * XB * k, u * k, (ZB + v * (top(sx * XB, u) - ZB)) * k], { ...wallM, u: [-YB, YB], nu: 56 }), true);
+    S.add(grp);
+    S._floorZ = ZB * k - 0.003;                    // the studio's shadow catcher lies directly under the plinth
+    return { hT, XB, YB, ZB, dispose() { S.scene.remove(grp); geos.forEach((x) => x.dispose()); mats.forEach((x) => x.dispose()); } };
+  }
+  // build a bridge for span L (m) and sag ratio n. cable(x) gives the cable height above its lowest point.
+  // The returned object deforms the main span with defl(x) -> [dz (m), twist (rad)].
+  function buildBridge(S, L, n, cable) {
+    const TH = S.THREE, g = geom(L, n), k = 10 / L, grp = new TH.Group(), geos = [], mats = [], q = heavy(L);
+    const X = L / 2 + g.Ls, zd = g.zd, zt = g.zt, XE = X + 0.1 * L - 1, P = (x, y, z) => [x * k, y * k, z * k];
+    const mk = (hex, o) => { const m = S.mat(hex, o); mats.push(m); return m; };
+    const mt = { paint: mk(HEX.paint, { rough: 0.5, coat: 0.25 }), paintD: mk(HEX.paintD, { rough: 0.55, coat: 0.2 }), conc: mk(HEX.conc, { rough: 0.86, coat: 0.03 }), concD: mk(HEX.concD, { rough: 0.9, coat: 0 }) };
+    const add = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; grp.add(m); if (m.geometry) geos.push(m.geometry); if (m.material && !mats.includes(m.material)) mats.push(m.material); return m; };
     const box = (sz, c, mat) => { const m = new TH.Mesh(new TH.BoxGeometry(sz[0] * k, sz[1] * k, sz[2] * k), mat); m.position.set(c[0] * k, c[1] * k, c[2] * k); return add(m); };
-    const X = L / 2 + g.Ls;
-    // water and the two shores
-    const w = box([2.3 * X, 0.62 * L, 2], [0, 0, -1], mt.water); w.castShadow = false;
-    for (const s of [-1, 1]) {
-      box([0.34 * L, 0.62 * L, g.zd - 5], [s * (X - 0.05 * L), 0, (g.zd - 5) / 2], mt.land);
-      box([60 * q, 70 * q, 34 * q], [s * (X + 12 * q), 0, g.zd - 8 + 17 * q], mt.conc);                       // anchorage block
-    }
-    // towers: two tapered legs, portal struts, a caisson and the saddles
-    const legs = [];
+    /* ---- towers: tapered steel legs on a concrete caisson, portal struts above the roadway, cross-bracing below it ---- */
+    const zb = 6, off = 3 + 2.4 * q, legTop = zt - 1.6 * q, dT = 7.6, zTrussBot = zd - 1.3 - dT;
+    const yLeg = (z) => CY + off * (1 - (z - zb) / (legTop - zb));
+    const brace = bars(TH, mt.paint, 64); brace.begin();
     for (const s of [-1, 1]) {
       const xt = s * L / 2;
-      box([26 * q, 46 + 6 * q, 12], [xt, 0, 2], mt.concD);
+      const pier = new TH.Mesh(new TH.CylinderGeometry(1, 1, 1, 48), mt.conc), hp = zb + 0.034 * L;
+      pier.rotation.x = PI / 2; pier.scale.set((8 * q + 5) * k, hp * k, (CY + off + 6 * q + 3) * k); pier.position.set(xt * k, 0, (zb - hp / 2) * k); add(pier);
+      const fender = new TH.Mesh(new TH.CylinderGeometry(1, 1, 1, 48), mt.concD);
+      fender.rotation.x = PI / 2; fender.scale.set((8 * q + 6.2) * k, 3.2 * k, (CY + off + 6 * q + 4.2) * k); fender.position.set(xt * k, 0, 1.2 * k); add(fender);
       for (const sy of [-1, 1]) {
-        const y0 = sy * (CY + 5), y1 = sy * CY;
-        const leg = S.sweep((u) => [xt * k, (y0 + (y1 - y0) * u) * k, (6 + (g.zt + 4 - 6) * u) * k], (u) => { const hx = ((9 - 3 * u) / 2) * q * k, hy = ((7 - 2 * u) / 2) * q * k; return [[hx, hy], [-hx, hy], [-hx, -hy], [hx, -hy]]; }, { n: 4, up: [1, 0, 0], add: false, flat: true, c: '#c9c5bc', rough: 0.82, coat: 0.05 });
-        add(leg); legs.push(leg);
-        box([12 * q, 8 * q, 5 * q], [xt, y1, g.zt + 3 + 2.5 * q], mt.saddle);
+        add(S.sweep((u) => P(xt, sy * (CY + off * (1 - u)), zb + (legTop - zb) * u), (u) => { const hx = ((10 - 4 * u) / 2) * q * k, hy = ((7 - 2.2 * u) / 2) * q * k; return [[hx, hy], [-hx, hy], [-hx, -hy], [hx, -hy]]; }, { n: 12, up: [1, 0, 0], add: false, flat: true, caps: true, c: HEX.paint, rough: 0.5, coat: 0.25 }));
+        box([11.5 * q, 8.4 * q, 1.6], [xt, sy * (CY + off), zb + 0.8], mt.paintD);                               // base plate
+        // saddle housing: a barrel roof over the casting that turns the cable
+        const cap = new TH.Mesh(new TH.CylinderGeometry(3.4 * q * k, 3.4 * q * k, 5 * q * k, 28, 1, false, -PI / 2, PI), mt.paintD); cap.position.set(xt * k, sy * CY * k, legTop * k); add(cap);
+        box([6.8 * q, 5 * q, 0.9 * q], [xt, sy * CY, legTop - 0.1 * q], mt.paintD);
       }
-      const yAt = (z) => CY + 5 * (1 - (z - 6) / (g.zt + 4 - 6));
-      for (const z of [g.zd - 7, g.zd + 0.45 * (g.zt - g.zd), g.zt - 6]) { const yy = yAt(z); box([5.5 * q, 2 * yy, (z === g.zd - 7 ? 6 : 5) * q], [xt, 0, z], mt.conc); }
-      // side-span piers
-      for (const fr of [1 / 3, 2 / 3]) { const xp = s * (L / 2 + fr * g.Ls); box([8 * q, 22, g.zd - 4], [xp, 0, (g.zd - 4) / 2], mt.concD); }
+      const strut = (z, d, w = 3.4) => box([w * q, 2 * yLeg(z), d * q], [xt, 0, z], mt.paint);
+      [[0.32, 5.2], [0.64, 4.8]].forEach(([f, d]) => strut(zd + f * (legTop - zd), d));
+      strut(legTop - 3.4 * q, 5.6, 3.8);
+      const zl = zTrussBot - 3.5 - 2.4 * q;
+      if (zl - zb > 12) {
+        strut(zl, 4.6);
+        const z0 = zb + 1.5, z1 = zl - 2.3 * q, w = 2.2 * q * k;
+        brace.put(P(xt, -yLeg(z0) + 2 * q, z0), P(xt, yLeg(z1) - 2 * q, z1), w); brace.put(P(xt, yLeg(z0) - 2 * q, z0), P(xt, -yLeg(z1) + 2 * q, z1), w);
+      } else strut(zb + 3.2 * q, 4.2);
+      /* ---- side span: two concrete bents, and the anchorage, a stepped concrete massif with the road over it ---- */
+      for (const fr of [1 / 3, 2 / 3]) {
+        const xp = s * (L / 2 + fr * g.Ls), h0 = -0.034 * L, h1 = zTrussBot - 2.6;
+        const wp = 3 + 2.4 * q;
+        for (const sy of [-1, 1]) box([wp, wp, h1 - h0], [xp, sy * 10.5, (h0 + h1) / 2], mt.conc);
+        box([wp + 1, 21 + wp + 4, 3], [xp, 0, h1 + 1.5], mt.conc);
+        if (h1 > 40) box([wp * 0.8, 21, 2.6], [xp, 0, h1 * 0.52], mt.conc);
+      }
+      const wA = 2 * (CY + 8), zA = zd - 1.0, x0 = X - 6, x1 = X + 58 * q, zg = -0.034 * L;
+      box([x1 - x0, wA, zA - zg], [s * (x0 + x1) / 2, 0, (zA + zg) / 2], mt.conc);
+      box([13 * q, wA + 6, zA - 8 * q - zg], [s * (x0 - 6.5 * q), 0, (zA - 8 * q + zg) / 2], mt.concD);
+      box([11 * q, wA + 12, zA - 17 * q - zg], [s * (x0 - 13 * q - 5.5 * q), 0, (zA - 17 * q + zg) / 2], mt.conc);
+      for (const sy of [-1, 1]) {
+        // splay chamber: the housing where one cable enters the massif, outside the parapet
+        const c0 = [s * (X - 9 * q), sy * 16.6, zd + 9 * q * g.tanB], c1 = [s * (X + 12 * q), sy * 16.6, zd - 12 * q * g.tanB];
+        const m = new TH.Mesh(new TH.BoxGeometry(1, 1, 1), mt.concD), a = new TH.Vector3(...P(...c0)), b = new TH.Vector3(...P(...c1)), d = b.clone().sub(a);
+        m.scale.set(4.2 * k, d.length(), 6 * q * k); m.quaternion.setFromUnitVectors(new TH.Vector3(0, 1, 0), d.clone().normalize()); m.position.copy(a.add(b).multiplyScalar(0.5)); add(m);
+      }
     }
+    brace.end(); add(brace);
     S.add(grp);
-    // deck: one swept box girder over the whole length, asphalt on top
-    const asphalt = new TH.Color('#4b4e52'), steelC = new TH.Color('#b9bec4');
+    /* ---- the deck: a roadway slab with parapets and lane lines on a Warren stiffening truss ---- */
+    const cA = new TH.Color(HEX.asphalt), cM = new TH.Color(HEX.mark), cY = new TH.Color(HEX.yellow), cP = new TH.Color(HEX.paint);
+    const WR = 14.1, crown = (y) => 0.16 * (1 - (y / WR) ** 2), SLAB = [], SCOL = [];
+    const sp = (y, z, c) => { SLAB.push([y, z]); SCOL.push(c); };
+    sp(-14.5, -0.9, cP); sp(-14.5, 1.15, cP); sp(-WR, 1.15, cP); sp(-WR, 0, cP); sp(-WR, 0, cA);
+    for (const [y0, c, hw] of [[-11.2, cM, 0.2], [-7.4, cM, 0.2], [-3.7, cM, 0.2], [0, cY, 0.32], [3.7, cM, 0.2], [7.4, cM, 0.2], [11.2, cM, 0.2]]) { sp(y0 - hw, crown(y0), cA); sp(y0 - hw, crown(y0), c); sp(y0 + hw, crown(y0), c); sp(y0 + hw, crown(y0), cA); }
+    sp(WR, 0, cA); sp(WR, 0, cP); sp(WR, 1.15, cP); sp(14.5, 1.15, cP); sp(14.5, -0.9, cP);
     let dfl = () => [0, 0];
-    const xOf = (u) => -X + 2 * X * u;
-    const deck = S.sweep((u) => { const x = xOf(u), d = Math.abs(x) < L / 2 ? dfl(x) : [0, 0]; return [x * k, 0, (g.zd + d[0]) * k]; },
-      (u) => { const x = xOf(u), th = Math.abs(x) < L / 2 ? dfl(x)[1] : 0, c = Math.cos(th), s = Math.sin(th); return SEC.map(([y, z]) => { const yy = y * c - z * s, zz = y * s + z * c; return [zz * k, -yy * k]; }); },
-      { n: 240, up: [0, 0, 1], add: false, colour: (u, j) => (j <= 4 ? asphalt : steelC), rough: 0.6, coat: 0.2 });
+    const dAt = (x) => (Math.abs(x) < L / 2 ? dfl(x) : [0, 0]);
+    // a point of the deck: x along the bridge, y across, zr above the roadway axis, carried by the heave and the twist
+    const deckPt = (x, y, zr) => { const d = dAt(x), c = Math.cos(d[1]), s = Math.sin(d[1]); return [x * k, (y * c - zr * s) * k, (zd + d[0] + y * s + zr * c) * k]; };
+    const xOf = (u) => -XE + 2 * XE * u;
+    const deck = S.sweep((u) => { const x = xOf(u); return [x * k, 0, (zd + dAt(x)[0]) * k]; },
+      (u) => { const th = dAt(xOf(u))[1], c = Math.cos(th), s = Math.sin(th); return SLAB.map(([y, z]) => [(y * s + z * c) * k, -(y * c - z * s) * k]); },
+      { n: 300, up: [0, 0, 1], add: false, flat: true, colour: (u, j) => SCOL[j], rough: 0.7, coat: 0.12 });
     add(deck);
-    // cables, backstays and hangers
-    const NC = 120, nh = Math.min(96, Math.max(16, Math.round(L / 20)));
-    const cablePts = (sy) => Array.from({ length: NC + 1 }, (_, i) => { const x = -L / 2 + (L * i) / NC, d = dfl(x); return [x * k, sy * CY * k, (g.zd + g.hc + cable(x) + d[0] + sy * CY * d[1]) * k]; });
-    const cab = [-1, 1].map((sy) => { const m = S.tube(cablePts(sy), { r: 0.022, radial: 10, add: false }); m.material = mt.steel; add(m); return m; });
-    for (const s of [-1, 1]) for (const sy of [-1, 1]) { const m = S.tube([[s * L / 2 * k, sy * CY * k, (g.zt + 3) * k], [s * X * k, sy * CY * k, (g.zd + 2) * k]], { r: 0.022, radial: 10, add: false }); m.material = mt.steel; add(m); }
-    // hangers: thin steel rods, one instanced mesh
-    const nH = (nh - 1) * 2, hg = new TH.InstancedMesh(new TH.CylinderGeometry(1, 1, 1, 6), mt.steel, nH);
-    hg.castShadow = false; grp.add(hg); geos.push(hg.geometry);
-    const Mx = new TH.Matrix4(), Qz = new TH.Quaternion().setFromUnitVectors(new TH.Vector3(0, 1, 0), new TH.Vector3(0, 0, 1)), Pv = new TH.Vector3(), Sv = new TH.Vector3();
-    const setHangers = () => {
-      let i = 0;
-      for (let j = 1; j < nh; j++) {
-        const x = -L / 2 + (L * j) / nh, d = dfl(x);
+    const nh = Math.min(96, Math.max(16, Math.round(L / 20))), pm = L / nh, ns = Math.max(2, Math.round(g.Ls / pm)), yT = 12.4, zc0 = -1.3, zc1 = -1.3 - dT;
+    const nodesMain = Array.from({ length: nh + 1 }, (_, j) => -L / 2 + j * pm);
+    const nodesSide = (s) => Array.from({ length: ns + 1 }, (_, j) => s * (L / 2 + (j * g.Ls) / ns)).sort((a, b) => a - b);
+    const wC = 0.95 * k, wV = 0.55 * k, wD = 0.62 * k, wF = 0.7 * k, wL = 0.42 * k;
+    const panels = (im, xs) => {
+      for (let i = 0; i < xs.length; i++) {
+        const x0 = xs[i], x1 = xs[i + 1], odd = i & 1;
+        im.put(deckPt(x0, -yT, zc0), deckPt(x0, yT, zc0), wF, wF * 1.4); im.put(deckPt(x0, -yT, zc1), deckPt(x0, yT, zc1), wV);
         for (const sy of [-1, 1]) {
-          const zc = g.zd + g.hc + cable(x) + d[0] + sy * CY * d[1], ze = g.zd + d[0] + sy * CY * d[1] - 0.3;
-          Pv.set(x * k, sy * CY * k, ((zc + ze) / 2) * k); Sv.set(0.0055, Math.max(1e-4, (zc - ze) * k), 0.0055);
-          Mx.compose(Pv, Qz, Sv); hg.setMatrixAt(i++, Mx);
+          im.put(deckPt(x0, sy * yT, zc0), deckPt(x0, sy * yT, zc1), wV);
+          im.put(deckPt(x0, sy * yT, zc0), deckPt(x0, sy * (CY + 0.4), zc0 + 0.25), wV);                         // outrigger to the hanger
+          if (x1 === undefined) continue;
+          im.put(deckPt(x0, sy * yT, zc0), deckPt(x1, sy * yT, zc0), wC); im.put(deckPt(x0, sy * yT, zc1), deckPt(x1, sy * yT, zc1), wC);
+          if (odd) im.put(deckPt(x0, sy * yT, zc0), deckPt(x1, sy * yT, zc1), wD); else im.put(deckPt(x0, sy * yT, zc1), deckPt(x1, sy * yT, zc0), wD);
+        }
+        if (x1 !== undefined) { if (odd) im.put(deckPt(x0, -yT, zc1), deckPt(x1, yT, zc1), wL); else im.put(deckPt(x0, yT, zc1), deckPt(x1, -yT, zc1), wL); }
+      }
+    };
+    const trussS = bars(TH, mt.paint, 2 * (ns + 1) * 13), trussM = bars(TH, mt.paint, (nh + 1) * 13);
+    trussS.begin(); panels(trussS, nodesSide(-1)); panels(trussS, nodesSide(1)); trussS.end(); add(trussS); add(trussM);
+    /* ---- cables, cable bands and hangers ---- */
+    const NC = 120, cz = (x, sy) => { const d = dAt(x); return zd + g.hc + cable(x) + d[0] + sy * CY * Math.sin(d[1]); };
+    const cablePt = (x, sy) => [x * k, sy * CY * k, cz(x, sy) * k];
+    const cablePts = (sy) => Array.from({ length: NC + 1 }, (_, i) => cablePt(-L / 2 + (L * i) / NC, sy));
+    const tubeO = { r: RC, radial: 10, add: false, c: HEX.paint, rough: 0.5, coat: 0.25 };
+    const cab = [-1, 1].map((sy) => add(S.tube(cablePts(sy), tubeO)));
+    for (const s of [-1, 1]) for (const sy of [-1, 1]) add(S.tube(Array.from({ length: 7 }, (_, i) => { const x = s * (L / 2 + (g.Ls * i) / 6); return P(x, sy * CY, zt - (zt - zd) * (i / 6)); }), tubeO));
+    const nB = (nh - 1) * 2, bands = new TH.InstancedMesh(new TH.CylinderGeometry(1, 1, 1, 12), mt.paintD, nB); bands.frustumCulled = false; add(bands);
+    const hang = S.fatLines(HEX.paint, 0.92, 1.05); grp.add(hang);
+    const Mx = new TH.Matrix4(), Qb = new TH.Quaternion(), Pv = new TH.Vector3(), Sv = new TH.Vector3(RC * 1.22, 0.013, RC * 1.22), Yv = new TH.Vector3(0, 1, 0), Dv = new TH.Vector3();
+    const setHangers = () => {
+      const flat = []; let i = 0;
+      for (let j = 1; j < nh; j++) {
+        const x = nodesMain[j];
+        for (const sy of [-1, 1]) {
+          const a = cablePt(x, sy), b = deckPt(x, sy * (CY + 0.4), zc0 + 0.25), e = 0.5;
+          flat.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+          Dv.set(2 * e * k, 0, (cz(x + e, sy) - cz(x - e, sy)) * k).normalize(); Qb.setFromUnitVectors(Yv, Dv); Pv.set(a[0], a[1], a[2]); Mx.compose(Pv, Qb, Sv); bands.setMatrixAt(i++, Mx);
         }
       }
-      hg.instanceMatrix.needsUpdate = true; hg.computeBoundingSphere?.();
+      hang.seg(flat); bands.instanceMatrix.needsUpdate = true; bands.computeBoundingSphere?.();
     };
-    hg.frustumCulled = false; setHangers();
+    const setTruss = () => { trussM.begin(); panels(trussM, nodesMain); trussM.end(); };
+    setTruss(); setHangers();
     return {
-      g, k, X,
-      deform(fn) { dfl = fn || (() => [0, 0]); deck.update(); cab[0].update(cablePts(-1)); cab[1].update(cablePts(1)); setHangers(); S.invalidate(); },
-      dispose() { S.scene.remove(grp); for (const q of geos) q.dispose(); },
+      g, k, X, q, deckPt, cablePt, nodesMain, hz: zt + 1.9 * q,
+      deform(fn) { dfl = fn || (() => [0, 0]); deck.update(); cab[0].update(cablePts(-1)); cab[1].update(cablePts(1)); setTruss(); setHangers(); S.invalidate(); },
+      dispose() { S.scene.remove(grp); hang.geometry.dispose(); hang.material.dispose(); geos.forEach((x) => x.dispose()); mats.forEach((x) => x.dispose()); },
     };
+  }
+  // leader lines from a part to its label, so that no label sits on the model
+  function callouts(S, names) {
+    const line = S.lines([], { c: 'ink', w: 1, opacity: 0.5 }), lab = {};
+    for (const [key, text, o] of names) lab[key] = S.label(text, [0, 0, 0], { small: true, ...o });
+    return { lab, set(list) { line.update(list.map(([, a, b]) => [a, b])); for (const [key, , b] of list) lab[key].set(b); } };
   }
   // the bridge in elevation (2D), metres
   function elevation(f, g, cable, o = {}) {
@@ -225,13 +341,20 @@
     if (st.frame && st.frame.isConnected) return st;
     ctx.host.replaceChildren();
     st.frame = L.h('div', '', ctx.host);
-    const row = L.h('div', 'lab-row is-wide', st.frame);
+    st.cap1 = L.h('p', 'lab-cap', st.frame); st.v3 = L.h('div', '', st.frame);
+    const row = L.h('div', 'lab-row', st.frame);
     st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-    st.cap1 = L.h('p', 'lab-cap', st.c1); st.v3 = L.h('div', '', st.c1);
-    st.cap2 = L.h('p', 'lab-cap', st.c2); st.g2 = L.h('div', '', st.c2);
+    st.cap2 = L.h('p', 'lab-cap', st.c1); st.g2 = L.h('div', '', st.c1);
     st.cap3 = L.h('p', 'lab-cap', st.c2); st.g3 = L.h('div', '', st.c2);
     st.leg = L.h('div', '', st.frame);
     return st;
+  }
+  const phone = (ctx) => (ctx.host.clientWidth || 900) < 560;
+  // the site (banks, water, plinth) is rebuilt only when the span changes; the bridge whenever its shape does
+  function ensureBridge(S, st, Lm, n, cable, key) {
+    if (st.skey !== Lm) { st.site?.dispose(); st.site = buildSite(S, Lm); st.skey = Lm; st.bkey = null; }
+    if (st.bkey !== key) { st.br?.dispose(); st.br = buildBridge(S, Lm, n, cable); st.bkey = key; S.fitStage?.(); return true; }
+    return false;
   }
   const MN = (kN) => kN / 1000;
   const deg1 = (x) => { const a = Math.round(x * 10) / 10; return (a < 0 ? '-' : '') + Math.abs(a).toFixed(1); };
@@ -244,7 +367,7 @@
       const Lsp = v.L, n = v.n, s = v.s, w = v.w, g = geom(Lsp, n);
       const c = cableShape(Lsp, g.f, s, w), cp = cableShape(Lsp, g.f, 0, w), cc = cableShape(Lsp, g.f, 1, w), sd = saddle(c, g);
       st.c = c; st.g = g;
-      L.setText(st.cap1, T(tx`A suspension bridge with real proportions: main span \(L=${fmt(Lsp, 0)}\) m, sag \(f=${fmt(g.f, 1)}\) m. The deck hangs from vertical hangers, the hangers from two main cables, and the cables pass over saddles on the towers to anchorages in the ground. Drag the gold saddle up or down: taller towers mean more sag and less tension. Cables and hangers are drawn several times too thick so that they can be seen.`, tx`実際の比率で描いた吊り橋です。中央径間 \(L=${fmt(Lsp, 0)}\) m、サグ \(f=${fmt(g.f, 1)}\) m です。床版は鉛直なハンガーに吊られ、ハンガーは 2 本の主ケーブルに吊られ、ケーブルは塔の上のサドルを通って地中のアンカレイジへ続きます。金色のサドルを上下にドラッグしてください。塔を高くするとサグが増え、張力が下がります。ケーブルとハンガーは見えるように実際の数倍の太さで描いています。`));
+      L.setText(st.cap1, T(tx`A suspension bridge with real proportions: main span \(L=${fmt(Lsp, 0)}\) m, sag \(f=${fmt(g.f, 1)}\) m. The deck hangs from vertical hangers, the hangers from two main cables, and the cables pass over saddles on the towers to anchorages in the ground. Drag the gold saddle up or down: taller towers mean more sag and less tension. The model is to scale, except that the main cables are drawn several times too thick and the hangers as fine lines of constant width, so that they can be seen.`, tx`実際の比率で描いた吊り橋です。中央径間 \(L=${fmt(Lsp, 0)}\) m、サグ \(f=${fmt(g.f, 1)}\) m です。床版は鉛直なハンガーに吊られ、ハンガーは 2 本の主ケーブルに吊られ、ケーブルは塔の上のサドルを通って地中のアンカレイジへ続きます。金色のサドルを上下にドラッグしてください。塔を高くするとサグが増え、張力が下がります。模型は実寸の比率ですが、見えるように、主ケーブルは実際の数倍の太さで、ハンガーは一定の幅の細い線で描いています。`));
       L.setText(st.cap2, T(tx`How far the cable departs from the parabola with the same span and sag, in metres (up is positive). A deck load alone gives the parabola exactly; the cable's own weight bends it toward the catenary. The gap is of order \(f\,n^2/3\), a tiny fraction of the sag.`, tx`同じ径間とサグをもつ放物線からケーブルがどれだけずれるかを m で示します（上が正）。床版の荷重だけなら放物線そのものになり、ケーブルの自重はそれをカテナリーの方へ曲げます。ずれは \(f\,n^2/3\) 程度で、サグのごく一部です。`));
       L.setText(st.cap3, T(tx`Equilibrium of one saddle: the main-span cable pulls with \(T_{\max}\), the backstay with \(T_b\), and the tower pushes up with \(V\). The horizontal pulls cancel because the saddle cannot carry a horizontal force, so the three arrows close.`, tx`サドル 1 個のつり合いです。中央径間のケーブルが \(T_{\max}\)、バックステイが \(T_b\) で引き、塔が \(V\) で押し上げます。サドルは水平力を受け持てないので水平の引きは打ち消し合い、三つの矢印は閉じます。`));
       // 2D: departure from the parabola
@@ -280,28 +403,39 @@
         { k: T(tx`cable length, and \(L(1+\tfrac83n^2-\tfrac{32}{5}n^4)\)`, tx`ケーブル長と \(L(1+\tfrac83n^2-\tfrac{32}{5}n^4)\)`), v: tx`\(${fmt(c.len, 1)},\ ${fmt(lenS, 1)}\ \mathrm{m}\)` },
         { k: T('largest gap, catenary to parabola', 'カテナリーと放物線の最大のずれ'), v: tx`\(${fmt(gap, 2)}\ \mathrm{m}=${fmt((100 * gap) / g.f, 2)}\%\ \text{of}\ f\)`, tone: 'good' },
       ], T('Halving the sag doubles H, so engineers settle on sag ratios near 1/9 to 1/11: deeper sag needs taller towers, shallower sag needs thicker cables and bigger anchorages.', 'サグを半分にすると H は 2 倍になります。そのため設計者はサグ比を 1/9 から 1/11 程度に落ち着かせます。サグを深くすれば塔が高くなり、浅くすればケーブルが太く、アンカレイジが大きくなります。'));
-      const cableAt = (x) => c.at(x);
+      const cableAt = (x) => c.at(x), ph = phone(ctx);
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.64 : 0.6, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [15.5, -20, 9] : [12, -15.5, 6.3], target: [0.7, 0, 0.35], fov: 30,
+        host: st.v3, aspect: ph ? 0.8 : 0.5, maxH: 520, camera: ph ? [15.6, -12.2, 5.6] : [12.4, -9.4, 3.9], target: ph ? [1.3, 0, 0.2] : [1.0, 0, 0.45], fov: ph ? 38 : 32, maxPolar: 1.5,
         label: T('3D suspension bridge. Drag the gold saddle to change the sag; drag elsewhere to rotate.', '3D の吊り橋。金色のサドルをドラッグするとサグが変わり、他の場所をドラッグすると回転します。'),
         init(S) {
-          st.flat = false; st.S = S; st.bkey = null;
-          st.hdl = S.handle([5, CY * 0.01, 1], { r: 0.13, plane: [[0, 1, 0], [0, 0, 0]], onDrag: (q) => {
-            const gg = st.g, k = 10 / gg.L, nn = clamp(Math.round(((q.z / k - 7 - gg.zd - gg.hc) / gg.L) * 500) / 500, 0.06, 0.16);
+          st.flat = false; st.S = S; st.bkey = null; st.skey = null; st.site = null; st.br = null;
+          const hOff = (Lm) => 2.3 * heavy(Lm) + 0.1 * Lm / 10;      // the handle rests on the saddle housing (m above the cable's tower point)
+          st.hOff = hOff;
+          st.hdl = S.handle([5, -CY * 0.01, 1], { r: 0.1, plane: [[0, 1, 0], [0, 0, 0]], onDrag: (q) => {
+            const gg = st.g, k = 10 / gg.L, nn = clamp(Math.round(((q.z / k - hOff(gg.L) - gg.zd - gg.hc) / gg.L) * 500) / 500, 0.06, 0.16);
             ctx.set('n', nn);
-            const g2 = geom(gg.L, nn); return [(gg.L / 2) * k, CY * k, (g2.zt + 7) * k];
+            const g2 = geom(gg.L, nn); return [(gg.L / 2) * k, -CY * k, (g2.zt + hOff(gg.L)) * k];
           } });
-          st.lab = { cable: S.label(T('main cable', '主ケーブル'), [0, 0, 0], { small: true }), tower: S.label(T('tower', '塔'), [0, 0, 0], { small: true }), anch: S.label(T('anchorage', 'アンカレイジ'), [0, 0, 0], { small: true, align: 'end' }), deck: S.label(T('deck', '床版'), [0, 0, 0], { small: true }) };
+          st.co = callouts(S, [['saddle', phone(ctx) ? T('saddle: drag', 'サドル：ドラッグ') : T('saddle: drag up or down', 'サドル：上下にドラッグ'), { c: 'hl', align: phone(ctx) ? 'start' : 'end' }], ['cable', T('main cable', '主ケーブル'), { align: 'middle' }], ['tower', T('tower', '塔'), { align: 'middle' }], ['hanger', T('hangers', 'ハンガー')], ['deck', T('deck', '床版')], ['back', T('backstay', 'バックステイ'), { align: 'middle' }], ['anch', T('anchorage', 'アンカレイジ'), { align: 'end' }]]);
         },
         update(S) {
-          const gg = st.g, k = 10 / gg.L, key = gg.L + '|' + gg.n + '|' + v.s;
-          if (st.bkey !== key) { st.br?.dispose(); st.br = buildBridge(S, gg.L, gg.n, cableAt); st.bkey = key; }
-          st.hdl.at([(gg.L / 2) * k, CY * k, (gg.zt + 7) * k]);
-          st.hdl.userData.handle.plane = [[0, 1, 0], [0, CY * k, 0]];
-          st.lab.cable.set([-0.27 * gg.L * k, -CY * k, (gg.zd + gg.hc + st.c.at(0.27 * gg.L)) * k]);
-          st.lab.tower.set([(-gg.L / 2) * k, -CY * k, (gg.zt + 8) * k]);
-          st.lab.anch.set([(gg.L / 2 + gg.Ls + 12) * k, 0, (gg.zd + 0.07 * gg.L + 30) * k]);
-          st.lab.deck.set([0.18 * gg.L * k, -CY * k, (gg.zd - 6) * k]);
+          const gg = st.g, Lm = gg.L, k = 10 / Lm, key = Lm + '|' + gg.n + '|' + v.s;
+          ensureBridge(S, st, Lm, gg.n, cableAt, key);
+          const B = st.br, P = (x, y, z) => [x * k, y * k, z * k], hz = gg.zt + st.hOff(Lm), X = B.X;
+          st.hdl.at(P(Lm / 2, -CY, hz));
+          st.hdl.userData.handle.plane = [[0, 1, 0], [0, -CY * k, 0]];
+          const xh = B.nodesMain[Math.round(0.71 * (B.nodesMain.length - 1))], hc = B.cablePt(xh, -1), hd = B.deckPt(xh, -CY, -1);
+          const xc = -0.16 * Lm, pc = B.cablePt(xc, -1);
+          if (ph) { st.co.lab.back.show(false); st.co.lab.hanger.show(false); }
+          st.co.set([
+            ['saddle', P(Lm / 2, -CY, hz + 0.115 / k), P(Lm / 2 + (ph ? 0.02 : -0.02) * Lm, -CY, hz + 0.05 * Lm)],
+            ['cable', pc, P(xc, -CY, gg.zd + gg.hc + st.c.at(xc) + 0.075 * Lm)],
+            ['tower', P(-Lm / 2, 0, gg.zt + 2), P(-Lm / 2, 0, gg.zt + 0.06 * Lm)],
+            ...(ph ? [] : [['hanger', [hc[0], hc[1], (hc[2] + hd[2]) / 2], P(xh + 0.07 * Lm, -0.15 * Lm, 3)]]),
+            ['deck', B.deckPt(0.02 * Lm, -14.5, 0), ph ? P(0.1 * Lm, -0.17 * Lm, -0.13 * Lm) : P(0.08 * Lm, -0.15 * Lm, 3)],
+            ...(ph ? [] : [['back', P(-(Lm / 2 + 0.5 * gg.Ls), -CY, (gg.zt + gg.zd) / 2), P(-(Lm / 2 + 0.5 * gg.Ls), -CY, (gg.zt + gg.zd) / 2 + 0.07 * Lm)]]),
+            ['anch', P(X + 20 * B.q, -(CY + 8), gg.zd - 6), P(X + 20 * B.q, -(CY + 8), gg.zd + 0.07 * Lm)],
+          ]);
           S.invalidate();
         },
         fallback() {
@@ -324,7 +458,7 @@
       const kind = Math.round(v.kind), idx = Math.round(v.mode) - 1, Lsp = v.L, n = v.n, gam = v.gam;
       const md = modes(Lsp, n, gam), fam = kind ? md.tors : md.vert, m = fam[idx], phi = shapeFn(m);
       st.mode = { kind, m, phi, L: Lsp, n };
-      L.setText(st.cap1, T(tx`The span vibrating in mode ${idx + 1} of the ${kind ? 'torsional' : 'vertical'} family at \(${fmt(m.f, 3)}\) Hz. ${kind ? 'In torsion the two cables move in opposite directions and the deck twists about its axis.' : 'In vertical modes both cables and the deck move together.'} Amplitude exaggerated, motion sped up to a period of about two seconds.`, tx`${kind ? 'ねじれ' : '鉛直'}の族のモード ${idx + 1} で、\(${fmt(m.f, 3)}\) Hz で振動する径間です。${kind ? 'ねじれでは 2 本のケーブルが逆向きに動き、床版が軸のまわりにねじれます。' : '鉛直モードでは 2 本のケーブルと床版が一緒に動きます。'}振幅は誇張し、周期が約 2 秒になるよう速めて表示しています。`));
+      L.setText(st.cap1, T(tx`The span vibrating in mode ${idx + 1} of the ${kind ? 'torsional' : 'vertical'} family at \(${fmt(m.f, 3)}\) Hz. ${kind ? 'In torsion the two cables move in opposite directions and the deck twists about its axis.' : 'In vertical modes both cables and the deck move together.'} The amplitude is exaggerated so that the shape can be seen: the peak ${kind ? tx`twist is drawn as \(25^\circ\)` : tx`heave is drawn as 3% of the span, \(${fmt(AMP_V * Lsp, 1)}\) m`}, and the motion is sped up to a period of about two seconds. The cables and hangers follow the computed mode shape with the deck, the grey lines show the span at rest, and the gold bars mark the nodes, the sections that stay still.`, tx`${kind ? 'ねじれ' : '鉛直'}の族のモード ${idx + 1} で、\(${fmt(m.f, 3)}\) Hz で振動する径間です。${kind ? 'ねじれでは 2 本のケーブルが逆向きに動き、床版が軸のまわりにねじれます。' : '鉛直モードでは 2 本のケーブルと床版が一緒に動きます。'}形が見えるように振幅を誇張しており、${kind ? tx`ねじれの最大値を \(25^\circ\)` : tx`上下動の最大値を径間の 3%（\(${fmt(AMP_V * Lsp, 1)}\) m）`}として描き、周期が約 2 秒になるよう速めています。ケーブルとハンガーは、計算したモードの形に従って床版と一緒に動きます。灰色の線は静止時の径間、金色の棒は動かない断面である節を示します。`));
       L.setText(st.cap2, T(tx`Natural frequencies of the first six modes of each family. Filled dots stretch the cable (symmetric), hollow ones do not (antisymmetric). Drag the gold point to choose a mode.`, tx`各族の最初の 6 個のモードの固有振動数です。塗りつぶした点はケーブルを伸ばすモード（対称）、白抜きの点は伸ばさないモード（逆対称）です。金色の点をドラッグしてモードを選んでください。`));
       L.setText(st.cap3, T(tx`The mode shape along the span (solid), against the taut-string sine with the same number of half-waves (dashed). A symmetric mode must keep the cable length almost fixed, so it lifts at the ends to pay for the dip in the middle.`, tx`径間に沿ったモードの形（実線）と、同じ半波の数をもつ張った弦の正弦波（破線）です。対称モードはケーブルの長さをほぼ一定に保たなければならないので、中央のくぼみの分を両側の持ち上がりで埋め合わせます。`));
       st.g2.replaceChildren(); st.g3.replaceChildren(); st.leg.replaceChildren();
@@ -346,22 +480,40 @@
         { k: T(tx`first antisymmetric vertical mode \(\sqrt{g/8f}\)`, tx`最初の逆対称鉛直モード \(\sqrt{g/8f}\)`), v: tx`\(${fmt(av.f, 3)}\ \mathrm{Hz}\)` },
         { k: T('first antisymmetric torsional mode', '最初の逆対称ねじれモード'), v: tx`\(${fmt(at.f, 3)}\ \mathrm{Hz}\)`, tone: 'key' },
       ], T('When the cable is stiff enough to stretch hardly at all (λ² above 4π²), the lowest mode of each family is antisymmetric, with a node at midspan. Tacoma Narrows failed in exactly this shape of torsion.', 'ケーブルがほとんど伸びないほど硬いとき（λ² が 4π² より大きいとき）、各族の最も低いモードは中央に節をもつ逆対称のモードです。タコマナローズ橋はまさにこの形のねじれで崩壊しました。'));
+      const ph = phone(ctx);
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.64 : 0.62, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [12, -15.5, 6.6] : [9, -11.6, 4.8], target: [0.4, 0, 0.4], fov: 30,
+        host: st.v3, aspect: ph ? 0.8 : 0.5, maxH: 520, camera: ph ? [11.4, -7.7, 3.8] : [8.6, -5.3, 2.5], target: ph ? [0.8, 0, 0.6] : [0.5, 0, 0.7], fov: ph ? 38 : 32, maxPolar: 1.5,
         label: T('3D suspension bridge vibrating in the selected mode. Drag to rotate.', '選んだモードで振動する 3D の吊り橋。ドラッグで回転できます。'),
         init(S) {
-          st.flat = false; st.S = S; st.bkey = null; st.t = 0;
+          st.flat = false; st.S = S; st.bkey = null; st.skey = null; st.site = null; st.br = null; st.t = 0;
+          st.ghost = S.lines([], { c: 'muted', w: 1.2, opacity: 0.75 });
+          st.nodeBars = S.lines([], { c: 'hl', w: 3.2, opacity: 1 });
+          st.co = callouts(S, [['node', T('node', '節'), { c: 'hl', align: 'middle' }], ['rest', T('at rest', '静止時'), { c: 'muted', align: 'middle' }]]);
           st.apply = (t) => {
-            const M2 = st.mode, Lm = M2.L, amp = Math.cos(TAU * t / 2), A = M2.kind ? 0.2 * amp : 0.022 * Lm * amp;
+            if (!st.br) return;
+            const M2 = st.mode, Lm = M2.L, amp = Math.cos(TAU * t / 2), A = M2.kind ? AMP_T * amp : AMP_V * Lm * amp;
             st.br.deform((x) => { const p = M2.phi(x / Lm + 0.5); return M2.kind ? [0, A * p] : [A * p, 0]; });
           };
           S.animate((dt) => { if (S.reduced()) { st.apply(0); return false; } st.t += Math.min(dt, 0.05); st.apply(st.t); return true; });
         },
         update(S) {
-          const key = st.mode.L + '|' + st.mode.n;
-          if (st.bkey !== key) { st.br?.dispose(); const Lm = st.mode.L, nn = st.mode.n; st.br = buildBridge(S, Lm, nn, (x) => (4 * nn * x * x) / Lm); st.bkey = key; }
-          st.apply(st.t);
-          if (S.reduced()) st.apply(0);
+          const Lm = st.mode.L, nn = st.mode.n, g = geom(Lm, nn), k = 10 / Lm, par = (x) => (4 * nn * x * x) / Lm, P = (x, y, z) => [x * k, y * k, z * k];
+          ensureBridge(S, st, Lm, nn, par, Lm + '|' + nn);
+          // the span at rest: deck edges and cables as faint lines
+          const segs = [];
+          for (const sy of [-1, 1]) {
+            segs.push([P(-Lm / 2, sy * 14.5, g.zd + 1.15), P(Lm / 2, sy * 14.5, g.zd + 1.15)]);
+            for (let i = 0; i < 48; i++) { const x0 = -Lm / 2 + (Lm * i) / 48, x1 = x0 + Lm / 48; segs.push([P(x0, sy * CY, g.zd + g.hc + par(x0)), P(x1, sy * CY, g.zd + g.hc + par(x1))]); }
+          }
+          st.ghost.update(segs);
+          // nodes: the sections where the mode shape is zero, which stay still
+          const zs = [], phi = st.mode.phi;
+          for (let i = 2; i < 398; i++) { let a = i / 400, b = (i + 1) / 400; if (phi(a) * phi(b) > 0) continue; for (let it = 0; it < 40; it++) { const m = 0.5 * (a + b); if (phi(a) * phi(m) <= 0) b = m; else a = m; } zs.push((0.5 * (a + b) - 0.5) * Lm); }
+          st.nodeBars.update(zs.map((x) => [P(x, -19, g.zd + 1.3), P(x, 19, g.zd + 1.3)]));
+          const xn = zs.length ? zs.reduce((b, x) => (x > b ? x : b), -Infinity) : null, xr = -0.3 * Lm;
+          st.co.lab.node.show(xn !== null);
+          st.co.set([['node', xn === null ? P(0, 0, 0) : P(xn, -19, g.zd + 1.3), xn === null ? P(0, 0, 0) : P(xn + 0.05 * Lm, -0.15 * Lm, 3)], ['rest', P(xr, -CY, g.zd + g.hc + par(xr)), P(xr, -CY, g.zd + g.hc + par(xr) + 0.07 * Lm)]].filter((q) => q[0] !== 'node' || xn !== null));
+          st.apply(S.reduced() ? 0 : st.t);
         },
         fallback() {
           st.flat = true; st.v3.replaceChildren();

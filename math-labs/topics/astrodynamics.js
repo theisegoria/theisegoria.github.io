@@ -137,29 +137,110 @@
     if (st.frame && st.frame.isConnected) return st;
     ctx.host.replaceChildren();
     st.frame = L.h('div', '', ctx.host);
-    const row = L.h('div', 'lab-row is-wide', st.frame);
+    st.cap1 = L.h('p', 'lab-cap', st.frame); st.v3 = L.h('div', '', st.frame);
+    const row = L.h('div', 'lab-row', st.frame);
     st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-    st.cap1 = L.h('p', 'lab-cap', st.c1); st.v3 = L.h('div', '', st.c1);
-    st.cap2 = L.h('p', 'lab-cap', st.c2); st.g2 = L.h('div', '', st.c2);
+    st.cap2 = L.h('p', 'lab-cap', st.c1); st.g2 = L.h('div', '', st.c1);
     st.cap3 = L.h('p', 'lab-cap', st.c2); st.g3 = L.h('div', '', st.c2);
     st.leg = L.h('div', '', st.frame);
     return st;
   }
   const narrow = (ctx) => (ctx.host.clientWidth || 900) < 560;
   const hrs = (s) => (s < 72 * 3600 ? T(`${fmt(s / 3600, 2)} h`, `${fmt(s / 3600, 2)} 時間`) : T(`${fmt(s / 86400, 2)} days`, `${fmt(s / 86400, 2)} 日`));
-  // a small spacecraft: gold-foiled bus, two solar wings and an apogee-engine bell (drawn far larger than to scale)
+  const OMEGA_E = TAU / 86164.1;                     // the Earth's sidereal rotation (rad/s)
+  /* ---- the scene in space: sunlight from one direction, a black sky with small sharp stars ---- */
+  // the direction to the Sun, at declination dec above the equatorial plane z = 0 (never more than 23.44 degrees)
+  const sunDir = (az, dec) => [Math.cos(dec * DEG) * Math.cos(az * DEG), Math.cos(dec * DEG) * Math.sin(az * DEG), Math.sin(dec * DEG)];
+  function space(S, sun) {
+    const TH = S.THREE, sv = new TH.Vector3(...sun).normalize();
+    S.wrap.classList.add('is-space'); S._space = true; if (S.studio?.floor) S.studio.floor.visible = false;
+    S.scene.background = new TH.Color(0x020306); S.scene.backgroundNode = null;
+    S.scene.environmentIntensity = 0.07;             // almost no fill light: the night side is dark, as it is in orbit
+    if (S.key) { const t = S.key.target ? S.key.target.position : new TH.Vector3(); S.key.position.copy(t).addScaledVector(sv, 40); }
+    // stars: tiny discs on a distant sphere, magnitudes from a steep power law, blackbody tints
+    const N = 1500, D = S.camera.far * 0.82, im = new TH.InstancedMesh(new TH.CircleGeometry(1, 6), new TH.MeshBasicMaterial({ color: 0xffffff, side: TH.DoubleSide }), N);
+    let seed = 20261; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const tints = ['#aabfff', '#cad7ff', '#f8f7ff', '#fff4ea', '#ffe1bd', '#ffd2a1'].map((h) => new TH.Color(h));
+    const M4 = new TH.Matrix4(), Q = new TH.Quaternion(), Pv = new TH.Vector3(), Sc = new TH.Vector3(), Z = new TH.Vector3(0, 0, 1), dir = new TH.Vector3(), col = new TH.Color();
+    for (let i = 0; i < N; i++) {
+      const z = 2 * rnd() - 1, a = TAU * rnd(), s = Math.sqrt(1 - z * z), b = Math.pow(rnd(), 5), ang = 0.00075 + 0.0012 * b;
+      dir.set(s * Math.cos(a), s * Math.sin(a), z); Pv.copy(dir).multiplyScalar(D); Q.setFromUnitVectors(Z, dir.negate()); Sc.setScalar(D * ang);
+      M4.compose(Pv, Q, Sc); im.setMatrixAt(i, M4);
+      im.setColorAt(i, col.copy(tints[Math.floor(rnd() * tints.length)]).multiplyScalar(0.3 + 0.7 * Math.sqrt(b)));
+    }
+    im.frustumCulled = false; im.castShadow = false; im.raycast = () => {}; im.userData.noOcclude = true; S.add(im);
+    return sv;
+  }
+  // the Earth lit by the Sun: a dark night side, and the blue rim of the atmosphere only where sunlight reaches it
+  function sunlitEarth(S, r, sun, lon) {
+    const e = S.earth([0, 0, 0], r, { tilt: 0, lon });
+    try {
+      const t = S.THREE.TSL, at = e.children[1].material, mu = t.normalView.dot(t.positionView.normalize().negate()).clamp(0, 1);
+      at.opacityNode = t.float(1).sub(mu).pow(2.6).mul(0.95).mul(t.smoothstep(-0.3, 0.35, t.normalWorld.dot(t.vec3(sun.x, sun.y, sun.z)))); at.needsUpdate = true;
+    } catch (err) { /* the kit's uniform rim stays */ }
+    return e;
+  }
+  // a token colour made light enough to read on black
+  const onBlack = (S, tok, t = 0.14) => S.colour(tok).clone().lerp(new S.THREE.Color(1, 1, 1), S.dark ? 0.08 : t);
+  // an unlit cone that shows the direction of motion along an orbit
+  function flowMark(S, col, size) {
+    const TH = S.THREE, m = new TH.Mesh(new TH.ConeGeometry(0.42, 1, 14), new TH.MeshBasicMaterial({ color: col })), Y = new TH.Vector3(0, 1, 0), d = new TH.Vector3();
+    m.scale.setScalar(size); m.castShadow = false; m.raycast = () => {}; S.add(m);
+    m.put = (p, v) => { m.visible = true; m.position.set(p[0], p[1], p[2] || 0); m.quaternion.setFromUnitVectors(Y, d.set(v[0], v[1], v[2] || 0).normalize()); return m; };
+    return m;
+  }
+  const selfLit = (m, k) => { m.emissive.copy(m.color); m.emissiveIntensity = k; return m; };
+  // an arrow in a data colour that keeps its colour on its shaded side
+  function litArrow(S, col, r) { const a = S.arrow([0, 0, 0], [0, 0.1, 0], { c: col, r, noShadow: true }); selfLit(a.children[0].material, 0.42); return a; }
+  const BUS_M = 2.5;                                  // the real size of a satellite bus, for the stated exaggeration (m)
+  /* a communications satellite: foil-wrapped bus, two solar wings along the orbit normal, an Earth-facing dish and the
+     apogee engine at the back. Its x axis is the thrust axis, z the orbit normal, y towards the Earth on a circular orbit.
+     size is the length of the bus in scene units (drawn hundreds of thousands of times larger than life). */
   function spacecraft(S, size) {
     const TH = S.THREE, g = new TH.Group();
-    const foil = S.mat('#c9a14a', { metal: 0.9, rough: 0.32 }), cell = S.mat('#1f3463', { metal: 0.35, rough: 0.28 }), frameM = S.mat('#b8bcc2', { metal: 0.85, rough: 0.3 });
-    const bus = new TH.Mesh(new TH.BoxGeometry(1, 1, 1), foil); g.add(bus);
+    const mli = selfLit(S.mat('#c9a14a', { metal: 0.3, rough: 0.42 }), 0.16), cell = selfLit(S.mat('#1d3270', { metal: 0, rough: 0.7, coat: 0 }), 0.35), white = selfLit(S.mat('#e9e8e3', { rough: 0.5 }), 0.14), steel = selfLit(S.mat('#7a7f86', { metal: 0.5, rough: 0.4 }), 0.14);
+    cell.specularIntensity = 0.12;                    // cells are dark from every side: no white glint off the wings
+    const put = (geo, mat, p, rot) => { const m = new TH.Mesh(geo, mat); m.position.set(...p); if (rot) m.rotation.set(...rot); m.castShadow = false; g.add(m); return m; };
+    put(new TH.BoxGeometry(1.1, 0.9, 0.9), mli, [0, 0, 0]);
+    put(new TH.BoxGeometry(0.5, 0.06, 0.5), white, [0.1, 0.48, 0]);                                               // antenna deck
     for (const sg of [-1, 1]) {
-      const arm = new TH.Mesh(new TH.CylinderGeometry(0.04, 0.04, 0.6, 8), frameM); arm.position.set(0, 0, sg * 0.8); arm.rotation.x = PI / 2; g.add(arm);
-      const wing = new TH.Mesh(new TH.BoxGeometry(0.9, 0.03, 2.2), cell); wing.position.set(0, 0, sg * 2.2); g.add(wing);
+      put(new TH.CylinderGeometry(0.035, 0.035, 0.45, 8), steel, [0, 0, sg * 0.67], [PI / 2, 0, 0]);               // yoke
+      for (let i = 0; i < 2; i++) {
+        put(new TH.BoxGeometry(1.0, 0.035, 1.0), cell, [0, 0, sg * (1.4 + 1.05 * i)]);
+        put(new TH.BoxGeometry(1.06, 0.02, 0.04), steel, [0, 0, sg * (0.885 + 1.05 * i)]);                         // hinge line
+      }
     }
-    const bell = new TH.Mesh(new TH.ConeGeometry(0.28, 0.5, 18, 1, true), frameM); bell.rotation.z = PI / 2; bell.position.set(-0.72, 0, 0); g.add(bell);
+    const prof = Array.from({ length: 9 }, (_, i) => { const r = (0.56 * i) / 8; return new TH.Vector2(r, 0.75 * r * r); });
+    put(new TH.CylinderGeometry(0.035, 0.035, 0.24, 8), steel, [0.1, 0.62, 0]);
+    put(new TH.LatheGeometry(prof, 28), white, [0.1, 0.72, 0]);                                                    // reflector, facing the Earth
+    put(new TH.CylinderGeometry(0.02, 0.02, 0.5, 6), steel, [0.3, -0.68, 0.25]); put(new TH.SphereGeometry(0.05, 10, 8), white, [0.3, -0.93, 0.25]);   // omni antenna
+    put(new TH.CylinderGeometry(0.11, 0.27, 0.42, 22, 1, true), steel, [-0.76, 0, 0], [0, 0, -PI / 2]);            // engine bell
+    const pm = (c, o) => new TH.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: TH.AdditiveBlending, side: TH.DoubleSide });
+    const plume = new TH.Group();
+    plume.add(new TH.Mesh(new TH.ConeGeometry(0.42, 2.3, 22, 1, true), pm('#9fc4ff', 0.38)), new TH.Mesh(new TH.ConeGeometry(0.2, 1.3, 18, 1, true), pm('#fff1d6', 0.8)));
+    plume.children[0].position.y = -1.15; plume.children[1].position.y = -0.65;
+    plume.rotation.z = -PI / 2; plume.position.x = -0.95; plume.visible = false; plume.traverse((o) => { o.raycast = () => {}; }); g.add(plume);
     g.scale.setScalar(size); S.add(g);
-    g.place = (p, vdir) => { g.position.set(p[0], p[1], p[2] || 0); g.rotation.set(0, 0, Math.atan2(vdir[1], vdir[0])); S.invalidate(); };
+    const Mb = new TH.Matrix4(), x = new TH.Vector3(), y = new TH.Vector3(), z = new TH.Vector3();
+    // p: position; v: direction of flight; nrm: orbit normal; firing: engine on; retro: thrusting against the motion
+    g.place = (p, v, nrm = [0, 0, 1], firing = false, retro = false) => {
+      x.set(v[0], v[1], v[2] || 0).normalize(); if (retro) x.negate(); z.set(nrm[0], nrm[1], nrm[2]).normalize(); y.crossVectors(z, x).normalize();
+      g.quaternion.setFromRotationMatrix(Mb.makeBasis(x, y, z)); g.position.set(p[0], p[1], p[2] || 0); plume.visible = !!firing; S.invalidate();
+    };
     return g;
+  }
+  // how many times larger than life a spacecraft of bus length `size` (scene units) is, as TeX
+  const blowUp = (size, k) => { const f = (size / k) * 1000 / BUS_M, e = Math.floor(Math.log10(f)), m = Math.round(f / 10 ** e); return m === 10 ? tx`10^{${e + 1}}` : tx`${m}\times10^{${e}}`; };
+  /* the display clock of a transfer: a short hold at the first burn, the coast, then a hold in the final orbit.
+     Returns the mission time tm (s; beyond tof the spacecraft is on its final orbit) and whether the engine fires. */
+  const HOLD0 = 0.7, HOLD1 = 1.7;
+  function clock(t, tof, dur, mids = []) {
+    const c = t % (HOLD0 + dur + HOLD1), rate = tof / dur;
+    if (c < HOLD0) return { tm: 0, fire: 0 };
+    const tm = (c - HOLD0) * rate;
+    if (tm >= tof) return { tm, fire: (tm - tof) / rate < 0.55 ? mids.length + 1 : -1 };
+    const j = mids.findIndex((q) => Math.abs(tm - q) < 0.022 * tof);
+    return { tm, fire: j >= 0 ? j + 1 : -1 };
   }
   // a label beside segment a-b, on the side away from the point `away`, at fraction u along it
   const tagSeg = (f, a, b, s, c, away, u = 0.5) => {
@@ -167,7 +248,6 @@
     let nx = -dy / l, ny = dx / l; if ((mx - away[0]) * nx + (my - away[1]) * ny < 0) { nx = -nx; ny = -ny; }
     f.text(mx, my, s, { anchor: Math.abs(nx) < 0.4 ? 'middle' : nx > 0 ? 'start' : 'end', dx: 9 * nx, dy: ny >= 0 ? -6 - 4 * ny : 10 - 8 * ny, small: true, c, layer: 'main' });
   };
-  const ARROW = 0.3, ARROW2 = 0.45;                   // scene units per km/s for velocity and burn arrows
 
   /* ================= 1. Hohmann and bi-elliptic transfers (3D) ================= */
   D['hohmann-transfer'] = {
@@ -177,7 +257,6 @@
       const r1 = RE + v.h1, r2 = Math.max(v.r2, r1 * 1.01), bi = Math.round(v.mode) === 1, kb = v.k, R = r2 / r1;
       const m = mission(r1, r2, bi, kb), h = m.h;
       st.m = m; st.r1 = r1; st.r2 = r2;
-      L.setText(st.cap1, T(tx`The Earth to scale with the initial circular orbit (\(r_1=${fmt(r1, 0)}\) km), the target orbit (\(r_2=${fmt(r2, 0)}\) km) and the ${bi ? 'two half-ellipses of the bi-elliptic transfer' : 'Hohmann transfer ellipse'}. Orange arrows are the burns, drawn to scale in km/s; the spacecraft moves at its true speed from Kepler's equation, with the trip shortened to a few seconds. Drag the gold point to change the target radius. The spacecraft is drawn far larger than life.`, tx`実寸の地球と、最初の円軌道（\(r_1=${fmt(r1, 0)}\) km）、目標の軌道（\(r_2=${fmt(r2, 0)}\) km）、${bi ? '二楕円遷移の 2 つの半楕円' : 'ホーマン遷移の楕円'}です。橙の矢印は噴射で、長さは km/s に比例します。宇宙機はケプラー方程式から求めた本当の速さで動き、所要時間を数秒に縮めて表示しています。金色の点をドラッグすると目標の半径が変わります。宇宙機は実際よりずっと大きく描いています。`));
       L.setText(st.cap2, T(tx`Total \(\Delta v\) in units of \(v_{c1}\) against \(R=r_2/r_1\) (log scale). The limit curve is the bi-elliptic transfer with \(r_b\to\infty\); it beats Hohmann beyond \(R=11.94\), and beyond \(R=15.58\) every bi-elliptic transfer does. Drag the gold point.`, tx`総 \(\Delta v\)（\(v_{c1}\) 単位）を \(R=r_2/r_1\)（対数目盛）に対して描いています。極限の曲線は \(r_b\to\infty\) の二楕円遷移で、\(R=11.94\) を超えるとホーマン遷移より安くなり、\(R=15.58\) を超えるとどの二楕円遷移も安くなります。金色の点をドラッグしてください。`));
       L.setText(st.cap3, T(tx`Speed against distance during the trip. Coasting follows vis-viva, \(v^2=\mu(2/r-1/a)\); each burn is a vertical jump, and the total \(\Delta v\) is the sum of the jumps. The dashed curve is the circular speed \(\sqrt{\mu/r}\).`, tx`移動中の速さを距離に対して描いています。慣性飛行は活力積分 \(v^2=\mu(2/r-1/a)\) に従い、噴射は縦の跳びです。総 \(\Delta v\) は跳びの長さの和です。破線は円軌道速度 \(\sqrt{\mu/r}\) です。`));
       st.g2.replaceChildren(); st.g3.replaceChildren(); st.leg.replaceChildren();
@@ -233,65 +312,90 @@
       items.push({ k: T(tx`propellant share at \(I_{sp}=320\) s, \(1-e^{-\Delta v/I_{sp}g_0}\)`, tx`\(I_{sp}=320\) s での推進剤の割合 \(1-e^{-\Delta v/I_{sp}g_0}\)`), v: tx`\(${fmt(100 * prop, 1)}\%\)` });
       ctx.readout(items, T(`R = ${fmt(R, 2)}. ${R < 11.94 ? 'Below 11.94 the Hohmann transfer is the cheapest two-impulse route.' : R < 15.58 ? 'Between 11.94 and 15.58 a bi-elliptic transfer wins only if it goes out far enough.' : 'Above 15.58 every bi-elliptic transfer beats Hohmann, but it takes far longer.'}`, `R = ${fmt(R, 2)}。${R < 11.94 ? '11.94 未満では、ホーマン遷移が 2 回噴射の経路の中で最も安くなります。' : R < 15.58 ? '11.94 から 15.58 の間では、二楕円遷移は十分遠くまで出たときだけ安くなります。' : '15.58 を超えると、どの二楕円遷移もホーマン遷移より安くなりますが、ずっと時間がかかります。'}`));
       // 3D
-      const ph = narrow(ctx);
+      const ph = narrow(ctx), SC = 0.08, SUN = sunDir(-128, 17);
+      L.setText(st.cap1, T(tx`The Earth to scale, lit by the Sun, with the initial circular orbit (\(r_1=${fmt(r1, 0)}\) km), the target orbit (\(r_2=${fmt(r2, 0)}\) km) and the ${bi ? 'two half-ellipses of the bi-elliptic transfer' : 'Hohmann transfer ellipse'}; the cones show the direction of motion. Orange arrows are the burns, all at one scale, so their lengths compare as the \(\Delta v\) do. The spacecraft moves at its true speed from Kepler's equation, with the trip shortened to a few seconds and the Earth turning at its true rate; its engine fires at each burn. Drag the gold point to change the target radius. The spacecraft is drawn about \(${blowUp(SC, 2.4 / m.extent)}\) times larger than life.`, tx`太陽に照らされた実寸の地球と、最初の円軌道（\(r_1=${fmt(r1, 0)}\) km）、目標の軌道（\(r_2=${fmt(r2, 0)}\) km）、${bi ? '二楕円遷移の 2 つの半楕円' : 'ホーマン遷移の楕円'}です。円錐は運動の向きを示します。橙の矢印は噴射で、すべて同じ縮尺なので、長さの比が \(\Delta v\) の比になります。宇宙機はケプラー方程式から求めた本当の速さで動き、所要時間を数秒に縮めて表示しています。地球も本当の速さで自転し、噴射のたびにエンジンが点火します。金色の点をドラッグすると目標の半径が変わります。宇宙機は実際の約 \(${blowUp(SC, 2.4 / m.extent)}\) 倍の大きさで描いています。`));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: ph ? 0.8 : 0.66, maxH: 540, camera: ph ? [3.2, -8.6, 5.6] : [2.7, -7.0, 4.3], target: [-0.2, 0, 0], fov: 30, minDistance: 1, maxDistance: 60,
+        host: st.v3, aspect: ph ? 0.8 : 0.5, maxH: 540, camera: ph ? [1.45, -7.9, 7.1] : [1.1, -5.9, 5.3], target: [-0.1, -0.22, 0], fov: 30, minDistance: 1, maxDistance: 60,
+        shadows: false, keyDir: SUN, keyIntensity: 3.4,
         label: T('3D orbit transfer around the Earth. Drag the gold point to change the target orbit; drag elsewhere to rotate.', '地球のまわりの 3D 軌道遷移。金色の点をドラッグすると目標の軌道が変わり、他の場所をドラッグすると回転します。'),
         init(S) {
           st.flat = false; st.S = S; st.t = 0; st.dragT = 0;
-          S.space();
-          st.earth = S.earth([0, 0, 0], 1, { tilt: 0 });
-          st.o1 = S.polyline([[0, 0, 0], [1, 0, 0]], { c: 'c1', w: 2.4, opacity: 1 });
-          st.o2 = S.polyline([[0, 0, 0], [1, 0, 0]], { c: 'c3', w: 2.4, opacity: 1 });
-          st.tr = S.lines([[[0, 0, 0], [1, 0, 0]]], { c: 'c4', w: 3.2, opacity: 1 });
-          st.trG = S.lines([[[0, 0, 0], [1, 0, 0]]], { c: 'c4', w: 1.3, opacity: 0.4 });
-          st.arr = [0, 1, 2].map(() => S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'c2', r: 0.022, glow: 0.3, noShadow: true }));
-          st.sc = spacecraft(S, 0.06);
-          st.lb = [0, 1, 2].map(() => S.label('', [0, 0, 0], { small: true, c: 'c2' }));
-          st.lT = S.label('', [0, 0, 0], { small: true, c: 'c3', align: 'end' });
-          st.lI = S.label('', [0, 0, 0], { small: true, c: 'c1' });
-          st.hdl = S.handle([2, -1, 0], { r: 0.08, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => {
+          const sun = space(S, SUN), TH = S.THREE;
+          st.lon0 = 2.2; st.earth = sunlitEarth(S, 1, sun, st.lon0);
+          const c1 = onBlack(S, 'c1', 0.34), c3 = onBlack(S, 'c3'), c4 = onBlack(S, 'c4', 0.2), c2 = onBlack(S, 'c2', 0.04);
+          st.o1u = S.polyline([[0, 0, 0], [1, 0, 0]], { c: '#000000', w: 6, opacity: 0.55 });
+          st.o1 = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c1, w: 2.8, opacity: 1 });
+          st.o2 = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c3, w: 2.6, opacity: 1 });
+          st.tr = S.lines([[[0, 0, 0], [1, 0, 0]]], { c: c4, w: 3.6, opacity: 1 });
+          st.trG = S.lines([[[0, 0, 0], [1, 0, 0]]], { c: c4, w: 1.4, opacity: 0.5 });
+          st.o1u.renderOrder = 1; st.o1.renderOrder = 2;
+          st.arr = [0, 1, 2].map(() => litArrow(S, c2, 0.02));
+          st.aps = [0, 1, 2].map(() => { const s = new TH.Mesh(new TH.SphereGeometry(0.035, 16, 12), new TH.MeshBasicMaterial({ color: 0xffffff })); S.add(s); return s; });
+          st.fm = { o1: flowMark(S, c1, 0.085), o2: [0, 1, 2].map(() => flowMark(S, c3, 0.13)), tr: [0, 1, 2, 3].map(() => flowMark(S, c4, 0.13)) };
+          st.sc = spacecraft(S, SC);
+          st.lb = [0, 1, 2].map(() => S.label('', [0, 0, 0], { small: true, c: c2 }));
+          st.lT = S.label('', [0, 0, 0], { small: true, c: c3, dx: 10, dy: 4 });
+          st.lI = S.label('', [0, 0, 0], { small: true, c: c1, align: 'middle', dy: 18 });
+          st.lH = S.label(T('drag', 'ドラッグ'), [0, 0, 0], { small: true, c: 'hl', dx: 14, dy: 16 });
+          st.lead = S.lines([], { c: '#ffffff', w: 1, opacity: 0.45 });
+          st.hdl = S.handle([2, -1, 0], { r: 0.075, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => {
             const kk = st.k, rr = clamp(Math.round(Math.hypot(q.x, q.y) / kk), Math.ceil(st.r1 * 1.01), 200000);
             st.dragT = performance.now(); clearTimeout(st.relax); st.relax = setTimeout(() => ctx.redraw(), 450);
             ctx.set('r2', Math.max(8000, rr));
             const a = Math.atan2(q.y, q.x); return [Math.cos(a) * rr * kk, Math.sin(a) * rr * kk, 0];
           } });
-          st.hAng = -1.15;
-          st.place = (tm) => {
-            const P = missionAt(st.m, tm), k = st.k, vn = Math.hypot(P.vx, P.vy);
-            st.sc.place([P.x * k, P.y * k, 0], [P.vx / vn, P.vy / vn]);
+          selfLit(st.hdl.material, 0.7);
+          st.hAng = -1.0;
+          // the spacecraft at mission time tm; after the last burn it stays on the target circle at the circular speed
+          st.place = (tm, fire = -1) => {
+            const mm = st.m, k = st.k, last = mm.burns[mm.burns.length - 1];
+            st.earth.spin.rotation.y = st.lon0 + OMEGA_E * tm;
+            if (tm > mm.tof) { const a = last.th + (tm - mm.tof) * Math.sqrt(MU / st.r2 ** 3); st.sc.place([st.r2 * k * Math.cos(a), st.r2 * k * Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0], [0, 0, 1], fire >= 0, fire >= 0 && mm.burns[fire].dv < 0); return; }
+            const P = missionAt(mm, tm), vn = Math.hypot(P.vx, P.vy);
+            st.sc.place([P.x * k, P.y * k, 0], [P.vx / vn, P.vy / vn, 0], [0, 0, 1], fire >= 0, fire >= 0 && mm.burns[fire].dv < 0);
           };
           S.animate((dt) => {
             if (S.reduced()) { st.place(st.tStatic); st.dot?.(st.tStatic); return false; }
             st.t += Math.min(dt, 0.05);
-            const dur = st.m.bi ? 9 : 6, cyc = dur + 1.6, u = Math.min(1, (st.t % cyc) / dur), tm = u * st.m.tof;
-            st.place(tm); st.dot?.(tm); return true;
+            const mm = st.m, c = clock(st.t, mm.tof, mm.bi ? 9 : 6, mm.bi ? [mm.legs[1].t0] : []);
+            st.place(c.tm, c.fire); st.dot?.(Math.min(c.tm, mm.tof)); return true;
           });
         },
         update(S) {
           const mm = st.m;
           if (!st.k || performance.now() - st.dragT > 400) st.k = 2.4 / mm.extent;
-          const k = st.k, circ = (r) => L.seq(181, (i) => [r * k * Math.cos((TAU * i) / 180), r * k * Math.sin((TAU * i) / 180), 0]);
+          const k = st.k, circ = (r) => L.seq(241, (i) => [r * k * Math.cos((TAU * i) / 240), r * k * Math.sin((TAU * i) / 240), 0]);
+          const onC = (r, a) => [r * k * Math.cos(a), r * k * Math.sin(a), 0], tan = (a) => [-Math.sin(a), Math.cos(a), 0];
           st.earth.scale.setScalar(RE * k);
-          st.o1.update(circ(st.r1)); st.o2.update(circ(st.r2));
+          st.o1.update(circ(st.r1)); st.o1u.update(circ(st.r1)); st.o2.update(circ(st.r2));
+          st.fm.o1.put(onC(st.r1, 3.7), tan(3.7)); st.fm.o1.scale.setScalar(clamp(st.r1 * k * 0.3, 0.03, 0.13));
+          [1.5, 2.6, 4.1].forEach((a, i) => st.fm.o2[i].put(onC(st.r2, a), tan(a)));
           const act = [], ghost = [];
+          st.fm.tr.forEach((q) => { q.visible = false; });
           mm.legs.forEach((lg, i) => {
             const nu0 = i === 0 ? 0 : PI, pr = lg.a * (1 - lg.e * lg.e), at = (nu) => { const r = pr / (1 + lg.e * Math.cos(nu)); return [r * k * Math.cos(nu), r * k * Math.sin(nu), 0]; };
-            const A = L.seq(121, (j) => at(nu0 + (PI * j) / 120)), G = L.seq(121, (j) => at(nu0 + PI + (PI * j) / 120));
-            for (let j = 0; j < 120; j++) { act.push([A[j], A[j + 1]]); ghost.push([G[j], G[j + 1]]); }
+            const A = L.seq(161, (j) => at(nu0 + (PI * j) / 160)), G = L.seq(161, (j) => at(nu0 + PI + (PI * j) / 160));
+            for (let j = 0; j < 160; j++) { act.push([A[j], A[j + 1]]); ghost.push([G[j], G[j + 1]]); }
+            [0.74, 0.92].forEach((f, j) => { const nu = nu0 + PI * (i === 0 ? f : 1 - f), p = at(nu), p2 = at(nu + 0.01); st.fm.tr[2 * i + j].put(p, [p2[0] - p[0], p2[1] - p[1], 0]); });
           });
           st.tr.update(act); st.trG.update(ghost);
+          const SCALE = 0.2, names = mm.bi ? [T('periapsis', '近点'), T(tx`apoapsis \(r_b\)`, tx`遠点 \(r_b\)`), T('braking', '減速')] : [T('periapsis', '近点'), T('apoapsis', '遠点')];
           st.arr.forEach((a, i) => {
             const b = mm.burns[i];
-            if (!b || Math.abs(b.dv) < 0.005) { a.visible = false; st.lb[i].show(false); return; }
-            a.visible = true;
-            const px = b.r * k * Math.cos(b.th), py = b.r * k * Math.sin(b.th), dir = Math.cos(b.th) > 0 ? 1 : -1, len = Math.max(0.04, Math.abs(b.dv) * ARROW), sgn = Math.sign(b.dv);
-            a.set([px, py, 0], [0, dir * sgn * len, 0]);
-            st.lb[i].show(true).set([px, py + dir * sgn * len, 0.05], tx`\(\Delta v_{${i + 1}}\)`);
+            if (!b || Math.abs(b.dv) < 0.005) { a.visible = false; st.lb[i].show(false); st.aps[i].visible = false; return; }
+            a.visible = true; st.aps[i].visible = true;
+            const cx = Math.cos(b.th), px = b.r * k * cx, dir = cx > 0 ? 1 : -1, len = Math.max(0.05, Math.abs(b.dv) * SCALE), sgn = Math.sign(b.dv);
+            a.set([px, 0, 0], [0, dir * sgn * len, 0]); st.aps[i].position.set(px, 0, 0);
+            const txt = ph ? tx`\(\Delta v_{${i + 1}}=${fmt(Math.abs(b.dv), 2)}\)` : T(tx`${names[i]}: \(\Delta v_{${i + 1}}=${fmt(Math.abs(b.dv), 2)}\) km/s`, tx`${names[i]}：\(\Delta v_{${i + 1}}=${fmt(Math.abs(b.dv), 2)}\) km/s`);
+            const crowd = mm.bi && i === 0 && Math.abs(mm.burns[2].r - b.r) * k < 1.1;       // two burns close together on the same side
+            st.lb[i].o.align = cx > 0 ? 'start' : 'end'; st.lb[i].o.dx = cx > 0 ? 12 : -12; st.lb[i].o.dy = crowd ? 40 : 9;
+            st.lb[i].show(true).set([px + cx * 0.05, 0, 0], txt);
           });
-          st.hdl.at([st.r2 * k * Math.cos(st.hAng), st.r2 * k * Math.sin(st.hAng), 0]);
-          st.lT.set([st.r2 * k * Math.cos(-2.3), st.r2 * k * Math.sin(-2.3), 0.04], T(tx`target \(r_2\)`, tx`目標 \(r_2\)`));
-          st.lI.set([st.r1 * k * 1.02 * Math.cos(-0.5), st.r1 * k * 1.02 * Math.sin(-0.5), 0.02], tx`\(r_1\)`);
+          const hp = onC(st.r2, st.hAng);
+          st.hdl.at(hp); st.lH.set(hp);
+          st.lT.set(onC(st.r2, ph ? 1.2 : 0.72), T(tx`target orbit \(r_2\)`, tx`目標の軌道 \(r_2\)`));
+          const a1 = -2.0, q1 = onC(st.r1, a1), q2 = [q1[0] + 0.5 * Math.cos(a1), q1[1] + 0.5 * Math.sin(a1), 0];
+          st.lead.update([[q1, q2]]); st.lI.set(q2, T(tx`initial orbit \(r_1\)`, tx`最初の軌道 \(r_1\)`));
           st.place(S.reduced() ? st.tStatic : 0.0);
           S.invalidate();
         },
@@ -320,7 +424,6 @@
       const r1 = RE + 300, r2 = RGEO, g = gto(r1, r2, i, al), g0 = gto(r1, r2, i, 0), aBest = bestSplit(r1, r2, i), gB = gto(r1, r2, i, aBest);
       const beta = azimuth(i, phi), boost = rotBoost(phi, beta);
       st.pc = { phi, i, al, r1, r2, g, beta };
-      L.setText(st.cap1, T(tx`A launch from latitude \(\varphi=${fmt(v.lat, 1)}^\circ\) puts the parking orbit (blue) at inclination \(i=${fmt(iDeg, 1)}^\circ\). The transfer ellipse (violet) is tilted by \(${fmt(iDeg - aDeg, 1)}^\circ\) after the perigee burn and meets the equatorial geostationary orbit (teal) at its apogee, on the line of nodes. There the burn (orange) turns and speeds up the velocity at once. Drag the gold launch site over the globe; Earth and orbits to scale, arrows in km/s.`, tx`緯度 \(\varphi=${fmt(v.lat, 1)}^\circ\) から打ち上げると、待機軌道（青）の傾斜角は \(i=${fmt(iDeg, 1)}^\circ\) になります。遷移楕円（紫）は近地点での噴射の後 \(${fmt(iDeg - aDeg, 1)}^\circ\) 傾いており、遠地点で、交点線の上で赤道上の静止軌道（青緑）に出会います。そこで噴射（橙）が速度の向きと大きさを一度に変えます。金色の発射場を地球の上でドラッグしてください。地球と軌道は実寸で、矢印は km/s に比例します。`));
       L.setText(st.cap2, T(tx`Total \(\Delta v\) of the two burns against \(\alpha\), the part of the plane change done at perigee. A small share at perigee lowers the total, because the apogee burn's triangle gets thinner. Drag the gold point.`, tx`2 回の噴射の総 \(\Delta v\) を、近地点で行う面変更の量 \(\alpha\) に対して描いています。近地点で少しだけ面を変えると、遠地点での噴射の三角形が細くなり、総量が下がります。金色の点をドラッグしてください。`));
       L.setText(st.cap3, T(tx`The apogee burn as a vector triangle: the transfer orbit's apogee speed \(v_a\), the geostationary speed \(v_{c2}\), and the burn \(\Delta v_a\) that joins their tips, with the angle \(i-\alpha\) between them.`, tx`遠地点の噴射をベクトルの三角形で示します。遷移軌道の遠地点速度 \(v_a\)、静止軌道速度 \(v_{c2}\)、その先端を結ぶ噴射 \(\Delta v_a\) で、その間の角は \(i-\alpha\) です。`));
       st.g2.replaceChildren(); st.g3.replaceChildren(); st.leg.replaceChildren();
@@ -353,55 +456,97 @@
         { k: T(tx`all at apogee; best split (\(\alpha=${fmt(aBest / DEG, 1)}^\circ\))`, tx`すべて遠地点で、最良の配分（\(\alpha=${fmt(aBest / DEG, 1)}^\circ\)）`), v: tx`\(${fmt(g0.total, 3)},\ ${fmt(gB.total, 3)}\ \mathrm{km/s}\)`, tone: 'good' },
         { k: T(tx`the same plane change alone in LEO, \(2v_{c1}\sin(i/2)\)`, tx`同じ面変更を低軌道だけで行うと \(2v_{c1}\sin(i/2)\)`), v: tx`\(${fmt(planeChange(g.vc1, i), 3)}\ \mathrm{km/s}\)`, tone: 'warn' },
       ], lowWarn ? T('A launch cannot reach an inclination below the site latitude, so i is raised to the latitude here.', '発射場の緯度より小さな傾斜角には打ち上げられないので、ここでは i を緯度まで引き上げています。') : T('Turning a velocity costs 2v sin(Δi/2), so the turn is made where the spacecraft is slowest, at apogee, and folded into the circularisation burn: the two changes share one triangle.', '速度の向きを変える費用は 2v sin(Δi/2) なので、宇宙機が最も遅い遠地点で、円軌道化の噴射と一緒に向きを変えます。2 つの変更が 1 つの三角形を共有します。'));
-      const ph = narrow(ctx);
+      const ph = narrow(ctx), SC = 0.07, SUN = sunDir(112, 14), VS = 0.36, kS = 2.4 / RGEO;
+      L.setText(st.cap1, T(tx`A launch from latitude \(\varphi=${fmt(v.lat, 1)}^\circ\) puts the parking orbit (blue) at inclination \(i=${fmt(iDeg, 1)}^\circ\). The transfer ellipse (violet) lies in a plane tilted by \(${fmt(iDeg - aDeg, 1)}^\circ\) after the perigee burn; the two faint discs are that plane and the equatorial plane, and they meet along the line of nodes. At apogee, on that line, the transfer orbit meets the geostationary orbit (teal), and one burn (orange) turns and speeds up the velocity at once: the triangle there is \(v_a\), \(v_{c2}\) and \(\Delta v_a\), all arrows at one scale. Drag the gold launch site over the globe. Earth and orbits are to scale; the spacecraft is drawn about \(${blowUp(SC, kS)}\) times larger than life.`, tx`緯度 \(\varphi=${fmt(v.lat, 1)}^\circ\) から打ち上げると、待機軌道（青）の傾斜角は \(i=${fmt(iDeg, 1)}^\circ\) になります。遷移楕円（紫）は、近地点での噴射の後 \(${fmt(iDeg - aDeg, 1)}^\circ\) 傾いた面の中にあります。薄い 2 枚の円板はその面と赤道面で、交点線で交わります。その線の上の遠地点で遷移軌道は静止軌道（青緑）に出会い、1 回の噴射（橙）が速度の向きと大きさを一度に変えます。そこの三角形は \(v_a\)、\(v_{c2}\)、\(\Delta v_a\) で、矢印はすべて同じ縮尺です。金色の発射場を地球の上でドラッグしてください。地球と軌道は実寸で、宇宙機は実際の約 \(${blowUp(SC, kS)}\) 倍の大きさで描いています。`));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: ph ? 0.82 : 0.66, maxH: 540, camera: ph ? [-8.6, 2.4, 4.4] : [-7.4, 1.9, 3.4], target: [-0.9, 0, 0], fov: 30, minDistance: 1, maxDistance: 40,
+        host: st.v3, aspect: ph ? 0.82 : 0.5, maxH: 540, camera: ph ? [-7.6, 5.6, 5.6] : [-5.2, 3.75, 3.45], target: [-0.2, -0.4, 0], fov: 30, minDistance: 1, maxDistance: 40,
+        shadows: false, keyDir: SUN, keyIntensity: 3.4,
         label: T('3D geostationary transfer with a plane change. Drag the gold launch site to change its latitude; drag elsewhere to rotate.', '面変更を含む静止トランスファーの 3D 図。金色の発射場をドラッグすると緯度が変わり、他の場所をドラッグすると回転します。'),
         init(S) {
-          st.flat = false; st.S = S;
-          const k = (st.k = 2.4 / RGEO);
-          S.space();
-          st.earth = S.earth([0, 0, 0], RE * k, { tilt: 0, lon: -1.6 });
-          st.geo = S.polyline(L.seq(181, (j) => [RGEO * k * Math.cos((TAU * j) / 180), RGEO * k * Math.sin((TAU * j) / 180), 0]), { c: 'c3', w: 2.4, opacity: 1 });
-          st.park = S.polyline([[0, 0, 0], [1, 0, 0]], { c: 'c1', w: 2.2, opacity: 1 });
-          st.gtoL = S.polyline([[0, 0, 0], [1, 0, 0]], { c: 'c4', w: 3, opacity: 1 });
-          st.gtoG = S.polyline([[0, 0, 0], [1, 0, 0]], { c: 'c4', w: 1.2, opacity: 0.4 });
-          st.nodes = S.lines([[[-RGEO * k * 1.08, 0, 0], [RGEO * k * 0.5, 0, 0]]], { c: 'muted', w: 1.2, opacity: 0.7 });
-          st.aVa = S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'c4', r: 0.02, noShadow: true });
-          st.aV2 = S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'c3', r: 0.02, noShadow: true });
-          st.aDa = S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'c2', r: 0.022, glow: 0.3, noShadow: true });
-          st.aDp = S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'c2', r: 0.018, glow: 0.3, noShadow: true });
-          st.aAz = S.arrow([0, 0, 0], [0, 0.1, 0], { c: 'hl', r: 0.008, noShadow: true });
-          st.lGeo = S.label(T('geostationary orbit', '静止軌道'), [0, 0, 0], { small: true, c: 'c3' });
-          st.lDa = S.label(tx`\(\Delta v_a\)`, [0, 0, 0], { small: true, c: 'c2' });
-          st.lDp = S.label(tx`\(\Delta v_p\)`, [0, 0, 0], { small: true, c: 'c2' });
-          st.lNode = S.label(T('line of nodes', '交点線'), [0, 0, 0], { small: true, c: 'muted', align: 'end' });
-          st.lSite = S.label(T('launch site', '発射場'), [0, 0, 0], { small: true, c: 'hl' });
-          st.hdl = S.handle([0, RE * k, 0], { r: 0.05, sphere: [[0, 0, 0], RE * k * 1.01], onDrag: (q) => {
+          st.flat = false; st.S = S; st.t = 0;
+          const k = (st.k = kS), TH = S.THREE, sun = space(S, SUN), R2 = RGEO * k;
+          st.earth = sunlitEarth(S, RE * k, sun, 2.977);            // 80.6 W under the launch meridian (+y)
+          const c1 = onBlack(S, 'c1', 0.34), c3 = onBlack(S, 'c3'), c4 = onBlack(S, 'c4', 0.2), c2 = onBlack(S, 'c2', 0.04), ink = new TH.Color(0xd9d7cf);
+          const disc = (col) => { const m = new TH.Mesh(new TH.CircleGeometry(R2, 96), new TH.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.1, depthWrite: false, side: TH.DoubleSide })); m.raycast = () => {}; m.userData.noOcclude = true; S.add(m); return m; };
+          st.dEq = disc(c3); st.dTr = disc(c4);
+          st.geo = S.polyline(L.seq(241, (j) => [R2 * Math.cos((TAU * j) / 240), R2 * Math.sin((TAU * j) / 240), 0]), { c: c3, w: 2.6, opacity: 1 });
+          st.rim = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c4, w: 1.1, opacity: 0.45 });
+          st.parkU = S.polyline([[0, 0, 0], [1, 0, 0]], { c: '#000000', w: 6, opacity: 0.55 });
+          st.park = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c1, w: 2.8, opacity: 1 });
+          st.parkU.renderOrder = 1; st.park.renderOrder = 2;
+          st.gtoL = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c4, w: 3.6, opacity: 1 });
+          st.gtoG = S.polyline([[0, 0, 0], [1, 0, 0]], { c: c4, w: 1.4, opacity: 0.5 });
+          st.nodes = S.lines([[[-R2 * 1.16, 0, 0], [R2 * 1.16, 0, 0]]], { c: ink, w: 1.3, opacity: 0.7 });
+          st.arc = S.polyline([[0, 0, 0], [1, 0, 0]], { c: ink, w: 1.6, opacity: 0.95 });
+          st.lead = S.lines([], { c: '#ffffff', w: 1, opacity: 0.45 });
+          st.aVa = litArrow(S, c4, 0.02); st.aV2 = litArrow(S, c3, 0.02); st.aDa = litArrow(S, c2, 0.024); st.aDp = litArrow(S, c2, 0.02);
+          st.aAz = litArrow(S, S.colour('hl'), 0.009);
+          st.fm = { geo: [0, 1, 2].map(() => flowMark(S, c3, 0.13)), tr: [0, 1].map(() => flowMark(S, c4, 0.13)) };
+          [1.1, 2.5, 4.4].forEach((a, j) => st.fm.geo[j].put([R2 * Math.cos(a), R2 * Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0]));
+          st.sc = spacecraft(S, SC);
+          st.lGeo = S.label(ph ? T('geostationary orbit', '静止軌道') : T('geostationary orbit (equatorial plane)', '静止軌道（赤道面）'), [0, 0, 0], { small: true, c: c3, align: 'middle', dy: 20 });
+          st.lTr = S.label(ph ? T('transfer plane', '遷移軌道面') : T('plane of the transfer orbit', '遷移軌道の面'), [0, 0, 0], { small: true, c: c4, align: ph ? 'start' : 'middle', dy: -4 });
+          st.lAng = S.label('', [0, 0, 0], { small: true, c: ink, dx: 8, dy: 8 });
+          st.lDa = S.label('', [0, 0, 0], ph ? { small: true, c: c2, align: 'end', dx: -4, dy: -8 } : { small: true, c: c2, dx: 8, dy: 16 });
+          st.lVa = S.label(tx`\(v_a\)`, [0, 0, 0], { small: true, c: c4, align: 'middle', dy: 18 });
+          st.lV2 = S.label(tx`\(v_{c2}\)`, [0, 0, 0], { small: true, c: c3, align: 'middle', dy: -6 });
+          st.lDp = S.label('', [0, 0, 0], { small: true, c: c2, align: 'end', dx: -8, dy: 8 });
+          st.lNode = S.label(T('line of nodes', '交点線'), [0, 0, 0], { small: true, c: ink, align: 'middle', dy: 18 });
+          st.lSite = S.label(T('launch site (drag)', '発射場（ドラッグ）'), [0, 0, 0], { small: true, c: 'hl', align: 'middle', dy: -4 });
+          st.hdl = S.handle([0, RE * k, 0], { r: 0.045, sphere: [[0, 0, 0], RE * k * 1.01], onDrag: (q) => {
             const lat = clamp(Math.round((Math.asin(clamp(q.z / Math.hypot(q.x, q.y, q.z), -1, 1)) / DEG) * 10) / 10, 0, 60);
             ctx.set('inc', lat, true); ctx.set('lat', lat);
             const R0 = RE * k * 1.01; return [0, R0 * Math.cos(lat * DEG), R0 * Math.sin(lat * DEG)];
           } });
+          selfLit(st.hdl.material, 0.7);
+          // the spacecraft on the tilted transfer ellipse at mission time tm; after the apogee burn it is on the geostationary orbit
+          st.place = (tm, fire = -1) => {
+            const P = st.pc, j = P.i - P.al, cj = Math.cos(j), sj = Math.sin(j), tof = P.g.tof;
+            if (tm > tof) { const a = PI + (tm - tof) * Math.sqrt(MU / P.r2 ** 3); st.sc.place([R2 * Math.cos(a), R2 * Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0], [0, 0, 1], fire >= 0); return; }
+            const q = ellPos(P.g.a, P.g.e, tm), vn = Math.hypot(q.vx, q.vy);
+            st.sc.place([q.x * k, q.y * k * cj, q.y * k * sj], [q.vx / vn, (q.vy / vn) * cj, (q.vy / vn) * sj], [0, -sj, cj], fire >= 0);
+          };
+          S.animate((dt) => {
+            const tof = st.pc.g.tof;
+            if (S.reduced()) { st.place(0.55 * tof); return false; }
+            st.t += Math.min(dt, 0.05);
+            const c = clock(st.t, tof, 6); st.place(c.tm, c.fire); return true;
+          });
         },
         update(S) {
-          const P = st.pc, k = st.k, ci = Math.cos(P.i), si = Math.sin(P.i), j = P.i - P.al, cj = Math.cos(j), sj = Math.sin(j);
-          st.park.update(L.seq(181, (q) => { const u = (TAU * q) / 180, r = P.r1 * k; return [r * Math.cos(u), r * Math.sin(u) * ci, r * Math.sin(u) * si]; }));
+          const P = st.pc, k = st.k, R2 = P.r2 * k, ci = Math.cos(P.i), si = Math.sin(P.i), j = P.i - P.al, cj = Math.cos(j), sj = Math.sin(j);
+          st.dTr.quaternion.setFromAxisAngle(new S.THREE.Vector3(1, 0, 0), j);
+          st.rim.update(L.seq(121, (q) => { const u = (TAU * q) / 120; return [R2 * Math.cos(u), R2 * Math.sin(u) * cj, R2 * Math.sin(u) * sj]; }));
+          const park = L.seq(181, (q) => { const u = (TAU * q) / 180, r = P.r1 * k; return [r * Math.cos(u), r * Math.sin(u) * ci, r * Math.sin(u) * si]; });
+          st.park.update(park); st.parkU.update(park);
           const a = (P.r1 + P.r2) / 2, e = (P.r2 - P.r1) / (P.r2 + P.r1), pr = a * (1 - e * e), at = (nu) => { const r = (pr / (1 + e * Math.cos(nu))) * k; return [r * Math.cos(nu), r * Math.sin(nu) * cj, r * Math.sin(nu) * sj]; };
-          st.gtoL.update(L.seq(121, (q) => at((PI * q) / 120))); st.gtoG.update(L.seq(121, (q) => at(PI + (PI * q) / 120)));
-          const A = [-P.r2 * k, 0, 0], va = P.g.va * ARROW2, v2 = P.g.vc2 * ARROW2, tva = [0, -va * cj, -va * sj], tv2 = [0, -v2, 0];
+          st.gtoL.update(L.seq(161, (q) => at((PI * q) / 160))); st.gtoG.update(L.seq(161, (q) => at(PI + (PI * q) / 160)));
+          [1.75, 2.6].forEach((nu, q) => { const p = at(nu), p2 = at(nu + 0.01); st.fm.tr[q].put(p, [p2[0] - p[0], p2[1] - p[1], p2[2] - p[2]]); });
+          // the apogee triangle, in place: v_a in the transfer plane, v_c2 in the equatorial plane, and the burn between their tips
+          const A = [-R2, 0, 0], va = P.g.va * VS, v2 = P.g.vc2 * VS, tva = [0, -va * cj, -va * sj], tv2 = [0, -v2, 0];
           st.aVa.set(A, tva); st.aV2.set(A, tv2);
           const dvec = [0, tv2[1] - tva[1], tv2[2] - tva[2]];
           st.aDa.set([A[0], tva[1], tva[2]], dvec); st.aDa.visible = Math.hypot(...dvec) > 0.01;
-          st.lDa.set([A[0], (tva[1] + tv2[1]) / 2, (tva[2] + tv2[2]) / 2 - 0.06]);
-          const Pp = [P.r1 * k, 0, 0], dpl = P.g.dvp * ARROW2; st.aDp.set(Pp, [0, dpl * Math.cos(P.al), dpl * Math.sin(P.al)]);
-          st.lDp.set([Pp[0], dpl * 0.9, 0.08]);
-          st.lGeo.set([P.r2 * k * Math.cos(2.0), P.r2 * k * Math.sin(2.0), 0.05]);
-          st.lNode.set([-P.r2 * k * 1.08, 0, 0.04]);
+          st.lDa.set([A[0], tv2[1], tv2[2]], ph ? tx`\(\Delta v_a=${fmt(P.g.dva, 2)}\)` : T(tx`apogee burn \(\Delta v_a=${fmt(P.g.dva, 2)}\) km/s`, tx`遠地点の噴射 \(\Delta v_a=${fmt(P.g.dva, 2)}\) km/s`));
+          st.lVa.set([A[0], tva[1] * 0.55, tva[2] * 0.55]); st.lV2.set([A[0], tv2[1] * 0.5, 0]);
+          // the perigee burn: the difference between the transfer-orbit velocity and the parking-orbit velocity there
+          const Pp = [P.r1 * k, 0, 0], dp = [0, (P.g.vp * cj - P.g.vc1 * ci) * VS, (P.g.vp * sj - P.g.vc1 * si) * VS];
+          st.aDp.set(Pp, dp);
+          st.lDp.set([Pp[0], dp[1], dp[2]], ph ? tx`\(\Delta v_p=${fmt(P.g.dvp, 2)}\)` : T(tx`perigee burn \(\Delta v_p=${fmt(P.g.dvp, 2)}\) km/s`, tx`近地点の噴射 \(\Delta v_p=${fmt(P.g.dvp, 2)}\) km/s`));
+          st.lGeo.set([R2 * Math.cos(1.95), R2 * Math.sin(1.95), 0]);
+          st.lTr.set([R2 * Math.cos(1.25), R2 * Math.sin(1.25) * cj, R2 * Math.sin(1.25) * sj]); st.lTr.show(j > 0.03 && !ph);
+          st.lNode.set([-R2 * 1.16, 0, 0]);
+          // the angle between the two planes, measured in the plane across the line of nodes
+          const rho = R2 * 0.62, big = j > 0.012;
+          st.arc.update(L.seq(41, (q) => { const t = (j * q) / 40; return [0, -rho * Math.cos(t), -rho * Math.sin(t)]; })); st.arc.visible = big;
+          st.lAng.show(big).set([0, -rho * 1.04 * Math.cos(j / 2), -rho * 1.04 * Math.sin(j / 2)], tx`\(i-\alpha=${fmt(j / DEG, 1)}^\circ\)`);
           // the launch site where the parking orbit crosses its latitude heading north-east, and its heading
           const su = P.i > 1e-6 ? clamp(Math.sin(P.phi) / si, -1, 1) : 1, u = Math.asin(su), R0 = RE * k * 1.01;
           const site = [R0 * Math.cos(u), R0 * Math.sin(u) * ci, R0 * Math.sin(u) * si], hd = [-Math.sin(u), Math.cos(u) * ci, Math.cos(u) * si];
-          st.hdl.at(site); st.lSite.set(site.map((q) => q * 1.12));
-          st.aAz.set(site, hd.map((q) => q * 0.22));
+          const far = [site[0], site[1] * 1.1, site[2] + 0.62];
+          st.hdl.at(site); st.lSite.set(far); st.lead.update([[site.map((q) => q * 1.14), far]]);
+          st.aAz.set(site, hd.map((q) => q * 0.2));
+          st.place(S.reduced() ? 0.55 * P.g.tof : 0);
           S.invalidate();
         },
         fallback() {

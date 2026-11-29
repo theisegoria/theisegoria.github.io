@@ -192,7 +192,14 @@
   };
 
   /* ================= 2. parallel transport on a sphere (3D) ================= */
-  const NS = 24, PHI_H = 262.5 * DEG;
+  const NS = 24, NST = 12, PHI_H = 285 * DEG, WMAX = 1.25;
+  // the default view: from 32 degrees west of the starting meridian and 28 degrees above the equator (below it for a southern
+  // loop); for a small loop the camera climbs toward the pole and moves in, so the loop still fills the picture
+  const viewFor = (th0) => {
+    const hemi = Math.cos(th0) >= -0.17 ? 1 : -1, t = (hemi > 0 ? th0 : PI - th0) / DEG, k = clamp((50 - t) / 40, 0, 1);
+    const el = (28 + 28 * k) * DEG, d = 5.3 - 1.9 * k, tz = 0.2 + 0.42 * k, az = -32 * DEG;
+    return { hemi, pos: [d * Math.cos(el) * Math.cos(az), d * Math.cos(el) * Math.sin(az), hemi * (tz + d * Math.sin(el))], tgt: [0, 0, hemi * tz] };
+  };
   D['parallel-transport-sphere'] = {
     three: true,
     render(ctx, v) {
@@ -208,11 +215,11 @@
         st.cap3 = L.h('p', 'lab-cap', st.c2); st.g3 = L.h('div', '', st.c2);
         st.leg = L.h('div', '', st.frame);
       }
-      const th0 = v.th0 * DEG, psi = v.psi * DEG, R = transportLoop(th0, psi), ARR = Math.min(0.3, 0.85 * Math.sin(th0)), Om = TAU * (1 - Math.cos(th0));
+      const th0 = v.th0 * DEG, psi = v.psi * DEG, R = transportLoop(th0, psi), ARR = Math.min(0.34, 0.7 * Math.sin(th0)), few = Math.sin(th0) < 0.5, Om = TAU * (1 - Math.cos(th0));
       const G = christoffel(sphereMetric, [th0, 0]);
-      const V0 = vec3(th0, 0, R.samples[0].V), V1 = vec3(th0, 0, R.Vend), meas = angleAbout(V0, V1, spherePt(th0, 0));
+      const V0 = vec3(th0, 0, R.samples[0].V), V1 = vec3(th0, 0, R.Vend), meas0 = angleAbout(V0, V1, spherePt(th0, 0)), meas = meas0 > TAU - 1e-6 ? 0 : meas0;   // a whole turn is no turn
       st.cur = { th0, psi, R, Om, meas };
-      L.setText(st.cap1, T(tx`A vector (blue) carried round the circle of colatitude \(\theta_0=${fmt(v.th0, 0)}^\circ\) by the transport equation, drawn every \(15^\circ\) of longitude. It starts as the teal arrow and returns as the violet one, turned by the solid angle of the shaded cap. The translucent band is the tangent cone along the loop. Drag the gold point to move the loop; drag elsewhere to rotate.`, tx`輸送方程式によって余緯度 \(\theta_0=${fmt(v.th0, 0)}^\circ\) の円に沿って運ばれるベクトル（青）を、経度 \(15^\circ\) ごとに描いています。青緑の矢印から出発し、紫の矢印として戻り、網かけの帽子の立体角だけ回っています。半透明の帯は、ループに沿った接円錐です。金色の点をドラッグするとループが動き、それ以外の場所をドラッグすると回転します。`));
+      L.setText(st.cap1, T(tx`A vector (blue) carried round the circle of colatitude \(\theta_0=${fmt(v.th0, 0)}^\circ\) by the transport equation, drawn every \(30^\circ\) of longitude. It starts as the teal arrow and returns as the violet one, turned through \(\alpha\), the solid angle of the tinted cap. Each arrow lies in the tangent plane at its point (${few ? 'the one at the start is shown as a disc' : 'three are shown as discs'}); the grey tick beside it points north. The violet surface is the tangent cone, which touches the sphere along the loop${Math.abs(Math.tan(th0)) <= WMAX ? ' and has its apex on the axis' : Math.abs(Math.cos(th0)) < 0.02 ? ' (here a cylinder)' : ' (cut short here; its apex is far along the axis)'}; the dashed line is the cut used on the right. Drag the gold point to move the loop; drag elsewhere to rotate.`, tx`輸送方程式によって余緯度 \(\theta_0=${fmt(v.th0, 0)}^\circ\) の円に沿って運ばれるベクトル（青）を、経度 \(30^\circ\) ごとに描いています。青緑の矢印から出発し、紫の矢印として戻り、色をつけた帽子の立体角 \(\alpha\) だけ回っています。どの矢印もその点の接平面の上にあり（${few ? '出発点の接平面を円板で示します' : '三か所を円板で示します'}）、横の灰色の短い線は北を指します。紫の面はループに沿って球面に接する接円錐${Math.abs(Math.tan(th0)) <= WMAX ? 'で、頂点は軸の上にあります' : Math.abs(Math.cos(th0)) < 0.02 ? '（ここでは円柱）です' : 'です（ここでは途中で切ってあり、頂点は軸のずっと先にあります）'}。破線は右の図で使う切り口です。金色の点をドラッグするとループが動き、それ以外の場所をドラッグすると回転します。`));
       L.setText(st.cap2, T(tx`The tangent cone cut along the starting meridian and unrolled flat. On the flat paper the transported vector never changes direction; the loop is the orange arc and grey arrows mark north. Gluing the cut edges back closes a gap of \(2\pi(1-|\cos\theta_0|)\).`, tx`接円錐を出発点の経線に沿って切り開き、平らに広げたものです。平らな紙の上では、運ばれるベクトルの向きは変わりません。ループはオレンジの弧で、灰色の矢印は北を指します。切り口を貼り合わせると、\(2\pi(1-|\cos\theta_0|)\) のすき間が閉じます。`));
       L.setText(st.cap3, T(tx`Rotation after one loop against \(\theta_0\): the curve is \(2\pi(1-\cos\theta_0)\), the dot is the integrated transport. Drag the dot.`, tx`一周後の回転と \(\theta_0\) の関係です。曲線は \(2\pi(1-\cos\theta_0)\)、点は輸送方程式を積分した値です。点をドラッグしてください。`));
 
@@ -250,8 +257,8 @@
         for (let k = 0; k <= kmax && k <= NS; k++) { const d = devPoint(th0, R.samples[k].phi).p, w = W(k); fd.arrow(d, add(d, sc(w, ell)), { c: k === 0 ? 'c3' : k === NS ? 'c4' : 'c1', w: k === 0 || k === NS ? 2.8 : 1.8, layer: 'over' }); }
         if (fr >= 1) { const d = apex || devPoint(th0, TAU).p; fd.text(d[0], d[1], tx`\(\alpha=${fmt(st.cur.meas / DEG, 1)}^\circ\)`, { c: 'c4', anchor: 'middle', dy: apex && Math.cos(th0) > 0 ? -12 : 22, layer: 'over' }); }
         if (st.S && st.arrows) {
-          st.arrows.forEach((a, k) => { a.visible = k <= kmax; });
-          st.fin.visible = fr >= 1; st.arc.visible = fr >= 1; st.lbl.al.show(fr >= 1);
+          st.arrows.forEach((a, j) => { a.visible = j * (NS / NST) <= kmax; });
+          st.fin.visible = fr >= 1; st.arc.visible = st.sector.visible = st.arcTip.visible = fr >= 1 && st.cur.meas > 0.02; st.lbl.al.show(fr >= 1);
           const ph = fr * TAU, W3 = interpV(ph); st.mov.set(spherePt(th0, ph).map((q) => q * 1.004), W3.map((q) => q * ARR * 1.05)); st.mov.visible = fr < 1;
           st.S.invalidate();
         }
@@ -261,7 +268,7 @@
       st.anim = L.animator(st.ah, (dt, t, labEl) => { const fr = Math.min(1, t / 6); st.fr = fr; drawFrac(fr); labEl.textContent = T(`longitude ${Math.round(fr * 360)}°`, `経度 ${Math.round(fr * 360)}°`); return fr < 1; }, { autoplay: false, once: true, initialT: 99, playLabel: T('Carry it round', '一周させる') });
 
       st.leg.replaceChildren();
-      L.legend(st.leg, [{ c: 'c3', label: T('starting vector', '出発時のベクトル') }, { c: 'c1', label: T('parallel transported', '平行移動したベクトル') }, { c: 'c4', label: T('after one loop', '一周後') }, { c: 'c2', label: T('the loop', 'ループ') }, { c: 'c3', kind: 'fill', label: T(tx`the cap, solid angle \(\Omega\)`, tx`帽子、立体角 \(\Omega\)`) }]);
+      L.legend(st.leg, [{ c: 'c3', label: T('starting vector', '出発時のベクトル') }, { c: 'c1', label: T('parallel transported', '平行移動したベクトル') }, { c: 'c4', label: T('after one loop', '一周後') }, { c: 'c2', label: T('the loop', 'ループ') }, { c: 'c3', kind: 'fill', label: T(tx`the cap, solid angle \(\Omega\)`, tx`帽子、立体角 \(\Omega\)`) }, { c: 'c4', kind: 'fill', label: T('tangent cone', '接円錐') }, { c: 'muted', label: T('local north', 'その点での北') }]);
       ctx.readout([
         { k: T(tx`\(\Gamma^\theta_{\varphi\varphi}\) from the metric`, tx`計量から求めた \(\Gamma^\theta_{\varphi\varphi}\)`), v: tx`\(${fmt(G[0][1][1], 4)}\ \ (-\sin\theta_0\cos\theta_0=${fmt(-Math.sin(th0) * Math.cos(th0), 4)})\)` },
         { k: T(tx`\(\Gamma^\varphi_{\theta\varphi}\) from the metric`, tx`計量から求めた \(\Gamma^\varphi_{\theta\varphi}\)`), v: tx`\(${fmt(G[1][0][1], 4)}\ \ (\cot\theta_0=${fmt(1 / Math.tan(th0), 4)})\)` },
@@ -274,43 +281,108 @@
         : v.th0 > 90 ? T(tx`South of the equator the cap is more than a hemisphere, so the visible turn is \(\Omega-360^\circ\). The start direction does not matter: every vector turns by the same angle.`, tx`赤道より南では帽子が半球より大きいので、見かけの回転は \(\Omega-360^\circ\) です。出発時の向きは関係なく、どのベクトルも同じ角度だけ回ります。`)
           : T(tx`The start direction does not matter: every vector turns by the same angle, because transport is linear and preserves angles. The rotation is the curvature enclosed, \(\iint K\,dA\).`, tx`出発時の向きは関係ありません。輸送は線形で角を保つので、どのベクトルも同じ角度だけ回ります。回転は囲まれた曲率 \(\iint K\,dA\) です。`));
 
+      const view0 = viewFor(th0);
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.95, maxH: 560, camera: [2.5, -3.3, Math.cos(th0) >= -0.17 ? 2.0 : -2.0], target: [0, 0, Math.cos(th0) >= -0.17 ? 0.05 : -0.05], fov: 34,
+        host: st.v3, aspect: 0.95, maxH: 560, camera: view0.pos, target: view0.tgt, fov: 34,
         label: T('3D sphere with a vector parallel transported round a circle of latitude. Drag to rotate, drag the gold point to move the loop.', '緯度の円に沿ってベクトルを平行移動する 3D の球面。ドラッグで回転、金色の点をドラッグするとループが動きます。'),
         init(S) {
-          st.flat = false; st.S = S;
-          S.surface((u, w) => spherePt(u, w), { u: [0, PI], v: [0, TAU], nu: 90, nv: 180, c: '#c9ccd1', rough: 0.6 });
-          const grat = [];
-          for (let k = 1; k < 6; k++) { const t = k * 30 * DEG; for (let i = 0; i < 120; i++) grat.push([spherePt(t, (i / 120) * TAU).map((q) => q * 1.002), spherePt(t, ((i + 1) / 120) * TAU).map((q) => q * 1.002)]); }
-          for (let m = 0; m < 12; m++) { const w = m * 30 * DEG; for (let i = 0; i < 60; i++) grat.push([spherePt((i / 60) * PI, w).map((q) => q * 1.002), spherePt(((i + 1) / 60) * PI, w).map((q) => q * 1.002)]); }
-          S.lines(grat, { c: 'muted', opacity: 0.35 });
-          st.cap = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 40, nv: 160, c: 'c3', opacity: 0.32, rough: 0.6 });
-          st.cone = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 4, nv: 160, c: 'c4', opacity: 0.2, rough: 0.6 });
-          st.loop = S.tube([[1, 0, 0], [0, 1, 0]], { r: 0.012, c: 'c2', closed: true });
-          st.arrows = Array.from({ length: NS }, (_, k) => S.arrow([0, 0, 0], [0, 0, 0.1], { c: k === 0 ? 'c3' : 'c1', r: k === 0 ? 0.016 : 0.011 }));
-          st.fin = S.arrow([0, 0, 0], [0, 0, 0.1], { c: 'c4', r: 0.016 });
-          st.mov = S.arrow([0, 0, 0], [0, 0, 0.1], { c: 'hl', r: 0.016 });
-          st.arc = S.polyline([[0, 0, 0], [0, 0, 0.01]], { c: 'c4' });
-          st.lbl = { n: S.label('N', [0, 0, 1.12], { small: true }), al: S.label(tx`\(\alpha\)`, [1, 0, 0], { math: true, c: 'c4' }) };
-          st.hdl = S.handle(spherePt(th0, PHI_H), { c: 'hl', r: 0.05, plane: [[-Math.sin(PHI_H), Math.cos(PHI_H), 0], [0, 0, 0]], label: tx`\(\theta_0\)`, onDrag: (q) => { const rho = q.x * Math.cos(PHI_H) + q.y * Math.sin(PHI_H), t = clamp(Math.round(Math.atan2(Math.max(rho, 1e-3), q.z) / DEG), 10, 170); ctx.set('th0', t); return spherePt(t * DEG, PHI_H); } });
+          st.flat = false; st.S = S; st.hemi = view0.hemi; st.viewT = th0; st.userCam = false;
+          // the view follows the loop until the reader turns the figure; Reset view hands it back
+          S.controls.addEventListener('start', () => { st.userCam = true; });
+          S.canvas.addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) st.userCam = true; });
+          const settle = () => setTimeout(() => { if (!st.userCam && st.viewT !== st.cur.th0) { const w = viewFor(st.cur.th0); S.look(w.pos, w.tgt, true); st.viewT = st.cur.th0; } }, 0);
+          S.canvas.addEventListener('pointerup', settle); S.canvas.addEventListener('pointercancel', settle);
+          S.wrap.querySelector('.lab3d-reset')?.addEventListener('click', () => { st.userCam = false; const w = viewFor(st.cur.th0); S.look(w.pos, w.tgt, true); });
+          const THREE = S.THREE, quiet = (m) => { m.castShadow = false; m.userData.noOcclude = true; m.raycast = () => {}; return m; };
+          const lift = (p, k) => p.map((q) => q * k);
+          S.surface((u, w) => spherePt(u, w), { u: [0, PI], v: [0, TAU], nu: 96, nv: 192, c: '#c9ccd1', rough: 0.55 });
+          // graticule every 30 degrees, the equator a little stronger; the polar axis
+          const grat = [], eq = [];
+          for (let k = 1; k < 6; k++) { const t = k * 30 * DEG; for (let i = 0; i < 144; i++) (k === 3 ? eq : grat).push([lift(spherePt(t, (i / 144) * TAU), 1.004), lift(spherePt(t, ((i + 1) / 144) * TAU), 1.004)]); }
+          for (let m = 0; m < 12; m++) { const w = m * 30 * DEG; for (let i = 0; i < 72; i++) grat.push([lift(spherePt((i / 72) * PI, w), 1.004), lift(spherePt(((i + 1) / 72) * PI, w), 1.004)]); }
+          S.lines(grat, { c: 'ink', opacity: S.dark ? 0.26 : 0.3, w: 1 }); S.lines(eq, { c: 'ink', opacity: S.dark ? 0.45 : 0.5, w: 1.3 });
+          st.axis = S.lines([], { c: 'muted', opacity: 0.85, w: 1.3 }); st.axis.material.polygonOffset = false;
+          S.sphere([0, 0, 1], 0.02, { c: 'muted' }).castShadow = false; S.sphere([0, 0, -1], 0.02, { c: 'muted' }).castShadow = false;
+          // the cap inside the loop: an opaque tinted shell just above the sphere
+          st.cap = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 48, nv: 192, c: S.dark ? S.colour('c3').clone().lerp(new THREE.Color('#16211f'), 0.6) : S.colour('c3').clone().offsetHSL(0, 0, 0.1).lerp(new THREE.Color('#dde1e4'), 0.28), rough: 0.9, coat: 0 }); st.cap.castShadow = false;
+          // the tangent cone: surface, rims, a generator at each station, the cut generator dashed, the apex
+          st.cone = quiet(S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 24, nv: 192, c: 'c4', opacity: S.dark ? 0.14 : 0.12, rough: 0.25, coat: 0.5 }));
+          st.rims = S.lines([], { c: 'c4', opacity: 0.85, w: 1.4 }); st.gens = S.lines([], { c: 'c4', opacity: 0.55, w: 1.1 }); st.cut = S.lines([], { c: 'c4', opacity: 1, w: 1.8 });
+          for (const l of [st.rims, st.gens, st.cut]) l.material.polygonOffset = false;
+          st.apex = S.sphere([0, 0, 0], 0.026, { c: 'c4' }); st.apex.castShadow = false;
+          // tangent planes at four stations, and the local north at every station
+          const glass = new THREE.MeshBasicMaterial({ color: S.dark ? 0xe9edf5 : 0xffffff, transparent: true, opacity: S.dark ? 0.12 : 0.2, depthWrite: false, side: THREE.DoubleSide });
+          st.discs = [0, 1, 2].map(() => { const m = quiet(new THREE.Mesh(new THREE.CircleGeometry(1, 64), glass)); S.add(m); return m; });
+          st.discRims = S.lines([], { c: 'ink', opacity: 0.45, w: 1.1 }); st.discRims.material.polygonOffset = false;
+          st.north = S.lines([], { c: 'muted', opacity: 1, w: 2.2 }); st.north.material.polygonOffset = false;
+          st.loop = S.tube([[1, 0, 0], [0, 1, 0]], { r: 0.013, c: 'c2', closed: true });
+          st.sense = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.1, 20), S.mat('c2', { rough: 0.32, coat: 0.6 })); st.sense.castShadow = false; S.add(st.sense);
+          // colatitude: an arc down the handle's meridian from the north pole
+          st.thArc = S.lines([], { c: 'hl', opacity: 1, w: 2.4 });
+          st.arrows = Array.from({ length: NST }, (_, j) => S.arrow([0, 0, 0], [0, 0, 0.1], { c: j === 0 ? 'c3' : 'c1', r: j === 0 ? 0.015 : 0.009 }));
+          st.fin = S.arrow([0, 0, 0], [0, 0, 0.1], { c: 'c4', r: 0.015 });
+          st.mov = S.arrow([0, 0, 0], [0, 0, 0.1], { c: 'hl', r: 0.015 });
+          // the angle alpha at the starting point: a sector in the tangent plane, its rim, an arrowhead for the sense
+          st.sector = quiet(new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: S.colour('c4'), transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }))); S.add(st.sector);
+          st.arc = S.lines([], { c: 'c4', opacity: 1, w: 2.2 }); st.arc.material.polygonOffset = false;
+          st.arcTip = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.055, 16), S.mat('c4', { rough: 0.32 })); st.arcTip.castShadow = false; S.add(st.arcTip);
+          st.lbl = { n: S.label('N', [0, 0, 1.07], { small: true, occlude: true, align: 'end', dx: -7, dy: 2 }), s: S.label('S', [0, 0, -1.07], { small: true, occlude: true, align: 'end', dx: -7, dy: 12 }),
+            th: S.label(tx`\(\theta_0\)`, [1, 0, 0], { math: true, c: 'hl', occlude: true, align: 'end', dx: -9, dy: 4 }),
+            al: S.label(tx`\(\alpha\)`, [1, 0, 0], { c: 'c4', align: 'middle', dx: 0, dy: 8 }) };
+          st.hdl = S.handle(spherePt(th0, PHI_H), { c: 'hl', r: 0.05, plane: [[-Math.sin(PHI_H), Math.cos(PHI_H), 0], [0, 0, 0]], onDrag: (q) => { const rho = q.x * Math.cos(PHI_H) + q.y * Math.sin(PHI_H), t = clamp(Math.round(Math.atan2(Math.max(rho, 1e-3), q.z) / DEG), 10, 170); ctx.set('th0', t); return spherePt(t * DEG, PHI_H); } });
         },
         update(S) {
-          const c = st.cur, t0 = c.th0, ct = Math.cos(t0), hemi = ct >= -0.17 ? 1 : -1;
-          if (st.hemi !== undefined && st.hemi !== hemi) S.look([2.5, -3.3, 2.0 * hemi], [0, 0, 0.05 * hemi]);
+          const THREE = S.THREE, c = st.cur, t0 = c.th0, ct = Math.cos(t0), s0 = Math.sin(t0), view = viewFor(t0), hemi = view.hemi;
+          // (not while the gold point is being dragged: a camera that moves under the pointer would fight the drag)
+          const held = S.wrap.classList.contains('is-dragging');
+          if (st.hemi !== hemi || (!st.userCam && !held && st.viewT !== t0)) { S.look(view.pos, view.tgt, true); st.viewT = t0; }
           st.hemi = hemi;
-          st.cap.update((u, w) => spherePt(u * t0, w).map((q) => q * 1.003));
-          const sgn = ct >= 0 ? 1 : -1, wmax = Math.min(0.32, Math.abs(Math.tan(t0)));
-          st.cone.update((u, w) => { const p = spherePt(t0, w), e = eTh(t0, w), d = -0.22 + u * (0.22 + wmax); return [p[0] - sgn * d * e[0], p[1] - sgn * d * e[1], p[2] - sgn * d * e[2]]; });
-          st.loop.update(L.sample(0, TAU, 200, (w) => spherePt(t0, w).map((q) => q * 1.004)));
-          c.R.samples.forEach((smp, k) => { if (k < NS) st.arrows[k].set(spherePt(t0, smp.phi).map((q) => q * 1.004), vec3(t0, smp.phi, smp.V).map((q) => q * ARR)); });
-          const p0 = spherePt(t0, 0).map((q) => q * 1.004), vE = vec3(t0, 0, c.R.Vend), v0 = vec3(t0, 0, c.R.samples[0].V);
+          const lift = (p, k) => p.map((q) => q * k), along = (p, d, k) => [p[0] + k * d[0], p[1] + k * d[1], p[2] + k * d[2]];
+          const north = (w) => eTh(t0, w).map((q) => -q), east = (w) => [-Math.sin(w), Math.cos(w), 0];
+          st.cap.update((u, w) => lift(spherePt(u * t0, w), 1.002));
+          // tangent cone: the generator through a loop point is the meridian's tangent there; the apex is at slant distance |tan theta0|
+          const sgn = ct >= 0 ? 1 : -1, cyl = Math.abs(ct) < 0.02, tn = cyl ? Infinity : Math.abs(Math.tan(t0)), hasApex = tn <= WMAX;
+          const sTop = cyl ? 0.6 : Math.min(tn, WMAX), sBot = cyl ? -0.6 : -0.2, gen = (w, sl) => along(spherePt(t0, w), north(w), sgn * sl);
+          st.cone.update((u, w) => gen(w, sBot + u * (sTop - sBot)));
+          const circ = (sl) => L.seq(96, (i) => [gen((i / 96) * TAU, sl), gen(((i + 1) / 96) * TAU, sl)]);
+          st.rims.update([...circ(sBot), ...(hasApex ? [] : circ(sTop))]);
+          st.gens.update(L.seq(NST - 1, (j) => { const w = ((j + 1) / NST) * TAU; return [gen(w, sBot), gen(w, sTop)]; }));
+          { const d = [], nD = Math.max(4, Math.round((sTop - sBot) / 0.075)); for (let i = 0; i < nD; i++) d.push([gen(0, sBot + ((sTop - sBot) * i) / nD), gen(0, sBot + ((sTop - sBot) * (i + 0.55)) / nD)]); st.cut.update(d); }
+          st.apex.visible = hasApex; if (hasApex) st.apex.at([0, 0, 1 / ct]);
+          const zA = hasApex ? 1 / ct : 0;
+          st.axis.update([[[0, 0, 1], [0, 0, Math.max(1.16, zA + 0.1)]], [[0, 0, -1], [0, 0, Math.min(-1.16, zA - 0.1)]]]);
+          st.lbl.n.show(t0 > 22 * DEG); st.lbl.s.show(t0 < 158 * DEG);
+          // the loop, its sense of travel, the stations
+          st.loop.update(L.sample(0, TAU, 240, (w) => lift(spherePt(t0, w), 1.004)));
+          { const w = 15 * DEG; st.sense.position.set(...lift(spherePt(t0, w), 1.004)); st.sense.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...east(w))); st.sense.scale.setScalar(Math.min(1, 0.4 + s0)); }
+          const stn = L.seq(NST, (j) => c.R.samples[j * (NS / NST)]);
+          stn.forEach((smp, j) => st.arrows[j].set(lift(spherePt(t0, smp.phi), 1.004), vec3(t0, smp.phi, smp.V).map((q) => q * ARR)));
+          st.north.update(stn.map((smp) => { const p = lift(spherePt(t0, smp.phi), 1.004); return [p, along(p, north(smp.phi), 0.75 * ARR)]; }));
+          const rims = [];
+          st.discs.forEach((m, i) => {
+            const w = i * TAU / 3, rD = (i ? 0.85 : 1.12) * ARR, nrm = spherePt(t0, w), ctr = lift(nrm, 1.005), e1 = north(w), e2 = east(w);
+            m.visible = i === 0 || s0 >= 0.5; if (!m.visible) return;
+            m.position.set(...ctr); m.lookAt(ctr[0] + nrm[0], ctr[1] + nrm[1], ctr[2] + nrm[2]); m.scale.setScalar(rD);
+            for (let q = 0; q < 64; q++) { const a0 = (q / 64) * TAU, a1 = ((q + 1) / 64) * TAU; rims.push([along(along(ctr, e1, rD * Math.cos(a0)), e2, rD * Math.sin(a0)), along(along(ctr, e1, rD * Math.cos(a1)), e2, rD * Math.sin(a1))]); }
+          });
+          st.discRims.update(rims);
+          // colatitude arc and its label
+          st.thArc.update(L.seq(64, (i) => [lift(spherePt((t0 * i) / 64, PHI_H), 1.006), lift(spherePt((t0 * (i + 1)) / 64, PHI_H), 1.006)]));
+          st.lbl.th.set(lift(spherePt(t0 * 0.55, PHI_H), 1.03));
+          st.hdl.at(lift(spherePt(t0, PHI_H), 1.01));
+          // start and end vectors at phi = 0, and the angle alpha between them, drawn in the tangent plane there
+          const nrm0 = spherePt(t0, 0), p0 = lift(nrm0, 1.004), vE = vec3(t0, 0, c.R.Vend), v0 = vec3(t0, 0, c.R.samples[0].V);
           st.fin.set(p0, vE.map((q) => q * ARR));
-          // arc of angle alpha from the start vector to the end vector, in the tangent plane
-          const n = spherePt(t0, 0), cr = [n[1] * v0[2] - n[2] * v0[1], n[2] * v0[0] - n[0] * v0[2], n[0] * v0[1] - n[1] * v0[0]];
-          const arcPts = L.sample(0, c.meas, 40, (a) => [0, 1, 2].map((i) => p0[i] + 0.55 * ARR * (Math.cos(a) * v0[i] + Math.sin(a) * cr[i])));
-          st.arc.update(arcPts);
-          const am = arcPts[20]; st.lbl.al.set([0, 1, 2].map((i) => p0[i] + 1.15 * (am[i] - p0[i])));
-          st.hdl.at(spherePt(t0, PHI_H).map((q) => q * 1.01));
+          const cr = [nrm0[1] * v0[2] - nrm0[2] * v0[1], nrm0[2] * v0[0] - nrm0[0] * v0[2], nrm0[0] * v0[1] - nrm0[1] * v0[0]];
+          const pa = lift(nrm0, 1.009), ra = 0.52 * ARR, dir = (a2) => [0, 1, 2].map((i) => Math.cos(a2) * v0[i] + Math.sin(a2) * cr[i]);
+          const nA = Math.max(8, Math.ceil(c.meas / (3 * DEG))), arcPts = L.seq(nA + 1, (i) => along(pa, dir((c.meas * i) / nA), ra));
+          st.arc.update(L.seq(nA, (i) => [arcPts[i], arcPts[i + 1]]));
+          { const pos = [...pa]; for (const q of arcPts) pos.push(...q); const idx = []; for (let i = 1; i <= nA; i++) idx.push(0, i, i + 1);
+            const g = st.sector.geometry; g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeBoundingSphere(); g.computeBoundingBox(); }
+          { const tng = dir(c.meas + PI / 2); st.arcTip.position.set(...along(arcPts[nA], tng, -0.02)); st.arcTip.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...tng)); st.arcTip.scale.setScalar(clamp(ARR / 0.34, 0.45, 1)); }
+          // the value sits on the bisector: between the arrows when they stand well apart, beyond their tips when they do not
+          const wide = c.meas > 75 * DEG, rl = wide ? 1.3 * ARR : 1.5 * ARR;
+          st.lbl.al.set(along(pa, dir(c.meas / 2), rl), tx`\(\alpha=${fmt(c.meas / DEG, 1)}^\circ\)`);
           st.drawFrac(st.fr ?? 1);
           S.invalidate();
         },
@@ -323,7 +395,7 @@
           f.circle(0, 0, 1, { c: 'muted', w: 1.2 });
           const pts = L.sample(0, TAU, 200, (w) => spherePt(c.th0, w));
           for (let i = 0; i < 200; i++) f.seg(P(pts[i]), P(pts[i + 1]), { c: 'c2', w: 2.2, dash: dep(pts[i]) < 0 ? '3 3' : undefined, op: dep(pts[i]) < 0 ? 0.5 : 1 });
-          c.R.samples.forEach((smp, k) => { const p = spherePt(c.th0, smp.phi); if (dep(p) < 0 && k) return; const w = vec3(c.th0, smp.phi, smp.V); f.arrow(P(p), P(p.map((q, i) => q + ARR * w[i])), { c: k === 0 ? 'c3' : k === NS ? 'c4' : 'c1', w: k === 0 || k === NS ? 2.6 : 1.6 }); });
+          c.R.samples.forEach((smp, k) => { const p = spherePt(c.th0, smp.phi); if ((dep(p) < 0 && k) || k % (NS / NST)) return; const w = vec3(c.th0, smp.phi, smp.V); f.arrow(P(p), P(p.map((q, i) => q + ARR * w[i])), { c: k === 0 ? 'c3' : k === NS ? 'c4' : 'c1', w: k === 0 || k === NS ? 2.6 : 1.6 }); });
           const pE = spherePt(c.th0, 0), wE = vec3(c.th0, 0, c.R.Vend); f.arrow(P(pE), P(pE.map((q, i) => q + ARR * wE[i])), { c: 'c4', w: 2.6 });
           const hp = P(spherePt(c.th0, PHI_H));
           f.handle(hp[0], hp[1], { c: 'hl', label: T('colatitude', '余緯度'), onDrag: (x, y) => { let best = 50, bd = 1e9; for (let t = 10; t <= 170; t++) { const q = P(spherePt(t * DEG, PHI_H)), dd = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (dd < bd) { bd = dd; best = t; } } ctx.set('th0', best); } });

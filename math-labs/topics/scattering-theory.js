@@ -203,7 +203,7 @@
   /* ================= 1. Rutherford scattering (3D) ================= */
   const TARGETS = [[79, 197, ['gold', '金']], [47, 108, ['silver', '銀']], [29, 63, ['copper', '銅']], [13, 27, ['aluminium', 'アルミニウム']]];
   const FAN_B = [0.035, 0.07, 0.12, 0.19, 0.28, 0.4, 0.55, 0.72];
-  const FAN_PHI = 8, NBEAM = 40000, SC = 3;   // scene units across the region radius
+  const NBEAM = 40000, SC = 3;   // scene units across the region radius
 
   function seedNucleus(Z, A, R) {
     // nucleons packed at random inside radius R with a minimum spacing (deterministic)
@@ -239,8 +239,8 @@
       const th = ruthTheta(b, d), rmin = b < 1e-9 ? d : ruthRmin(b, d), Rn = nucRadius(A), Rc = Rn + nucRadius(4), Rr = Math.max(75, 2.2 * d);
       const db = 0.1 * b + 0.6, th2 = ruthTheta(b + db, d);
       st.cur = { d, b, th, th2, db, Rr, Z2, A, Rn };
-      L.setText(st.cap1, T(tx`Alpha particles (orange) fly in from the left at \(${fmt(E, 1)}\) MeV and are pushed away by a ${nm[0]} nucleus. Each path is an exact hyperbola, lying in the plane through the beam axis and its own offset \(b\). The particles that cross the teal ring at the entrance, between \(b\) and \(b+db\), all leave through the teal band on the far sphere, between \(\theta\) and \(\theta+d\theta\). Drag the gold sphere to change \(b\). Nucleus and alpha particles are drawn to scale; the frame is ${fmt(Rr, 0)} fm in radius.`, tx`アルファ粒子（オレンジ）が \(${fmt(E, 1)}\) MeV で左から飛んできて、${nm[1]}の原子核に押し返されます。どの経路も厳密な双曲線で、ビームの軸と自分のずれ \(b\) を含む平面の中にあります。入口の青緑の輪、つまり \(b\) と \(b+db\) の間を通る粒子は、すべて遠くの球面の青緑の帯、つまり \(\theta\) と \(\theta+d\theta\) の間から出ていきます。金色の球をドラッグすると \(b\) を変えられます。原子核とアルファ粒子は正しい縮尺で、枠の半径は ${fmt(Rr, 0)} fm です。`));
-      L.setText(st.cap2, T(tx`A beam of ${NBEAM.toLocaleString('en')} particles spread evenly over a disc of radius \(6d\), sorted by deflection: counts per unit solid angle (dots, with \(\pm\sqrt N\) bars) against Rutherford's \(d\sigma/d\Omega=(d/4)^2/\sin^4(\theta/2)\). The vertical axis is \(\log_{10}\) of \(d\sigma/d\Omega\) in barns per steradian.`, tx`半径 \(6d\) の円板に一様に広がる ${NBEAM.toLocaleString('en')} 個の粒子のビームを、曲がった角度で仕分けたものです。単位立体角あたりの数（点、誤差棒は \(\pm\sqrt N\)）を、ラザフォードの \(d\sigma/d\Omega=(d/4)^2/\sin^4(\theta/2)\) と比べます。縦軸は \(d\sigma/d\Omega\)（バーン毎ステラジアン）の \(\log_{10}\) です。`));
+      L.setText(st.cap1, T(tx`Alpha particles (two protons and two neutrons each, with orange trails) fly in from the left at \(${fmt(E, 1)}\) MeV and are pushed away by a ${nm[0]} nucleus. Every path is an exact hyperbola in a plane through the beam axis; the blue fan shows one such plane, paler for larger offsets. The gold path is the one you set: it comes in along the dashed line at height \(b\) and leaves parallel to the dashed line from the nucleus, turned through \(\theta\). The particles that cross the teal ring at the entrance, between \(b\) and \(b+db\), follow the teal sheet and leave in the directions of the teal band, between \(\theta\) and \(\theta+d\theta\). The pale sphere stands for Geiger and Marsden's zinc sulphide screen. The real screen was centimetres away, where only a particle's final direction counts, so it is drawn at the edge of the frame, and each orange flash marks the final direction of one particle of the simulated beam in the next figure (that beam is \(6d\) wide, which is why nothing lands within \(${fmt((2 * Math.atan(1 / 12)) / DEG, 1)}^\circ\) of straight ahead). Drag the gold sphere to change \(b\). Nucleus, nucleons and alpha particles are drawn to scale; the frame is ${fmt(Rr, 0)} fm in radius.`, tx`アルファ粒子（陽子 2 個と中性子 2 個、オレンジの尾つき）が \(${fmt(E, 1)}\) MeV で左から飛んできて、${nm[1]}の原子核に押し返されます。どの経路もビームの軸を含む平面の中の厳密な双曲線で、青い扇はそのような平面の一つを示し、ずれが大きいほど淡い色です。金色の経路があなたの選んだもので、高さ \(b\) の破線に沿って入り、原子核から伸びる破線と平行に、\(\theta\) だけ向きを変えて出ていきます。入口の青緑の輪、つまり \(b\) と \(b+db\) の間を通る粒子は、青緑の薄い面に沿って進み、青緑の帯の向き、つまり \(\theta\) と \(\theta+d\theta\) の間へ出ていきます。淡い球はガイガーとマースデンの硫化亜鉛スクリーンを表します。実物のスクリーンは数センチメートル先にあり、そこでは粒子の最後の向きだけが効くので、ここでは枠の端に描いています。オレンジの光点ひとつひとつが、次の図の模擬ビームの粒子 1 個の最後の向きです（このビームの幅は \(6d\) なので、正面から \(${fmt((2 * Math.atan(1 / 12)) / DEG, 1)}^\circ\) 以内には何も届きません）。金色の球をドラッグすると \(b\) を変えられます。原子核、核子、アルファ粒子は正しい縮尺で、枠の半径は ${fmt(Rr, 0)} fm です。`));
+      L.setText(st.cap2, T(tx`A beam of ${NBEAM.toLocaleString('en')} particles spread evenly over a disc of radius \(6d\), sorted by deflection: counts per unit solid angle (dots, with \(\pm\sqrt N\) bars) against Rutherford's \(d\sigma/d\Omega=(d/4)^2/\sin^4(\theta/2)\). The vertical axis is \(\log_{10}\) of \(d\sigma/d\Omega\) in barns per steradian. Fire the beam to watch the same particles build up as flashes on the screen.`, tx`半径 \(6d\) の円板に一様に広がる ${NBEAM.toLocaleString('en')} 個の粒子のビームを、曲がった角度で仕分けたものです。単位立体角あたりの数（点、誤差棒は \(\pm\sqrt N\)）を、ラザフォードの \(d\sigma/d\Omega=(d/4)^2/\sin^4(\theta/2)\) と比べます。縦軸は \(d\sigma/d\Omega\)（バーン毎ステラジアン）の \(\log_{10}\) です。「ビームを撃つ」を押すと、同じ粒子がスクリーン上の光点としてたまっていく様子が見られます。`));
       L.setText(st.cap3, T(tx`The deflection against the impact parameter, \(\theta=2\arctan(d/2b)\). Once \(b\) drops below \(d/2\), the particle is sent backwards. Drag the gold point.`, tx`衝突パラメーターに対する曲がる角 \(\theta=2\arctan(d/2b)\) です。\(b\) が \(d/2\) より小さくなると、粒子は後ろへはね返されます。金色の点をドラッグしてください。`));
 
       // histogram of the simulated beam
@@ -269,7 +269,7 @@
       let backN = 0;
       st.anim = L.animator(st.ah, (dt, t, lab) => {
         const count = Math.min(NBEAM, Math.round(150 * Math.exp(1.25 * t)));
-        backN = drawHist(count);
+        backN = drawHist(count); st.hitCount = count; st.setHits?.(count);
         lab.textContent = T(`${count.toLocaleString('en')} particles, ${backN} turned back past 90°`, `${count.toLocaleString('en')} 個、90° を超えてはね返ったもの ${backN} 個`);
         return count < NBEAM;
       }, { autoplay: false, once: true, initialT: 99, playLabel: T('Fire the beam', 'ビームを撃つ') });
@@ -283,7 +283,7 @@
       tf.handle(Math.min(b, BX), th / DEG, { c: 'hl', axis: 'x', bounds: [0, BX, 0, 180], label: T('impact parameter', '衝突パラメーター'), onDrag: (x) => ctx.set('b', Math.round(x * 2) / 2) });
 
       st.leg.replaceChildren();
-      L.legend(st.leg, [{ c: 'c1', label: T(tx`Rutherford \((d/4)^2/\sin^4(\theta/2)\), \(\theta(b)\)`, tx`ラザフォードの式 \((d/4)^2/\sin^4(\theta/2)\)、\(\theta(b)\)`) }, { c: 'c2', kind: 'dot', label: T('simulated beam', 'ビームの模擬計算') }, { c: 'hl', kind: 'dot', label: T('the orbit you are dragging', 'ドラッグしている軌道') }, { c: 'c3', kind: 'fill', label: T(tx`ring \(db\) and its band \(d\theta\)`, tx`輪 \(db\) とそれに対応する帯 \(d\theta\)`) }]);
+      L.legend(st.leg, [{ c: 'c1', label: T(tx`Rutherford \((d/4)^2/\sin^4(\theta/2)\), \(\theta(b)\)`, tx`ラザフォードの式 \((d/4)^2/\sin^4(\theta/2)\)、\(\theta(b)\)`) }, { c: 'c2', kind: 'dot', label: T('simulated beam: counts, and flashes on the screen', 'ビームの模擬計算：計数とスクリーン上の光点') }, { c: 'hl', kind: 'dot', label: T('the orbit you are dragging', 'ドラッグしている軌道') }, { c: 'c3', kind: 'fill', label: T(tx`ring \(db\) and its band \(d\theta\)`, tx`輪 \(db\) とそれに対応する帯 \(d\theta\)`) }]);
       const touch = rmin < Rc;
       ctx.readout([
         { k: T(tx`head-on closest approach \(d=Z_1Z_2e^2/4\pi\varepsilon_0E\)`, tx`正面衝突での最接近距離 \(d=Z_1Z_2e^2/4\pi\varepsilon_0E\)`), v: tx`\(${fmt(d, 2)}\ \mathrm{fm}\)` },
@@ -295,39 +295,88 @@
         ? T('On this orbit the alpha particle reaches the nuclear surface, where the strong force acts and the pure Coulomb law no longer holds. Deviations from Rutherford\'s formula at high energy and large angle were how the size of nuclei was first measured.', 'この軌道では、アルファ粒子が原子核の表面に届きます。そこでは強い力がはたらき、純粋なクーロンの法則は成り立ちません。高いエネルギー、大きな角度でのラザフォードの式からのずれこそが、原子核の大きさを初めて測る手がかりになりました。')
         : T(tx`The whole picture scales with \(d\): halve the energy and every orbit doubles in size with the same shape. The \(1/\sin^4\) law is why a few particles in tens of thousands bounce back, and only a tiny, massive, charged centre can do that.`, tx`図全体は \(d\) に比例して伸び縮みします。エネルギーを半分にすると、どの軌道も形を変えずに 2 倍の大きさになります。数万個に数個の粒子がはね返るのは \(1/\sin^4\) 則のためで、それができるのは小さく重い、電荷をもつ中心だけです。`));
 
-      const ph = (b0, phi, X) => { const o = ruthOrbit(b0, d, X, Rr); const cp = Math.cos(phi), sp = Math.sin(phi), k = SC / Rr; return o.pts.map(([x, y]) => [x * k, y * cp * k, y * sp * k]); };
+      // an exact orbit in the plane at azimuth phi round the beam axis, in scene units. It is followed out to the frame
+      // radius, or a little past its own closest approach when it never comes that near.
+      const ph = (b0, phi, X, n = 220) => { const o = ruthOrbit(b0, d, X, Math.max(Rr, 1.12 * (b0 < 1e-9 ? d : ruthRmin(b0, d))), n); const cp = Math.cos(phi), sp = Math.sin(phi), k = SC / Rr; return o.pts.map(([x, y]) => [x * k, y * cp * k, y * sp * k]); };
+      const dashes = (a, b, len = 0.085) => { const L0 = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(L0 / (2 * len))), out = []; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 0.5) / n; out.push([[a[0] + t0 * (b[0] - a[0]), a[1] + t0 * (b[1] - a[1]), a[2] + t0 * (b[2] - a[2])], [a[0] + t1 * (b[0] - a[0]), a[1] + t1 * (b[1] - a[1]), a[2] + t1 * (b[2] - a[2])]]); } return out; };
+      const circle = (fn, n = 120) => { const out = []; for (let i = 0; i < n; i++) out.push([fn((i / n) * TAU), fn(((i + 1) / n) * TAU)]); return out; };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 1.02, maxH: 600, camera: [3.2, -9.6, 3.6], target: [0, 0, 0.15], fov: 34,
-        label: T('3D Rutherford scattering: a beam of alpha particles deflected by a nucleus. Drag to rotate, drag the gold sphere to change the impact parameter.', '3D のラザフォード散乱。アルファ粒子のビームが原子核で曲げられます。ドラッグで回転、金色の球をドラッグすると衝突パラメーターが変わります。'),
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 1.02, maxH: 600, camera: [2.5, -12.6, 3.5], target: [-0.1, 0, 0.1], fov: 34, shadows: false,
+        label: T('3D Rutherford scattering: a beam of alpha particles deflected by a nucleus, with the screen that records where they go. Drag to rotate, drag the gold sphere to change the impact parameter.', '3D のラザフォード散乱。アルファ粒子のビームが原子核で曲げられ、行き先をスクリーンが記録します。ドラッグで回転、金色の球をドラッグすると衝突パラメーターが変わります。'),
         init(S) {
-          st.flat = false; st.S = S; st.nkey = null;
-          st.fan = S.lines([], { c: 'c1', opacity: 0.5 });
-          st.hi = S.tube([[-3, 0, 0.5], [0, 0, 0.5], [3, 0, 0.5]], { r: 0.016, c: 'hl', n: 220 });
-          st.ring = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 4, nv: 96, c: 'c3', opacity: 0.55, rough: 0.5 });
-          st.band = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 12, nv: 128, c: 'c3', opacity: 0.42, rough: 0.5 });
-          st.rays = S.lines([], { c: 'c3', opacity: 0.3 });
-          st.rim = S.lines([], { c: 'muted', opacity: 0.35 });
-          st.axis = S.lines([[[-SC * 1.05, 0, 0], [SC * 1.05, 0, 0]]], { c: 'muted', opacity: 0.45 });
-          st.alphas = S.points([], { c: 'c2', r: 0.03, max: 80 });
-          st.hdl = S.handle([-SC, 0, 0.5], { c: 'hl', r: 0.075, plane: [[0, 1, 0], [0, 0, 0]], label: tx`\(b\)`, onDrag: (p) => { const c = st.cur, bb = clamp((p.z * c.Rr) / SC, 0, 60); ctx.set('b', Math.round(bb * 2) / 2); return [-SC, 0, (bb * SC) / c.Rr]; } });
-          st.lbl = { nuc: S.label(T('nucleus', '原子核'), [0, 0, -0.3], { small: true }), th: S.label(tx`\(\theta\)`, [1, 0, 1], { math: true }), beam: S.label(T('beam', 'ビーム'), [-SC, 0, -0.75], { small: true }) };
-          st.tau = 0;
+          const THREE = S.THREE;
+          st.flat = false; st.S = S; st.nkey = null; st.hkey = null;
+          // the zinc sulphide screen: only its far wall is drawn, so the orbits inside stay in clear view
+          const sph = (R) => (a, w) => [R * Math.cos(a), R * Math.sin(a) * Math.cos(w), R * Math.sin(a) * Math.sin(w)];
+          st.screen = S.surface(sph(SC), { u: [0, PI], v: [0, TAU], nu: 48, nv: 96, c: S.dark ? '#c9d2bd' : '#aab59a', opacity: S.dark ? 0.07 : 0.11, rough: 0.95, coat: 0, side: THREE.BackSide });
+          const grat = [];
+          for (const a of [30, 60, 90, 120, 150]) { const p = sph(SC)(a * DEG, 0); grat.push(...circle((w) => sph(SC)(a * DEG, w), 96)); grat.push([[p[0] * 0.985, 0, -p[1] * 0.985], [p[0] * 1.03, 0, -p[1] * 1.03]]); }
+          grat.push(...circle((w) => [SC * Math.cos(w), 0, SC * Math.sin(w)], 180));
+          st.grat = S.lines(grat, { c: 'muted', opacity: S.dark ? 0.26 : 0.3, w: 1 });
+          st.ticks = [30, 60, 90, 120, 150].map((a) => S.label(a + '°', [1.07 * SC * Math.cos(a * DEG), 0, -1.07 * SC * Math.sin(a * DEG)], { small: true, c: 'muted', align: 'middle', dy: 7 }));
+          // scintillations: one small flat flash on the screen for every particle of the simulated beam
+          const hm = new THREE.MeshBasicMaterial({ color: S.colour('c2'), transparent: true, opacity: S.dark ? 0.85 : 0.8, depthWrite: false, side: THREE.DoubleSide });
+          st.hits = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 6), hm, NBEAM);
+          st.hits.frustumCulled = false; st.hits.castShadow = false; st.hits.userData.noOcclude = true; st.hits.raycast = () => {}; st.hits.count = 0; S.add(st.hits);
+          st.setHits = (n) => { st.hitCount = n; if (st.hits.count !== n) { st.hits.count = n; S.invalidate(); } };
+          // the beam axis
+          st.axis = S.arrow([-SC * 1.3, 0, 0], [SC * 2.52, 0, 0], { c: 'muted', r: 0.011, head: 0.2, noShadow: true });
+          // one plane through the axis: the family of orbits, coloured by impact parameter
+          st.fan = S.lines([[[0, 0, 0], [0, 0, 0]]], { colours: [S.cols.c1], opacity: 1, w: 1.9 });
+          // the ring b .. b + db at the entrance, the sheet of orbits through it, and the band of directions it feeds
+          st.sheet = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 110, nv: 72, c: 'c3', opacity: S.dark ? 0.1 : 0.12, rough: 0.6, coat: 0 });
+          st.gen = S.lines([], { c: 'c3', opacity: 0.4, w: 1.1 });
+          st.ring = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 2, nv: 96, c: 'c3', opacity: 0.6, rough: 0.5, coat: 0 });
+          st.band = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 8, nv: 128, c: 'c3', opacity: 0.58, rough: 0.5, coat: 0 });
+          st.edges = S.lines([], { c: 'c3', opacity: 0.95, w: 1.5 });
+          // the selected orbit, its asymptotes, and the angle between them marked at the nucleus
+          st.hi = S.tube([[-3, 0, 0.5], [0, 0, 0.5], [3, 0, 0.5]], { r: 0.026, c: 'hl', n: 220, glow: S.dark ? 0.25 : 0 });
+          st.hiHead = S.arrow([0, 0, 0], [0.3, 0, 0], { c: 'hl', r: 0.03, head: 0.22, noShadow: true });
+          st.asym = S.lines([], { c: 'hl', opacity: 0.85, w: 1.4 });
+          st.arc = S.lines([], { c: 'hl', opacity: 1, w: 2.6 });
+          st.mark = S.sphere([SC, 0, 0], 0.05, { c: 'hl', glow: 0.3 });
+          st.dim = S.lines([], { c: 'ink', opacity: 0.85, w: 1.5 });
+          // alpha particles: two protons and two neutrons each, with a glow and a short trail
+          st.alP = S.points([], { c: '#c8463c', r: 0.03, max: 80 }); st.alN = S.points([], { c: '#9aa3ad', r: 0.03, max: 80 });
+          st.alG = S.points([], { c: 'c2', r: 0.08, max: 80, opacity: 0.22, glow: S.dark ? 0.7 : 0.35 });
+          st.trail = S.lines([[[0, 0, 0], [0, 0, 0]]], { colours: [S.cols.c2], opacity: 0.95, w: 2.2 });
+          st.hdl = S.handle([-SC, 0, 0.5], { c: 'hl', r: 0.075, plane: [[0, 1, 0], [0, 0, 0]], onDrag: (p) => { const c = st.cur, bb = clamp((p.z * c.Rr) / SC, 0, 60); ctx.set('b', Math.round(bb * 2) / 2); return [-SC, 0, (bb * SC) / c.Rr]; } });
+          st.lbl = {
+            nuc: S.label(T('nucleus', '原子核'), [0, 0, -0.3], { small: true, align: 'middle', dy: 15 }),
+            th: S.label(tx`\(\theta\)`, [1, 0, 1], { math: true, align: 'middle', dy: 8 }),
+            b: S.label(tx`\(b\)`, [-SC, 0, 0.3], { math: true, align: 'end', dx: -9, dy: 9 }),
+            beam: S.label(T('beam', 'ビーム'), [-SC * 1.24, 0, 0], { small: true, align: 'middle', dy: 18 }),
+            scr: S.label(T('screen', 'スクリーン'), [1.03 * SC * Math.cos(128 * DEG), 0, 1.03 * SC * Math.sin(128 * DEG)], { small: true, c: 'muted', align: 'end', dx: -4, dy: 0 }),
+          };
+          const TET = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map((q) => q.map((x) => x / Math.sqrt(3)));
+          const posAt = (P, t) => {
+            let lo = 0, hi = P.t.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P.t[m] < t) lo = m; else hi = m; }
+            const w = clamp((t - P.t[lo]) / Math.max(1e-9, P.t[hi] - P.t[lo]), 0, 1), a = P.p[lo], c = P.p[hi];
+            return [a[0] + w * (c[0] - a[0]), a[1] + w * (c[1] - a[1]), a[2] + w * (c[2] - a[2])];
+          };
+          st.placeAlphas = () => {
+            if (!st.paths) return;
+            const rN = st.rN, e = 1.2247 * rN, pp = [], nn = [], gg = [], tr = [], tc = [], NT = 8, plate = S.cols.plate;
+            for (const P of st.paths) for (const ph0 of [0]) {
+              const span = P.T + 0.5, t = (st.tau * 1.5 + ((P.off + ph0) % 1) * span) % span;
+              if (t > P.T) continue;
+              const q = posAt(P, t); gg.push(q);
+              TET.forEach((o, i) => (i < 2 ? pp : nn).push([q[0] + e * o[0], q[1] + e * o[1], q[2] + e * o[2]]));
+              let prev = q;
+              for (let j = 1; j <= NT; j++) { const tj = t - j * 0.075; if (tj < 0) break; const r = posAt(P, tj); tr.push([prev, r]); tc.push(S.cols.c2.clone().lerp(plate, (j - 0.5) / NT)); prev = r; }
+            }
+            st.alP.update(pp, null, pp.map(() => rN)); st.alN.update(nn, null, nn.map(() => rN)); st.alG.update(gg, null, gg.map(() => 2.0 * rN));
+            if (tr.length) { st.trail.visible = true; st.trail.update(tr, tc); } else st.trail.visible = false;
+          };
+          st.tau = 1.3;
           S.animate((dt) => {
             if (S.reduced() || !st.paths) return false;
             st.tau += Math.min(dt || 0.016, 0.05);
-            const pos = [];
-            for (const P of st.paths) {
-              const T0 = P.T, t = (st.tau * 1.6 + P.off * T0) % (T0 + 0.6);
-              if (t > T0) continue;
-              let lo = 0, hi = P.t.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P.t[m] < t) lo = m; else hi = m; }
-              const w = (t - P.t[lo]) / Math.max(1e-9, P.t[hi] - P.t[lo]), a = P.p[lo], c = P.p[hi];
-              pos.push([a[0] + w * (c[0] - a[0]), a[1] + w * (c[1] - a[1]), a[2] + w * (c[2] - a[2])]);
-            }
-            st.alphas.update(pos); return true;
+            st.placeAlphas(); return true;
           });
         },
         update(S) {
-          const c = st.cur, k = SC / c.Rr, X = c.Rr;
+          const c = st.cur, k = SC / c.Rr, X = c.Rr, THREE = S.THREE;
           // nucleus: real nucleons at the right size
           const nkey = c.A + '|' + c.Rr;
           if (st.nkey !== nkey) {
@@ -335,40 +384,74 @@
             const nu = seedNucleus(c.Z2, c.A, c.Rn), rN = 0.86 * k;
             st.nucP = S.points(nu.pts.filter((_, i) => nu.isP[i]).map((p) => p.map((q) => q * k)), { c: '#c8463c', r: rN, max: 120 });
             st.nucN = S.points(nu.pts.filter((_, i) => !nu.isP[i]).map((p) => p.map((q) => q * k)), { c: '#9aa3ad', r: rN, max: 160 });
-            st.alphas.update([]); st.nkey = nkey;
+            st.nkey = nkey; st.rN = rN;
           }
-          // the fan of orbits, in eight planes round the axis
-          const segs = [], paths = [];
+          // where each particle of the simulated beam lands on the far screen: its final direction, at a random azimuth.
+          // The angles do not depend on d (the beam is 6d wide), so this is built once.
+          if (!st.hkey) {
+            const ang = beamAngles(1, 6, NBEAM), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), N3 = new THREE.Vector3(), Z3 = new THREE.Vector3(0, 0, 1), S3 = new THREE.Vector3(0.011, 0.011, 0.011);
+            let s = 24681357; const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s + 0.5) / 4294967296; };
+            for (let i = 0; i < NBEAM; i++) {
+              const a = ang[i], w = TAU * rnd();
+              N3.set(Math.cos(a), Math.sin(a) * Math.cos(w), Math.sin(a) * Math.sin(w)); P3.copy(N3).multiplyScalar(SC * 0.992);
+              Q.setFromUnitVectors(Z3, N3); M4.compose(P3, Q, S3); st.hits.setMatrixAt(i, M4);
+            }
+            st.hits.instanceMatrix.needsUpdate = true; st.hkey = 1;
+          }
+          st.hits.count = st.hitCount ?? NBEAM;
+          // the fan of orbits in the plane of the selected one, above and below the axis, paler for larger b
+          const segs = [], cols = [], paths = [];
           FAN_B.forEach((fb, i) => {
-            for (let j = 0; j < FAN_PHI; j++) {
-              const phi = (j / FAN_PHI) * TAU + (i % 2) * (PI / FAN_PHI), pts = ph(fb * c.Rr, phi, X);
-              for (let m = 0; m + 1 < pts.length; m += 2) segs.push([pts[m], pts[m + 1]]);
-              for (let m = 1; m + 1 < pts.length; m += 2) segs.push([pts[m], pts[m + 1]]);
+            const col = S.cols.c1.clone().lerp(S.cols.plate, (0.5 * i) / (FAN_B.length - 1));
+            for (const sg of [1, -1]) {
+              const pts = ph(fb * c.Rr, (sg * PI) / 2, X, 64);   // few, long segments: the screen-space ribbons have no joins
+              for (let m = 0; m + 1 < pts.length; m++) { segs.push([pts[m], pts[m + 1]]); cols.push(col); }
               paths.push(pts);
             }
           });
-          st.fan.update(segs);
+          st.fan.update(segs, cols);
           const hp = ph(c.b, PI / 2, X); st.hi.update(hp); paths.push(hp);
+          { const a = hp[hp.length - 4], q = hp[hp.length - 1], dv = [q[0] - a[0], q[1] - a[1], q[2] - a[2]], n = Math.hypot(...dv) || 1; st.hiHead.set(q, dv.map((x) => (x / n) * 0.3)); }
+          // the sheet swept by the selected orbit round the axis, and a few of the orbits on it
+          const prof = (u) => { const q = u * (hp.length - 1), i0 = Math.min(hp.length - 2, Math.floor(q)), f = q - i0, a = hp[i0], e = hp[i0 + 1]; return [a[0] + f * (e[0] - a[0]), a[2] + f * (e[2] - a[2])]; };
+          st.sheet.update((u, w) => { const [x, r] = prof(u); return [x, r * Math.cos(w), r * Math.sin(w)]; });
+          const gen = [];
+          for (let j = 0; j < 12; j++) {
+            if (j === 3) continue;
+            const w = (j / 12) * TAU, pts = hp.filter((_, m) => m % 3 === 0 || m === hp.length - 1).map((q) => [q[0], q[2] * Math.cos(w), q[2] * Math.sin(w)]);
+            for (let m = 0; m + 1 < pts.length; m++) gen.push([pts[m], pts[m + 1]]);
+            if (c.b > 0.5) paths.push(pts);
+          }
+          st.gen.update(c.b > 0.25 ? gen : []);
           // travel time along each path: speed sqrt(1 - d/r) in units of the speed at infinity
           st.paths = paths.map((pts, i) => {
             const t = [0]; let acc = 0;
             for (let m = 1; m < pts.length; m++) { const a = pts[m - 1], q = pts[m], r = Math.max(1e-6, Math.hypot(...q) / k), sp = Math.sqrt(Math.max(0.02, 1 - c.d / r)); acc += Math.hypot(q[0] - a[0], q[1] - a[1], q[2] - a[2]) / sp; t.push(acc); }
             return { p: pts, t, T: acc, off: ((i * 0.618034) % 1) };
           });
-          // entrance ring between b and b + db, at x = -X
-          st.ring.update((u, w) => { const rr = (c.b + u * c.db) * k; return [-SC + 0.002, rr * Math.cos(w), rr * Math.sin(w)]; });
-          // band on the far sphere between theta(b + db) and theta(b)
-          const Rb = SC * 0.985;
-          st.band.update((u, w) => { const a = c.th2 + u * (c.th - c.th2); return [Rb * Math.cos(a), Rb * Math.sin(a) * Math.cos(w), Rb * Math.sin(a) * Math.sin(w)]; });
-          const rays = []; for (let j = 0; j < 16; j++) { const w = (j / 16) * TAU, a = 0.5 * (c.th + c.th2); rays.push([[0, 0, 0], [Rb * Math.cos(a), Rb * Math.sin(a) * Math.cos(w), Rb * Math.sin(a) * Math.sin(w)]]); }
-          st.rays.update(rays);
-          const circ = []; for (let i = 0; i < 180; i++) { const a0 = (i / 180) * TAU, a1 = ((i + 1) / 180) * TAU; circ.push([[SC * Math.cos(a0), 0, SC * Math.sin(a0)], [SC * Math.cos(a1), 0, SC * Math.sin(a1)]]); }
-          st.rim.update(circ);
-          st.hdl.at([-SC, 0, c.b * k]);
-          const mid = Math.min(c.th, PI - 0.2);
-          st.lbl.th.set([0.95 * Math.cos(mid * 0.5), 0, 0.95 * Math.sin(mid * 0.5) + 0.05], tx`\(\theta=${fmt(c.th / DEG, 1)}^\circ\)`);
-          st.lbl.nuc.set([0, 0, -Math.max(0.22, c.Rn * k + 0.12)]);
-          if (S.reduced()) st.alphas.update([]);
+          // entrance ring at x = -X: where the orbits with impact parameters b and b + db cross that plane (a little outside
+          // b itself, since the repulsion has already begun)
+          const b0 = c.b * k, q0 = hp[0][2], q1 = ph(c.b + c.db, PI / 2, X)[0][2];
+          st.ring.update((u, w) => { const rr = q0 + u * (q1 - q0); return [-SC, rr * Math.cos(w), rr * Math.sin(w)]; });
+          // band of final directions on the screen, between theta(b + db) and theta(b)
+          const Rb = SC * 0.985, dir = (a, w, R = Rb) => [R * Math.cos(a), R * Math.sin(a) * Math.cos(w), R * Math.sin(a) * Math.sin(w)];
+          st.band.update((u, w) => dir(c.th2 + u * (c.th - c.th2), w));
+          st.edges.update([...circle((w) => [-SC, q0 * Math.cos(w), q0 * Math.sin(w)], 96), ...circle((w) => [-SC, q1 * Math.cos(w), q1 * Math.sin(w)], 96), ...circle((w) => dir(c.th, w), 128), ...circle((w) => dir(c.th2, w), 128)]);
+          // asymptotes: in along z = b, out along the direction theta; they cross at (-d/2, b). The parallel line from the
+          // nucleus points at the place on a far screen where the particle lands.
+          const C = [(-c.d / 2) * k, 0, b0], e = [Math.cos(c.th), 0, Math.sin(c.th)], Ce = C[0] * e[0] + C[2] * e[2];
+          const sOut = -Ce + Math.sqrt(Math.max(0, Ce * Ce - (C[0] * C[0] + C[2] * C[2]) + Rb * Rb)), ra = c.th < 0.5 ? 1.25 : 0.82;
+          st.asym.update([...dashes([-SC, 0, b0], C), ...dashes(C, [C[0] + sOut * e[0], 0, C[2] + sOut * e[2]]), ...dashes([0, 0, 0], [Rb * e[0], 0, Rb * e[2]])]);
+          const arc = []; { const n = Math.max(8, Math.round(c.th / 0.05)); for (let i = 0; i < n; i++) { const a0 = (i / n) * c.th, a1 = ((i + 1) / n) * c.th; arc.push([[ra * Math.cos(a0), 0, ra * Math.sin(a0)], [ra * Math.cos(a1), 0, ra * Math.sin(a1)]]); } }
+          st.arc.update(arc);
+          st.mark.at([Rb * e[0], 0, Rb * e[2]]);
+          { const la = Math.max(c.th / 2, 0.16); st.lbl.th.set([(ra + 0.22) * Math.cos(la), 0, (ra + 0.22) * Math.sin(la)], tx`\(\theta=${fmt(c.th / DEG, 1)}^\circ\)`); }
+          // the impact parameter as a dimension line from the axis to the incoming asymptote
+          st.dim.update(b0 > 0.03 ? [[[-SC, 0, 0], [-SC, 0, b0]], [[-SC - 0.07, 0, 0], [-SC + 0.07, 0, 0]], [[-SC - 0.07, 0, b0], [-SC + 0.07, 0, b0]]] : []);
+          st.lbl.b.set([-SC, 0, Math.max(0.5 * b0, 0.12)]);
+          st.hdl.at([-SC, 0, b0]);
+          st.lbl.nuc.set([0, 0, -(c.Rn * k + 0.03)]);
+          st.placeAlphas();
           S.invalidate();
         },
         fallback() {

@@ -30975,5 +30975,492 @@
         "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/"
       }
     ]
+  },
+  {
+    "slug": "algebraic-varieties",
+    "title": [
+      "Algebraic varieties: shapes cut out by polynomials",
+      "代数多様体：多項式が切り出す図形"
+    ],
+    "description": [
+      "An algebraic variety is the set of common solutions of a system of polynomial equations. Fix a field \\(k\\) and write \\(\\mathbb A^n\\) for \\(k^n\\). For a set of polynomials, or equivalently the ideal \\(J\\subset k[x_1,\\dots,x_n]\\) they generate, the variety is \\(V(J)=\\{p\\in\\mathbb A^n: f(p)=0\\ \\text{for all}\\ f\\in J\\}\\); in the other direction, a set of points \\(X\\) has the ideal \\(I(X)\\) of all polynomials that vanish on it. The two operations reverse inclusions and trade geometry for algebra: \\(V(J_1)\\cup V(J_2)=V(J_1J_2)\\), \\(V(J_1)\\cap V(J_2)=V(J_1+J_2)\\), so \\(V(xy)\\) is the union of the two axes and \\(V(x,y)\\) their intersection. Hilbert's Nullstellensatz says how faithful the dictionary is: if \\(k\\) is algebraically closed, then \\(I(V(J))=\\sqrt J\\), the set of polynomials some power of which lies in \\(J\\), and in particular \\(V(J)\\) is empty only when \\(1\\in J\\). Over \\(\\mathbb R\\) this fails, since \\(x^2+y^2+1\\) has no real zeros at all, and that is the standing caution for this page: every picture here shows the real points of a variety whose full story is told over \\(\\mathbb C\\). Three numbers and one test organise the subject. The dimension of an irreducible variety is the length \\(d\\) of the longest chain \\(X_0\\subsetneq X_1\\subsetneq\\dots\\subsetneq X_d=X\\) of irreducible subvarieties: curves have dimension 1, surfaces 2, and one extra equation lowers the dimension by one. The degree of a hypersurface \\(V(f)\\), with \\(f\\) free of repeated factors, is the degree of \\(f\\), which is also the number of points in which a general line meets it when \\(k\\) is algebraically closed. And a point \\(p\\) of a \\(d\\)-dimensional variety \\(V(f_1,\\dots,f_r)\\subset\\mathbb A^n\\), the \\(f_i\\) generating its ideal, is singular exactly when the Jacobian matrix \\(\\bigl(\\partial f_i/\\partial x_j\\bigr)(p)\\) has rank less than \\(n-d\\); for a hypersurface that means \\(\\nabla f(p)=0\\). The experiments let you watch a plane curve acquire a node, a cusp or an isolated point as its coefficients cross the discriminant, turn real algebraic surfaces in space and slice them with a plane, and count the intersections of two plane curves until the total is the product of the degrees.",
+      "代数多様体とは、連立多項式方程式の共通解の集合です。体 \\(k\\) を固定し、\\(k^n\\) を \\(\\mathbb A^n\\) と書きます。多項式の集合、あるいは同じことですが、それらが生成するイデアル \\(J\\subset k[x_1,\\dots,x_n]\\) に対して、多様体を \\(V(J)=\\{p\\in\\mathbb A^n: \\text{すべての}\\ f\\in J\\ \\text{について}\\ f(p)=0\\}\\) と定めます。逆向きには、点の集合 \\(X\\) に対して、その上で 0 になる多項式全体のイデアル \\(I(X)\\) が定まります。二つの操作は包含関係を逆にし、幾何を代数に翻訳します。\\(V(J_1)\\cup V(J_2)=V(J_1J_2)\\)、\\(V(J_1)\\cap V(J_2)=V(J_1+J_2)\\) なので、\\(V(xy)\\) は二つの座標軸の和集合、\\(V(x,y)\\) はその交わりです。この辞書がどれだけ忠実かを述べるのがヒルベルトの零点定理です。\\(k\\) が代数閉体なら \\(I(V(J))=\\sqrt J\\) が成り立ちます。右辺は、何乗かすると \\(J\\) に入る多項式の全体です。とくに \\(V(J)\\) が空になるのは \\(1\\in J\\) のときに限ります。\\(\\mathbb R\\) 上ではこれは成り立ちません。\\(x^2+y^2+1\\) には実の零点が一つもないからです。これがこのページ全体にかかわる注意です。ここに出てくる図はどれも多様体の実点を描いたもので、話の全体は \\(\\mathbb C\\) 上で語られます。この分野を整理するのは三つの数と一つの判定法です。既約な多様体の次元とは、既約な部分多様体の列 \\(X_0\\subsetneq X_1\\subsetneq\\dots\\subsetneq X_d=X\\) の最大の長さ \\(d\\) のことです。曲線は 1 次元、曲面は 2 次元で、方程式を一つ加えると次元は一つ下がります。重複因子をもたない \\(f\\) が定める超曲面 \\(V(f)\\) の次数は \\(f\\) の次数で、\\(k\\) が代数閉体なら、これは一般の直線との交点の個数でもあります。そして、\\(d\\) 次元の多様体 \\(V(f_1,\\dots,f_r)\\subset\\mathbb A^n\\)（\\(f_i\\) はそのイデアルを生成するとします）の点 \\(p\\) が特異点であるのは、ヤコビ行列 \\(\\bigl(\\partial f_i/\\partial x_j\\bigr)(p)\\) の階数が \\(n-d\\) より小さいとき、かつそのときに限ります。超曲面なら \\(\\nabla f(p)=0\\) という条件です。ここでの実験では、係数が判別式を横切るときに平面曲線に結節点、尖点、孤立点が生じる様子を見たり、空間の実代数曲面を回して平面で切ったり、二つの平面曲線の交点を数えて合計が次数の積になるまで追いかけたりできます。"
+    ],
+    "group": "geometry",
+    "prerequisite": [
+      "Linear algebra (rank, matrices), polynomials in several variables and their factorisation, fields and the complex numbers, partial derivatives",
+      "線形代数（階数、行列）、多変数の多項式とその因数分解、体と複素数、偏微分"
+    ],
+    "source": "A. Gathmann · Algebraic Geometry, class notes (RPTU Kaiserslautern-Landau)",
+    "url": "https://agag-gathmann.math.rptu.de/de/alggeom.php",
+    "labs": [
+      {
+        "id": "plane-curve-singularities",
+        "title": [
+          "1. Plane curves and their singular points",
+          "1. 平面曲線とその特異点"
+        ],
+        "body": [
+          "A plane curve is the zero set of one polynomial \\(f(x,y)\\). Where the gradient \\(\\nabla f=(f_x,f_y)\\) is not zero the implicit function theorem makes the curve a smooth arc with tangent line \\(f_x(p)(x-x_0)+f_y(p)(y-y_0)=0\\). The singular points are the points where that fails: \\(f=f_x=f_y=0\\), three equations in two unknowns, so a curve chosen at random has none. In a family they appear on a hypersurface of the parameter space, the discriminant. Here the family is \\(y^2=p(x)\\) with \\(p(x)=(x+a)(x^2-b)\\). Since \\(f_y=2y\\) and \\(f_x=-p'(x)\\), a singular point has \\(y=0\\) and \\(x\\) a double root of \\(p\\), and that happens exactly when \\(b=0\\) or \\(b=a^2\\). The sign of \\(p''\\) at the double root decides what you see: positive gives a node, where two branches cross; negative gives an isolated real point; zero, which happens only at \\(a=b=0\\), gives the cusp \\(y^2=x^3\\). Drag the gold point in the parameter plane across the two curves of the discriminant, or press the button to sweep \\(b\\).",
+          "平面曲線とは、一つの多項式 \\(f(x,y)\\) の零点集合です。勾配 \\(\\nabla f=(f_x,f_y)\\) が 0 でないところでは、陰関数定理によって曲線は滑らかな弧になり、接線は \\(f_x(p)(x-x_0)+f_y(p)(y-y_0)=0\\) です。それが成り立たない点が特異点で、条件は \\(f=f_x=f_y=0\\) です。未知数二つに方程式三つなので、でたらめに選んだ曲線には特異点はありません。曲線の族の中では、特異点はパラメータ空間の超曲面の上で現れます。これが判別式です。ここで扱う族は \\(y^2=p(x)\\)、\\(p(x)=(x+a)(x^2-b)\\) です。\\(f_y=2y\\)、\\(f_x=-p'(x)\\) なので、特異点では \\(y=0\\) で、\\(x\\) は \\(p\\) の重根です。これが起こるのはちょうど \\(b=0\\) または \\(b=a^2\\) のときです。重根での \\(p''\\) の符号で見え方が決まります。正なら二つの枝が交わる結節点、負なら孤立した実点、そして \\(a=b=0\\) でだけ起こる 0 の場合は尖点 \\(y^2=x^3\\) です。パラメータ平面の金色の点をドラッグして判別式の二つの曲線を横切らせるか、ボタンを押して \\(b\\) を動かしてください。"
+        ],
+        "formula": "f(x,y)=y^2-(x+a)(x^2-b),\\qquad \\operatorname{Sing}V(f)=\\{f=f_x=f_y=0\\}=\\{(x_0,0):p(x_0)=p'(x_0)=0\\},\\qquad \\operatorname{disc}(p)=4b\\,(a^2-b)^2,\\qquad f\\approx y^2-\\tfrac12p''(x_0)\\,(x-x_0)^2\\ \\ \\text{near}\\ (x_0,0)",
+        "example": [
+          "Take \\(a=-1\\), \\(b=1\\): \\(y^2=(x-1)(x^2-1)=(x-1)^2(x+1)\\). From \\(f_y=2y=0\\) we get \\(y=0\\). Then \\(f_x=-p'(x)=-(3x^2-2x-1)=-(3x+1)(x-1)\\) vanishes at \\(x=1\\) and \\(x=-\\tfrac13\\). Only \\(x=1\\) is also a root of \\(p\\), since \\(p(-\\tfrac13)=\\tfrac{32}{27}\\). So \\((1,0)\\) is the one singular point. There \\(p''(1)=6-2=4>0\\): a node, with tangent lines \\(y=\\pm\\sqrt2\\,(x-1)\\). The discriminant agrees: \\(4\\cdot1\\cdot(1-1)^2=0\\).",
+          "\\(a=-1\\)、\\(b=1\\) とします。\\(y^2=(x-1)(x^2-1)=(x-1)^2(x+1)\\) です。\\(f_y=2y=0\\) から \\(y=0\\) です。次に \\(f_x=-p'(x)=-(3x^2-2x-1)=-(3x+1)(x-1)\\) は \\(x=1\\) と \\(x=-\\tfrac13\\) で 0 になります。このうち \\(p\\) の根でもあるのは \\(x=1\\) だけです。\\(p(-\\tfrac13)=\\tfrac{32}{27}\\) だからです。したがって特異点は \\((1,0)\\) ただ一つです。そこでは \\(p''(1)=6-2=4>0\\) なので結節点で、接線は \\(y=\\pm\\sqrt2\\,(x-1)\\) です。判別式も \\(4\\cdot1\\cdot(1-1)^2=0\\) で一致します。"
+        ],
+        "caution": [
+          "The figure shows real points only. An isolated point is not a different kind of singularity over \\(\\mathbb C\\): it is a node whose two tangent lines are complex conjugates. The gradient test needs \\(f\\) without repeated factors: for \\(f=g^2\\) every point of the curve has \\(\\nabla f=0\\), although the set \\(V(g)\\) may be perfectly smooth. In the projective plane each of these cubics has one more point, \\((0:1:0)\\) at infinity, and it is always a smooth point.",
+          "図に描かれているのは実点だけです。孤立点は \\(\\mathbb C\\) 上では別種の特異点ではなく、2 本の接線が互いに複素共役になった結節点です。勾配による判定には、\\(f\\) が重複因子をもたないことが必要です。\\(f=g^2\\) なら曲線上のすべての点で \\(\\nabla f=0\\) になりますが、集合 \\(V(g)\\) はまったく滑らかかもしれません。射影平面では、これらの 3 次曲線にはもう 1 点、無限遠点 \\((0:1:0)\\) があり、そこはいつでも滑らかな点です。"
+        ],
+        "question": [
+          "Why does a randomly chosen plane curve have no singular points?",
+          "でたらめに選んだ平面曲線に特異点がないのはなぜですか？"
+        ],
+        "answer": [
+          "A singular point must satisfy three equations, \\(f=f_x=f_y=0\\), in the two unknowns \\(x,y\\). Generically three equations in two unknowns have no common solution; they acquire one only when the coefficients satisfy a condition, the vanishing of the discriminant.",
+          "特異点は、二つの未知数 \\(x,y\\) についての三つの方程式 \\(f=f_x=f_y=0\\) を満たさなければなりません。未知数二つに方程式三つでは、一般には共通解がありません。共通解ができるのは、係数がある条件、つまり判別式が 0 になるという条件を満たすときだけです。"
+        ],
+        "params": [
+          [
+            "a",
+            "Parameter \\(a\\)",
+            "パラメータ \\(a\\)",
+            -2,
+            2,
+            0.1,
+            -1
+          ],
+          [
+            "b",
+            "Parameter \\(b\\)",
+            "パラメータ \\(b\\)",
+            -1,
+            4,
+            0.01,
+            1
+          ]
+        ],
+        "source": "A. Gathmann · Algebraic Geometry, class notes (RPTU Kaiserslautern-Landau)",
+        "url": "https://agag-gathmann.math.rptu.de/de/alggeom.php"
+      },
+      {
+        "id": "surface-level-sets",
+        "title": [
+          "2. Surfaces in space: singular points and plane sections",
+          "2. 空間の曲面：特異点と平面による切り口"
+        ],
+        "body": [
+          "One polynomial equation in three unknowns cuts out a surface. Take a polynomial \\(F(x,y,z)\\) and look at its level sets \\(F=t\\). A point of the level set is singular when \\(\\nabla F=0\\) there, so the singular surfaces in the family are exactly the levels through a critical point of \\(F\\): for all other \\(t\\) the surface is smooth. Three examples are built in. The quadric \\(x^2+y^2-z^2=t\\) passes from a hyperboloid of two sheets through the cone to a hyperboloid of one sheet, and the cone point is where the two sheets meet. The cubic \\(x^2+y^2+z^2-2xyz-1=t\\) is the Cayley cubic at \\(t=0\\), with four nodes at once. The Whitney umbrella \\(x^2-y^2z=t\\) at \\(t=0\\) is singular along a whole line. The surface is drawn from its equation: a mesh whose vertices are moved onto \\(F=t\\) by Newton's method and shaded with the true normal \\(\\nabla F/|\\nabla F|\\). Then cut it: a plane is itself a variety of degree 1, and substituting it into \\(F=t\\) leaves a polynomial in two variables, so the section is a plane curve of the same degree. Drag the gold handle to slide the plane and watch the curve beside the surface.",
+          "未知数三つの多項式方程式一つは、曲面を切り出します。多項式 \\(F(x,y,z)\\) をとり、その等位面 \\(F=t\\) を考えます。等位面の点が特異点になるのはそこで \\(\\nabla F=0\\) となるときなので、族の中で特異な曲面は、ちょうど \\(F\\) の臨界点を通る等位面です。それ以外の \\(t\\) では曲面は滑らかです。例を三つ用意しました。2 次曲面 \\(x^2+y^2-z^2=t\\) は、二葉双曲面から円錐を経て一葉双曲面へ移り、円錐の頂点は二つの葉が出会う場所です。3 次曲面 \\(x^2+y^2+z^2-2xyz-1=t\\) は \\(t=0\\) でケーリーの 3 次曲面になり、一度に 4 個の結節点をもちます。ホイットニーの傘 \\(x^2-y^2z=t\\) は \\(t=0\\) で直線全体に沿って特異です。曲面は方程式そのものから描いています。網目の頂点をニュートン法で \\(F=t\\) の上へ動かし、真の法線 \\(\\nabla F/|\\nabla F|\\) で陰影をつけています。次に切ってみましょう。平面はそれ自身が 1 次の多様体で、平面の式を \\(F=t\\) に代入すると 2 変数の多項式が残るので、切り口は同じ次数の平面曲線です。金色のハンドルをドラッグして平面を動かし、曲面の横の曲線を見てください。"
+        ],
+        "formula": "X_t=\\{F=t\\},\\qquad \\operatorname{Sing}X_t=\\{p: F(p)=t,\\ \\nabla F(p)=0\\},\\qquad F=x^2+y^2-z^2,\\quad x^2+y^2+z^2-2xyz-1,\\quad x^2-y^2z,\\qquad H=\\{x\\sin\\varphi+z\\cos\\varphi=h\\},\\qquad \\dim(X\\cap H)=\\dim X-1,\\quad \\deg(X\\cap H)=\\deg X",
+        "example": [
+          "For the cubic, \\(\\nabla F=2\\,(x-yz,\\ y-xz,\\ z-xy)\\). From \\(x=yz\\) and \\(y=xz\\) we get \\(x=xz^2\\), so \\(x=0\\) or \\(z=\\pm1\\). If \\(x=0\\) then \\(y=0\\) and \\(z=0\\): the origin, where \\(F=-1\\). If \\(z=1\\) then \\(x=y\\) and \\(x^2=1\\): the points \\((1,1,1)\\) and \\((-1,-1,1)\\). If \\(z=-1\\) then \\(x=-y\\) and \\(x^2=1\\): \\((1,-1,-1)\\) and \\((-1,1,-1)\\). At all four \\(F=3-2-1=0\\). So the level \\(t=0\\) has four singular points and the level \\(t=-1\\) has one. At \\((1,1,1)\\) the matrix of second derivatives has eigenvalues \\(4,4,-2\\), of mixed sign and none zero, so the surface looks there like the cone \\(4u^2+4v^2=2w^2\\): a node.",
+          "3 次曲面では \\(\\nabla F=2\\,(x-yz,\\ y-xz,\\ z-xy)\\) です。\\(x=yz\\) と \\(y=xz\\) から \\(x=xz^2\\) となり、\\(x=0\\) または \\(z=\\pm1\\) です。\\(x=0\\) なら \\(y=0\\)、\\(z=0\\) で、これは原点です。そこでは \\(F=-1\\) です。\\(z=1\\) なら \\(x=y\\)、\\(x^2=1\\) で、点 \\((1,1,1)\\) と \\((-1,-1,1)\\) が得られます。\\(z=-1\\) なら \\(x=-y\\)、\\(x^2=1\\) で、\\((1,-1,-1)\\) と \\((-1,1,-1)\\) です。この 4 点ではどれも \\(F=3-2-1=0\\) です。したがって等位面 \\(t=0\\) には特異点が 4 個、\\(t=-1\\) には 1 個あります。\\((1,1,1)\\) での 2 階微分の行列の固有値は \\(4,4,-2\\) で、符号が混ざり 0 を含まないので、曲面はそこで円錐 \\(4u^2+4v^2=2w^2\\) のように見えます。結節点です。"
+        ],
+        "caution": [
+          "Only the real points inside a ball are drawn; the surfaces themselves go on to infinity. Real pictures can mislead about dimension: at \\(t=-1\\) the cubic has an isolated real point, and the Whitney umbrella carries a real line (its handle, \\(z<0\\)) that no real surface surrounds. The rule \\(\\dim(X\\cap H)=\\dim X-1\\) is a statement about irreducible \\(X\\) not contained in \\(H\\) over an algebraically closed field, and the degree is kept when components are counted with multiplicity; the real section can be empty, and it becomes singular wherever the plane is tangent to the surface or passes through a singular point.",
+          "描かれているのは球の内側の実点だけで、曲面そのものは無限に続きます。実の図は次元について誤解を招くことがあります。\\(t=-1\\) の 3 次曲面には孤立した実点があり、ホイットニーの傘には、まわりに実曲面のない実直線（傘の柄、\\(z<0\\)）がついています。\\(\\dim(X\\cap H)=\\dim X-1\\) という規則は、代数閉体上で、\\(H\\) に含まれない既約な \\(X\\) についての主張で、次数は成分を重複度をこめて数えたときに保たれます。実の切り口は空になることもあり、平面が曲面に接するところや特異点を通るところでは、切り口は特異になります。"
+        ],
+        "question": [
+          "Why is the level set of a polynomial smooth for all but finitely many levels?",
+          "多項式の等位面が、有限個を除くすべての値で滑らかなのはなぜですか？"
+        ],
+        "answer": [
+          "A level \\(F=t\\) is singular only if it contains a critical point of \\(F\\), so \\(t\\) must be a critical value. The critical points form a variety on each connected piece of which \\(F\\) is constant, and a variety has finitely many pieces, so there are finitely many critical values.",
+          "等位面 \\(F=t\\) が特異になるのは \\(F\\) の臨界点を含むときだけなので、\\(t\\) は臨界値でなければなりません。臨界点の全体は多様体で、その連結な部分のそれぞれの上で \\(F\\) は一定です。多様体の連結な部分は有限個なので、臨界値も有限個です。"
+        ],
+        "params": [
+          [
+            "surf",
+            "Surface",
+            "曲面",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Quadric",
+                "2 次曲面"
+              ],
+              [
+                "Cayley cubic",
+                "ケーリーの 3 次曲面"
+              ],
+              [
+                "Whitney umbrella",
+                "ホイットニーの傘"
+              ]
+            ]
+          ],
+          [
+            "t",
+            "Level \\(t\\)",
+            "等位面の値 \\(t\\)",
+            -1,
+            1,
+            0.02,
+            0
+          ],
+          [
+            "hgt",
+            "Plane offset \\(h\\)",
+            "平面の位置 \\(h\\)",
+            -2.5,
+            2.5,
+            0.05,
+            0.8
+          ],
+          [
+            "tilt",
+            "Plane tilt \\(\\varphi\\) (°)",
+            "平面の傾き \\(\\varphi\\)（°）",
+            0,
+            90,
+            1,
+            25
+          ]
+        ],
+        "source": "A. Gathmann · Algebraic Geometry, class notes (RPTU Kaiserslautern-Landau)",
+        "url": "https://agag-gathmann.math.rptu.de/de/alggeom.php"
+      },
+      {
+        "id": "bezout-intersections",
+        "title": [
+          "3. Bézout: counting intersections",
+          "3. ベズーの定理：交点を数える"
+        ],
+        "body": [
+          "Two plane curves of degrees \\(m\\) and \\(n\\) with no common component meet in exactly \\(mn\\) points. That is Bézout's theorem, and it is true only when the count is done properly: in the projective plane, so that intersections at infinity are included; over the complex numbers, so that roots of polynomials are never missing; and with multiplicity, so that a tangency counts twice. The figure makes the count explicit for a line or a circle against a fixed curve. Both movable curves can be traced by a parameter \\(\\tau\\) on the projective line. Substituting the parametrisation into the homogeneous equation \\(F(X,Y,Z)=0\\) of the fixed curve gives a polynomial \\(G(\\tau)\\) of degree \\(mn\\), and its roots, with their multiplicities and with \\(\\tau=\\infty\\) allowed, are the intersections. Move the curve and watch real intersections collide and leave the real axis as a conjugate pair, or run off to infinity, while the total stays \\(mn\\).",
+          "共通成分をもたない次数 \\(m\\) と \\(n\\) の二つの平面曲線は、ちょうど \\(mn\\) 個の点で交わります。これがベズーの定理で、正しく数えたときにだけ成り立ちます。無限遠での交点も含めるために射影平面で、多項式の根が欠けないように複素数の上で、そして接するところを 2 回と数えるように重複度をこめて数えます。図は、固定された曲線に対する直線または円について、この数え方をそのまま実行します。動かせる曲線はどちらも、射影直線上のパラメータ \\(\\tau\\) でたどれます。このパラメータ表示を固定された曲線の斉次方程式 \\(F(X,Y,Z)=0\\) に代入すると \\(mn\\) 次の多項式 \\(G(\\tau)\\) が得られ、その根が、重複度をこめ、\\(\\tau=\\infty\\) も許して、交点になります。曲線を動かして、実交点がぶつかって共役な対として実軸を離れたり、無限遠へ逃げたりするあいだも、合計が \\(mn\\) のままであることを見てください。"
+        ],
+        "formula": "\\sum_{p\\in C\\cap D}I_p(C,D)=mn\\quad\\text{in}\\ \\mathbb P^2(\\mathbb C),\\qquad G(\\tau)=F\\bigl(X(\\tau),Y(\\tau),Z(\\tau)\\bigr),\\qquad \\text{line: }(p_x+\\tau\\cos\\theta:\\ p_y+\\tau\\sin\\theta:\\ 1),\\qquad \\text{circle: }\\bigl(c_x(1+\\tau^2)+r(1-\\tau^2):\\ c_y(1+\\tau^2)+2r\\tau:\\ 1+\\tau^2\\bigr)",
+        "example": [
+          "The line \\(y=x\\) through the node of \\(y^2=x^2(x+1)\\): put \\((x,y)=(\\tau,\\tau)\\) to get \\(G(\\tau)=\\tau^2-\\tau^3-\\tau^2=-\\tau^3\\), one root of multiplicity 3, because the line is tangent to one of the two branches at the node. The horizontal line \\(y=2\\) and the hyperbola \\(xy=1\\): \\((X:Y:Z)=(\\tau:2:1)\\) gives \\(G=2\\tau-1\\), of degree 1 although \\(mn=2\\); the missing root is \\(\\tau=\\infty\\), the point \\((1:0:0)\\) at infinity where the line meets the asymptote \\(y=0\\). Two circles, \\(x^2+y^2=4\\) and \\((x-\\tfrac32)^2+y^2=\\tfrac94\\): subtracting gives \\(3x=4\\), so \\(x=\\tfrac43\\), \\(y=\\pm\\tfrac{2\\sqrt5}{3}\\), two points; the other two of the \\(4\\) are \\((1:\\pm i:0)\\).",
+          "\\(y^2=x^2(x+1)\\) の結節点を通る直線 \\(y=x\\) では、\\((x,y)=(\\tau,\\tau)\\) を代入して \\(G(\\tau)=\\tau^2-\\tau^3-\\tau^2=-\\tau^3\\) となり、重複度 3 の根が一つです。直線が結節点で二つの枝の一方に接しているからです。水平な直線 \\(y=2\\) と双曲線 \\(xy=1\\) では、\\((X:Y:Z)=(\\tau:2:1)\\) から \\(G=2\\tau-1\\) となり、\\(mn=2\\) なのに 1 次です。欠けている根は \\(\\tau=\\infty\\) で、直線が漸近線 \\(y=0\\) と出会う無限遠点 \\((1:0:0)\\) です。二つの円 \\(x^2+y^2=4\\) と \\((x-\\tfrac32)^2+y^2=\\tfrac94\\) では、引き算して \\(3x=4\\)、つまり \\(x=\\tfrac43\\)、\\(y=\\pm\\tfrac{2\\sqrt5}{3}\\) の 2 点が得られます。\\(4\\) 個のうち残りの 2 個は \\((1:\\pm i:0)\\) です。"
+        ],
+        "caution": [
+          "The theorem fails if the curves share a component: a curve meets itself in infinitely many points. The multiplicity of a root of \\(G\\) equals the intersection multiplicity here because a line and a circle are smooth and the parameter runs over each exactly once; for two general curves the multiplicity is defined algebraically, as the dimension of the local ring \\(\\mathcal O_p/(f,g)\\). The roots are computed numerically, so two intersections closer than about \\(10^{-4}\\) in \\(\\tau\\) are reported as one double point.",
+          "曲線が成分を共有していると定理は成り立ちません。曲線は自分自身と無限個の点で交わるからです。ここで \\(G\\) の根の重複度が交点の重複度に等しいのは、直線と円が滑らかで、パラメータがそれぞれの曲線をちょうど 1 回ずつたどるからです。一般の二つの曲線では、重複度は局所環 \\(\\mathcal O_p/(f,g)\\) の次元として代数的に定義されます。根は数値的に求めているので、\\(\\tau\\) で約 \\(10^{-4}\\) より近い二つの交点は一つの二重点として表示されます。"
+        ],
+        "question": [
+          "Two different circles meet in at most two points, yet 2 times 2 is 4. Where are the other two?",
+          "異なる二つの円は高々 2 点でしか交わりませんが、2 かける 2 は 4 です。残りの 2 個はどこにありますか？"
+        ],
+        "answer": [
+          "At infinity, and not real. Homogenise \\(x^2+y^2+\\dots=0\\) and set \\(Z=0\\): what is left is \\(X^2+Y^2=0\\) for every circle, so every circle passes through \\((1:i:0)\\) and \\((1:-i:0)\\). Those two shared points are always there, leaving at most two more.",
+          "無限遠にあり、しかも実点ではありません。\\(x^2+y^2+\\dots=0\\) を斉次化して \\(Z=0\\) とおくと、どの円でも \\(X^2+Y^2=0\\) が残るので、すべての円は \\((1:i:0)\\) と \\((1:-i:0)\\) を通ります。この共通の 2 点がいつもあるので、残りは高々 2 個です。"
+        ],
+        "params": [
+          [
+            "kind",
+            "Movable curve",
+            "動かす曲線",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Line",
+                "直線"
+              ],
+              [
+                "Circle",
+                "円"
+              ]
+            ]
+          ],
+          [
+            "cb",
+            "Fixed curve",
+            "固定する曲線",
+            0,
+            3,
+            1,
+            3,
+            [
+              [
+                "Parabola",
+                "放物線"
+              ],
+              [
+                "Hyperbola",
+                "双曲線"
+              ],
+              [
+                "Circle",
+                "円"
+              ],
+              [
+                "Nodal cubic",
+                "結節 3 次曲線"
+              ]
+            ]
+          ],
+          [
+            "px",
+            "Point on the line or centre, \\(x\\)",
+            "直線上の点または中心の \\(x\\)",
+            -3,
+            3,
+            0.05,
+            0
+          ],
+          [
+            "py",
+            "Point on the line or centre, \\(y\\)",
+            "直線上の点または中心の \\(y\\)",
+            -3,
+            3,
+            0.05,
+            0.3
+          ],
+          [
+            "ang",
+            "Direction of the line (°)",
+            "直線の向き（°）",
+            0,
+            179,
+            1,
+            0
+          ],
+          [
+            "rad",
+            "Radius of the circle",
+            "円の半径",
+            0.3,
+            3,
+            0.05,
+            1.5
+          ]
+        ],
+        "source": "A. Gathmann · Algebraic Geometry, class notes (RPTU Kaiserslautern-Landau)",
+        "url": "https://agag-gathmann.math.rptu.de/de/alggeom.php"
+      }
+    ]
+  },
+  {
+    "slug": "cone-dimensions",
+    "title": [
+      "Cone dimensions: height, slant, surface and volume",
+      "円錐の寸法：高さ・母線・表面積・体積"
+    ],
+    "description": [
+      "A right circular cone is fixed by two lengths, the radius \\(r\\) of its base and its perpendicular height \\(h\\). Everything else follows. The slant height \\(l\\), measured along the side from the rim to the apex, is the hypotenuse of a right triangle hidden inside the cone, so \\(l=\\sqrt{r^2+h^2}\\) and it is always longer than \\(h\\). Cut the curved surface along one slant line and it lies flat without stretching, as a sector of a circle of radius \\(l\\) whose arc is the circumference of the base: that is why the curved area is \\(\\pi r l\\), and why the sector has angle \\(360^\\circ\\cdot r/l\\). The volume is one third of the cylinder that just contains the cone, \\(\\tfrac13\\pi r^2 h\\), and the one third is not a coincidence of circles: it comes from slices whose area shrinks as the square of the distance from the apex, the same for a pyramid on any base. These experiments let you take a cone apart with your hands. You reshape a cone and watch it unroll into its net, pour three cones of water into a cylinder, saw a cone into discs and into a frustum, and stretch a cord over a cone to find the shortest way round it, which the net turns into a straight line.",
+      "直円錐は、底面の半径 \\(r\\) と垂直な高さ \\(h\\) という二つの長さで決まります。残りはすべてそこから出てきます。母線の長さ \\(l\\) は、底面の縁から頂点まで側面に沿って測った長さで、円錐の中に隠れている直角三角形の斜辺です。したがって \\(l=\\sqrt{r^2+h^2}\\) で、いつも \\(h\\) より長くなります。側面を一本の母線に沿って切ると、伸び縮みなしに平らに広がり、半径 \\(l\\) の円の扇形になります。その弧は底面の円周です。側面積が \\(\\pi r l\\) になるのも、扇形の中心角が \\(360^\\circ\\cdot r/l\\) になるのもこのためです。体積は、円錐がちょうど収まる円柱の三分の一、\\(\\tfrac13\\pi r^2 h\\) です。この三分の一は円に特有の偶然ではありません。切り口の面積が頂点からの距離の二乗に比例して小さくなることから出てくるもので、どんな底面の角錐でも同じです。ここでは、円錐を自分の手で分解できます。円錐の形を変えて展開図に開き、円錐三杯の水を円柱に注ぎ、円錐を円板や円錐台に切り分け、円錐にひもを張って最短の道を探します。最短の道は、展開図の上ではまっすぐな線になります。"
+    ],
+    "group": "geometry",
+    "prerequisite": [
+      "Pythagoras, the area and circumference of a circle, similar triangles; integration for the derivations",
+      "三平方の定理、円の面積と円周、相似な三角形。導出には積分を使います"
+    ],
+    "source": "OpenStax · Calculus Volume 1, section 6.2, Determining Volumes by Slicing",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+    "labs": [
+      {
+        "id": "cone-net",
+        "title": [
+          "1. The cone and its net",
+          "1. 円錐とその展開図"
+        ],
+        "body": [
+          "Drag the apex to change the height \\(h\\) and the rim point to change the radius \\(r\\). Inside the cone stands a right triangle: one leg is the radius, the other is the height along the axis, and the hypotenuse runs up the side. That hypotenuse is the slant height \\(l\\), and Pythagoras gives \\(l=\\sqrt{r^2+h^2}\\). Now unroll. The cone tips over onto one of its slant lines and opens until it lies flat. At every moment the sheet is a piece of some cone with the same slant lines, so no length drawn on it ever changes: this is what it means to say that a cone can be developed onto a plane. Flat, the sheet is a sector of a circle of radius \\(l\\). Its arc was the rim, so it is as long as the circumference of the base, \\(2\\pi r\\), while the whole circle of radius \\(l\\) has circumference \\(2\\pi l\\). The sector is therefore the fraction \\(r/l\\) of that circle: its angle is \\(\\theta=360^\\circ\\cdot r/l\\) and its area is \\(\\tfrac{r}{l}\\cdot\\pi l^2=\\pi r l\\). With calculus the same area comes from adding thin bands: the band at distance \\(s\\) from the apex is a circle of radius \\(rs/l\\) and width \\(ds\\), and \\(\\int_0^l 2\\pi\\,\\tfrac{rs}{l}\\,ds=\\pi r l\\). The small graph asks the opposite question. Start from a paper disc of radius \\(l\\), cut out a sector of angle \\(\\theta\\) and roll it up: which angle holds the most? Every cone you can make with the controls sits somewhere on that one curve.",
+          "頂点をドラッグすると高さ \\(h\\) が、底面の縁の点をドラッグすると半径 \\(r\\) が変わります。円錐の中には直角三角形が立っています。一辺は半径、もう一辺は軸に沿った高さで、斜辺は側面を上っていきます。この斜辺が母線の長さ \\(l\\) で、三平方の定理から \\(l=\\sqrt{r^2+h^2}\\) です。次に開いてみましょう。円錐は一本の母線の上に倒れ、平らになるまで開きます。どの瞬間にも、シートは同じ母線をもつ別の円錐の一部になっているので、その上に描いた長さは一つも変わりません。円錐が平面に展開できるというのは、このことです。平らになったシートは、半径 \\(l\\) の円の扇形です。弧はもとの縁なので、長さは底面の円周 \\(2\\pi r\\) です。一方、半径 \\(l\\) の円全体の円周は \\(2\\pi l\\) です。したがって扇形はその円の \\(r/l\\) にあたり、中心角は \\(\\theta=360^\\circ\\cdot r/l\\)、面積は \\(\\tfrac{r}{l}\\cdot\\pi l^2=\\pi r l\\) です。積分を使うと、同じ面積が細い帯の和として得られます。頂点から距離 \\(s\\) にある帯は、半径 \\(rs/l\\)、幅 \\(ds\\) の円で、\\(\\int_0^l 2\\pi\\,\\tfrac{rs}{l}\\,ds=\\pi r l\\) となります。小さいグラフは逆の問いです。半径 \\(l\\) の紙の円板から中心角 \\(\\theta\\) の扇形を切り取って丸めるとき、いちばん多く入るのはどの角でしょうか。スライダーで作れる円錐は、どれもこの一本の曲線の上にあります。"
+        ],
+        "formula": "l=\\sqrt{r^2+h^2},\\qquad \\theta=\\frac{2\\pi r}{l},\\qquad A_{\\text{curved}}=\\frac{\\theta}{2}\\,l^2=\\int_0^l 2\\pi\\,\\frac{rs}{l}\\,ds=\\pi r l,\\qquad A_{\\text{total}}=\\pi r^2+\\pi r l,\\qquad V=\\tfrac13\\pi r^2 h",
+        "example": [
+          "Take \\(r=3\\) and \\(h=4\\). Then \\(l=\\sqrt{9+16}=5\\). The net is a sector of radius \\(5\\) and angle \\(360^\\circ\\cdot\\tfrac35=216^\\circ\\). Its area is \\(\\pi\\cdot3\\cdot5=15\\pi\\approx47.12\\); the base adds \\(9\\pi\\), for a total of \\(24\\pi\\approx75.40\\); and the volume is \\(\\tfrac13\\pi\\cdot9\\cdot4=12\\pi\\approx37.70\\). For the paper disc: a sector of angle \\(\\theta\\) from a disc of radius \\(l\\) rolls into a cone with \\(r=l\\theta/2\\pi\\) and \\(h=\\sqrt{l^2-r^2}\\). Writing \\(x=r/l\\), the volume is \\(\\tfrac13\\pi l^3x^2\\sqrt{1-x^2}\\), and setting the derivative to zero gives \\(x^2=\\tfrac23\\). So the best sector has \\(\\theta=360^\\circ\\sqrt{2/3}\\approx293.9^\\circ\\), the cone has \\(h=l/\\sqrt3\\), and it holds \\(\\tfrac{2\\pi}{9\\sqrt3}\\,l^3\\approx0.403\\,l^3\\).",
+          "\\(r=3\\)、\\(h=4\\) とします。\\(l=\\sqrt{9+16}=5\\) です。展開図は半径 \\(5\\)、中心角 \\(360^\\circ\\cdot\\tfrac35=216^\\circ\\) の扇形で、面積は \\(\\pi\\cdot3\\cdot5=15\\pi\\approx47.12\\) です。底面の \\(9\\pi\\) を加えると表面積は \\(24\\pi\\approx75.40\\)、体積は \\(\\tfrac13\\pi\\cdot9\\cdot4=12\\pi\\approx37.70\\) です。紙の円板の問題では、半径 \\(l\\) の円板から中心角 \\(\\theta\\) の扇形を切って丸めると、\\(r=l\\theta/2\\pi\\)、\\(h=\\sqrt{l^2-r^2}\\) の円錐になります。\\(x=r/l\\) と書くと体積は \\(\\tfrac13\\pi l^3x^2\\sqrt{1-x^2}\\) で、微分して \\(0\\) とおくと \\(x^2=\\tfrac23\\) です。したがって最良の扇形は \\(\\theta=360^\\circ\\sqrt{2/3}\\approx293.9^\\circ\\)、そのとき \\(h=l/\\sqrt3\\) で、体積は \\(\\tfrac{2\\pi}{9\\sqrt3}\\,l^3\\approx0.403\\,l^3\\) です。"
+        ],
+        "caution": [
+          "The two heights are easy to mix up. The volume uses the perpendicular height \\(h\\); the curved area and the net use the slant height \\(l\\). The formula \\(\\pi r l\\) is the curved surface only, without the base. The film in the scene has a small thickness, exaggerated a little so that it can be seen; the formulas are for a surface with none. A cone unrolls exactly because it is made of straight lines through one point. A sphere has no such lines, and no piece of it can be flattened without stretching, which is why every flat map of the Earth distorts something. The dashed curve adds the volume of a second cone rolled from the offcut: the two together are best at about \\(116.6^\\circ\\) and \\(243.4^\\circ\\), not at the angle that is best for one cone alone.",
+          "二つの高さは取り違えやすいものです。体積に使うのは垂直な高さ \\(h\\)、側面積と展開図に使うのは母線の長さ \\(l\\) です。公式 \\(\\pi r l\\) は側面だけの面積で、底面は含みません。図のフィルムにはわずかな厚みがあり、見えるように少し誇張してあります。公式は厚みのない面についてのものです。円錐がぴったり展開できるのは、一点を通る直線でできているからです。球にはそのような直線がなく、どの一部も伸び縮みなしには平らにできません。地球の平らな地図がどれも何かをゆがめるのはこのためです。破線の曲線は、切れ端を丸めた二つ目の円錐の体積を加えたものです。二つの和が最大になるのはおよそ \\(116.6^\\circ\\) と \\(243.4^\\circ\\) で、円錐一つにとって最良の角とは違います。"
+        ],
+        "question": [
+          "A cone has radius 3 and height 4. What is the angle of the sector its curved surface unrolls into?",
+          "半径 3、高さ 4 の円錐の側面を開いた扇形の中心角はいくつですか？"
+        ],
+        "answer": [
+          "The slant height is \\(\\sqrt{3^2+4^2}=5\\), so the angle is \\(360^\\circ\\cdot 3/5=216^\\circ\\).",
+          "母線の長さは \\(\\sqrt{3^2+4^2}=5\\) なので、中心角は \\(360^\\circ\\cdot 3/5=216^\\circ\\) です。"
+        ],
+        "params": [
+          [
+            "r",
+            "Base radius \\(r\\)",
+            "底面の半径 \\(r\\)",
+            1,
+            4,
+            0.05,
+            3
+          ],
+          [
+            "h",
+            "Height \\(h\\)",
+            "高さ \\(h\\)",
+            1,
+            8,
+            0.1,
+            4
+          ],
+          [
+            "u",
+            "Unroll the curved surface",
+            "側面を開く",
+            0,
+            1,
+            0.01,
+            0
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 1, section 6.2, Determining Volumes by Slicing",
+        "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing"
+      },
+      {
+        "id": "cone-third",
+        "title": [
+          "2. Why one third: water, slices and cuts",
+          "2. なぜ三分の一か：水・薄切り・切断"
+        ],
+        "body": [
+          "Three ways to see where the \\(\\tfrac13\\) comes from, all on a cone of radius \\(r=3\\) and height \\(h=6\\). Pour: a conical funnel drains into a cylinder with the same radius and height, and it takes exactly three funnel-fulls to fill it. Watch the funnel as it empties: the water left is a small cone similar to the whole one, so when its depth is \\(d\\) its volume is \\((d/h)^3\\) of the full funnel. Slices: cut the cone parallel to its base at height \\(z\\). By similar triangles the slice is a circle of radius \\(r(1-z/h)\\), so its area is \\(A(z)=\\pi r^2(1-z/h)^2\\). A square pyramid with the same base area and height has slices of exactly the same area at every height, and two solids whose slices agree at every height have the same volume. That is Cavalieri’s principle, and it is why the factor \\(\\tfrac13\\) belongs to every cone and pyramid whatever the shape of the base. Adding the slices is an integral, \\(V=\\int_0^h\\pi r^2(1-z/h)^2\\,dz=\\tfrac13\\pi r^2 h\\). Without calculus, replace the cone by \\(n\\) discs of thickness \\(h/n\\): the stack that sticks out has volume \\(\\pi r^2 h\\,\\frac{(n+1)(2n+1)}{6n^2}\\), which exceeds \\(\\tfrac13\\pi r^2h\\) by about \\(\\pi r^2h/2n\\) and closes in on it as \\(n\\) grows. Cut: saw the top off at height \\(z\\). The piece removed is the whole cone scaled by \\(k=1-z/h\\), with lengths \\(k\\) times, areas \\(k^2\\) times and volume \\(k^3\\) times as large. What is left is a frustum.",
+          "\\(\\tfrac13\\) がどこから来るのかを、半径 \\(r=3\\)、高さ \\(h=6\\) の円錐で三通りに見ます。注ぐ：円錐形の漏斗から、半径も高さも同じ円柱へ水を落とします。円柱をいっぱいにするには、ちょうど漏斗三杯が必要です。空になっていく漏斗をよく見てください。残った水は全体と相似な小さい円錐なので、深さが \\(d\\) のとき、その体積は満杯のときの \\((d/h)^3\\) です。薄切り：高さ \\(z\\) で底面に平行に切ります。相似な三角形から、切り口は半径 \\(r(1-z/h)\\) の円で、面積は \\(A(z)=\\pi r^2(1-z/h)^2\\) です。底面積と高さが同じ四角錐は、どの高さでも切り口の面積がまったく同じになります。どの高さでも切り口の面積が等しい二つの立体は、体積が等しくなります。これがカヴァリエリの原理で、底面の形によらず、すべての円錐と角錐に \\(\\tfrac13\\) が付く理由です。切り口を足し合わせるのは積分で、\\(V=\\int_0^h\\pi r^2(1-z/h)^2\\,dz=\\tfrac13\\pi r^2 h\\) です。積分を使わないなら、円錐を厚さ \\(h/n\\) の円板 \\(n\\) 枚に置き換えます。外にはみ出す側の積み重ねの体積は \\(\\pi r^2 h\\,\\frac{(n+1)(2n+1)}{6n^2}\\) で、\\(\\tfrac13\\pi r^2h\\) よりおよそ \\(\\pi r^2h/2n\\) だけ大きく、\\(n\\) を増やすと近づいていきます。切る：高さ \\(z\\) で上を切り落とします。取り除いた部分は、全体を \\(k=1-z/h\\) 倍にした円錐で、長さは \\(k\\) 倍、面積は \\(k^2\\) 倍、体積は \\(k^3\\) 倍です。残りが円錐台です。"
+        ],
+        "formula": "V=\\int_0^h \\pi r^2\\Big(1-\\frac zh\\Big)^2dz=\\tfrac13\\pi r^2h,\\qquad \\sum_{j=1}^{n}\\pi\\Big(\\frac{rj}{n}\\Big)^2\\frac hn=\\pi r^2h\\,\\frac{(n+1)(2n+1)}{6n^2},\\qquad V_{\\text{frustum}}=\\tfrac13\\pi z\\,(R^2+Rr+r^2)",
+        "example": [
+          "The frustum formula is the difference of two cones. The whole cone has radius \\(R\\) and height \\(H\\); the piece removed has radius \\(r=kR\\) and height \\(kH\\), so the frustum has height \\(z=(1-k)H\\) and volume \\(\\tfrac13\\pi R^2H\\,(1-k^3)\\). Since \\(1-k^3=(1-k)(1+k+k^2)\\), this is \\(\\tfrac13\\pi\\,(1-k)H\\,(R^2+R\\cdot kR+k^2R^2)=\\tfrac13\\pi z\\,(R^2+Rr+r^2)\\). With \\(R=3\\), \\(H=6\\) and the cut at \\(z=3\\): \\(k=\\tfrac12\\), \\(r=1.5\\), and the frustum holds \\(\\tfrac13\\pi\\cdot3\\cdot(9+4.5+2.25)=15.75\\pi\\approx49.48\\). The small cone holds \\(\\tfrac13\\pi\\cdot2.25\\cdot3=2.25\\pi\\approx7.07\\), one eighth of the whole \\(18\\pi\\approx56.55\\), and the two add up. For the discs with \\(n=8\\): \\(18\\pi\\cdot3\\cdot\\tfrac{9\\cdot17}{6\\cdot64}=67.59\\), an excess of \\(11.04\\); the discs inside the cone give \\(46.39\\), and the true \\(56.55\\) lies between.",
+          "円錐台の公式は、二つの円錐の差です。全体の円錐の半径を \\(R\\)、高さを \\(H\\) とします。取り除く部分は半径 \\(r=kR\\)、高さ \\(kH\\) なので、円錐台の高さは \\(z=(1-k)H\\)、体積は \\(\\tfrac13\\pi R^2H\\,(1-k^3)\\) です。\\(1-k^3=(1-k)(1+k+k^2)\\) なので、これは \\(\\tfrac13\\pi\\,(1-k)H\\,(R^2+R\\cdot kR+k^2R^2)=\\tfrac13\\pi z\\,(R^2+Rr+r^2)\\) になります。\\(R=3\\)、\\(H=6\\) で \\(z=3\\) の高さで切ると、\\(k=\\tfrac12\\)、\\(r=1.5\\) で、円錐台の体積は \\(\\tfrac13\\pi\\cdot3\\cdot(9+4.5+2.25)=15.75\\pi\\approx49.48\\) です。小さい円錐は \\(\\tfrac13\\pi\\cdot2.25\\cdot3=2.25\\pi\\approx7.07\\) で、全体 \\(18\\pi\\approx56.55\\) の八分の一にあたり、二つを足すと全体になります。円板 \\(n=8\\) 枚の場合は \\(18\\pi\\cdot3\\cdot\\tfrac{9\\cdot17}{6\\cdot64}=67.59\\) で、\\(11.04\\) の過剰です。円錐の内側に収まる円板の和は \\(46.39\\) で、正しい値 \\(56.55\\) はその間にあります。"
+        ],
+        "caution": [
+          "Cavalieri’s principle needs equal areas at every height, not just equal bases and equal heights. The volume of a frustum is not the height times the average of its two end areas: that overestimates, and the middle term \\(Rr\\) is what corrects it. The funnel is drawn with a small outlet at its apex, and its capacity is taken to be that of the full cone; the water is coloured so that it can be seen through the glass. Halving the depth of water in a cone leaves one eighth of the volume, not one half. The error of the disc stacks falls like \\(1/n\\) because each disc is wrong at its edge; taking each radius at the middle of its slab makes the error fall like \\(1/n^2\\).",
+          "カヴァリエリの原理に必要なのは、すべての高さで切り口の面積が等しいことです。底面と高さが等しいだけでは足りません。円錐台の体積は、高さに上下の面積の平均を掛けたものではありません。それでは大きすぎ、真ん中の項 \\(Rr\\) がそれを正しています。漏斗は頂点に小さな出口を付けて描いてあり、容量は完全な円錐の体積としています。水は、ガラス越しに見えるように色を付けてあります。円錐の水の深さを半分にすると、残る体積は半分ではなく八分の一です。円板の積み重ねの誤差が \\(1/n\\) で減るのは、各円板が縁のところで食い違うからです。各円板の半径を板の厚みの真ん中でとると、誤差は \\(1/n^2\\) で減ります。"
+        ],
+        "question": [
+          "A cone is cut parallel to its base halfway up. What fraction of the volume is in the top piece?",
+          "円錐を高さの半分のところで底面に平行に切ります。上の部分の体積は全体のどれだけですか？"
+        ],
+        "answer": [
+          "The top piece is the cone scaled by \\(\\tfrac12\\), so it has \\((\\tfrac12)^3=\\tfrac18\\) of the volume. The frustum keeps \\(\\tfrac78\\).",
+          "上の部分は全体を \\(\\tfrac12\\) 倍にした円錐なので、体積は \\((\\tfrac12)^3=\\tfrac18\\) です。円錐台に \\(\\tfrac78\\) が残ります。"
+        ],
+        "params": [
+          [
+            "mode",
+            "View",
+            "表示",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Pour",
+                "注ぐ"
+              ],
+              [
+                "Slices",
+                "薄切り"
+              ],
+              [
+                "Cut",
+                "切る"
+              ]
+            ]
+          ],
+          [
+            "pour",
+            "Cone volumes poured",
+            "注いだ量（円錐の杯数）",
+            0,
+            3,
+            0.01,
+            1.4
+          ],
+          [
+            "n",
+            "Number of slabs \\(n\\)",
+            "板の枚数 \\(n\\)",
+            1,
+            60,
+            1,
+            8
+          ],
+          [
+            "z",
+            "Height \\(z\\) of the slice or cut",
+            "切り口の高さ \\(z\\)",
+            0.3,
+            5.7,
+            0.1,
+            3
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 1, section 6.2, Determining Volumes by Slicing",
+        "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing"
+      },
+      {
+        "id": "cone-geodesic",
+        "title": [
+          "3. Shortest paths: unroll the cone",
+          "3. 最短経路：円錐を開いて求める"
+        ],
+        "body": [
+          "What is the shortest way from one point of a cone to another, staying on the surface? Stretch a cord between two pins and it finds the answer by itself. To compute it, unroll. Unrolling changes no length on the surface, so the shortest path on the cone is the shortest path on the net, and on a flat sheet that is a straight segment. A cone of half-angle \\(\\alpha\\) with slant lines of length \\(L\\) has base radius \\(L\\sin\\alpha\\), so its net has angle \\(\\theta=2\\pi\\sin\\alpha\\), and turning through \\(\\Delta\\varphi\\) around the axis becomes an angle of only \\(\\sin\\alpha\\cdot\\Delta\\varphi\\) on the net. If the pins are at distances \\(s_A\\) and \\(s_B\\) from the apex, the law of cosines gives the length of the cord. Drag the pins and compare it with the path that climbs and turns at constant rates: on the net that path is a curve, and it is always longer. The second view is a lasso. Cut the cone through the knot \\(P\\) and the knot appears on both edges of the net; the loop is the straight chord joining its two copies. That chord lies on the paper only if the sector is narrower than a half-disc, \\(\\theta<180^\\circ\\), which means \\(\\sin\\alpha<\\tfrac12\\). On a cone with half-angle more than \\(30^\\circ\\) there is no such loop, and a frictionless lasso pulls up and off over the apex.",
+          "円錐の上の一点から別の一点まで、面の上を通るいちばん短い道はどれでしょうか。二本のピンの間にひもを張れば、ひもが自分で答えを見つけます。計算で求めるには、開きます。開いても面の上の長さは変わらないので、円錐の上の最短の道は展開図の上の最短の道であり、平らな紙の上ではそれは線分です。半頂角 \\(\\alpha\\)、母線の長さ \\(L\\) の円錐の底面の半径は \\(L\\sin\\alpha\\) なので、展開図の中心角は \\(\\theta=2\\pi\\sin\\alpha\\) です。軸のまわりに \\(\\Delta\\varphi\\) 回ることは、展開図では \\(\\sin\\alpha\\cdot\\Delta\\varphi\\) の角にしかなりません。ピンが頂点から距離 \\(s_A\\)、\\(s_B\\) にあれば、余弦定理でひもの長さが求まります。ピンをドラッグして、登りと回りを一定の割合で進む道と比べてください。その道は展開図では曲線になり、必ず長くなります。二つ目の表示は投げ縄です。結び目 \\(P\\) を通る母線で円錐を切ると、結び目は展開図の両方の縁に現れます。輪は、その二つを結ぶまっすぐな弦です。この弦が紙の上にあるのは、扇形が半円より狭い \\(\\theta<180^\\circ\\) のとき、つまり \\(\\sin\\alpha<\\tfrac12\\) のときだけです。半頂角が \\(30^\\circ\\) を超える円錐にはそのような輪がなく、摩擦のない投げ縄は上へずれて頂点から抜けてしまいます。"
+        ],
+        "formula": "\\theta=2\\pi\\sin\\alpha,\\qquad d(A,B)=\\sqrt{s_A^2+s_B^2-2s_As_B\\cos(\\sin\\alpha\\cdot\\Delta\\varphi)},\\qquad \\text{loop through }P:\\ 2s\\sin\\frac{\\theta}{2}\\ \\ \\text{exists}\\iff\\theta<\\pi\\iff\\alpha<30^\\circ",
+        "example": [
+          "An ant sits on the rim of a cone with base radius \\(1\\) and slant height \\(4\\), and wants to walk once round the cone and back to where it started. Following the rim costs \\(2\\pi\\approx6.28\\). Unroll instead: \\(\\sin\\alpha=\\tfrac14\\), so the net is a sector of radius \\(4\\) and angle \\(360^\\circ\\cdot\\tfrac14=90^\\circ\\), with the ant at both ends of the arc. The straight chord between them has length \\(2\\cdot4\\cdot\\sin45^\\circ=4\\sqrt2\\approx5.66\\), about a tenth shorter, and at its middle it comes within \\(4\\cos45^\\circ\\approx2.83\\) of the apex. For two pins on the cone of the scene, with \\(\\alpha=20^\\circ\\), \\(s_A=3\\), \\(s_B=2\\) and \\(\\Delta\\varphi=120^\\circ\\): the angle on the net is \\(120^\\circ\\cdot\\sin20^\\circ=41.0^\\circ\\), and \\(d=\\sqrt{9+4-12\\cos41.0^\\circ}\\approx1.99\\).",
+          "底面の半径が \\(1\\)、母線の長さが \\(4\\) の円錐の縁にアリがいて、円錐を一周してもとの場所に戻りたいとします。縁に沿って歩くと \\(2\\pi\\approx6.28\\) です。そこで開いてみます。\\(\\sin\\alpha=\\tfrac14\\) なので、展開図は半径 \\(4\\)、中心角 \\(360^\\circ\\cdot\\tfrac14=90^\\circ\\) の扇形で、アリは弧の両端にいます。その二点を結ぶ弦の長さは \\(2\\cdot4\\cdot\\sin45^\\circ=4\\sqrt2\\approx5.66\\) で、およそ一割短くなります。弦の中点では、頂点まで \\(4\\cos45^\\circ\\approx2.83\\) に近づきます。図の円錐の上の二本のピンについて、\\(\\alpha=20^\\circ\\)、\\(s_A=3\\)、\\(s_B=2\\)、\\(\\Delta\\varphi=120^\\circ\\) とすると、展開図での角は \\(120^\\circ\\cdot\\sin20^\\circ=41.0^\\circ\\) で、\\(d=\\sqrt{9+4-12\\cos41.0^\\circ}\\approx1.99\\) です。"
+        ],
+        "caution": [
+          "The cord takes the shorter way round, so \\(\\Delta\\varphi\\) is at most \\(180^\\circ\\); going the other way round gives a second straight line on a differently cut net, and it is longer. A straight line on the net is the straightest path on the cone, but when the net is wider than \\(180^\\circ\\) two points can be joined by a path over the apex that is shorter than any smooth one round the side. The lasso is an idealisation: a real rope has friction and holds on blunter cones than this. Unrolling works for cones and cylinders because they are developable. It does not work for a sphere, whose shortest paths are arcs of great circles.",
+          "ひもは近いほうを回るので、\\(\\Delta\\varphi\\) は \\(180^\\circ\\) を超えません。反対側を回ると、切り方の違う展開図の上で別の直線になり、そちらのほうが長くなります。展開図の直線は円錐の上で「いちばんまっすぐな道」ですが、展開図が \\(180^\\circ\\) より広いときには、頂点を越える道のほうが、側面を滑らかに回るどの道より短くなることがあります。投げ縄は理想化したものです。本物の縄には摩擦があり、これより鈍い円錐でもかかります。開く方法が使えるのは、円錐と円柱が可展面だからです。球には使えません。球の上の最短の道は大円の弧です。"
+        ],
+        "question": [
+          "Why does a frictionless lasso stay on a narrow cone but slide off a wide one?",
+          "摩擦のない投げ縄は、なぜ細い円錐にはかかり、広い円錐からは抜けるのですか？"
+        ],
+        "answer": [
+          "The loop is a straight chord on the net between the two copies of the knot. The chord stays on the paper only when the net is narrower than \\(180^\\circ\\), that is when the half-angle is less than \\(30^\\circ\\).",
+          "輪は、展開図の上で二つの結び目を結ぶまっすぐな弦です。弦が紙の上に収まるのは、展開図が \\(180^\\circ\\) より狭いとき、つまり半頂角が \\(30^\\circ\\) より小さいときだけです。"
+        ],
+        "params": [
+          [
+            "mode",
+            "View",
+            "表示",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Two pins",
+                "二本のピン"
+              ],
+              [
+                "Lasso",
+                "投げ縄"
+              ]
+            ]
+          ],
+          [
+            "alpha",
+            "Half-angle \\(\\alpha\\) at the apex (°)",
+            "頂点の半頂角 \\(\\alpha\\)（°）",
+            8,
+            60,
+            0.5,
+            20
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 1, section 6.2, Determining Volumes by Slicing",
+        "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing"
+      }
+    ]
   }
 ]

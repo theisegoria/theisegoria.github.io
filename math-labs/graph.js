@@ -187,6 +187,8 @@
     'tensor-calculus': ['general-relativity', 'differential-forms', 'continuum-mechanics'],
     'geophysical-fluids': ['dynamical-systems', 'heat-transfer'],
     'astrodynamics': ['dynamical-systems', 'general-relativity', 'hamiltonian-mechanics'],
+    'algebraic-varieties': ['elliptic-curves', 'projective-geometry', 'riemann-surfaces'],
+    'cone-dimensions': ['differential-geometry', 'optimization', 'projective-geometry'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -306,6 +308,8 @@
     'tensor-calculus': ['linear-algebra', 'differential-geometry'],   // Bases, matrices, and curved surfaces
     'geophysical-fluids': ['fluid-dynamics', 'classical-mechanics'],   // Euler's equations and rotating frames
     'astrodynamics': ['classical-mechanics'],   // Newtonian gravity and Kepler orbits
+    'algebraic-varieties': ['linear-algebra', 'galois-theory'],   // Rank and matrices, polynomials and fields
+    'cone-dimensions': [],   // School geometry: no encyclopedia prerequisites
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [];
