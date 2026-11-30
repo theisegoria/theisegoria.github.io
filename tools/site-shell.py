@@ -72,11 +72,15 @@ def shell(route,title,ja,alternate=None,parent=None):
     language=f'<a class="ig-language" href="{escape(other_url,quote=True)}" hreflang="{other}" lang="{other}">'+('English' if ja else '日本語')+'</a>'
     links.append(language)
     links.append('<button class="ig-theme" type="button" hidden>'+('表示切替' if ja else 'Theme')+'</button>')
+    heart='<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg>'
+    support_title='数学百科事典をKo-fiで応援する' if ja else 'Support the math encyclopedia on Ko-fi'
+    support=f'<a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="{support_title}" aria-label="{support_title}">{heart}<span>'+('応援する' if ja else 'Support')+'</span></a>'
+    links.append(support)
     nav=f'''{NAV_START}
 <a class="ig-skip" href="#ig-content">{'本文へ移動' if ja else 'Skip to content'}</a>
-<header id="ig-header"><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener"><span><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span class="ig-support-long">{'数学百科事典はどなたでも無料でご利用いただけます。役に立ったら、Ko-fiで応援していただけると嬉しいです。' if ja else 'The math encyclopedia is free for everyone. If it has helped you, you can support it on Ko-fi.'}</span><span class="ig-support-short">{'数学百科事典をKo-fiで応援する' if ja else 'Support the math encyclopedia on Ko-fi'}</span><b aria-hidden="true">→</b></span></a><div class="ig-nav-inner">
+<header id="ig-header"><div class="ig-nav-inner">
 <a class="ig-brand" href="{home}" aria-label="Isegoria, {'ホーム' if ja else 'home'}"><strong>ISEGORIA</strong><span>Benjamin Haire</span></a>
-<div class="ig-header-actions">{language}<button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary">{'メニュー' if ja else 'Menu'}</button></div>
+<div class="ig-header-actions">{support}{language.replace('>English<','><span class="ig-long">English</span><span class="ig-short" aria-hidden="true">EN</span><')}<button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="{'メニュー' if ja else 'Menu'}"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span class="ig-long">{'メニュー' if ja else 'Menu'}</span></button></div>
 <nav id="ig-primary" aria-label="{'メインナビゲーション' if ja else 'Primary navigation'}">{''.join(links)}</nav>
 </div></header>'''
     if route not in ['/', '/ja/']:

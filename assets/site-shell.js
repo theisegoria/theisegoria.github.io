@@ -30,7 +30,7 @@
     header.dataset.enhanced='';
     const themeButton=header.querySelector('.ig-theme'),ja=document.documentElement.lang.startsWith('ja');
     if(themeable&&themeButton){
-      const label=()=>{const dark=document.documentElement.dataset.theme==='dark';themeButton.textContent=ja?(dark?'ライト表示':'ダーク表示'):(dark?'Light':'Dark');themeButton.setAttribute('aria-label',ja?(dark?'ライトテーマに切り替える':'ダークテーマに切り替える'):(dark?'Switch to light theme':'Switch to dark theme'))};
+      const label=()=>{const dark=document.documentElement.dataset.theme==='dark';themeButton.classList.add('ig-theme-icon');themeButton.innerHTML=dark?'<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>';themeButton.title=ja?(dark?'ライト表示':'ダーク表示'):(dark?'Light theme':'Dark theme');themeButton.setAttribute('aria-label',ja?(dark?'ライトテーマに切り替える':'ダークテーマに切り替える'):(dark?'Switch to light theme':'Switch to dark theme'))};
       themeButton.hidden=false;label();themeButton.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;try{localStorage.setItem('isegoria-theme',next)}catch{}label()});
     }
     const close=()=>{header.removeAttribute('data-open');menu.setAttribute('aria-expanded','false')};
@@ -38,7 +38,7 @@
     header.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.hasAttribute('data-open')){close();menu.focus()}});
     nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
     document.addEventListener('click',e=>{if(!header.contains(e.target))close()});
-    matchMedia('(min-width:1001px)').addEventListener('change',close);
+    matchMedia('(min-width:1261px)').addEventListener('change',close);
     // One language preference shared with lang.js and older guide controls.
     document.addEventListener('click',e=>{const a=e.target.closest?.('a[hreflang]');if(!a)return;const lang=a.hreflang.slice(0,2);if(!['en','ja'].includes(lang))return;try{localStorage.setItem('isegoria:lang',lang);localStorage.setItem('isegoria-language',lang)}catch{}});
     // Matching editions keep the selected chapter or experiment.
