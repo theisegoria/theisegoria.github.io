@@ -6,7 +6,7 @@
   --ig-rule:light-dark(#ded7cc,#3c352e);--ig-accent:light-dark(#8a4b26,#dda477);
   --ig-serif:"Newsreader",Georgia,"Times New Roman",serif;
   --ig-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --ig-width:1180px;--ig-gutter:clamp(18px,4vw,52px);--ig-nav-height:72px;
+  --ig-width:1180px;--ig-gutter:clamp(18px,4vw,52px);--ig-nav-height:102px;
 }
 html:lang(ja){--ig-serif:"Hiragino Mincho ProN","Yu Mincho",serif}
 html.ig-document {scroll-padding-top:calc(var(--ig-nav-height) + 24px);-webkit-text-size-adjust:100%}
@@ -53,6 +53,17 @@ html.ig-editorial{--paper:var(--ig-paper);--paper-sunk:var(--ig-panel);--paper-d
 /* Only standalone chart pages carry the shell; embedded charts retain their working area. */
 html.ig-embedded #ig-header,html.ig-embedded #ig-breadcrumb,html.ig-embedded #ig-footer,html.ig-embedded .ig-skip{display:none!important}
 html.ig-embedded{scroll-padding-top:0;--ig-nav-height:0px}
+#ig-header .ig-support{display:block;margin:0;padding:0;border:0;border-bottom:1px solid var(--ig-rule);background:color-mix(in srgb,var(--ig-accent) 9%,var(--ig-paper));color:var(--ig-ink);font:500 13px/1.3 var(--ig-sans);text-decoration:none;text-align:center}
+#ig-header .ig-support>span{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:30px;padding:5px var(--ig-gutter)}
+#ig-header .ig-support svg{color:var(--ig-accent);flex-shrink:0}
+#ig-header .ig-support b{color:var(--ig-accent);font-weight:600;transition:transform .15s}
+#ig-header .ig-support:hover{background:color-mix(in srgb,var(--ig-accent) 16%,var(--ig-paper))}
+#ig-header .ig-support:hover .ig-support-long,#ig-header .ig-support:hover .ig-support-short{text-decoration:underline;text-underline-offset:3px}
+#ig-header .ig-support:hover b{transform:translateX(3px)}
+#ig-header .ig-support-short{display:none}
+@media(max-width:760px){#ig-header .ig-support-long{display:none}#ig-header .ig-support-short{display:inline}}
+@media print{#ig-header .ig-support{display:none}}
+
 @media(max-width:1000px){
  #ig-header .ig-nav-inner{flex-wrap:wrap;gap:0;min-height:70px}
  #ig-header .ig-header-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
@@ -67,7 +78,7 @@ html.ig-embedded{scroll-padding-top:0;--ig-nav-height:0px}
  #ig-header .ig-language{border:0;margin:0;padding-left:12px}
 }
 @media(max-width:600px){
- :root{--ig-nav-height:70px}
+ :root{--ig-nav-height:100px}
  #ig-header nav{display:grid;grid-template-columns:1fr 1fr}
  #ig-header[data-enhanced][data-open] nav{display:grid}
  #ig-breadcrumb{padding:12px 0;font-size:11px;gap:7px}

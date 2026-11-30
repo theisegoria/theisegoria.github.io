@@ -74,7 +74,7 @@ def shell(route,title,ja,alternate=None,parent=None):
     links.append('<button class="ig-theme" type="button" hidden>'+('表示切替' if ja else 'Theme')+'</button>')
     nav=f'''{NAV_START}
 <a class="ig-skip" href="#ig-content">{'本文へ移動' if ja else 'Skip to content'}</a>
-<header id="ig-header"><div class="ig-nav-inner">
+<header id="ig-header"><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener"><span><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span class="ig-support-long">{'数学百科事典はどなたでも無料でご利用いただけます。役に立ったら、Ko-fiで応援していただけると嬉しいです。' if ja else 'The math encyclopedia is free for everyone. If it has helped you, you can support it on Ko-fi.'}</span><span class="ig-support-short">{'数学百科事典をKo-fiで応援する' if ja else 'Support the math encyclopedia on Ko-fi'}</span><b aria-hidden="true">→</b></span></a><div class="ig-nav-inner">
 <a class="ig-brand" href="{home}" aria-label="Isegoria, {'ホーム' if ja else 'home'}"><strong>ISEGORIA</strong><span>Benjamin Haire</span></a>
 <div class="ig-header-actions">{language}<button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary">{'メニュー' if ja else 'Menu'}</button></div>
 <nav id="ig-primary" aria-label="{'メインナビゲーション' if ja else 'Primary navigation'}">{''.join(links)}</nav>
