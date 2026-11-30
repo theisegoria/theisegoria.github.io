@@ -1,15 +1,23 @@
 'use strict';
 /* Knowledge graph of the math encyclopedia topics, in three levels.
-   Overview: the six subjects as regions, joined by bands whose width is the
-   number of connections between them. Subject: one subject's topics with
-   full labels, and the topics they connect to elsewhere arranged on a ring
-   by subject. Topic: one topic's neighbourhood, read left to right, from
-   what it builds on to what builds on it, with related topics below.
+   Overview: one panel per subject, sized by how many topics it holds, with
+   every topic named. Inside a panel the topics run in prerequisite order, so
+   a topic sits below what it builds on. No connection is drawn until a topic
+   is pointed at or focused; then its own connections are routed along the
+   gutters between the columns, clear of the names.
+   Subject: a layered prerequisite map of one subject, read left to right.
+   A topic's column is the length of the longest chain of prerequisites that
+   leads to it inside the subject, and the order within a column is chosen to
+   keep the lines from crossing. Topics that no prerequisite ties to the rest
+   of the subject are listed underneath, and the other subjects are summarised
+   by count.
+   Topic: one topic's neighbourhood, from what it builds on at the left to what
+   builds on it at the right, with related topics below.
    Edges: the related links the encyclopedia has always drawn (two neighbours
    inside each group, plus the curated cross-links), joined with the
    prerequisites that a topic's own "Before you begin" line names. The latter
    are directed: A -> B means B lists A as a prerequisite. The within-group
-   neighbour links are listed as related but not drawn. */
+   neighbour links are listed as related but not counted. */
 (() => {
   const root = document.querySelector('[data-knowledge-graph]');
   if (!root) return;
@@ -26,42 +34,68 @@
   const legend = $('.kg-legend');
 
   const GROUPS = ['foundations', 'analysis', 'geometry', 'applications', 'physics', 'engineering'];
-  // order round the overview ring, chosen so that the most strongly linked subjects sit next to each other
-  const RING = ['foundations', 'applications', 'analysis', 'engineering', 'physics', 'geometry'];
   const T = ja ? {
     groups: { foundations: '基礎', analysis: '解析', geometry: '幾何', applications: '応用', physics: '物理', engineering: '工学' },
     buildsOn: '前提とするトピック', leadsTo: 'このトピックを前提とする', related: '関連するトピック', earlier: 'さらに前の前提',
     open: 'トピックを開く', none: 'なし', all: 'すべての分野',
     topics: n => `${n}件のトピック`, matches: n => n ? `${n}件が一致` : '一致するトピックはない',
     overTitle: '六つの分野とそのつながり',
-    overCopy: '円はそれぞれの分野で、中の点がトピックである。帯の太さは分野どうしのつながりの数を表す。分野をクリックするとその地図が開き、トピックをクリックすると、そのトピックが何を前提とし、何に続くかが見える。',
-    strongest: '最も強いつながり', subjects: '分野',
-    subjCopy: (n, i, o) => `${n}件のトピック。分野の中に${i}本、ほかの分野へ${o}本のつながりがある。外側の輪は、この分野とつながるほかの分野のトピックである。`,
+    overCopy: 'それぞれの枠が一つの分野で、トピックは前提となるものが上に来る順に並んでいる。トピックにポインターを合わせるとそのつながりが描かれ、クリックすると、何を前提とし何に続くかが見える。分野名をクリックすると、その分野の前提関係の地図が開く。',
+    subjects: '分野', matrix: '分野どうしのつながり',
+    matrixNote: '各マスは二つの分野の間のつながりの数で、対角線は分野の中のつながりの数である。',
+    matrixCell: (a, b, n) => `${a}と${b}：${n}本`,
+    keyTitle: '線の読み方', keyPre: '前提とする', keyDep: 'このトピックを前提とする', keyRel: '関連する',
+    subjCopy: (n, i, o) => `${n}件のトピック。分野の中に${i}本、ほかの分野へ${o}本のつながりがある。列は左から右へ前提の順に並び、各トピックは、この分野の中で前提とするものすべての右側に置かれている。`,
     toOther: 'ほかの分野とのつながり', inSubject: 'この分野のトピック',
+    step: n => `第${n}段`, stepFirst: 'ここから始める',
+    loose: 'この分野の中では前提関係のないトピック',
+    otherHint: '分野を選ぶと、つながっているトピックが並ぶ。',
+    otherIn: g => `${g}のつながっているトピック`,
+    openMap: g => `${g}の地図を開く`,
+    noPre: '前提とするトピックはない', noDep: 'これを前提とするトピックはまだない',
+    hint: 'クリックすると、何を前提とし何に続くかが見える。',
+    sum: (n, i, o) => `${n}件のトピック・分野内${i}本・ほかの分野へ${o}本`,
     keys: '矢印キーで近くの項目へ移動、Enterで開く、Escで一つ上の階層へ戻る。',
-    keysZoom: '背景をドラッグして移動し、ピンチまたはCtrl+ホイールで拡大できる。',
-    before: '前提知識', links: n => `${n}本のつながり`, linksBetween: n => `${n}本`,
+    keysZoom: 'ピンチまたはCtrl+ホイールで拡大し、拡大中は背景をドラッグして移動できる。',
+    before: '前提知識', links: n => `${n}本のつながり`,
     failed: 'グラフを読み込めなかった。',
     path: '学ぶ順序', pathNote: '前提をすべてたどった順序。', labs: n => `${n}件の実験`,
     zoomIn: '拡大', zoomOut: '縮小', zoomReset: '表示を元に戻す', crumbs: '階層', inTopics: n => `${n}件`,
-    graphLabel: '数学百科事典の知識グラフ'
+    sep: '、'
   } : {
     groups: { foundations: 'Foundations', analysis: 'Analysis', geometry: 'Geometry', applications: 'Applications', physics: 'Physics', engineering: 'Engineering' },
     buildsOn: 'Builds on', leadsTo: 'Leads to', related: 'Related', earlier: 'Earlier prerequisites',
     open: 'Open topic', none: 'None', all: 'All subjects',
     topics: n => `${n} topics`, matches: n => n ? `${n} ${n === 1 ? 'match' : 'matches'}` : 'No matching topic',
     overTitle: 'Six subjects and how they connect',
-    overCopy: 'Each circle is a subject and each dot a topic. The width of a band is the number of connections between two subjects. Click a subject to open its map; click a topic to see what it builds on and what builds on it.',
-    strongest: 'Strongest links', subjects: 'Subjects',
-    subjCopy: (n, i, o) => `${n} topics, with ${i} connections inside the subject and ${o} to other subjects. The outer ring holds the topics elsewhere that this subject connects to.`,
+    overCopy: 'Each panel is a subject, and its topics are listed so that what comes first sits above what builds on it. Point at a topic to draw its connections; click it to see what it builds on and what it leads to. Click a subject name to open its prerequisite map.',
+    subjects: 'Subjects', matrix: 'Connections between subjects',
+    matrixNote: 'Each cell counts the connections between two subjects; the diagonal counts those inside one.',
+    matrixCell: (a, b, n) => `${a} and ${b}: ${n}`,
+    keyTitle: 'Reading the lines', keyPre: 'Builds on (a prerequisite)', keyDep: 'Leads to', keyRel: 'Related',
+    subjCopy: (n, i, o) => `${n} topics, with ${i} connections inside the subject and ${o} to other subjects. The columns run from left to right in prerequisite order: each topic sits to the right of everything in this subject that it builds on.`,
     toOther: 'Links to other subjects', inSubject: 'Topics in this subject',
+    step: n => `Step ${n}`, stepFirst: 'Start here',
+    loose: 'Not linked by prerequisites within this subject',
+    otherHint: 'Select a subject to list the topics it shares.',
+    otherIn: g => `Connected topics in ${g}`,
+    openMap: g => `Open the ${g} map`,
+    noPre: 'No prerequisite topics', noDep: 'Nothing builds on this yet',
+    hint: 'Click to see what it builds on and what it leads to.',
+    sum: (n, i, o) => `${n} topics · ${i} connections inside · ${o} to other subjects`,
     keys: 'Arrow keys move to the nearest item, Enter opens it, Escape goes back up a level.',
-    keysZoom: 'Drag the background to pan; pinch or Ctrl + scroll to zoom.',
-    before: 'Before you begin', links: n => `${n} connection${n === 1 ? '' : 's'}`, linksBetween: n => String(n),
+    keysZoom: 'Pinch or Ctrl + scroll to zoom, then drag the background to pan.',
+    before: 'Before you begin', links: n => `${n} connection${n === 1 ? '' : 's'}`,
     failed: 'Could not load the graph.',
     path: 'Learning path', pathNote: 'Every prerequisite, in an order you could study them.', labs: n => `${n} experiment${n === 1 ? '' : 's'}`,
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset view', crumbs: 'Level', inTopics: n => `${n} topics`,
-    graphLabel: 'Math encyclopedia knowledge graph'
+    sep: ', '
+  };
+  // the side panel has no TeX renderer: long page introductions are cut to their first sentence and inline maths shown plain
+  const blurb = s => {
+    let t = String(s || '');
+    if (t.length > 260) { const m = t.match(/^[\s\S]*?(?:[.!?](?=\s)|。)/); if (m) t = m[0]; }
+    return t.replace(/\\\(|\\\)/g, '').replace(/\\[a-zA-Z]+\s?/g, '').replace(/[{}]/g, '').trim();
   };
   const SHORT = {
     'partial-differential-equations': ['PDEs', '偏微分方程式'],
@@ -312,9 +346,9 @@
     'cone-dimensions': [],   // School geometry: no encyclopedia prerequisites
   };
 
-  let topics = [], bySlug = new Map(), edges = [], drawn = [];
-  let view = { level: 'overview' }, hoverSlug = null, groupHi = null, query = '';
-  let W = 0, H = 0, lastPointer = 'mouse', built = false;
+  let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
+  let view = { level: 'overview' }, hoverSlug = null, groupHi = null, query = '', expand = null;
+  let W = 0, H = 0, lastPointer = 'mouse', built = false, ctx = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const pageHref = d => `${ja ? '/ja' : ''}/${d.slug}/`;
   const shortName = d => (SHORT[d.slug] || [])[L] || d.title[L].split(/[:：]/)[0].trim();
@@ -325,11 +359,12 @@
     return n;
   };
   const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const f1 = v => v.toFixed(1);
+  const f1 = v => (Math.round(v * 10) / 10).toString();
+  const sortName = (a, b) => a.short.localeCompare(b.short, ja ? 'ja' : 'en');
 
   // ---------- data ----------
   function buildData(items) {
-    topics = items.map((d, i) => ({ ...d, i, out: new Set(), inn: new Set(), rel: new Set() }));
+    topics = items.map((d, i) => ({ ...d, i, out: new Set(), inn: new Set(), rel: new Set(), link: new Set() }));
     bySlug = new Map(topics.map(d => [d.slug, d]));
     const key = (a, b) => a < b ? a + '|' + b : b + '|' + a;
     const map = new Map();
@@ -343,68 +378,125 @@
       if (e.dir) { A.out.add(e.b); B.inn.add(e.a); } else { A.rel.add(e.b); B.rel.add(e.a); }
     });
     drawn = edges.filter(e => !e.auto);
-    topics.forEach(d => { d.degree = drawn.filter(e => e.a === d.slug || e.b === d.slug).length; d.short = shortName(d); d.cur = { x: 0, y: 0, r: 0, o: 0 }; });
+    topics.forEach(d => { d.degree = 0; d.short = shortName(d); d.tgt = null; d.shown = false; d.key = ''; });
+    pairs = new Map();
+    drawn.forEach(e => {
+      const A = bySlug.get(e.a), B = bySlug.get(e.b); A.degree++; B.degree++;
+      if (!e.dir) { A.link.add(e.b); B.link.add(e.a); }
+      const k = key(A.group, B.group); pairs.set(k, (pairs.get(k) || 0) + 1);
+    });
+    // Reading order inside a subject: a topic follows the first prerequisite it names in the same subject,
+    // and the topics with none are grouped by the outside topic they lean on. The order needs no upkeep.
+    GROUPS.forEach(g => {
+      const list = topics.filter(d => d.group === g), S = new Set(list.map(d => d.slug));
+      const named = d => (PREREQ[d.slug] || []).filter(s => bySlug.has(s));
+      const kids = new Map(), roots = [];
+      list.forEach(d => { const p = named(d).find(s => S.has(s)); if (p) (kids.get(p) || kids.set(p, []).get(p)).push(d); else roots.push(d); });
+      const lean = d => { const p = named(d)[0]; return p ? bySlug.get(p).i : -1; };
+      roots.sort((a, b) => lean(a) - lean(b) || a.i - b.i);
+      let n = 0; const seen = new Set();
+      const walk = d => { if (seen.has(d.slug)) return; seen.add(d.slug); d.ord = n++; (kids.get(d.slug) || []).forEach(walk); };
+      roots.forEach(walk); list.forEach(walk);
+    });
   }
   function learningPath(d) {
     const anc = new Set(); const stack = [...d.inn];
     while (stack.length) { const s = stack.pop(); if (anc.has(s)) continue; anc.add(s); bySlug.get(s).inn.forEach(x => stack.push(x)); }
     const left = new Set(anc), out = [];
     while (left.size) {
-      const ready = [...left].filter(s => ![...bySlug.get(s).inn].some(x => left.has(x))).sort((a, b) => bySlug.get(a).short.localeCompare(bySlug.get(b).short, ja ? 'ja' : 'en'));
+      const ready = [...left].filter(s => ![...bySlug.get(s).inn].some(x => left.has(x))).sort((a, b) => sortName(bySlug.get(a), bySlug.get(b)));
       if (!ready.length) { out.push(...left); break; }
       ready.forEach(s => { out.push(s); left.delete(s); });
     }
     return { set: anc, order: out };
   }
-  const neighbours = d => new Set([...d.inn, ...d.out, ...d.rel]);
-  const pairCount = (g1, g2) => drawn.filter(e => { const a = bySlug.get(e.a).group, b = bySlug.get(e.b).group; return (a === g1 && b === g2) || (a === g2 && b === g1); }).length;
-  const inGroup = g => topics.filter(d => d.group === g);
+  const pairCount = (g1, g2) => pairs.get(g1 < g2 ? g1 + '|' + g2 : g2 + '|' + g1) || 0;
+  const inGroup = g => topics.filter(d => d.group === g).sort((a, b) => a.ord - b.ord);
+  const outsideCount = g => GROUPS.reduce((s, x) => s + (x === g ? 0 : pairCount(g, x)), 0);
+  // Columns of a subject: the longest chain of prerequisites inside the subject that leads to each topic.
+  function layering(g) {
+    const list = inGroup(g), S = new Set(list.map(d => d.slug));
+    const par = d => [...d.inn].filter(s => S.has(s)), kid = d => [...d.out].filter(s => S.has(s));
+    const depth = new Map(), busy = new Set();
+    const dep = d => {
+      if (depth.has(d.slug)) return depth.get(d.slug);
+      if (busy.has(d.slug)) return 0;
+      busy.add(d.slug);
+      const p = par(d), v = p.length ? 1 + Math.max(...p.map(s => dep(bySlug.get(s)))) : 0;
+      depth.set(d.slug, v); return v;
+    };
+    list.forEach(dep);
+    const loose = list.filter(d => !par(d).length && !kid(d).length), linked = list.filter(d => par(d).length || kid(d).length);
+    const layers = Array.from({ length: linked.length ? Math.max(...linked.map(d => depth.get(d.slug))) + 1 : 0 }, () => []);
+    linked.forEach(d => layers[depth.get(d.slug)].push(d));
+    return { layers, loose, S, par };
+  }
+  function outsideOf(g) { // subject -> the topics there that connect to g
+    const by = new Map();
+    drawn.forEach(e => {
+      const A = bySlug.get(e.a), B = bySlug.get(e.b);
+      if ((A.group === g) === (B.group === g)) return;
+      const o = A.group === g ? B : A;
+      (by.get(o.group) || by.set(o.group, new Set()).get(o.group)).add(o.slug);
+    });
+    return by;
+  }
 
-  // ---------- label helpers ----------
-  let probe = null;
-  const textW = (s, cls = 'kg-label') => { probe.setAttribute('class', cls); probe.textContent = s; return probe.getComputedTextLength(); };
-  function wrap(s, max) {
-    if (textW(s) <= max) return [s];
-    if (ja) { // split at a natural break near the middle, else hard split
-      const cut = s.search(/[とのと・、]/) > 1 ? s.search(/[とのと・、]/) + 1 : Math.ceil(s.length / 2);
-      return [s.slice(0, cut), s.slice(cut)];
+  // ---------- text ----------
+  let probe = null; const widths = new Map();
+  const textW = (s, cls = 'kg-label') => {
+    const k = cls + '|' + s; let w = widths.get(k);
+    if (w == null) { probe.setAttribute('class', cls); probe.textContent = s; w = probe.getComputedTextLength(); widths.set(k, w); }
+    return w;
+  };
+  function wrap(s, max, cls = 'kg-label') {
+    if (textW(s, cls) <= max) return [s];
+    if (ja) {
+      const kana = /[ァ-ヶー]/; let best = null, bestW = Infinity;
+      for (let i = 2; i < s.length - 1; i++) {
+        if (/[ーっゃゅょ、。）」ぁ-ぉ]/.test(s[i])) continue;
+        const a = s.slice(0, i).trim(), b = s.slice(i).trim();
+        const mid = kana.test(s[i - 1]) && kana.test(s[i]) || /[A-Za-z0-9]/.test(s[i - 1]) && /[A-Za-z0-9]/.test(s[i]);
+        if (mid && textW(s, cls) <= max * 1.14) continue; // a word a little too long is tightened, not split
+        const w = Math.max(textW(a, cls), textW(b, cls)) + (/[とのや・、 ]/.test(s[i - 1]) ? 0 : mid ? 60 : 6);
+        if (w < bestW) { bestW = w; best = [a, b]; }
+      }
+      return best || [s];
     }
     const words = s.split(' '); let best = [s], bestW = Infinity;
-    for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '); const w = Math.max(textW(a), textW(b)); if (w < bestW) { bestW = w; best = [a, b]; } }
+    for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '); const w = Math.max(textW(a, cls), textW(b, cls)); if (w < bestW) { bestW = w; best = [a, b]; } }
     return best;
+  }
+  function wrapMany(s, max, cls, limit) { // greedy wrap for the short notes in an empty column
+    const parts = ja ? [...s] : s.split(' '), glue = ja ? '' : ' ', out = []; let cur = '';
+    parts.forEach(p => { const t = cur ? cur + glue + p : p; if (cur && textW(t, cls) > max) { out.push(cur); cur = p; } else cur = t; });
+    if (cur) out.push(cur);
+    if (out.length > limit) { out.length = limit; out[limit - 1] = out[limit - 1].replace(/[\s,、。]+$/, '') + '…'; }
+    return out;
   }
 
   // ---------- scene ----------
   const gView = el('g', { class: 'kg-view' }); svg.replaceChildren(gView);
-  // glassy fills for the subject bubbles, one radial gradient per subject
-  const defs = el('defs', {}); svg.prepend(defs);
-  GROUPS.forEach(g => {
-    const rg = el('radialGradient', { id: `kg-bub-${g}`, cx: '38%', cy: '30%', r: '75%' }, defs);
-    [['0%', .30], ['55%', .13], ['100%', .05]].forEach(([o, a]) => el('stop', { offset: o, style: `stop-color:var(--kg-${g});stop-opacity:${a}` }, rg));
-  });
-  const gBack = el('g', { class: 'kg-back', 'aria-hidden': 'true' }, gView);
-  const gEdges = el('g', { class: 'kg-edges', 'aria-hidden': 'true' }, gView);
-  const gFront = el('g', { class: 'kg-front' }, gView); // bubbles (overview)
+  const gUnder = el('g', { class: 'kg-under' }, gView);                              // panels, headings, buttons
+  const gEdges = el('g', { class: 'kg-edges', 'aria-hidden': 'true' }, gView);         // the edges a view always shows
+  const gHover = el('g', { class: 'kg-hover', 'aria-hidden': 'true' }, gView);         // the edges of the focused topic
   const gNodes = el('g', { class: 'kg-nodes' }, gView);
   const nodeEls = new Map();
-  let edgeRecs = [];
+  let baseEdges = [];
 
   function makeNodes() {
     probe = el('text', { class: 'kg-label', visibility: 'hidden', 'aria-hidden': 'true' }, svg);
     topics.forEach(d => {
       const a = el('a', { href: pageHref(d), class: `kg-node g-${d.group} is-hidden`, tabindex: '-1', 'data-slug': d.slug }, gNodes);
       a.setAttribute('aria-label', `${d.title[L]}. ${T.groups[d.group]}. ${T.links(d.degree)}.`);
-      d.hit = el('circle', { class: 'kg-hit', r: 16 }, a);
-      d.halo = el('circle', { class: 'kg-halo', r: 12 }, a);
-      d.ring = el('circle', { class: 'kg-ring', r: 10 }, a);
-      d.dot = el('circle', { class: 'kg-dot', r: 5 }, a);
+      d.box = el('rect', { class: 'kg-box' }, a);
+      d.dot = el('circle', { class: 'kg-dot' }, a);
       d.text = el('text', { class: 'kg-label' }, a);
-      d.labMode = '';
       nodeEls.set(d.slug, a);
       a.addEventListener('pointerenter', () => { if (lastPointer === 'mouse') setHover(d.slug); });
       a.addEventListener('pointerleave', () => { if (lastPointer === 'mouse') setHover(null); });
-      a.addEventListener('focus', () => { setRoving(a); setHover(d.slug); });
-      a.addEventListener('blur', () => setHover(null));
+      a.addEventListener('focus', () => { setRoving(a, true); setHover(d.slug, true); });
+      a.addEventListener('blur', () => setHover(null, true));
       a.addEventListener('click', ev => {
         if (panMoved) { ev.preventDefault(); return; }
         // the centre of the topic view opens the page; everything else navigates within the graph
@@ -413,355 +505,386 @@
       });
     });
   }
-  function setLabel(d, mode, lines) {
-    const key = mode + '|' + (lines || []).join('/');
-    if (d.labMode === key) return; d.labMode = key;
-    d.text.replaceChildren();
-    if (mode === 'hide') { d.text.setAttribute('class', 'kg-label is-off'); return; }
-    d.text.setAttribute('class', 'kg-label' + (mode === 'big' ? ' is-big' : '') + (mode === 'small' || mode === 'left' || mode === 'right' ? ' is-small' : ''));
-    const anchor = mode === 'left' ? 'end' : mode === 'right' ? 'start' : 'middle';
-    d.text.style.textAnchor = anchor;
-    const r = d.tgt.r, lh = mode === 'big' ? 17 : 14.5;
-    (lines || [d.short]).forEach((s, i) => {
-      const t = el('tspan', {}, d.text); t.textContent = s;
-      if (mode === 'left' || mode === 'right') { t.setAttribute('x', (mode === 'left' ? -1 : 1) * (r + 7)); t.setAttribute('y', 4.5 + (i - (lines.length - 1) / 2) * lh); }
-      else { t.setAttribute('x', 0); t.setAttribute('y', r + (mode === 'big' ? 20 : 15) + i * lh); }
-    });
+  const dotR = d => 2.6 + Math.min(2.6, Math.sqrt(d.degree) * 0.48);
+  // a node is a chip: a box, a dot in the subject colour, and one or two lines of text
+  function place(d, t, snaps) {
+    const a = nodeEls.get(d.slug);
+    if (!t) { if (d.shown) { a.classList.add('is-hidden'); a.setAttribute('tabindex', '-1'); } d.shown = false; d.tgt = null; return; }
+    const key = [t.mode, Math.round(t.w), Math.round(t.h), t.lines.join('/')].join('|');
+    if (key !== d.key) {
+      d.key = key;
+      const row = t.mode === 'row', big = t.mode === 'center', cls = 'kg-label' + (big ? ' is-big' : '');
+      const tx = row ? 19 : big ? 30 : 24, room = t.w - tx - (row ? 2 : 11);
+      d.box.setAttribute('width', f1(t.w)); d.box.setAttribute('height', f1(t.h));
+      d.box.setAttribute('rx', row ? 5 : Math.min(13, t.h / 2));
+      d.dot.setAttribute('cx', row ? 9 : big ? 16 : 13); d.dot.setAttribute('cy', f1(t.h / 2));
+      d.dot.setAttribute('r', f1(row ? dotR(d) : big ? 6 : 4));
+      d.text.setAttribute('class', cls); d.text.replaceChildren();
+      const lh = big ? 19 : 14.5, n = t.lines.length, mid = t.h / 2 - (big ? 8 : 0);
+      t.lines.forEach((s, i) => {
+        const ts = el('tspan', { x: tx, y: f1(mid + (big ? 5.4 : 4.4) + (i - (n - 1) / 2) * lh) }, d.text); ts.textContent = s;
+        if (textW(s, cls) > room) { ts.setAttribute('textLength', f1(room)); ts.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+      });
+      if (big) { const ts = el('tspan', { x: tx, y: f1(t.h - 12), class: 'kg-sub' }, d.text); ts.textContent = T.open + ' →'; }
+    }
+    if (!d.shown) { a.classList.add('is-snap'); snaps.push(a); }
+    a.style.transform = `translate(${f1(t.x)}px,${f1(t.y)}px)`;
+    a.classList.remove('is-hidden');
+    a.dataset.mode = t.mode;
+    a.classList.toggle('is-outer', !!t.outer);
+    a.classList.toggle('is-center', t.mode === 'center');
+    d.shown = true; d.tgt = t;
+  }
+  const chipT = (x, y, w, d, extra) => { const lines = wrap(d.short, w - 36); return { mode: 'chip', x, y, w, h: lines.length > 1 ? 42 : 28, lines, ...extra }; };
+  const cy = t => t.y + t.h / 2;
+  function heading(x, y, text, anchor) { const t = el('text', { x: f1(x), y: f1(y), class: 'kg-col-h' }, gUnder); if (anchor) t.style.textAnchor = anchor; t.textContent = text; return t; }
+  // a grid of one-line chips, in the order given; returns the y below it
+  function grid(P, list, x0, y0, width, extra) {
+    const cols = Math.max(2, Math.floor((width + 10) / 200)), w = (width - (cols - 1) * 10) / cols;
+    list.forEach((d, i) => P.set(d.slug, { mode: 'chip', x: x0 + (i % cols) * (w + 10), y: y0 + Math.floor(i / cols) * 35, w, h: 28, lines: [d.short], ...extra }));
+    return y0 + Math.ceil(list.length / cols) * 35 - 7;
+  }
+  function button(cls, g, label, x, y, fn) {
+    const b = el('g', { class: `${cls} g-${g}`, tabindex: '-1', role: 'button', 'data-group': g, 'aria-label': label, 'data-kx': f1(x), 'data-ky': f1(y) }, gUnder);
+    b.addEventListener('click', () => { if (!panMoved) fn(); });
+    b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
+    b.addEventListener('focus', () => setRoving(b, true));
+    return b;
   }
 
-  // ---------- views: each sets d.tgt = {x, y, r, o, lab, lines} for every topic and returns what else to draw ----------
-  function hideAll() { topics.forEach(d => { d.tgt = { x: d.cur.x, y: d.cur.y, r: d.cur.r || 5, o: 0, lab: 'hide' }; }); }
-  const cxy = () => [W / 2, H / 2];
-
+  // ---------- overview: a panel per subject, on one grid of columns ----------
   function overviewLayout() {
-    hideAll();
-    const [cx, cy] = cxy(), m = Math.min(W, H);
-    const k = m * 0.155 / Math.sqrt(17);
-    const centres = {};
-    RING.forEach((g, i) => {
-      const a = (-120 + 60 * i) * Math.PI / 180;
-      centres[g] = { x: cx + Math.cos(a) * W * 0.33, y: cy + Math.sin(a) * H * 0.31, r: Math.max(k * Math.sqrt(inGroup(g).length), m * 0.075), a };
-    });
-    RING.forEach(g => {
-      const c = centres[g], list = inGroup(g).sort((a, b) => b.degree - a.degree || a.i - b.i);
-      list.forEach((d, i) => {
-        const rr = c.r * 0.74 * Math.sqrt((i + 0.5) / list.length), th = i * 2.39996 - Math.PI / 2;
-        d.tgt = { x: c.x + rr * Math.cos(th), y: c.y + rr * Math.sin(th), r: 5.5, o: 1, lab: 'hide' };
+    const P = new Map(), M = 12, top = 60, rowH = 25, headH = 46, gapY = 16, foot = 10;
+    const C = Math.max(2, Math.min(8, Math.floor((W - 2 * M) / 196))), colW = (W - 2 * M) / C;
+    const lists = GROUPS.map(inGroup), counts = lists.map(l => l.length);
+    // where the row of panels breaks, and how many columns each panel takes, chosen so the figure is as short and as full as it can be
+    let best = null;
+    for (let mask = 0; mask < 1 << (GROUPS.length - 1); mask++) {
+      const rows = [[0]];
+      for (let i = 1; i < GROUPS.length; i++) { if (mask >> (i - 1) & 1) rows.push([i]); else rows[rows.length - 1].push(i); }
+      if (rows.some(r => r.length > C)) continue;
+      let cost = 0;
+      const plan = rows.map(r => {
+        const cols = r.map(() => 1), tall = k => Math.ceil(counts[r[k]] / cols[k]);
+        for (let spare = C - r.length; spare > 0; spare--) { let k = 0; r.forEach((_, j) => { if (tall(j) > tall(k)) k = j; }); cols[k]++; }
+        const n = Math.max(...r.map((_, k) => tall(k)));
+        cost += n * rowH + headH + foot + gapY + r.reduce((s, gi, k) => s + (n * cols[k] - counts[gi]), 0) * rowH * 0.35 / C;
+        return { r, cols, n };
       });
-    });
-    return { centres };
-  }
-  function overviewBack(ctx) {
-    const [cx, cy] = cxy(), { centres } = ctx;
-    const bands = [];
-    for (let i = 0; i < RING.length; i++) for (let j = i + 1; j < RING.length; j++) {
-      const n = pairCount(RING[i], RING[j]); if (!n) continue;
-      const A = centres[RING[i]], B = centres[RING[j]];
-      // pull the control point towards the middle, so the bands bundle through the centre
-      const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, qx = mx + (cx - mx) * 0.45, qy = my + (cy - my) * 0.45;
-      const ua = Math.hypot(qx - A.x, qy - A.y), ub = Math.hypot(qx - B.x, qy - B.y);
-      const sx = A.x + (qx - A.x) / ua * A.r, sy = A.y + (qy - A.y) / ua * A.r, ex = B.x + (qx - B.x) / ub * B.r, ey = B.y + (qy - B.y) / ub * B.r;
-      bands.push({ g1: RING[i], g2: RING[j], n, d: `M${f1(sx)},${f1(sy)} Q${f1(qx)},${f1(qy)} ${f1(ex)},${f1(ey)}`, lx: 0.25 * sx + 0.5 * qx + 0.25 * ex, ly: 0.25 * sy + 0.5 * qy + 0.25 * ey });
+      if (!best || cost < best.cost - 0.01) best = { cost, plan };
     }
-    const gb = el('g', { class: 'kg-bands' }, gBack);
-    bands.sort((a, b) => a.n - b.n).forEach(b => {
-      const g = el('g', { class: 'kg-band', 'data-g1': b.g1, 'data-g2': b.g2 }, gb);
-      el('path', { d: b.d, 'stroke-width': f1(1.5 + b.n * 0.95) }, g);
-      el('path', { d: b.d, class: 'kg-band-flow', 'stroke-width': f1(1 + b.n * 0.5), style: `animation-delay:${(-Math.random() * 4).toFixed(2)}s` }, g);
-      const t = el('g', { class: 'kg-band-n', transform: `translate(${f1(b.lx)} ${f1(b.ly)})` }, g);
-      el('rect', { x: -12, y: -9, width: 24, height: 18, rx: 9 }, t);
-      el('text', { y: 4 }, t).textContent = String(b.n);
+    let y = top; const panels = [], corr = [top - gapY / 2], room = colW - 45;
+    best.plan.forEach((row, band) => {
+      let c = 0, deep = 0; const made = [];
+      row.r.forEach((gi, k) => {
+        const list = lists[gi], per = Math.ceil(list.length / row.cols[k]); let yy = 0;
+        list.forEach((d, i) => {
+          const col = c + Math.floor(i / per); if (i % per === 0) yy = y + headH;
+          const lines = textW(d.short) <= room * 1.03 ? [d.short] : wrap(d.short, room), hh = lines.length > 1 ? 36 : 22;
+          P.set(d.slug, { mode: 'row', x: M + col * colW + 18, y: yy, w: colW - 23, h: hh, lines, col, band, lane: M + col * colW + 8 });
+          yy += hh + 3; deep = Math.max(deep, yy - y - headH);
+        });
+        made.push({ g: GROUPS[gi], x: M + c * colW + 1.5, y, w: row.cols[k] * colW - 3, n: list.length });
+        c += row.cols[k];
+      });
+      made.forEach(p => { p.h = headH + deep + foot - 3; panels.push(p); });
+      y += headH + deep + foot - 3 + gapY; corr.push(y - gapY / 2);
     });
-    RING.forEach(g => {
-      const c = centres[g], n = inGroup(g).length;
-      const inside = pairCount(g, g);
-      const b = el('g', { class: `kg-bubble g-${g}`, tabindex: '-1', role: 'button', 'data-group': g, 'aria-label': `${T.groups[g]}. ${T.topics(n)}. ${T.links(inside)}.` }, gFront);
-      el('circle', { cx: f1(c.x), cy: f1(c.y), r: f1(c.r), class: 'kg-bubble-bg', fill: `url(#kg-bub-${g})` }, b);
-      el('circle', { cx: f1(c.x), cy: f1(c.y), r: f1(c.r + 7), class: 'kg-bubble-orbit' }, b);
-      const below = Math.sin(c.a) > -0.3;
-      const ly = c.y + (below ? c.r + 22 : -c.r - 26);
-      el('text', { x: f1(c.x), y: f1(ly), class: 'kg-bubble-name' }, b).textContent = T.groups[g];
-      el('text', { x: f1(c.x), y: f1(ly + 16), class: 'kg-bubble-n' }, b).textContent = T.inTopics(n);
-      b.addEventListener('click', () => go({ level: 'subject', group: g }));
-      b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go({ level: 'subject', group: g }); } });
-      b.addEventListener('pointerenter', () => { if (lastPointer === 'mouse') setGroupHi(g); });
+    return { P, H: y - gapY + M, panels, corr };
+  }
+  function overviewUnder(c) {
+    c.panels.forEach(p => {
+      const g = el('g', { class: `kg-panel g-${p.g}`, 'data-group': p.g }, gUnder);
+      el('rect', { class: 'kg-panel-bg', x: f1(p.x), y: f1(p.y), width: f1(p.w), height: f1(p.h), rx: 9 }, g);
+      const b = button('kg-panel-head', p.g, `${T.groups[p.g]}. ${T.topics(p.n)}. ${T.openMap(T.groups[p.g])}.`, p.x + p.w / 2, p.y + 22, () => go({ level: 'subject', group: p.g }));
+      g.append(b);
+      el('rect', { class: 'kg-panel-hit', x: f1(p.x + 5), y: f1(p.y + 5), width: f1(p.w - 10), height: 34, rx: 6 }, b);
+      el('circle', { class: 'kg-panel-dot', cx: f1(p.x + 25.5), cy: f1(p.y + 22), r: 5 }, b);
+      const name = el('text', { class: 'kg-panel-name', x: f1(p.x + 36.5), y: f1(p.y + 28) }, b); name.textContent = T.groups[p.g];
+      const nw = textW(T.groups[p.g], 'kg-panel-name');
+      el('text', { class: 'kg-panel-n', x: f1(p.x + 36.5 + nw + 9), y: f1(p.y + 28) }, b).textContent = String(p.n);
+      el('text', { class: 'kg-panel-go', x: f1(p.x + p.w - 16), y: f1(p.y + 27) }, b).textContent = '→';
+      b.addEventListener('pointerenter', () => { if (lastPointer === 'mouse') setGroupHi(p.g); });
       b.addEventListener('pointerleave', () => { if (lastPointer === 'mouse') setGroupHi(null); });
-      b.addEventListener('focus', () => { setRoving(b); setGroupHi(g); });
-      b.addEventListener('blur', () => setGroupHi(null));
     });
   }
 
+  // ---------- subject: a layered prerequisite map ----------
   function subjectLayout(g) {
-    hideAll();
-    const [cx, cy] = cxy();
-    const inner = inGroup(g), innerSet = new Set(inner.map(d => d.slug));
-    const extMap = new Map(); // ext slug -> inner neighbours
-    drawn.forEach(e => {
-      const ia = innerSet.has(e.a), ib = innerSet.has(e.b);
-      if (ia && !ib) (extMap.get(e.b) || extMap.set(e.b, []).get(e.b)).push(e.a);
-      if (ib && !ia) (extMap.get(e.a) || extMap.set(e.a, []).get(e.a)).push(e.b);
-    });
-    const ext = [...extMap.keys()].map(s => bySlug.get(s));
-    const extW = Math.min(170, Math.max(60, ...ext.map(d => textW(d.short, 'kg-label is-small'))));
-    const Rx = W / 2 - extW - 26, Ry = H / 2 - 30;
-    const rx = Rx - 78, ry = Ry - 34;
-    // inner labels, wrapped
-    inner.forEach(d => { d.lines = wrap(d.short, 150); d.lw = Math.max(...d.lines.map(s => textW(s))); d.rr = 6 + Math.sqrt(d.degree) * 1.5; });
-    const P = new Map(inner.map((d, i) => { const rr = Math.sqrt((i + 0.5) / inner.length), th = i * 2.39996; return [d.slug, { x: cx + rr * rx * 0.8 * Math.cos(th), y: cy + rr * ry * 0.8 * Math.sin(th), vx: 0, vy: 0 }]; }));
-    const internal = drawn.filter(e => innerSet.has(e.a) && innerSet.has(e.b));
-    const extPos = new Map();
-    const relax = (iters, withExt) => {
-      const scale = Math.sqrt(rx * ry * 2.4 / Math.max(inner.length, 3));
-      for (let it = 0; it < iters; it++) {
-        const al = 1 - it / iters;
-        for (let i = 0; i < inner.length; i++) for (let j = i + 1; j < inner.length; j++) {
-          const a = P.get(inner[i].slug), b = P.get(inner[j].slug);
-          let dx = b.x - a.x, dy = (b.y - a.y) * 1.3, d2 = dx * dx + dy * dy + 1; const f = scale * scale * 0.9 / d2 * al, dd = Math.sqrt(d2); dx /= dd; dy /= dd;
-          a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
-        }
-        internal.forEach(e => { const a = P.get(e.a), b = P.get(e.b); let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || 1; const f = (d - scale * 0.9) * 0.04 * al; dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; });
-        if (withExt) extMap.forEach((ins, s) => { const q = extPos.get(s); ins.forEach(x => { const a = P.get(x); a.vx += (q.x - a.x) * 0.004 * al; a.vy += (q.y - a.y) * 0.004 * al; }); });
-        P.forEach(p => {
-          p.vx += (cx - p.x) * 0.01 * al; p.vy += (cy - p.y) * 0.01 * al;
-          p.x += p.vx; p.y += p.vy; p.vx *= 0.5; p.vy *= 0.5;
-          const ex = (p.x - cx) / rx, ey = (p.y - cy) / ry, q = Math.hypot(ex, ey);
-          if (q > 1) { p.x = cx + ex / q * rx; p.y = cy + ey / q * ry; }
-        });
-      }
-    };
-    const spread = () => { let qx = 0, qy = 0, mx = 0, my = 0; P.forEach(p => { mx += p.x / P.size; my += p.y / P.size; }); P.forEach(p => { qx = Math.max(qx, Math.abs(p.x - mx) / rx); qy = Math.max(qy, Math.abs(p.y - my) / ry); }); P.forEach(p => { p.x = cx + (p.x - mx) * 0.86 / (qx || 1); p.y = cy + (p.y - my) * 0.84 / (qy || 1); }); };
-    relax(260, false); spread();
-    // outer ring: each outside subject goes to the side where its neighbours are, in the order of their height
-    const groupsOut = GROUPS.filter(x => x !== g).map(x => {
-      const list = ext.filter(d => d.group === x);
-      list.forEach(d => { const ins = extMap.get(d.slug).map(s => P.get(s)); d.py = ins.reduce((s, p) => s + p.y, 0) / ins.length; d.px = ins.reduce((s, p) => s + p.x, 0) / ins.length; });
-      return { g: x, list, dx: list.reduce((s, d) => s + d.px - cx, 0), y: list.reduce((s, d) => s + d.py, 0) / (list.length || 1) };
-    }).filter(o => o.list.length);
-    const sides = { L: [], R: [] };
-    groupsOut.sort((a, b) => Math.abs(b.dx) - Math.abs(a.dx)).forEach(o => {
-      const nL = sides.L.reduce((s, q) => s + q.list.length, 0), nR = sides.R.reduce((s, q) => s + q.list.length, 0);
-      let side = o.dx < 0 ? 'L' : 'R';
-      if (side === 'L' && nL + o.list.length > (nL + nR + o.list.length) * 0.62 && nL > nR) side = 'R';
-      else if (side === 'R' && nR + o.list.length > (nL + nR + o.list.length) * 0.62 && nR > nL) side = 'L';
-      sides[side].push(o);
-    });
-    const arcs = [];
-    Object.entries(sides).forEach(([side, gs]) => {
-      gs.sort((a, b) => a.y - b.y); gs.forEach(o => o.list.sort((a, b) => a.py - b.py));
-      const n = gs.reduce((s, o) => s + o.list.length, 0); if (!n) return;
-      const GAP = 1.9, slots = n - 1 + (gs.length - 1) * GAP, span = Ry * 1.8, step = Math.min(36, span / Math.max(slots, 1));
-      let y = cy - step * slots / 2;
-      gs.forEach(o => {
-        const seg = [];
-        o.list.forEach(d => {
-          const t = Math.max(-0.999, Math.min(0.999, (y - cy) / Ry)), x = cx + (side === 'L' ? -1 : 1) * Rx * Math.sqrt(1 - t * t);
-          extPos.set(d.slug, { x, y }); seg.push([x, y]); y += step;
-        });
-        y += step * GAP - step;
-        arcs.push({ g: o.g, side, seg }); arcs.stepUsed = Math.min(arcs.stepUsed || 99, step);
+    const P = new Map(), M = 16, top = 92, gap = 8;
+    const { layers, loose, par } = layering(g), n = layers.length;
+    const cols = layers.map((l, i) => l.map(d => ({ d, layer: i, up: [], down: [] })));
+    const item = new Map(); cols.forEach(col => col.forEach(it => item.set(it.d.slug, it)));
+    const chains = [];
+    // a prerequisite that skips a column is led through a slot in each column it passes, so it never runs under a chip
+    layers.flat().forEach(b => par(b).forEach(s => {
+      const A = item.get(s), B = item.get(b.slug), chain = [A]; let prev = A;
+      for (let l = A.layer + 1; l < B.layer; l++) { const dm = { dummy: true, layer: l, seed: (A.d.ord + B.d.ord) / 2, up: [], down: [] }; cols[l].push(dm); prev.down.push(dm); dm.up.push(prev); chain.push(dm); prev = dm; }
+      prev.down.push(B); B.up.push(prev); chain.push(B); chains.push({ a: s, b: b.slug, chain });
+    }));
+    // order inside each column: sweep left to right and back, putting each item at the mean position of its neighbours, and keep the order with the fewest crossings
+    const index = () => cols.forEach(col => col.forEach((it, i) => { it.o = (i + 0.5) / col.length; }));
+    const crossings = () => { let c = 0; cols.forEach(col => { const es = []; col.forEach(it => it.up.forEach(u => es.push([u.o, it.o]))); for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) if ((es[i][0] - es[j][0]) * (es[i][1] - es[j][1]) < 0) c++; }); return c; };
+    cols.forEach(col => col.sort((p, q) => (p.dummy ? p.seed : p.d.ord) - (q.dummy ? q.seed : q.d.ord))); index();
+    let best = cols.map(col => col.slice()), bestC = crossings();
+    for (let it = 0; it < 16 && bestC > 0; it++) {
+      const side = it % 2 ? 'down' : 'up', order = it % 2 ? cols.map((_, i) => n - 1 - i) : cols.map((_, i) => i);
+      order.forEach(i => {
+        cols[i].forEach(x => { const nb = x[side]; x.b = nb.length ? nb.reduce((s, y) => s + y.o, 0) / nb.length : x.o; });
+        cols[i].sort((p, q) => p.b - q.b || p.o - q.o); cols[i].forEach((x, k) => { x.o = (k + 0.5) / cols[i].length; });
       });
-    });
-    relax(160, true); spread();
-    // resolve overlaps between inner labels
-    const boxes = inner.map(d => ({ d, p: P.get(d.slug), w: d.lw + 12, hb: d.rr + 6 + d.lines.length * 14.5 }));
-    const rect = b => ({ l: b.p.x - b.w / 2, r: b.p.x + b.w / 2, t: b.p.y - b.d.rr - 4, b: b.p.y + b.hb });
-    for (let pass = 0; pass < 300; pass++) {
-      let moved = false;
-      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-        const A = rect(boxes[i]), B = rect(boxes[j]);
-        const ox = Math.min(A.r, B.r) - Math.max(A.l, B.l) + 6, oy = Math.min(A.b, B.b) - Math.max(A.t, B.t) + 4;
-        if (ox > 0 && oy > 0) { moved = true; const a = boxes[i].p, b = boxes[j].p; if (ox * 0.6 < oy) { const s = (a.x < b.x ? -1 : 1) * ox / 2; a.x += s; b.x -= s; } else { const s = (a.y < b.y ? -1 : 1) * oy / 2; a.y += s; b.y -= s; } }
-      }
-      boxes.forEach(b => { b.p.x = Math.max(cx - Rx + b.w / 2, Math.min(cx + Rx - b.w / 2, b.p.x)); b.p.y = Math.max(28, Math.min(H - 20 - b.hb, b.p.y)); });
-      if (!moved) break;
+      const c = crossings(); if (c < bestC) { bestC = c; best = cols.map(col => col.slice()); }
     }
-    inner.forEach(d => { const p = P.get(d.slug); d.tgt = { x: p.x, y: p.y, r: d.rr, o: 1, lab: 'below', lines: d.lines }; });
-    ext.forEach(d => { const p = extPos.get(d.slug); d.tgt = { x: p.x, y: p.y, r: 4.5, o: 1, lab: p.x < cx ? 'left' : 'right', lines: [d.short], outer: true }; });
-    return { g, inner: innerSet, ext: new Set(ext.map(d => d.slug)), arcs, Rx, Ry, rx, ry, step: arcs.stepUsed || 30 };
-  }
-  function subjectBack(ctx) {
-    const [cx, cy] = cxy();
-    el('ellipse', { cx, cy, rx: f1(ctx.rx + 40), ry: f1(ctx.ry + 30), class: `kg-region g-${ctx.g}` }, gBack);
-    ctx.arcs.forEach(a => {
-      const s = a.seg, g = el('g', { class: `kg-arc g-${a.g}` }, gBack);
-      if (s.length > 1) el('path', { d: 'M' + s.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L') }, g);
-      const [x, y] = s[0], dir = a.side === 'L' ? -1 : 1;
-      const b = el('text', { x: f1(x + dir * 4), y: f1(y - Math.min(18, 0.62 * ctx.step)), 'text-anchor': a.side === 'L' ? 'end' : 'start', class: 'kg-arc-label' }, g);
-      b.textContent = T.groups[a.g];
+    best.forEach((col, i) => { cols[i] = col; }); index();
+    // geometry
+    const pitch = n ? Math.min(330, (W - 2 * M) / n) : 0, chipW = Math.min(214, pitch - 64), x0 = (W - n * pitch) / 2 + (pitch - chipW) / 2;
+    cols.forEach((col, i) => col.forEach(it => { it.x = x0 + i * pitch; if (it.dummy) it.h = 6; else { it.lines = wrap(it.d.short, chipW - 36); it.h = it.lines.length > 1 ? 42 : 28; } }));
+    const sep = (a, b) => (a.h + b.h) / 2 + (a.dummy && b.dummy ? 5 : gap);
+    let tallest = 0;
+    cols.forEach(col => { let y = 0; col.forEach((it, k) => { if (k) y += sep(col[k - 1], it); it.y = y; }); col.span = y; tallest = Math.max(tallest, y); });
+    cols.forEach(col => col.forEach(it => { it.y += (tallest - col.span) / 2; }));
+    // pull each item towards its neighbours without changing the order or closing the gaps
+    for (let pass = 0; pass < 24; pass++) {
+      (pass % 2 ? cols.slice().reverse() : cols).forEach(col => {
+        const want = col.map(it => { const nb = [...it.up, ...it.down]; return nb.length ? nb.reduce((s, y) => s + y.y, 0) / nb.length : it.y; });
+        const f = [], b = [];
+        col.forEach((it, k) => { f[k] = k ? Math.max(want[k], f[k - 1] + sep(col[k - 1], it)) : want[k]; });
+        for (let k = col.length - 1; k >= 0; k--) b[k] = k < col.length - 1 ? Math.min(want[k], b[k + 1] - sep(col[k], col[k + 1])) : want[k];
+        col.forEach((it, k) => { it.y = (f[k] + b[k]) / 2; });
+      });
+    }
+    let lo = Infinity, hi = -Infinity;
+    cols.forEach(col => col.forEach(it => { lo = Math.min(lo, it.y - it.h / 2); hi = Math.max(hi, it.y + it.h / 2); }));
+    cols.forEach(col => col.forEach(it => { it.y += top - lo; if (!it.dummy) P.set(it.d.slug, { mode: 'chip', x: it.x, y: it.y - it.h / 2, w: chipW, h: it.h, lines: it.lines }); }));
+    let y = n ? top + hi - lo : top - 34;
+    const region = n ? { x: M, y: 48, w: W - 2 * M, h: y + 16 - 48 } : null;
+    const heads = cols.map((col, i) => [x0 + i * pitch + 2, top - 20, i ? T.step(i + 1) : `${T.step(1)} · ${T.stepFirst}`]);
+    y += n ? 52 : 34;
+    let looseY = null;
+    if (loose.length) { looseY = y; y = grid(P, loose, M + 4, y + 16, W - 2 * M - 8); y += 44; }
+    // the other subjects, summarised: a button each, and the chosen one's topics underneath
+    const outside = outsideOf(g), pills = []; let px = M + 4;
+    const otherY = y; y += 16;
+    GROUPS.filter(x => x !== g && outside.has(x)).forEach(x => {
+      const w = 39 + textW(T.groups[x], 'kg-pill-t') + 8 + Math.max(16, textW(String(pairCount(g, x)), 'kg-pill-n')) + 26;
+      if (px + w > W - M) { px = M + 4; y += 38; }
+      pills.push({ g: x, x: px, y, w, n: pairCount(g, x) }); px += w + 8;
     });
+    y += 30;
+    let listY = null;
+    if (expand && outside.has(expand)) { listY = y + 26; y = grid(P, [...outside.get(expand)].map(s => bySlug.get(s)).sort((a, b) => a.ord - b.ord), M + 4, y + 42, W - 2 * M - 8, { outer: true }); }
+    const paths = chains.map(({ a, b, chain }) => {
+      let d = ''; const end = chain[chain.length - 1];
+      chain.forEach((it, k) => {
+        if (!k) { d = `M${f1(it.x + chipW)},${f1(it.y)}`; return; }
+        const prev = chain[k - 1], sx = prev.x + chipW, ex = it === end ? it.x - 5 : it.x, mx = (sx + ex) / 2;
+        d += ` C${f1(mx)},${f1(prev.y)} ${f1(mx)},${f1(it.y)} ${f1(ex)},${f1(it.y)}`;
+        if (it.dummy) d += ` H${f1(it.x + chipW)}`;
+      });
+      return { a, b, d, tip: [end.x - 0.5, end.y, 0] };
+    });
+    return { P, H: y + 20, g, region, heads, looseY, otherY, pills, listY, paths, M };
+  }
+  function subjectUnder(c) {
+    if (c.region) el('rect', { class: `kg-panel-bg g-${c.g}`, x: f1(c.region.x), y: f1(c.region.y), width: f1(c.region.w), height: f1(c.region.h), rx: 9 }, gUnder);
+    c.heads.forEach(([x, y, t]) => heading(x, y, t, 'start'));
+    if (c.looseY != null) heading(c.M + 6, c.looseY, T.loose, 'start');
+    el('line', { class: 'kg-rule-line', x1: c.M, x2: W - c.M, y1: f1(c.otherY - 24), y2: f1(c.otherY - 24) }, gUnder);
+    heading(c.M + 6, c.otherY, T.toOther, 'start');
+    c.pills.forEach(p => {
+      const open = expand === p.g;
+      const b = button('kg-pill' + (open ? ' is-open' : ''), p.g, `${T.otherIn(T.groups[p.g])}. ${T.links(p.n)}.`, p.x + p.w / 2, p.y + 15, () => {
+        expand = open ? null : p.g; show(false);
+        const again = gUnder.querySelector(`.kg-pill[data-group="${p.g}"]`); if (again && lastPointer !== 'mouse') setRoving(again);
+      });
+      b.setAttribute('aria-expanded', String(open)); b.dataset.n = p.n;
+      el('rect', { class: 'kg-pill-bg', x: f1(p.x), y: f1(p.y), width: f1(p.w), height: 30, rx: 15 }, b);
+      el('circle', { class: 'kg-panel-dot', cx: f1(p.x + 15), cy: f1(p.y + 15), r: 4 }, b);
+      el('text', { class: 'kg-pill-t', x: f1(p.x + 26), y: f1(p.y + 19.5) }, b).textContent = T.groups[p.g];
+      el('text', { class: 'kg-pill-n', x: f1(p.x + p.w - 30), y: f1(p.y + 19.5) }, b).textContent = String(p.n);
+      el('path', { class: 'kg-pill-v', d: open ? `M${f1(p.x + p.w - 19)},${f1(p.y + 17)} l4,-4 l4,4` : `M${f1(p.x + p.w - 19)},${f1(p.y + 13)} l4,4 l4,-4` }, b);
+    });
+    if (c.listY != null) heading(c.M + 6, c.listY, T.otherIn(T.groups[expand]), 'start');
+    else if (c.pills.length && W > 660) { const t = heading(W - c.M - 6, c.otherY, T.otherHint, 'end'); t.classList.add('is-note'); }
   }
 
+  // ---------- topic: what it builds on, the topic, what builds on it ----------
   function topicLayout(slug) {
-    hideAll();
+    const P = new Map(), M = 22, top = 100, gap = 8;
     const f = bySlug.get(slug), path = learningPath(f);
+    const byPlace = (a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.ord - b.ord;
+    const get = set => [...set].map(s => bySlug.get(s)).sort(byPlace);
+    const inn = get(f.inn), out = get(f.out), rel = get(f.rel);
     const anc = path.order.filter(s => !f.inn.has(s) && !f.rel.has(s) && !f.out.has(s)).map(s => bySlug.get(s));
-    const byName = (a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.short.localeCompare(b.short, ja ? 'ja' : 'en');
-    const inn = [...f.inn].map(s => bySlug.get(s)).sort(byName), out = [...f.out].map(s => bySlug.get(s)).sort(byName), rel = [...f.rel].map(s => bySlug.get(s)).sort(byName);
-    // columns left to right: earlier prerequisites, builds on, the topic, leads to; only the ones in use, spread evenly
-    const present = [anc.length > 0, inn.length > 0, true, out.length > 0], k = present.filter(Boolean).length;
-    const xs = { 1: [0.5], 2: [0.3, 0.7], 3: [0.18, 0.5, 0.82], 4: [0.1, 0.34, 0.58, 0.84] }[k];
-    let ci = 0; const colW = present.map(p => p ? xs[ci++] : null);
-    const maxW = W * (k === 4 ? 0.2 : 0.26);
-    // related: a grid along the bottom
-    const perRow = Math.max(3, Math.floor((W - 40) / 150)), rows = Math.ceil(rel.length / perRow);
-    const relTop = rel.length ? H - 22 - rows * 54 + 8 : H;
-    const yTop = 104, yBot = rel.length ? relTop - 70 : H - 50, midY = (yTop + yBot) / 2;
-    const column = (list, xf) => {
-      const n = list.length, step = n > 1 ? Math.min(62, (yBot - yTop) / (n - 1)) : 0;
-      list.forEach((d, i) => { const lines = wrap(d.short, maxW); d.tgt = { x: W * xf, y: midY + (i - (n - 1) / 2) * step - 8, r: 7, o: 1, lab: 'below', lines }; });
-    };
-    column(inn, colW[1]); column(out, colW[3]);
-    if (anc.length) {
-      // earlier prerequisites sit level with the topics they lead into
-      column(anc, colW[0]);
-      const want = d => { const kids = [...d.out].filter(s => f.inn.has(s)).map(s => bySlug.get(s).tgt.y); return kids.length ? kids.reduce((a, b) => a + b, 0) / kids.length : midY; };
-      const ys = anc.map(d => d.tgt.y).sort((a, b) => a - b);
-      anc.slice().sort((a, b) => want(a) - want(b)).forEach((d, i) => { d.tgt.y = ys[i]; });
+    const four = anc.length > 0, room = W - 2 * M - (four ? 12 : 0);
+    const cw = Math.min(204, room * (four ? 0.205 : 0.25)), fw = Math.min(236, room * (four ? 0.225 : 0.28));
+    let xs;
+    if (four) { const g4 = (room - 3 * cw - fw) / 3; xs = [M + 12, M + 12 + cw + g4, M + 12 + 2 * (cw + g4), W - M - cw]; }
+    else xs = [null, W * 0.17 - cw / 2, (W - fw) / 2, W * 0.83 - cw / 2];
+    const stack = (list, x) => { let y = 0; const ts = list.map(d => { const t = chipT(x, y, cw, d); y += t.h + gap; return t; }); return { ts, span: Math.max(0, y - gap) }; };
+    const A = stack(anc, xs[0]), I = stack(inn, xs[1]), O = stack(out, xs[3]);
+    const flines = wrap(f.short, fw - 44, 'kg-label is-big'), fh = 44 + flines.length * 19;
+    const colH = Math.max(A.span, I.span, O.span, fh, 150), midY = top + colH / 2;
+    const put = (S, list) => S.ts.forEach((t, i) => { t.y += midY - S.span / 2; P.set(list[i].slug, t); });
+    put(I, inn); put(O, out); put(A, anc);
+    if (four) { // earlier prerequisites sit level with the topics they lead into
+      const want = d => { const kids = [...d.out].filter(s => f.inn.has(s)).map(s => cy(P.get(s))); return kids.length ? kids.reduce((a, b) => a + b, 0) / kids.length : midY; };
+      const sorted = anc.map((d, i) => ({ d, i, w: want(d) })).sort((a, b) => a.w - b.w || a.i - b.i);
+      let y = midY - A.span / 2; sorted.forEach(o => { const t = P.get(o.d.slug); t.y = y; y += t.h + gap; });
     }
-    rel.forEach((d, i) => {
-      const row = Math.floor(i / perRow), inRow = Math.min(perRow, rel.length - row * perRow), col = i - row * perRow;
-      const colStep = (W - 40) / perRow;
-      d.tgt = { x: W / 2 + (col - (inRow - 1) / 2) * colStep, y: relTop + row * 54, r: 6, o: 1, lab: 'below', lines: wrap(d.short, colStep - 16) };
-    });
-    f.tgt = { x: W * colW[2], y: midY - 8, r: 13, o: 1, lab: 'big', lines: wrap(f.short, W * 0.2) };
+    P.set(slug, { mode: 'center', x: xs[2], y: midY - fh / 2, w: fw, h: fh, lines: flines });
+    let y = top + colH, relY = null;
+    if (rel.length) { relY = y + 62; y = grid(P, rel, M, relY + 16, W - 2 * M); }
     const heads = [];
-    if (anc.length) heads.push([W * colW[0], T.earlier]);
-    if (inn.length) heads.push([W * colW[1], T.buildsOn]);
-    if (out.length) heads.push([W * colW[3], T.leadsTo]);
-    return { slug, heads, col: new Set([...anc.map(d => d.slug), ...f.inn]), relTop: rel.length ? relTop : null, show: new Set([slug, ...anc.map(d => d.slug), ...f.inn, ...f.out, ...f.rel]), path };
+    if (four) heads.push([xs[0] + cw / 2, T.earlier]);
+    heads.push([xs[1] + cw / 2, T.buildsOn], [xs[3] + cw / 2, T.leadsTo]);
+    const empty = [];
+    if (!inn.length) empty.push({ x: xs[1], w: cw, y: midY, title: T.noPre, note: `${T.before}${ja ? '：' : ': '}${f.prerequisite[L]}` });
+    if (!out.length) empty.push({ x: xs[3], w: cw, y: midY, title: T.noDep });
+    // edges
+    const paths = [], link = (a, b, kind) => {
+      const s = P.get(a), t = P.get(b);
+      if (Math.abs(s.x - t.x) < 2) { // both in one column: a bracket on the left
+        const x = s.x - 1, bulge = 15 + Math.min(10, Math.abs(cy(t) - cy(s)) / 30);
+        paths.push({ a, b, kind, d: `M${f1(x)},${f1(cy(s))} C${f1(x - bulge)},${f1(cy(s))} ${f1(x - bulge)},${f1(cy(t))} ${f1(x - 5)},${f1(cy(t))}`, tip: [x - 0.5, cy(t), 0] });
+        return;
+      }
+      const sx = s.x + s.w, ex = t.x - 5, mx = (sx + ex) / 2;
+      paths.push({ a, b, kind, d: `M${f1(sx)},${f1(cy(s))} C${f1(mx)},${f1(cy(s))} ${f1(mx)},${f1(cy(t))} ${f1(ex)},${f1(cy(t))}`, tip: [t.x - 0.5, cy(t), 0] });
+    };
+    const col = new Set([...anc.map(d => d.slug), ...f.inn]);
+    edges.forEach(e => { if (!e.dir) return; if (e.b === slug) link(e.a, e.b, 'pre'); else if (e.a === slug) link(e.a, e.b, 'dep'); else if (col.has(e.a) && col.has(e.b) && P.get(e.a).x <= P.get(e.b).x) link(e.a, e.b, 'path'); });
+    return { P, H: y + 24, heads, empty, relY, paths, M, top };
   }
-  function topicBack(ctx) {
-    ctx.heads.forEach(([x, t]) => { el('text', { x: f1(x), y: 70, class: 'kg-col-h' }, gBack).textContent = t; });
-    if (ctx.relTop != null) {
-      el('line', { x1: 30, x2: W - 30, y1: f1(ctx.relTop - 40), y2: f1(ctx.relTop - 40), class: 'kg-rule-line' }, gBack);
-      el('text', { x: W / 2, y: f1(ctx.relTop - 24), class: 'kg-col-h' }, gBack).textContent = T.related;
+  function topicUnder(c) {
+    c.heads.forEach(([x, t]) => heading(x, c.top - 28, t));
+    c.empty.forEach(e => {
+      const title = wrap(e.title, e.w - 24, 'kg-empty-t'), note = e.note ? wrapMany(e.note, e.w - 26, 'kg-empty-n', 4) : [];
+      const th = title.length * 16, hh = 24 + th + note.length * 15 + (note.length ? 6 : 0);
+      const g = el('g', { class: 'kg-empty' }, gUnder);
+      el('rect', { x: f1(e.x), y: f1(e.y - hh / 2), width: f1(e.w), height: f1(hh), rx: 10 }, g);
+      title.forEach((s, i) => { el('text', { class: 'kg-empty-t', x: f1(e.x + e.w / 2), y: f1(e.y - hh / 2 + 25 + i * 16) }, g).textContent = s; });
+      note.forEach((s, i) => { el('text', { class: 'kg-empty-n', x: f1(e.x + e.w / 2), y: f1(e.y - hh / 2 + 30 + th + i * 15) }, g).textContent = s; });
+    });
+    if (c.relY != null) {
+      el('line', { class: 'kg-rule-line', x1: c.M, x2: W - c.M, y1: f1(c.relY - 26), y2: f1(c.relY - 26) }, gUnder);
+      heading(c.M + 2, c.relY, T.related, 'start');
     }
   }
 
-  // which edges each view draws
-  function edgesFor(ctx) {
-    if (view.level === 'subject') return drawn.filter(e => (ctx.inner.has(e.a) || ctx.inner.has(e.b)) && (ctx.inner.has(e.a) || ctx.ext.has(e.a)) && (ctx.inner.has(e.b) || ctx.ext.has(e.b))).map(e => ({ e, cls: ctx.inner.has(e.a) && ctx.inner.has(e.b) ? 'is-inner' : 'is-cross' }));
-    if (view.level === 'topic') {
-      const s = ctx.slug;
-      return edges.filter(e => {
-        if (e.a === s || e.b === s) return e.dir;
-        return e.dir && ctx.col.has(e.a) && ctx.col.has(e.b);
-      }).map(e => ({ e, cls: e.a === s || e.b === s ? (e.dir ? (e.b === s ? 'is-pre' : 'is-dep') : 'is-rel') : 'is-path' }));
+  // ---------- edges ----------
+  const arrow = ([x, y, a]) => { const s = 7, c = Math.cos(a), n = Math.sin(a); return `M${f1(x)},${f1(y)} L${f1(x - s * c + 3.3 * n)},${f1(y - s * n - 3.3 * c)} L${f1(x - s * c - 3.3 * n)},${f1(y - s * n + 3.3 * c)} Z`; };
+  function addEdge(parent, kind, d, tip) {
+    const g = el('g', { class: `kg-edge k-${kind}` }, parent);
+    el('path', { d, class: 'kg-line' }, g);
+    if (tip) el('path', { d: arrow(tip), class: 'kg-arrow' }, g);
+    return g;
+  }
+  // straight runs joined by small rounded corners
+  function rounded(raw, r = 6) {
+    const pts = raw.filter((p, i) => !i || Math.hypot(p[0] - raw[i - 1][0], p[1] - raw[i - 1][1]) > 0.2);
+    let d = `M${f1(pts[0][0])},${f1(pts[0][1])}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1), q = Math.min(r, d1 / 2, d2 / 2);
+      d += ` L${f1(x1 - (x1 - x0) / d1 * q)},${f1(y1 - (y1 - y0) / d1 * q)} Q${f1(x1)},${f1(y1)} ${f1(x1 + (x2 - x1) / d2 * q)},${f1(y1 + (y2 - y1) / d2 * q)}`;
     }
-    return [];
+    const e = pts[pts.length - 1]; return d + ` L${f1(e[0])},${f1(e[1])}`;
   }
-  function edgePath(e) {
-    const A = bySlug.get(e.a).cur, B = bySlug.get(e.b).cur;
-    const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
-    const bend = Math.min(36, d * 0.12) * (e.a < e.b ? 1 : -1);
-    const mx = (A.x + B.x) / 2 - dy / d * bend, my = (A.y + B.y) / 2 + dx / d * bend;
-    const u = Math.hypot(B.x - mx, B.y - my) || 1;
-    const ex = B.x - (B.x - mx) / u * (B.r + 3), ey = B.y - (B.y - my) / u * (B.r + 3);
-    return { d: `M${f1(A.x)},${f1(A.y)} Q${f1(mx)},${f1(my)} ${f1(ex)},${f1(ey)}`, ex, ey, ang: Math.atan2(ey - my, ex - mx) };
+  // overview: out of the focused topic into the gutter beside its column, along the gutter to the gap between two
+  // rows of panels, across, and down the gutter beside the other topic's column. Lines of one kind share their
+  // way, so a topic with thirty connections draws a few trunks with short spurs, and nothing runs through a name.
+  const LANE = { pre: -2.7, dep: 2.7, rel: 0 };
+  function gutterRoute(F, O, kind, toF) {
+    const off = LANE[kind], fy = cy(F) + off * 1.5, oy = cy(O), fl = F.lane + off, ol = O.lane + off;
+    const fx = F.x - (toF ? 5 : 0), ox = O.x - (toF || kind === 'rel' ? 0 : 5);
+    let pts;
+    if (F.col === O.col) pts = [[fx, fy], [fl, fy], [fl, oy], [ox, oy]];
+    else {
+      const c = ctx.corr; let gy;
+      if (O.band > F.band) gy = c[O.band]; else if (O.band < F.band) gy = c[O.band + 1];
+      else gy = Math.abs(fy - c[F.band]) + Math.abs(oy - c[F.band]) <= Math.abs(fy - c[F.band + 1]) + Math.abs(oy - c[F.band + 1]) ? c[F.band] : c[F.band + 1];
+      gy += off; pts = [[fx, fy], [fl, fy], [fl, gy], [ol, gy], [ol, oy], [ox, oy]];
+    }
+    return { d: rounded(pts, 5), tip: kind === 'rel' ? null : toF ? [F.x + 0.5, fy, 0] : [O.x + 0.5, oy, 0] };
   }
-  function drawEdges(list) {
-    gEdges.replaceChildren(); edgeRecs = [];
-    list.forEach(({ e, cls }) => {
-      const g = el('g', { class: `kg-edge ${cls}` + (e.dir ? ' is-dir' : '') }, gEdges);
-      const p = el('path', {}, g), flow = e.dir ? el('path', { class: 'kg-flow' }, g) : null, arr = e.dir ? el('path', { class: 'kg-arrow' }, g) : null;
-      if (flow) flow.style.animationDelay = `${(-Math.random() * 3).toFixed(2)}s`;
-      edgeRecs.push({ e, g, p, flow, arr });
-    });
-    updateEdges();
+  // subject: a curve between two chips, leaving and arriving on the sides that face each other
+  function freeCurve(S, E, tipped) {
+    const k = tipped ? 5 : 0;
+    if (E.x > S.x + S.w - 6) { const sx = S.x + S.w, ex = E.x - k, mx = (sx + ex) / 2; return { d: `M${f1(sx)},${f1(cy(S))} C${f1(mx)},${f1(cy(S))} ${f1(mx)},${f1(cy(E))} ${f1(ex)},${f1(cy(E))}`, tip: [E.x - 0.5, cy(E), 0] }; }
+    if (E.x + E.w < S.x + 6) { const sx = S.x, ex = E.x + E.w + k, mx = (sx + ex) / 2; return { d: `M${f1(sx)},${f1(cy(S))} C${f1(mx)},${f1(cy(S))} ${f1(mx)},${f1(cy(E))} ${f1(ex)},${f1(cy(E))}`, tip: [E.x + E.w + 0.5, cy(E), Math.PI] }; }
+    if (Math.abs(S.x - E.x) < 6 && Math.abs(cy(E) - cy(S)) > 60) { // same column: bow out to the right
+      const x = S.x + S.w, bulge = 26 + Math.min(20, Math.abs(cy(E) - cy(S)) / 14);
+      return { d: `M${f1(x)},${f1(cy(S))} C${f1(x + bulge)},${f1(cy(S))} ${f1(x + bulge)},${f1(cy(E))} ${f1(x + k)},${f1(cy(E))}`, tip: [x + 0.5, cy(E), Math.PI] };
+    }
+    const down = E.y > S.y, sx = S.x + S.w / 2, ex = E.x + E.w / 2, sy = down ? S.y + S.h : S.y, ey = down ? E.y - k : E.y + E.h + k, my = (sy + ey) / 2;
+    return { d: `M${f1(sx)},${f1(sy)} C${f1(sx)},${f1(my)} ${f1(ex)},${f1(my)} ${f1(ex)},${f1(ey)}`, tip: [ex, down ? E.y - 0.5 : E.y + E.h + 0.5, down ? Math.PI / 2 : -Math.PI / 2] };
   }
-  function updateEdges() {
-    edgeRecs.forEach(r => {
-      const q = edgePath(r.e); r.p.setAttribute('d', q.d); if (r.flow) r.flow.setAttribute('d', q.d);
-      if (r.arr) { const s = 6.5, a = q.ang; r.arr.setAttribute('d', `M${f1(q.ex)},${f1(q.ey)} L${f1(q.ex - s * Math.cos(a - .42))},${f1(q.ey - s * Math.sin(a - .42))} L${f1(q.ex - s * Math.cos(a + .42))},${f1(q.ey - s * Math.sin(a + .42))} Z`); }
-    });
+  let hoverKey = '';
+  function drawHover(f) {
+    const key = f ? `${view.level}|${f.slug}|${W}|${expand}` : '';
+    if (key === hoverKey) return; hoverKey = key;
+    gHover.replaceChildren();
+    if (!f || !f.tgt) return;
+    const F = f.tgt, each = (set, fn) => set.forEach(s => { const o = bySlug.get(s); if (o.tgt) fn(o.tgt, s); });
+    if (view.level === 'overview') {
+      each(f.link, O => { const r = gutterRoute(F, O, 'rel'); addEdge(gHover, 'rel', r.d); });
+      each(f.out, O => { const r = gutterRoute(F, O, 'dep', false); addEdge(gHover, 'dep', r.d, r.tip); });
+      each(f.inn, O => { const r = gutterRoute(F, O, 'pre', true); addEdge(gHover, 'pre', r.d, r.tip); });
+      return;
+    }
+    const inMap = new Set(baseEdges.filter(r => r.a === f.slug || r.b === f.slug).map(r => r.a === f.slug ? r.b : r.a));
+    each(f.link, O => { addEdge(gHover, 'rel', freeCurve(F, O, false).d); });
+    each(f.out, (O, s) => { if (inMap.has(s)) return; const r = freeCurve(F, O, true); addEdge(gHover, 'dep', r.d, r.tip); });
+    each(f.inn, (O, s) => { if (inMap.has(s)) return; const r = freeCurve(O, F, true); addEdge(gHover, 'pre', r.d, r.tip); });
   }
 
-  // ---------- transitions ----------
-  let anim = 0, ctx = null;
-  function applyNode(d) {
-    const a = nodeEls.get(d.slug), c = d.cur;
-    a.setAttribute('transform', `translate(${f1(c.x)} ${f1(c.y)})`);
-    a.style.opacity = c.o < 0.999 ? c.o.toFixed(3) : '';
-    d.dot.setAttribute('r', f1(c.r)); d.ring.setAttribute('r', f1(c.r + 5)); d.halo.setAttribute('r', f1(c.r * 2.4 + 4)); d.hit.setAttribute('r', f1(view.level === 'overview' ? c.r + 2.5 : Math.max(12, c.r + 8)));
-  }
-  function layoutView() {
+  // ---------- showing a view ----------
+  function show(animate) {
     const box = figure.getBoundingClientRect();
-    W = Math.max(600, Math.round(box.width));
-    H = Math.round(Math.max(560, Math.min(780, W * 0.74)));
+    if (!box.width) { built = false; render(); return; }
+    W = Math.max(560, Math.round(box.width));
+    ctx = view.level === 'subject' ? subjectLayout(view.group) : view.level === 'topic' ? topicLayout(view.slug) : overviewLayout();
+    H = Math.max(view.level === 'overview' ? 0 : 420, Math.ceil(ctx.H));
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('width', W); svg.setAttribute('height', H);
-    detail.style.maxHeight = matchMedia('(max-width:1000px)').matches ? '' : H + 'px';
-    if (view.level === 'subject') ctx = subjectLayout(view.group);
-    else if (view.level === 'topic') ctx = topicLayout(view.slug);
-    else ctx = overviewLayout();
-  }
-  function show(animate) {
-    cancelAnimationFrame(anim);
-    layoutView();
-    gBack.replaceChildren(); gFront.replaceChildren();
-    if (view.level === 'overview') overviewBack(ctx); else if (view.level === 'subject') subjectBack(ctx); else topicBack(ctx);
+    detail.style.maxHeight = matchMedia('(max-width:1000px)').matches ? '' : `min(${H}px, calc(100vh - var(--ig-header-h, 72px) - 16px))`;
     svg.dataset.level = view.level;
-    topics.forEach(d => {
-      const a = nodeEls.get(d.slug), t = d.tgt, vis = t.o > 0;
-      a.classList.toggle('is-hidden', !vis);
-      a.classList.toggle('is-outer', !!t.outer);
-      a.classList.toggle('is-center', view.level === 'topic' && d.slug === view.slug);
-      if (vis) setLabel(d, t.lab, t.lines);
-      if (vis && d.cur.o === 0) { d.cur.x = t.x; d.cur.y = t.y; d.cur.r = t.r; }
-    });
-    const from = topics.map(d => ({ ...d.cur }));
-    drawEdges(edgesFor(ctx));
-    resetZoom(false);
-    const dur = animate && !reduce.matches ? 520 : 0, t0 = performance.now();
-    gEdges.style.opacity = dur ? '0' : '';
-    const [fx, fy] = view.level === 'topic' ? [bySlug.get(view.slug).tgt.x, bySlug.get(view.slug).tgt.y] : cxy();
-    const far = Math.hypot(W, H) / 2, lag = topics.map(d => Math.min(1, Math.hypot(d.tgt.x - fx, d.tgt.y - fy) / far) * 0.32);
-    const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
-    const total = dur * 1.32;
-    const step = now => {
-      const k = dur ? Math.min(1, (now - t0) / total) : 1;
-      topics.forEach((d, i) => { const ki = dur ? Math.min(1, Math.max(0, ((now - t0) / dur - lag[i]))) : 1, e = ease(ki), a = from[i], t = d.tgt; d.cur.x = a.x + (t.x - a.x) * e; d.cur.y = a.y + (t.y - a.y) * e; d.cur.r = a.r + (t.r - a.r) * e; d.cur.o = a.o + (t.o - a.o) * e; applyNode(d); });
-      updateEdges();
-      if (dur) gEdges.style.opacity = String(Math.max(0, (k - 0.35) / 0.65));
-      if (k < 1) anim = requestAnimationFrame(step); else { gEdges.style.opacity = ''; }
-    };
-    if (dur) anim = requestAnimationFrame(step); else step(performance.now());
-    atmoScene();
+    svg.classList.toggle('is-still', !animate || reduce.matches);
+    gUnder.replaceChildren(); gEdges.replaceChildren(); gHover.replaceChildren(); hoverKey = ''; baseEdges = [];
+    if (view.level === 'overview') overviewUnder(ctx); else if (view.level === 'subject') subjectUnder(ctx); else topicUnder(ctx);
+    const snaps = [];
+    topics.forEach(d => place(d, ctx.P.get(d.slug) || null, snaps));
+    if (snaps.length) requestAnimationFrame(() => requestAnimationFrame(() => snaps.forEach(a => a.classList.remove('is-snap'))));
+    const layer = el('g', { class: 'kg-fade' }, gEdges);
+    (ctx.paths || []).forEach(p => baseEdges.push({ a: p.a, b: p.b, g: addEdge(layer, p.kind || 'base', p.d, p.tip) }));
+    resetZoom();
     built = true;
-    const first = focusables()[0]; if (first) setRoving(first, true);
+    const keep = svg.querySelector('[tabindex="0"]:not(.is-hidden)') || focusables()[0];
+    if (keep) setRoving(keep, true);
     render();
-  }
-  // the WebGL background: soft nebulae where the subjects are, keyed by subject so they glide between views
-  let atmo = null;
-  function atmoScene() {
-    if (!atmo || !W) return;
-    const list = [];
-    if (view.level === 'overview') RING.forEach(g => { const c = ctx.centres[g]; list.push({ key: g, group: g, x: c.x, y: c.y, r: c.r * 1.55, w: 1 }); });
-    else if (view.level === 'subject') {
-      const [cx, cy] = cxy();
-      list.push({ key: ctx.g, group: ctx.g, x: cx, y: cy, r: Math.max(ctx.rx, ctx.ry) * 1.05, w: 1.1 });
-      ctx.arcs.forEach(a => { if (!a.seg.length) return; const m = a.seg.reduce((p, q) => [p[0] + q[0], p[1] + q[1]], [0, 0]); list.push({ key: a.g + ':' + a.side, group: a.g, x: m[0] / a.seg.length, y: m[1] / a.seg.length, r: 70 + 18 * Math.sqrt(a.seg.length), w: 0.55 }); });
-    } else {
-      const f = bySlug.get(view.slug), by = new Map();
-      topics.forEach(d => { if (d.tgt.o > 0 && d !== f) { const b = by.get(d.group) || []; b.push(d.tgt); by.set(d.group, b); } });
-      list.push({ key: f.group, group: f.group, x: f.tgt.x, y: f.tgt.y, r: Math.min(W, H) * 0.3, w: 1.1 });
-      by.forEach((pts, g) => { const x = pts.reduce((s, p) => s + p.x, 0) / pts.length, y = pts.reduce((s, p) => s + p.y, 0) / pts.length; list.push({ key: g + ':n', group: g, x, y, r: 60 + 40 * Math.sqrt(pts.length), w: 0.45 }); });
-    }
-    atmo.setScene(list, W, H);
   }
   function go(v, push = true) {
     if (v.level === 'topic' && !bySlug.has(v.slug)) v = { level: 'overview' };
     if (v.level === 'subject' && !GROUPS.includes(v.group)) v = { level: 'overview' };
-    view = v; hoverSlug = null; groupHi = null;
+    const from = view, hadFocus = svg.contains(document.activeElement);
+    view = v; hoverSlug = null; groupHi = null; clearTimeout(hoverTimer);
+    if (v.level !== 'subject' || from.group !== v.group) expand = null;
     if (push) {
       const u = new URL(location.href); u.searchParams.delete('topic'); u.searchParams.delete('subject');
       if (v.level === 'topic') u.searchParams.set('topic', v.slug); if (v.level === 'subject') u.searchParams.set('subject', v.group);
       history.pushState({ kg: v }, '', u);
     }
-    show(true);
-    updateCrumbs();
+    show(true); updateCrumbs(); renderList();
+    // keep the reader's place: focus follows the thing they came from or went to
+    if (built && hadFocus) {
+      const want = v.level === 'topic' ? nodeEls.get(v.slug) : from.level === 'topic' ? nodeEls.get(from.slug) : from.level === 'subject' ? gUnder.querySelector(`.kg-panel-head[data-group="${from.group}"]`) : null;
+      const target = want && !want.classList.contains('is-hidden') ? want : gNodes.querySelector('.kg-node:not(.is-hidden)') || focusables()[0];
+      if (target) setRoving(target);
+    }
+    if (push) { const anchor = built ? $('.kg-stage') : listRoot; if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({ block: 'start' }); }
   }
-  addEventListener('popstate', ev => { view = ev.state?.kg || viewFromURL(); show(true); updateCrumbs(); });
+  addEventListener('popstate', ev => { view = ev.state?.kg || viewFromURL(); expand = null; hoverSlug = null; show(true); updateCrumbs(); renderList(); });
   function viewFromURL() {
     const p = new URLSearchParams(location.search), t = p.get('topic'), s = p.get('subject');
     if (t && bySlug.has(t)) return { level: 'topic', slug: t };
@@ -771,8 +894,14 @@
   function up() { if (view.level === 'topic') go({ level: 'subject', group: bySlug.get(view.slug).group }); else if (view.level === 'subject') go({ level: 'overview' }); }
 
   // ---------- hover and highlight ----------
-  function setHover(slug) { hoverSlug = slug; render(); }
-  function setGroupHi(g) { groupHi = g; render(); }
+  let hoverTimer = 0;
+  // a short wait before the pointer takes effect, so that crossing the figure does not make it flicker
+  function setHover(slug, now) {
+    clearTimeout(hoverTimer);
+    if (now) { if (hoverSlug !== slug) { hoverSlug = slug; render(); } return; }
+    hoverTimer = setTimeout(() => { if (hoverSlug !== slug) { hoverSlug = slug; render(); } }, slug ? 60 : 120);
+  }
+  function setGroupHi(g) { if (groupHi === g) return; groupHi = g; render(); }
   function matchesQuery(d) {
     if (!query) return false;
     const hay = `${d.title[0].split(':')[0]} ${d.title[1].split('：')[0]} ${d.short} ${d.slug.replace(/-/g, ' ')} ${T.groups[d.group]} ${d.group}`.toLowerCase();
@@ -781,37 +910,37 @@
   function render() {
     const matches = new Set(topics.filter(matchesQuery).map(d => d.slug));
     status.textContent = query ? T.matches(matches.size) : T.topics(topics.length);
-    listRoot.querySelectorAll('[data-slug]').forEach(li => { li.hidden = !!query && !matches.has(li.dataset.slug); });
-    listRoot.querySelectorAll('.kg-list-group').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('[data-slug]')].some(li => !li.hidden); });
+    filterList(matches);
     legend.querySelectorAll('.kg-leg').forEach(b => b.setAttribute('aria-pressed', String(view.level === 'subject' && view.group === b.dataset.group)));
     if (!built) return;
-    const f = hoverSlug && view.level !== 'topic' ? bySlug.get(hoverSlug) : null;
-    const nb = f ? neighbours(f) : null;
-    svg.classList.toggle('is-focusing', !!f && view.level === 'subject');
+    const f = hoverSlug && view.level !== 'topic' && bySlug.get(hoverSlug).tgt ? bySlug.get(hoverSlug) : null;
+    svg.classList.toggle('is-focusing', !!f);
     svg.classList.toggle('is-searching', !!query);
-    svg.classList.toggle('is-grouping', view.level === 'overview' && !!groupHi);
+    svg.classList.toggle('is-grouping', view.level === 'overview' && !!groupHi && !f);
     nodeEls.forEach((a, s) => {
-      const d = bySlug.get(s);
+      const d = bySlug.get(s); if (!d.shown) return;
       a.classList.toggle('is-focus', !!f && s === f.slug);
       a.classList.toggle('is-pre', !!f && f.inn.has(s));
       a.classList.toggle('is-dep', !!f && f.out.has(s));
-      a.classList.toggle('is-rel', !!f && f.rel.has(s));
+      a.classList.toggle('is-rel', !!f && f.link.has(s));
       a.classList.toggle('is-match', matches.has(s));
       a.classList.toggle('is-group', groupHi === d.group);
-      // in the overview a label appears only for the hovered topic and for search matches
-      if (view.level === 'overview') setLabel(d, (f && s === f.slug) || matches.has(s) ? 'small' : 'hide', [d.short]);
     });
-    edgeRecs.forEach(({ e, g }) => {
-      const on = !!f && (e.a === f.slug || e.b === f.slug);
-      g.classList.toggle('is-on', on);
-      g.classList.toggle('is-hpre', on && e.dir && e.b === f.slug);
-      g.classList.toggle('is-hdep', on && e.dir && e.a === f.slug);
+    drawHover(f);
+    if (view.level === 'subject') {
+      baseEdges.forEach(r => { const on = !!f && (r.a === f.slug || r.b === f.slug); r.g.classList.toggle('is-on', on); r.g.classList.toggle('k-pre', on && r.b === f.slug); r.g.classList.toggle('k-dep', on && r.a === f.slug); if (on) r.g.parentNode.append(r.g); });
+      // the summary of other subjects counts the focused topic's own links while one is focused
+      gUnder.querySelectorAll('.kg-pill').forEach(b => {
+        let n = +b.dataset.n;
+        if (f) n = [...f.inn, ...f.out, ...f.link].filter(s => bySlug.get(s).group === b.dataset.group).length;
+        b.querySelector('.kg-pill-n').textContent = String(n); b.classList.toggle('is-zero', !n);
+      });
+    }
+    gUnder.querySelectorAll('.kg-panel').forEach(p => {
+      p.classList.toggle('is-on', groupHi === p.dataset.group);
+      p.classList.toggle('is-match', !!query && topics.some(d => d.group === p.dataset.group && matches.has(d.slug)));
     });
-    if (f) edgeRecs.forEach(({ g }) => { if (g.classList.contains('is-on')) gEdges.append(g); });
-    gBack.querySelectorAll('.kg-band').forEach(b => { const on = groupHi && (b.dataset.g1 === groupHi || b.dataset.g2 === groupHi); b.classList.toggle('is-on', !!on); if (on) b.parentNode.append(b); });
-    gFront.querySelectorAll('.kg-bubble').forEach(b => { b.classList.toggle('is-on', groupHi === b.dataset.group); b.classList.toggle('is-match', !!query && inGroup(b.dataset.group).some(d => matches.has(d.slug))); });
-    if (view.level === 'overview' && groupHi) gFront.querySelectorAll('.kg-bubble').forEach(b => { if (b.dataset.group !== groupHi) b.classList.toggle('is-linked', pairCount(groupHi, b.dataset.group) > 0); });
-    renderDetail();
+    renderDetail(f);
   }
 
   // ---------- detail panel ----------
@@ -824,76 +953,95 @@
     return a;
   }
   function chips(set, cls) {
-    const wrap = h('p', 'kg-chips');
-    const arr = [...set].map(s => bySlug.get(s)).sort((a, b) => a.short.localeCompare(b.short, ja ? 'ja' : 'en'));
-    if (!arr.length) { wrap.append(h('span', 'kg-none', T.none)); return wrap; }
+    const box = h('p', 'kg-chips');
+    const arr = [...set].map(s => bySlug.get(s)).sort(sortName);
+    if (!arr.length) { box.append(h('span', 'kg-none', T.none)); return box; }
     arr.forEach(d => {
       const a = navLink(`kg-chip ${cls}`, d.short, { level: 'topic', slug: d.slug }, d.group);
       a.addEventListener('mouseenter', () => nodeEls.get(d.slug)?.classList.add('is-hint'));
       a.addEventListener('mouseleave', () => nodeEls.get(d.slug)?.classList.remove('is-hint'));
-      wrap.append(a);
+      box.append(a);
     });
-    return wrap;
+    return box;
   }
-  function keysNote() { detail.append(h('p', 'kg-d-keys', T.keys + ' ' + T.keysZoom)); }
-  function renderDetail() {
-    detail.replaceChildren();
+  const swatchHead = (c, t) => { const hd = h('h3', 'kg-d-h'); hd.append(h('span', `kg-swatch s-${c}`), document.createTextNode(t)); return hd; };
+  function keyBlock(into) {
+    const box = h('div', 'kg-key'); box.append(h('h3', 'kg-d-h', T.keyTitle));
+    [['pre', T.keyPre], ['dep', T.keyDep], ['rel', T.keyRel]].forEach(([c, t]) => { const r = h('p', 'kg-key-row'); r.append(h('span', `kg-swatch s-${c}`), document.createTextNode(t)); box.append(r); });
+    box.append(h('p', 'kg-d-keys', T.keys + ' ' + T.keysZoom));
+    into.append(box);
+  }
+  function topicCard(into, f, full) {
+    const path = learningPath(f);
+    const kicker = h('p', `kg-kicker g-${f.group}`); kicker.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[f.group])); into.append(kicker);
+    const [head, ...rest] = f.title[L].split(/([:：])/);
+    const title = h('h2', 'kg-d-title', head.trim());
+    if (rest.length > 1) title.append(h('span', 'kg-d-sub', rest.slice(1).join('').trim()));
+    into.append(title, h('p', 'kg-d-copy', blurb(f.description[L])));
+    if (!full) into.append(h('p', 'kg-d-note kg-d-hint', T.hint));
+    const pre = h('p', 'kg-d-pre'); pre.append(h('span', null, T.before + (ja ? '：' : ': ')), document.createTextNode(f.prerequisite[L])); into.append(pre);
+    [['pre', T.buildsOn, f.inn], ['dep', T.leadsTo, f.out], ['rel', T.related, f.rel]].forEach(([c, t, set]) => into.append(swatchHead(c, t), chips(set, 'c-' + c)));
+    if (!full) return;
+    if (path.order.length > f.inn.size) {
+      into.append(swatchHead('path', T.path));
+      const ol = h('ol', 'kg-path');
+      path.order.forEach(s => { const d = bySlug.get(s); const li = h('li'); li.append(navLink('kg-chip c-path', d.short, { level: 'topic', slug: s }, d.group)); ol.append(li); });
+      into.append(ol, h('p', 'kg-d-note', T.pathNote));
+    }
+    if (f.labs && f.labs.length) {
+      into.append(h('h3', 'kg-d-h', T.labs(f.labs.length)));
+      const ul = h('ul', 'kg-labs');
+      f.labs.forEach(lab => { const li = h('li'); const a = h('a', 'kg-lab', lab.title[L].replace(/^\d+\.\s*/, '')); a.href = pageHref(f) + '#' + lab.id; li.append(a); ul.append(li); });
+      into.append(ul);
+    }
+    const open = h('a', 'kg-open', T.open); open.href = pageHref(f); open.append(h('span', null, ' →'));
+    into.append(open);
+  }
+  function matrix() {
+    const t = h('table', 'kg-matrix'), max = Math.max(...pairs.values(), 1);
+    const cap = h('caption', null, T.matrixNote); t.append(cap);
+    const top = h('tr'); top.append(h('td', 'is-blank'));
+    GROUPS.forEach(g => { const th = h('th', `g-${g}`); th.scope = 'col'; th.title = T.groups[g]; th.append(h('span', 'kg-kdot')); const s = h('span', 'kg-sr', T.groups[g]); th.append(s); top.append(th); });
+    t.append(top);
+    GROUPS.forEach((a, i) => {
+      const tr = h('tr'); const th = h('th', `g-${a}`); th.scope = 'row';
+      const link = navLink('kg-m-row', '', { level: 'subject', group: a }, a); link.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[a])); th.append(link); tr.append(th);
+      GROUPS.forEach((b, j) => {
+        const n = pairCount(a, b), td = h('td', i === j ? 'is-self' : null, j > i ? '' : String(n));
+        if (j <= i) { td.style.setProperty('--k', (n / max).toFixed(3)); td.title = T.matrixCell(T.groups[a], T.groups[b], n); } else td.className = 'is-blank';
+        tr.append(td);
+      });
+      t.append(tr);
+    });
+    return t;
+  }
+  let detailKey = '';
+  function renderDetail(f) {
+    const key = `${view.level}|${view.slug || view.group || ''}|${f ? f.slug : ''}`;
+    if (key === detailKey) return; detailKey = key;
+    detail.replaceChildren(); detail.scrollTop = 0;
+    if (f) { topicCard(detail, f, false); return; }
     if (view.level === 'overview') {
       detail.append(h('p', 'kg-kicker', T.topics(topics.length) + ' · ' + T.links(drawn.length)));
       detail.append(h('h2', 'kg-d-title', T.overTitle));
       detail.append(h('p', 'kg-d-copy', T.overCopy));
-      const hd = h('h3', 'kg-d-h', T.subjects); detail.append(hd);
-      const ul = h('ul', 'kg-subj');
-      GROUPS.forEach(g => { const li = h('li'); const a = navLink('kg-subj-link', '', { level: 'subject', group: g }, g); a.append(h('span', 'kg-kdot'), h('span', 'kg-subj-name', T.groups[g]), h('span', 'kg-subj-n', String(inGroup(g).length))); a.addEventListener('mouseenter', () => setGroupHi(g)); a.addEventListener('mouseleave', () => setGroupHi(null)); li.append(a); ul.append(li); });
-      detail.append(ul);
-      const pairs = [];
-      for (let i = 0; i < GROUPS.length; i++) for (let j = i + 1; j < GROUPS.length; j++) { const n = pairCount(GROUPS[i], GROUPS[j]); if (n) pairs.push([GROUPS[i], GROUPS[j], n]); }
-      detail.append(h('h3', 'kg-d-h', T.strongest));
-      const ol = h('ul', 'kg-pairs');
-      pairs.sort((a, b) => b[2] - a[2]).slice(0, 4).forEach(([a, b, n]) => { const li = h('li'); li.append(h('span', `kg-kdot g-${a}`), h('span', null, T.groups[a]), h('span', 'kg-pair-x', '–'), h('span', `kg-kdot g-${b}`), h('span', null, T.groups[b]), h('span', 'kg-subj-n', T.linksBetween(n))); ol.append(li); });
-      detail.append(ol);
-      keysNote();
+      detail.append(h('h3', 'kg-d-h', T.matrix), matrix());
+      keyBlock(detail);
       return;
     }
     if (view.level === 'subject') {
-      const g = view.group, list = inGroup(g), inside = pairCount(g, g), outside = drawn.filter(e => (bySlug.get(e.a).group === g) !== (bySlug.get(e.b).group === g)).length;
-      const kicker = h('p', `kg-kicker g-${g}`); kicker.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[g])); detail.append(kicker);
+      const g = view.group, list = inGroup(g);
+      const kicker = h('p', `kg-kicker g-${g}`); kicker.append(h('span', 'kg-kdot'), document.createTextNode(T.topics(list.length))); detail.append(kicker);
       detail.append(h('h2', 'kg-d-title', T.groups[g]));
-      detail.append(h('p', 'kg-d-copy', T.subjCopy(list.length, inside, outside)));
-      detail.append(h('h3', 'kg-d-h', T.inSubject), chips(new Set(list.map(d => d.slug)), 'c-in'));
+      detail.append(h('p', 'kg-d-copy', T.subjCopy(list.length, pairCount(g, g), outsideCount(g))));
       detail.append(h('h3', 'kg-d-h', T.toOther));
       const ul = h('ul', 'kg-subj');
-      GROUPS.filter(x => x !== g).map(x => [x, pairCount(g, x)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).forEach(([x, n]) => { const li = h('li'); const a = navLink('kg-subj-link', '', { level: 'subject', group: x }, x); a.append(h('span', 'kg-kdot'), h('span', 'kg-subj-name', T.groups[x]), h('span', 'kg-subj-n', T.linksBetween(n))); li.append(a); ul.append(li); });
+      GROUPS.filter(x => x !== g).map(x => [x, pairCount(g, x)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).forEach(([x, n]) => { const li = h('li'); const a = navLink('kg-subj-link', '', { level: 'subject', group: x }, x); a.append(h('span', 'kg-kdot'), h('span', 'kg-subj-name', T.groups[x]), h('span', 'kg-subj-n', String(n))); li.append(a); ul.append(li); });
       detail.append(ul);
-      keysNote();
+      keyBlock(detail);
       return;
     }
-    const f = bySlug.get(view.slug), path = learningPath(f);
-    const kicker = h('p', `kg-kicker g-${f.group}`); kicker.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[f.group])); detail.append(kicker);
-    const [head, ...rest] = f.title[L].split(/([:：])/);
-    const title = h('h2', 'kg-d-title', head.trim());
-    if (rest.length > 1) title.append(h('span', 'kg-d-sub', rest.slice(1).join('').trim()));
-    detail.append(title);
-    detail.append(h('p', 'kg-d-copy', f.description[L]));
-    const pre = h('p', 'kg-d-pre'); pre.append(h('span', null, T.before + ': '), document.createTextNode(f.prerequisite[L])); detail.append(pre);
-    [['pre', T.buildsOn, f.inn], ['dep', T.leadsTo, f.out], ['rel', T.related, f.rel]].forEach(([c, t, set]) => {
-      if (!set.size && c !== 'rel') return;
-      const hd = h('h3', 'kg-d-h'); hd.append(h('span', `kg-swatch s-${c}`), document.createTextNode(t)); detail.append(hd, chips(set, 'c-' + c));
-    });
-    if (path.order.length > f.inn.size) {
-      const hd = h('h3', 'kg-d-h'); hd.append(h('span', 'kg-swatch s-path'), document.createTextNode(T.path)); detail.append(hd);
-      const ol = h('ol', 'kg-path');
-      path.order.forEach(s => { const d = bySlug.get(s); const li = h('li'); li.append(navLink('kg-chip c-path', d.short, { level: 'topic', slug: s }, d.group)); ol.append(li); });
-      detail.append(ol, h('p', 'kg-d-note', T.pathNote));
-    }
-    if (f.labs && f.labs.length) {
-      const hd = h('h3', 'kg-d-h'); hd.append(document.createTextNode(T.labs(f.labs.length))); detail.append(hd);
-      const ul = h('ul', 'kg-labs');
-      f.labs.forEach(lab => { const li = h('li'); const a = h('a', 'kg-lab', lab.title[L].replace(/^\d+\.\s*/, '')); a.href = pageHref(f) + '#' + lab.id; li.append(a); ul.append(li); });
-      detail.append(ul);
-    }
-    const open = h('a', 'kg-open', T.open); open.href = pageHref(f); open.append(h('span', null, ' →'));
-    detail.append(open);
+    topicCard(detail, bySlug.get(view.slug), true);
   }
 
   // ---------- breadcrumb and zoom controls ----------
@@ -902,26 +1050,28 @@
   const zoom = h('div', 'kg-zoom');
   const zb = (txt, label, fn) => { const b = h('button', 'kg-zb', txt); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.addEventListener('click', fn); zoom.append(b); return b; };
   bar.append(crumbs, zoom); figure.prepend(bar);
-  function updateCrumbs() {
-    crumbs.replaceChildren();
+  function fillCrumbs(into) {
+    into.replaceChildren();
     const add = (text, v, g, current) => {
-      if (crumbs.childNodes.length) crumbs.append(h('span', 'kg-sep', '›'));
-      if (current) { const s = h('span', 'kg-crumb is-current' + (g ? ` g-${g}` : ''), text); s.setAttribute('aria-current', 'page'); if (g) s.prepend(h('span', 'kg-kdot')); crumbs.append(s); }
-      else { const a = navLink('kg-crumb', text, v, g); if (g) a.prepend(h('span', 'kg-kdot')); crumbs.append(a); }
+      if (into.childNodes.length) into.append(h('span', 'kg-sep', '›'));
+      if (current) { const s = h('span', 'kg-crumb is-current' + (g ? ` g-${g}` : ''), text); s.setAttribute('aria-current', 'page'); if (g) s.prepend(h('span', 'kg-kdot')); into.append(s); }
+      else { const a = navLink('kg-crumb', text, v, g); if (g) a.prepend(h('span', 'kg-kdot')); into.append(a); }
     };
     add(T.all, { level: 'overview' }, null, view.level === 'overview');
     if (view.level !== 'overview') { const g = view.level === 'subject' ? view.group : bySlug.get(view.slug).group; add(T.groups[g], { level: 'subject', group: g }, g, view.level === 'subject'); }
     if (view.level === 'topic') add(bySlug.get(view.slug).short, view, null, true);
   }
+  const updateCrumbs = () => fillCrumbs(crumbs);
 
-  // pan and zoom act on one transform over the whole scene; they reset whenever the level changes
+  // pan and zoom act on one transform over the whole scene; they reset whenever the view changes. Nothing needs them to be read.
   let zk = 1, zx = 0, zy = 0, panMoved = false;
-  const applyZoom = () => { gView.setAttribute('transform', zk === 1 && !zx && !zy ? '' : `translate(${f1(zx)} ${f1(zy)}) scale(${zk.toFixed(3)})`); zoomReset.hidden = zk === 1 && !zx && !zy; atmo?.setZoom(zk, zx, zy); };
+  const applyZoom = () => { if (zk === 1 && !zx && !zy) gView.removeAttribute('transform'); else gView.setAttribute('transform', `translate(${f1(zx)} ${f1(zy)}) scale(${zk.toFixed(3)})`); zoomReset.hidden = zk === 1 && !zx && !zy; };
   function zoomAt(k, px, py) { const nk = Math.max(1, Math.min(4, zk * k)); zx = px - (px - zx) * nk / zk; zy = py - (py - zy) * nk / zk; zk = nk; if (zk === 1) { zx = 0; zy = 0; } clampPan(); applyZoom(); }
   function clampPan() { zx = Math.min(0, Math.max(W - W * zk, zx)); zy = Math.min(0, Math.max(H - H * zk, zy)); }
   function resetZoom() { zk = 1; zx = 0; zy = 0; applyZoom(); }
-  zb('+', T.zoomIn, () => zoomAt(1.4, W / 2, H / 2));
-  zb('−', T.zoomOut, () => zoomAt(1 / 1.4, W / 2, H / 2));
+  const zoomMid = () => { const r = svg.getBoundingClientRect(), vy = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2 - r.top; return [W / 2, Math.max(0, Math.min(H, vy * H / (r.height || 1)))]; };
+  zb('+', T.zoomIn, () => zoomAt(1.4, ...zoomMid()));
+  zb('−', T.zoomOut, () => zoomAt(1 / 1.4, ...zoomMid()));
   const zoomReset = zb('⟲', T.zoomReset, () => resetZoom()); zoomReset.hidden = true;
   const toSvg = ev => { const r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
   svg.addEventListener('wheel', ev => { if (!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault(); const [x, y] = toSvg(ev); zoomAt(Math.exp(-ev.deltaY * 0.004), x, y); }, { passive: false });
@@ -944,30 +1094,89 @@
   const endPtr = ev => { pointers.delete(ev.pointerId); if (pointers.size < 2) pinch0 = 0; svg.classList.remove('is-panning'); setTimeout(() => { panMoved = false; }, 0); };
   svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
 
-  // ---------- phone list ----------
+  // ---------- list: the phone view, and the same three levels as the figure ----------
+  const listCrumbs = h('div', 'kg-crumbs kg-l-crumbs'), listCard = h('div', 'kg-l-card'), listGroups = h('div', 'kg-l-groups');
+  const openGroups = new Set();
   function buildList() {
-    listRoot.replaceChildren();
+    listRoot.replaceChildren(listCrumbs, listCard, listGroups);
     GROUPS.forEach(g => {
-      const sec = h('section', `kg-list-group g-${g}`);
-      const hd = h('h2', 'kg-list-h'); hd.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[g]));
-      sec.append(hd);
-      const ul = h('ul');
-      inGroup(g).sort((a, b) => a.short.localeCompare(b.short, ja ? 'ja' : 'en')).forEach(d => {
-        const li = h('li'); li.dataset.slug = d.slug;
-        const a = h('a', 'kg-li-link'); a.href = pageHref(d);
-        a.append(h('strong', null, d.short), h('span', 'kg-li-desc', d.description[L]));
-        li.append(a);
-        const meta = h('p', 'kg-li-meta');
-        const part = (label, set, cls) => {
-          if (!set.size) return;
-          const s = h('span', 'kg-li-rel ' + cls); s.append(h('em', null, label + ' '));
-          [...set].forEach((x, k) => { if (k) s.append(document.createTextNode(ja ? '、' : ', ')); const aa = h('a', null, bySlug.get(x).short); aa.href = pageHref(bySlug.get(x)); s.append(aa); });
-          meta.append(s);
-        };
-        part(T.buildsOn, d.inn, 'c-pre'); part(T.leadsTo, d.out, 'c-dep'); part(T.related, d.rel, 'c-rel');
-        li.append(meta); ul.append(li);
+      const sec = h('section', `kg-list-group g-${g}`); sec.dataset.group = g;
+      const hd = h('h2', 'kg-list-h'), btn = h('button', 'kg-l-toggle'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+      btn.append(h('span', 'kg-kdot'), h('span', 'kg-l-name', T.groups[g]), h('span', 'kg-l-n', String(inGroup(g).length)), h('span', 'kg-l-v'));
+      btn.addEventListener('click', () => {
+        const open = !openGroups.has(g);
+        if (open) { openGroups.clear(); openGroups.add(g); } else openGroups.delete(g);
+        if (view.level !== 'topic' && !query) go(open ? { level: 'subject', group: g } : { level: 'overview' }); else syncList();
+        if (open) sec.scrollIntoView({ block: 'start' });
       });
-      sec.append(ul); listRoot.append(sec);
+      hd.append(btn); sec.append(hd);
+      const body = h('div', 'kg-l-body'); body.hidden = true;
+      body.append(h('p', 'kg-l-sum', T.sum(inGroup(g).length, pairCount(g, g), outsideCount(g))));
+      const { layers, loose } = layering(g);
+      const block = (title, list) => {
+        if (!list.length) return;
+        const wrapEl = h('div', 'kg-l-step'); wrapEl.append(h('h3', 'kg-l-step-h', title));
+        const ul = h('ul');
+        list.forEach(d => {
+          const li = h('li'); li.dataset.slug = d.slug;
+          const a = navLink('kg-li-link', '', { level: 'topic', slug: d.slug });
+          a.append(h('strong', null, d.short));
+          const pre = [...d.inn].map(s => bySlug.get(s).short);
+          if (pre.length) a.append(h('span', 'kg-li-desc', `${T.buildsOn}${ja ? '：' : ': '}${pre.join(T.sep)}`));
+          li.append(a); ul.append(li);
+        });
+        wrapEl.append(ul); body.append(wrapEl);
+      };
+      layers.forEach((l, i) => block(i ? T.step(i + 1) : `${T.step(1)} · ${T.stepFirst}`, l));
+      block(T.loose, loose);
+      sec.append(body); listGroups.append(sec);
+    });
+  }
+  function relList(into, title, cls, set, emptyText) {
+    const sec = h('section', 'kg-l-rel ' + cls); sec.append(swatchHead(cls.replace('c-', ''), title));
+    const arr = [...set].map(s => bySlug.get(s)).sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.ord - b.ord);
+    if (!arr.length) sec.append(h('p', 'kg-none', emptyText || T.none));
+    else { const ul = h('ul'); arr.forEach(d => { const li = h('li', `g-${d.group}`); li.dataset.rel = d.slug; const a = navLink('kg-l-link', '', { level: 'topic', slug: d.slug }); a.append(h('span', 'kg-kdot'), h('span', 'kg-l-t', d.short), h('span', 'kg-l-g', T.groups[d.group])); li.append(a); ul.append(li); }); sec.append(ul); }
+    into.append(sec);
+  }
+  function renderList() {
+    fillCrumbs(listCrumbs);
+    listCard.replaceChildren();
+    openGroups.clear();
+    if (view.level === 'subject') openGroups.add(view.group);
+    if (view.level === 'topic') {
+      const f = bySlug.get(view.slug), path = learningPath(f);
+      const kicker = h('p', `kg-kicker g-${f.group}`); kicker.append(h('span', 'kg-kdot'), document.createTextNode(T.groups[f.group]));
+      const [head, ...rest] = f.title[L].split(/([:：])/);
+      const title = h('h2', 'kg-d-title', head.trim()); if (rest.length > 1) title.append(h('span', 'kg-d-sub', rest.slice(1).join('').trim()));
+      const open = h('a', 'kg-open', T.open); open.href = pageHref(f); open.append(h('span', null, ' →'));
+      const pre = h('p', 'kg-d-pre'); pre.append(h('span', null, T.before + (ja ? '：' : ': ')), document.createTextNode(f.prerequisite[L]));
+      listCard.append(kicker, title, h('p', 'kg-d-copy', blurb(f.description[L])), open, pre);
+      relList(listCard, T.buildsOn, 'c-pre', f.inn, T.noPre);
+      relList(listCard, T.leadsTo, 'c-dep', f.out, T.noDep);
+      relList(listCard, T.related, 'c-rel', f.rel);
+      if (path.order.length > f.inn.size) {
+        const sec = h('section', 'kg-l-rel'); sec.append(swatchHead('path', T.path));
+        const ol = h('ol', 'kg-path'); path.order.forEach(s => { const d = bySlug.get(s); const li = h('li'); li.append(navLink('kg-chip c-path', d.short, { level: 'topic', slug: s }, d.group)); ol.append(li); });
+        sec.append(ol, h('p', 'kg-d-note', T.pathNote)); listCard.append(sec);
+      }
+      listCard.append(h('h2', 'kg-l-all', T.subjects));
+    }
+    syncList();
+  }
+  let lastMatches = new Set();
+  function syncList() { filterList(lastMatches); }
+  function filterList(matches) {
+    lastMatches = matches;
+    listCard.hidden = !!query || view.level !== 'topic';
+    listGroups.querySelectorAll('.kg-list-group').forEach(sec => {
+      const items = [...sec.querySelectorAll('[data-slug]')];
+      items.forEach(li => { li.hidden = !!query && !matches.has(li.dataset.slug); });
+      sec.querySelectorAll('.kg-l-step').forEach(st => { st.hidden = ![...st.querySelectorAll('[data-slug]')].some(li => !li.hidden); });
+      const any = items.some(li => !li.hidden), open = query ? any : openGroups.has(sec.dataset.group);
+      sec.hidden = !!query && !any;
+      sec.querySelector('.kg-l-body').hidden = !open;
+      sec.querySelector('.kg-l-toggle').setAttribute('aria-expanded', String(open));
     });
   }
 
@@ -986,14 +1195,15 @@
   }
 
   // ---------- keyboard ----------
-  const focusables = () => view.level === 'overview' ? [...gFront.querySelectorAll('.kg-bubble')] : [...gNodes.querySelectorAll('.kg-node:not(.is-hidden)')];
+  const focusables = () => [...gUnder.querySelectorAll('[role="button"]'), ...gNodes.querySelectorAll('.kg-node:not(.is-hidden)')];
   function setRoving(target, quiet) {
-    svg.querySelectorAll('.kg-node, .kg-bubble').forEach(n => n.setAttribute('tabindex', n === target ? '0' : '-1'));
-    if (!quiet) target.focus?.({ preventScroll: true });
+    svg.querySelectorAll('[tabindex="0"]').forEach(n => { if (n !== target) n.setAttribute('tabindex', '-1'); });
+    target.setAttribute('tabindex', '0');
+    if (!quiet) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   }
   function posOf(n) {
-    if (n.classList.contains('kg-bubble')) { const c = n.querySelector('circle'); return [+c.getAttribute('cx'), +c.getAttribute('cy')]; }
-    const d = bySlug.get(n.dataset.slug); return [d.cur.x, d.cur.y];
+    if (n.dataset.kx) return [+n.dataset.kx, +n.dataset.ky];
+    const t = bySlug.get(n.dataset.slug).tgt; return [t.x + t.w / 2, t.y + t.h / 2];
   }
   function nearest(from, dir) {
     const [ux, uy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[dir];
@@ -1008,11 +1218,11 @@
     return best;
   }
   svg.addEventListener('keydown', ev => {
-    const cur = ev.target.closest('.kg-node, .kg-bubble');
+    const cur = ev.target.closest('.kg-node, [role="button"]');
     if (!cur) return;
     if (ev.key.startsWith('Arrow')) { ev.preventDefault(); const n = nearest(cur, ev.key); if (n) setRoving(n); }
-    else if (ev.key === 'Escape') { ev.preventDefault(); up(); setTimeout(() => focusables()[0]?.focus({ preventScroll: true }), 30); }
-    else if (ev.key === ' ' && cur.classList.contains('kg-node')) { ev.preventDefault(); cur.click(); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); up(); }
+    else if (ev.key === ' ' && cur.classList.contains('kg-node')) { ev.preventDefault(); cur.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
   });
   addEventListener('pointerdown', ev => { lastPointer = ev.pointerType || 'mouse'; }, true);
 
@@ -1020,20 +1230,20 @@
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); render(); });
   search.addEventListener('keydown', ev => {
     if (ev.key === 'Enter') {
-      const first = topics.filter(matchesQuery).sort((a, b) => a.short.localeCompare(b.short))[0];
+      const first = topics.filter(matchesQuery).sort(sortName)[0];
       if (!first) return;
       ev.preventDefault();
-      if (getComputedStyle(figure.parentNode).display === 'none') listRoot.querySelector(`[data-slug="${first.slug}"] a`)?.focus();
+      if (!built) listRoot.querySelector(`[data-slug="${first.slug}"] a`)?.focus();
       else go({ level: 'topic', slug: first.slug });
     } else if (ev.key === 'Escape') { search.value = ''; query = ''; render(); }
   });
 
-  let resizeTimer = 0, lastW = 0;
+  let resizeTimer = 0, lastW = -1;
   const ro = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const w = Math.round(figure.getBoundingClientRect().width);
-      if (!w || Math.abs(w - lastW) < 8) return;
+      if (Math.abs(w - lastW) < 8) return;
       lastW = w; show(false);
     }, 120);
   });
@@ -1046,21 +1256,10 @@
     makeNodes();
     view = viewFromURL();
     history.replaceState({ kg: view }, '', location.href);
-    updateCrumbs();
+    updateCrumbs(); renderList();
     lastW = Math.round(figure.getBoundingClientRect().width);
-    if (lastW) show(false); else render();
-    ro.observe(figure);
+    show(false);
+    ro.observe(root);
     root.classList.add('is-ready');
-    // the living background is an enhancement: load it after the graph works, and only where the figure is shown
-    if (lastW && 'IntersectionObserver' in window) {
-      import('/math-labs/graph-atmo.js?v=20261028').then(m => {
-        atmo = m.mount(figure); if (!atmo) return;
-        root.classList.add('has-atmo');
-        atmo.setZoom(zk, zx, zy); atmoScene();
-        const retheme = () => atmo?.theme();
-        new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
-        matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', retheme);
-      }).catch(err => console.warn('graph background unavailable', err));
-    }
   }).catch(err => { status.textContent = T.failed; console.error(err); });
 })();
