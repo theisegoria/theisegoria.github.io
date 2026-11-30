@@ -18,6 +18,6 @@
 function render(){try{ignored=localStorage.getItem(key)==='1';state.textContent=ignored?'This browser is excluded from analytics.':'This browser allows analytics, subject to privacy settings.';button.textContent=ignored?'Allow analytics':'Ignore this browser';button.disabled=false;}catch{state.textContent='Browser storage is unavailable. Use Do Not Track or Global Privacy Control to disable collection.';button.disabled=true;}}
 button.addEventListener('click',()=>{try{if(ignored)localStorage.removeItem(key);else localStorage.setItem(key,'1');localStorage.removeItem('isegoria.analytics.session.v1');render();}catch{state.textContent='The preference could not be saved. Check your browser storage settings.';}});window.addEventListener('storage',render);render();})();
 </script><!-- ISEGORIA:FOOT -->
-<footer id="ig-footer"><div><a href="/">Isegoria · Benjamin Haire</a><nav aria-label="Site links"><a href="/">Back to home</a><a href="/library.html">Browse the library</a><a href="#ig-content">Back to top</a></nav></div></footer>
+<footer id="ig-footer"><div><a href="/">Isegoria · Benjamin Haire</a><nav aria-label="Site links"><a href="/">Back to home</a><a href="/library.html">Browse the library</a><a href="#ig-content">Back to top</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Support on Ko-fi</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body></html>

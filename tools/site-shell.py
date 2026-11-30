@@ -87,7 +87,7 @@ def shell(route,title,ja,alternate=None,parent=None):
         nav+='\n<nav id="ig-breadcrumb" aria-label="'+('パンくずリスト' if ja else 'Breadcrumb')+'">'+('<span aria-hidden="true">/</span>'.join(crumbs))+'</nav>'
     nav+='\n<span id="ig-content" tabindex="-1"></span>\n'+NAV_END
     foot=f'''{FOOT_START}
-<footer id="ig-footer"><div><a href="{home}">Isegoria · Benjamin Haire</a><nav aria-label="{'サイト内リンク' if ja else 'Site links'}"><a href="{home}">{'ホームに戻る' if ja else 'Back to home'}</a><a href="{home}library.html">{'全コンテンツ' if ja else 'Browse the library'}</a><a href="#ig-content">{'ページ上部へ' if ja else 'Back to top'}</a></nav></div></footer>
+<footer id="ig-footer"><div><a href="{home}">Isegoria · Benjamin Haire</a><nav aria-label="{'サイト内リンク' if ja else 'Site links'}"><a href="{home}">{'ホームに戻る' if ja else 'Back to home'}</a><a href="{home}library.html">{'全コンテンツ' if ja else 'Browse the library'}</a><a href="#ig-content">{'ページ上部へ' if ja else 'Back to top'}</a><a href="https://ko-fi.com/bmhaire" rel="noopener">{'Ko-fiで応援' if ja else 'Support on Ko-fi'}</a></nav></div></footer>
 {FOOT_END}'''
     return nav,foot
 

@@ -63,7 +63,9 @@ def main_html(ja):
            f'<h1>{"数学百科事典" if ja else "Math encyclopedia"}</h1>',
            '<p class="deck">' + (f'集合から関数空間、そして物理と工学まで。{count}件の解説と実験を分野別に探せます。' if ja else
                                  f'From sets to spaces of functions, and on into physics and engineering. {count} explainers and experiments, by subject.') + '</p>',
-           f'<p class="graph-link"><a href="{graph}">{"つながった知識グラフを開く" if ja else "Open the connected knowledge graph"}</a></p></section>',
+           f'<p class="graph-link"><a href="{graph}">{"つながった知識グラフを開く" if ja else "Open the connected knowledge graph"}</a></p>',
+           '<p class="support-link">' + ('この百科事典は無料で公開しています。気に入っていただけたら、<a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fiで応援</a>していただけると励みになります。' if ja else
+                                         'The encyclopedia is free to use. If it has been useful, you can <a href="https://ko-fi.com/bmhaire" rel="noopener">support it on Ko-fi</a>.') + '</p></section>',
            f'<nav class="ig-page-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
     groups = [g for g in GROUPS if any(e['group'] == g[0] for e in DATA)]
     out += [f'<a href="#{g}">{esc(j if ja else en)}</a>' for g, en, j in groups]
