@@ -523,3 +523,74 @@ p { margin: 0; }
 
 /* ---------- the activity column, when it has nothing to show yet ---------- */
 .gh-activity .gh-list:empty { min-height: 6rem; }
+
+/* ---------- home: a short introduction, then the encyclopedia ---------- */
+.hero-brief {
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 13vw, 10.5rem);
+  align-items: start;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.25rem, 4.5vw, 3.25rem);
+}
+.hero-brief .deck { max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; }
+.hero-brief .bio-more .deck { font-size: 1rem; max-width: 60ch; }
+.hero-brief .portrait { margin-top: .4rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .65rem 1.2rem;
+  font-family: var(--sans); font-size: .875rem; font-weight: 500; line-height: 1.2;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--rule-firm); border-radius: 999px;
+  transition: filter .15s, translate .15s, box-shadow .15s;
+}
+.btn:hover { translate: 0 -1px; box-shadow: 0 8px 22px rgb(0 0 0 / .12); }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-support { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-support:hover { filter: brightness(1.08); }
+.btn-support svg { transition: scale .15s; }
+.btn-support:hover svg { scale: 1.18; }
+.btn-lg { min-height: 3.25rem; padding: .85rem 1.6rem; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .btn, .btn-support svg { transition: none; } .btn:hover { translate: none; } }
+
+/* the encyclopedia is the body of the home page, so its heading carries more weight than the catalogues below */
+#math-encyclopedia .section-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); letter-spacing: -.03em; }
+#math-encyclopedia .section-head h2 a { color: inherit; text-decoration: none; }
+#math-encyclopedia .section-head h2 a:hover { color: var(--accent); }
+:lang(ja) #math-encyclopedia .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+/* support: one plain request, in a panel of its own */
+.support-band {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.6rem, 3.6vw, 2.6rem) clamp(1.4rem, 3.6vw, 2.8rem);
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 10px;
+  scroll-margin-top: 7rem;
+}
+.support-band h2 { font-size: clamp(1.3rem, 2.3vw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; margin: .7rem 0 0; max-width: 26ch; text-wrap: balance; }
+.support-band p:not(.label) { margin-top: .8rem; max-width: 54ch; color: var(--ink-soft); }
+.support-actions { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.support-alt { font-family: var(--sans); font-size: .8125rem; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule-firm); padding-bottom: .12rem; }
+.support-alt:hover { color: var(--ink); border-bottom-color: var(--accent); }
+:lang(ja) .support-band h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.5; max-width: 22em; }
+@media (max-width: 760px) {
+  .support-band { grid-template-columns: 1fr; }
+  .support-actions { align-items: flex-start; }
+}
+@media print { .support-band, .hero-actions { display: none; } }
+
+/* everything that is not the encyclopedia starts here */
+.other-work { padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(1.75rem, 3.5vw, 2.5rem); border-top: 1px solid var(--rule-firm); scroll-margin-top: 7rem; }
+.other-work h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); letter-spacing: -.025em; margin-top: .7rem; }
+.other-work p:not(.label) { margin-top: .6rem; max-width: 52ch; color: var(--ink-soft); }
+@media (max-width: 700px) {
+  .hero-brief { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-brief .portrait { order: -1; max-width: 6.5rem; margin-top: 0; }
+  .hero-brief .portrait figcaption { display: none; }
+  .hero-actions .btn { flex: 1 1 auto; }
+}
+.encyclopedia-intro .hero-actions { margin-top: 1.4rem; }
+.encyclopedia-intro .support-link { margin-top: .9rem; font-size: .9375rem; color: var(--ink-soft); }
+.math-wrap > .support-band { margin: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.math-wrap > .support-band h2 { border: 0; padding: 0; }

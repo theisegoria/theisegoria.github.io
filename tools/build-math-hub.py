@@ -31,6 +31,26 @@ PDFS = [('/structure-before-algebra.pdf', 'Structure Before Algebra'), ('/jacobi
         ('/counting-and-probability.pdf', 'Counting &amp; Probability')]
 
 
+KOFI = 'https://ko-fi.com/bmhaire'
+HEART = '<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg>'
+
+
+def support_band(ja):
+    """The Ko-fi request, as a panel. The same block is hand-placed on the home pages."""
+    if ja:
+        label, h, p, btn, alt = ('百科事典を応援する', 'この百科事典は無料です。これからも無料のまま続けたいと考えています。',
+                                 '広告も、有料の壁も、アカウント登録もありません。項目は日本語と英語で増やし続けています。お役に立てたなら、Ko-fiでご支援いただけると、作り続ける力になります。',
+                                 'Ko-fiで応援する', 'GitHub Sponsors で支援する')
+    else:
+        label, h, p, btn, alt = ('Support the encyclopedia', 'The encyclopedia is free, and I would like to keep it that way.',
+                                 'There are no ads, no paywall and no account to make. I keep adding entries, in English and Japanese. If it has been useful to you, a contribution on Ko-fi helps me keep building it.',
+                                 'Support on Ko-fi', 'or sponsor on GitHub')
+    return (f'<section class="support-band" id="support" aria-labelledby="support-h"><div class="support-text"><p class="label">{label}</p>'
+            f'<h2 id="support-h">{h}</h2><p>{p}</p></div><div class="support-actions">'
+            f'<a class="btn btn-support btn-lg" href="{KOFI}" rel="noopener">{HEART}<span>{btn}</span></a>'
+            f'<a class="support-alt" href="https://github.com/sponsors/theisegoria" rel="noopener">{alt}</a></div></section>')
+
+
 THUMBS = ROOT / 'assets/thumbs'
 # the entry whose figure stands for each subject on the home page
 FACE = {'foundations': 'cellular-automata', 'analysis': 'fractal-geometry', 'geometry': 'hyperbolic-geometry',
@@ -63,9 +83,10 @@ def main_html(ja):
            f'<h1>{"数学百科事典" if ja else "Math encyclopedia"}</h1>',
            '<p class="deck">' + (f'集合から関数空間、そして物理と工学まで。{count}件の解説と実験を分野別に探せます。' if ja else
                                  f'From sets to spaces of functions, and on into physics and engineering. {count} explainers and experiments, by subject.') + '</p>',
-           f'<p class="graph-link"><a href="{graph}">{"つながった知識グラフを開く" if ja else "Open the connected knowledge graph"}</a></p>',
-           '<p class="support-link">' + ('この百科事典は無料で公開しています。気に入っていただけたら、<a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fiで応援</a>していただけると励みになります。' if ja else
-                                         'The encyclopedia is free to use. If it has been useful, you can <a href="https://ko-fi.com/bmhaire" rel="noopener">support it on Ko-fi</a>.') + '</p></section>',
+           '<div class="hero-actions">'
+           f'<a class="btn" href="{graph}">{"つながった知識グラフを開く" if ja else "Open the connected knowledge graph"}</a>'
+           f'<a class="btn btn-support" href="{KOFI}" rel="noopener">{HEART}<span>{"Ko-fiで応援する" if ja else "Support on Ko-fi"}</span></a></div>'
+           '<p class="support-link">' + ('この百科事典は無料で、広告もありません。' if ja else 'The encyclopedia is free to use, with no ads.') + '</p></section>',
            f'<nav class="ig-page-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
     groups = [g for g in GROUPS if any(e['group'] == g[0] for e in DATA)]
     out += [f'<a href="#{g}">{esc(j if ja else en)}</a>' for g, en, j in groups]
@@ -85,7 +106,7 @@ def main_html(ja):
     out.append(f'<section class="section"><div class="section-head"><h2>{"関連する PDF" if ja else "Companion PDFs"}</h2></div>'
                f'<p>{"以下の PDF は英語版です。" if ja else "English-language companions to the interactive guides."}</p><div class="index">')
     out += [f'<a href="{u}" target="_blank" rel="noopener" title="{title}"><span class="t">{t}</span><span class="d">PDF · English</span></a>' for u, t in PDFS]
-    out.append('</div></section></main>')
+    out.append('</div></section>' + support_band(ja) + '</main>')
     return ''.join(out)
 
 

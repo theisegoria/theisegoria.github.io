@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Benjamin Michael Haire · ソフトウェア・技術記事・動かせる解説</title>
-<meta name="description" content="ソフトウェア、技術記事、そして動かせる解説。きちんと理解したかったものを、作りながら説明しています。日英の両方で公開しています。">
+<title>Benjamin Michael Haire · 数学・物理・工学の、動かせる百科事典</title>
+<meta name="description" content="数学百科事典。数学・物理・工学の項目を、手で動かせる実験と練習問題つきで公開しています。無料で、日本語と英語の両方で読めます。">
 
 
 
@@ -14,14 +14,14 @@
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#12100e" media="(prefers-color-scheme:dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Benjamin Michael Haire · ソフトウェア・技術記事・動かせる解説">
-<meta property="og:description" content="ソフトウェア、技術記事、そして動かせる解説。きちんと理解したかったものを、作りながら説明しています。">
+<meta property="og:title" content="Benjamin Michael Haire · 数学・物理・工学の、動かせる百科事典">
+<meta property="og:description" content="数学百科事典。数学・物理・工学の項目を、手で動かせる実験と練習問題つきで公開しています。無料で、日本語と英語の両方で読めます。">
 <meta property="og:url" content="https://theisegoria.github.io/ja/">
 <meta property="og:image" content="https://theisegoria.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Noto+Serif+JP:wght@300;400;500&family=Inter:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/isegoria.css?v=20261112">
+<link rel="stylesheet" href="/assets/isegoria.css?v=20261207">
 <link rel="canonical" href="https://theisegoria.github.io/ja/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/">
@@ -43,27 +43,50 @@
 <span id="ig-content" tabindex="-1"></span>
 <!-- /ISEGORIA:NAV --><div class="wrap">
 
-<nav class="ig-page-nav" aria-label="このページの目次"><a href="#latest">最新</a><a href="#math-encyclopedia">数学百科事典</a><a href="#interactive">操作できる解説</a><a href="#preoccupations">探究</a><a href="#books">書籍</a><a href="#software">ソフトウェア</a></nav>
+<nav class="ig-page-nav" aria-label="このページの目次"><a href="#math-encyclopedia">数学百科事典</a><a href="#encyclopedia-latest">新着</a><a href="#support">応援</a><a href="#other-work">その他の仕事</a><a href="#interactive">操作できる解説</a><a href="#preoccupations">探究</a><a href="#books">書籍</a><a href="#software">ソフトウェア</a></nav>
 
 <main id="main">
 
-  <section class="hero hero-intro">
+  <section class="hero hero-intro hero-brief">
     <div class="hero-text">
       <p class="label">自己紹介</p>
       <h1>はじめまして、Benjamin Haire です。</h1>
       <p class="deck">このサイトは、私が面白いと思う雑多な事柄を集めた場所であり、どう手をつけているかを説明する場所でもあります。</p>
       <p class="deck">関心があるのは、セル・オートマトン、代数多様体、微分幾何。工学の側では、ゲームエンジン技術。とくに現代のエンジンへのAI統合と、流体や拘束体のリアルタイム・シミュレーションです。XPBD をはじめとする位置ベース／陰的ソルバー全般、粒子と格子のハイブリッド手法、そしてフレーム予算に収めるために何を捨てるか。</p>
-      <details class="bio-more">
-        <summary>さらに詳しく</summary>
-        <p class="deck">ここまでの道のりは、少し曲がりくねっています。メルボルン大学で純粋数学を専攻して第一級優等の理学士を取得し、その後マサチューセッツ工科大学で純粋数学の修士（SM）を取得しました。その途中で、日本語の言語ディプロマと日本語能力試験 N3 も取得しています。それからしばらくは、メルボルンの医療系ラボでがん免疫療法の開発に携わるプロジェクトマネージャーとして働き、医学部に戻りました。現在も医学を学んでいます。</p>
-        <p class="deck">余暇にはビデオゲーム（とくにサバイバルホラー）を楽しんでいます。ヴァイオリンは、熱意だけは人一倍ありますが、腕前はかなり平凡です。Steam Deck への愛着は、少々度を越しているかもしれません。</p>
-      </details>
+      <p class="deck">ここまでの道のりは、少し曲がりくねっています。メルボルン大学で純粋数学を専攻して第一級優等の理学士を取得し、その後マサチューセッツ工科大学で純粋数学の修士（SM）を取得しました。その途中で、日本語の言語ディプロマと日本語能力試験 N3 も取得しています。それからしばらくは、メルボルンの医療系ラボでがん免疫療法の開発に携わるプロジェクトマネージャーとして働き、医学部に戻りました。現在も医学を学んでいます。</p>
+      <p class="deck">余暇にはピアノとヴァイオリンを弾き、ビデオゲーム（とくにサバイバルホラー）を楽しんでいます。Steam Deck への愛着は、少々度を越しているかもしれません。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/ja/math-encyclopedia/">百科事典を見る</a>
+        <a class="btn btn-support" href="https://ko-fi.com/bmhaire" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>Ko-fiで応援する</span></a>
+      </div>
     </div>
     <figure class="portrait">
       <img src="/assets/portrait.jpg" width="760" height="950" alt="Benjamin Michael Haire" fetchpriority="high">
       <figcaption>Australia</figcaption>
     </figure>
   </section>
+
+<span id="guides"></span><section class="section" id="math-encyclopedia"><div class="section-head"><h2><a href="/ja/math-encyclopedia/">数学百科事典</a></h2><p class="label">6分野・155件</p><p class="section-note">数学の解説・実験・参考資料を、一か所にまとめました。 <a href="/ja/math-encyclopedia/">分野別に見る</a>・<a href="/ja/sheets/">参考シート</a></p></div><div class="index"><a href="/ja/math-encyclopedia/#foundations"><span class="th"><img src="/assets/thumbs/cellular-automata.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">基礎と代数</span><span class="d">17件：集合論・離散数学・論理と計算可能性・計算量理論・セル・オートマトンほか12件</span></a><a href="/ja/math-encyclopedia/#analysis"><span class="th"><img src="/assets/thumbs/fractal-geometry.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">位相と解析</span><span class="d">16件：解析学アトラス・ルベーグ積分とリーマン積分・ルベーグ積分・ルベーグ積分の実験室・測度論ほか11件</span></a><a href="/ja/math-encyclopedia/#geometry"><span class="th"><img src="/assets/thumbs/hyperbolic-geometry.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">幾何と変換</span><span class="d">19件：微分幾何・テンソル・双曲幾何・結び目理論・微分形式ほか14件</span></a><a href="/ja/math-encyclopedia/#applications"><span class="th"><img src="/assets/thumbs/complex-systems.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">確率・計算・参考資料</span><span class="d">16件：確率・統計と推測・マルコフ連鎖・確率過程・情報理論ほか11件</span></a><a href="/ja/math-encyclopedia/#physics"><span class="th"><img src="/assets/thumbs/particle-physics.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">物理</span><span class="d">37件：古典力学・ハミルトン力学・剛体力学・摩擦・振動と共振ほか32件</span></a><a href="/ja/math-encyclopedia/#engineering"><span class="th"><img src="/assets/thumbs/bicycles.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">工学：機械・機器・飛行</span><span class="d">50件：振動子と脱進機・歯車と機構・自転車・データ記憶装置・カメラのレンズとオートフォーカスほか45件</span></a>
+    </div></section>
+  <!-- ENC-LATEST:START --><section class="section" id="encyclopedia-latest"><div class="section-head"><h2>数学百科事典の新着</h2><p class="label">新しい順</p><p class="section-note">百科事典に最近加わった項目です。すべての項目は<a href="/ja/math-encyclopedia/">分野別の一覧</a>にもあります。</p></div><div class="index"><a href="/ja/cone-dimensions/"><span class="th"><img src="/assets/thumbs/cone-dimensions.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">円錐の寸法：高さ・母線・表面積・体積</span><span class="d">円錐の形を変えて展開図に開き、円錐三杯の水を円柱に注ぎ、円板や円錐台に切り分け、開いて最短経路を求めます。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/algebraic-varieties/"><span class="th"><img src="/assets/thumbs/algebraic-varieties.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">代数多様体：多項式が切り出す図形</span><span class="d">多項式の零点集合：曲線の特異点、平面で切った実代数曲面、ベズーの定理による交点の数え方。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/astrodynamics/"><span class="th"><img src="/assets/thumbs/astrodynamics.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">アストロダイナミクス：軌道から軌道へ</span><span class="d">新しい軌道の値段：ホーマン遷移と二楕円遷移、軌道面の変更と東向きの打ち上げ、木星から速さを借りるスイングバイ。</span><span class="tail"><span>工学</span><span>2026年11月30日</span></span></a><a href="/ja/geophysical-fluids/"><span class="th"><img src="/assets/thumbs/geophysical-fluids.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">地球流体：回転と天気</span><span class="d">回転台の上のコリオリ力、等圧線に沿って吹く風、予報に限界がある理由を示すローレンツの対流モデル。</span><span class="tail"><span>物理</span><span>2026年11月30日</span></span></a><a href="/ja/tensor-calculus/"><span class="th"><img src="/assets/thumbs/tensor-calculus.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">テンソル：正しく変換される量</span><span class="d">共変成分と反変成分、計量から求めるクリストッフェル記号、球面を一周して回って戻るベクトル。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/suspension-bridges/"><span class="th"><img src="/assets/thumbs/suspension-bridges.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">吊り橋：ケーブル、床版、フラッター</span><span class="d">ケーブルが放物線になる理由、床版の最低次モードが逆対称になる理由、負の減衰がタコマナローズ橋をねじり壊した仕組み。</span><span class="tail"><span>工学</span><span>2026年11月30日</span></span></a>
+    </div></section><!-- ENC-LATEST:END -->
+  <section class="support-band" id="support" aria-labelledby="support-h">
+    <div class="support-text">
+      <p class="label">百科事典を応援する</p>
+      <h2 id="support-h">この百科事典は無料です。これからも無料のまま続けたいと考えています。</h2>
+      <p>広告も、有料の壁も、アカウント登録もありません。項目は日本語と英語で増やし続けています。お役に立てたなら、Ko-fiでご支援いただけると、作り続ける力になります。</p>
+    </div>
+    <div class="support-actions">
+      <a class="btn btn-support btn-lg" href="https://ko-fi.com/bmhaire" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>Ko-fiで応援する</span></a>
+      <a class="support-alt" href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors で支援する</a>
+    </div>
+  </section>
+
+  <header class="other-work" id="other-work">
+    <p class="label">その他の仕事</p>
+    <h2>百科事典のほかに</h2>
+    <p>調査記事、機器や機構の動かせる解説、書籍、ソフトウェアです。</p>
+  </header>
 
   <div class="latest-row">
   <!-- LATEST:START -->
@@ -109,10 +132,6 @@
   <!-- LATEST:END -->
   </div>
 
-  <span id="guides"></span><section class="section" id="math-encyclopedia"><div class="section-head"><h2><a href="/ja/math-encyclopedia/">数学百科事典</a></h2><p class="label">6分野・155件</p><p class="section-note">数学の解説・実験・参考資料を、一か所にまとめました。 <a href="/ja/math-encyclopedia/">分野別に見る</a>・<a href="/ja/sheets/">参考シート</a></p></div><div class="index"><a href="/ja/math-encyclopedia/#foundations"><span class="th"><img src="/assets/thumbs/cellular-automata.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">基礎と代数</span><span class="d">17件：集合論・離散数学・論理と計算可能性・計算量理論・セル・オートマトンほか12件</span></a><a href="/ja/math-encyclopedia/#analysis"><span class="th"><img src="/assets/thumbs/fractal-geometry.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">位相と解析</span><span class="d">16件：解析学アトラス・ルベーグ積分とリーマン積分・ルベーグ積分・ルベーグ積分の実験室・測度論ほか11件</span></a><a href="/ja/math-encyclopedia/#geometry"><span class="th"><img src="/assets/thumbs/hyperbolic-geometry.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">幾何と変換</span><span class="d">19件：微分幾何・テンソル・双曲幾何・結び目理論・微分形式ほか14件</span></a><a href="/ja/math-encyclopedia/#applications"><span class="th"><img src="/assets/thumbs/complex-systems.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">確率・計算・参考資料</span><span class="d">16件：確率・統計と推測・マルコフ連鎖・確率過程・情報理論ほか11件</span></a><a href="/ja/math-encyclopedia/#physics"><span class="th"><img src="/assets/thumbs/particle-physics.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">物理</span><span class="d">37件：古典力学・ハミルトン力学・剛体力学・摩擦・振動と共振ほか32件</span></a><a href="/ja/math-encyclopedia/#engineering"><span class="th"><img src="/assets/thumbs/bicycles.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">工学：機械・機器・飛行</span><span class="d">50件：振動子と脱進機・歯車と機構・自転車・データ記憶装置・カメラのレンズとオートフォーカスほか45件</span></a>
-    </div></section>
-  <!-- ENC-LATEST:START --><section class="section" id="encyclopedia-latest"><div class="section-head"><h2>数学百科事典の新着</h2><p class="label">新しい順</p><p class="section-note">百科事典に最近加わった項目です。すべての項目は<a href="/ja/math-encyclopedia/">分野別の一覧</a>にもあります。</p></div><div class="index"><a href="/ja/cone-dimensions/"><span class="th"><img src="/assets/thumbs/cone-dimensions.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">円錐の寸法：高さ・母線・表面積・体積</span><span class="d">円錐の形を変えて展開図に開き、円錐三杯の水を円柱に注ぎ、円板や円錐台に切り分け、開いて最短経路を求めます。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/algebraic-varieties/"><span class="th"><img src="/assets/thumbs/algebraic-varieties.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">代数多様体：多項式が切り出す図形</span><span class="d">多項式の零点集合：曲線の特異点、平面で切った実代数曲面、ベズーの定理による交点の数え方。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/astrodynamics/"><span class="th"><img src="/assets/thumbs/astrodynamics.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">アストロダイナミクス：軌道から軌道へ</span><span class="d">新しい軌道の値段：ホーマン遷移と二楕円遷移、軌道面の変更と東向きの打ち上げ、木星から速さを借りるスイングバイ。</span><span class="tail"><span>工学</span><span>2026年11月30日</span></span></a><a href="/ja/geophysical-fluids/"><span class="th"><img src="/assets/thumbs/geophysical-fluids.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">地球流体：回転と天気</span><span class="d">回転台の上のコリオリ力、等圧線に沿って吹く風、予報に限界がある理由を示すローレンツの対流モデル。</span><span class="tail"><span>物理</span><span>2026年11月30日</span></span></a><a href="/ja/tensor-calculus/"><span class="th"><img src="/assets/thumbs/tensor-calculus.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">テンソル：正しく変換される量</span><span class="d">共変成分と反変成分、計量から求めるクリストッフェル記号、球面を一周して回って戻るベクトル。</span><span class="tail"><span>幾何と変換</span><span>2026年11月30日</span></span></a><a href="/ja/suspension-bridges/"><span class="th"><img src="/assets/thumbs/suspension-bridges.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span><span class="t">吊り橋：ケーブル、床版、フラッター</span><span class="d">ケーブルが放物線になる理由、床版の最低次モードが逆対称になる理由、負の減衰がタコマナローズ橋をねじり壊した仕組み。</span><span class="tail"><span>工学</span><span>2026年11月30日</span></span></a>
-    </div></section><!-- ENC-LATEST:END -->
   <section class="section" id="interactive">
     <div class="section-head">
       <h2>操作できる解説</h2>
