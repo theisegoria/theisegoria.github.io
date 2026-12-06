@@ -223,6 +223,16 @@
     'astrodynamics': ['dynamical-systems', 'general-relativity', 'hamiltonian-mechanics'],
     'algebraic-varieties': ['elliptic-curves', 'projective-geometry', 'riemann-surfaces'],
     'cone-dimensions': ['differential-geometry', 'optimization', 'projective-geometry'],
+    'ring-theory': ['galois-theory', 'algebraic-varieties', 'number-theory'],
+    'p-adic-numbers': ['fractal-geometry', 'elliptic-curves', 'galois-theory'],
+    'continued-fractions': ['ergodic-theory', 'hyperbolic-geometry', 'approximation-theory'],
+    'modular-forms': ['elliptic-curves', 'riemann-surfaces', 'fourier-analysis'],
+    'riemann-zeta': ['random-matrices', 'complex-analysis', 'number-theory'],
+    'morse-theory': ['dynamical-systems', 'calculus-of-variations', 'optimization'],
+    'fibre-bundles': ['quaternions', 'lie-groups', 'differential-forms'],
+    'geometry-of-numbers': ['convex-geometry', 'coding-theory', 'symmetry-tilings'],
+    'root-systems': ['representation-theory', 'symmetry-tilings', 'lie-groups'],
+    'integer-partitions': ['representation-theory', 'complex-analysis', 'discrete-math'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -344,6 +354,16 @@
     'astrodynamics': ['classical-mechanics'],   // Newtonian gravity and Kepler orbits
     'algebraic-varieties': ['linear-algebra', 'galois-theory'],   // Rank and matrices, polynomials and fields
     'cone-dimensions': [],   // School geometry: no encyclopedia prerequisites
+    'ring-theory': ['group-theory', 'number-theory', 'linear-algebra'], // Groups, divisibility and primes, lattices
+    'p-adic-numbers': ['number-theory'],                             // Congruences, base-p digits, convergence of series
+    'continued-fractions': ['number-theory', 'dynamical-systems'],   // Euclid's algorithm, iterated maps
+    'modular-forms': ['complex-analysis', 'hyperbolic-geometry', 'number-theory'], // Holomorphic functions, the upper half-plane, divisor sums
+    'riemann-zeta': ['complex-analysis', 'number-theory', 'fourier-analysis'], // Analytic continuation and poles, primes, Fourier series
+    'morse-theory': ['algebraic-topology', 'differential-geometry'], // Homology and Betti numbers, surfaces and the Hessian
+    'fibre-bundles': ['differential-geometry', 'algebraic-topology', 'tensor-calculus'], // Manifolds, covering spaces, parallel transport
+    'geometry-of-numbers': ['linear-algebra', 'number-theory'],      // Bases and determinants, modular arithmetic and primes
+    'root-systems': ['linear-algebra', 'group-theory', 'lie-groups'], // Inner products and reflections, groups, Lie groups
+    'integer-partitions': ['combinatorics', 'number-theory'],        // Counting, generating series
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
