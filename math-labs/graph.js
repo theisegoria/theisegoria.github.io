@@ -233,13 +233,24 @@
     'geometry-of-numbers': ['convex-geometry', 'coding-theory', 'symmetry-tilings'],
     'root-systems': ['representation-theory', 'symmetry-tilings', 'lie-groups'],
     'integer-partitions': ['representation-theory', 'complex-analysis', 'discrete-math'],
+    'vector-calculus': ['differential-forms', 'electromagnetism', 'fluid-dynamics'],
+    'ordinary-differential-equations': ['dynamical-systems', 'control-theory', 'vibration-resonance'],
+    'special-functions': ['quantum-mechanics', 'approximation-theory', 'linear-waves'],
+    'linear-operators': ['functional-analysis', 'quantum-mechanics', 'numerical-analysis'],
+    'sequences-series': ['complex-analysis', 'approximation-theory', 'fourier-analysis'],
+    'lagrangian-mechanics': ['hamiltonian-mechanics', 'vibration-resonance', 'astrodynamics'],
+    'quantum-mechanics-ii': ['scattering-theory', 'solid-state-physics', 'atomic-physics'],
+    'angular-momentum-spin': ['atomic-physics', 'representation-theory', 'quaternions'],
+    'linear-waves': ['acoustics', 'nonlinear-waves', 'optics'],
+    'electrostatics': ['vector-calculus', 'partial-differential-equations', 'radiation-antennas'],
+    'calculus': ['sequences-series', 'numerical-analysis', 'measure-theory'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
-    'optimization': ['linear-algebra'],                                  // Derivatives, vectors, and matrices
+    'optimization': ['calculus', 'linear-algebra'],                                  // Derivatives, vectors, and matrices
     'algebraic-topology': ['graph-theory', 'linear-algebra'],            // Sets, graphs, and elementary linear algebra
     'information-theory': ['probability-inference'],                     // Probability and logarithms
-    'calculus-of-variations': ['classical-mechanics'],                   // Calculus and mechanics
+    'calculus-of-variations': ['calculus', 'classical-mechanics'],                   // Calculus and mechanics
     'statistics-inference': ['probability-inference'],                   // Probability and algebra
     'statistical-mechanics': ['probability-inference'],                  // Probability and energy
     'markov-chains': ['probability-inference', 'linear-algebra'],        // Probability and linear algebra
@@ -364,6 +375,20 @@
     'geometry-of-numbers': ['linear-algebra', 'number-theory'],      // Bases and determinants, modular arithmetic and primes
     'root-systems': ['linear-algebra', 'group-theory', 'lie-groups'], // Inner products and reflections, groups, Lie groups
     'integer-partitions': ['combinatorics', 'number-theory'],        // Counting, generating series
+    'vector-calculus': ['calculus', 'linear-algebra'],               // Partial derivatives and multiple integrals, vectors
+    'ordinary-differential-equations': ['calculus', 'linear-algebra', 'complex-analysis'], // Derivatives and integrals, eigenvalues, complex numbers
+    'special-functions': ['ordinary-differential-equations', 'partial-differential-equations', 'fourier-analysis'], // Linear ODEs, separation of variables, orthogonal expansions
+    'linear-operators': ['linear-algebra', 'ordinary-differential-equations'], // Matrices and eigenvalues, linear systems
+    'sequences-series': ['calculus'],                                // Limits, derivatives and integrals
+    'lagrangian-mechanics': ['classical-mechanics', 'calculus-of-variations', 'linear-algebra'], // Newton's laws, least action, eigenproblems
+    'quantum-mechanics-ii': ['quantum-mechanics', 'linear-operators', 'partial-differential-equations'], // Wavefunctions, Hermitian operators, the wave equation
+    'angular-momentum-spin': ['quantum-mechanics', 'linear-algebra', 'lie-groups'], // States and measurement, matrices, rotation groups
+    'linear-waves': ['partial-differential-equations', 'fourier-analysis'], // The wave equation, Fourier components
+    'electrostatics': ['electromagnetism', 'vector-calculus', 'partial-differential-equations'], // Fields and charges, Gauss's theorem, Laplace's equation
+    'numerical-analysis': ['calculus'],                    // Derivatives and integrals
+    'dynamical-systems': ['calculus'],                    // Derivatives and integrals
+    'partial-differential-equations': ['calculus'],                    // Derivatives and integrals
+    'fourier-analysis': ['calculus'],                    // Derivatives and integrals
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();

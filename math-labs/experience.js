@@ -155,7 +155,7 @@
     el('rect', { x: pad.l, y: pad.t, width: pw, height: ph }, clip);
     // arrowheads: 'a' keeps the tip on the path end; 'p' sits its tip ARROW_PULL px past the path end, so the
     // shaft (butt-ended, shortened by that much) stops at the head's base instead of poking through its tip
-    ['c1', 'c2', 'c3', 'c4', 'hl', 'ink', 'muted'].forEach((c) => {
+    ['c1', 'c2', 'c3', 'c4', 'hl', 'ink', 'muted', 'pos', 'neg'].forEach((c) => {
       for (const [k, refX] of [['a', 8.5], ['p', 1.3]]) {
         const m = el('marker', { id: `${id}${k}${c}`, viewBox: '0 0 10 10', refX, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs);
         el('path', { d: 'M0 1L9 5L0 9z', style: `fill:var(--lab-${c});stroke:var(--lab-${c});stroke-width:1.1;stroke-linejoin:round` }, m);
