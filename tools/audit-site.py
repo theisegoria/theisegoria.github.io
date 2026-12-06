@@ -67,7 +67,10 @@ def main():
     if kind=='link' and p in docs:edges[url].add(p)
     if kind=='asset' and ref in d.frames and p in docs:edges[url].add(p)
     if frag and p in docs and frag not in docs[p].ids and not docs[p].dynamic:problems.append({'page':url,'problem':'missing fragment','target':ref})
- reachable=set();queue=['/index.html']
+ # pages listed in tools/unlisted.json stay live but are linked from nowhere: walk from them too, and do not call them orphans
+ unl=json.loads((root/'tools/unlisted.json').read_text()) if (root/'tools/unlisted.json').exists() else []
+ hidden=lambda p:any((q:=p[3:] if p.startswith('/ja/') else p)==u or (u.endswith('/') and q.startswith(u)) or q==u+'index.html' for u in unl)
+ reachable=set();queue=['/index.html']+[p for p in docs if hidden(p)]
  while queue:
   p=queue.pop()
   if p in reachable:continue

@@ -34,7 +34,7 @@ If you edited assets/isegoria.css in the same change, bump the ?v= stamp
 on the stylesheet links (see tools/bump-css.py) so browsers refetch it.
 """
 
-import argparse
+import json, argparse
 import datetime as dt
 import html
 import io
@@ -269,7 +269,17 @@ def main():
     page = io.open(path, encoding="utf-8").read()
 
     if START not in page or END not in page:
-        sys.exit("No LATEST markers in %s" % path)
+        # Since December 2026 the home page carries only the encyclopedia, the bio and
+        # software. A new piece stays live at its URL and is recorded as unlisted, so
+        # the library, search and link audit treat it as intentionally unlinked.
+        upath = os.path.join(ROOT, "tools", "unlisted.json")
+        unl = json.load(io.open(upath, encoding="utf-8")) if os.path.exists(upath) else []
+        route = a.url[3:] if a.url.startswith("/ja/") else a.url
+        if route not in unl and not a.dry_run:
+            unl.append(route)
+            io.open(upath, "w", encoding="utf-8").write(json.dumps(sorted(unl), ensure_ascii=False, indent=2) + "\n")
+        print("The home page no longer has a Latest section; %s is live and recorded in tools/unlisted.json." % route)
+        return
 
     i, j = page.index(START), page.index(END) + len(END)
     entries = parse_block(page[i:j])

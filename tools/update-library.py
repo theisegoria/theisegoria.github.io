@@ -37,6 +37,7 @@ def entries():
   source=p.read_text();route=shell.route_for(p.relative_to(ROOT));ja=shell.japanese(source)
   if re.search(r'http-equiv=["\']refresh',source,re.I):continue
   if shell.category(route,ja) is None:continue
+  if shell.is_unlisted(route):continue
   if SUBPAGE.match(route):continue
   meta=Meta();meta.feed(source)
   result.append(dict(route=route,title=shell.title_of(source),ja=ja,description=meta.description,

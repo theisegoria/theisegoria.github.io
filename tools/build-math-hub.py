@@ -134,9 +134,18 @@ def home_section(page, ja):
     m = re.search(r'(<section class="section" id="math-encyclopedia">.*?<p class="label">)[^<]*(</p>.*?<div class="index">).*?(\n    </div></section>)', page, re.S)
     if not m:
         sys.exit('home page Math encyclopedia section not found')
-    note = ('数学の解説・実験・参考資料を、一か所にまとめました。 <a href="/ja/math-encyclopedia/">分野別に見る</a>・<a href="/ja/sheets/">参考シート</a>' if ja else
-            'Mathematical explainers, experiments, and reference material in one place. <a href="/math-encyclopedia/">Browse by subject</a>, open the <a href="/sheets/">reference sheets</a>, or try <a href="/weekly-putnam/">this week&rsquo;s Putnam problem</a>, with its full worked solution.')
-    head = re.sub(r'<p class="section-note">.*?</p>', '<p class="section-note">' + note + '</p>', m.group(2), count=1, flags=re.S)
+    try:
+        labs = sum(len(t['labs']) for t in json.loads((ROOT / 'math-labs/content.json').read_text()))
+    except (OSError, ValueError, KeyError):
+        labs = 0
+    stats = (f'<span><b>{len(DATA)}</b>項目</span><span><b>{len(groups)}</b>分野</span>' + (f'<span><b>{labs}</b>の実験</span>' if labs else '') + '<span>答え合わせできる練習問題</span><span>日本語・English</span>') if ja else \
+            (f'<span><b>{len(DATA)}</b> entries</span><span><b>{len(groups)}</b> subjects</span>' + (f'<span><b>{labs}</b> experiments</span>' if labs else '') + '<span>practice questions you can check</span><span>English and 日本語</span>')
+    note = (('数学・物理・工学の項目を、手で動かせる実験と、三つの難易度の練習問題つきで公開しています。' if ja else
+             'Mathematics, physics and engineering, each entry built around experiments you can operate and practice questions at three levels.')
+            + f'</p><p class="enc-stats">{stats}</p><p class="enc-actions">'
+            + (f'<a class="btn btn-primary" href="/ja/math-encyclopedia/">分野別に見る</a><button class="btn enc-search" type="button" data-open-search><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg><span>項目を検索</span><kbd>/</kbd></button><a class="btn" href="/ja/math-encyclopedia/graph.html">知識グラフ</a><a class="btn" href="/ja/sheets/">参考シート</a>' if ja else
+               f'<a class="btn btn-primary" href="/math-encyclopedia/">Browse by subject</a><button class="btn enc-search" type="button" data-open-search><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg><span>Search the entries</span><kbd>/</kbd></button><a class="btn" href="/math-encyclopedia/graph.html">Knowledge graph</a><a class="btn" href="/sheets/">Reference sheets</a>'))
+    head = re.sub(r'<p class="section-note">.*?</p>(?:<p class="enc-stats">.*?</p><p class="enc-actions">.*?</p>)?', lambda _: '<p class="section-note">' + note + '</p>', m.group(2), count=1, flags=re.S)
     return page[:m.start()] + m.group(1) + label + head + ''.join(cards) + m.group(3) + page[m.end():]
 
 

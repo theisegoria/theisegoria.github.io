@@ -26,6 +26,13 @@ def title_of(s):
     return re.split(r'\s+[|·]\s+(?:Benjamin|Isegoria)',plain(m[1]))[0] if m else 'Isegoria'
 def japanese(s):return bool(re.search(r'<html\b[^>]*\blang=["\']ja',s,re.I))
 MATH_PAGES=json.loads((ROOT/'tools/math-encyclopedia.json').read_text())
+# Pages that stay live at their URLs but are no longer linked from the home page,
+# the navigation, the library or search (route prefixes, English form; /ja/ matches too).
+UNLISTED=json.loads((ROOT/'tools/unlisted.json').read_text()) if (ROOT/'tools/unlisted.json').exists() else []
+def is_unlisted(route):
+    r=urlsplit(route).path
+    if r.startswith('/ja/'):r=r[3:]
+    return any(r==u or (u.endswith('/') and r.startswith(u)) for u in UNLISTED)
 def _interactive_routes():
     """The Interactive explainers section of the English index is the authority
     on which pieces are labs, so a lab's breadcrumb says Interactive explainers
@@ -53,17 +60,17 @@ def category(route,ja=False):
     if is_math(route):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
     if r.startswith('/math-encyclopedia/'):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
     if r.startswith('/sheets/'):return ('参考シート' if ja else 'Sheets',('/ja' if ja else '')+'/sheets/')
-    if r.startswith(('/medical-textbook/','/game-design-dynamics-of-learning/','/field-guides/')):return ('書籍' if ja else 'Books',('/ja' if ja else '')+'/#books')
+    if r.startswith(('/medical-textbook/','/game-design-dynamics-of-learning/','/field-guides/')):return ('書籍' if ja else 'Books',('/ja/' if ja else '/'))
     if r.startswith(('/stem-genius/','/material-lab/')):return ('プロジェクト' if ja else 'Projects',('/ja' if ja else '')+'/projects.html')
-    if is_interactive(route):return ('操作できる解説' if ja else 'Interactive explainers',('/ja' if ja else '')+'/#interactive')
+    if is_interactive(route):return ('操作できる解説' if ja else 'Interactive explainers',('/ja/' if ja else '/'))
     if r.startswith('/algebraic-varieties-introduction/') or r.startswith('/lebesgue-integration/') or r.startswith('/lebesgue-vs-riemann/') or r.startswith('/gamma-beta/') or (r.startswith('/explore/') and not any(x in r for x in ['automatic-watch','apple-silicon'])):
         return ('学習ガイド' if ja else 'Guides',('/ja' if ja else '')+'/#guides')
-    return ('研究と解説' if ja else 'Research',('/ja' if ja else '')+'/#preoccupations')
+    return ('研究と解説' if ja else 'Research',('/ja/' if ja else '/'))
 
 def shell(route,title,ja,alternate=None,parent=None):
     home='/ja/' if ja else '/'; cat=category(route,ja)
-    labels=['ホーム','全コンテンツ','数学百科事典','操作できる解説','研究と解説','書籍','プロジェクト','このサイトについて'] if ja else ['Home','Library','Math encyclopedia','Interactive','Research','Books','Projects','About']
-    urls=[home,home+'library.html',home+'math-encyclopedia/',home+'#interactive',home+'#preoccupations',home+'#books',home+'projects.html',home+'about.html']
+    labels=['ホーム','数学百科事典','参考シート','ソフトウェア'] if ja else ['Home','Math encyclopedia','Reference sheets','Software']
+    urls=[home,home+'math-encyclopedia/',home+'sheets/',home+'projects.html']
     links=[]
     for label,url in zip(labels,urls):
         current='page' if route==url else 'location' if cat and cat[1]==url else None
@@ -85,7 +92,7 @@ def shell(route,title,ja,alternate=None,parent=None):
 </div></header>'''
     if route not in ['/', '/ja/']:
         crumbs=[f'<a href="{home}">{labels[0]}</a>']
-        if cat and cat[1]!=route:crumbs.append(f'<a href="{cat[1]}">{cat[0]}</a>')
+        if cat and cat[1]!=route and cat[1]!=home:crumbs.append(f'<a href="{cat[1]}">{cat[0]}</a>')
         if parent and parent[1]!=route and not (cat and cat[1]==parent[1]):crumbs.append(f'<a href="{parent[1]}">{escape(parent[0])}</a>')
         crumbs.append(f'<span aria-current="page">{escape(title)}</span>')
         nav+='\n<nav id="ig-breadcrumb" aria-label="'+('パンくずリスト' if ja else 'Breadcrumb')+'">'+('<span aria-hidden="true">/</span>'.join(crumbs))+'</nav>'

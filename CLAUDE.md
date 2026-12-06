@@ -3,6 +3,26 @@
 A static site. No build step: what is committed is what is served. Edit the
 HTML directly, commit, push, and GitHub Pages publishes it.
 
+## The home page is the encyclopedia (December 2026)
+
+Ben's call on 7 December 2026: the home pages carry only his bio, the math
+encyclopedia (subjects, latest entries), the Ko-fi support panel and the
+Selected software cards. Do not add other sections back. The primary nav is
+Home, Math encyclopedia, Reference sheets, Software.
+
+Everything else (research write-ups, interactive explainers of devices, books,
+Weekly Putnam, Daily Mathematics) stays live at its URL but is **unlisted**:
+`tools/unlisted.json` holds those route prefixes (English form; /ja/ matches
+too). `update-library.py` leaves them out of the library and therefore out of
+search, `site-shell.py` points their breadcrumbs at home, and `audit-site.py`
+walks from them so their links are still checked without calling them orphans.
+
+A new non-encyclopedia piece is unlisted by default: `tools/latest.py` no
+longer finds a Latest block, so it records the URL in `tools/unlisted.json`
+and exits. To bring a piece back, remove it from that file and link it from
+somewhere listed. The sections above about Latest, Interactive explainers and
+Preoccupations describe the earlier layout.
+
 ## Layout
 
 ```

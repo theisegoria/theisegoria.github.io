@@ -57,9 +57,8 @@ def check_page(rel):
     problems = []
 
     # 1. Latest entries need a permanent home.
-    if "<!-- LATEST:START -->" not in page:
-        problems.append("no LATEST markers")
-    else:
+    # The home pages dropped Latest in December 2026 (encyclopedia, bio and software only); check it only where it still exists.
+    if "<!-- LATEST:START -->" in page:
         i = page.index("<!-- LATEST:START -->")
         j = page.index("<!-- LATEST:END -->")
         latest, rest = page[i:j], page[:i] + page[j:]

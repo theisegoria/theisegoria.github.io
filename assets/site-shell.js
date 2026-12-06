@@ -63,7 +63,7 @@
     dialog.innerHTML='<form method="dialog" class="ig-search-form"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="'+t('Search every page: a topic, a device, a word','すべてのページから探す：分野、機器、ことば')+'" aria-label="'+t('Search','検索')+'" aria-controls="ig-search-results"><button class="ig-search-close" value="close" aria-label="'+t('Close','閉じる')+'">Esc</button></form><div class="ig-search-status" role="status"></div><ul id="ig-search-results" role="listbox"></ul><p class="ig-search-foot">'+t('↑ ↓ to move · Enter to open · <a href="'+home+'library.html">Browse the whole library</a>','↑ ↓ で移動 · Enter で開く · <a href="'+home+'library.html">全コンテンツの一覧</a>')+'</p>';
     document.body.append(dialog);
     const input=dialog.querySelector('input'),list=dialog.querySelector('ul'),status=dialog.querySelector('.ig-search-status');
-    const quick=[[t('Math encyclopedia','数学百科事典'),t('Every subject, with experiments','すべての分野と実験'),home+'math-encyclopedia/'],[t('Knowledge graph','知識グラフ'),t('How the topics connect','項目どうしのつながり'),home+'math-encyclopedia/graph.html'],[t('Interactive explainers','操作できる解説'),t('Mechanisms and devices to take apart','分解して動かせる仕組みと機器'),home+'#interactive'],[t('Research and explainers','研究と解説'),t('Long-form writing','長文の記事'),home+'#preoccupations'],[t('Books','書籍'),'',home+'#books'],[t('Library','全コンテンツ'),t('Everything, filterable','すべてを絞り込んで探す'),home+'library.html']];
+    const quick=[[t('Math encyclopedia','数学百科事典'),t('Every subject, with experiments','すべての分野と実験'),home+'math-encyclopedia/'],[t('Knowledge graph','知識グラフ'),t('How the topics connect','項目どうしのつながり'),home+'math-encyclopedia/graph.html'],[t('Reference sheets','参考シート'),t('Print-and-keep summaries','印刷して手元に置く要約'),home+'sheets/'],[t('Software','ソフトウェア'),t('My open-source projects','オープンソースのプロジェクト'),home+'projects.html'],[t('Library','全コンテンツ'),t('Everything, filterable','すべてを絞り込んで探す'),home+'library.html']];
     let items=null,loading=null,active=0,shown=[];
     const norm=(x)=>x.toLowerCase().normalize('NFKC');
     const load=()=>loading||(loading=fetch(home+'library.html').then((r)=>r.ok?r.text():Promise.reject()).then((html)=>{
@@ -85,7 +85,7 @@
       input.setAttribute('aria-activedescendant',shown.length?'ig-search-opt-'+active:'');
     };
     const open=()=>{if(dialog.open)return;active=0;input.value='';dialog.showModal();render();load().then(render);input.focus()};
-    button.addEventListener('click',open);mobile?.addEventListener('click',open);
+    button.addEventListener('click',open);mobile?.addEventListener('click',open);document.addEventListener('click',(e)=>{const t=e.target.closest&&e.target.closest('[data-open-search]');if(t){e.preventDefault();open()}});
     input.addEventListener('input',()=>{active=0;render()});
     dialog.addEventListener('keydown',(e)=>{
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!shown.length)return;active=(active+(e.key==='ArrowDown'?1:shown.length-1))%shown.length;render();list.children[active]?.scrollIntoView({block:'nearest'})}
