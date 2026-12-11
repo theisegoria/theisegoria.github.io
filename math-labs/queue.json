@@ -888,6 +888,848 @@
    "status": "done",
    "date": "2026-11-13",
    "note": "added by hand; three experiments"
+  },
+  {
+   "slug": "proofs",
+   "title": [
+    "Proof: how mathematicians argue",
+    "証明：数学者はどう論じるか"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "set-theory"
+   ],
+   "cross": [
+    "logic-computability",
+    "number-theory"
+   ],
+   "labs": [
+    "Implication lab: toggle P and Q, see when P⇒Q, its converse and its contrapositive hold, and why the contrapositive is equivalent",
+    "Induction: a row of dominoes for ordinary and strong induction, applied live to a tiling or postage-stamp claim with the inductive step drawn",
+    "Contradiction and descent: the irrationality of √2 as an infinite descent of ever-smaller integer squares"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "real-numbers",
+   "title": [
+    "The real numbers: completeness and the least upper bound",
+    "実数：完備性と上限"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "set-theory",
+    "sequences-series"
+   ],
+   "cross": [
+    "continued-fractions",
+    "p-adic-numbers"
+   ],
+   "labs": [
+    "Dedekind cut for √2: slide the cut along the rationals and watch the lower set have no largest element",
+    "Supremum finder: drag a bounded set, see its upper bounds and the least one, and an example in ℚ where it fails",
+    "Nested intervals and Cauchy sequences closing in on a point, with the gap shown when the space is ℚ"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "limits-continuity",
+   "title": [
+    "Limits and continuity: epsilon and delta",
+    "極限と連続性：εとδ"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "real-numbers",
+    "calculus"
+   ],
+   "cross": [
+    "metric-spaces",
+    "point-set-topology"
+   ],
+   "labs": [
+    "The ε–δ game: the reader picks ε, the page finds the largest working δ, including at a jump where none exists",
+    "Intermediate and extreme value theorems: bisection closing on a root, and the maximum on a closed interval vs an open one",
+    "Uniform vs pointwise continuity: δ(ε, x) plotted for x² and 1/x as x moves"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "metric-spaces",
+   "title": [
+    "Metric spaces: distance in general",
+    "距離空間：一般化された距離"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "real-numbers"
+   ],
+   "cross": [
+    "functional-analysis",
+    "p-adic-numbers"
+   ],
+   "labs": [
+    "Unit balls of the ℓ¹, ℓ², ℓ∞ and ℓᵖ norms in the plane, morphing with p",
+    "Banach fixed-point theorem: iterate a contraction from any start and watch the distances shrink geometrically",
+    "Completeness: a Cauchy sequence that converges in ℝ but not in ℚ, and the discrete and 3-adic metrics side by side"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "point-set-topology",
+   "title": [
+    "Topology: open sets, compactness and connectedness",
+    "位相空間論：開集合・コンパクト性・連結性"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "metric-spaces",
+    "set-theory"
+   ],
+   "cross": [
+    "algebraic-topology",
+    "measure-theory"
+   ],
+   "labs": [
+    "Heine–Borel: cover [0,1] with open intervals and extract a finite subcover; try the same on (0,1) and fail",
+    "The topologist's sine curve: connected but not path-connected, with a path that cannot reach the bar",
+    "Quotient spaces in 3D: glue the edges of a square into a cylinder, torus, Möbius band and Klein bottle"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "uniform-convergence",
+   "title": [
+    "Sequences of functions: pointwise and uniform convergence",
+    "関数列：各点収束と一様収束"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "limits-continuity",
+    "sequences-series"
+   ],
+   "cross": [
+    "fourier-analysis",
+    "approximation-theory"
+   ],
+   "labs": [
+    "xⁿ on [0,1]: an ε-band around the limit that the curves never fully enter, and the continuous limit lost",
+    "Weierstrass M-test on a power series, with the sup-norm error shrinking on each closed disc",
+    "The Weierstrass function: continuous everywhere, differentiable nowhere, zoomable"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "multivariable-differentiation",
+   "title": [
+    "Differentiation in several variables: the inverse and implicit function theorems",
+    "多変数の微分：逆関数定理と陰関数定理"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "vector-calculus",
+    "linear-algebra"
+   ],
+   "cross": [
+    "differential-geometry",
+    "optimization"
+   ],
+   "labs": [
+    "The derivative as the best linear map: zoom on a surface in 3D until it becomes its tangent plane",
+    "Implicit function theorem: a level curve of f(x,y) solved locally as y = g(x), failing where ∂f/∂y = 0",
+    "Inverse function theorem: the Jacobian determinant as local area scaling, and a fold where the map stops being invertible"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "multiple-integrals",
+   "title": [
+    "Multiple integrals and change of variables",
+    "重積分と変数変換"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "multivariable-differentiation"
+   ],
+   "cross": [
+    "differential-forms",
+    "probability-inference"
+   ],
+   "labs": [
+    "Riemann sums over a region in 3D, refined until the volume settles",
+    "Change of variables: a polar and a spherical grid stretched by the Jacobian, cell areas compared",
+    "The Gaussian integral done in polar coordinates, with the square-to-disc squeeze shown"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "group-actions",
+   "title": [
+    "Group actions and the Sylow theorems",
+    "群作用とシローの定理"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "group-theory"
+   ],
+   "cross": [
+    "combinatorics",
+    "symmetry-tilings"
+   ],
+   "labs": [
+    "Orbit–stabilizer on the rotations of a cube in 3D: pick a face, an edge or a vertex and count",
+    "Burnside's lemma counting necklaces and coloured cubes up to symmetry",
+    "The class equation and Sylow subgroups of groups of order up to 24, with p-subgroups highlighted"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "factorization-domains",
+   "title": [
+    "Factorization: Euclidean domains, PIDs and UFDs",
+    "因数分解：ユークリッド整域・単項イデアル整域・一意分解整域"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "ring-theory",
+    "number-theory"
+   ],
+   "cross": [
+    "algebraic-number-theory",
+    "galois-theory"
+   ],
+   "labs": [
+    "Gaussian integers: Euclidean division on the lattice ℤ[i], remainder inside the unit square",
+    "Non-unique factorization in ℤ[√−5]: 6 = 2·3 = (1+√−5)(1−√−5) with norms drawn",
+    "Polynomial irreducibility: Eisenstein's criterion and reduction mod p on a chosen polynomial"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "field-extensions",
+   "title": [
+    "Fields and their extensions: degree, constructions and finite fields",
+    "体とその拡大：次数・作図・有限体"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "ring-theory"
+   ],
+   "cross": [
+    "galois-theory",
+    "coding-theory"
+   ],
+   "labs": [
+    "Straightedge and compass: build a tower of quadratic extensions and see why the cube root of 2 is out of reach",
+    "Finite fields GF(pⁿ): the multiplicative group as a cycle generated by a primitive element",
+    "Minimal polynomials of algebraic numbers like √2+√3, with the degree of the extension read off"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "canonical-forms",
+   "title": [
+    "Canonical forms: Jordan form and the minimal polynomial",
+    "標準形：ジョルダン標準形と最小多項式"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "linear-algebra",
+    "linear-operators"
+   ],
+   "cross": [
+    "ordinary-differential-equations",
+    "ring-theory"
+   ],
+   "labs": [
+    "A Jordan block acting on the plane: the eigenvector line and the generalized eigenvector that shears onto it",
+    "Matrix exponential of a Jordan block, with the polynomial-times-exponential terms in the solution of x' = Ax",
+    "Cayley–Hamilton checked live on a matrix the reader edits, and the minimal polynomial found"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "bilinear-forms",
+   "title": [
+    "Bilinear and quadratic forms: signature and inertia",
+    "双線形形式と二次形式：符号数と慣性法則"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "linear-algebra"
+   ],
+   "cross": [
+    "lie-groups",
+    "special-relativity",
+    "geometry-of-numbers"
+   ],
+   "labs": [
+    "Quadric surfaces in 3D by signature: ellipsoid, hyperboloids and cone as the eigenvalues change sign",
+    "Sylvester's law of inertia: diagonalize the same form in different bases and the sign count never changes",
+    "Gram–Schmidt under a non-standard inner product, with the orthonormal basis drawn as the form's own circle"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "euclidean-geometry",
+   "title": [
+    "Euclidean geometry: triangles, circles and isometries",
+    "ユークリッド幾何：三角形・円・合同変換"
+   ],
+   "group": "geometry",
+   "prereq": [],
+   "cross": [
+    "projective-geometry",
+    "group-theory",
+    "hyperbolic-geometry"
+   ],
+   "labs": [
+    "Triangle centres: drag the vertices and watch the centroid, circumcentre, orthocentre and the Euler line",
+    "Inversion in a circle: lines and circles mapped to each other, with angle preservation",
+    "Composing reflections: two give a rotation or a translation, three give a glide reflection"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "fundamental-group",
+   "title": [
+    "The fundamental group and covering spaces",
+    "基本群と被覆空間"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "point-set-topology",
+    "group-theory"
+   ],
+   "cross": [
+    "algebraic-topology",
+    "knot-theory",
+    "riemann-surfaces"
+   ],
+   "labs": [
+    "Loops on a punctured plane: drag a loop and read off its winding number, deform it without crossing the hole",
+    "The universal cover of the circle as a helix in 3D, lifting paths and loops",
+    "Loops on a torus in 3D: the two generators and why they commute"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "surfaces",
+   "title": [
+    "Surfaces: Euler characteristic and the classification theorem",
+    "曲面：オイラー標数と分類定理"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "point-set-topology"
+   ],
+   "cross": [
+    "algebraic-topology",
+    "differential-geometry"
+   ],
+   "labs": [
+    "Polygon words: glue the edges of a polygon by a word like aba⁻¹b⁻¹ and identify the surface",
+    "Euler characteristic V−E+F counted on polyhedra and triangulated surfaces in 3D",
+    "Connected sums: two tori become a genus-2 surface, and RP² # RP² becomes a Klein bottle"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "smooth-manifolds",
+   "title": [
+    "Smooth manifolds: charts, tangent spaces and vector fields",
+    "可微分多様体：座標近傍・接空間・ベクトル場"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "point-set-topology",
+    "multivariable-differentiation"
+   ],
+   "cross": [
+    "differential-forms",
+    "lie-groups",
+    "differential-geometry"
+   ],
+   "labs": [
+    "An atlas for the sphere in 3D: two stereographic charts and their smooth transition map",
+    "Tangent vectors as velocities of curves through a point, with the tangent plane changing as the point moves",
+    "Flows of vector fields on a sphere and a torus, and the hairy ball theorem's forced zero"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "conformal-maps",
+   "title": [
+    "Conformal maps and analytic continuation",
+    "等角写像と解析接続"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "complex-analysis"
+   ],
+   "cross": [
+    "riemann-surfaces",
+    "hyperbolic-geometry",
+    "fluid-dynamics"
+   ],
+   "labs": [
+    "Conformal grids: Möbius, exp and Joukowski maps applied to a grid, right angles kept",
+    "The Riemann mapping theorem by example: maps from the disc to a half-plane, a strip and a slit plane",
+    "Analytic continuation of log z by a chain of power-series discs around the origin, ending on another sheet"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "harmonic-functions",
+   "title": [
+    "Harmonic functions and potential theory",
+    "調和関数とポテンシャル論"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "complex-analysis",
+    "partial-differential-equations"
+   ],
+   "cross": [
+    "electrostatics",
+    "stochastic-processes"
+   ],
+   "labs": [
+    "Mean value property: the average on any circle equals the centre value, for a harmonic function the reader draws",
+    "The Dirichlet problem on the disc solved with the Poisson kernel, boundary data editable, surface in 3D",
+    "Random walks solving Laplace's equation: walkers from a point, averaged boundary values"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "inequalities",
+   "title": [
+    "Inequalities: AM–GM, Cauchy–Schwarz, Hölder and Jensen",
+    "不等式：相加相乗平均・コーシー＝シュワルツ・ヘルダー・イェンセン"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "calculus"
+   ],
+   "cross": [
+    "convex-geometry",
+    "optimization",
+    "probability-inference"
+   ],
+   "labs": [
+    "Jensen: the chord above a convex graph, and the weighted mean of points staying above the curve",
+    "Cauchy–Schwarz as projection: |⟨u,v⟩| against |u||v| with the angle between them",
+    "AM–GM as rectangles and squares of equal perimeter, and the power-mean ladder"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "ode-existence",
+   "title": [
+    "Existence and uniqueness for differential equations",
+    "微分方程式の解の存在と一意性"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "ordinary-differential-equations",
+    "metric-spaces"
+   ],
+   "cross": [
+    "dynamical-systems",
+    "numerical-analysis"
+   ],
+   "labs": [
+    "Picard iteration: successive approximations converging to the solution of y' = y",
+    "Non-uniqueness: y' = √|y| with a family of solutions leaving zero at any time",
+    "Blow-up in finite time for y' = y², on a direction field, and Grönwall's bound"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "modules",
+   "title": [
+    "Modules: linear algebra over a ring",
+    "加群：環上の線形代数"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "ring-theory",
+    "linear-algebra"
+   ],
+   "cross": [
+    "representation-theory",
+    "algebraic-topology"
+   ],
+   "labs": [
+    "Smith normal form of an integer matrix, step by step, giving the structure of a finitely generated abelian group",
+    "Lattice quotients: ℤ² modulo a sublattice drawn as a torus of cosets",
+    "Torsion and free parts: a ℤ-module built from generators and relations, decomposed live"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "multilinear-algebra",
+   "title": [
+    "Tensor products and exterior algebra",
+    "テンソル積と外積代数"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "linear-algebra"
+   ],
+   "cross": [
+    "tensor-calculus",
+    "differential-forms"
+   ],
+   "labs": [
+    "The wedge product as oriented area and volume in 3D, sign flipping with orientation",
+    "The determinant as the top exterior power: a parallelepiped's volume as basis vectors move",
+    "Tensor rank: a matrix as a sum of simple tensors, with the rank and the SVD terms"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "quadratic-reciprocity",
+   "title": [
+    "Quadratic residues and reciprocity",
+    "平方剰余と相互法則"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "number-theory"
+   ],
+   "cross": [
+    "field-extensions",
+    "algebraic-number-theory"
+   ],
+   "labs": [
+    "The table of Legendre symbols (p/q) and the pattern quadratic reciprocity explains",
+    "Eisenstein's lattice-point proof: counting points under the line in the (p−1)/2 by (q−1)/2 rectangle",
+    "Primes as sums of two squares: p ≡ 1 mod 4 and the points on x² + y² = p"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "diophantine-equations",
+   "title": [
+    "Diophantine equations: Pythagoras, Pell and descent",
+    "ディオファントス方程式：ピタゴラス・ペル・無限降下法"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "number-theory",
+    "continued-fractions"
+   ],
+   "cross": [
+    "elliptic-curves",
+    "algebraic-number-theory"
+   ],
+   "labs": [
+    "Rational points on the circle by lines through (−1,0): every Pythagorean triple",
+    "Pell's equation: solutions on the hyperbola x² − dy² = 1 found from the continued fraction of √d",
+    "Fermat's descent for x⁴ + y⁴ = z², each solution forcing a smaller one"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "ordinals-cardinals",
+   "title": [
+    "Ordinals and cardinals: counting past infinity",
+    "順序数と基数：無限の先を数える"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "set-theory"
+   ],
+   "cross": [
+    "logic-computability",
+    "order-theory"
+   ],
+   "labs": [
+    "Ordinals up to ω² and ω^ω drawn as a spiral of matchsticks",
+    "Cantor's diagonal argument on a list the reader edits, and the power set of ℕ",
+    "Cantor–Schröder–Bernstein: two injections combined into a bijection, chains drawn"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "order-theory",
+   "title": [
+    "Order and lattices: posets, Zorn's lemma and Boolean algebras",
+    "順序と束：半順序集合・ツォルンの補題・ブール代数"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "set-theory"
+   ],
+   "cross": [
+    "logic-computability",
+    "category-theory",
+    "combinatorics"
+   ],
+   "labs": [
+    "Hasse diagrams of divisor lattices, with meets and joins as gcd and lcm",
+    "The Boolean lattice of subsets in 3D as a cube, and Möbius inversion on it",
+    "Chains, antichains and Dilworth's theorem on a poset the reader builds"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "first-order-logic",
+   "title": [
+    "Mathematical logic: first-order logic, completeness and compactness",
+    "数理論理学：一階述語論理・完全性・コンパクト性"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "logic-computability",
+    "proofs"
+   ],
+   "cross": [
+    "set-theory",
+    "ordinals-cardinals"
+   ],
+   "labs": [
+    "Truth in a structure: evaluate quantified formulas on a small graph the reader edits",
+    "Compactness: every finite piece of a theory has a model, so a nonstandard number exists",
+    "Proof search with a tableau, closing branches until a formula is proved or a countermodel appears"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "ramsey-theory",
+   "title": [
+    "Ramsey theory: order in large enough chaos",
+    "ラムゼー理論：十分に大きい混沌の中の秩序"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "graph-theory",
+    "combinatorics"
+   ],
+   "cross": [
+    "probability-inference",
+    "order-theory"
+   ],
+   "labs": [
+    "R(3,3) = 6: colour the edges of K₅ and K₆ and hunt for a monochromatic triangle",
+    "Erdős's probabilistic lower bound: random colourings of Kₙ and the expected number of monochromatic cliques",
+    "Van der Waerden: two-colour 1..n and search for monochromatic arithmetic progressions"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "simple-groups",
+   "title": [
+    "Simple groups and composition series",
+    "単純群と組成列"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "group-actions"
+   ],
+   "cross": [
+    "galois-theory",
+    "symmetry-tilings"
+   ],
+   "labs": [
+    "The simplicity of A₅ seen through the rotations of the icosahedron in 3D and their conjugacy classes",
+    "Composition series and the Jordan–Hölder theorem on small groups, with the factors compared",
+    "Solvable groups: derived series of S₄ shrinking to the trivial group, and S₅ where it stops"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "free-groups",
+   "title": [
+    "Free groups and group presentations",
+    "自由群と群の表示"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "group-theory"
+   ],
+   "cross": [
+    "fundamental-group",
+    "symmetry-tilings"
+   ],
+   "labs": [
+    "The Cayley graph of the free group on two generators as a fractal tree",
+    "Word reduction: type a word, cancel inverse pairs, reach the reduced form",
+    "Presentations: ⟨r, s | rⁿ, s², srsr⟩ drawn as the dihedral group's Cayley graph and a wallpaper group's"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "algebraic-number-theory",
+   "title": [
+    "Algebraic number theory: number fields and ideal classes",
+    "代数的整数論：代数体とイデアル類"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "factorization-domains",
+    "field-extensions"
+   ],
+   "cross": [
+    "elliptic-curves",
+    "geometry-of-numbers",
+    "quadratic-reciprocity"
+   ],
+   "labs": [
+    "Ideals of ℤ[√−5] drawn as lattices, principal and non-principal",
+    "The Minkowski bound computing a class number for small quadratic fields",
+    "How primes split in ℤ[i] and ℤ[ω], by residue class"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "commutative-algebra",
+   "title": [
+    "Commutative algebra: Noetherian rings and the Nullstellensatz",
+    "可換環論：ネーター環と零点定理"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "ring-theory",
+    "modules"
+   ],
+   "cross": [
+    "algebraic-varieties",
+    "algebraic-number-theory"
+   ],
+   "labs": [
+    "Ideals and varieties: add generators to an ideal and watch its zero set in the plane shrink",
+    "Ascending chains of ideals stabilizing in a Noetherian ring, and one that never stops",
+    "Spec ℤ drawn as a line of primes with the generic point, and localization at a prime"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "spherical-geometry",
+   "title": [
+    "Spherical geometry: triangles on a sphere",
+    "球面幾何：球面上の三角形"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "euclidean-geometry"
+   ],
+   "cross": [
+    "hyperbolic-geometry",
+    "differential-geometry",
+    "astrodynamics"
+   ],
+   "labs": [
+    "Spherical triangles in 3D: angle sum minus π equals the area",
+    "Great-circle routes between two cities against a constant-heading rhumb line",
+    "Stereographic projection: circles on the sphere to circles on the plane"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "riemannian-geometry",
+   "title": [
+    "Riemannian geometry: geodesics and curvature in any dimension",
+    "リーマン幾何：測地線と曲率"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "smooth-manifolds",
+    "differential-geometry",
+    "tensor-calculus"
+   ],
+   "cross": [
+    "general-relativity",
+    "lie-groups"
+   ],
+   "labs": [
+    "Geodesics on a torus and an ellipsoid in 3D, shot from a point in every direction",
+    "Parallel transport around a loop on a sphere, the turned vector equal to the enclosed curvature",
+    "Gauss–Bonnet: total curvature of a deformable surface staying 2πχ"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "distributions",
+   "title": [
+    "Distributions: the delta function made honest",
+    "超関数：デルタ関数を正しく扱う"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "functional-analysis",
+    "fourier-analysis"
+   ],
+   "cross": [
+    "partial-differential-equations",
+    "electrostatics"
+   ],
+   "labs": [
+    "Mollifiers: narrower and narrower bumps tending to the delta, tested against a function",
+    "The distributional derivative of the Heaviside step and of |x|",
+    "A Green's function solving u'' = f on an interval, built from point sources"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
+  },
+  {
+   "slug": "primes-in-progressions",
+   "title": [
+    "Primes in arithmetic progressions: Dirichlet's theorem",
+    "算術級数中の素数：ディリクレの定理"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "riemann-zeta",
+    "number-theory"
+   ],
+   "cross": [
+    "fourier-analysis",
+    "quadratic-reciprocity"
+   ],
+   "labs": [
+    "Prime races: counts of primes ≡ 1 and 3 mod 4 as x grows, and Chebyshev's bias",
+    "Dirichlet characters mod n as a table and as roots of unity on a circle",
+    "L(1, χ) ≠ 0 seen numerically, and why it forces infinitely many primes in each class"
+   ],
+   "status": "queued",
+   "note": "undergraduate pure-math core (queued 2026-12-11)"
   }
  ],
  "physics": [
