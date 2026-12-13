@@ -58,6 +58,9 @@ it continuously): avoid more than ~60k raster samples or ~3k SVG elements.
     `layer` ('under' | 'main' | 'over'), `arrow` (on line), `r` (dot radius),
     `hollow` (dot), `nostroke` (rect); text: `anchor`, `dx`, `dy`, `math` (italic
     serif, for variables), `small`, `c`
+  - `f.text` (and `f.dot`) draw into the 'over' layer by default. An animator that
+    calls `f.clear('over')` each frame therefore erases static labels too: give any
+    label that must survive the animation `layer: 'main'`.
   - `f.raster(fn, {cmap, res})` fills the plot area on a canvas under the SVG.
     `res` sets the quick draft (CSS px per sample, so the 60k budget above still applies). When calls stop for
     about 140 ms the same `fn` is re-sampled at device-pixel resolution (about 1.5M samples at most, 1M on small

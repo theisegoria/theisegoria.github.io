@@ -45,7 +45,7 @@ function convert(raw){
 const ESC=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function mathHTML(raw,authored=false){const tex=authored?raw:convert(raw),key=tex;if(cache.has(key))return cache.get(key);try{const html=katex.renderToString(tex,{throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'});cache.set(key,html);return html;}catch(e){errors.push({raw,tex,message:e.message});return ESC(raw);}}
 function runs(s){
- const list=[];const re=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|(?:[A-Za-z]+|[0-9]+(?:[.,][0-9]+)*(?:[eE][+−-]?[0-9]+)?|[α-ωΑ-Ωℝℂℕℤℚ∅∞∫∑∏∂∇√ℓ½⅓⅔¼¾]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷ₀-₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ]+|[⁄=<>≤≥≠≈≃∝+−*/^_:→↦∈∉∩∪⊆⊂⊊∖∀∃⇔⇒×·⋅∘⋯…′″°±∣∥∼≡∧∨¬⊕⊗%()[\]{},|.-])/g;
+ const list=[];const re=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|(?:[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ]+|[0-9]+(?:[.,][0-9]+)*(?:[eE][+−-]?[0-9]+)?|[α-ωΑ-Ωℝℂℕℤℚ∅∞∫∑∏∂∇√ℓ½⅓⅔¼¾]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷ₀-₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ]+|[⁄=<>≤≥≠≈≃∝+−*/^_:→↦∈∉∩∪⊆⊂⊊∖∀∃⇔⇒×·⋅∘⋯…′″°±∣∥∼≡∧∨¬⊕⊗%()[\]{},|.-])/g;
  let current=null;
  const finish=()=>{if(!current)return;let raw=s.slice(current.start,current.end).replace(/[\s,:;.!]+$/,'');let prefix=raw.match(/^[\s,.:]+/)?.[0]||'';raw=raw.slice(prefix.length);const a=current.start+prefix.length;
   if(raw&&( /\d|[α-ωΑ-Ωℝℂℕℤℚ∅∞∫∑∏∂∇√ℓ½⅓⅔¼¾]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉]/.test(raw)||/[A-Za-z].*[=<>≤≥≠≈∝+−*/^→↦∈]/.test(raw)||/^[A-HJ-Zb-z]$/.test(raw))){

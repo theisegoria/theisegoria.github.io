@@ -266,6 +266,16 @@
     'smooth-manifolds': ['differential-forms', 'lie-groups', 'differential-geometry'],
     'conformal-maps': ['riemann-surfaces', 'hyperbolic-geometry', 'fluid-dynamics'],
     'harmonic-functions': ['electrostatics', 'stochastic-processes'],
+    // Undergraduate pure math core, batch 3 (December 2026)
+    'inequalities': ['convex-geometry', 'optimization', 'probability-inference'],
+    'ode-existence': ['dynamical-systems', 'numerical-analysis'],
+    'modules': ['canonical-forms', 'representation-theory', 'algebraic-topology'],
+    'multilinear-algebra': ['tensor-calculus', 'differential-forms', 'bilinear-forms'],
+    'quadratic-reciprocity': ['field-extensions', 'factorization-domains'],
+    'diophantine-equations': ['elliptic-curves', 'geometry-of-numbers'],
+    'ordinals-cardinals': ['logic-computability', 'combinatorics'],
+    'order-theory': ['logic-computability', 'category-theory', 'combinatorics'],
+    'first-order-logic': ['set-theory', 'graph-theory', 'ordinals-cardinals'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -433,6 +443,16 @@
     'smooth-manifolds': ['point-set-topology', 'multivariable-differentiation'],
     'conformal-maps': ['complex-analysis'],
     'harmonic-functions': ['complex-analysis', 'partial-differential-equations'],
+    // Undergraduate pure math core, batch 3 (December 2026)
+    'inequalities': ['calculus'],
+    'ode-existence': ['ordinary-differential-equations', 'metric-spaces'],
+    'modules': ['ring-theory', 'linear-algebra'],
+    'multilinear-algebra': ['linear-algebra'],
+    'quadratic-reciprocity': ['number-theory'],
+    'diophantine-equations': ['number-theory', 'continued-fractions'],
+    'ordinals-cardinals': ['set-theory'],
+    'order-theory': ['set-theory'],
+    'first-order-logic': ['logic-computability', 'proofs'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
