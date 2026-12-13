@@ -244,6 +244,17 @@
     'linear-waves': ['acoustics', 'nonlinear-waves', 'optics'],
     'electrostatics': ['vector-calculus', 'partial-differential-equations', 'radiation-antennas'],
     'calculus': ['sequences-series', 'numerical-analysis', 'measure-theory'],
+    // Undergraduate pure math core, batch 1 (December 2026)
+    'proofs': ['logic-computability', 'number-theory'],
+    'real-numbers': ['continued-fractions', 'p-adic-numbers'],
+    'limits-continuity': ['measure-theory', 'sequences-series'],
+    'mean-value-taylor': ['approximation-theory', 'numerical-analysis', 'sequences-series'],
+    'metric-spaces': ['functional-analysis', 'p-adic-numbers'],
+    'point-set-topology': ['algebraic-topology', 'measure-theory'],
+    'uniform-convergence': ['fourier-analysis', 'approximation-theory', 'complex-analysis'],
+    'multivariable-differentiation': ['differential-geometry', 'optimization'],
+    'multiple-integrals': ['differential-forms', 'probability-inference'],
+    'group-actions': ['combinatorics', 'symmetry-tilings'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -389,6 +400,17 @@
     'dynamical-systems': ['calculus'],                    // Derivatives and integrals
     'partial-differential-equations': ['calculus'],                    // Derivatives and integrals
     'fourier-analysis': ['calculus'],                    // Derivatives and integrals
+    // Undergraduate pure math core, batch 1 (December 2026)
+    'proofs': ['set-theory'],
+    'real-numbers': ['set-theory', 'sequences-series', 'proofs'],
+    'limits-continuity': ['calculus', 'real-numbers'],
+    'mean-value-taylor': ['calculus', 'limits-continuity'],
+    'metric-spaces': ['real-numbers', 'sequences-series'],
+    'point-set-topology': ['metric-spaces', 'set-theory'],
+    'uniform-convergence': ['limits-continuity', 'sequences-series'],
+    'multivariable-differentiation': ['vector-calculus', 'linear-algebra', 'mean-value-taylor'],
+    'multiple-integrals': ['multivariable-differentiation', 'vector-calculus'],
+    'group-actions': ['group-theory'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();

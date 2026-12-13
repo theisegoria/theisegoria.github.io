@@ -5,7 +5,11 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 const out = process.argv[2], slugs = process.argv.slice(3);
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  // THUMBS_GPU=1 (on the Mac) renders with Chrome on the real GPU through WebGPU; large 3D scenes can
+  // still be mid-compile under software WebGL when the tile is taken.
+  const b = process.env.THUMBS_GPU
+    ? await chromium.launch({ channel: 'chrome', args: ['--headless=new', '--use-angle=metal', '--enable-unsafe-webgpu'] })
+    : await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   for (const slug of slugs) {
     if (fs.existsSync(`${out}/${slug}.png`)) continue;
     const p = await b.newPage({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
