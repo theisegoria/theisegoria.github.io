@@ -118,6 +118,19 @@
     const io=new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}mark()},{rootMargin:'-22% 0px -55% 0px'});
     pairs.forEach((p)=>io.observe(p[1]));
   }
-  function start(){ready();try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  // Same-site PDF links open in the site's reader, which also offers the download.
+  // A link with a download attribute, or inside [data-pdf-raw], keeps the raw file.
+  function pdfs(){
+    const p=location.pathname;if(/^\/(?:ja\/)?pdf\//.test(p))return;
+    const viewer=(document.documentElement.lang||'').startsWith('ja')?'/ja/pdf/':'/pdf/';
+    for(const a of document.querySelectorAll('a[href]')){
+      if(a.hasAttribute('download')||a.closest('[data-pdf-raw]')||a.dataset.pdfSrc)continue;
+      let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}
+      if(u.origin!==location.origin||!/\.pdf$/i.test(u.pathname))continue;
+      a.dataset.pdfSrc=u.pathname;const h=document.querySelector('main h1,h1');const t=(h?h.textContent:document.title.split(' · ')[0]).replace(/\s+/g,' ').trim().slice(0,140);
+      a.href=viewer+'?f='+encodeURIComponent(u.pathname)+(t?'&t='+encodeURIComponent(t):'')+(u.hash||'');
+    }
+  }
+  function start(){ready();try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

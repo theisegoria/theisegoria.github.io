@@ -1,0 +1,344 @@
+{
+ "_readme": "Curated software catalogue. tools/build-software.py renders /software/ (+ /ja/software/) and the SOFTWARE block on both home pages from this file plus tools/software-github.json (refresh with --fetch, which calls gh). 'repo' is the GitHub repo name under theisegoria; 'also' lists extra release-only repos for the same product; 'page' is an on-site page. 'featured' order drives the home page.",
+ "featured": [
+  "material-lab-mac",
+  "neural-cloth-studio",
+  "neural-texture-studio",
+  "NPCVoice",
+  "tactile",
+  "marathon-spatial",
+  "game-development-studio",
+  "probe-suite"
+ ],
+ "groups": [
+  {
+   "id": "game-tools",
+   "en": "Game development tools",
+   "ja": "ゲーム開発ツール",
+   "note_en": "Native Mac apps for building games: neural characters, materials, lighting, terrain and the plumbing around them.",
+   "note_ja": "ゲーム制作のための Mac ネイティブアプリです。ニューラルなキャラクター、マテリアル、ライティング、地形と、それらをつなぐ基盤。",
+   "items": [
+    {
+     "repo": "neural-cloth-studio",
+     "name": "Neural Cloth Studio",
+     "platform": "macOS",
+     "en": "Train neural cloth for real-time characters on a Mac, then export a compact runtime model.",
+     "ja": "リアルタイムのキャラクター向けにニューラルクロスを Mac で学習し、小さな実行時モデルとして書き出します。"
+    },
+    {
+     "repo": "neural-texture-studio",
+     "name": "Neural Texture Studio",
+     "platform": "macOS",
+     "en": "Compress PBR material sets into small neural textures, and compare them with block compression.",
+     "ja": "PBR マテリアル一式を小さなニューラルテクスチャに圧縮し、ブロック圧縮と比較します。"
+    },
+    {
+     "repo": "neural-light-studio",
+     "name": "Neural Light Studio",
+     "platform": "macOS",
+     "en": "Bake diffuse interreflection in a static scene and compare neural fields with light probes.",
+     "ja": "静的なシーンの拡散相互反射をベイクし、ニューラル場とライトプローブを比較します。"
+    },
+    {
+     "repo": "neural-motion-studio",
+     "name": "Neural Motion Studio",
+     "platform": "macOS",
+     "en": "Compare motion matching and a learned locomotion controller on the same trajectory.",
+     "ja": "同じ軌道の上で、モーションマッチングと学習した歩行コントローラを比較します。"
+    },
+    {
+     "repo": "neural-skin-studio",
+     "name": "Neural Skin Studio",
+     "platform": "macOS",
+     "en": "Study how a skinned mesh bends and train a compact corrective model.",
+     "ja": "スキンメッシュの曲がり方を調べ、小さな補正モデルを学習します。"
+    },
+    {
+     "repo": "face-animation-studio",
+     "name": "Face Animation Studio",
+     "platform": "macOS",
+     "en": "Bake timed speech metadata into facial animation with a seeded performance.",
+     "ja": "時間情報つきの発話メタデータを、シードで再現できる表情アニメーションにベイクします。"
+    },
+    {
+     "repo": "terrain-studio",
+     "name": "Terrain Studio",
+     "platform": "macOS",
+     "en": "Shape and erode a layered landscape, then export its heightfield and a deterministic drainage network.",
+     "ja": "層状の地形を造形・侵食し、高さ場と決定論的な水系網を書き出します。"
+    },
+    {
+     "repo": "voxel-octree-baker",
+     "name": "Voxel Octree Baker",
+     "platform": "macOS",
+     "en": "Bake triangle meshes into compact sparse octrees and inspect the hierarchy in a native viewer.",
+     "ja": "三角形メッシュを疎なオクトリーにベイクし、その階層をネイティブビューアで確認します。"
+    },
+    {
+     "repo": "neural-biped-trainer",
+     "name": "Neural Biped Trainer",
+     "platform": "macOS",
+     "en": "A standalone animation trainer built on SwiftUI, Metal, MuJoCo and Apple silicon worker tooling.",
+     "ja": "SwiftUI、Metal、MuJoCo と Apple シリコン用ワーカーで作った、単体で動くアニメーション学習ツールです。"
+    },
+    {
+     "repo": "studio-suite",
+     "name": "Studio Suite",
+     "platform": "macOS",
+     "en": "The shared asset link, project history and benchmark board that ties the standalone studios together.",
+     "ja": "各スタジオアプリをつなぐ、共有アセットリンク、プロジェクト履歴、ベンチマークボードです。"
+    },
+    {
+     "repo": "NPCVoice",
+     "name": "NPCVoice",
+     "platform": "macOS · SDK",
+     "en": "Local AI dialogue and speech for game characters on Apple silicon: personas, validated lines with fallbacks, streamed voices with lip-sync. App, CLI, SDK and Unreal, Godot and Unity plugins.",
+     "ja": "Apple シリコン上で動く、ゲームキャラクター用のローカル AI 会話と音声。ペルソナ、検証済みの台詞と代替、口パクつきのストリーミング音声。アプリ、CLI、SDK、Unreal・Godot・Unity 用プラグイン。"
+    },
+    {
+     "repo": "marathon-spatial",
+     "name": "Marathon Spatial",
+     "platform": "macOS · C++",
+     "en": "Spatial and physics-based audio for any headphones: HRTF, ambisonics and ray-traced reflections.",
+     "ja": "どのヘッドホンでも使える空間音響と物理ベースのオーディオ。HRTF、アンビソニックス、レイトレースによる反射。"
+    },
+    {
+     "repo": "game-development-studio",
+     "name": "Game Development Studio",
+     "platform": "TypeScript",
+     "also": [
+      "game-development-studio-macos"
+     ],
+     "en": "Local-first asset production, vendoring, visual debugging and performance tooling for coding agents.",
+     "ja": "コーディングエージェントのための、ローカル優先のアセット制作、ベンダリング、視覚デバッグ、性能計測ツール。"
+    },
+    {
+     "repo": "game-development-studio-skills",
+     "name": "Game Development Studio Skills",
+     "platform": "Skills",
+     "en": "The same toolchain as installable skills: sealed render capture, visual debugging and bounded asset jobs.",
+     "ja": "同じツール群をインストール可能なスキルとして。封印されたレンダーキャプチャ、視覚デバッグ、範囲を限ったアセット処理。"
+    },
+    {
+     "repo": "game-debug-mcp",
+     "name": "Game Debug MCP",
+     "platform": "MCP · CLI",
+     "en": "Sealed frame evidence, first-divergence visual diagnosis and identity-safe performance comparison.",
+     "ja": "封印されたフレーム証拠、最初の差分からの視覚診断、同一性を保った性能比較。"
+    },
+    {
+     "repo": "structure-studio",
+     "name": "Structure Studio",
+     "platform": "macOS",
+     "en": "Describe a building and get a fully authored 3D structure.",
+     "ja": "建物を言葉で説明すると、作り込まれた 3D の構造物ができあがります。"
+    }
+   ]
+  },
+  {
+   "id": "graphics",
+   "en": "Materials and graphics",
+   "ja": "マテリアルとグラフィックス",
+   "note_en": "Photographs in, physically based materials out.",
+   "note_ja": "写真を入れると、物理ベースのマテリアルが出てきます。",
+   "items": [
+    {
+     "repo": "material-lab-mac",
+     "name": "Material Lab",
+     "platform": "macOS · iOS",
+     "page": "/material-lab/",
+     "en": "Turn a photograph into a complete, editable PBR material on Mac and iPhone: learned geometry, a seam-cut tiler and GTAO occlusion.",
+     "ja": "写真から完全で編集可能な PBR マテリアルを Mac と iPhone で作ります。学習による形状推定、継ぎ目を切るタイリング、GTAO による遮蔽。"
+    },
+    {
+     "repo": "material-lab-cli",
+     "name": "Material Lab CLI",
+     "platform": "CLI",
+     "en": "The same pipeline on the command line, with glTF, USDZ, Unreal, Unity, Godot and Blender export.",
+     "ja": "同じ処理をコマンドラインで。glTF、USDZ、Unreal、Unity、Godot、Blender へ書き出せます。"
+    },
+    {
+     "repo": "pbr-derivation-tools-macos",
+     "name": "PBR Derivation Tools",
+     "platform": "macOS",
+     "en": "The earlier standalone tool for deriving PBR maps, with its Xcode project.",
+     "ja": "PBR マップを導く以前の単体ツールと、その Xcode プロジェクト。"
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "en": "Controllers and haptics",
+   "ja": "コントローラと触覚",
+   "note_en": "Bringing the DualSense's adaptive triggers and haptics to the Mac. Not affiliated with Sony.",
+   "note_ja": "DualSense のアダプティブトリガーと触覚を Mac で使えるようにします。Sony とは関係ありません。",
+   "items": [
+    {
+     "repo": "tactile",
+     "name": "Tactile",
+     "platform": "macOS · Swift · C",
+     "en": "Full DualSense and DualSense Edge support over Bluetooth for macOS apps and engines: adaptive triggers, HD haptics, LEDs, IMU and Edge paddles.",
+     "ja": "macOS のアプリとエンジンのための、Bluetooth 経由の DualSense と DualSense Edge の完全サポート。アダプティブトリガー、HD 触覚、LED、IMU、Edge のパドル。"
+    },
+    {
+     "repo": "tactile-lab",
+     "name": "Tactile Lab",
+     "platform": "macOS",
+     "en": "Explore a DualSense or DualSense Edge on your Mac: triggers, haptics, lights and motion.",
+     "ja": "DualSense や DualSense Edge を Mac で試せます。トリガー、触覚、ライト、モーション。"
+    },
+    {
+     "repo": "haptic-composer",
+     "name": "Haptic Composer",
+     "platform": "macOS",
+     "en": "Design material-driven haptic responses and export patterns for Tactile.",
+     "ja": "素材に応じた触覚応答を設計し、Tactile 用のパターンとして書き出します。"
+    }
+   ]
+  },
+  {
+   "id": "research-tools",
+   "en": "AI and research tools",
+   "ja": "AI と研究のツール",
+   "note_en": "Tools for measuring models and keeping research honest.",
+   "note_ja": "モデルを測り、研究を誠実に保つためのツール。",
+   "items": [
+    {
+     "repo": "probe-suite",
+     "name": "Probe Suite",
+     "platform": "C++",
+     "en": "A knowledge benchmark for versioned APIs: what a model knows about Metal, Vulkan and the PhysX vehicle API, where that knowledge gives out, and why. Ships a generator, not an answer key.",
+     "ja": "版のある API の知識ベンチマーク。Metal、Vulkan、PhysX の車両 API についてモデルが何を知り、どこで知識が尽き、なぜそうなるのか。答えではなく生成器を配布します。"
+    },
+    {
+     "repo": "world-model-mcp",
+     "name": "World Model MCP",
+     "platform": "MCP · TypeScript",
+     "page": "/world-model-mcp/",
+     "en": "Local, evidence-aware research memory for MCP clients, with human review, revision history and an inspector.",
+     "ja": "MCP クライアントのための、証拠を重んじるローカルな研究メモリ。人によるレビュー、改訂履歴、インスペクタつき。"
+    },
+    {
+     "repo": "systems-lab",
+     "name": "Systems Lab",
+     "platform": "macOS",
+     "en": "A native Modelica workspace: browse the standard library, draw schematics, simulate and plot.",
+     "ja": "ネイティブの Modelica 作業環境。標準ライブラリを眺め、回路図を描き、シミュレーションしてプロットします。"
+    },
+    {
+     "repo": "wolfram-skills",
+     "name": "Wolfram Skills",
+     "platform": "Skills",
+     "en": "Skills that generate evaluatable Wolfram notebooks and portable Modelica sources.",
+     "ja": "評価可能な Wolfram ノートブックと移植可能な Modelica ソースを生成するスキル。"
+    },
+    {
+     "repo": "notebook-source-builder",
+     "name": "Notebook Source Builder",
+     "platform": "Plugin",
+     "en": "Deterministic, unevaluated Wolfram notebook source generation.",
+     "ja": "決定論的で未評価の Wolfram ノートブックのソースを生成します。"
+    },
+    {
+     "repo": "macos-diagram-skills",
+     "name": "Diagram Skills",
+     "platform": "Skills",
+     "en": "Skills that generate Mermaid diagrams for MarkChart and native MindNode mind maps.",
+     "ja": "MarkChart 用の Mermaid 図と、MindNode のマインドマップを生成するスキル。"
+    },
+    {
+     "repo": "chatgpt-skill-plugins",
+     "name": "ChatGPT Skill Plugins",
+     "platform": "Plugins",
+     "en": "Portable skills for Mermaid diagrams, Modelica projects and mind maps.",
+     "ja": "Mermaid 図、Modelica プロジェクト、マインドマップのための持ち運べるスキル。"
+    }
+   ]
+  },
+  {
+   "id": "learning",
+   "en": "Learning and study apps",
+   "ja": "学習アプリ",
+   "note_en": "Apps for learning Japanese, science and music.",
+   "note_ja": "日本語、科学、音楽を学ぶためのアプリ。",
+   "items": [
+    {
+     "repo": "JLPTDrill-macOS",
+     "name": "JLPT Drill",
+     "platform": "macOS",
+     "also": [
+      "jlpt-drill-macos-release"
+     ],
+     "en": "Practice for the Japanese-Language Proficiency Test on the Mac.",
+     "ja": "日本語能力試験の練習を Mac で。"
+    },
+    {
+     "repo": "stem-genius-macos-release",
+     "name": "STEM Genius",
+     "platform": "macOS · iOS",
+     "also": [
+      "stem-genius-macos",
+      "stem-genius-ios-release"
+     ],
+     "en": "A STEM study app for Mac and iPhone.",
+     "ja": "Mac と iPhone のための STEM 学習アプリ。"
+    },
+    {
+     "repo": "SciPrep-macOS",
+     "name": "SciPrep",
+     "platform": "macOS",
+     "en": "Science preparation for macOS.",
+     "ja": "macOS のための理科の学習アプリ。"
+    },
+    {
+     "repo": "NeuroSim",
+     "name": "NeuroSim",
+     "platform": "macOS",
+     "en": "NeuroSim for macOS.",
+     "ja": "macOS 版 NeuroSim。"
+    },
+    {
+     "repo": "Arco",
+     "name": "Arco",
+     "platform": "macOS",
+     "en": "A personal violin practice companion.",
+     "ja": "個人のためのバイオリン練習の相棒。"
+    },
+    {
+     "repo": "algebraic-varieties-introduction",
+     "name": "Algebraic Varieties",
+     "platform": "Web",
+     "page": "/algebraic-varieties-introduction/",
+     "en": "An eight-page visual primer on algebraic varieties, with an interactive curve lab.",
+     "ja": "代数多様体を図で学ぶ 8 ページの入門と、操作できる曲線ラボ。"
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "en": "Other apps",
+   "ja": "その他のアプリ",
+   "note_en": "",
+   "note_ja": "",
+   "items": [
+    {
+     "repo": "dotadraft-macos-release",
+     "name": "DotaDraft",
+     "platform": "macOS",
+     "en": "An independent counter-pick utility for drafts.",
+     "ja": "ドラフトのための、独立したカウンターピック支援ツール。"
+    },
+    {
+     "repo": "demeter-macos-release",
+     "name": "Demeter",
+     "platform": "macOS · iOS",
+     "also": [
+      "demeter-capture-ios-release"
+     ],
+     "en": "Demeter for macOS, with its Demeter Capture companion for iOS.",
+     "ja": "macOS 版 Demeter と、iOS 用の Demeter Capture。"
+    }
+   ]
+  }
+ ]
+}

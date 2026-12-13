@@ -1,0 +1,179 @@
+/* PDF reader: /pdf/?f=/path.pdf and /ja/pdf/?f=... (PDF.js, vendored). */
+.pdfv{--pdfv-bar:52px;display:flex;flex-direction:column;min-height:calc(100dvh - var(--ig-nav-height,72px));background:var(--ig-panel);font-family:var(--ig-sans)}
+html.ig-embedded .pdfv{min-height:100dvh}
+.pdfv-bar{position:sticky;top:var(--ig-nav-height,72px);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px clamp(10px,3vw,28px);background:color-mix(in srgb,var(--ig-paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ig-rule);font-size:13px;line-height:1.3;color:var(--ig-ink)}
+html.ig-embedded .pdfv-bar{top:0}
+.pdfv-title{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pdfv-title strong{font:500 15px/1.25 var(--ig-serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfv-title span{color:var(--ig-muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfv-group{display:flex;align-items:center;gap:2px;border:1px solid var(--ig-rule);border-radius:8px;padding:2px;background:var(--ig-paper)}
+.pdfv button,.pdfv a.pdfv-btn{appearance:none;border:0;background:none;color:var(--ig-ink);font:500 13px/1 var(--ig-sans);min-width:34px;height:32px;padding:0 9px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.pdfv button:hover,.pdfv a.pdfv-btn:hover{background:var(--ig-panel);color:var(--ig-accent)}
+.pdfv button:disabled{opacity:.4;cursor:default}
+.pdfv a.pdfv-primary{background:var(--ig-accent);color:var(--ig-paper);padding:0 14px}
+.pdfv a.pdfv-primary:hover{background:var(--ig-ink);color:var(--ig-paper)}
+.pdfv-page-input{width:3.4em;height:28px;border:1px solid var(--ig-rule);border-radius:5px;background:var(--ig-paper);color:var(--ig-ink);font:500 13px/1 var(--ig-sans);text-align:center;font-variant-numeric:tabular-nums}
+.pdfv-count,.pdfv-zoom{font-variant-numeric:tabular-nums;color:var(--ig-muted);padding:0 4px;min-width:3.2em;text-align:center}
+.pdfv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pdfv-pages{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 10px 60px;overflow-x:auto}
+.pdfv-page{position:relative;flex:none;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 24px rgba(0,0,0,.10);border-radius:2px;overflow:hidden}
+.pdfv-page canvas{display:block;width:100%;height:100%}
+.pdfv-page:not(.is-rendered)::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.04) 50%,transparent 70%) 0 0/200% 100%;animation:pdfv-shimmer 1.4s linear infinite}
+@keyframes pdfv-shimmer{to{background-position:-200% 0}}
+.pdfv-num{position:absolute;right:8px;bottom:6px;z-index:3;font:11px/1 var(--ig-sans);color:#777;background:rgba(255,255,255,.85);padding:3px 6px;border-radius:4px;pointer-events:none}
+.pdfv-status{margin:12vh auto;max-width:34em;text-align:center;color:var(--ig-muted);font-size:15px;line-height:1.6}
+.pdfv-status p{margin:0 0 14px}
+.pdfv-progress{width:220px;height:3px;margin:16px auto 0;background:var(--ig-rule);border-radius:2px;overflow:hidden}
+.pdfv-progress i{display:block;height:100%;width:0;background:var(--ig-accent);transition:width .2s}
+@media (max-width:640px){.pdfv-hide-sm{display:none!important}.pdfv-bar{gap:6px;padding:8px 10px}.pdfv-title{flex-basis:100%;order:-1}.pdfv-group{flex:none}.pdfv-dl-label{display:none}.pdfv a.pdfv-primary{padding:0 12px;margin-left:auto}.pdfv-pages{gap:10px;padding:12px 6px 40px}}
+@media (prefers-reduced-motion:reduce){.pdfv-page:not(.is-rendered)::after{animation:none}}
+.textLayer {
+  color-scheme: only light;
+
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+     -moz-text-size-adjust: none;
+          text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+
+  &.highlighting {
+    touch-action: none;
+  }
+
+  :is(span, br) {
+    color: transparent;
+    position: absolute;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    -webkit-user-select: text;
+       -moz-user-select: text;
+            user-select: text;
+  }
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  > :not(.markedContent),
+  .markedContent span:not(.markedContent) {
+    z-index: 1;
+
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+      scale(var(--min-font-size-inv));
+  }
+
+  .markedContent {
+    display: contents;
+  }
+
+  span[role="img"] {
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+    cursor: default;
+  }
+
+  .highlight {
+    --highlight-bg-color: rgb(180 0 170 / 0.25);
+    --highlight-selected-bg-color: rgb(0 100 0 / 0.25);
+    --highlight-backdrop-filter: none;
+    --highlight-selected-backdrop-filter: none;
+
+    @media screen and (forced-colors: active) {
+      --highlight-bg-color: transparent;
+      --highlight-selected-bg-color: transparent;
+      --highlight-backdrop-filter: var(--hcm-highlight-filter);
+      --highlight-selected-backdrop-filter: var(
+        --hcm-highlight-selected-filter
+      );
+    }
+
+    margin: -1px;
+    padding: 1px;
+    background-color: var(--highlight-bg-color);
+    backdrop-filter: var(--highlight-backdrop-filter);
+    border-radius: 4px;
+
+    &.appended {
+      position: initial;
+    }
+
+    &.begin {
+      border-radius: 4px 0 0 4px;
+    }
+
+    &.end {
+      border-radius: 0 4px 4px 0;
+    }
+
+    &.middle {
+      border-radius: 0;
+    }
+
+    &.selected {
+      background-color: var(--highlight-selected-bg-color);
+      backdrop-filter: var(--highlight-selected-backdrop-filter);
+      scroll-margin-top: 50px;
+    }
+  }
+
+  ::-moz-selection {
+    background: rgba(0 0 255 / 0.25);
+    background: color-mix(in srgb, AccentColor, transparent 50%);
+    color: transparent;
+  }
+
+  ::selection {
+    background: rgba(0 0 255 / 0.25);
+    background: color-mix(in srgb, AccentColor, transparent 50%);
+    color: transparent;
+  }
+
+  &.selectionRendering {
+    ::-moz-selection {
+      background: transparent;
+      color: transparent;
+    }
+    ::selection {
+      background: transparent;
+      color: transparent;
+    }
+  }
+  br::-moz-selection {
+    background: transparent;
+  }
+  br::selection {
+    background: transparent;
+  }
+
+  .endOfContent {
+    display: block;
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: 0;
+    cursor: default;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+  }
+
+  &.selecting .endOfContent {
+    top: 0;
+  }
+}
+

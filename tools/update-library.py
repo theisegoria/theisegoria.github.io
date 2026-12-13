@@ -89,8 +89,8 @@ def main():
  pages=entries()
  for ja,file in [(False,'library.html'),(True,'ja/library.html')]:
   parts=[];slugs=[];total=0
-  categories=['数学百科事典','学習ガイド','操作できる解説','研究と解説','書籍','参考シート','プロジェクト'] if ja else ['Math encyclopedia','Guides','Interactive explainers','Research','Books','Sheets','Projects']
-  english=['math','guides','interactive','research','books','sheets','projects']
+  categories=['数学百科事典','学習ガイド','研究','参考シート','ソフトウェア'] if ja else ['Math encyclopedia','Guides','Research','Sheets','Software']
+  english=['math','guides','research','sheets','software']
   # A page whose category is not listed here would silently vanish from the
   # library. That happened once when site-shell.py gained a category; fail loudly.
   orphans=sorted({shell.category(p['route'],ja)[0] for p in pages if p['ja']==ja}-set(categories))

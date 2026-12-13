@@ -54,23 +54,29 @@ def is_math(route):
     if r.endswith('/ja/'):r=r[:-3]
     return any(r==e['route'] or (e['route'].endswith('/') and r.startswith(e['route'])) for e in MATH_PAGES)
 
+RESEARCH_CFG=json.loads((ROOT/'tools/research.json').read_text()) if (ROOT/'tools/research.json').exists() else {'groups':[]}
+RESEARCH=[r for g in RESEARCH_CFG['groups'] for r in g['routes']]
+def is_research(route):
+    r=urlsplit(route).path
+    if r.startswith('/ja/'):r=r[3:]
+    return any(r==e or (e.endswith('/') and r.startswith(e)) for e in RESEARCH)
+
 def category(route,ja=False):
     r=route.removeprefix('/ja')
-    if r in ['/math-encyclopedia/','/','/index.html','/about.html','/projects.html','/library.html','/404.html']:return None
+    if r in ['/math-encyclopedia/','/','/index.html','/about.html','/projects.html','/library.html','/404.html','/software/','/research/'] or r.startswith('/pdf/'):return None
     if is_math(route):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
     if r.startswith('/math-encyclopedia/'):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
     if r.startswith('/sheets/'):return ('参考シート' if ja else 'Sheets',('/ja' if ja else '')+'/sheets/')
-    if r.startswith(('/medical-textbook/','/game-design-dynamics-of-learning/','/field-guides/')):return ('書籍' if ja else 'Books',('/ja/' if ja else '/'))
-    if r.startswith(('/stem-genius/','/material-lab/')):return ('プロジェクト' if ja else 'Projects',('/ja' if ja else '')+'/projects.html')
-    if is_interactive(route):return ('操作できる解説' if ja else 'Interactive explainers',('/ja/' if ja else '/'))
+    if r.startswith(('/stem-genius/','/material-lab/','/world-model-mcp/')):return ('ソフトウェア' if ja else 'Software',('/ja' if ja else '')+'/software/')
     if r.startswith('/algebraic-varieties-introduction/') or r.startswith('/lebesgue-integration/') or r.startswith('/lebesgue-vs-riemann/') or r.startswith('/gamma-beta/') or (r.startswith('/explore/') and not any(x in r for x in ['automatic-watch','apple-silicon'])):
         return ('学習ガイド' if ja else 'Guides',('/ja' if ja else '')+'/#guides')
-    return ('研究と解説' if ja else 'Research',('/ja/' if ja else '/'))
+    # Research write-ups, interactive explainers of machines, and books all live on the Research hub.
+    return ('研究' if ja else 'Research',('/ja' if ja else '')+'/research/')
 
 def shell(route,title,ja,alternate=None,parent=None):
     home='/ja/' if ja else '/'; cat=category(route,ja)
-    labels=['ホーム','数学百科事典','参考シート','ソフトウェア'] if ja else ['Home','Math encyclopedia','Reference sheets','Software']
-    urls=[home,home+'math-encyclopedia/',home+'sheets/',home+'projects.html']
+    labels=['ホーム','数学百科事典','ソフトウェア','研究','参考シート'] if ja else ['Home','Math encyclopedia','Software','Research','Reference sheets']
+    urls=[home,home+'math-encyclopedia/',home+'software/',home+'research/',home+'sheets/']
     links=[]
     for label,url in zip(labels,urls):
         current='page' if route==url else 'location' if cat and cat[1]==url else None
@@ -104,7 +110,7 @@ def shell(route,title,ja,alternate=None,parent=None):
 
 def local_links(block):
     keep=[]
-    global_routes={'/','/ja/','/index.html','/ja/index.html','/library.html','/ja/library.html','/about.html','/ja/about.html','/projects.html','/ja/projects.html','/sheets/','/ja/sheets/','https://github.com/theisegoria'}
+    global_routes={'/','/ja/','/index.html','/ja/index.html','/library.html','/ja/library.html','/about.html','/ja/about.html','/projects.html','/ja/projects.html','/sheets/','/ja/sheets/','/software/','/ja/software/','/research/','/ja/research/','https://github.com/theisegoria'}
     for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']*)["\'][^>]*>.*?</a>',block,re.S|re.I):
         href=m[1].replace('https://theisegoria.github.io','')
         if plain(m[0]).lower() in ['en','ja','english','日本語']:continue
@@ -169,7 +175,7 @@ def apply(path,route,known):
     # A document opens beside its containing page, keeping the site's navigation available.
     def pdf(m):
         t=m[0]
-        if re.search(r'\btarget=',t):return t
+        if re.search(r'\btarget=|\sdownload[\s>=]|href=["\'](?:/ja)?/pdf/\?',t):return t
         return t[:-1]+' target="_blank" rel="noopener" title="'+('PDF、新しいタブで開く' if ja else 'PDF, opens in a new tab')+'">'
     s=re.sub(r'<a\b[^>]*href=["\'][^"\']*\.pdf(?:[?#][^"\']*)?["\'][^>]*>',pdf,s,flags=re.I)
     s=re.sub(r'(?m)^[ \t]+$', '', s)
