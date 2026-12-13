@@ -255,6 +255,17 @@
     'multivariable-differentiation': ['differential-geometry', 'optimization'],
     'multiple-integrals': ['differential-forms', 'probability-inference'],
     'group-actions': ['combinatorics', 'symmetry-tilings'],
+    // Undergraduate pure math core, batch 2 (December 2026)
+    'factorization-domains': ['galois-theory', 'number-theory'],
+    'field-extensions': ['galois-theory', 'coding-theory'],
+    'canonical-forms': ['ordinary-differential-equations', 'ring-theory'],
+    'bilinear-forms': ['special-relativity', 'lie-groups', 'geometry-of-numbers'],
+    'euclidean-geometry': ['projective-geometry', 'hyperbolic-geometry', 'group-theory'],
+    'fundamental-group': ['algebraic-topology', 'knot-theory', 'riemann-surfaces'],
+    'surfaces': ['algebraic-topology', 'differential-geometry'],
+    'smooth-manifolds': ['differential-forms', 'lie-groups', 'differential-geometry'],
+    'conformal-maps': ['riemann-surfaces', 'hyperbolic-geometry', 'fluid-dynamics'],
+    'harmonic-functions': ['electrostatics', 'stochastic-processes'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -411,6 +422,17 @@
     'multivariable-differentiation': ['vector-calculus', 'linear-algebra', 'mean-value-taylor'],
     'multiple-integrals': ['multivariable-differentiation', 'vector-calculus'],
     'group-actions': ['group-theory'],
+    // Undergraduate pure math core, batch 2 (December 2026)
+    'factorization-domains': ['ring-theory', 'number-theory'],
+    'field-extensions': ['ring-theory', 'factorization-domains'],
+    'canonical-forms': ['linear-algebra', 'linear-operators'],
+    'bilinear-forms': ['linear-algebra'],
+    'euclidean-geometry': ['proofs'],
+    'fundamental-group': ['point-set-topology', 'group-theory'],
+    'surfaces': ['point-set-topology'],
+    'smooth-manifolds': ['point-set-topology', 'multivariable-differentiation'],
+    'conformal-maps': ['complex-analysis'],
+    'harmonic-functions': ['complex-analysis', 'partial-differential-equations'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
