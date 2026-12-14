@@ -276,6 +276,16 @@
     'ordinals-cardinals': ['logic-computability', 'combinatorics'],
     'order-theory': ['logic-computability', 'category-theory', 'combinatorics'],
     'first-order-logic': ['set-theory', 'graph-theory', 'ordinals-cardinals'],
+    // Undergraduate pure math core, batch 4 (December 2026)
+    'ramsey-theory': ['probability-inference', 'order-theory'],
+    'simple-groups': ['galois-theory', 'symmetry-tilings'],
+    'free-groups': ['fundamental-group', 'symmetry-tilings', 'hyperbolic-geometry'],
+    'algebraic-number-theory': ['quadratic-reciprocity', 'geometry-of-numbers', 'modular-forms'],
+    'commutative-algebra': ['algebraic-varieties', 'galois-theory', 'algebraic-number-theory'],
+    'spherical-geometry': ['hyperbolic-geometry', 'differential-geometry', 'astrodynamics'],
+    'riemannian-geometry': ['general-relativity', 'lie-groups'],
+    'distributions': ['partial-differential-equations', 'electrostatics'],
+    'primes-in-progressions': ['quadratic-reciprocity', 'fourier-analysis'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -453,6 +463,16 @@
     'ordinals-cardinals': ['set-theory'],
     'order-theory': ['set-theory'],
     'first-order-logic': ['logic-computability', 'proofs'],
+    // Undergraduate pure math core, batch 4 (December 2026)
+    'ramsey-theory': ['graph-theory', 'combinatorics'],
+    'simple-groups': ['group-actions', 'group-theory'],
+    'free-groups': ['group-theory'],
+    'algebraic-number-theory': ['factorization-domains', 'field-extensions'],
+    'commutative-algebra': ['ring-theory', 'modules'],
+    'spherical-geometry': ['euclidean-geometry'],
+    'riemannian-geometry': ['smooth-manifolds', 'differential-geometry', 'tensor-calculus'],
+    'distributions': ['functional-analysis', 'fourier-analysis'],
+    'primes-in-progressions': ['riemann-zeta', 'number-theory'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
