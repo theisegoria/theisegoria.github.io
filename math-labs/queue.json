@@ -1790,6 +1790,99 @@
    "status": "done",
    "note": "undergraduate pure-math core (queued 2026-12-11)",
    "done": "2026-12-14"
+  },
+  {
+   "slug": "dimensional-analysis",
+   "title": [
+    "Dimensional analysis: scaling and the Buckingham pi theorem",
+    "次元解析：スケーリングとバッキンガムのπ定理"
+   ],
+   "group": "applications",
+   "prereq": [
+    "calculus",
+    "linear-algebra"
+   ],
+   "cross": [
+    "fluid-dynamics",
+    "classical-mechanics"
+   ],
+   "labs": [
+    "Pendulum period from units alone: build the dimensionless groups and check against the exact period",
+    "Buckingham pi as a null space: the dimension matrix, its kernel and the groups it gives",
+    "Scale models: Reynolds and Froude matching for a ship hull, and why you cannot match both"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "green-functions",
+   "title": [
+    "Green's functions: solving with a point source",
+    "グリーン関数：点源から解く"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "distributions",
+    "ordinary-differential-equations",
+    "partial-differential-equations"
+   ],
+   "cross": [
+    "fourier-analysis",
+    "electrostatics"
+   ],
+   "labs": [
+    "Driven string: the Green's function of -u'' on an interval, and a load as a superposition of kinks",
+    "Damped oscillator: causal Green's function and the response to any forcing as a convolution",
+    "Heat kernel and Poisson kernel: point sources in 2D, with the method of images"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "sturm-liouville",
+   "title": [
+    "Sturm–Liouville problems: eigenfunctions and orthogonal polynomials",
+    "スツルム＝リウヴィル問題：固有関数と直交多項式"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "linear-operators",
+    "ordinary-differential-equations"
+   ],
+   "cross": [
+    "special-functions",
+    "quantum-mechanics-ii"
+   ],
+   "labs": [
+    "Shooting for eigenvalues: the n-th eigenfunction has n zeros (Sturm oscillation)",
+    "Legendre, Hermite and Laguerre polynomials from Gram–Schmidt with their weights",
+    "Eigenfunction expansion of a plucked string, with the coefficients and convergence"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "asymptotic-methods",
+   "title": [
+    "Asymptotic methods: steepest descent and stationary phase",
+    "漸近解析：最急降下法と停留位相法"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "complex-analysis",
+    "sequences-series"
+   ],
+   "cross": [
+    "special-functions",
+    "gamma-beta"
+   ],
+   "labs": [
+    "Laplace's method: Stirling's formula against n! with the relative error",
+    "Steepest descent paths through a saddle in the complex plane for the Airy integral",
+    "Divergent but useful: optimal truncation of an asymptotic series"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
   }
  ],
  "physics": [
@@ -2351,6 +2444,979 @@
     "Exchange symmetry: two-particle wavefunctions symmetric/antisymmetric, Pauli hole and bunching"
    ],
    "status": "queued"
+  },
+  {
+   "slug": "measurement-uncertainty",
+   "title": [
+    "Measurement and uncertainty: errors, fits and chi-squared",
+    "測定と不確かさ：誤差・フィット・カイ二乗"
+   ],
+   "group": "physics",
+   "prereq": [
+    "statistics-inference",
+    "probability-inference"
+   ],
+   "cross": [
+    "numerical-analysis"
+   ],
+   "labs": [
+    "Error propagation by formula and by Monte Carlo for a pendulum measurement of g",
+    "Least-squares line fit with error bars, residuals and the covariance ellipse of slope and intercept",
+    "Chi-squared per degree of freedom: overfitting, underfitting and a p-value"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "circuits",
+   "title": [
+    "Circuits: DC, AC and the RLC resonator",
+    "回路：直流・交流・RLC共振"
+   ],
+   "group": "physics",
+   "prereq": [
+    "electromagnetism",
+    "ordinary-differential-equations"
+   ],
+   "cross": [
+    "crossovers-filters",
+    "switching-converters"
+   ],
+   "labs": [
+    "Kirchhoff's laws on a resistor network solved as a linear system, with node voltages",
+    "RC and RL transients: charging curves and the time constant",
+    "RLC resonance: phasors, impedance, Q factor and the resonance curve"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "non-inertial-frames",
+   "title": [
+    "Rotating frames: Coriolis, centrifugal and the Foucault pendulum",
+    "回転座標系：コリオリ力・遠心力・フーコーの振り子"
+   ],
+   "group": "physics",
+   "prereq": [
+    "classical-mechanics",
+    "vector-calculus"
+   ],
+   "cross": [
+    "geophysical-fluids",
+    "rigid-body-dynamics"
+   ],
+   "labs": [
+    "A ball thrown on a merry-go-round seen from the ground and from the rotating frame",
+    "Foucault pendulum: precession rate against latitude",
+    "Tides from the differential pull of the Moon: the tidal bulge and its two highs a day"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "canonical-transformations",
+   "title": [
+    "Canonical transformations: Hamilton–Jacobi and action-angle variables",
+    "正準変換：ハミルトン＝ヤコビとアクション角変数"
+   ],
+   "group": "physics",
+   "prereq": [
+    "hamiltonian-mechanics",
+    "lagrangian-mechanics"
+   ],
+   "cross": [
+    "differential-forms",
+    "quantum-mechanics"
+   ],
+   "labs": [
+    "Action-angle variables for the oscillator: phase-space orbits become circles of fixed action",
+    "Adiabatic invariance: a pendulum whose length changes slowly keeps its action",
+    "Hamilton–Jacobi wavefronts: rays as normals to surfaces of constant action"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "nonlinear-oscillators-chaos",
+   "title": [
+    "Nonlinear oscillators and chaos: Duffing, the driven pendulum and KAM",
+    "非線形振動とカオス：ダフィング、強制振り子、KAM"
+   ],
+   "group": "physics",
+   "prereq": [
+    "hamiltonian-mechanics",
+    "dynamical-systems"
+   ],
+   "cross": [
+    "vibration-resonance",
+    "ergodic-theory"
+   ],
+   "labs": [
+    "Duffing oscillator: bent resonance curve, hysteresis and jumps",
+    "Driven damped pendulum: Poincaré section and the period-doubling route to chaos",
+    "Standard map: KAM tori breaking up as the kick strength grows"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "classical-field-theory",
+   "title": [
+    "Classical field theory: Lagrangian densities and Noether currents",
+    "古典場の理論：ラグランジアン密度とネーター流"
+   ],
+   "group": "physics",
+   "prereq": [
+    "lagrangian-mechanics",
+    "linear-waves",
+    "calculus-of-variations"
+   ],
+   "cross": [
+    "special-relativity",
+    "lie-groups"
+   ],
+   "labs": [
+    "From beads on springs to a string: the continuum limit of the Lagrangian",
+    "Noether's theorem for fields: energy and momentum density on a travelling wave",
+    "Klein–Gordon field: dispersion, group velocity and a mass gap"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "fields-in-matter",
+   "title": [
+    "Fields in matter: dielectrics, magnets and boundary conditions",
+    "物質中の場：誘電体・磁性体・境界条件"
+   ],
+   "group": "physics",
+   "prereq": [
+    "electrostatics",
+    "electromagnetism"
+   ],
+   "cross": [
+    "magnetism-ising",
+    "semiconductor-physics"
+   ],
+   "labs": [
+    "Dielectric slab in a capacitor: bound charge, D and E across the interface",
+    "Field lines bending at a boundary between two dielectrics, with the refraction law for E",
+    "Magnetization and the B-H loop of a ferromagnet, with remanence and coercivity"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "em-waves-in-media",
+   "title": [
+    "Electromagnetic waves in matter: Fresnel, dispersion and skin depth",
+    "物質中の電磁波：フレネル・分散・表皮深さ"
+   ],
+   "group": "physics",
+   "prereq": [
+    "electromagnetism",
+    "fields-in-matter"
+   ],
+   "cross": [
+    "optics",
+    "plasma-physics"
+   ],
+   "labs": [
+    "Fresnel equations: reflectance of s and p light against angle, Brewster's angle and total internal reflection",
+    "Lorentz oscillator model: refractive index and absorption near a resonance",
+    "Skin depth in a metal and the plasma frequency: why metals reflect and turn transparent in the UV"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "waveguides-transmission-lines",
+   "title": [
+    "Waveguides and transmission lines: guided waves and resonant cavities",
+    "導波管と伝送線路：導かれる波と共振空洞"
+   ],
+   "group": "physics",
+   "prereq": [
+    "em-waves-in-media",
+    "circuits"
+   ],
+   "cross": [
+    "radiation-antennas",
+    "microwave-ovens"
+   ],
+   "labs": [
+    "Transmission line: a pulse reflecting from a mismatched load, with the reflection coefficient",
+    "Rectangular waveguide: TE modes, cutoff frequency and group velocity",
+    "Cavity resonator: standing modes in a box and their frequencies"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "relativistic-electrodynamics",
+   "title": [
+    "Relativistic electrodynamics: the field tensor and moving charges",
+    "相対論的電磁気学：場のテンソルと運動する電荷"
+   ],
+   "group": "physics",
+   "prereq": [
+    "special-relativity",
+    "radiation-antennas",
+    "tensor-calculus"
+   ],
+   "cross": [
+    "electromagnetism",
+    "general-relativity"
+   ],
+   "labs": [
+    "E and B mixing under a boost: the field of a wire seen from a moving frame",
+    "Field of a fast charge: Lorentz-contracted field lines and the pancake",
+    "Liénard–Wiechert fields and synchrotron radiation beaming"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "interference-diffraction",
+   "title": [
+    "Interference and diffraction: gratings, Fraunhofer and Fresnel",
+    "干渉と回折：回折格子、フラウンホーファー、フレネル"
+   ],
+   "group": "physics",
+   "prereq": [
+    "linear-waves",
+    "fourier-analysis",
+    "optics"
+   ],
+   "cross": [
+    "acoustics",
+    "crystal-diffraction"
+   ],
+   "labs": [
+    "N-slit grating: principal maxima sharpen as N grows, with resolving power",
+    "Fraunhofer pattern as a Fourier transform of an aperture: slit, circle and Airy disk",
+    "Fresnel zones and the near field: the Poisson spot"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "fourier-optics",
+   "title": [
+    "Fourier optics: lenses, resolution and holography",
+    "フーリエ光学：レンズ・解像・ホログラフィー"
+   ],
+   "group": "physics",
+   "prereq": [
+    "interference-diffraction",
+    "fourier-analysis"
+   ],
+   "cross": [
+    "camera-lenses",
+    "microprocessors"
+   ],
+   "labs": [
+    "A lens as a Fourier transformer: object, back focal plane and image",
+    "Spatial filtering: blocking frequencies in the Fourier plane, Abbe's experiment",
+    "A hologram recorded and replayed from an interference pattern"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "polarization-coherence",
+   "title": [
+    "Polarization and coherence: Jones calculus and interferometers",
+    "偏光とコヒーレンス：ジョーンズ計算と干渉計"
+   ],
+   "group": "physics",
+   "prereq": [
+    "em-waves-in-media",
+    "linear-algebra"
+   ],
+   "cross": [
+    "optics",
+    "quantum-information"
+   ],
+   "labs": [
+    "Jones calculus: wave plates and polarizers acting on the polarization ellipse",
+    "Birefringence: a calcite crystal splitting a beam",
+    "Michelson interferometer: fringe visibility against path difference and coherence length"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "kinetic-theory",
+   "title": [
+    "Kinetic theory: molecular speeds, mean free paths and transport",
+    "気体分子運動論：分子の速さ・平均自由行程・輸送"
+   ],
+   "group": "physics",
+   "prereq": [
+    "statistical-mechanics",
+    "probability-inference"
+   ],
+   "cross": [
+    "viscous-flow",
+    "heat-transfer"
+   ],
+   "labs": [
+    "Maxwell–Boltzmann speeds: a simulated gas relaxing to the distribution",
+    "Mean free path and collision rate against pressure",
+    "Viscosity and thermal conductivity from momentum and energy carried between layers"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "fluctuations-brownian-motion",
+   "title": [
+    "Fluctuations and Brownian motion: Langevin and fluctuation–dissipation",
+    "揺らぎとブラウン運動：ランジュバン方程式と揺動散逸定理"
+   ],
+   "group": "physics",
+   "prereq": [
+    "stochastic-processes",
+    "statistical-mechanics"
+   ],
+   "cross": [
+    "markov-chains",
+    "neuron-biophysics"
+   ],
+   "labs": [
+    "Langevin particle: mean squared displacement and the Einstein relation",
+    "Optical trap: position histogram gives the stiffness from equipartition",
+    "Johnson noise in a resistor: noise power against temperature and bandwidth"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "critical-phenomena",
+   "title": [
+    "Critical phenomena: Landau theory, universality and renormalization",
+    "臨界現象：ランダウ理論・普遍性・くりこみ"
+   ],
+   "group": "physics",
+   "prereq": [
+    "magnetism-ising",
+    "phase-transitions"
+   ],
+   "cross": [
+    "fractal-geometry",
+    "quantum-many-body"
+   ],
+   "labs": [
+    "Landau free energy: the minimum splitting as temperature crosses T_c",
+    "Critical exponents read from a simulated Ising model near T_c",
+    "Block-spin renormalization: coarse-graining a configuration and the flow to fixed points"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "hydrogen-atom",
+   "title": [
+    "The hydrogen atom: the Schrödinger equation in three dimensions",
+    "水素原子：三次元のシュレーディンガー方程式"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-mechanics-ii",
+    "angular-momentum-spin",
+    "special-functions"
+   ],
+   "cross": [
+    "atomic-physics",
+    "sturm-liouville"
+   ],
+   "labs": [
+    "Radial equation: effective potential and radial wavefunctions for each n and l",
+    "Accidental degeneracy: energy levels depend on n only, and how a perturbation lifts it",
+    "Probability clouds in 3D with nodes counted radially and angularly"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "variational-wkb",
+   "title": [
+    "Approximation methods: the variational principle and WKB",
+    "近似法：変分原理とWKB"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-mechanics-ii",
+    "asymptotic-methods"
+   ],
+   "cross": [
+    "calculus-of-variations",
+    "nuclear-physics"
+   ],
+   "labs": [
+    "Variational ground state of the anharmonic oscillator with a Gaussian trial function",
+    "WKB quantization: Bohr–Sommerfeld levels against exact levels in a well",
+    "Tunnelling rate from WKB and Gamow's alpha decay estimate"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "time-dependent-perturbation",
+   "title": [
+    "Time-dependent perturbations: Rabi oscillations and Fermi's golden rule",
+    "時間依存摂動：ラビ振動とフェルミの黄金律"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-mechanics-ii",
+    "quantum-mechanics"
+   ],
+   "cross": [
+    "laser-physics",
+    "atomic-physics"
+   ],
+   "labs": [
+    "Rabi oscillations of a two-level system, with detuning",
+    "Transition probability against time: from oscillation to a constant rate (the golden rule)",
+    "Selection rules: which hydrogen transitions are allowed for dipole radiation"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "molecular-physics",
+   "title": [
+    "Molecular physics: bonding, rotation and vibration",
+    "分子物理：結合・回転・振動"
+   ],
+   "group": "physics",
+   "prereq": [
+    "atomic-physics",
+    "quantum-mechanics-ii"
+   ],
+   "cross": [
+    "statistical-mechanics",
+    "solid-state-physics"
+   ],
+   "labs": [
+    "H2+ bonding and antibonding orbitals from two atomic orbitals",
+    "Morse potential: vibrational levels and anharmonicity",
+    "Rotational-vibrational spectrum of a diatomic molecule: P and R branches"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "density-matrix-decoherence",
+   "title": [
+    "Density matrices and decoherence: open quantum systems",
+    "密度行列とデコヒーレンス：開放量子系"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-information",
+    "statistical-mechanics"
+   ],
+   "cross": [
+    "quantum-mechanics",
+    "stochastic-processes"
+   ],
+   "labs": [
+    "Bloch ball: pure states on the surface, mixed states inside",
+    "Dephasing and relaxation: T1 and T2 shrinking the Bloch vector",
+    "A qubit entangling with its environment: off-diagonal terms decay"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "dirac-equation",
+   "title": [
+    "Relativistic quantum mechanics: the Klein–Gordon and Dirac equations",
+    "相対論的量子力学：クライン＝ゴルドン方程式とディラック方程式"
+   ],
+   "group": "physics",
+   "prereq": [
+    "special-relativity",
+    "angular-momentum-spin",
+    "representation-theory"
+   ],
+   "cross": [
+    "particle-physics",
+    "lie-groups"
+   ],
+   "labs": [
+    "Energy-momentum hyperbola: positive and negative energy branches",
+    "Dirac matrices: check the Clifford algebra and spin one half",
+    "Fine structure of hydrogen from the Dirac energy levels"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "second-quantization",
+   "title": [
+    "Second quantization: Fock space and the quantized field",
+    "第二量子化：フォック空間と量子化された場"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-many-body",
+    "classical-field-theory"
+   ],
+   "cross": [
+    "laser-physics",
+    "quantum-information"
+   ],
+   "labs": [
+    "Creation and annihilation operators on occupation-number states",
+    "Photon number states, coherent states and their statistics",
+    "Casimir effect: allowed modes between two plates and the pressure"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "path-integrals",
+   "title": [
+    "Path integrals: Feynman's sum over histories",
+    "経路積分：ファインマンの経路和"
+   ],
+   "group": "physics",
+   "prereq": [
+    "hamiltonian-mechanics",
+    "quantum-mechanics-ii"
+   ],
+   "cross": [
+    "calculus-of-variations",
+    "stochastic-processes"
+   ],
+   "labs": [
+    "Sum over paths for a free particle: phases cancel away from the classical path",
+    "Discretized path integral for the oscillator against the exact propagator",
+    "The classical limit as Planck's constant shrinks"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "crystal-diffraction",
+   "title": [
+    "Crystal structure and diffraction: lattices, Bragg and Laue",
+    "結晶構造と回折：格子・ブラッグ・ラウエ"
+   ],
+   "group": "physics",
+   "prereq": [
+    "group-theory",
+    "symmetry-tilings",
+    "fourier-analysis"
+   ],
+   "cross": [
+    "solid-state-physics",
+    "interference-diffraction"
+   ],
+   "labs": [
+    "Bravais lattices in 3D with unit cells and symmetry",
+    "Ewald sphere: which reflections light up for a given wavelength",
+    "Structure factor: systematic absences in body-centered and face-centered cubic"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "phonons-heat-capacity",
+   "title": [
+    "Phonons and heat capacity: Einstein and Debye",
+    "フォノンと比熱：アインシュタインとデバイ"
+   ],
+   "group": "physics",
+   "prereq": [
+    "solid-state-physics",
+    "quantum-many-body"
+   ],
+   "cross": [
+    "statistical-mechanics",
+    "heat-transfer"
+   ],
+   "labs": [
+    "Phonon dispersion of a diatomic chain: acoustic and optical branches",
+    "Einstein and Debye heat capacity against temperature, with the T cubed law",
+    "Phonon gas and photon gas compared: Planck's law and the Stefan–Boltzmann law"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "electrons-in-metals",
+   "title": [
+    "Electrons in metals: Drude, Sommerfeld and the Fermi surface",
+    "金属中の電子：ドルーデ、ゾンマーフェルト、フェルミ面"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-many-body",
+    "solid-state-physics"
+   ],
+   "cross": [
+    "semiconductor-physics",
+    "superconductivity"
+   ],
+   "labs": [
+    "Drude model: drift velocity, conductivity and the Hall effect",
+    "Fermi sphere filling up with electrons and the Fermi energy of real metals",
+    "Electronic heat capacity: why it is linear in T and small"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "soft-matter",
+   "title": [
+    "Soft condensed matter: polymers, colloids and liquid crystals",
+    "ソフトマター：高分子・コロイド・液晶"
+   ],
+   "group": "physics",
+   "prereq": [
+    "statistical-mechanics",
+    "fluctuations-brownian-motion"
+   ],
+   "cross": [
+    "phase-transitions",
+    "viscous-flow"
+   ],
+   "labs": [
+    "Polymer as a random walk: end-to-end distance and entropic elasticity of rubber",
+    "Colloids: DLVO potential and when particles stick",
+    "Liquid crystal order parameter and the nematic-isotropic transition"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "topological-matter",
+   "title": [
+    "Topological matter: Berry phase and the quantum Hall effect",
+    "トポロジカル物質：ベリー位相と量子ホール効果"
+   ],
+   "group": "physics",
+   "prereq": [
+    "solid-state-physics",
+    "fibre-bundles"
+   ],
+   "cross": [
+    "differential-geometry",
+    "quantum-mechanics"
+   ],
+   "labs": [
+    "Berry phase of a spin following a slowly rotating field",
+    "Landau levels and Hall plateaus against magnetic field",
+    "SSH chain: winding number and edge states"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "relativistic-kinematics",
+   "title": [
+    "Relativistic kinematics: four-momentum, collisions and decays",
+    "相対論的運動学：4元運動量・衝突・崩壊"
+   ],
+   "group": "physics",
+   "prereq": [
+    "special-relativity"
+   ],
+   "cross": [
+    "particle-physics",
+    "scattering-theory"
+   ],
+   "labs": [
+    "Two-body decay in the rest frame and the lab frame",
+    "Threshold energy for making new particles, fixed target against colliding beams",
+    "Invariant mass: reconstructing a resonance peak from decay products"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "particles-in-matter",
+   "title": [
+    "Particles in matter: energy loss and detectors",
+    "物質中の粒子：エネルギー損失と検出器"
+   ],
+   "group": "physics",
+   "prereq": [
+    "scattering-theory",
+    "relativistic-kinematics"
+   ],
+   "cross": [
+    "nuclear-physics",
+    "particle-physics"
+   ],
+   "labs": [
+    "Bethe–Bloch curve and the Bragg peak used in proton therapy",
+    "Electromagnetic shower: radiation length and the depth of maximum",
+    "Cherenkov angle against speed, and telling particles apart"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "quark-model",
+   "title": [
+    "The quark model: isospin, SU(3) and the eightfold way",
+    "クォーク模型：アイソスピン、SU(3)、八道説"
+   ],
+   "group": "physics",
+   "prereq": [
+    "particle-physics",
+    "lie-groups",
+    "representation-theory"
+   ],
+   "cross": [
+    "root-systems",
+    "group-theory"
+   ],
+   "labs": [
+    "Weight diagrams of the meson octet and baryon decuplet",
+    "Combining quark triplets: 3 ⊗ 3 ⊗ 3 decomposed into multiplets",
+    "C, P and CP acting on particle states and what weak decays break"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "neutrino-oscillations",
+   "title": [
+    "Neutrino oscillations: mixing and mass",
+    "ニュートリノ振動：混合と質量"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-mechanics",
+    "particle-physics"
+   ],
+   "cross": [
+    "linear-algebra",
+    "stellar-astrophysics"
+   ],
+   "labs": [
+    "Two-flavor oscillation probability against distance over energy",
+    "Three-flavor mixing matrix and the oscillation pattern of reactor and accelerator experiments",
+    "Matter effect in the Sun (MSW resonance)"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "feynman-diagrams",
+   "title": [
+    "Feynman diagrams: QED cross sections at tree level",
+    "ファインマン図：ツリーレベルのQED断面積"
+   ],
+   "group": "physics",
+   "prereq": [
+    "dirac-equation",
+    "second-quantization"
+   ],
+   "cross": [
+    "particle-physics",
+    "scattering-theory"
+   ],
+   "labs": [
+    "e+e- to mu+mu-: angular distribution and total cross section against energy",
+    "Rutherford and Mott scattering from one-photon exchange",
+    "Running of the fine-structure constant with energy scale"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "black-holes",
+   "title": [
+    "Black holes: Schwarzschild orbits, horizons and Hawking radiation",
+    "ブラックホール：シュワルツシルト軌道・地平線・ホーキング放射"
+   ],
+   "group": "physics",
+   "prereq": [
+    "general-relativity",
+    "riemannian-geometry"
+   ],
+   "cross": [
+    "astrodynamics",
+    "gravitational-waves"
+   ],
+   "labs": [
+    "Effective potential in Schwarzschild: precessing orbits and the innermost stable orbit",
+    "Photon sphere and the black hole shadow",
+    "Hawking temperature and evaporation time against mass"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "compact-objects",
+   "title": [
+    "Compact objects: white dwarfs, neutron stars and the Chandrasekhar limit",
+    "コンパクト天体：白色矮星・中性子星・チャンドラセカール限界"
+   ],
+   "group": "physics",
+   "prereq": [
+    "quantum-many-body",
+    "stellar-astrophysics"
+   ],
+   "cross": [
+    "nuclear-physics",
+    "general-relativity"
+   ],
+   "labs": [
+    "Degeneracy pressure against gravity: mass-radius relation of white dwarfs",
+    "Relativistic electrons and the Chandrasekhar mass",
+    "Neutron star structure and the maximum mass"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "galaxies-dark-matter",
+   "title": [
+    "Galaxies and dark matter: rotation curves and lensing",
+    "銀河と暗黒物質：回転曲線と重力レンズ"
+   ],
+   "group": "physics",
+   "prereq": [
+    "classical-mechanics",
+    "general-relativity"
+   ],
+   "cross": [
+    "cosmology",
+    "astrodynamics"
+   ],
+   "labs": [
+    "Rotation curve from visible mass against observed flat curves, and the dark halo",
+    "Virial theorem for a galaxy cluster",
+    "Gravitational lensing: Einstein rings and multiple images"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "early-universe",
+   "title": [
+    "The early universe: nucleosynthesis, recombination and the CMB",
+    "初期宇宙：元素合成・再結合・宇宙マイクロ波背景放射"
+   ],
+   "group": "physics",
+   "prereq": [
+    "cosmology",
+    "statistical-mechanics",
+    "nuclear-physics"
+   ],
+   "cross": [
+    "particle-physics",
+    "quantum-many-body"
+   ],
+   "labs": [
+    "Big Bang nucleosynthesis: helium fraction from the neutron-proton freeze-out",
+    "Saha equation and recombination: when the universe turned transparent",
+    "CMB blackbody spectrum and the acoustic peaks"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "astrophysical-fluids",
+   "title": [
+    "Astrophysical fluids: Jeans instability, accretion disks and shocks",
+    "天体流体：ジーンズ不安定・降着円盤・衝撃波"
+   ],
+   "group": "physics",
+   "prereq": [
+    "fluid-dynamics",
+    "nonlinear-waves"
+   ],
+   "cross": [
+    "stellar-astrophysics",
+    "plasma-physics"
+   ],
+   "labs": [
+    "Jeans instability: which clouds collapse",
+    "Accretion disk: Keplerian rotation, temperature profile and spectrum",
+    "Supernova blast wave: Sedov–Taylor expansion"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "monte-carlo-methods",
+   "title": [
+    "Monte Carlo methods: Metropolis sampling and importance sampling",
+    "モンテカルロ法：メトロポリス法と重点サンプリング"
+   ],
+   "group": "physics",
+   "prereq": [
+    "markov-chains",
+    "magnetism-ising"
+   ],
+   "cross": [
+    "statistical-mechanics",
+    "numerical-analysis"
+   ],
+   "labs": [
+    "Estimating pi and integrals: error falling as one over root N",
+    "Metropolis on the Ising model: equilibration, autocorrelation and critical slowing",
+    "Importance sampling: variance with and without a good proposal"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "molecular-dynamics",
+   "title": [
+    "Molecular dynamics and N-body simulation",
+    "分子動力学とN体シミュレーション"
+   ],
+   "group": "physics",
+   "prereq": [
+    "numerical-analysis",
+    "hamiltonian-mechanics"
+   ],
+   "cross": [
+    "kinetic-theory",
+    "statistical-mechanics"
+   ],
+   "labs": [
+    "Lennard-Jones gas: velocity Verlet, energy conservation and the pair correlation function",
+    "Gravitational N-body: a cluster relaxing, with softening and timestep",
+    "Spectral solver for the wave or heat equation against finite differences"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "landmark-experiments",
+   "title": [
+    "Landmark experiments: the junior lab",
+    "歴史的実験：物理学実験室"
+   ],
+   "group": "physics",
+   "prereq": [
+    "measurement-uncertainty",
+    "atomic-physics",
+    "nuclear-physics"
+   ],
+   "cross": [
+    "quantum-mechanics",
+    "scattering-theory"
+   ],
+   "labs": [
+    "Photoelectric effect: stopping voltage against frequency gives Planck's constant",
+    "Franck–Hertz: current dips and the 4.9 eV excitation of mercury",
+    "Compton scattering and Rutherford scattering: angle against energy and count rate"
+   ],
+   "status": "queued",
+   "note": "undergraduate physics curriculum (queued 2026-12-20)"
   }
  ],
  "engineering": [
