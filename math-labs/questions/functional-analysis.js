@@ -338,4 +338,183 @@
       };
     },
   ];
+  /* ---------- 4. Arzela-Ascoli ---------- */
+  Q['fa-ascoli'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const Lb = r.pick([1.5, 2, 2.5, 3, 4, 5, 6, 8]), e = r.pick([0.1, 0.2, 0.3, 0.05, 0.4]);
+        return {
+          q: [`Every function in a family on $[0,1]$ has $|f(x)-f(y)|\\le ${n(Lb)}|x-y|$. Using only this bound, what $\\delta$ guarantees $|f(x)-f(y)|<${n(e)}$ for every member whenever $|x-y|<\\delta$?`, `$[0,1]$ 上の関数族のどの元も $|f(x)-f(y)|\\le ${n(Lb)}|x-y|$ を満たします。この評価だけを使うと、$|x-y|<\\delta$ ならすべての元で $|f(x)-f(y)|<${n(e)}$ となることを保証する $\\delta$ はいくつですか。`],
+          a: { type: 'num', v: e / Lb },
+          hint: ['A common Lipschitz constant gives one $\\delta$ for the whole family.', '共通のリプシッツ定数があれば、族全体に1つの $\\delta$ が使えます。'],
+          sol: [[`$|f(x)-f(y)|\\le ${n(Lb)}\\delta$, so take $\\delta=${n(e)}/${n(Lb)}=${n(e / Lb, 4)}$.`, `$|f(x)-f(y)|\\le ${n(Lb)}\\delta$ なので、$\\delta=${n(e)}/${n(Lb)}=${n(e / Lb, 4)}$ とします。`], ['The same $\\delta$ works for every member, which is exactly equicontinuity.', '同じ $\\delta$ がすべての元に通用し、これがまさに同程度連続性です。']],
+          set: { fam: 0, L: Lb },
+        };
+      }
+      const d = r.pick([0.1, 0.2, 0.05, 0.25, 0.3]), k = r.int(2, 4), w = 1 - (1 - d) ** k;
+      return {
+        q: [`Find the modulus of continuity $\\omega(\\delta)=\\sup_{|x-y|\\le\\delta}|f(x)-f(y)|$ of $f(x)=x^{${k}}$ on $[0,1]$ at $\\delta=${n(d)}$.`, `$[0,1]$ 上の $f(x)=x^{${k}}$ の連続度 $\\omega(\\delta)=\\sup_{|x-y|\\le\\delta}|f(x)-f(y)|$ を $\\delta=${n(d)}$ で求めてください。`],
+        a: { type: 'num', v: w },
+        hint: ['$f$ is increasing and steepest at $x=1$.', '$f$ は増加関数で、$x=1$ で最も急です。'],
+        sol: [[`The largest change over an interval of length $\\delta$ is on $[1-\\delta,1]$.`, `長さ $\\delta$ の区間での最大の変化は $[1-\\delta,1]$ で起こります。`], [`$\\omega(${n(d)})=1-(1-${n(d)})^{${k}}=${n(w, 4)}$, which tends to 0 as $\\delta\\to0$: one continuous function on a compact interval is uniformly continuous.`, `$\\omega(${n(d)})=1-(1-${n(d)})^{${k}}=${n(w, 4)}$ で、$\\delta\\to0$ で0に近づきます。コンパクト区間上の連続関数1つは一様連続です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(1, 4), b = a * r.pick([2, 3, 4]) + r.int(0, 1), t = a / b, m = t ** (a / (b - a)) * (1 - t);
+        return {
+          q: [`Compute $\\|x^{${a}}-x^{${b}}\\|_\\infty$ on $[0,1]$, the uniform distance between $x^{${a}}$ and $x^{${b}}$.`, `$[0,1]$ 上の $\\|x^{${a}}-x^{${b}}\\|_\\infty$、つまり $x^{${a}}$ と $x^{${b}}$ の一様距離を求めてください。`],
+          a: { type: 'num', v: m },
+          hint: ['Differentiate $x^a-x^b$ and set the derivative to zero.', '$x^a-x^b$ を微分して0とおきます。'],
+          sol: [[`$\\frac{d}{dx}(x^{${a}}-x^{${b}})=0$ gives $x^{${b - a}}=${frac(a, b)}$.`, `$\\frac{d}{dx}(x^{${a}}-x^{${b}})=0$ から $x^{${b - a}}=${frac(a, b)}$ です。`], [`There the difference is $x^{${a}}(1-x^{${b - a}})=(${frac(a, b)})^{${frac(a, b - a)}}\\cdot${frac(b - a, b)}=${n(m, 4)}$.`, `そこでの差は $x^{${a}}(1-x^{${b - a}})=(${frac(a, b)})^{${frac(a, b - a)}}\\cdot${frac(b - a, b)}=${n(m, 4)}$ です。`], ['For $b=2a$ it is always $\\tfrac14$: the powers never get uniformly close, though they converge pointwise.', '$b=2a$ ならいつも $\\tfrac14$ です。べき関数は各点収束しても、一様には決して近づきません。']],
+        };
+      }
+      const N = r.pick([10, 20, 50, 100, 400]), d = r.pick([0.01, 0.02, 0.05]), w = 1 - (1 - d) ** N;
+      return {
+        q: [`The family $\\{x^n:1\\le n\\le ${N}\\}$ on $[0,1]$. Find its modulus of continuity $\\omega(\\delta)$ at $\\delta=${n(d)}$, to three decimals.`, `$[0,1]$ 上の関数族 $\\{x^n:1\\le n\\le ${N}\\}$ の連続度 $\\omega(\\delta)$ を $\\delta=${n(d)}$ で、小数第3位まで求めてください。`],
+        a: { type: 'num', v: w, tol: 6e-4 },
+        hint: ['The steepest member is the highest power, at $x=1$.', '最も急な元は最高次のべきで、$x=1$ で最も急です。'],
+        sol: [[`For each $n$ the largest change over length $\\delta$ is $1-(1-\\delta)^n$, increasing in $n$.`, `各 $n$ で長さ $\\delta$ にわたる最大の変化は $1-(1-\\delta)^n$ で、$n$ について増加します。`], [`$\\omega(${n(d)})=1-(1-${n(d)})^{${N}}=${n(w, 4)}$.`, `$\\omega(${n(d)})=1-(1-${n(d)})^{${N}}=${n(w, 4)}$ です。`], ['As $N\\to\\infty$ this tends to 1 for every fixed $\\delta$: the infinite family is not equicontinuous.', '$N\\to\\infty$ では、どの $\\delta$ を固定してもこれは1に近づきます。無限の族は同程度連続ではありません。']],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) return {
+        q: ['Which sequence in $C[0,1]$ has a subsequence that converges uniformly?', '$C[0,1]$ の次の列のうち、一様収束する部分列をもつのはどれですか。'],
+        a: { type: 'choice', opts: [['$\\sin(nx)/\\sqrt n$', '$\\sin(nx)/\\sqrt n$'], ['$x^n$', '$x^n$'], ['$\\sin(nx)$', '$\\sin(nx)$'], ['$nx\\,e^{-nx}$', '$nx\\,e^{-nx}$']], v: 0 },
+        hint: ['Check boundedness and equicontinuity; for the others, compare the pointwise limit with the sup norm.', '有界性と同程度連続性を確かめ、ほかの列では各点極限と上限ノルムを比べてください。'],
+        sol: [['$|\\sin(nx)/\\sqrt n|\\le1/\\sqrt n\\to0$ uniformly, so the whole sequence converges uniformly to 0.', '$|\\sin(nx)/\\sqrt n|\\le1/\\sqrt n\\to0$ なので、列全体が0に一様収束します。'], ['$x^n$ has a discontinuous pointwise limit; $\\sin(nx)$ is not equicontinuous; $nx\\,e^{-nx}\\to0$ pointwise but its maximum is always $1/e$, at $x=1/n$. None of these has a uniformly convergent subsequence.', '$x^n$ の各点極限は不連続、$\\sin(nx)$ は同程度連続でなく、$nx\\,e^{-nx}$ は各点で0に収束しますが最大値は常に $x=1/n$ での $1/e$ です。どれも一様収束する部分列をもちません。']],
+      };
+      const form = r.int(0, 2), k = r.pick([1, 2, 3]);
+      const L_ = [[`(1+${k === 1 ? '' : k}x/n)^n`, `exp(${k}*x)`, `e^{${k === 1 ? '' : k}x}`], [`n\\sin(${k === 1 ? '' : k}x/n)`, `${k}*x`, `${k === 1 ? '' : k}x`], [`n(x^{1/n}-1)`, 'ln(x)', '\\ln x']][form];
+      return {
+        q: [`On $[1,2]$ the functions $f_n(x)=${L_[0]}$ are bounded and equicontinuous, so a subsequence converges uniformly. In fact the whole sequence does. Find the limit.`, `$[1,2]$ 上の関数 $f_n(x)=${L_[0]}$ は有界で同程度連続なので、一様収束する部分列があります。実際には列全体が収束します。極限を求めてください。`],
+        a: { type: 'expr', v: L_[1], vars: ['x'], dom: { x: [1, 2] }, lhs: ['$f(x)=$', '$f(x)=$'] },
+        hint: ['Take the pointwise limit; equicontinuity on a compact interval upgrades it to a uniform one.', '各点極限をとってください。コンパクト区間上の同程度連続性がそれを一様収束に引き上げます。'],
+        sol: [[form === 0 ? `$\\ln f_n=n\\ln(1+${k}x/n)\\to${k}x$.` : form === 1 ? `$\\sin u/u\\to1$ with $u=${k}x/n$, so $n\\sin(${k}x/n)\\to${k}x$.` : '$x^{1/n}=e^{(\\ln x)/n}=1+\\frac{\\ln x}{n}+O(n^{-2})$.', form === 0 ? `$\\ln f_n=n\\ln(1+${k}x/n)\\to${k}x$ です。` : form === 1 ? `$u=${k}x/n$ として $\\sin u/u\\to1$ なので $n\\sin(${k}x/n)\\to${k}x$ です。` : '$x^{1/n}=e^{(\\ln x)/n}=1+\\frac{\\ln x}{n}+O(n^{-2})$ です。'], [`So $f(x)=${L_[2]}$, and the error is uniformly small on $[1,2]$.`, `よって $f(x)=${L_[2]}$ で、誤差は $[1,2]$ 上で一様に小さくなります。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. Riesz-Markov ---------- */
+  const cantorAt = (m) => { const d = [Math.floor(m / 9) % 3, Math.floor(m / 3) % 3, m % 3]; let s = 0, sc = 0.5; for (const x of d) { if (x === 1) return s + sc; if (x === 2) s += sc; sc /= 2; } return s; };
+  Q['fa-riesz'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const c = r.pick([0.2, 0.3, 0.5, 0.6, 0.8]), k = r.int(2, 4), v = c ** k;
+        return {
+          q: [`The functional $\\ell(f)=f(${n(c)})$ on $C[0,1]$ is integration against the point mass $\\delta_{${n(c)}}$. Compute $\\ell(x^{${k}})$.`, `$C[0,1]$ 上の汎関数 $\\ell(f)=f(${n(c)})$ は点質量 $\\delta_{${n(c)}}$ による積分です。$\\ell(x^{${k}})$ を計算してください。`],
+          a: { type: 'num', v },
+          sol: [[`$\\int x^{${k}}\\,d\\delta_{${n(c)}}=${n(c)}^{${k}}=${n(v, 5)}$.`, `$\\int x^{${k}}\\,d\\delta_{${n(c)}}=${n(c)}^{${k}}=${n(v, 5)}$ です。`], ['A point mass simply evaluates the function where it sits.', '点質量は、置かれた点で関数の値をとるだけです。']],
+          set: c === 0.6 ? { mu: 0 } : undefined,
+        };
+      }
+      const a = r.pick([1, 2, 3, 0.5]), b = r.pick([1, 2, 0.5, 4]), c1 = r.pick([0.1, 0.25, 0.4]), c2 = r.pick([0.6, 0.75, 0.9]);
+      return {
+        q: [`Find the norm of the functional $\\ell(f)=${n(a)}f(${n(c1)})-${n(b)}f(${n(c2)})$ on $C[0,1]$ with the uniform norm.`, `一様ノルムをもつ $C[0,1]$ 上の汎関数 $\\ell(f)=${n(a)}f(${n(c1)})-${n(b)}f(${n(c2)})$ のノルムを求めてください。`],
+        a: { type: 'num', v: a + b },
+        hint: ['The norm of a signed measure is its total variation.', '符号付き測度のノルムは全変動です。'],
+        sol: [[`$|\\ell(f)|\\le(${n(a)}+${n(b)})\\|f\\|_\\infty$, so $\\|\\ell\\|\\le${n(a + b)}$.`, `$|\\ell(f)|\\le(${n(a)}+${n(b)})\\|f\\|_\\infty$ なので $\\|\\ell\\|\\le${n(a + b)}$ です。`], [`A continuous $f$ with $\\|f\\|_\\infty=1$, $f(${n(c1)})=1$ and $f(${n(c2)})=-1$ attains it, so $\\|\\ell\\|=${n(a + b)}$, the total variation of $${n(a)}\\delta_{${n(c1)}}-${n(b)}\\delta_{${n(c2)}}$.`, `$\\|f\\|_\\infty=1$、$f(${n(c1)})=1$、$f(${n(c2)})=-1$ の連続関数で等号が成り立つので、$\\|\\ell\\|=${n(a + b)}$ です。これは $${n(a)}\\delta_{${n(c1)}}-${n(b)}\\delta_{${n(c2)}}$ の全変動です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(1, 5);
+        return {
+          q: [`For $\\ell(f)=\\int_0^1 f(x)\\,6x(1-x)\\,dx$, compute $\\ell(x^{${k}})$.`, `$\\ell(f)=\\int_0^1 f(x)\\,6x(1-x)\\,dx$ について $\\ell(x^{${k}})$ を計算してください。`],
+          a: { type: 'num', v: 6 / ((k + 2) * (k + 3)), show: frac(6, (k + 2) * (k + 3)) },
+          hint: ['Expand $6x^{k+1}-6x^{k+2}$ and integrate term by term.', '$6x^{k+1}-6x^{k+2}$ に展開して項別に積分します。'],
+          sol: [[`$\\ell(x^{${k}})=6\\left(\\frac1{${k + 2}}-\\frac1{${k + 3}}\\right)$.`, `$\\ell(x^{${k}})=6\\left(\\frac1{${k + 2}}-\\frac1{${k + 3}}\\right)$ です。`], [`$=\\frac{6}{${(k + 2) * (k + 3)}}=${n(6 / ((k + 2) * (k + 3)), 4)}$: the moments of the measure determine the functional on polynomials, and by density on all of $C[0,1]$.`, `$=\\frac{6}{${(k + 2) * (k + 3)}}=${n(6 / ((k + 2) * (k + 3)), 4)}$ です。測度のモーメントが多項式上の汎関数を決め、稠密性により $C[0,1]$ 全体の汎関数を決めます。`]],
+          set: { mu: 1 },
+        };
+      }
+      const t = r.pick([0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9]), F = 3 * t * t - 2 * t ** 3;
+      return {
+        q: [`For the measure with density $6x(1-x)$ on $[0,1]$, find $F(t)=\\mu([0,t])$ at $t=${n(t)}$.`, `$[0,1]$ 上の密度 $6x(1-x)$ をもつ測度について、$F(t)=\\mu([0,t])$ を $t=${n(t)}$ で求めてください。`],
+        a: { type: 'num', v: F },
+        sol: [[`$F(t)=\\int_0^t6x(1-x)\\,dx=3t^2-2t^3$.`, `$F(t)=\\int_0^t6x(1-x)\\,dx=3t^2-2t^3$ です。`], [`$F(${n(t)})=3\\cdot${n(t * t)}-2\\cdot${n(t ** 3)}=${n(F, 4)}$. It is the limit of $\\ell(\\varphi_{t,\\varepsilon})$ as the ramp width $\\varepsilon\\to0$.`, `$F(${n(t)})=3\\cdot${n(t * t)}-2\\cdot${n(t ** 3)}=${n(F, 4)}$ です。傾斜の幅 $\\varepsilon\\to0$ のときの $\\ell(\\varphi_{t,\\varepsilon})$ の極限です。`]],
+        set: { mu: 1, t },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        let m; do { m = r.int(1, 26); } while (m % 3 === 0 && m % 9 === 0);
+        const F = cantorAt(m), dig = [Math.floor(m / 9) % 3, Math.floor(m / 3) % 3, m % 3].join('');
+        return {
+          q: [`Let $F$ be the Cantor function, the distribution function of the Cantor measure. Find $F(${m}/27)$.`, `$F$ をカントール関数（カントール測度の分布関数）とします。$F(${m}/27)$ を求めてください。`],
+          a: { type: 'num', v: F, show: frac(Math.round(F * 8), 8) },
+          hint: ['Write the point in base 3. Up to the first digit 1, turn each 2 into a 1 and read the result in base 2; a digit 1 ends the expansion with a final 1.', '点を3進法で書きます。最初の1が現れるまで各2を1に置き換えて2進法で読み、1が現れたらそこで1を置いて終わります。'],
+          sol: [[`$${m}/27=0.${dig}_3$.`, `$${m}/27=0.${dig}_3$ です。`], [`Converting the digits gives $F(${m}/27)=${frac(Math.round(F * 8), 8)}$. The function climbs only on the Cantor set, yet it climbs all the way from 0 to 1.`, `桁を変換すると $F(${m}/27)=${frac(Math.round(F * 8), 8)}$ です。この関数はカントール集合の上でしか増えませんが、0から1まで上りきります。`]],
+          set: { mu: 2, t: Math.round(m / 27 * 100) / 100 },
+        };
+      }
+      const t = r.pick([0.2, 0.4, 0.5, 0.6, 0.65]), e = r.pick([0.1, 0.2, 0.05]);
+      const R = (x) => (x <= t ? 1 : x >= t + e ? 0 : (t + e - x) / e), lam = t + e / 2, val = 0.5 * lam + 0.5 * R(0.7);
+      return {
+        q: [`$\\mu=\\tfrac12\\lambda+\\tfrac12\\delta_{0.7}$, with $\\lambda$ Lebesgue measure on $[0,1]$. Compute $\\ell(\\varphi_{t,\\varepsilon})=\\int\\varphi_{t,\\varepsilon}\\,d\\mu$ for $t=${n(t)}$ and $\\varepsilon=${n(e)}$.`, `$\\lambda$ を $[0,1]$ 上のルベーグ測度として $\\mu=\\tfrac12\\lambda+\\tfrac12\\delta_{0.7}$ とします。$t=${n(t)}$、$\\varepsilon=${n(e)}$ に対して $\\ell(\\varphi_{t,\\varepsilon})=\\int\\varphi_{t,\\varepsilon}\\,d\\mu$ を計算してください。`],
+        a: { type: 'num', v: val },
+        hint: ['The ramp has Lebesgue integral $t+\\varepsilon/2$; then evaluate it at the atom.', '傾斜関数のルベーグ積分は $t+\\varepsilon/2$ です。次に原子での値を求めます。'],
+        sol: [[`$\\int\\varphi\\,d\\lambda=${n(t)}+${n(e / 2)}=${n(lam)}$ and $\\varphi(0.7)=${n(R(0.7), 4)}$.`, `$\\int\\varphi\\,d\\lambda=${n(t)}+${n(e / 2)}=${n(lam)}$、$\\varphi(0.7)=${n(R(0.7), 4)}$ です。`], [`$\\ell(\\varphi)=\\tfrac12\\cdot${n(lam)}+\\tfrac12\\cdot${n(R(0.7), 4)}=${n(val, 4)}$, between $F(t)=${n(0.5 * t + (t >= 0.7 ? 0.5 : 0), 4)}$ and $F(t+\\varepsilon)=${n(0.5 * (t + e) + (t + e >= 0.7 ? 0.5 : 0), 4)}$.`, `$\\ell(\\varphi)=\\tfrac12\\cdot${n(lam)}+\\tfrac12\\cdot${n(R(0.7), 4)}=${n(val, 4)}$ で、$F(t)=${n(0.5 * t + (t >= 0.7 ? 0.5 : 0), 4)}$ と $F(t+\\varepsilon)=${n(0.5 * (t + e) + (t + e >= 0.7 ? 0.5 : 0), 4)}$ の間にあります。`]],
+        set: { mu: 3, t, eps: e },
+      };
+    },
+  ];
+
+  /* ---------- 6. compactness in l^2 ---------- */
+  const tail2 = (N) => { let s = PI * PI / 6; for (let k = 1; k <= N; k++) s -= 1 / (k * k); return s; };
+  Q['fa-compact'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const j = r.int(1, 9), k = j + r.int(1, 20);
+        return {
+          q: [`In $\\ell^2$, find $\\|e_{${j}}-e_{${k}}\\|$, where $e_m$ has a 1 in place $m$ and 0 elsewhere.`, `$\\ell^2$ で $\\|e_{${j}}-e_{${k}}\\|$ を求めてください。$e_m$ は第 $m$ 成分が1で、ほかは0です。`],
+          a: { type: 'num', v: Math.SQRT2, show: '\\sqrt2' },
+          sol: [[`$e_{${j}}-e_{${k}}$ has entries $1$ and $-1$ and zeros elsewhere, so its squared norm is $2$.`, `$e_{${j}}-e_{${k}}$ の成分は $1$ と $-1$ でほかは0なので、ノルムの2乗は $2$ です。`], ['$\\|e_j-e_k\\|=\\sqrt2$ for all $j\\ne k$: a bounded sequence with no Cauchy subsequence.', 'すべての $j\\ne k$ で $\\|e_j-e_k\\|=\\sqrt2$ です。コーシー部分列をもたない有界列です。']],
+          set: { set: 0, k: Math.min(k, 30) },
+        };
+      }
+      const m = r.int(2, 4), xs = L_seq(m, (i) => 1 / (i + 1)), nn = Math.sqrt(xs.reduce((s, v) => s + v * v, 0));
+      return {
+        q: [`Find the $\\ell^2$ norm of the corner $x=(${xs.map((v, i) => (i ? `\\tfrac1{${i + 1}}` : '1')).join(',\\,')},0,0,\\dots)$ of the Hilbert cube.`, `ヒルベルト立方体の角 $x=(${xs.map((v, i) => (i ? `\\tfrac1{${i + 1}}` : '1')).join(',\\,')},0,0,\\dots)$ の $\\ell^2$ ノルムを求めてください。`],
+        a: { type: 'num', v: nn },
+        sol: [[`$\\|x\\|^2=${xs.map((v, i) => (i ? `\\tfrac1{${(i + 1) ** 2}}` : '1')).join('+')}=${n(nn * nn, 5)}$.`, `$\\|x\\|^2=${xs.map((v, i) => (i ? `\\tfrac1{${(i + 1) ** 2}}` : '1')).join('+')}=${n(nn * nn, 5)}$ です。`], [`$\\|x\\|=${n(nn, 4)}$. Even the corner with every entry $1/n$ has norm $\\pi/\\sqrt6\\approx1.283$: the cube is bounded.`, `$\\|x\\|=${n(nn, 4)}$ です。すべての成分が $1/n$ の角でもノルムは $\\pi/\\sqrt6\\approx1.283$ で、立方体は有界です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const N = r.int(2, 20), t = tail2(N);
+        return {
+          q: [`Compute the worst tail of the Hilbert cube beyond $N=${N}$, $\\sum_{n>${N}}1/n^2$, to four decimals.`, `$N=${N}$ より先のヒルベルト立方体の最悪の裾 $\\sum_{n>${N}}1/n^2$ を小数第4位まで計算してください。`],
+          a: { type: 'num', v: t, tol: 6e-5 },
+          hint: ['$\\sum_{n\\ge1}1/n^2=\\pi^2/6$; subtract the first terms.', '$\\sum_{n\\ge1}1/n^2=\\pi^2/6$ から最初の項を引きます。'],
+          sol: [[`$\\sum_{n>${N}}\\frac1{n^2}=\\frac{\\pi^2}6-\\sum_{n=1}^{${N}}\\frac1{n^2}=${n(PI * PI / 6, 5)}-${n(PI * PI / 6 - t, 5)}$.`, `$\\sum_{n>${N}}\\frac1{n^2}=\\frac{\\pi^2}6-\\sum_{n=1}^{${N}}\\frac1{n^2}=${n(PI * PI / 6, 5)}-${n(PI * PI / 6 - t, 5)}$ です。`], [`$=${n(t, 5)}$, just below $1/${N}=${n(1 / N, 4)}$: the tail shrinks for every point of the cube at once.`, `$=${n(t, 5)}$ で、$1/${N}=${n(1 / N, 4)}$ を少し下回ります。立方体のすべての点で同時に裾が小さくなります。`]],
+          set: { set: 1, N },
+        };
+      }
+      const e = r.pick([0.1, 0.05, 0.02, 0.01]); let N = 1; while (tail2(N) >= e) N++;
+      return {
+        q: [`What is the smallest $N$ with $\\sum_{n>N}1/n^2<${n(e)}$?`, `$\\sum_{n>N}1/n^2<${n(e)}$ となる最小の $N$ はいくつですか。`],
+        a: { type: 'int', v: N },
+        hint: ['The tail is close to $1/N-1/(2N^2)$.', '裾は $1/N-1/(2N^2)$ に近い値です。'],
+        sol: [[`$\\sum_{n>${N - 1}}1/n^2=${n(tail2(N - 1), 5)}\\ge${n(e)}$ but $\\sum_{n>${N}}1/n^2=${n(tail2(N), 5)}<${n(e)}$.`, `$\\sum_{n>${N - 1}}1/n^2=${n(tail2(N - 1), 5)}\\ge${n(e)}$ ですが、$\\sum_{n>${N}}1/n^2=${n(tail2(N), 5)}<${n(e)}$ です。`], [`So $N=${N}$: beyond it every point of the Hilbert cube has squared tail below $${n(e)}$.`, `よって $N=${N}$ で、その先ではヒルベルト立方体のどの点も裾の2乗和が $${n(e)}$ 未満です。`]],
+        set: N <= 20 ? { set: 1, N } : undefined,
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) return {
+        q: ['Which of these subsets of $\\ell^2$ is compact?', '次の $\\ell^2$ の部分集合のうち、コンパクトなのはどれですか。'],
+        a: { type: 'choice', opts: [['$\\{x:|x_n|\\le1/n\\text{ for all }n\\}$', '$\\{x:|x_n|\\le1/n\\ (\\text{すべての }n)\\}$'], ['the closed unit ball $\\{\\|x\\|\\le1\\}$', '閉単位球 $\\{\\|x\\|\\le1\\}$'], ['the unit sphere $\\{\\|x\\|=1\\}$', '単位球面 $\\{\\|x\\|=1\\}$'], ['$\\{x\\in\\ell^2:|x_n|\\le1/\\sqrt n\\text{ for all }n\\}$', '$\\{x\\in\\ell^2:|x_n|\\le1/\\sqrt n\\ (\\text{すべての }n)\\}$']], v: 0 },
+        hint: ['Compact means closed, bounded and with uniformly small tails.', 'コンパクトとは、閉かつ有界で、裾が一様に小さいことです。'],
+        sol: [['The Hilbert cube is closed and its tails satisfy $\\sum_{n>N}x_n^2\\le\\sum_{n>N}1/n^2\\to0$ uniformly, so it is compact.', 'ヒルベルト立方体は閉集合で、裾は $\\sum_{n>N}x_n^2\\le\\sum_{n>N}1/n^2\\to0$ と一様に小さいのでコンパクトです。'], ['The ball and the sphere contain every $e_k$, which has its whole mass in the tail. The last set is not even bounded: $x=(1,1/\\sqrt2,\\dots,1/\\sqrt N,0,\\dots)$ lies in it with $\\|x\\|^2=1+\\tfrac12+\\cdots+\\tfrac1N\\to\\infty$.', '球と球面はすべての $e_k$ を含み、その質量はすべて裾にあります。最後の集合は有界でさえありません。$x=(1,1/\\sqrt2,\\dots,1/\\sqrt N,0,\\dots)$ はこれに属し、$\\|x\\|^2=1+\\tfrac12+\\cdots+\\tfrac1N\\to\\infty$ です。']],
+      };
+      const e = r.pick([0.5, 0.3, 0.2, 0.1]); let N = 0; while (tail2(N) > e * e) N++;
+      return {
+        q: [`Find the smallest $N$ such that every point $x$ of the Hilbert cube is within distance $${n(e)}$ of its truncation $(x_1,\\dots,x_N,0,0,\\dots)$.`, `ヒルベルト立方体のすべての点 $x$ が、その切り捨て $(x_1,\\dots,x_N,0,0,\\dots)$ から距離 $${n(e)}$ 以内にあるような最小の $N$ を求めてください。`],
+        a: { type: 'int', v: N },
+        hint: ['The distance to the truncation is the square root of the tail; the worst point has $|x_n|=1/n$.', '切り捨てまでの距離は裾の平方根で、最悪の点は $|x_n|=1/n$ です。'],
+        sol: [[`We need $\\sum_{n>N}1/n^2\\le${n(e * e)}$.`, `$\\sum_{n>N}1/n^2\\le${n(e * e)}$ が必要です。`], [`$\\sum_{n>${N - 1}}1/n^2=${n(tail2(N - 1), 4)}$ is too big and $\\sum_{n>${N}}1/n^2=${n(tail2(N), 4)}$ is small enough, so $N=${N}$.`, `$\\sum_{n>${N - 1}}1/n^2=${n(tail2(N - 1), 4)}$ では大きすぎ、$\\sum_{n>${N}}1/n^2=${n(tail2(N), 4)}$ なら十分小さいので $N=${N}$ です。`], ['A finite net in those $N$ coordinates then covers the whole cube: this is why it is totally bounded.', 'するとその $N$ 座標での有限の網で立方体全体を覆えます。これが全有界性の理由です。']],
+        set: N <= 20 ? { set: 1, N } : undefined,
+      };
+    },
+  ];
+  function L_seq(k, f) { return Array.from({ length: k }, (_, i) => f(i)); }
 })();

@@ -2144,8 +2144,8 @@
       "代数的位相幾何：穴を見つける"
     ],
     "description": [
-      "Build complexes, distinguish cycles from holes, and vary scale.",
-      "複体を作り、閉路と穴を区別し、尺度を変えて調べます。"
+      "Algebraic topology attaches algebraic objects to spaces, so that spaces that can be deformed into each other get the same algebra and spaces with different algebra cannot be. Homology is the workhorse. Cut a space into simplices, record how they fit together with boundary matrices, and the identity \\(\\partial\\circ\\partial=0\\) lets one count the cycles that bound nothing: \\(\\beta_0\\) components, \\(\\beta_1\\) independent loops around holes, \\(\\beta_2\\) enclosed cavities. The Euler characteristic, the alternating sum of the Betti numbers, is the oldest invariant of all. The coefficients matter: with integer coefficients homology can carry torsion, which rational coefficients erase and two-element coefficients double. Applied to data, persistent homology follows holes across scales and records them in barcodes and persistence diagrams. And the invariants constrain maps: Brouwer's fixed-point theorem and the Borsuk–Ulam theorem both rest on the fact that a circle cannot be shrunk to a point without leaving it. The general machinery of chain complexes, exact sequences and Mayer–Vietoris has its own entry on homology. The experiments build a complex simplex by simplex, follow holes in a point cloud across scales, watch the Euler characteristic as a surface is assembled, compute the homology of the Klein bottle and the projective plane over three coefficient rings, find two antipodal points of a sphere with the same weather, and locate a fixed point with Sperner's lemma.",
+      "代数的位相幾何は空間に代数的な対象を対応させます。変形で移り合う空間には同じ代数が対応し、代数が異なる空間どうしは変形で移り合えません。その主力がホモロジーです。空間を単体に切り分け、それらのつながり方を境界行列に記録すると、恒等式 \\(\\partial\\circ\\partial=0\\) によって何の境界でもないサイクルを数えられます。\\(\\beta_0\\) は連結成分、\\(\\beta_1\\) は穴を回る独立なループ、\\(\\beta_2\\) は閉じた空洞の数です。ベッチ数の交代和であるオイラー標数は、最も古い不変量です。係数も重要です。整数係数のホモロジーはねじれをもつことがあり、有理数係数ではそれが消え、2元体係数では倍になって現れます。データに応用すると、パーシステントホモロジーが尺度を変えながら穴を追い、バーコードとパーシステンス図に記録します。さらに不変量は写像を制約します。ブラウワーの不動点定理もボルスク・ウラムの定理も、円周はそれ自身から離れずに1点に縮められないという事実に基づいています。チェイン複体、完全系列、マイヤー・ヴィートリスといった一般的な道具には、ホモロジーの独立した項目があります。ここでの実験では、単体を1つずつ加えて複体を作り、点群の穴を尺度を変えて追い、曲面を組み立てながらオイラー標数を見守り、クラインの壺と射影平面のホモロジーを3つの係数環で計算し、球面上で天気の同じ対蹠点の組を見つけ、シュペルナーの補題で不動点を探します。"
     ],
     "group": "geometry",
     "prerequisite": [
@@ -2162,25 +2162,25 @@
           "1. 複体を作る"
         ],
         "body": [
-          "Build a square one simplex at a time: four vertices, the four sides, a diagonal, then the two triangles. Beside the picture are the boundary matrices over the two-element field. Watch each new edge either join two components, raising rank ∂₁ and lowering β₀, or close a cycle, raising β₁; each face turns one cycle into a boundary.",
-          "正方形を単体1つずつ組み立てます。4つの頂点、4本の辺、対角線、最後に2枚の三角形です。図の横には2元体上の境界行列を示します。新しい辺は2つの連結成分をつないで rank ∂₁ を増やし β₀ を減らすか、閉路を閉じて β₁ を増やします。面を1枚加えるごとに閉路が1つ境界になります。"
+          "A simplicial complex is built from vertices, edges and triangles glued along shared faces, and homology measures its holes with linear algebra. The boundary map \\(\\partial_1\\) sends an edge to its two endpoints and \\(\\partial_2\\) sends a triangle to its three edges. Over the two-element field \\(\\mathbb F_2\\) signs do not matter, so each column of a boundary matrix simply marks the faces of one simplex. A 1-cycle is a set of edges with \\(\\partial_1=0\\), such as a closed loop; a boundary is a cycle of the form \\(\\partial_2\\) of some triangles. The identity \\(\\partial_1\\partial_2=0\\), the boundary of a boundary is empty, makes every boundary a cycle, and the homology \\(H_1=\\ker\\partial_1/\\operatorname{im}\\partial_2\\) counts the cycles that are not boundaries: the loops around holes. Its dimension \\(\\beta_1\\), and \\(\\beta_0\\), the number of components, follow from ranks by the formulas below. Build a square one simplex at a time: four vertices, the four sides, a diagonal, then the two triangles. Beside the picture are the two boundary matrices, with the newest column highlighted. Each new edge either joins two components, raising \\(\\operatorname{rank}\\partial_1\\) and lowering \\(\\beta_0\\), or closes a cycle, raising \\(\\beta_1\\). Each new face raises \\(\\operatorname{rank}\\partial_2\\) and turns one cycle into a boundary. The highlighted loops are cycles that bound nothing.",
+          "単体複体は頂点・辺・三角形を共通の面に沿って貼り合わせて作られ、ホモロジーはその穴を線形代数で測ります。境界写像 \\(\\partial_1\\) は辺をその2つの端点に、\\(\\partial_2\\) は三角形をその3辺に送ります。2元体 \\(\\mathbb F_2\\) 上では符号は関係ないので、境界行列の各列は1つの単体の面に印をつけるだけです。1サイクルとは閉じたループのように \\(\\partial_1=0\\) となる辺の集まりで、境界とはいくつかの三角形の \\(\\partial_2\\) の形をしたサイクルです。恒等式 \\(\\partial_1\\partial_2=0\\)、つまり境界の境界は空であることから、境界はすべてサイクルです。ホモロジー \\(H_1=\\ker\\partial_1/\\operatorname{im}\\partial_2\\) は境界でないサイクル、つまり穴を回るループを数えます。その次元 \\(\\beta_1\\) と連結成分の数 \\(\\beta_0\\) は、下の式のように階数から求まります。正方形を単体1つずつ組み立てます。4つの頂点、4辺、対角線、最後に2枚の三角形です。図の横には2つの境界行列を示し、最新の列を強調しています。新しい辺は2つの連結成分をつないで \\(\\operatorname{rank}\\partial_1\\) を増やし \\(\\beta_0\\) を減らすか、閉路を閉じて \\(\\beta_1\\) を増やします。新しい面は \\(\\operatorname{rank}\\partial_2\\) を増やし、閉路を1つ境界に変えます。強調したループは何の境界でもないサイクルです。"
         ],
-        "formula": "\\beta_0=V-\\operatorname{rank}\\partial_1,\\quad\\beta_1=E-\\operatorname{rank}\\partial_1-\\operatorname{rank}\\partial_2",
+        "formula": "\\beta_0=V-\\operatorname{rank}\\partial_1,\\qquad \\beta_1=E-\\operatorname{rank}\\partial_1-\\operatorname{rank}\\partial_2",
         "example": [
-          "After the four sides, V = 4, E = 4 and rank ∂₁ = 3, so β₀ = 1 and β₁ = 1. The diagonal makes β₁ = 2, and the two triangles bring it back to 0.",
-          "4辺を加えた後は V = 4、E = 4、rank ∂₁ = 3 なので β₀ = 1、β₁ = 1 です。対角線で β₁ = 2 になり、2枚の三角形で 0 に戻ります。"
+          "After the four sides, \\(V=4\\), \\(E=4\\) and \\(\\operatorname{rank}\\partial_1=3\\), so \\(\\beta_0=1\\) and \\(\\beta_1=1\\). The diagonal makes \\(\\beta_1=2\\), and the two triangles bring it back to 0.",
+          "4辺を加えた後は \\(V=4\\)、\\(E=4\\)、\\(\\operatorname{rank}\\partial_1=3\\) なので \\(\\beta_0=1\\)、\\(\\beta_1=1\\) です。対角線で \\(\\beta_1=2\\) になり、2枚の三角形で0に戻ります。"
         ],
         "caution": [
           "A drawn loop is not necessarily a homological hole: it may bound a filled surface.",
-          "描かれた閉路が必ず穴を表すとは限りません。面の境界かもしれません。"
+          "描かれた閉路が必ずホモロジーの穴を表すとは限りません。埋まった面の境界かもしれません。"
         ],
         "question": [
           "Why does filling a face never change the number of components?",
           "面を埋めても連結成分の数が変わらないのはなぜですか？"
         ],
         "answer": [
-          "β₀ = V − rank ∂₁ does not involve faces at all: a face's boundary already lies in one component.",
-          "β₀ = V − rank ∂₁ には面が現れないからです。面の境界はすでに1つの連結成分に含まれています。"
+          "\\(\\beta_0=V-\\operatorname{rank}\\partial_1\\) does not involve faces at all: a face's boundary already lies in one component.",
+          "\\(\\beta_0=V-\\operatorname{rank}\\partial_1\\) には面が現れないからです。面の境界はすでに1つの連結成分に含まれています。"
         ],
         "params": [
           [
@@ -2199,35 +2199,35 @@
       {
         "id": "filtration",
         "title": [
-          "2. Holes across scales",
-          "2. 尺度を変えて穴を見る"
+          "2. Holes across scales: barcodes and persistence diagrams",
+          "2. 尺度を変えて穴を見る：バーコードとパーシステンス図"
         ],
         "body": [
-          "Put a disk of diameter ε around each point, join two points when their disks touch, and fill every triangle whose three edges are present. As ε grows, components merge and loops are born and then filled. The barcode records each feature from the ε where it appears to the ε where it dies, computed by reducing the boundary matrix over the two-element field. Drag the points to reshape the cloud.",
-          "各点のまわりに直径 ε の円板を置き、円板が触れ合う2点を結び、3辺がそろった三角形をすべて埋めます。ε を大きくすると連結成分が合流し、ループが生まれてやがて埋まります。バーコードは各特徴が現れる ε から消える ε までを記録したもので、2元体上で境界行列を簡約して計算します。点をドラッグすると点群の形を変えられます。"
+          "Data arrive as points, not complexes, and persistent homology finds the holes in a point cloud without committing to a single scale. Put a disk of diameter \\(\\varepsilon\\) around each point, join two points when their disks touch, and fill every triangle whose three edges are present. This is the Vietoris–Rips complex \\(R_\\varepsilon\\), and the complexes are nested, \\(R_\\varepsilon\\subseteq R_{\\varepsilon'}\\) for \\(\\varepsilon\\le\\varepsilon'\\): a filtration. As \\(\\varepsilon\\) grows, components merge and loops are born and later filled. Each homology class has a birth scale \\(b\\) and a death scale \\(d\\), found by reducing the boundary matrix of the whole filtration over \\(\\mathbb F_2\\), one column at a time in order of appearance. The barcode draws each class as a bar from \\(b\\) to \\(d\\); the persistence diagram plots it as the point \\((b,d)\\) above the diagonal. At the threshold \\(\\varepsilon\\) the Betti numbers count the bars that cross the vertical line, or equivalently the points of the diagram in the shaded quadrant \\(b\\le\\varepsilon<d\\). Points far from the diagonal are robust features of the cloud and points near it are noise. The stability theorem makes this precise: moving every data point by at most \\(\\delta\\) changes each pairwise distance by at most \\(2\\delta\\), and moves the diagram by at most \\(2\\delta\\) in the bottleneck distance. Drag the points to reshape the cloud, and watch the long \\(H_1\\) bar shrink and its point fall toward the diagonal as the circle is broken.",
+          "データは複体ではなく点として与えられます。パーシステントホモロジーは、1つの尺度に決めることなく点群の穴を見つけます。各点のまわりに直径 \\(\\varepsilon\\) の円板を置き、円板が触れ合う2点を結び、3辺がそろった三角形をすべて埋めます。これがヴィートリス・リップス複体 \\(R_\\varepsilon\\) で、\\(\\varepsilon\\le\\varepsilon'\\) なら \\(R_\\varepsilon\\subseteq R_{\\varepsilon'}\\) と入れ子になっています。これをフィルトレーションといいます。\\(\\varepsilon\\) を大きくすると、連結成分が合流し、ループが生まれてやがて埋まります。各ホモロジー類には誕生の尺度 \\(b\\) と消滅の尺度 \\(d\\) があり、フィルトレーション全体の境界行列を現れる順に1列ずつ \\(\\mathbb F_2\\) 上で簡約して求めます。バーコードは各類を \\(b\\) から \\(d\\) までのバーとして描き、パーシステンス図はそれを対角線より上の点 \\((b,d)\\) として描きます。閾値 \\(\\varepsilon\\) でのベッチ数は、縦線と交わるバーの数、あるいは同じことですが、網掛けの象限 \\(b\\le\\varepsilon<d\\) にある図の点の数です。対角線から遠い点は点群の頑健な特徴で、近い点は雑音です。安定性定理がこれを正確にします。各データ点を高々 \\(\\delta\\) 動かすと各2点間距離は高々 \\(2\\delta\\) しか変わらず、図はボトルネック距離で高々 \\(2\\delta\\) しか動きません。点をドラッグして点群の形を変え、円が切れると長い \\(H_1\\) のバーが縮み、その点が対角線へ落ちていく様子を見てください。"
         ],
-        "formula": "H_1=\\ker\\partial_1/\\operatorname{im}\\partial_2,\\qquad \\partial_1\\partial_2=0",
+        "formula": "H_1=\\ker\\partial_1/\\operatorname{im}\\partial_2,\\qquad \\beta_1(R_\\varepsilon)=\\#\\{\\text{bars }[b,d):\\ b\\le\\varepsilon<d\\}",
         "example": [
-          "For eight evenly spaced points on the unit circle, adjacent points join at ε ≈ 0.765, giving an octagon with β₁ = 1. The loop survives until ε ≈ 1.848, when triangles through every third point fill it.",
-          "単位円上に等間隔に並んだ8点では、ε ≈ 0.765 で隣どうしが結ばれて八角形ができ、β₁ = 1 です。このループは ε ≈ 1.848 で3つ隣の点を結ぶ三角形に埋められるまで生き残ります。"
+          "For eight evenly spaced points on the unit circle, adjacent points join at \\(\\varepsilon=2\\sin(\\pi/8)\\approx0.765\\), giving an octagon with \\(\\beta_1=1\\). The loop survives until \\(\\varepsilon=2\\sin(3\\pi/8)\\approx1.848\\), when the triangles through every third point fill it, so its point in the diagram is \\((0.765,\\,1.848)\\).",
+          "単位円上に等間隔に並んだ8点では、\\(\\varepsilon=2\\sin(\\pi/8)\\approx0.765\\) で隣どうしが結ばれて八角形ができ、\\(\\beta_1=1\\) です。このループは \\(\\varepsilon=2\\sin(3\\pi/8)\\approx1.848\\) で3つ隣の点を結ぶ三角形に埋められるまで生き残るので、図での点は \\((0.765,\\,1.848)\\) です。"
         ],
         "caution": [
-          "Only the two-skeleton is displayed. It suffices for H₀ and H₁, but not for higher-dimensional homology.",
-          "表示は2次元骨格のみです。H₀とH₁には十分ですが、高次のホモロジーには不十分です。"
+          "Only the two-skeleton is built. It suffices for \\(H_0\\) and \\(H_1\\), but not for higher-dimensional homology.",
+          "作るのは2次元骨格だけです。\\(H_0\\) と \\(H_1\\) には十分ですが、高次のホモロジーには不十分です。"
         ],
         "question": [
           "Why can a larger threshold destroy a hole?",
           "閾値を大きくすると穴が消えるのはなぜですか？"
         ],
         "answer": [
-          "New triangles can fill a cycle that was not a boundary before, so the class dies in H₁.",
-          "新しい三角形が、それまで境界でなかった閉路を埋めるため、その類は H₁ で消えます。"
+          "New triangles can fill a cycle that was not a boundary before, so its class dies in \\(H_1\\).",
+          "新しい三角形が、それまで境界でなかった閉路を埋めるため、その類は \\(H_1\\) で消えます。"
         ],
         "params": [
           [
             "eps",
-            "Distance threshold",
-            "距離の閾値",
+            "Distance threshold \\(\\varepsilon\\)",
+            "距離の閾値 \\(\\varepsilon\\)",
             0.1,
             2.1,
             0.05,
@@ -2244,25 +2244,25 @@
           "3. オイラー標数"
         ],
         "body": [
-          "Choose a triangulated surface and count vertices, edges and faces. The alternating sum V − E + F equals the alternating sum of Betti numbers, computed here from the boundary matrices. Press Play to place the triangles one at a time: the two sums agree at every stage, not only for the finished surface.",
-          "三角形分割された曲面を選び、頂点・辺・面を数えます。交代和 V − E + F は、境界行列から計算したベッチ数の交代和と一致します。再生を押すと三角形を1枚ずつ置いていきます。2つの和は完成した曲面だけでなく、どの段階でも一致します。"
+          "The Euler characteristic \\(\\chi=V-E+F\\) of a triangulated surface was first noticed by Euler for convex polyhedra, where it is always 2. Homology explains why it does not depend on the triangulation: it equals the alternating sum of the Betti numbers, \\(\\chi=\\beta_0-\\beta_1+\\beta_2\\), which are topological invariants. The reason is rank–nullity. The number of \\(k\\)-simplices splits as \\(\\dim\\ker\\partial_k+\\operatorname{rank}\\partial_k\\), and \\(\\beta_k=\\dim\\ker\\partial_k-\\operatorname{rank}\\partial_{k+1}\\); in the alternating sum the ranks cancel in pairs, leaving the Betti numbers. The identity holds at every stage of building a complex, not just for a finished surface, because it is a statement about any finite chain complex. Choose a surface: a disk, a sphere made as the surface of a tetrahedron, an annulus, or a torus triangulated with nine vertices. Press Play to place the triangles one at a time; the right panel tracks \\(V\\), \\(E\\), \\(F\\) and \\(\\chi\\), and the readout compares the two alternating sums. The Betti numbers can depend on the coefficients, as experiment 4 shows, but \\(\\chi\\) cannot, so it is the same whether homology is computed over \\(\\mathbb F_2\\), as here, or over \\(\\mathbb Q\\). The disk has \\(\\chi=1\\), the sphere 2, and the annulus and the torus 0, so \\(\\chi\\) alone cannot tell the annulus from the torus; the Betti numbers can.",
+          "三角形分割した曲面のオイラー標数 \\(\\chi=V-E+F\\) は、オイラーが凸多面体について初めて気づいたもので、凸多面体ではいつも2です。それが三角形分割によらない理由をホモロジーが説明します。\\(\\chi\\) はベッチ数の交代和 \\(\\chi=\\beta_0-\\beta_1+\\beta_2\\) に等しく、ベッチ数は位相不変量だからです。理由は階数・退化次数の定理です。\\(k\\) 単体の個数は \\(\\dim\\ker\\partial_k+\\operatorname{rank}\\partial_k\\) に分かれ、\\(\\beta_k=\\dim\\ker\\partial_k-\\operatorname{rank}\\partial_{k+1}\\) です。交代和では階数が2つずつ打ち消し合い、ベッチ数だけが残ります。この等式は任意の有限チェイン複体についての主張なので、完成した曲面だけでなく、複体を組み立てるどの段階でも成り立ちます。曲面を選んでください。円板、四面体の表面としての球面、円環、9頂点で三角形分割したトーラスです。再生を押すと三角形を1枚ずつ置き、右の図は \\(V\\)、\\(E\\)、\\(F\\)、\\(\\chi\\) を追い、読み取り欄は2つの交代和を比べます。実験4で見るようにベッチ数は係数によって変わりえますが、\\(\\chi\\) は変わりません。ここでのように \\(\\mathbb F_2\\) 上で計算しても、\\(\\mathbb Q\\) 上で計算しても同じです。円板は \\(\\chi=1\\)、球面は2、円環とトーラスは0なので、\\(\\chi\\) だけでは円環とトーラスを区別できませんが、ベッチ数なら区別できます。"
         ],
-        "formula": "\\chi=V-E+F=\\beta_0-\\beta_1+\\beta_2",
+        "formula": "\\chi=V-E+F=\\sum_k(-1)^k\\dim C_k=\\sum_k(-1)^k\\beta_k",
         "example": [
-          "A tetrahedron surface has 4 − 6 + 4 = 2 with β = (1, 0, 1). The 3 by 3 torus has 9 − 27 + 18 = 0 with β = (1, 2, 1).",
-          "四面体の表面は 4 − 6 + 4 = 2 で β = (1, 0, 1) です。3×3 のトーラスは 9 − 27 + 18 = 0 で β = (1, 2, 1) です。"
+          "A tetrahedron surface has \\(4-6+4=2\\), with \\(\\beta=(1,0,1)\\). The \\(3\\times3\\) torus has \\(9-27+18=0\\), with \\(\\beta=(1,2,1)\\).",
+          "四面体の表面は \\(4-6+4=2\\) で \\(\\beta=(1,0,1)\\) です。\\(3\\times3\\) のトーラスは \\(9-27+18=0\\) で \\(\\beta=(1,2,1)\\) です。"
         ],
         "caution": [
-          "The sphere here is the surface of the tetrahedron, not the solid. Betti numbers are computed over the two-element field; χ is the same over any field.",
-          "ここでの球面は四面体の表面であり、中身の詰まった立体ではありません。ベッチ数は2元体上で計算しています。χ はどの体で計算しても同じです。"
+          "The sphere here is the surface of the tetrahedron, not the solid. Betti numbers are computed over the two-element field; \\(\\chi\\) is the same over any field.",
+          "ここでの球面は四面体の表面であり、中身の詰まった立体ではありません。ベッチ数は2元体上で計算しています。\\(\\chi\\) はどの体で計算しても同じです。"
         ],
         "question": [
           "Why does a disk have Euler characteristic one?",
           "円板のオイラー標数が1なのはなぜですか？"
         ],
         "answer": [
-          "It has one component and no positive-dimensional homology.",
-          "連結成分が1つで、正の次元のホモロジーがないためです。"
+          "It has one component and no homology in positive dimensions: \\(\\beta=(1,0,0)\\).",
+          "連結成分が1つで、正の次元のホモロジーがないからです。\\(\\beta=(1,0,0)\\) です。"
         ],
         "params": [
           [
@@ -2291,6 +2291,243 @@
                 "トーラス"
               ]
             ]
+          ]
+        ],
+        "source": "Allen Hatcher · Algebraic Topology, Chapter 2",
+        "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+      },
+      {
+        "id": "at-coefficients",
+        "title": [
+          "4. Torsion and coefficients: the Klein bottle over \\(\\mathbb Z\\), \\(\\mathbb Q\\) and \\(\\mathbb F_2\\)",
+          "4. ねじれと係数：\\(\\mathbb Z\\)・\\(\\mathbb Q\\)・\\(\\mathbb F_2\\) 上のクラインの壺"
+        ],
+        "body": [
+          "Homology with integer coefficients can contain torsion, elements of finite order. The Klein bottle is the square with one pair of sides glued straight across and the other pair glued with a flip. Call the sides \\(a\\) (glued straight) and \\(b\\) (glued with the flip). Its homology is \\(H_0=\\mathbb Z\\), \\(H_1=\\mathbb Z\\oplus\\mathbb Z/2\\) and \\(H_2=0\\): the loop \\(b\\) is not a boundary, but twice it is, because the boundary of the whole square, with every triangle oriented the same way, runs along \\(a\\) once in each direction but along \\(b\\) twice in the same direction, so it equals \\(2b\\). The coefficients decide what can be seen. Over \\(\\mathbb Q\\) one may halve, \\(b=\\partial(\\tfrac12\\,\\text{square})\\) is a boundary, the torsion vanishes and \\(\\beta=(1,1,0)\\). Over \\(\\mathbb F_2\\), \\(2b=0\\), so the whole square is a cycle and \\(\\beta=(1,2,1)\\), the same as the torus. The universal coefficient theorem makes this exact: each summand \\(\\mathbb Z/m\\) with \\(m\\) even in \\(H_k(\\mathbb Z)\\) adds one to both \\(\\beta_k\\) and \\(\\beta_{k+1}\\) over \\(\\mathbb F_2\\). Each surface is triangulated as a \\(4\\times4\\) grid on the square and drawn in space: the torus round, the Klein bottle as the figure-eight immersion, and the projective plane as Steiner's Roman surface. The last two pass through themselves, as every closed one-sided surface in three dimensions must. Choose a surface, a coefficient ring and a chain to highlight. The readout gives the homology computed from the integer boundary matrices by the Smith normal form, and says whether the highlighted cycle is a boundary over the chosen ring.",
+          "整数係数のホモロジーは、有限位数の元であるねじれを含むことがあります。クラインの壺は、正方形の向かい合う辺の一方の組をそのまま、もう一方の組を裏返して貼り合わせたものです。そのまま貼る辺を \\(a\\)、裏返して貼る辺を \\(b\\) とします。ホモロジーは \\(H_0=\\mathbb Z\\)、\\(H_1=\\mathbb Z\\oplus\\mathbb Z/2\\)、\\(H_2=0\\) です。ループ \\(b\\) は境界ではありませんが、その2倍は境界です。すべての三角形を同じ向きにそろえた正方形全体の境界は、\\(a\\) を両方向に1回ずつ、\\(b\\) を同じ向きに2回たどるので \\(2b\\) に等しいからです。何が見えるかは係数で決まります。\\(\\mathbb Q\\) 上では2で割れるので \\(b=\\partial(\\tfrac12\\,\\text{正方形})\\) は境界になり、ねじれは消えて \\(\\beta=(1,1,0)\\) です。\\(\\mathbb F_2\\) 上では \\(2b=0\\) なので正方形全体がサイクルになり、\\(\\beta=(1,2,1)\\) とトーラスと同じになります。普遍係数定理がこれを正確にします。\\(H_k(\\mathbb Z)\\) の \\(m\\) が偶数の直和成分 \\(\\mathbb Z/m\\) は、それぞれ \\(\\mathbb F_2\\) 上の \\(\\beta_k\\) と \\(\\beta_{k+1}\\) を1ずつ増やします。どの曲面も正方形上の \\(4\\times4\\) の格子で三角形分割し、空間に描いています。トーラスは丸く、クラインの壺は8の字のはめ込みとして、射影平面はシュタイナーのローマ曲面として描いています。後の2つは自分自身を貫きます。3次元の閉じた片側曲面はすべてそうならざるをえません。曲面、係数環、強調するチェインを選んでください。読み取り欄には整数の境界行列からスミス標準形で計算したホモロジーと、強調したサイクルが選んだ係数環で境界かどうかを示します。"
+        ],
+        "formula": "H_1(K;\\mathbb Z)\\cong\\mathbb Z\\oplus\\mathbb Z/2,\\qquad \\beta_k(\\mathbb F_2)=\\beta_k(\\mathbb Q)+t_k+t_{k-1}",
+        "example": [
+          "For the projective plane, \\(H_1(\\mathbb Z)=\\mathbb Z/2\\) and \\(H_2(\\mathbb Z)=0\\), so \\(t_1=1\\) and \\(\\beta(\\mathbb Q)=(1,0,0)\\). Over \\(\\mathbb F_2\\), \\(\\beta_1=0+1+0=1\\) and \\(\\beta_2=0+0+1=1\\), so \\(\\beta(\\mathbb F_2)=(1,1,1)\\), and both alternating sums give \\(\\chi=1\\). Here \\(t_k\\) counts the summands \\(\\mathbb Z/m\\), \\(m\\) even, of \\(H_k(\\mathbb Z)\\).",
+          "射影平面では \\(H_1(\\mathbb Z)=\\mathbb Z/2\\)、\\(H_2(\\mathbb Z)=0\\) なので \\(t_1=1\\)、\\(\\beta(\\mathbb Q)=(1,0,0)\\) です。\\(\\mathbb F_2\\) 上では \\(\\beta_1=0+1+0=1\\)、\\(\\beta_2=0+0+1=1\\) なので \\(\\beta(\\mathbb F_2)=(1,1,1)\\) で、どちらの交代和も \\(\\chi=1\\) です。ここで \\(t_k\\) は \\(H_k(\\mathbb Z)\\) の \\(m\\) が偶数の直和成分 \\(\\mathbb Z/m\\) の個数です。"
+        ],
+        "caution": [
+          "The Euler characteristic cannot see torsion: \\(\\chi\\) is the same over every field, so the Klein bottle and the torus, both with \\(\\chi=0\\), are told apart only by \\(H_1\\) over \\(\\mathbb Z\\) or \\(\\mathbb Q\\).",
+          "オイラー標数はねじれを見ることができません。\\(\\chi\\) はどの体でも同じなので、どちらも \\(\\chi=0\\) のクラインの壺とトーラスは、\\(\\mathbb Z\\) か \\(\\mathbb Q\\) 上の \\(H_1\\) でしか区別できません。"
+        ],
+        "question": [
+          "Why is the Klein bottle's loop \\(b\\) a boundary over \\(\\mathbb Q\\) but not over \\(\\mathbb Z\\)?",
+          "クラインの壺のループ \\(b\\) が \\(\\mathbb Q\\) 上では境界なのに \\(\\mathbb Z\\) 上では境界でないのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(2b=\\partial(\\text{square})\\): over \\(\\mathbb Q\\) one may divide by 2, so \\(b=\\partial(\\tfrac12\\,\\text{square})\\), but no integer 2-chain has boundary \\(b\\).",
+          "\\(2b=\\partial(\\text{正方形})\\) だからです。\\(\\mathbb Q\\) 上では2で割れるので \\(b=\\partial(\\tfrac12\\,\\text{正方形})\\) ですが、境界が \\(b\\) になる整数の2チェインはありません。"
+        ],
+        "params": [
+          [
+            "surf",
+            "Surface",
+            "曲面",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "Torus",
+                "トーラス"
+              ],
+              [
+                "Klein bottle",
+                "クラインの壺"
+              ],
+              [
+                "Projective plane",
+                "射影平面"
+              ]
+            ]
+          ],
+          [
+            "ring",
+            "Coefficients",
+            "係数",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Integers",
+                "整数"
+              ],
+              [
+                "Rationals",
+                "有理数"
+              ],
+              [
+                "Two-element field",
+                "2元体"
+              ]
+            ]
+          ],
+          [
+            "cyc",
+            "Highlighted chain",
+            "強調するチェイン",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "Side a",
+                "辺 a"
+              ],
+              [
+                "Side b",
+                "辺 b"
+              ],
+              [
+                "Whole square",
+                "正方形全体"
+              ]
+            ]
+          ]
+        ],
+        "source": "Allen Hatcher · Algebraic Topology, Chapter 2",
+        "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+      },
+      {
+        "id": "at-borsuk",
+        "title": [
+          "5. Borsuk–Ulam: antipodal points with the same weather",
+          "5. ボルスク・ウラムの定理：天気の同じ対蹠点"
+        ],
+        "body": [
+          "The Borsuk–Ulam theorem says that every continuous map \\(f:S^2\\to\\mathbb R^2\\) sends some pair of antipodal points to the same value: at any moment there are two opposite points on the Earth with the same temperature and the same pressure. The proof is algebraic topology. Suppose \\(f(x)\\ne f(-x)\\) everywhere. Then \\(g(x)=f(x)-f(-x)\\) never vanishes and is odd, \\(g(-x)=-g(x)\\), so \\(x\\mapsto g(x)/|g(x)|\\) is an odd map from the sphere to the circle. On the equator it is an odd map of the circle to itself, and an odd circle map has odd degree, so it cannot be deformed to a constant; but it extends over the upper hemisphere, a disk, so it can be. The contradiction shows that \\(g\\) has a zero. The sphere here carries a smooth weather \\(f=(f_1,f_2)\\) built from polynomials in the coordinates, with the temperature \\(f_1\\) shown in color. The blue curve is where \\(g_1=0\\), that is \\(f_1(x)=f_1(-x)\\), and the orange curve is where \\(g_2=0\\); both curves are symmetric under the antipodal map. They cross at the Borsuk–Ulam points, which come in antipodal pairs, shown in gold and joined through the center. Generically the number of pairs is odd. Drag the probe point and compare \\(f(x)\\) with \\(f(-x)\\) in the readout; change the weather and the curves and crossings move, but a crossing always survives. The panel on the right shows the same curves on a longitude–latitude map.",
+          "ボルスク・ウラムの定理によれば、連続写像 \\(f:S^2\\to\\mathbb R^2\\) はどれも、ある対蹠点の組を同じ値に送ります。つまりどの瞬間にも、地球上には気温も気圧も等しい正反対の2地点があります。証明は代数的位相幾何です。どこでも \\(f(x)\\ne f(-x)\\) だと仮定します。すると \\(g(x)=f(x)-f(-x)\\) は決して0にならず、\\(g(-x)=-g(x)\\) と奇関数なので、\\(x\\mapsto g(x)/|g(x)|\\) は球面から円周への奇写像になります。赤道上ではこれは円周からそれ自身への奇写像で、円周の奇写像の写像度は奇数なので、定数写像に変形できません。ところがこれは上半球、つまり円板の上に拡張されるので、変形できるはずです。この矛盾から \\(g\\) は零点をもちます。ここでの球面には座標の多項式から作った滑らかな天気 \\(f=(f_1,f_2)\\) があり、気温 \\(f_1\\) を色で示しています。青い曲線は \\(g_1=0\\)、つまり \\(f_1(x)=f_1(-x)\\) となる所、橙の曲線は \\(g_2=0\\) となる所で、どちらの曲線も対蹠写像で対称です。2つの曲線はボルスク・ウラム点で交わります。この点は対蹠点の組で現れ、金色で示して中心を通る線で結んでいます。一般には組の数は奇数です。探針の点をドラッグして、読み取り欄で \\(f(x)\\) と \\(f(-x)\\) を比べてください。天気を変えると曲線も交点も動きますが、交点は必ず残ります。右の図は同じ曲線を経度・緯度の地図に描いたものです。"
+        ],
+        "formula": "f:S^2\\to\\mathbb R^2\\ \\text{continuous}\\ \\Longrightarrow\\ \\exists\\,x\\in S^2:\\ f(x)=f(-x)",
+        "example": [
+          "On the circle the statement is one-dimensional. For \\(f(\\theta)=\\cos\\theta+\\tfrac12\\sin2\\theta\\), \\(g(\\theta)=f(\\theta)-f(\\theta+\\pi)=2\\cos\\theta\\), because the term \\(\\tfrac12\\sin2\\theta\\) takes the same value at antipodal points. So \\(g\\) vanishes at \\(\\theta=\\pm\\tfrac\\pi2\\), and the antipodal points \\((0,\\pm1)\\) carry the same value \\(f=0\\).",
+          "円周の上では主張は1次元になります。\\(f(\\theta)=\\cos\\theta+\\tfrac12\\sin2\\theta\\) では、項 \\(\\tfrac12\\sin2\\theta\\) が対蹠点で同じ値をとるので \\(g(\\theta)=f(\\theta)-f(\\theta+\\pi)=2\\cos\\theta\\) です。よって \\(g\\) は \\(\\theta=\\pm\\tfrac\\pi2\\) で0になり、対蹠点 \\((0,\\pm1)\\) は同じ値 \\(f=0\\) をとります。"
+        ],
+        "caution": [
+          "The theorem needs continuity, and two functions is the most it can handle on \\(S^2\\): the three coordinates \\(x\\mapsto x\\in\\mathbb R^3\\) agree at no antipodal pair.",
+          "定理には連続性が必要で、\\(S^2\\) 上で扱えるのは関数2つまでです。3つの座標関数 \\(x\\mapsto x\\in\\mathbb R^3\\) は、どの対蹠点の組でも一致しません。"
+        ],
+        "question": [
+          "Why do the zeros of \\(g(x)=f(x)-f(-x)\\) come in antipodal pairs?",
+          "\\(g(x)=f(x)-f(-x)\\) の零点が対蹠点の組で現れるのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(g\\) is odd: \\(g(-x)=-g(x)\\), so \\(g(x)=0\\) implies \\(g(-x)=0\\).",
+          "\\(g\\) が奇関数だからです。\\(g(-x)=-g(x)\\) なので、\\(g(x)=0\\) なら \\(g(-x)=0\\) です。"
+        ],
+        "params": [
+          [
+            "seed",
+            "Weather pattern",
+            "天気の型",
+            1,
+            8,
+            1,
+            3
+          ],
+          [
+            "lon",
+            "Probe longitude (°)",
+            "探針の経度（°）",
+            -180,
+            180,
+            1,
+            30
+          ],
+          [
+            "lat",
+            "Probe latitude (°)",
+            "探針の緯度（°）",
+            -90,
+            90,
+            1,
+            20
+          ]
+        ],
+        "source": "Allen Hatcher · Algebraic Topology, Chapter 2",
+        "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+      },
+      {
+        "id": "at-sperner",
+        "title": [
+          "6. Brouwer and Sperner: finding a fixed point",
+          "6. ブラウワーとシュペルナー：不動点を見つける"
+        ],
+        "body": [
+          "Brouwer's fixed-point theorem says that every continuous map of a closed disk, or a triangle, to itself fixes some point. Homology proves it in a line. If \\(f(x)\\ne x\\) everywhere, the ray from \\(f(x)\\) through \\(x\\) meets the boundary at a point \\(r(x)\\), and \\(r\\) is a retraction of the disk onto its boundary circle. Then the identity of \\(H_1(S^1)=\\mathbb Z\\) would factor through \\(H_1(D^2)=0\\), which is impossible. Sperner's lemma is the combinatorial shadow of that argument, and it actually finds the fixed point. Subdivide the triangle and give each vertex \\(v\\) a label \\(i\\in\\{1,2,3\\}\\) for which the barycentric coordinate drops, \\(f(v)_i<v_i\\), taking the smallest such \\(i\\). On the side opposite corner \\(i\\) the coordinate \\(v_i\\) is 0, so the label \\(i\\) never appears there: this is a Sperner labeling. The lemma says that the number of small triangles carrying all three labels is odd, hence at least one, by a parity count of the edges labeled \\(\\{1,2\\}\\) that is a discrete version of the degree argument. As the mesh is refined, the fully labeled triangles shrink onto fixed points of \\(f\\). Here \\(f\\) is the map below in barycentric coordinates: it permutes the corners cyclically by \\(P\\), pulls toward the point \\(q\\), which you can drag, and sharpens with the exponent \\(\\gamma\\). The colors are the labels, the gold triangles are fully labeled, and the arrows show the displacement \\(f(x)-x\\). Increase the subdivision and watch the gold triangles close in on the fixed point.",
+          "ブラウワーの不動点定理によれば、閉円板や三角形からそれ自身への連続写像はどれも、ある点を動かしません。ホモロジーなら1行で証明できます。どこでも \\(f(x)\\ne x\\) なら、\\(f(x)\\) から \\(x\\) を通る半直線は境界と点 \\(r(x)\\) で交わり、\\(r\\) は円板からその境界の円周へのレトラクションになります。すると \\(H_1(S^1)=\\mathbb Z\\) の恒等写像が \\(H_1(D^2)=0\\) を経由することになり、不可能です。シュペルナーの補題はこの議論の組合せ的な影で、実際に不動点を見つけてくれます。三角形を細分し、各頂点 \\(v\\) に、重心座標が減る添字 \\(i\\in\\{1,2,3\\}\\)、つまり \\(f(v)_i<v_i\\) となる \\(i\\) のうち最小のものをラベルとして付けます。頂点 \\(i\\) の向かいの辺では座標 \\(v_i\\) が0なので、ラベル \\(i\\) はそこに現れません。これがシュペルナーのラベル付けです。補題によれば、3つのラベルすべてをもつ小三角形の数は奇数で、したがって少なくとも1つあります。証明はラベル \\(\\{1,2\\}\\) の辺の偶奇を数えるもので、写像度の議論の離散版です。細分を細かくすると、全ラベル三角形は \\(f\\) の不動点へ縮んでいきます。ここでの \\(f\\) は重心座標での下の写像です。\\(P\\) で頂点を巡回的に入れ替え、ドラッグできる点 \\(q\\) へ引き寄せ、指数 \\(\\gamma\\) で鋭くします。色がラベル、金色の三角形が全ラベル三角形、矢印が変位 \\(f(x)-x\\) です。細分を増やして、金色の三角形が不動点に迫っていく様子を見てください。"
+        ],
+        "formula": "f(\\lambda)=\\frac{\\mu^{\\gamma}}{\\sum_j\\mu_j^{\\gamma}},\\quad \\mu=(1-s)P\\lambda+s\\,q,\\qquad \\#\\{\\text{fully labeled triangles}\\}\\ \\text{is odd}",
+        "example": [
+          "Subdivide each side into \\(n=2\\) parts and label by the rule above. Corner \\(i\\) has \\(v_i=1\\) and the other coordinates 0, so unless \\(f\\) fixes it, its label is \\(i\\): the corners get 1, 2 and 3. Of the four small triangles an odd number, one or three, are then fully labeled.",
+          "各辺を \\(n=2\\) 等分し、上の規則でラベルを付けます。頂点 \\(i\\) は \\(v_i=1\\) でほかの座標が0なので、\\(f\\) がそれを固定しない限りラベルは \\(i\\) です。つまり頂点のラベルは1、2、3です。すると4つの小三角形のうち奇数個、つまり1個か3個が全ラベル三角形になります。"
+        ],
+        "caution": [
+          "Sperner's lemma locates approximate fixed points: a fully labeled triangle is a place where \\(f\\) moves points little, because \\(f\\) is uniformly continuous. For a map with several fixed points, different subdivisions may find different ones.",
+          "シュペルナーの補題が見つけるのは近似的な不動点です。\\(f\\) は一様連続なので、全ラベル三角形は \\(f\\) が点をあまり動かさない場所です。不動点が複数ある写像では、細分によって異なる不動点が見つかることがあります。"
+        ],
+        "question": [
+          "Why can the label 3 never appear on the side joining corners 1 and 2?",
+          "頂点1と2を結ぶ辺にラベル3が現れないのはなぜですか？"
+        ],
+        "answer": [
+          "On that side \\(v_3=0\\), and \\(f(v)_3\\ge0\\), so \\(f(v)_3<v_3\\) is impossible.",
+          "その辺では \\(v_3=0\\) で、\\(f(v)_3\\ge0\\) なので、\\(f(v)_3<v_3\\) にはなりえないからです。"
+        ],
+        "params": [
+          [
+            "n",
+            "Subdivision \\(n\\)",
+            "細分 \\(n\\)",
+            2,
+            30,
+            1,
+            8
+          ],
+          [
+            "s",
+            "Pull \\(s\\) toward \\(q\\)",
+            "\\(q\\) への引き寄せ \\(s\\)",
+            0.05,
+            1,
+            0.05,
+            0.4
+          ],
+          [
+            "gamma",
+            "Exponent \\(\\gamma\\)",
+            "指数 \\(\\gamma\\)",
+            0.5,
+            3,
+            0.1,
+            1.5
+          ],
+          [
+            "qx",
+            "Point \\(q\\), horizontal",
+            "点 \\(q\\) の横位置",
+            0,
+            1,
+            0.01,
+            0.3
+          ],
+          [
+            "qy",
+            "Point \\(q\\), vertical",
+            "点 \\(q\\) の縦位置",
+            0,
+            0.86,
+            0.01,
+            0.25
           ]
         ],
         "source": "Allen Hatcher · Algebraic Topology, Chapter 2",
@@ -5926,8 +6163,8 @@
       "統計と推測：データの中の信号"
     ],
     "description": [
-      "Sampling, confidence, and regression.",
-      "標本・信頼区間・回帰を探ります。"
+      "Statistics turns data into statements about the process that produced them, with an honest account of the uncertainty. A statistic computed from a random sample is itself random, and its sampling distribution is the basis of every inference: the sample mean has standard error \\(\\sigma/\\sqrt n\\) and, by the central limit theorem, an approximately normal distribution; a confidence interval is a procedure that covers the true parameter in a stated fraction of repeated samples; and least squares fits a line by projecting the data onto the model. For normal data the exact distributions of the \\(t\\), chi-squared and \\(F\\) statistics make small-sample inference possible, and R. A. Fisher's geometry explains them: a sample is a point in space, its mean is the shadow on one line and its standard deviation measures the distance from that line. When no formula is available, the bootstrap resamples the data to estimate a sampling distribution directly. The experiments draw sampling distributions, repeat confidence intervals, fit regression lines, simulate the \\(t\\), chi-squared and \\(F\\) distributions, bootstrap a skewed sample, and turn the \\(t\\) test into an angle in three dimensions.",
+      "統計学は、データからそれを生んだ過程についての主張を、不確かさを正直に添えて引き出します。ランダムな標本から計算した統計量はそれ自身ランダムで、その標本分布があらゆる推測の土台です。標本平均の標準誤差は \\(\\sigma/\\sqrt n\\) で、中心極限定理によりその分布はほぼ正規分布になります。信頼区間は、標本を繰り返したとき決められた割合で真のパラメータを含む手続きです。最小二乗法は、データをモデルに射影して直線を当てはめます。データが正規分布に従うなら、\\(t\\)、カイ二乗、\\(F\\) の各統計量の厳密な分布によって小標本でも推測ができます。R. A. フィッシャーの幾何学はその理由を説明します。標本は空間の1点で、平均はある直線への影、標準偏差はその直線からの距離を測ります。公式が手に入らないときは、ブートストラップがデータを再標本化して標本分布を直接推定します。ここでの実験では、標本分布を描き、信頼区間を繰り返し作り、回帰直線を当てはめ、\\(t\\)・カイ二乗・\\(F\\) 分布をシミュレーションし、歪んだ標本をブートストラップし、\\(t\\) 検定を3次元の角度に置き換えます。"
     ],
     "group": "applications",
     "prerequisite": [
@@ -5944,31 +6181,31 @@
           "1. 標本平均"
         ],
         "body": [
-          "Draw 200 samples of size n from a population and plot the histogram of their means. The means cluster around the population mean with spread σ/√n, whatever the shape of the population, and their histogram approaches the normal curve. Play to draw the samples one at a time.",
-          "母集団から大きさ n の標本を200個引き、その平均のヒストグラムを描きます。母集団の形によらず、平均は母平均のまわりに σ/√n の広がりで集まり、ヒストグラムは正規曲線に近づきます。再生すると標本を1つずつ引く様子が見られます。"
+          "A statistic is a number computed from a sample, and because the sample is random, so is the statistic. Its distribution over all the samples that could have been drawn is its sampling distribution, and every statement of inference is a statement about one. The sample mean \\(\\bar X=\\frac1n\\sum X_i\\) of \\(n\\) independent draws from a population with mean \\(\\mu\\) and standard deviation \\(\\sigma\\) has expectation \\(\\mu\\), so it is unbiased, and variance \\(\\sigma^2/n\\), because the variances of independent terms add and the factor \\(1/n\\) enters squared. Its standard deviation \\(\\sigma/\\sqrt n\\) is the standard error: halving it takes four times the data. The central limit theorem adds the shape: whatever the population, as long as \\(\\sigma\\) is finite, \\(\\sqrt n(\\bar X-\\mu)/\\sigma\\) approaches the standard normal distribution. The experiment draws 200 samples of size \\(n\\) from a normal, a skewed (exponential) or a uniform population, each with mean 0 and standard deviation \\(\\sigma\\), and plots the histogram of their means against the curve \\(N(0,\\sigma^2/n)\\). The upper panel shows the population and the most recent sample. Press Play to watch the histogram build up one sample at a time, and compare the readout's standard deviation of the 200 means with \\(\\sigma/\\sqrt n\\). With the skewed population and small \\(n\\) the means are still visibly skewed; the normal approximation improves as \\(n\\) grows.",
+          "統計量は標本から計算される数で、標本がランダムなので統計量もランダムです。引かれうるすべての標本にわたるその分布が標本分布で、推測のどの主張も標本分布についての主張です。平均 \\(\\mu\\)、標準偏差 \\(\\sigma\\) の母集団から独立に \\(n\\) 個引いた標本平均 \\(\\bar X=\\frac1n\\sum X_i\\) の期待値は \\(\\mu\\) なので不偏です。分散は \\(\\sigma^2/n\\) です。独立な項の分散は足し合わされ、係数 \\(1/n\\) は2乗で効くからです。その標準偏差 \\(\\sigma/\\sqrt n\\) が標準誤差で、半分にするには4倍のデータが必要です。中心極限定理は形も教えてくれます。\\(\\sigma\\) が有限である限り母集団が何であっても、\\(\\sqrt n(\\bar X-\\mu)/\\sigma\\) は標準正規分布に近づきます。この実験では、平均0、標準偏差 \\(\\sigma\\) の正規・歪んだ（指数）・一様のいずれかの母集団から大きさ \\(n\\) の標本を200個引き、その平均のヒストグラムを曲線 \\(N(0,\\sigma^2/n)\\) と比べます。上の図は母集団と最新の標本です。再生するとヒストグラムが標本1つずつ積み上がる様子が見られます。読み取り欄の200個の平均の標準偏差を \\(\\sigma/\\sqrt n\\) と比べてください。歪んだ母集団で \\(n\\) が小さいと平均の分布にもまだ歪みが見えますが、\\(n\\) が大きくなるにつれて正規近似は良くなります。"
         ],
-        "formula": "\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
+        "formula": "\\operatorname{E}\\bar X=\\mu,\\qquad \\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
         "example": [
-          "Larger samples reduce the standard error by a square-root law.",
-          "標本が大きいほど標準誤差は平方根則で減ります。"
+          "A population has \\(\\sigma=12\\). With \\(n=36\\) the standard error is \\(12/6=2\\), so about 95% of sample means fall within \\(1.96\\times2\\approx3.9\\) of \\(\\mu\\). Bringing the standard error down to 1 needs \\(n=144\\), four times as many observations.",
+          "母集団の \\(\\sigma=12\\) とします。\\(n=36\\) なら標準誤差は \\(12/6=2\\) で、標本平均の約95%が \\(\\mu\\) から \\(1.96\\times2\\approx3.9\\) 以内に入ります。標準誤差を1まで下げるには \\(n=144\\)、つまり4倍の観測が必要です。"
         ],
         "caution": [
-          "Even a small standard error does not remove bias from a bad sampling frame.",
-          "小さい標準誤差でも、偏った標本枠によるバイアスは消えません。"
+          "Even a small standard error does not remove bias from a bad sampling frame: it measures random scatter, not systematic error.",
+          "小さい標準誤差でも、偏った標本枠によるバイアスは消えません。標準誤差が測るのはランダムなばらつきで、系統誤差ではありません。"
         ],
         "question": [
-          "What changes when n quadruples?",
-          "nを4倍にすると何が変わりますか？"
+          "What changes when \\(n\\) quadruples?",
+          "\\(n\\) を4倍にすると何が変わりますか？"
         ],
         "answer": [
-          "The standard error halves.",
-          "標準誤差が半分になります。"
+          "The standard error \\(\\sigma/\\sqrt n\\) halves.",
+          "標準誤差 \\(\\sigma/\\sqrt n\\) が半分になります。"
         ],
         "params": [
           [
             "n",
-            "Sample size n",
-            "標本サイズ n",
+            "Sample size \\(n\\)",
+            "標本サイズ \\(n\\)",
             4,
             100,
             1,
@@ -5976,8 +6213,8 @@
           ],
           [
             "sigma",
-            "Population spread σ",
-            "母標準偏差 σ",
+            "Population spread \\(\\sigma\\)",
+            "母標準偏差 \\(\\sigma\\)",
             0.5,
             3,
             0.1,
@@ -6017,13 +6254,13 @@
           "2. 信頼区間"
         ],
         "body": [
-          "Fifty samples are drawn from a population with known σ, and each gives the interval x̄ ± zσ/√n. Move the confidence level: the samples stay the same, the critical value z changes, and every interval widens or narrows together. Count how many intervals miss the true mean.",
-          "既知の σ を持つ母集団から50個の標本を引き、それぞれから区間 x̄ ± zσ/√n を作ります。信頼水準を動かしても標本は同じで、臨界値 z が変わり、すべての区間が一斉に広がったり狭まったりします。真の平均を外した区間の数を数えてみましょう。"
+          "A confidence interval turns the sampling distribution into a statement about the unknown parameter. If the population is normal with known \\(\\sigma\\), then \\(Z=(\\bar X-\\mu)/(\\sigma/\\sqrt n)\\) has the standard normal distribution whatever \\(\\mu\\) is, so \\(P(|Z|\\le z_{\\alpha/2})=1-\\alpha\\), where \\(z_{\\alpha/2}\\) cuts off probability \\(\\alpha/2\\) in each tail. Rearranging the inequality inside the probability gives the interval \\(\\bar X\\pm z_{\\alpha/2}\\,\\sigma/\\sqrt n\\), which contains \\(\\mu\\) with probability \\(1-\\alpha\\). The probability belongs to the procedure: before the data arrive the interval is random and \\(\\mu\\) is fixed. The experiment repeats the procedure on 50 samples of size \\(n\\) from a population with \\(\\mu=10\\) and \\(\\sigma=2\\). Each horizontal bar is one interval, and orange bars miss \\(\\mu\\). The left panel shows where the critical value comes from, the central area \\(1-\\alpha\\) under the standard normal curve. Moving the confidence level keeps the same 50 samples and rescales every interval at once, because only \\(z_{\\alpha/2}\\) changes; moving \\(n\\) draws fresh samples and narrows every interval by the factor \\(1/\\sqrt n\\). On average a fraction \\(\\alpha\\) of the intervals miss, so 50 intervals at 95% give about 2.5 misses, and the count varies from run to run. When \\(\\sigma\\) is unknown it is replaced by the sample standard deviation and \\(z_{\\alpha/2}\\) by a Student \\(t\\) quantile, the subject of experiment 4.",
+          "信頼区間は、標本分布を未知のパラメータについての主張に変えます。母集団が正規分布で \\(\\sigma\\) が既知なら、\\(Z=(\\bar X-\\mu)/(\\sigma/\\sqrt n)\\) は \\(\\mu\\) が何であっても標準正規分布に従うので、\\(P(|Z|\\le z_{\\alpha/2})=1-\\alpha\\) です。ここで \\(z_{\\alpha/2}\\) は両側の裾にそれぞれ確率 \\(\\alpha/2\\) を切り取る値です。確率の中の不等式を変形すると区間 \\(\\bar X\\pm z_{\\alpha/2}\\,\\sigma/\\sqrt n\\) が得られ、これは確率 \\(1-\\alpha\\) で \\(\\mu\\) を含みます。この確率は手続きのものです。データが来る前、区間はランダムで \\(\\mu\\) は固定されています。実験では、\\(\\mu=10\\)、\\(\\sigma=2\\) の母集団から大きさ \\(n\\) の標本を50個取り、手続きを繰り返します。横棒1本が区間1つで、橙の棒は \\(\\mu\\) を外しています。左の図は臨界値の由来、つまり標準正規曲線の下の中央の面積 \\(1-\\alpha\\) を示します。信頼水準を動かしても50個の標本は同じで、\\(z_{\\alpha/2}\\) だけが変わるため、すべての区間の幅が一斉に変わります。\\(n\\) を動かすと新しい標本が引かれ、すべての区間が \\(1/\\sqrt n\\) に比例して狭くなります。平均すると区間の割合 \\(\\alpha\\) が外れるので、95%の区間50個ならおよそ2.5個が外れ、その数は回ごとにばらつきます。\\(\\sigma\\) が未知のときは標本標準偏差で置き換え、\\(z_{\\alpha/2}\\) をスチューデントの \\(t\\) 分布の分位点に替えます。それが実験4の主題です。"
         ],
         "formula": "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n},\\qquad P\\bigl(|Z|\\le z_{\\alpha/2}\\bigr)=1-\\alpha",
         "example": [
-          "Higher confidence requires a wider interval under the same data model.",
-          "同じデータモデルでは、信頼水準が高いほど区間は広くなります。"
+          "With \\(n=25\\), \\(\\sigma=2\\) and \\(\\bar x=10.6\\), the 95% interval is \\(10.6\\pm1.96\\cdot2/5=10.6\\pm0.784\\), that is \\([9.82,\\,11.38]\\). At 99%, \\(z_{0.005}=2.576\\) and the half-width grows to \\(1.03\\).",
+          "\\(n=25\\)、\\(\\sigma=2\\)、\\(\\bar x=10.6\\) なら、95%区間は \\(10.6\\pm1.96\\cdot2/5=10.6\\pm0.784\\)、つまり \\([9.82,\\,11.38]\\) です。99%では \\(z_{0.005}=2.576\\) で、半幅は \\(1.03\\) に広がります。"
         ],
         "caution": [
           "The 95% describes the long-run coverage of the procedure over repeated samples; it is not a probability statement about this one fixed parameter.",
@@ -6031,17 +6268,17 @@
         ],
         "question": [
           "What narrows the interval?",
-          "区間を狭めるものは？"
+          "区間を狭めるものは何ですか？"
         ],
         "answer": [
-          "More observations or less variability.",
-          "観測数の増加または変動の減少です。"
+          "More observations, less variability, or a lower confidence level: the half-width is \\(z_{\\alpha/2}\\sigma/\\sqrt n\\).",
+          "観測を増やすこと、ばらつきを減らすこと、信頼水準を下げることです。半幅は \\(z_{\\alpha/2}\\sigma/\\sqrt n\\) です。"
         ],
         "params": [
           [
             "n",
-            "Sample size n",
-            "標本サイズ n",
+            "Sample size \\(n\\)",
+            "標本サイズ \\(n\\)",
             4,
             100,
             1,
@@ -6067,31 +6304,31 @@
           "3. 最小二乗回帰"
         ],
         "body": [
-          "Twelve points are drawn around the line y = 1 + slope·x with normal noise of the chosen scale. The least-squares line is refitted as you drag any point. Orange segments are residuals; the shaded band is the 95% confidence band for the mean response, and the right panel plots the residuals against x.",
-          "12個の点を直線 y = 1 + 傾き·x のまわりに、選んだ大きさの正規ノイズで生成します。どの点をドラッグしても最小二乗直線が当てはめ直されます。橙の線分が残差、網掛けが平均応答の95%信頼帯で、右図は x に対する残差です。"
+          "Least squares fits the line \\(\\hat y=\\hat\\beta_0+\\hat\\beta_1x\\) that makes the sum of squared residuals \\(\\sum(y_i-\\hat y_i)^2\\) as small as possible. Setting its derivatives with respect to the two coefficients to zero gives the normal equations, whose solution is below: the slope is the covariance of \\(x\\) and \\(y\\) divided by the variance of \\(x\\), and the intercept makes the line pass through the point of means \\((\\bar x,\\bar y)\\). In matrix form, with the design matrix \\(X\\) whose rows are \\((1,x_i)\\), the solution is \\(\\hat\\beta=(X^TX)^{-1}X^Ty\\). The residuals sum to zero and are uncorrelated with \\(x\\), which is the normal equations again. If the errors are independent with variance \\(\\sigma^2\\), the residual variance \\(s^2=\\sum e_i^2/(n-2)\\) estimates \\(\\sigma^2\\), two degrees of freedom being spent on the two coefficients, and \\(\\hat\\beta_1\\pm t_{0.975,n-2}\\,s/\\sqrt{S_{xx}}\\) is a 95% interval for the slope. Twelve points are generated around the line \\(y=1+\\beta_1x\\) with normal noise of the chosen scale. Drag any point: the line refits, always through \\((\\bar x,\\bar y)\\), and a point far from \\(\\bar x\\) pulls the slope hardest because it carries the most weight in \\(S_{xx}\\). The shaded band is the 95% confidence band for the mean response, narrowest at \\(\\bar x\\). The right panel plots the residuals against \\(x\\); a curved pattern there would say that the straight-line model is wrong.",
+          "最小二乗法は、残差平方和 \\(\\sum(y_i-\\hat y_i)^2\\) を最小にする直線 \\(\\hat y=\\hat\\beta_0+\\hat\\beta_1x\\) を当てはめます。2つの係数についての導関数を0とおくと正規方程式が得られ、その解が下の式です。傾きは \\(x\\) と \\(y\\) の共分散を \\(x\\) の分散で割ったもので、切片は直線が平均の点 \\((\\bar x,\\bar y)\\) を通るように決まります。行列で書くと、行が \\((1,x_i)\\) の計画行列 \\(X\\) を使って \\(\\hat\\beta=(X^TX)^{-1}X^Ty\\) です。残差の和は0で、残差は \\(x\\) と無相関です。これも正規方程式そのものです。誤差が独立で分散 \\(\\sigma^2\\) なら、残差分散 \\(s^2=\\sum e_i^2/(n-2)\\) が \\(\\sigma^2\\) を推定します。2つの係数に自由度を2つ使うためです。そして \\(\\hat\\beta_1\\pm t_{0.975,n-2}\\,s/\\sqrt{S_{xx}}\\) が傾きの95%区間です。直線 \\(y=1+\\beta_1x\\) のまわりに、選んだ大きさの正規ノイズで12個の点を生成します。どの点もドラッグできます。直線は当てはめ直されて常に \\((\\bar x,\\bar y)\\) を通り、\\(\\bar x\\) から遠い点ほど \\(S_{xx}\\) への寄与が大きいので傾きを強く引っ張ります。網掛けは平均応答の95%信頼帯で、\\(\\bar x\\) で最も狭くなります。右の図は \\(x\\) に対する残差です。そこに曲がった模様が見えたら、直線モデルが間違っているしるしです。"
         ],
-        "formula": "\\hat\\beta=(X^TX)^{-1}X^Ty,\\qquad \\hat\\beta_1=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\quad \\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x",
+        "formula": "\\hat\\beta=(X^TX)^{-1}X^Ty,\\qquad \\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\quad \\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x",
         "example": [
-          "The fitted line minimizes the sum of squared residuals.",
-          "回帰直線は残差平方和を最小にします。"
+          "For the points \\((0,1)\\), \\((1,3)\\), \\((2,2)\\), \\((3,5)\\): \\(\\bar x=1.5\\), \\(\\bar y=2.75\\), \\(S_{xx}=5\\) and \\(S_{xy}=5.5\\), so \\(\\hat\\beta_1=1.1\\) and \\(\\hat\\beta_0=2.75-1.1\\cdot1.5=1.1\\). The residuals are \\(-0.1,\\,0.8,\\,-1.3,\\,0.6\\), which sum to zero.",
+          "点 \\((0,1)\\)、\\((1,3)\\)、\\((2,2)\\)、\\((3,5)\\) では \\(\\bar x=1.5\\)、\\(\\bar y=2.75\\)、\\(S_{xx}=5\\)、\\(S_{xy}=5.5\\) なので、\\(\\hat\\beta_1=1.1\\)、\\(\\hat\\beta_0=2.75-1.1\\cdot1.5=1.1\\) です。残差は \\(-0.1,\\,0.8,\\,-1.3,\\,0.6\\) で、和は0です。"
         ],
         "caution": [
-          "Association in a fitted line does not establish causation.",
-          "回帰直線の関連だけでは因果は証明されません。"
+          "Association in a fitted line does not establish causation, and the band covers the mean response, not new individual observations, which need the wider prediction band.",
+          "回帰直線に表れる関連だけでは因果は示せません。また、網掛けの帯が含むのは平均応答で、個々の新しい観測ではありません。新しい観測にはより広い予測帯が必要です。"
         ],
         "question": [
           "What does a residual measure?",
           "残差は何を測りますか？"
         ],
         "answer": [
-          "Observed response minus fitted response.",
-          "観測応答から予測応答を引いたものです。"
+          "The observed response minus the fitted response, \\(e_i=y_i-\\hat y_i\\): the vertical distance from the point to the line.",
+          "観測応答から当てはめた応答を引いたもの \\(e_i=y_i-\\hat y_i\\)、つまり点から直線までの鉛直距離です。"
         ],
         "params": [
           [
             "slope",
-            "Slope",
-            "傾き",
+            "Slope \\(\\beta_1\\)",
+            "傾き \\(\\beta_1\\)",
             -0.5,
             2,
             0.05,
@@ -6099,12 +6336,222 @@
           ],
           [
             "noise",
-            "Noise scale σ",
-            "ノイズの大きさ σ",
+            "Noise scale \\(\\sigma\\)",
+            "ノイズの大きさ \\(\\sigma\\)",
             0,
             0.8,
             0.05,
             0.4
+          ]
+        ],
+        "source": "OpenStax · Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      },
+      {
+        "id": "si-sampling",
+        "title": [
+          "4. Sampling distributions: t, chi-squared and F",
+          "4. 標本分布：t・カイ二乗・F"
+        ],
+        "body": [
+          "When \\(\\sigma\\) is unknown, inference uses statistics whose distributions do not depend on it. For a sample of \\(n\\) from \\(N(\\mu,\\sigma^2)\\), three facts carry most of classical statistics. The scaled sample variance \\((n-1)S^2/\\sigma^2\\) has the chi-squared distribution with \\(n-1\\) degrees of freedom, the distribution of a sum of \\(n-1\\) squared independent standard normals; one degree of freedom is lost because the deviations \\(X_i-\\bar X\\) add to zero. The sample mean and \\(S^2\\) are independent (experiment 6 shows why), so \\(T=(\\bar X-\\mu)/(S/\\sqrt n)\\), a standard normal divided by the square root of an independent \\(\\chi^2_{n-1}/(n-1)\\), has Student's \\(t\\) distribution with \\(n-1\\) degrees of freedom. And the ratio of the sample variances of two independent samples from populations with equal \\(\\sigma\\), \\(F=S_1^2/S_2^2\\), has the \\(F\\) distribution with \\((n-1,\\,m-1)\\) degrees of freedom. Choose a statistic and the sample sizes. The histogram shows 4000 values computed from simulated normal samples, the curve is the exact density, and the shaded tail beyond the critical value holds 5% of the probability (2.5% in each tail for \\(t\\)). For small \\(n\\) the \\(t\\) curve has visibly heavier tails than the normal. The right panel shows how the critical value moves as the degrees of freedom grow; for \\(t\\) it falls toward \\(1.96\\), which is why small samples need wider intervals. Press Play to redraw the histogram one batch of samples at a time.",
+          "\\(\\sigma\\) が未知のとき、推測にはその分布が \\(\\sigma\\) によらない統計量を使います。\\(N(\\mu,\\sigma^2)\\) からの大きさ \\(n\\) の標本について、古典統計の大部分を支える事実が3つあります。尺度を変えた標本分散 \\((n-1)S^2/\\sigma^2\\) は自由度 \\(n-1\\) のカイ二乗分布、つまり独立な標準正規変数 \\(n-1\\) 個の2乗和の分布に従います。偏差 \\(X_i-\\bar X\\) の和が0になるので、自由度が1つ減ります。標本平均と \\(S^2\\) は独立です（理由は実験6で見ます）。そのため \\(T=(\\bar X-\\mu)/(S/\\sqrt n)\\) は、標準正規変数を独立な \\(\\chi^2_{n-1}/(n-1)\\) の平方根で割ったもので、自由度 \\(n-1\\) のスチューデントの \\(t\\) 分布に従います。さらに、\\(\\sigma\\) の等しい母集団からの独立な2標本の標本分散の比 \\(F=S_1^2/S_2^2\\) は、自由度 \\((n-1,\\,m-1)\\) の \\(F\\) 分布に従います。統計量と標本サイズを選んでください。ヒストグラムはシミュレーションした正規標本から計算した4000個の値、曲線は厳密な密度で、臨界値の先の網掛けの裾には確率の5%（\\(t\\) では両側に2.5%ずつ）があります。\\(n\\) が小さいと \\(t\\) 曲線の裾は正規分布より目に見えて重くなります。右の図は自由度とともに臨界値がどう動くかを示します。\\(t\\) では \\(1.96\\) に向かって下がり、小標本で区間を広く取る必要があるのはこのためです。再生するとヒストグラムを標本の束ごとに描き直します。"
+        ],
+        "formula": "\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1},\\quad T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1},\\quad \\frac{S_1^2}{S_2^2}\\sim F_{n-1,\\,m-1}",
+        "example": [
+          "A sample of \\(n=10\\) has \\(\\bar x=4.2\\) and \\(s=1.5\\). The critical value is \\(t_{0.975,9}=2.262\\), so the 95% interval for \\(\\mu\\) is \\(4.2\\pm2.262\\cdot1.5/\\sqrt{10}=4.2\\pm1.07\\). With the normal value \\(1.96\\) the interval would be 13% too short and would cover \\(\\mu\\) only about 92% of the time.",
+          "\\(n=10\\) の標本で \\(\\bar x=4.2\\)、\\(s=1.5\\) とします。臨界値は \\(t_{0.975,9}=2.262\\) なので、\\(\\mu\\) の95%区間は \\(4.2\\pm2.262\\cdot1.5/\\sqrt{10}=4.2\\pm1.07\\) です。正規分布の値 \\(1.96\\) を使うと区間は13%短すぎ、\\(\\mu\\) を含むのは約92%の場合だけになります。"
+        ],
+        "caution": [
+          "These exact distributions assume normal data. The \\(t\\) procedure is robust to moderate non-normality once \\(n\\) is moderate, but the chi-squared and \\(F\\) results for variances are not: heavy tails make them badly wrong even for large samples.",
+          "これらの厳密な分布は正規データを仮定しています。\\(t\\) の手続きは \\(n\\) がそれなりに大きければ多少の非正規性に頑健ですが、分散についてのカイ二乗と \\(F\\) の結果はそうではありません。裾が重いと、大標本でも大きく外れます。"
+        ],
+        "question": [
+          "Why does \\(T\\) have heavier tails than \\(Z\\)?",
+          "なぜ \\(T\\) は \\(Z\\) より裾が重いのですか？"
+        ],
+        "answer": [
+          "Because \\(S\\) is itself random: when it happens to be small, \\(T\\) is large, which adds probability to the tails. As \\(n\\) grows, \\(S\\to\\sigma\\) and \\(t_{n-1}\\to N(0,1)\\).",
+          "\\(S\\) 自身がランダムだからです。\\(S\\) がたまたま小さいと \\(T\\) が大きくなり、裾に確率が加わります。\\(n\\) が大きくなると \\(S\\to\\sigma\\) となり、\\(t_{n-1}\\to N(0,1)\\) です。"
+        ],
+        "params": [
+          [
+            "stat",
+            "Statistic",
+            "統計量",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Student t",
+                "スチューデントの t"
+              ],
+              [
+                "Chi-squared",
+                "カイ二乗"
+              ],
+              [
+                "F ratio",
+                "F 比"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Sample size \\(n\\)",
+            "標本サイズ \\(n\\)",
+            2,
+            30,
+            1,
+            5
+          ],
+          [
+            "m",
+            "Second sample size \\(m\\) (for \\(F\\))",
+            "2つ目の標本サイズ \\(m\\)（\\(F\\) 用）",
+            2,
+            30,
+            1,
+            8
+          ]
+        ],
+        "source": "OpenStax · Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      },
+      {
+        "id": "si-bootstrap",
+        "title": [
+          "5. The bootstrap",
+          "5. ブートストラップ"
+        ],
+        "body": [
+          "The bootstrap estimates a sampling distribution when no formula is available. The sampling distribution of a statistic \\(\\hat\\theta\\) depends on the unknown population distribution \\(F\\). Bradley Efron's idea (1979) is to replace \\(F\\) by the empirical distribution \\(\\hat F_n\\) of the sample, which puts mass \\(1/n\\) on each observation, and to simulate from it: draw \\(n\\) values from the sample with replacement, compute the statistic \\(\\hat\\theta^*\\) on this resample, and repeat \\(B\\) times. The spread of the \\(\\hat\\theta^*\\) estimates the standard error of \\(\\hat\\theta\\), and their 2.5% and 97.5% quantiles give the percentile interval. Nothing here needs a formula for the standard error, so the same recipe works for a median, a correlation or a trimmed mean. The population here is skewed, lognormal with median 1 and mean \\(e^{0.18}\\approx1.197\\), and one sample of size \\(n\\) is shown as dots. The histogram is the bootstrap distribution from \\(B\\) resamples. The teal curve is the true sampling distribution, which the experiment can compute only because it knows the population, shifted to center on \\(\\hat\\theta\\) so the two spreads can be compared; the dashed line is the true value \\(\\theta\\). Drag the largest observation to make it an outlier: the bootstrap distribution of the mean widens and breaks into clumps according to how many copies of the outlier each resample contains, while the median barely notices. Press Play to watch the resamples accumulate.",
+          "ブートストラップは、公式がないときに標本分布を推定する方法です。統計量 \\(\\hat\\theta\\) の標本分布は未知の母集団分布 \\(F\\) に依存します。ブラッドリー・エフロンの着想（1979年）は、\\(F\\) を標本の経験分布 \\(\\hat F_n\\)（各観測に質量 \\(1/n\\) を置く分布）で置き換え、そこからシミュレーションすることです。標本から復元抽出で \\(n\\) 個引き、この再標本で統計量 \\(\\hat\\theta^*\\) を計算し、それを \\(B\\) 回繰り返します。\\(\\hat\\theta^*\\) のばらつきが \\(\\hat\\theta\\) の標準誤差の推定になり、その2.5%点と97.5%点がパーセンタイル区間を与えます。標準誤差の公式はどこにも要らないので、中央値でも相関係数でもトリム平均でも同じ手順が使えます。ここでの母集団は中央値1、平均 \\(e^{0.18}\\approx1.197\\) の歪んだ対数正規分布で、大きさ \\(n\\) の標本1つを点で示します。ヒストグラムは \\(B\\) 個の再標本によるブートストラップ分布です。青緑の曲線は真の標本分布で、母集団を知っているこの実験だからこそ計算できます。2つの広がりを比べられるよう \\(\\hat\\theta\\) を中心に平行移動してあり、破線は真の値 \\(\\theta\\) です。最大の観測をドラッグして外れ値にしてみてください。平均のブートストラップ分布は広がり、各再標本に外れ値が何個含まれるかによっていくつもの塊に分かれますが、中央値はほとんど影響を受けません。再生すると再標本が積み上がる様子が見られます。"
+        ],
+        "formula": "x^*_1,\\dots,x^*_n\\sim\\hat F_n,\\quad \\hat\\theta^*_b=s(x^*),\\qquad \\widehat{\\operatorname{SE}}=\\sqrt{\\tfrac{1}{B-1}\\textstyle\\sum_b\\bigl(\\hat\\theta^*_b-\\bar\\theta^*\\bigr)^2}",
+        "example": [
+          "For the sample \\(1,2,6\\) the plug-in variance is \\(\\hat\\sigma^2=\\frac13\\bigl(4+1+9\\bigr)=\\frac{14}3\\), so as \\(B\\to\\infty\\) the bootstrap standard error of the mean tends to \\(\\sqrt{\\hat\\sigma^2/n}=\\sqrt{14/9}\\approx1.25\\). That is slightly less than the textbook \\(s/\\sqrt n=\\sqrt{7/3}\\approx1.53\\), because \\(\\hat F_n\\) uses the divisor \\(n\\) where \\(s^2\\) uses \\(n-1\\).",
+          "標本 \\(1,2,6\\) のプラグイン分散は \\(\\hat\\sigma^2=\\frac13\\bigl(4+1+9\\bigr)=\\frac{14}3\\) なので、\\(B\\to\\infty\\) で平均のブートストラップ標準誤差は \\(\\sqrt{\\hat\\sigma^2/n}=\\sqrt{14/9}\\approx1.25\\) に近づきます。教科書の \\(s/\\sqrt n=\\sqrt{7/3}\\approx1.53\\) より少し小さいのは、\\(s^2\\) が \\(n-1\\) で割るところを \\(\\hat F_n\\) は \\(n\\) で割るからです。"
+        ],
+        "caution": [
+          "The bootstrap cannot repair a sample that misrepresents the population, and it fails for statistics driven by the extremes, such as the sample maximum: a resample repeats the largest observation with probability \\(1-(1-1/n)^n\\approx1-1/e\\approx0.63\\).",
+          "ブートストラップは母集団をうまく代表しない標本を直すことはできません。また、標本最大値のように極端な値で決まる統計量ではうまくいきません。再標本は確率 \\(1-(1-1/n)^n\\approx1-1/e\\approx0.63\\) で最大の観測を含むからです。"
+        ],
+        "question": [
+          "Why resample with replacement?",
+          "なぜ復元抽出で再標本化するのですか？"
+        ],
+        "answer": [
+          "Drawing \\(n\\) from \\(n\\) without replacement only returns the same sample in a new order. With replacement each resample is an independent sample from \\(\\hat F_n\\), the best available stand-in for the population.",
+          "\\(n\\) 個から \\(n\\) 個を非復元で引くと、同じ標本を並べ替えるだけです。復元抽出なら、各再標本は母集団の最良の代役である \\(\\hat F_n\\) からの独立な標本になります。"
+        ],
+        "params": [
+          [
+            "stat",
+            "Statistic",
+            "統計量",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Mean",
+                "平均"
+              ],
+              [
+                "Median",
+                "中央値"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Sample size \\(n\\)",
+            "標本サイズ \\(n\\)",
+            10,
+            80,
+            1,
+            25
+          ],
+          [
+            "B",
+            "Resamples \\(B\\)",
+            "再標本の数 \\(B\\)",
+            200,
+            4000,
+            200,
+            2000
+          ]
+        ],
+        "source": "OpenStax · Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      },
+      {
+        "id": "si-fisher",
+        "title": [
+          "6. A sample of three as a point in space",
+          "6. 点としての3つの標本"
+        ],
+        "body": [
+          "With \\(n=3\\) observations a sample is a single point \\(\\mathbf x=(x_1,x_2,x_3)\\) in space, and the familiar statistics become geometry. Projecting \\(\\mathbf x\\) onto the line through \\(\\mathbf 1=(1,1,1)\\) gives \\(\\bar x\\,\\mathbf 1\\), so the sample mean is the shadow on the equiangular line. The residual \\(\\mathbf r=\\mathbf x-\\bar x\\,\\mathbf 1\\) lies in the plane \\(x_1+x_2+x_3=0\\) perpendicular to it, with \\(|\\mathbf r|^2=\\sum(x_i-\\bar x)^2=(n-1)s^2\\). For a test of \\(\\mu=0\\) the \\(t\\) statistic depends only on the angle \\(\\theta\\) between \\(\\mathbf x\\) and the line: \\(t=\\sqrt{n-1}\\cot\\theta\\). Draw the sample from \\(N(0,\\sigma^2)\\) and the density of \\(\\mathbf x\\) depends only on \\(|\\mathbf x|\\), so it is unchanged by every rotation. Rotations about the line move \\(\\mathbf r\\) around its plane without changing \\(\\bar x\\), which is why \\(\\bar x\\) and \\(s\\) are independent, and the angle \\(\\theta\\) has a distribution that does not involve \\(\\sigma\\), which is why \\(t\\) does not either. This is R. A. Fisher's geometric argument of 1915. The cloud is 600 simulated samples. The narrow double cone around the line holds the samples with \\(|t|>t^*\\), where \\(t^*\\) is the critical value of \\(t_2\\) at the chosen level: they point almost along \\(\\mathbf 1\\), with a mean that is large compared with their spread. They are the tests that reject, shown in orange, and their fraction is close to \\(1-\\) level. Drag the gold sample point and read its mean, standard deviation, angle and \\(t\\); the right panel marks \\(t\\) on the exact \\(t_2\\) density.",
+          "観測が \\(n=3\\) 個なら、標本は空間の1点 \\(\\mathbf x=(x_1,x_2,x_3)\\) で、おなじみの統計量は幾何になります。\\(\\mathbf x\\) を \\(\\mathbf 1=(1,1,1)\\) を通る直線に射影すると \\(\\bar x\\,\\mathbf 1\\) になるので、標本平均はこの等角直線への影です。残差 \\(\\mathbf r=\\mathbf x-\\bar x\\,\\mathbf 1\\) はそれに垂直な平面 \\(x_1+x_2+x_3=0\\) にあり、\\(|\\mathbf r|^2=\\sum(x_i-\\bar x)^2=(n-1)s^2\\) です。\\(\\mu=0\\) の検定では、\\(t\\) 統計量は \\(\\mathbf x\\) と直線のなす角 \\(\\theta\\) だけで決まり、\\(t=\\sqrt{n-1}\\cot\\theta\\) です。標本を \\(N(0,\\sigma^2)\\) から引くと \\(\\mathbf x\\) の密度は \\(|\\mathbf x|\\) だけに依存するので、どんな回転でも変わりません。直線のまわりの回転は \\(\\bar x\\) を変えずに \\(\\mathbf r\\) を平面内で回します。\\(\\bar x\\) と \\(s\\) が独立なのはこのためです。また角 \\(\\theta\\) の分布は \\(\\sigma\\) を含まないので、\\(t\\) の分布も \\(\\sigma\\) によりません。これは1915年の R. A. フィッシャーの幾何学的な議論です。点群はシミュレーションした600個の標本です。直線のまわりの細い二重円錐には \\(|t|>t^*\\) の標本が入ります。\\(t^*\\) は選んだ水準での \\(t_2\\) の臨界値です。これらはほぼ \\(\\mathbf 1\\) の方向を向き、ばらつきに比べて平均が大きい標本です。橙で示したこれらが棄却される検定で、その割合は \\(1-\\) 水準に近くなります。金色の標本点をドラッグして、平均・標準偏差・角・\\(t\\) を読み取ってください。右の図は厳密な \\(t_2\\) 密度の上に \\(t\\) を示します。"
+        ],
+        "formula": "\\mathbf x=\\bar x\\,\\mathbf 1+\\mathbf r,\\quad |\\mathbf r|^2=(n-1)s^2,\\qquad t=\\frac{\\bar x}{s/\\sqrt n}=\\sqrt{n-1}\\,\\cot\\theta",
+        "example": [
+          "For \\(\\mathbf x=(1,2,6)\\): \\(\\bar x=3\\), \\(\\mathbf r=(-2,-1,3)\\) and \\(|\\mathbf r|^2=14=2s^2\\), so \\(s=\\sqrt7\\approx2.65\\) and \\(t=3/(\\sqrt7/\\sqrt3)\\approx1.96\\). The angle has \\(\\cot\\theta=\\sqrt3\\cdot3/\\sqrt{14}\\approx1.39\\), so \\(\\theta\\approx35.8^\\circ\\), and indeed \\(\\sqrt2\\cot\\theta\\approx1.96\\).",
+          "\\(\\mathbf x=(1,2,6)\\) では \\(\\bar x=3\\)、\\(\\mathbf r=(-2,-1,3)\\)、\\(|\\mathbf r|^2=14=2s^2\\) なので、\\(s=\\sqrt7\\approx2.65\\)、\\(t=3/(\\sqrt7/\\sqrt3)\\approx1.96\\) です。角は \\(\\cot\\theta=\\sqrt3\\cdot3/\\sqrt{14}\\approx1.39\\) なので \\(\\theta\\approx35.8^\\circ\\) で、確かに \\(\\sqrt2\\cot\\theta\\approx1.96\\) です。"
+        ],
+        "caution": [
+          "The picture is exact only for normal samples: among distributions with independent coordinates, only the normal makes the density of \\(\\mathbf x\\) depend on \\(|\\mathbf x|\\) alone (Maxwell's characterization). With \\(n\\) observations the same geometry holds in \\(\\mathbb R^n\\).",
+          "この図が厳密なのは正規標本だけです。座標が独立な分布のうち、\\(\\mathbf x\\) の密度が \\(|\\mathbf x|\\) だけで決まるのは正規分布だけです（マクスウェルの特徴づけ）。観測が \\(n\\) 個なら、同じ幾何が \\(\\mathbb R^n\\) で成り立ちます。"
+        ],
+        "question": [
+          "Which rotations leave both \\(\\bar x\\) and \\(s\\) unchanged?",
+          "\\(\\bar x\\) と \\(s\\) の両方を変えない回転はどれですか？"
+        ],
+        "answer": [
+          "Every rotation about the equiangular line: it fixes the shadow \\(\\bar x\\,\\mathbf 1\\) and preserves the length of \\(\\mathbf r\\).",
+          "等角直線のまわりのすべての回転です。影 \\(\\bar x\\,\\mathbf 1\\) を固定し、\\(\\mathbf r\\) の長さを保ちます。"
+        ],
+        "params": [
+          [
+            "level",
+            "Confidence level",
+            "信頼水準",
+            0.8,
+            0.99,
+            0.01,
+            0.95
+          ],
+          [
+            "x1",
+            "Observation \\(x_1\\)",
+            "観測 \\(x_1\\)",
+            -3,
+            3,
+            0.05,
+            0.2
+          ],
+          [
+            "x2",
+            "Observation \\(x_2\\)",
+            "観測 \\(x_2\\)",
+            -3,
+            3,
+            0.05,
+            0.9
+          ],
+          [
+            "x3",
+            "Observation \\(x_3\\)",
+            "観測 \\(x_3\\)",
+            -3,
+            3,
+            0.05,
+            1.6
           ]
         ],
         "source": "OpenStax · Introductory Statistics",
@@ -7974,8 +8421,8 @@
       "関数解析：ノルム・射影・作用素"
     ],
     "description": [
-      "Compare norms, orthogonal projections, and the spectrum of a small operator.",
-      "ノルム・直交射影・小さな作用素のスペクトルを比較します。"
+      "Functional analysis studies infinite-dimensional vector spaces of functions with the tools of geometry and analysis: lengths given by norms, angles given by inner products, and linear operators between such spaces. Its two pillars have their own entries in this encyclopedia. Banach spaces are complete normed spaces, and the Baire category theorem gives them the uniform boundedness principle, the open mapping theorem and, with the Hahn–Banach theorem, a rich supply of continuous linear functionals. Hilbert spaces carry an inner product, which brings orthogonal projection, orthonormal bases and the spectral theorem for compact self-adjoint operators. This entry is the overview. Three facts set infinite dimensions apart. Norms that agree in finite dimensions become genuinely different. Bounded sets need not be compact, and the Arzelà–Ascoli theorem says which sets of continuous functions are. And the dual space of continuous linear functionals can be identified concretely: for \\(C[0,1]\\) it is the space of measures, by the Riesz–Markov theorem. The experiments compare \\(p\\)-norms through their unit balls, project in a weighted inner product, find the spectrum of an operator by iteration, run the diagonal argument behind Arzelà–Ascoli, recover a measure from a functional on \\(C[0,1]\\), and watch a sequence of unit vectors escape into infinitely many dimensions.",
+      "関数解析は、関数からなる無限次元のベクトル空間を幾何と解析の道具で調べる分野です。ノルムによる長さ、内積による角度、そしてそうした空間の間の線形作用素を扱います。その2本の柱には、この百科事典にそれぞれ独立した項目があります。バナッハ空間は完備なノルム空間で、ベールのカテゴリー定理から一様有界性原理と開写像定理が導かれ、ハーン・バナッハの定理によって連続線形汎関数が豊富に得られます。ヒルベルト空間は内積をもち、直交射影、正規直交基底、コンパクト自己共役作用素のスペクトル定理が使えます。この項目はその概観です。無限次元を特別にする事実が3つあります。有限次元では同値なノルムが、本当に異なるものになります。有界集合はコンパクトとは限らず、連続関数のどの集合がコンパクトかはアルツェラ・アスコリの定理が教えてくれます。そして連続線形汎関数のなす双対空間は具体的に同定できます。\\(C[0,1]\\) では、リース・マルコフの定理により測度の空間です。ここでの実験では、単位球を通して \\(p\\) ノルムを比べ、重み付き内積で射影し、反復によって作用素のスペクトルを求め、アルツェラ・アスコリの背後にある対角線論法を実行し、\\(C[0,1]\\) 上の汎関数から測度を復元し、単位ベクトルの列が無限に多くの次元へ逃げていく様子を見ます。"
     ],
     "group": "analysis",
     "prerequisite": [
@@ -7992,31 +8439,31 @@
           "1. ノルムと単位球"
         ],
         "body": [
-          "Change p and watch the unit ball in three dimensions move from the p = 1 octahedron through the p = 2 sphere towards the p = ∞ cube. Its slice by the plane x₃ = 0, the solid curve, is the two-dimensional ball: a diamond, a circle, a square. Drag the tip of the vector x: its p-norm is how far the ball must be scaled to reach it, shown by the faint cage through x, and the right panel shows that this number decreases as p grows. Below p = 1 the ball caves in and stops being convex.",
-          "p を変え、3次元の単位球が p = 1 の正八面体から p = 2 の球を経て p = ∞ の立方体へ移る様子を見ます。平面 x₃ = 0 による断面（実線）は2次元の単位球で、ひし形、円、正方形になります。ベクトル x の先端をドラッグすると、その p ノルムは x に届くまで球を拡大する倍率で、x を通る淡いかごがそれを示します。右の図はこの値が p とともに減少することを示します。p = 1 未満では球がへこみ、凸でなくなります。"
+          "A norm assigns every vector a length \\(\\|x\\|\\) that is zero only for \\(x=0\\), scales as \\(\\|cx\\|=|c|\\,\\|x\\|\\), and obeys the triangle inequality \\(\\|x+y\\|\\le\\|x\\|+\\|y\\|\\). Everything functional analysis does with limits, continuity and completeness depends on the choice of norm, and the quickest way to see a norm is its unit ball \\(\\{x:\\|x\\|\\le1\\}\\). The \\(p\\)-norms below form a family. In three dimensions the ball moves from the octahedron at \\(p=1\\) through the round sphere at \\(p=2\\) to the cube at \\(p=\\infty\\), where the norm is the largest coordinate in absolute value; the solid curve is its slice by the plane \\(x_3=0\\), the two-dimensional ball. The triangle inequality is equivalent to the ball being convex, which is why the formula fails to be a norm for \\(p<1\\), where the ball caves in. Drag the tip of the vector \\(x\\): its \\(p\\)-norm is the factor by which the ball must be scaled to reach it, shown by the faint cage through \\(x\\). The right panel plots \\(\\|x\\|_p\\) against \\(p\\); it decreases toward \\(\\|x\\|_\\infty\\), because a larger ball needs less scaling. In finite dimensions all these norms are equivalent, \\(\\|x\\|_\\infty\\le\\|x\\|_p\\le n^{1/p}\\|x\\|_\\infty\\), so they agree on which sequences converge. In infinite dimensions they do not: the sequence spaces \\(\\ell^1\\subset\\ell^2\\subset\\ell^\\infty\\) are genuinely different spaces.",
+          "ノルムは各ベクトルに長さ \\(\\|x\\|\\) を与えます。それは \\(x=0\\) のときだけ0で、\\(\\|cx\\|=|c|\\,\\|x\\|\\) と拡大縮小し、三角不等式 \\(\\|x+y\\|\\le\\|x\\|+\\|y\\|\\) を満たします。関数解析が極限・連続性・完備性について行うことはすべてノルムの選び方に依存し、ノルムを最も手早く見る方法はその単位球 \\(\\{x:\\|x\\|\\le1\\}\\) です。下の \\(p\\) ノルムはその一族です。3次元では球は \\(p=1\\) の正八面体から \\(p=2\\) の丸い球を経て、ノルムが座標の絶対値の最大値になる \\(p=\\infty\\) の立方体へ移ります。実線は平面 \\(x_3=0\\) による断面で、2次元の単位球です。三角不等式は球が凸であることと同値です。\\(p<1\\) で式がノルムにならないのは、球がへこむからです。ベクトル \\(x\\) の先端をドラッグしてください。その \\(p\\) ノルムは、\\(x\\) に届くまで球を拡大する倍率で、\\(x\\) を通る淡いかごがそれを示します。右の図は \\(p\\) に対する \\(\\|x\\|_p\\) で、\\(\\|x\\|_\\infty\\) に向かって減少します。球が大きいほど拡大が少なくて済むからです。有限次元ではこれらのノルムはすべて同値で、\\(\\|x\\|_\\infty\\le\\|x\\|_p\\le n^{1/p}\\|x\\|_\\infty\\) なので、どの数列が収束するかについて一致します。無限次元ではそうはいきません。数列空間 \\(\\ell^1\\subset\\ell^2\\subset\\ell^\\infty\\) は本当に異なる空間です。"
         ],
         "formula": "\\|x\\|_p=\\left(|x_1|^p+|x_2|^p+|x_3|^p\\right)^{1/p},\\qquad \\|x\\|_\\infty=\\max_i|x_i|=\\lim_{p\\to\\infty}\\|x\\|_p",
         "example": [
-          "For \\(p=2\\) the unit ball is the round sphere, and its slice \\(x_3=0\\) is the Euclidean circle.",
-          "\\(p=2\\) では単位球は丸い球で、その断面 \\(x_3=0\\) はユークリッド円です。"
+          "For \\(x=(3,-4,0)\\): \\(\\|x\\|_1=7\\), \\(\\|x\\|_2=5\\), \\(\\|x\\|_\\infty=4\\), and \\(\\|x\\|_4=(81+256)^{1/4}\\approx4.28\\). The values decrease with \\(p\\), as the right panel shows.",
+          "\\(x=(3,-4,0)\\) では \\(\\|x\\|_1=7\\)、\\(\\|x\\|_2=5\\)、\\(\\|x\\|_\\infty=4\\)、\\(\\|x\\|_4=(81+256)^{1/4}\\approx4.28\\) です。右の図のとおり、値は \\(p\\) とともに減少します。"
         ],
         "caution": [
-          "For p < 1 the formula still defines a unit ball, but the triangle inequality fails, so it is not a norm. The p = ∞ cube is drawn exactly as the maximum norm.",
-          "p < 1 でも式は単位球を定めますが、三角不等式が成り立たないのでノルムではありません。p = ∞ の立方体は最大ノルムとして正確に描いています。"
+          "For \\(p<1\\) the formula still defines a unit ball, but the triangle inequality fails, so it is not a norm. The \\(p=\\infty\\) cube is drawn exactly as the maximum norm.",
+          "\\(p<1\\) でも式は単位球を定めますが、三角不等式が成り立たないのでノルムではありません。\\(p=\\infty\\) の立方体は最大ノルムとして正確に描いています。"
         ],
         "question": [
           "Which unit ball has the sharpest corners?",
           "どの単位球の角が最も尖っていますか？"
         ],
         "answer": [
-          "The \\(p=1\\) diamond.",
-          "\\(p=1\\)のひし形です。"
+          "The \\(p=1\\) octahedron, a diamond in the plane: its corners lie on the coordinate axes.",
+          "\\(p=1\\) の正八面体（平面ではひし形）です。角は座標軸の上にあります。"
         ],
         "params": [
           [
             "order",
-            "Exponent p",
-            "指数 p",
+            "Exponent \\(p\\)",
+            "指数 \\(p\\)",
             0.5,
             8,
             0.1,
@@ -8033,31 +8480,31 @@
           "2. 直交射影"
         ],
         "body": [
-          "Drag the vector v and the direction of the line. The projection is the point of the line closest to v, which is where the smallest ball around v touches the line. With the weight w = 1 the inner product is the dot product and the residual looks perpendicular; raise w and the balls become ellipses, so the projection moves although the picture of v and the line has not changed.",
-          "ベクトル v と直線の向きをドラッグします。射影は直線上で v に最も近い点で、v を中心とする最小の球が直線に接する点です。重み w = 1 では内積は通常の内積で、残差は垂直に見えます。w を上げると球は楕円になり、v と直線の図は同じでも射影が動きます。"
+          "An inner product \\(\\langle a,b\\rangle\\) turns a normed space into a geometry with angles: it is linear in each argument, symmetric and positive, and it defines the norm \\(\\|a\\|=\\sqrt{\\langle a,a\\rangle}\\). A complete inner-product space is a Hilbert space, and its central fact is the projection theorem: for every closed subspace \\(M\\) and every vector \\(v\\) there is exactly one closest point \\(Pv\\) in \\(M\\), and it is characterized by the orthogonality of the residual, \\(\\langle v-Pv,m\\rangle=0\\) for all \\(m\\in M\\). For a line spanned by \\(u\\) the formula is below. The plane here carries the weighted inner product \\(\\langle a,b\\rangle=a_1b_1+w\\,a_2b_2\\). Drag the vector \\(v\\) and the direction of the line. The projection is the point of the line nearest to \\(v\\) in this geometry, which is where the smallest ball around \\(v\\) touches the line; the dashed ellipse is the unit ball of the inner product. With \\(w=1\\) the inner product is the dot product, the balls are circles and the residual looks perpendicular. Raise \\(w\\) and the balls become ellipses: the projection moves, and the residual is orthogonal in the new inner product but not on the screen. The hollow dot marks the Euclidean foot for comparison. The same picture governs function spaces, where least-squares approximation, Fourier partial sums and conditional expectation are all orthogonal projections in some \\(L^2\\).",
+          "内積 \\(\\langle a,b\\rangle\\) はノルム空間を角度のある幾何に変えます。内積は各変数について線形で、対称かつ正であり、ノルム \\(\\|a\\|=\\sqrt{\\langle a,a\\rangle}\\) を定めます。完備な内積空間がヒルベルト空間で、その中心となる事実が射影定理です。閉部分空間 \\(M\\) と任意のベクトル \\(v\\) に対して、\\(M\\) の中で最も近い点 \\(Pv\\) がちょうど1つあり、残差の直交性 \\(\\langle v-Pv,m\\rangle=0\\)（すべての \\(m\\in M\\)）で特徴づけられます。\\(u\\) が張る直線では下の式になります。ここでの平面には重み付き内積 \\(\\langle a,b\\rangle=a_1b_1+w\\,a_2b_2\\) が入っています。ベクトル \\(v\\) と直線の向きをドラッグしてください。射影はこの幾何で \\(v\\) に最も近い直線上の点で、\\(v\\) を中心とする最小の球が直線に接する点です。破線の楕円は内積の単位球です。\\(w=1\\) では内積は通常の内積で、球は円になり、残差は垂直に見えます。\\(w\\) を上げると球は楕円になり、射影が動きます。残差は新しい内積では直交しますが、画面上では直角ではありません。中抜きの点は比較用のユークリッドの垂線の足です。同じ図式が関数空間でも成り立ち、最小二乗近似、フーリエ部分和、条件付き期待値はどれもある \\(L^2\\) での直交射影です。"
         ],
         "formula": "\\langle a,b\\rangle=a_1b_1+w\\,a_2b_2,\\qquad \\operatorname{proj}_u v=\\frac{\\langle v,u\\rangle}{\\langle u,u\\rangle}u,\\qquad \\langle v-\\operatorname{proj}_u v,\\,u\\rangle=0",
         "example": [
-          "The residual is orthogonal to the subspace: \\(\\langle v-\\operatorname{proj}_u v,u\\rangle=0\\).",
-          "残差は部分空間に直交します：\\(\\langle v-\\operatorname{proj}_u v,u\\rangle=0\\)。"
+          "With \\(w=2\\), \\(u=(1,1)\\) and \\(v=(2,0)\\): \\(\\langle v,u\\rangle=2\\) and \\(\\langle u,u\\rangle=3\\), so \\(Pv=\\tfrac23(1,1)\\). The residual \\(v-Pv=(\\tfrac43,-\\tfrac23)\\) has \\(\\langle v-Pv,u\\rangle=\\tfrac43-2\\cdot\\tfrac23=0\\), although its dot product with \\(u\\) is \\(\\tfrac23\\).",
+          "\\(w=2\\)、\\(u=(1,1)\\)、\\(v=(2,0)\\) では \\(\\langle v,u\\rangle=2\\)、\\(\\langle u,u\\rangle=3\\) なので \\(Pv=\\tfrac23(1,1)\\) です。残差 \\(v-Pv=(\\tfrac43,-\\tfrac23)\\) は \\(\\langle v-Pv,u\\rangle=\\tfrac43-2\\cdot\\tfrac23=0\\) を満たしますが、\\(u\\) との通常の内積は \\(\\tfrac23\\) です。"
         ],
         "caution": [
-          "Projection depends on the chosen inner product, not only on the drawn direction.",
-          "射影は図の方向だけでなく、選んだ内積にも依存します。"
+          "The projection depends on the chosen inner product, not only on the drawn direction. In a Banach space that is not a Hilbert space a nearest point need not be unique, or even exist.",
+          "射影は図の方向だけでなく、選んだ内積にも依存します。ヒルベルト空間でないバナッハ空間では、最も近い点は一意とは限らず、存在しないことさえあります。"
         ],
         "question": [
           "What vanishes at the projection?",
           "射影で何が0になりますか？"
         ],
         "answer": [
-          "The inner product of the residual with the direction.",
-          "残差と方向の内積です。"
+          "The inner product of the residual with the direction, \\(\\langle v-Pv,u\\rangle=0\\).",
+          "残差と方向の内積 \\(\\langle v-Pv,u\\rangle=0\\) です。"
         ],
         "params": [
           [
             "x",
-            "Vector v, first component",
-            "ベクトル v の第1成分",
+            "Vector \\(v\\), first component",
+            "ベクトル \\(v\\) の第1成分",
             -2,
             2,
             0.1,
@@ -8065,8 +8512,8 @@
           ],
           [
             "y",
-            "Vector v, second component",
-            "ベクトル v の第2成分",
+            "Vector \\(v\\), second component",
+            "ベクトル \\(v\\) の第2成分",
             -2,
             2,
             0.1,
@@ -8083,8 +8530,8 @@
           ],
           [
             "w",
-            "Weight w in the inner product",
-            "内積の重み w",
+            "Weight \\(w\\) in the inner product",
+            "内積の重み \\(w\\)",
             1,
             4,
             0.1,
@@ -8101,31 +8548,31 @@
           "3. 作用素のスペクトル"
         ],
         "body": [
-          "The operator A has eigenvalues λ₁ and λ₂ along two eigenvectors 60° apart. Repeated action on a vector you drag stretches it by |λ| along each eigendirection, so Aⁿx and the image of the unit circle turn towards the eigenline whose eigenvalue is largest in size. The right panel shows the smallest singular value of A − λI, which vanishes exactly at the eigenvalues: that is where A − λI stops being invertible.",
-          "作用素 A は、60°離れた2本の固有ベクトルに沿って固有値 λ₁ と λ₂ をもちます。ドラッグしたベクトルに繰り返し作用させると、各固有方向に |λ| 倍ずつ伸びるので、Aⁿx と単位円の像は絶対値の最も大きい固有値の固有直線へ向かっていきます。右の図は A − λI の最小特異値で、固有値でちょうど0になります。そこで A − λI は可逆でなくなります。"
+          "The spectrum of a bounded operator \\(A\\) is the set of numbers \\(\\lambda\\) for which \\(A-\\lambda I\\) has no bounded inverse. For a matrix this happens exactly when \\(A-\\lambda I\\) has a nonzero kernel, so the spectrum is the set of eigenvalues. In infinite dimensions there is more to it: \\(A-\\lambda I\\) can be injective without being onto, and the spectrum can contain whole intervals with no eigenvalues at all. The operator here has eigenvalues \\(\\lambda_1\\) and \\(\\lambda_2\\) along two eigenvectors \\(60^\\circ\\) apart, so \\(A=P\\operatorname{diag}(\\lambda_1,\\lambda_2)P^{-1}\\). Repeated action on a vector \\(x\\), which you can drag, multiplies its component along each eigenvector by that eigenvalue, so \\(A^nx\\) and the image of the unit circle turn toward the eigenline whose eigenvalue is largest in size, and the ratio \\(\\|A^nx\\|/\\|A^{n-1}x\\|\\) tends to the spectral radius \\(\\max|\\lambda_i|\\). This is the power method. The right panel plots the smallest singular value of \\(A-\\lambda I\\) as \\(\\lambda\\) runs along the real line. It measures how close \\(A-\\lambda I\\) is to a non-invertible operator, and it touches zero exactly on the spectrum. Gelfand's formula \\(r(A)=\\lim_{n\\to\\infty}\\|A^n\\|^{1/n}\\) holds for every bounded operator on a Banach space, which is why iterates reveal the size of the spectrum.",
+          "有界作用素 \\(A\\) のスペクトルは、\\(A-\\lambda I\\) が有界な逆をもたない数 \\(\\lambda\\) の集合です。行列では、これは \\(A-\\lambda I\\) の核が0でないときにちょうど起こるので、スペクトルは固有値の集合です。無限次元ではそれだけではありません。\\(A-\\lambda I\\) が単射でも全射でないことがあり、固有値をまったく含まない区間がまるごとスペクトルになることもあります。ここでの作用素は、60°離れた2本の固有ベクトルに沿って固有値 \\(\\lambda_1\\)、\\(\\lambda_2\\) をもち、\\(A=P\\operatorname{diag}(\\lambda_1,\\lambda_2)P^{-1}\\) です。ドラッグできるベクトル \\(x\\) に繰り返し作用させると、各固有ベクトル方向の成分にその固有値が掛かります。そのため \\(A^nx\\) と単位円の像は、絶対値の最も大きい固有値の固有直線へ向かい、比 \\(\\|A^nx\\|/\\|A^{n-1}x\\|\\) はスペクトル半径 \\(\\max|\\lambda_i|\\) に近づきます。これがべき乗法です。右の図は、\\(\\lambda\\) が実軸上を動くときの \\(A-\\lambda I\\) の最小特異値です。これは \\(A-\\lambda I\\) が可逆でない作用素にどれだけ近いかを測り、スペクトル上でちょうど0に触れます。ゲルファントの公式 \\(r(A)=\\lim_{n\\to\\infty}\\|A^n\\|^{1/n}\\) はバナッハ空間上のすべての有界作用素で成り立ちます。反復でスペクトルの大きさがわかるのはこのためです。"
         ],
         "formula": "\\sigma(A)=\\{\\lambda:\\ \\det(A-\\lambda I)=0\\}=\\{\\lambda_1,\\lambda_2\\},\\qquad \\sigma_{\\min}(A-\\lambda I)=0\\iff\\lambda\\in\\sigma(A)",
         "example": [
-          "With \\(\\lambda_1=1.2\\), \\(\\lambda_2=0.5\\) and eigenvectors \\(e_1=(1,0)\\), \\(e_2=(\\cos 60^\\circ,\\sin 60^\\circ)\\), write \\(x=a e_1+b e_2\\). Then \\(A^n x=1.2^n a\\,e_1+0.5^n b\\,e_2\\): after four steps the \\(e_2\\) part is down to \\(1/16\\) of its size while the \\(e_1\\) part has grown by \\(1.2^4\\approx 2.07\\), so \\(A^4x\\) lies close to the \\(e_1\\) line.",
-          "\\(\\lambda_1=1.2\\)、\\(\\lambda_2=0.5\\)、固有ベクトル \\(e_1=(1,0)\\)、\\(e_2=(\\cos 60^\\circ,\\sin 60^\\circ)\\) とし、\\(x=a e_1+b e_2\\) と書きます。すると \\(A^n x=1.2^n a\\,e_1+0.5^n b\\,e_2\\) です。4回の作用で \\(e_2\\) 成分は \\(1/16\\) に縮み、\\(e_1\\) 成分は \\(1.2^4\\approx 2.07\\) 倍に伸びるので、\\(A^4x\\) は \\(e_1\\) の直線のすぐ近くにあります。"
+          "With \\(\\lambda_1=1.2\\), \\(\\lambda_2=0.5\\) and eigenvectors \\(e_1=(1,0)\\), \\(e_2=(\\cos60^\\circ,\\sin60^\\circ)\\), write \\(x=a\\,e_1+b\\,e_2\\). Then \\(A^nx=1.2^na\\,e_1+0.5^nb\\,e_2\\): after four steps the \\(e_2\\) part is down to \\(\\tfrac1{16}\\) of its size while the \\(e_1\\) part has grown by \\(1.2^4\\approx2.07\\), so \\(A^4x\\) lies close to the \\(e_1\\) line.",
+          "\\(\\lambda_1=1.2\\)、\\(\\lambda_2=0.5\\)、固有ベクトル \\(e_1=(1,0)\\)、\\(e_2=(\\cos60^\\circ,\\sin60^\\circ)\\) とし、\\(x=a\\,e_1+b\\,e_2\\) と書きます。すると \\(A^nx=1.2^na\\,e_1+0.5^nb\\,e_2\\) です。4回の作用で \\(e_2\\) 成分は \\(\\tfrac1{16}\\) に縮み、\\(e_1\\) 成分は \\(1.2^4\\approx2.07\\) 倍に伸びるので、\\(A^4x\\) は \\(e_1\\) の直線のすぐ近くにあります。"
         ],
         "caution": [
-          "A finite matrix spectrum is a teaching proxy for the richer spectra of infinite-dimensional operators.",
-          "有限行列のスペクトルは、無限次元作用素の豊かなスペクトルを表す教育用の近似です。"
+          "Because the eigenvectors are not orthogonal, \\(\\|Ax\\|\\) can exceed \\(\\max|\\lambda_i|\\,\\|x\\|\\) for a few steps before the eigenvalues take over: the operator norm equals the spectral radius only for normal operators.",
+          "固有ベクトルが直交していないので、固有値が支配するまでの数ステップでは \\(\\|Ax\\|\\) が \\(\\max|\\lambda_i|\\,\\|x\\|\\) を超えることがあります。作用素ノルムがスペクトル半径に等しいのは正規作用素だけです。"
         ],
         "question": [
           "What happens when an eigenvalue crosses zero?",
           "固有値が0を横切ると何が起こりますか？"
         ],
         "answer": [
-          "The operator loses invertibility along that eigendirection.",
-          "その固有方向で作用素の可逆性が失われます。"
+          "At \\(\\lambda_i=0\\) the operator itself is not invertible: it collapses the plane onto the other eigenline, and \\(0\\in\\sigma(A)\\).",
+          "\\(\\lambda_i=0\\) では作用素そのものが可逆でなくなります。平面をもう一方の固有直線に潰し、\\(0\\in\\sigma(A)\\) となります。"
         ],
         "params": [
           [
             "lambda1",
-            "Eigenvalue λ₁",
-            "固有値 λ₁",
+            "Eigenvalue \\(\\lambda_1\\)",
+            "固有値 \\(\\lambda_1\\)",
             -2,
             2,
             0.1,
@@ -8133,8 +8580,8 @@
           ],
           [
             "lambda2",
-            "Eigenvalue λ₂",
-            "固有値 λ₂",
+            "Eigenvalue \\(\\lambda_2\\)",
+            "固有値 \\(\\lambda_2\\)",
             -2,
             2,
             0.1,
@@ -8142,10 +8589,229 @@
           ],
           [
             "steps",
-            "Iteration count n",
-            "反復回数 n",
+            "Iteration count \\(n\\)",
+            "反復回数 \\(n\\)",
             0,
             8,
+            1,
+            4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Functional Analysis",
+        "url": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2015/"
+      },
+      {
+        "id": "fa-ascoli",
+        "title": [
+          "4. Arzelà–Ascoli: equicontinuity and the diagonal argument",
+          "4. アルツェラ・アスコリの定理：同程度連続性と対角線論法"
+        ],
+        "body": [
+          "In \\(\\mathbb R^n\\) every bounded sequence has a convergent subsequence. In the space \\(C[0,1]\\) of continuous functions with the uniform norm \\(\\|f\\|_\\infty=\\max|f|\\) this fails: the functions \\(x^n\\) are bounded by 1, but a uniform limit of a subsequence would have to be continuous and equal to the discontinuous pointwise limit. The Arzelà–Ascoli theorem names the missing ingredient. A family \\(\\mathcal F\\) is equicontinuous if one \\(\\delta\\) works for every member: for each \\(\\varepsilon>0\\) there is \\(\\delta>0\\) with \\(|f(x)-f(y)|<\\varepsilon\\) whenever \\(|x-y|<\\delta\\), for all \\(f\\in\\mathcal F\\). A bounded, equicontinuous sequence in \\(C[0,1]\\) has a uniformly convergent subsequence, and a set in \\(C[0,1]\\) has compact closure exactly when it is bounded and equicontinuous. The proof is the diagonal argument, which the experiment runs. Take the points \\(\\tfrac12,\\tfrac14,\\tfrac34,\\tfrac18,\\dots\\); at the \\(k\\)th point keep only the half of the current functions whose values there are closest together, and repeat. Choose a family and a number of stages. The faint curves are members of the family and the bold ones are the survivors; the right panel plots the family's modulus of continuity \\(\\omega(\\delta)=\\sup_f\\sup_{|x-y|\\le\\delta}|f(x)-f(y)|\\), which tends to 0 exactly for an equicontinuous family. For random functions with slopes at most \\(L\\), \\(\\omega(\\delta)\\le L\\delta\\), and the survivors close up uniformly as the stages accumulate. For steps \\(\\tanh(n(x-c_n))\\) that steepen without bound, and for \\(\\sin2\\pi nx\\), \\(\\omega\\) stays near 2 however small \\(\\delta\\) is, and the survivors agree at the chosen points but stay far apart elsewhere.",
+          "\\(\\mathbb R^n\\) では有界な数列はすべて収束する部分列をもちます。一様ノルム \\(\\|f\\|_\\infty=\\max|f|\\) をもつ連続関数の空間 \\(C[0,1]\\) ではこれが成り立ちません。関数 \\(x^n\\) は1で抑えられますが、部分列の一様極限は連続でなければならず、しかも不連続な各点極限に一致しなければならないからです。足りない条件を教えてくれるのがアルツェラ・アスコリの定理です。関数族 \\(\\mathcal F\\) が同程度連続であるとは、1つの \\(\\delta\\) がすべての元に通用することです。つまり各 \\(\\varepsilon>0\\) に対して \\(\\delta>0\\) があり、すべての \\(f\\in\\mathcal F\\) について \\(|x-y|<\\delta\\) なら \\(|f(x)-f(y)|<\\varepsilon\\) となります。\\(C[0,1]\\) の有界で同程度連続な列は一様収束する部分列をもち、\\(C[0,1]\\) の集合の閉包がコンパクトであるのは、その集合が有界かつ同程度連続であるときに限ります。証明は対角線論法で、この実験はそれを実行します。点 \\(\\tfrac12,\\tfrac14,\\tfrac34,\\tfrac18,\\dots\\) をとり、\\(k\\) 番目の点で、そこでの値が最も寄り集まっている半分の関数だけを残すことを繰り返します。関数族と段数を選んでください。淡い曲線が族の元、太い曲線が生き残った関数です。右の図は族の連続度 \\(\\omega(\\delta)=\\sup_f\\sup_{|x-y|\\le\\delta}|f(x)-f(y)|\\) で、これが0に近づくのはちょうど族が同程度連続のときです。傾きが \\(L\\) 以下のランダムな関数では \\(\\omega(\\delta)\\le L\\delta\\) で、段を重ねるにつれて生き残りは一様に近づきます。際限なく急になる段差 \\(\\tanh(n(x-c_n))\\) や \\(\\sin2\\pi nx\\) では、\\(\\delta\\) をどれほど小さくしても \\(\\omega\\) は2の近くにとどまり、生き残りは選んだ点では一致しても、それ以外の所では離れたままです。"
+        ],
+        "formula": "\\overline{\\mathcal F}\\ \\text{compact in}\\ C[0,1]\\iff\\sup_{f\\in\\mathcal F}\\|f\\|_\\infty<\\infty\\ \\text{and}\\ \\lim_{\\delta\\to0}\\omega_{\\mathcal F}(\\delta)=0",
+        "example": [
+          "For \\(f_n(x)=x^n\\) and \\(m=2n\\), the maximum of \\(x^n-x^{2n}\\) on \\([0,1]\\) is at \\(x^n=\\tfrac12\\), where it equals \\(\\tfrac14\\). So \\(\\|f_n-f_{2n}\\|_\\infty=\\tfrac14\\) for every \\(n\\), and no subsequence is uniformly Cauchy.",
+          "\\(f_n(x)=x^n\\) と \\(m=2n\\) では、\\([0,1]\\) での \\(x^n-x^{2n}\\) の最大値は \\(x^n=\\tfrac12\\) でとられ、その値は \\(\\tfrac14\\) です。よってすべての \\(n\\) で \\(\\|f_n-f_{2n}\\|_\\infty=\\tfrac14\\) となり、一様コーシー列になる部分列はありません。"
+        ],
+        "caution": [
+          "On a non-compact domain such as \\(\\mathbb R\\), boundedness and equicontinuity are not enough: the translates of one bump are bounded and equicontinuous but escape to infinity. The theorem needs a compact domain, or convergence only on compact subsets.",
+          "\\(\\mathbb R\\) のようなコンパクトでない定義域では、有界性と同程度連続性だけでは足りません。1つの山を平行移動した関数たちは有界で同程度連続ですが、無限遠へ逃げていきます。定理にはコンパクトな定義域、あるいはコンパクト部分集合上だけでの収束が必要です。"
+        ],
+        "question": [
+          "Why do the functions \\(\\sin(nx)/n\\) have a uniformly convergent subsequence?",
+          "関数 \\(\\sin(nx)/n\\) が一様収束する部分列をもつのはなぜですか？"
+        ],
+        "answer": [
+          "They are bounded by 1 and all 1-Lipschitz, hence equicontinuous; in fact the whole sequence converges uniformly to 0.",
+          "どれも1で抑えられ、すべて1リプシッツなので同程度連続だからです。実際には列全体が0に一様収束します。"
+        ],
+        "params": [
+          [
+            "fam",
+            "Family",
+            "関数族",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Slopes at most L",
+                "傾きが L 以下"
+              ],
+              [
+                "Steep steps",
+                "急な段差"
+              ],
+              [
+                "Fast sines",
+                "速い正弦波"
+              ]
+            ]
+          ],
+          [
+            "L",
+            "Slope bound \\(L\\)",
+            "傾きの上限 \\(L\\)",
+            1,
+            8,
+            0.5,
+            3
+          ],
+          [
+            "depth",
+            "Diagonal stages",
+            "対角線論法の段数",
+            0,
+            6,
+            1,
+            4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Functional Analysis",
+        "url": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2015/"
+      },
+      {
+        "id": "fa-riesz",
+        "title": [
+          "5. Riesz–Markov: functionals on C[0, 1] are measures",
+          "5. リース・マルコフの定理：C[0, 1] 上の汎関数は測度"
+        ],
+        "body": [
+          "A bounded linear functional on a normed space is a continuous linear map to the scalars, and the dual space collects them all. The Riesz–Markov representation theorem identifies the dual of \\(C[0,1]\\): every positive linear functional \\(\\ell\\) on \\(C[0,1]\\) is integration against a unique finite Borel measure, \\(\\ell(f)=\\int f\\,d\\mu\\), and \\(\\|\\ell\\|=\\mu([0,1])\\). Signed functionals correspond to signed measures, with the total variation as norm. This is a different theorem from the Riesz representation in Hilbert space, met in the entry on Hilbert spaces, where every functional is an inner product. The measure can be recovered from the functional alone. Let \\(\\varphi_{t,\\varepsilon}\\) be the continuous ramp that is 1 on \\([0,t]\\), falls linearly to 0 on \\([t,t+\\varepsilon]\\), and is 0 beyond. Then \\(\\ell(\\varphi_{t,\\varepsilon})\\) lies between \\(\\mu([0,t])\\) and \\(\\mu([0,t+\\varepsilon])\\), and as \\(\\varepsilon\\to0\\) it tends to the distribution function \\(F(t)=\\mu([0,t])\\). Choose a functional: evaluation at the point \\(0.6\\), integration against the density \\(6x(1-x)\\), the Cantor measure, or an equal mixture of Lebesgue measure and a point mass at \\(0.7\\). The left panel shows the measure and the ramp, and the right panel plots \\(t\\mapsto\\ell(\\varphi_{t,\\varepsilon})\\) against the true \\(F\\). Drag the cut point. Shrink \\(\\varepsilon\\) and the curve closes onto \\(F\\): a jump for a point mass, a smooth S for a density, and the devil's staircase for the Cantor measure, which has neither a density nor atoms but is still a perfectly good functional.",
+          "ノルム空間上の有界線形汎関数はスカラーへの連続線形写像で、それらすべてを集めたものが双対空間です。リース・マルコフの表現定理は \\(C[0,1]\\) の双対を決定します。\\(C[0,1]\\) 上の正の線形汎関数 \\(\\ell\\) はどれも、ただ1つの有限ボレル測度による積分 \\(\\ell(f)=\\int f\\,d\\mu\\) で、\\(\\|\\ell\\|=\\mu([0,1])\\) です。符号付きの汎関数は符号付き測度に対応し、ノルムは全変動です。これはヒルベルト空間の項目で見たヒルベルト空間でのリースの表現定理とは別の定理で、あちらではすべての汎関数が内積でした。測度は汎関数だけから復元できます。\\(\\varphi_{t,\\varepsilon}\\) を、\\([0,t]\\) で1、\\([t,t+\\varepsilon]\\) で0まで直線的に下がり、その先では0になる連続な傾斜関数とします。すると \\(\\ell(\\varphi_{t,\\varepsilon})\\) は \\(\\mu([0,t])\\) と \\(\\mu([0,t+\\varepsilon])\\) の間にあり、\\(\\varepsilon\\to0\\) で分布関数 \\(F(t)=\\mu([0,t])\\) に近づきます。汎関数を選んでください。点 \\(0.6\\) での値、密度 \\(6x(1-x)\\) による積分、カントール測度、ルベーグ測度と \\(0.7\\) の点質量の等量の混合です。左の図は測度と傾斜関数、右の図は \\(t\\mapsto\\ell(\\varphi_{t,\\varepsilon})\\) を真の \\(F\\) と比べたものです。切れ目の点をドラッグしてください。\\(\\varepsilon\\) を小さくすると曲線は \\(F\\) に重なっていきます。点質量では跳び、密度では滑らかなS字、カントール測度では悪魔の階段です。カントール測度は密度も原子ももちませんが、それでも立派な汎関数です。"
+        ],
+        "formula": "\\ell(f)=\\int_{[0,1]}f\\,d\\mu,\\qquad \\|\\ell\\|=\\mu([0,1]),\\qquad \\mu([0,t])=\\lim_{\\varepsilon\\to0}\\ell(\\varphi_{t,\\varepsilon})",
+        "example": [
+          "For \\(\\ell(f)=\\int_0^1f(x)\\,6x(1-x)\\,dx\\): \\(\\ell(1)=1\\), \\(\\ell(x)=\\tfrac12\\) and \\(F(t)=3t^2-2t^3\\). With \\(t=0.5\\) and \\(\\varepsilon=0.1\\), \\(\\ell(\\varphi_{t,\\varepsilon})\\) lies between \\(F(0.5)=0.5\\) and \\(F(0.6)=0.648\\).",
+          "\\(\\ell(f)=\\int_0^1f(x)\\,6x(1-x)\\,dx\\) では \\(\\ell(1)=1\\)、\\(\\ell(x)=\\tfrac12\\)、\\(F(t)=3t^2-2t^3\\) です。\\(t=0.5\\)、\\(\\varepsilon=0.1\\) なら、\\(\\ell(\\varphi_{t,\\varepsilon})\\) は \\(F(0.5)=0.5\\) と \\(F(0.6)=0.648\\) の間にあります。"
+        ],
+        "caution": [
+          "\\(C[0,1]\\) is not reflexive: its dual is the space of measures, whose own dual is strictly larger than \\(C[0,1]\\). Point evaluations are functionals on \\(C[0,1]\\) but have no counterpart on \\(L^2\\), where functions are only defined up to sets of measure zero.",
+          "\\(C[0,1]\\) は回帰的ではありません。その双対は測度の空間で、さらにその双対は \\(C[0,1]\\) より真に大きくなります。点での値をとる汎関数は \\(C[0,1]\\) 上の汎関数ですが、関数が測度0の集合を除いてしか定まらない \\(L^2\\) 上には対応するものがありません。"
+        ],
+        "question": [
+          "Which measure represents \\(\\ell(f)=f(0.3)\\)?",
+          "\\(\\ell(f)=f(0.3)\\) を表す測度はどれですか？"
+        ],
+        "answer": [
+          "The point mass \\(\\delta_{0.3}\\): \\(\\int f\\,d\\delta_{0.3}=f(0.3)\\), and its distribution function jumps from 0 to 1 at \\(t=0.3\\).",
+          "点質量 \\(\\delta_{0.3}\\) です。\\(\\int f\\,d\\delta_{0.3}=f(0.3)\\) で、その分布関数は \\(t=0.3\\) で0から1に跳びます。"
+        ],
+        "params": [
+          [
+            "mu",
+            "Functional",
+            "汎関数",
+            0,
+            3,
+            1,
+            2,
+            [
+              [
+                "Point evaluation",
+                "点での値"
+              ],
+              [
+                "Smooth density",
+                "滑らかな密度"
+              ],
+              [
+                "Cantor measure",
+                "カントール測度"
+              ],
+              [
+                "Mixture",
+                "混合"
+              ]
+            ]
+          ],
+          [
+            "t",
+            "Cut point \\(t\\)",
+            "切れ目の点 \\(t\\)",
+            0,
+            1,
+            0.01,
+            0.4
+          ],
+          [
+            "eps",
+            "Ramp width \\(\\varepsilon\\)",
+            "傾斜の幅 \\(\\varepsilon\\)",
+            0.005,
+            0.3,
+            0.005,
+            0.1
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Functional Analysis",
+        "url": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2015/"
+      },
+      {
+        "id": "fa-compact",
+        "title": [
+          "6. Compactness in infinite dimensions: the unit ball and the Hilbert cube",
+          "6. 無限次元のコンパクト性：単位球とヒルベルト立方体"
+        ],
+        "body": [
+          "In finite dimensions a set is compact exactly when it is closed and bounded (Heine–Borel). In an infinite-dimensional normed space the closed unit ball is never compact, by Riesz's lemma, and the standard example is the orthonormal sequence \\(e_k\\) in the sequence space \\(\\ell^2\\): every term has norm 1, but \\(\\|e_j-e_k\\|=\\sqrt2\\) for \\(j\\ne k\\), so no subsequence is Cauchy. The 3D view shows only the first three coordinates. There \\(e_1,e_2,e_3\\) sit on the axes, and every later \\(e_k\\) projects to the origin: its whole length has escaped into coordinates the picture cannot show. Compare the Hilbert cube \\(H=\\{x:|x_n|\\le1/n\\}\\), drawn as the box with sides \\(2\\), \\(1\\) and \\(\\tfrac23\\). It is compact because its tails are uniformly small: every \\(x\\in H\\) has \\(\\sum_{n>N}x_n^2\\le\\sum_{n>N}1/n^2<1/N\\). That makes \\(H\\) totally bounded, since a finite net in the first \\(N\\) coordinates comes within \\(\\varepsilon\\) of everything once the tail is below \\(\\varepsilon^2/2\\), and a complete, totally bounded set is compact. The gold point is the \\(k\\)th term of the sequence. In the Hilbert cube the sequence is random, and the bold points are a subsequence chosen by the diagonal argument of experiment 4, which converges. The right panel plots the worst tail \\(\\sup_{x}\\sum_{n>N}x_n^2\\) against \\(N\\): constant 1 for the unit ball, tending to 0 for the cube.",
+          "有限次元では、集合がコンパクトであるのは閉かつ有界であるときに限ります（ハイネ・ボレル）。無限次元のノルム空間では、リースの補題により閉単位球は決してコンパクトになりません。典型例は数列空間 \\(\\ell^2\\) の正規直交列 \\(e_k\\) です。どの項もノルム1ですが、\\(j\\ne k\\) なら \\(\\|e_j-e_k\\|=\\sqrt2\\) なので、コーシー列になる部分列はありません。3次元の図は最初の3座標だけを示します。そこでは \\(e_1,e_2,e_3\\) は軸の上にあり、それ以降の \\(e_k\\) はすべて原点に射影されます。長さがすべて、図に描けない座標へ逃げてしまったのです。これをヒルベルト立方体 \\(H=\\{x:|x_n|\\le1/n\\}\\) と比べましょう。辺が \\(2\\)、\\(1\\)、\\(\\tfrac23\\) の箱として描いています。\\(H\\) は裾が一様に小さいのでコンパクトです。すべての \\(x\\in H\\) で \\(\\sum_{n>N}x_n^2\\le\\sum_{n>N}1/n^2<1/N\\) です。裾が \\(\\varepsilon^2/2\\) より小さくなれば、最初の \\(N\\) 座標での有限の網がすべての点の \\(\\varepsilon\\) 以内に来るので、\\(H\\) は全有界です。完備で全有界な集合はコンパクトです。金色の点は数列の第 \\(k\\) 項です。ヒルベルト立方体では数列はランダムで、太い点は実験4の対角線論法で選んだ部分列で、これは収束します。右の図は最悪の裾 \\(\\sup_{x}\\sum_{n>N}x_n^2\\) を \\(N\\) に対して描いたもので、単位球では1のまま、立方体では0に近づきます。"
+        ],
+        "formula": "K\\subset\\ell^2\\ \\text{compact}\\iff K\\ \\text{closed, bounded and}\\ \\lim_{N\\to\\infty}\\,\\sup_{x\\in K}\\sum_{n>N}|x_n|^2=0",
+        "example": [
+          "\\(\\|e_3-e_7\\|^2=1+1=2\\), so \\(\\|e_3-e_7\\|=\\sqrt2\\approx1.414\\). In the Hilbert cube, by contrast, the tail beyond \\(N=10\\) is at most \\(\\sum_{n>10}1/n^2\\approx0.0952\\), so every point is within \\(\\sqrt{0.0952}\\approx0.31\\) of its truncation to the first ten coordinates.",
+          "\\(\\|e_3-e_7\\|^2=1+1=2\\) なので \\(\\|e_3-e_7\\|=\\sqrt2\\approx1.414\\) です。これに対してヒルベルト立方体では、\\(N=10\\) より先の裾は高々 \\(\\sum_{n>10}1/n^2\\approx0.0952\\) なので、どの点も最初の10座標への切り捨てから \\(\\sqrt{0.0952}\\approx0.31\\) 以内にあります。"
+        ],
+        "caution": [
+          "Weak compactness survives: every bounded sequence in a Hilbert space has a weakly convergent subsequence, and \\(e_k\\rightharpoonup0\\). The 3D shadows converging to 0 are a picture of that weak convergence, not of convergence in norm.",
+          "弱コンパクト性は残ります。ヒルベルト空間の有界列はすべて弱収束する部分列をもち、\\(e_k\\rightharpoonup0\\) です。3次元の影が0に収束する様子は、ノルムでの収束ではなく、この弱収束の絵です。"
+        ],
+        "question": [
+          "Why is the closed unit ball of \\(\\ell^2\\) not compact?",
+          "\\(\\ell^2\\) の閉単位球がコンパクトでないのはなぜですか？"
+        ],
+        "answer": [
+          "The sequence \\(e_k\\) lies in it with all mutual distances equal to \\(\\sqrt2\\), so it has no convergent subsequence.",
+          "列 \\(e_k\\) はその中にあり、互いの距離がすべて \\(\\sqrt2\\) なので、収束する部分列をもたないからです。"
+        ],
+        "params": [
+          [
+            "set",
+            "Set",
+            "集合",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Unit ball",
+                "単位球"
+              ],
+              [
+                "Hilbert cube",
+                "ヒルベルト立方体"
+              ]
+            ]
+          ],
+          [
+            "k",
+            "Term \\(k\\) of the sequence",
+            "数列の項 \\(k\\)",
+            1,
+            30,
+            1,
+            5
+          ],
+          [
+            "N",
+            "Truncation \\(N\\)",
+            "切り捨ての位置 \\(N\\)",
+            1,
+            20,
             1,
             4
           ]

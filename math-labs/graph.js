@@ -104,6 +104,8 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'algebraic-topology': ['homology', 'surfaces', 'fundamental-group', 'smooth-manifolds'],
+    'statistics-inference': ['statistical-estimation', 'linear-models', 'measurement-uncertainty'],
     'compact-objects': ['nuclear-physics', 'general-relativity'],
     'galaxies-dark-matter': ['cosmology', 'astrodynamics'],
     'early-universe': ['particle-physics', 'quantum-many-body'],
@@ -195,7 +197,7 @@
     'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory', 'stochastic-processes', 'spectral-graph-theory'],
     'differential-forms': ['differential-geometry', 'algebraic-topology', 'electromagnetism'],
     'general-relativity': ['special-relativity', 'differential-geometry', 'classical-mechanics'],
-    'functional-analysis': ['measure-theory', 'linear-algebra', 'numerical-analysis'],
+    'functional-analysis': ['measure-theory', 'linear-algebra', 'numerical-analysis', 'banach-spaces', 'hilbert-spaces', 'metric-spaces', 'linear-operators'],
     'plasma-physics': ['electromagnetism', 'fluid-dynamics', 'statistical-mechanics'],
     'lie-groups': ['quantum-mechanics', 'differential-geometry', 'group-theory'],
     'hamiltonian-mechanics': ['dynamical-systems', 'numerical-analysis', 'statistical-mechanics'],
@@ -450,7 +452,7 @@
     'asymptotic-methods': ['complex-analysis', 'sequences-series'],
     'hydraulic-excavators': ['robot-kinematics', 'fluid-dynamics'],
     'optimization': ['calculus', 'linear-algebra'],                                  // Derivatives, vectors, and matrices
-    'algebraic-topology': ['graph-theory', 'linear-algebra'],            // Sets, graphs, and elementary linear algebra
+    'algebraic-topology': ['graph-theory', 'linear-algebra', 'point-set-topology'],            // Sets, graphs, and elementary linear algebra
     'information-theory': ['probability-inference'],                     // Probability and logarithms
     'calculus-of-variations': ['calculus', 'classical-mechanics'],                   // Calculus and mechanics
     'statistics-inference': ['probability-inference'],                   // Probability and algebra
@@ -458,7 +460,7 @@
     'markov-chains': ['probability-inference', 'linear-algebra'],        // Probability and linear algebra
     'differential-forms': ['differential-geometry'],                     // Multivariable calculus and differential geometry
     'general-relativity': ['special-relativity', 'differential-geometry'],// Special relativity and differential geometry
-    'functional-analysis': ['linear-algebra'],                           // Linear algebra and real analysis
+    'functional-analysis': ['linear-algebra', 'metric-spaces'],                           // Linear algebra and real analysis
     'plasma-physics': ['electromagnetism'],                              // Electromagnetism and differential equations
     'lie-groups': ['linear-algebra', 'group-theory'],                    // Linear algebra and group theory
     'hamiltonian-mechanics': ['classical-mechanics', 'calculus-of-variations'], // Classical mechanics and calculus of variations

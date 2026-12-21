@@ -326,5 +326,210 @@
       };
     },
   ];
+  /* ---------- 4. sampling distributions: t, chi-squared and F ---------- */
+  const gammaP = (a, x) => { if (x <= 0) return 0; const lead = Math.exp(-x + a * Math.log(x) - lgamma(a)); if (x < a + 1) { let t = 1 / a, s = t; for (let k = 1; k < 1000; k++) { t *= x / (a + k); s += t; if (Math.abs(t) < Math.abs(s) * 1e-15) break; } return s * lead; } let b = x + 1 - a, c = 1e300, d = 1 / b, h = d; for (let i = 1; i < 1000; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break; } return 1 - lead * h; };
+  const chi2q = (p, k) => { let lo = 0, hi = k + 10; while (gammaP(k / 2, hi / 2) < p) hi *= 2; for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (gammaP(k / 2, m / 2) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const binom = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; };
+  Q['si-sampling'] = [
+    (r) => {
+      const form = r.int(0, 2), nn = r.int(3, 30);
+      if (form === 0) return {
+        q: [`A $t$ confidence interval for a mean is computed from a sample of $n=${nn}$ observations. How many degrees of freedom does its $t$ quantile have?`, `大きさ $n=${nn}$ の標本から平均の $t$ 信頼区間を作ります。使う $t$ 分位点の自由度はいくつですか。`],
+        a: { type: 'int', v: nn - 1 },
+        hint: ['One degree of freedom is spent estimating the mean.', '平均を推定するのに自由度を1つ使います。'],
+        sol: [[`The deviations $x_i-\\bar x$ sum to zero, so only $n-1$ of them are free.`, `偏差 $x_i-\\bar x$ の和は0なので、自由に動けるのは $n-1$ 個だけです。`], [`Degrees of freedom $=${nn}-1=${nn - 1}$.`, `自由度は $${nn}-1=${nn - 1}$ です。`]],
+        set: { stat: 0, n: nn },
+      };
+      if (form === 1) { const k = r.int(2, 29); return {
+        q: [`What are the mean and the variance of the $\\chi^2_{${k}}$ distribution?`, `$\\chi^2_{${k}}$ 分布の平均と分散を求めてください。`],
+        a: { type: 'tuple', v: [k, 2 * k], labels: [['mean', '平均'], ['variance', '分散']] },
+        hint: ['A chi-squared variable is a sum of squared independent standard normals, each with mean 1 and variance 2.', 'カイ二乗変数は独立な標準正規変数の2乗の和で、各項の平均は1、分散は2です。'],
+        sol: [[`$\\chi^2_{${k}}=Z_1^2+\\cdots+Z_{${k}}^2$ with $\\operatorname{E}Z^2=1$ and $\\operatorname{Var}Z^2=\\operatorname{E}Z^4-1=2$.`, `$\\chi^2_{${k}}=Z_1^2+\\cdots+Z_{${k}}^2$ で、$\\operatorname{E}Z^2=1$、$\\operatorname{Var}Z^2=\\operatorname{E}Z^4-1=2$ です。`], [`Mean $${k}$, variance $${2 * k}$, by adding $${k}$ independent terms.`, `独立な $${k}$ 項を足して、平均 $${k}$、分散 $${2 * k}$ です。`]],
+        set: { stat: 1, n: k + 1 },
+      }; }
+      const s2 = r.pick([2.5, 4, 6.25, 9, 1.44]), sg2 = r.pick([4, 5, 2, 3]);
+      return {
+        q: [`A sample of $n=${nn}$ has variance $s^2=${n(s2)}$. Compute the chi-squared statistic $(n-1)s^2/\\sigma_0^2$ for $\\sigma_0^2=${sg2}$.`, `大きさ $n=${nn}$ の標本の分散が $s^2=${n(s2)}$ です。$\\sigma_0^2=${sg2}$ に対するカイ二乗統計量 $(n-1)s^2/\\sigma_0^2$ を計算してください。`],
+        a: { type: 'num', v: (nn - 1) * s2 / sg2 },
+        sol: [[`$(n-1)s^2/\\sigma_0^2=${nn - 1}\\cdot${n(s2)}/${sg2}=${n((nn - 1) * s2 / sg2, 4)}$.`, `$(n-1)s^2/\\sigma_0^2=${nn - 1}\\cdot${n(s2)}/${sg2}=${n((nn - 1) * s2 / sg2, 4)}$ です。`], [`If $\\sigma^2=\\sigma_0^2$ it should be close to its mean, $${nn - 1}$.`, `$\\sigma^2=\\sigma_0^2$ なら、その平均 $${nn - 1}$ に近い値になるはずです。`]],
+        set: { stat: 1, n: nn },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), nn = r.pick([5, 8, 10, 12, 16, 20, 25]), xb = r.real(2, 20, 1), s = r.real(0.8, 4, 1);
+      const t975 = tquant(0.975, nn - 1), half = t975 * s / Math.sqrt(nn);
+      if (form === 0) return {
+        q: [`A sample of $n=${nn}$ normal observations has $\\bar x=${n(xb)}$ and $s=${n(s)}$. Find the half-width of the 95% $t$ interval for $\\mu$, to three decimals.`, `正規分布からの $n=${nn}$ 個の観測で $\\bar x=${n(xb)}$、$s=${n(s)}$ です。$\\mu$ の95% $t$ 区間の半幅を小数第3位まで求めてください。`],
+        a: { type: 'num', v: half, tol: 2e-3 },
+        hint: ['Half-width $=t_{0.975,n-1}\\,s/\\sqrt n$.', '半幅 $=t_{0.975,n-1}\\,s/\\sqrt n$ です。'],
+        sol: [[`With $${nn - 1}$ degrees of freedom, $t_{0.975,${nn - 1}}=${n(t975, 4)}$.`, `自由度 $${nn - 1}$ で $t_{0.975,${nn - 1}}=${n(t975, 4)}$ です。`], [`Half-width $=${n(t975, 4)}\\cdot${n(s)}/\\sqrt{${nn}}=${n(half, 4)}$.`, `半幅 $=${n(t975, 4)}\\cdot${n(s)}/\\sqrt{${nn}}=${n(half, 4)}$ です。`], [`It is $${n(t975 / 1.96 * 100 - 100, 1)}\\%$ wider than the interval with $1.96$, the price of estimating $\\sigma$.`, `$1.96$ を使う区間より $${n(t975 / 1.96 * 100 - 100, 1)}\\%$ 広く、これが $\\sigma$ を推定する代償です。`]],
+        set: { stat: 0, n: nn },
+      };
+      const mu0 = Math.round(xb - r.pick([-1, 1]) * r.real(0.3, 1.5, 1) * s / Math.sqrt(nn) * 3 * 10) / 10, t = (xb - mu0) / (s / Math.sqrt(nn));
+      return {
+        q: [`Test $\\mu=${n(mu0)}$ with $n=${nn}$, $\\bar x=${n(xb)}$ and $s=${n(s)}$. Compute $T=(\\bar x-\\mu_0)/(s/\\sqrt n)$ to three decimals.`, `$n=${nn}$、$\\bar x=${n(xb)}$、$s=${n(s)}$ で $\\mu=${n(mu0)}$ を検定します。$T=(\\bar x-\\mu_0)/(s/\\sqrt n)$ を小数第3位まで計算してください。`],
+        a: { type: 'num', v: t, tol: 2e-3 },
+        sol: [[`$s/\\sqrt n=${n(s)}/\\sqrt{${nn}}=${n(s / Math.sqrt(nn), 4)}$.`, `$s/\\sqrt n=${n(s)}/\\sqrt{${nn}}=${n(s / Math.sqrt(nn), 4)}$ です。`], [`$T=(${n(xb)}-${pn(mu0)})/${n(s / Math.sqrt(nn), 4)}=${n(t, 4)}$.`, `$T=(${n(xb)}-${pn(mu0)})/${n(s / Math.sqrt(nn), 4)}=${n(t, 4)}$ です。`], [`Compare $|T|$ with $t_{0.975,${nn - 1}}=${n(t975, 3)}$: the test ${Math.abs(t) > t975 ? 'rejects' : 'does not reject'} at the 5% level.`, `$|T|$ を $t_{0.975,${nn - 1}}=${n(t975, 3)}$ と比べると、5%水準で${Math.abs(t) > t975 ? '棄却されます' : '棄却されません'}。`]],
+        set: { stat: 0, n: nn },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const c = r.pick([2.5, 2.3, 2.2, 2.15, 2.1]); let nu = 1; while (tquant(0.975, nu) >= c) nu++;
+        return {
+          q: [`What is the smallest sample size $n$ for which the two-sided 95% critical value $t_{0.975,n-1}$ is below $${n(c)}$?`, `両側95%の臨界値 $t_{0.975,n-1}$ が $${n(c)}$ を下回る最小の標本サイズ $n$ はいくつですか。`],
+          a: { type: 'int', v: nu + 1 },
+          hint: ['The critical value falls steadily with the degrees of freedom; find where it crosses.', '臨界値は自由度とともに単調に下がります。横切る所を探してください。'],
+          sol: [[`$t_{0.975,${nu - 1}}=${n(tquant(0.975, nu - 1), 4)}$ is still at least $${n(c)}$, but $t_{0.975,${nu}}=${n(tquant(0.975, nu), 4)}$ is below it.`, `$t_{0.975,${nu - 1}}=${n(tquant(0.975, nu - 1), 4)}$ はまだ $${n(c)}$ 以上ですが、$t_{0.975,${nu}}=${n(tquant(0.975, nu), 4)}$ はそれを下回ります。`], [`So $n-1=${nu}$, $n=${nu + 1}$. Beyond this the interval shrinks mainly through $1/\\sqrt n$, not through the critical value.`, `よって $n-1=${nu}$、$n=${nu + 1}$ です。これより先は、区間が縮むのは主に臨界値ではなく $1/\\sqrt n$ によります。`]],
+          set: nu + 1 <= 30 ? { stat: 0, n: nu + 1 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const nu = r.int(3, 25), f = tquant(0.975, nu) ** 2;
+        return {
+          q: [`Using $F_{1,\\nu}=t_\\nu^2$, find the upper 5% point of $F_{1,${nu}}$ to three decimals.`, `$F_{1,\\nu}=t_\\nu^2$ を使って、$F_{1,${nu}}$ の上側5%点を小数第3位まで求めてください。`],
+          a: { type: 'num', v: f, tol: 2e-3 },
+          hint: ['$P(F>c)=P(|T|>\\sqrt c)$, so the upper 5% point of $F$ is the square of the two-sided 5% point of $t$.', '$P(F>c)=P(|T|>\\sqrt c)$ なので、$F$ の上側5%点は $t$ の両側5%点の2乗です。'],
+          sol: [[`If $T\\sim t_{${nu}}$ then $T^2=Z^2/(\\chi^2_{${nu}}/${nu})$, a $\\chi^2_1/1$ over an independent $\\chi^2_{${nu}}/${nu}$, which is $F_{1,${nu}}$.`, `$T\\sim t_{${nu}}$ なら $T^2=Z^2/(\\chi^2_{${nu}}/${nu})$ は独立な $\\chi^2_{${nu}}/${nu}$ で割った $\\chi^2_1/1$ で、$F_{1,${nu}}$ です。`], [`$F_{0.95}(1,${nu})=t_{0.975,${nu}}^2=${n(tquant(0.975, nu), 4)}^2=${n(f, 4)}$.`, `$F_{0.95}(1,${nu})=t_{0.975,${nu}}^2=${n(tquant(0.975, nu), 4)}^2=${n(f, 4)}$ です。`], ['This is why a two-sided $t$ test and the $F$ test of one coefficient always agree.', '両側 $t$ 検定と係数1つの $F$ 検定が常に一致するのはこのためです。']],
+          set: { stat: 2, n: 2, m: nu + 1 },
+        };
+      }
+      const nn = r.int(4, 30), nu = nn - 1;
+      return {
+        q: [`For a normal sample of size $n=${nn}$, what is the variance of $T=(\\bar X-\\mu)/(S/\\sqrt n)$?`, `大きさ $n=${nn}$ の正規標本について、$T=(\\bar X-\\mu)/(S/\\sqrt n)$ の分散はいくつですか。`],
+        a: { type: 'num', v: nu / (nu - 2), show: frac(nu, nu - 2) },
+        hint: ['$t_\\nu$ has variance $\\nu/(\\nu-2)$ for $\\nu>2$.', '$t_\\nu$ の分散は $\\nu>2$ で $\\nu/(\\nu-2)$ です。'],
+        sol: [[`$T\\sim t_{${nu}}$, and for $\\nu>2$, $\\operatorname{Var}T=\\nu/(\\nu-2)$.`, `$T\\sim t_{${nu}}$ で、$\\nu>2$ では $\\operatorname{Var}T=\\nu/(\\nu-2)$ です。`], [`$\\operatorname{Var}T=${nu}/${nu - 2}=${n(nu / (nu - 2), 4)}$, larger than the normal's 1 because $S$ is random.`, `$\\operatorname{Var}T=${nu}/${nu - 2}=${n(nu / (nu - 2), 4)}$ で、$S$ がランダムなぶん正規分布の1より大きくなります。`]],
+        set: { stat: 0, n: nn },
+      };
+    },
+  ];
+
+  /* ---------- 5. the bootstrap ---------- */
+  Q['si-bootstrap'] = [
+    (r) => {
+      const form = r.int(0, 1), nn = r.int(3, 6);
+      if (form === 0) return {
+        q: [`A sample has $n=${nn}$ distinct values. How many ordered resamples of size $${nn}$, drawn with replacement, are possible?`, `標本に異なる値が $n=${nn}$ 個あります。復元抽出による大きさ $${nn}$ の順序付きの再標本は何通りありますか。`],
+        a: { type: 'int', v: nn ** nn },
+        sol: [[`Each of the $${nn}$ draws can be any of the $${nn}$ observations.`, `$${nn}$ 回の各抽出で、$${nn}$ 個のどの観測も選べます。`], [`$${nn}^{${nn}}=${nn ** nn}$. For realistic $n$ this is astronomically many, so the bootstrap samples $B$ of them at random.`, `$${nn}^{${nn}}=${nn ** nn}$ 通りです。現実的な $n$ ではこれは天文学的な数なので、ブートストラップはそのうち $B$ 個をランダムに選びます。`]],
+      };
+      const m = r.pick([10, 20, 25, 40, 50, 80]), pr = (1 - 1 / m) ** m;
+      return {
+        q: [`In a bootstrap resample of size $n=${m}$, what is the probability that one particular observation is left out entirely? Give four decimals.`, `大きさ $n=${m}$ のブートストラップ再標本で、特定の1つの観測がまったく選ばれない確率はいくつですか。小数第4位まで答えてください。`],
+        a: { type: 'num', v: pr, tol: 6e-5 },
+        hint: ['Each of the $n$ draws misses it with probability $1-1/n$.', '$n$ 回の各抽出でそれを外す確率は $1-1/n$ です。'],
+        sol: [[`The draws are independent, so $P=(1-1/${m})^{${m}}$.`, `抽出は独立なので $P=(1-1/${m})^{${m}}$ です。`], [`$P=${n(pr, 5)}$, close to $1/e\\approx0.3679$: a resample typically contains about 63% of the distinct observations.`, `$P=${n(pr, 5)}$ で、$1/e\\approx0.3679$ に近い値です。再標本はたいてい異なる観測の約63%を含みます。`]],
+        set: { n: m },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const xs = r.sample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], r.int(3, 5)), k = xs.length, xb = xs.reduce((a, b) => a + b, 0) / k, ss = xs.reduce((a, b) => a + (b - xb) ** 2, 0), se = Math.sqrt(ss / (k * k));
+        return {
+          q: [`For the sample $${xs.join(',\\ ')}$, find the ideal bootstrap standard error of the mean (the limit as $B\\to\\infty$), to three decimals.`, `標本 $${xs.join(',\\ ')}$ について、平均の理想的なブートストラップ標準誤差（$B\\to\\infty$ の極限）を小数第3位まで求めてください。`],
+          a: { type: 'num', v: se, tol: 2e-3 },
+          hint: ['Resampling draws from $\\hat F_n$, whose variance is the plug-in $\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2$.', '再標本は $\\hat F_n$ から引かれ、その分散はプラグイン分散 $\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2$ です。'],
+          sol: [[`$\\bar x=${n(xb, 4)}$ and $\\sum(x_i-\\bar x)^2=${n(ss, 4)}$, so $\\hat\\sigma^2=${n(ss, 4)}/${k}=${n(ss / k, 4)}$.`, `$\\bar x=${n(xb, 4)}$、$\\sum(x_i-\\bar x)^2=${n(ss, 4)}$ なので $\\hat\\sigma^2=${n(ss, 4)}/${k}=${n(ss / k, 4)}$ です。`], [`$\\mathrm{SE}^*=\\sqrt{\\hat\\sigma^2/n}=\\sqrt{${n(ss / k, 4)}/${k}}=${n(se, 4)}$.`, `$\\mathrm{SE}^*=\\sqrt{\\hat\\sigma^2/n}=\\sqrt{${n(ss / k, 4)}/${k}}=${n(se, 4)}$ です。`], [`The textbook $s/\\sqrt n=${n(Math.sqrt(ss / (k - 1) / k), 4)}$ is larger by the factor $\\sqrt{n/(n-1)}$.`, `教科書の $s/\\sqrt n=${n(Math.sqrt(ss / (k - 1) / k), 4)}$ は係数 $\\sqrt{n/(n-1)}$ だけ大きくなります。`]],
+        };
+      }
+      const B = r.pick([1000, 2000, 4000]), lo = r.real(1.2, 3, 2), w = r.real(0.4, 1.5, 2), iL = Math.round(0.025 * B), iH = Math.round(0.975 * B) + 1;
+      return {
+        q: [`$B=${B}$ bootstrap replicates are sorted. The ${iL}th smallest is $${n(lo)}$ and the ${iH}th smallest is $${n(lo + w)}$. What is the 95% percentile interval?`, `ブートストラップ複製 $B=${B}$ 個を小さい順に並べると、${iL} 番目が $${n(lo)}$、${iH} 番目が $${n(lo + w)}$ です。95%パーセンタイル区間は何ですか。`],
+        a: { type: 'tuple', v: [lo, lo + w], labels: [['lower end', '下端'], ['upper end', '上端']] },
+        hint: ['Cut off 2.5% of the replicates at each end.', '両端で複製の2.5%ずつを切り落とします。'],
+        sol: [[`2.5% of $${B}$ is $${n(0.025 * B)}$, so the lower end is the ${iL}th value and the upper end leaves $${iL}$ values above it, the ${iH}th.`, `$${B}$ の2.5%は $${n(0.025 * B)}$ なので、下端は ${iL} 番目、上端はその上に $${iL}$ 個を残す ${iH} 番目の値です。`], [`The interval is $[${n(lo)},\\ ${n(lo + w)}]$, read straight from the replicates with no formula for the standard error.`, `区間は $[${n(lo)},\\ ${n(lo + w)}]$ で、標準誤差の公式なしに複製から直接読み取れます。`]],
+        set: { B },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const m = r.pick([10, 15, 20, 25, 40]), k = r.int(0, 3), pr = binom(m, k) * (1 / m) ** k * (1 - 1 / m) ** (m - k);
+        return {
+          q: [`A sample of $n=${m}$ contains one outlier. What is the probability that a bootstrap resample contains exactly $${k}$ cop${k === 1 ? 'y' : 'ies'} of it? Give four decimals.`, `大きさ $n=${m}$ の標本に外れ値が1つあります。ブートストラップ再標本がそれをちょうど $${k}$ 個含む確率はいくつですか。小数第4位まで答えてください。`],
+          a: { type: 'num', v: pr, tol: 6e-5 },
+          hint: ['The number of copies is binomial with $n$ trials and success probability $1/n$.', '含まれる個数は試行回数 $n$、成功確率 $1/n$ の二項分布に従います。'],
+          sol: [[`$K\\sim\\mathrm{Bin}(${m},\\,1/${m})$, so $P(K=${k})=\\binom{${m}}{${k}}(1/${m})^{${k}}(1-1/${m})^{${m - k}}$.`, `$K\\sim\\mathrm{Bin}(${m},\\,1/${m})$ なので $P(K=${k})=\\binom{${m}}{${k}}(1/${m})^{${k}}(1-1/${m})^{${m - k}}$ です。`], [`$P(K=${k})=${n(pr, 5)}$, close to the Poisson value $e^{-1}/${k}!=${n(Math.exp(-1) / [1, 1, 2, 6][k], 5)}$.`, `$P(K=${k})=${n(pr, 5)}$ で、ポアソン近似の値 $e^{-1}/${k}!=${n(Math.exp(-1) / [1, 1, 2, 6][k], 5)}$ に近くなります。`], ['Each value of $K$ shifts the resample mean by a fixed step, which is why the bootstrap histogram of the mean breaks into clumps.', '$K$ の値ごとに再標本の平均が一定量ずれるので、平均のブートストラップヒストグラムは塊に分かれます。']],
+          set: { n: m, stat: 0 },
+        };
+      }
+      return {
+        q: ['For which of these statistics does the ordinary bootstrap fail to estimate the sampling distribution, even as $n\\to\\infty$?', 'ふつうのブートストラップが $n\\to\\infty$ でも標本分布を正しく推定できないのは、次のどの統計量ですか。'],
+        a: { type: 'choice', opts: [['The sample maximum', '標本最大値'], ['The sample median', '標本中央値'], ['The sample mean', '標本平均'], ['A 10% trimmed mean', '10%トリム平均']], v: 0 },
+        hint: ['Ask how often a resample reproduces the statistic exactly.', '再標本が統計量をそのまま再現する頻度を考えてください。'],
+        sol: [['A resample contains the largest observation with probability $1-(1-1/n)^n\\to1-1/e\\approx0.632$.', '再標本が最大の観測を含む確率は $1-(1-1/n)^n\\to1-1/e\\approx0.632$ です。'], ['So about 63% of the bootstrap maxima equal the sample maximum exactly: an atom that the true, continuous sampling distribution of the maximum does not have. Smooth statistics such as the mean, median and trimmed mean are handled correctly.', 'そのためブートストラップ最大値の約63%が標本最大値にぴったり一致します。これは最大値の真の連続な標本分布にはない原子です。平均・中央値・トリム平均のような滑らかな統計量は正しく扱えます。']],
+      };
+    },
+  ];
+
+  /* ---------- 6. a sample of three as a point in space ---------- */
+  const decomp = (x) => { const k = x.length, xb = x.reduce((a, b) => a + b, 0) / k, rr = x.map((v) => v - xb), rn = Math.hypot(...rr), s = rn / Math.sqrt(k - 1); return { xb, rr, rn, s, t: xb / (s / Math.sqrt(k)), th: Math.atan2(rn, Math.sqrt(k) * xb) }; };
+  const pickX = (r) => { for (;;) { const x = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)]; if (new Set(x).size > 1 && x.reduce((a, b) => a + b, 0) !== 0) return x; } };
+  const vecT = (x) => `(${x.map((v) => n(v)).join(',\\,')})`;
+  Q['si-fisher'] = [
+    (r) => {
+      const x = pickX(r), d = decomp(x), form = r.int(0, 1);
+      if (form === 0) return {
+        q: [`For the sample $\\mathbf x=${vecT(x)}$, find the shadow $\\bar x\\,\\mathbf 1$ on the equiangular line: what is $\\bar x$?`, `標本 $\\mathbf x=${vecT(x)}$ の等角直線への影 $\\bar x\\,\\mathbf 1$ を求めます。$\\bar x$ はいくつですか。`],
+        a: { type: 'num', v: d.xb, show: frac(x[0] + x[1] + x[2], 3) },
+        sol: [[`Projecting onto $\\mathbf 1$ gives $\\frac{\\mathbf x\\cdot\\mathbf 1}{\\mathbf 1\\cdot\\mathbf 1}\\mathbf 1=\\frac{${x[0] + x[1] + x[2]}}{3}\\mathbf 1$.`, `$\\mathbf 1$ への射影は $\\frac{\\mathbf x\\cdot\\mathbf 1}{\\mathbf 1\\cdot\\mathbf 1}\\mathbf 1=\\frac{${x[0] + x[1] + x[2]}}{3}\\mathbf 1$ です。`], [`So $\\bar x=${n(d.xb, 4)}$: the sample mean is exactly the projection coefficient.`, `よって $\\bar x=${n(d.xb, 4)}$ で、標本平均はちょうど射影の係数です。`]],
+        set: { x1: x[0], x2: x[1], x3: x[2] },
+      };
+      return {
+        q: [`For the sample $\\mathbf x=${vecT(x)}$, find the residual vector $\\mathbf r=\\mathbf x-\\bar x\\,\\mathbf 1$.`, `標本 $\\mathbf x=${vecT(x)}$ の残差ベクトル $\\mathbf r=\\mathbf x-\\bar x\\,\\mathbf 1$ を求めてください。`],
+        a: { type: 'tuple', v: d.rr, labels: ['$r_1$', '$r_2$', '$r_3$'] },
+        hint: ['Subtract the mean from every coordinate.', 'すべての座標から平均を引きます。'],
+        sol: [[`$\\bar x=${n(d.xb, 4)}$.`, `$\\bar x=${n(d.xb, 4)}$ です。`], [`$\\mathbf r=(${d.rr.map((v) => n(v, 4)).join(',\\,')})$, whose coordinates add to 0: it lies in the plane $x_1+x_2+x_3=0$, perpendicular to $\\mathbf 1$.`, `$\\mathbf r=(${d.rr.map((v) => n(v, 4)).join(',\\,')})$ で、座標の和は0です。$\\mathbf 1$ に垂直な平面 $x_1+x_2+x_3=0$ の上にあります。`]],
+        set: { x1: x[0], x2: x[1], x3: x[2] },
+      };
+    },
+    (r) => {
+      const x = pickX(r), d = decomp(x), form = r.int(0, 1);
+      if (form === 0) return {
+        q: [`For $\\mathbf x=${vecT(x)}$, compute $t=\\bar x/(s/\\sqrt3)$ for the test of $\\mu=0$, to three decimals.`, `$\\mathbf x=${vecT(x)}$ について、$\\mu=0$ の検定の $t=\\bar x/(s/\\sqrt3)$ を小数第3位まで計算してください。`],
+        a: { type: 'num', v: d.t, tol: 2e-3 },
+        hint: ['$s^2=|\\mathbf r|^2/(n-1)$ with $n=3$.', '$n=3$ で $s^2=|\\mathbf r|^2/(n-1)$ です。'],
+        sol: [[`$\\bar x=${n(d.xb, 4)}$ and $|\\mathbf r|^2=${n(d.rn ** 2, 4)}$, so $s=\\sqrt{${n(d.rn ** 2, 4)}/2}=${n(d.s, 4)}$.`, `$\\bar x=${n(d.xb, 4)}$、$|\\mathbf r|^2=${n(d.rn ** 2, 4)}$ なので $s=\\sqrt{${n(d.rn ** 2, 4)}/2}=${n(d.s, 4)}$ です。`], [`$t=${n(d.xb, 4)}\\cdot\\sqrt3/${n(d.s, 4)}=${n(d.t, 4)}$.`, `$t=${n(d.xb, 4)}\\cdot\\sqrt3/${n(d.s, 4)}=${n(d.t, 4)}$ です。`], [`Against $t_{0.975,2}=4.303$ the test ${Math.abs(d.t) > 4.3027 ? 'rejects' : 'does not reject'}: the point is ${Math.abs(d.t) > 4.3027 ? 'inside' : 'outside'} the 95% rejection cone.`, `$t_{0.975,2}=4.303$ と比べると検定は${Math.abs(d.t) > 4.3027 ? '棄却します' : '棄却しません'}。点は95%の棄却の円錐の${Math.abs(d.t) > 4.3027 ? '内側' : '外'}にあります。`]],
+        set: { x1: x[0], x2: x[1], x3: x[2], level: 0.95 },
+      };
+      const deg = d.th * 180 / Math.PI;
+      return {
+        q: [`For $\\mathbf x=${vecT(x)}$, find the angle $\\theta$ between $\\mathbf x$ and the line through $\\mathbf 1$, in degrees to one decimal.`, `$\\mathbf x=${vecT(x)}$ と $\\mathbf 1$ を通る直線のなす角 $\\theta$ を、度で小数第1位まで求めてください。`],
+        a: { type: 'num', v: deg, tol: 0.06, unit: ['°', '°'] },
+        hint: ['$\\cot\\theta$ is the component along $\\mathbf 1/\\sqrt3$ divided by $|\\mathbf r|$.', '$\\cot\\theta$ は $\\mathbf 1/\\sqrt3$ 方向の成分を $|\\mathbf r|$ で割ったものです。'],
+        sol: [[`The component along the unit vector $\\mathbf 1/\\sqrt3$ is $\\sqrt3\\,\\bar x=${n(Math.sqrt(3) * d.xb, 4)}$ and $|\\mathbf r|=${n(d.rn, 4)}$.`, `単位ベクトル $\\mathbf 1/\\sqrt3$ 方向の成分は $\\sqrt3\\,\\bar x=${n(Math.sqrt(3) * d.xb, 4)}$、$|\\mathbf r|=${n(d.rn, 4)}$ です。`], [`$\\theta=\\operatorname{atan2}(${n(d.rn, 4)},\\,${n(Math.sqrt(3) * d.xb, 4)})=${n(deg, 2)}^\\circ$.`, `$\\theta=\\operatorname{atan2}(${n(d.rn, 4)},\\,${n(Math.sqrt(3) * d.xb, 4)})=${n(deg, 2)}^\\circ$ です。`], [`Check: $\\sqrt2\\cot\\theta=${n(Math.SQRT2 / Math.tan(d.th), 4)}=t$. ${deg > 90 ? 'An angle above 90° means a negative mean.' : 'A small angle means a large t.'}`, `確認：$\\sqrt2\\cot\\theta=${n(Math.SQRT2 / Math.tan(d.th), 4)}=t$ です。${deg > 90 ? '90° を超える角は平均が負であることを表します。' : '角が小さいほど t は大きくなります。'}`]],
+        set: { x1: x[0], x2: x[1], x3: x[2] },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const lv = r.pick([0.8, 0.9, 0.95, 0.98, 0.99]), ts = tquant(1 - (1 - lv) / 2, 2), th = Math.atan(Math.SQRT2 / ts) * 180 / Math.PI;
+        return {
+          q: [`With $n=3$ the test of $\\mu=0$ at level ${Math.round(lv * 100)}% rejects exactly the samples inside a narrow double cone around $\\mathbf 1$. Find the cone's half-angle in degrees, to one decimal.`, `$n=3$ で水準 ${Math.round(lv * 100)}% の $\\mu=0$ の検定は、$\\mathbf 1$ のまわりの細い二重円錐の内側の標本をちょうど棄却します。円錐の半頂角を度で小数第1位まで求めてください。`],
+          a: { type: 'num', v: th, tol: 0.06, unit: ['°', '°'] },
+          hint: ['On the cone $|t|=t^*$, and $t=\\sqrt2\\cot\\theta$.', '円錐上では $|t|=t^*$ で、$t=\\sqrt2\\cot\\theta$ です。'],
+          sol: [[`$t^*=t_{${n(1 - (1 - lv) / 2, 3)},2}=${n(ts, 4)}$.`, `$t^*=t_{${n(1 - (1 - lv) / 2, 3)},2}=${n(ts, 4)}$ です。`], [`$\\cot\\theta^*=t^*/\\sqrt2=${n(ts / Math.SQRT2, 4)}$, so $\\theta^*=${n(th, 2)}^\\circ$.`, `$\\cot\\theta^*=t^*/\\sqrt2=${n(ts / Math.SQRT2, 4)}$ なので $\\theta^*=${n(th, 2)}^\\circ$ です。`], ['A higher confidence level means a larger critical value and a narrower rejection cone, because fewer samples may reject.', '信頼水準が高いほど臨界値は大きく、棄却する標本が減るので棄却の円錐は細くなります。']],
+          set: { level: lv },
+        };
+      }
+      if (form === 1) return {
+        q: ['A normal sample of three gives a $t$ statistic for $\\mu=0$. Which change to the data never alters $t$?', '大きさ3の正規標本から $\\mu=0$ の $t$ 統計量を求めます。データにどの変更を加えても $t$ が変わらないのはどれですか。'],
+        a: { type: 'choice', opts: [['Multiplying every observation by the same positive number', 'すべての観測に同じ正の数を掛ける'], ['Adding the same number to every observation', 'すべての観測に同じ数を足す'], ['Multiplying every observation by $-1$', 'すべての観測に $-1$ を掛ける'], ['Doubling only the first observation', '最初の観測だけを2倍にする']], v: 0 },
+        hint: ['$t$ depends only on the angle between $\\mathbf x$ and $\\mathbf 1$.', '$t$ は $\\mathbf x$ と $\\mathbf 1$ のなす角だけで決まります。'],
+        sol: [['Scaling $\\mathbf x$ by $c>0$ moves the point along its ray from the origin, so the angle $\\theta$, and with it $t=\\sqrt2\\cot\\theta$, is unchanged. This is why $t$ does not depend on $\\sigma$.', '$\\mathbf x$ を $c>0$ 倍すると点は原点からの半直線に沿って動くだけなので、角 $\\theta$ も $t=\\sqrt2\\cot\\theta$ も変わりません。$t$ が $\\sigma$ によらないのはこのためです。'], ['Adding a constant moves the point parallel to $\\mathbf 1$ and changes the angle; multiplying by $-1$ flips the sign of $t$; changing one coordinate changes both the mean and the residual.', '定数を足すと点は $\\mathbf 1$ に平行に動いて角が変わります。$-1$ を掛けると $t$ の符号が反転し、1つの座標だけを変えると平均と残差の両方が変わります。']],
+      };
+      const k = r.int(3, 12);
+      return {
+        q: [`For a sample of $n=${k}$ in $\\mathbb R^{${k}}$, write the $t$ statistic for $\\mu=0$ as a function of the angle $x$ between $\\mathbf x$ and $\\mathbf 1$.`, `$\\mathbb R^{${k}}$ の大きさ $n=${k}$ の標本について、$\\mu=0$ の $t$ 統計量を $\\mathbf x$ と $\\mathbf 1$ のなす角 $x$ の式で表してください。`],
+        a: { type: 'expr', v: `sqrt(${k - 1})/tan(x)`, vars: ['x'], dom: { x: [0.2, 1.4] }, lhs: ['$t=$', '$t=$'] },
+        hint: ['The component along $\\mathbf 1/\\sqrt n$ is $\\sqrt n\\,\\bar x$ and $|\\mathbf r|=\\sqrt{n-1}\\,s$.', '$\\mathbf 1/\\sqrt n$ 方向の成分は $\\sqrt n\\,\\bar x$、$|\\mathbf r|=\\sqrt{n-1}\\,s$ です。'],
+        sol: [[`$\\cot x=\\dfrac{\\sqrt n\\,\\bar x}{|\\mathbf r|}=\\dfrac{\\sqrt{${k}}\\,\\bar x}{\\sqrt{${k - 1}}\\,s}$.`, `$\\cot x=\\dfrac{\\sqrt n\\,\\bar x}{|\\mathbf r|}=\\dfrac{\\sqrt{${k}}\\,\\bar x}{\\sqrt{${k - 1}}\\,s}$ です。`], [`$t=\\dfrac{\\sqrt{${k}}\\,\\bar x}{s}=\\sqrt{${k - 1}}\\cot x$. The distribution of the angle of a spherically symmetric vector does not depend on its scale, so neither does $t$.`, `$t=\\dfrac{\\sqrt{${k}}\\,\\bar x}{s}=\\sqrt{${k - 1}}\\cot x$ です。球対称なベクトルの角の分布は尺度によらないので、$t$ の分布も尺度によりません。`]],
+      };
+    },
+  ];
   function L_seq(k, f) { return Array.from({ length: k }, (_, i) => f(i)); }
 })();

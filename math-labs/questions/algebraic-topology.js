@@ -341,4 +341,141 @@
       };
     },
   ];
+  /* ---------- 4. torsion and coefficients ---------- */
+  const SURFS = [['torus', 'トーラス', [1, 2, 1], [], 0], ['Klein bottle', 'クラインの壺', [1, 1, 0], [2], 0], ['projective plane', '射影平面', [1, 0, 0], [2], 1]];
+  const grpTeX = (free, tors) => { const p = []; if (free) p.push(free === 1 ? '\\mathbb Z' : `\\mathbb Z^{${free}}`); tors.forEach((t) => p.push(`\\mathbb Z/${t}`)); return p.length ? p.join('\\oplus ') : '0'; };
+  Q['at-coefficients'] = [
+    (r) => {
+      const k = r.int(0, 2), S = SURFS[k];
+      if (r.int(0, 1) === 0) return {
+        q: [`The ${S[0]} has $H_1(\\mathbb Z)=${grpTeX(S[2][1], S[3])}$. What is its first Betti number over $\\mathbb Q$?`, `${S[1]}の $H_1(\\mathbb Z)=${grpTeX(S[2][1], S[3])}$ です。$\\mathbb Q$ 上の第1ベッチ数はいくつですか。`],
+        a: { type: 'int', v: S[2][1] },
+        hint: ['Rational coefficients keep the free part and erase the torsion.', '有理数係数は自由部分を残し、ねじれを消します。'],
+        sol: [[`$\\mathbb Z/m\\otimes\\mathbb Q=0$, so only the free summands survive.`, `$\\mathbb Z/m\\otimes\\mathbb Q=0$ なので、自由な直和成分だけが残ります。`], [`$\\beta_1(\\mathbb Q)=${S[2][1]}$.`, `$\\beta_1(\\mathbb Q)=${S[2][1]}$ です。`]],
+        set: { surf: k, ring: 1 },
+      };
+      return {
+        q: [`What is the Euler characteristic of the ${S[0]}?`, `${S[1]}のオイラー標数はいくつですか。`],
+        a: { type: 'int', v: S[2][0] - S[2][1] + S[2][2] },
+        hint: ['Use the rational Betti numbers, or $V-E+F$ of any triangulation.', '有理数係数のベッチ数か、任意の三角形分割の $V-E+F$ を使います。'],
+        sol: [[`$\\beta(\\mathbb Q)=(${S[2].join(',')})$.`, `$\\beta(\\mathbb Q)=(${S[2].join(',')})$ です。`], [`$\\chi=${S[2][0]}-${S[2][1]}+${S[2][2]}=${S[2][0] - S[2][1] + S[2][2]}$, the same over every field.`, `$\\chi=${S[2][0]}-${S[2][1]}+${S[2][2]}=${S[2][0] - S[2][1] + S[2][2]}$ で、どの体でも同じです。`]],
+        set: { surf: k },
+      };
+    },
+    (r) => {
+      const a = r.int(0, 3), m = r.pick([2, 3, 4, 5, 6]), c = r.int(0, 2), ev = m % 2 === 0 ? 1 : 0;
+      const b = [1, a + ev, c + ev];
+      return {
+        q: [`A space has $H_0=\\mathbb Z$, $H_1=${grpTeX(a, [m])}$ and $H_2=${grpTeX(c, [])}$, and no higher homology. Find its Betti numbers over $\\mathbb F_2$.`, `ある空間の $H_0=\\mathbb Z$、$H_1=${grpTeX(a, [m])}$、$H_2=${grpTeX(c, [])}$ で、それより高次のホモロジーはありません。$\\mathbb F_2$ 上のベッチ数を求めてください。`],
+        a: { type: 'tuple', v: b, labels: ['$\\beta_0$', '$\\beta_1$', '$\\beta_2$'] },
+        hint: ['$\\beta_k(\\mathbb F_2)=\\beta_k(\\mathbb Q)+t_k+t_{k-1}$, where $t_k$ counts the summands $\\mathbb Z/m$ of $H_k$ with $m$ even.', '$\\beta_k(\\mathbb F_2)=\\beta_k(\\mathbb Q)+t_k+t_{k-1}$ です。$t_k$ は $H_k$ の $m$ が偶数の直和成分 $\\mathbb Z/m$ の個数です。'],
+        sol: [[`Rationally $\\beta=(1,${a},${c})$, and $t_1=${ev}$ because $m=${m}$ is ${ev ? 'even' : 'odd'}.`, `有理数係数では $\\beta=(1,${a},${c})$ で、$m=${m}$ は${ev ? '偶数' : '奇数'}なので $t_1=${ev}$ です。`], [`So $\\beta(\\mathbb F_2)=(1,\\,${a}+${ev},\\,${c}+${ev})=(${b.join(',')})$.${ev ? '' : ' Odd torsion is invisible mod 2.'}`, `よって $\\beta(\\mathbb F_2)=(1,\\,${a}+${ev},\\,${c}+${ev})=(${b.join(',')})$ です。${ev ? '' : '奇数位数のねじれは2を法とすると見えません。'}`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) return {
+        q: ['Which closed surface has $H_1(\\mathbb Z)=\\mathbb Z/2$?', '$H_1(\\mathbb Z)=\\mathbb Z/2$ となる閉曲面はどれですか。'],
+        a: { type: 'choice', opts: [['the projective plane', '射影平面'], ['the Klein bottle', 'クラインの壺'], ['the torus', 'トーラス'], ['the sphere', '球面']], v: 0 },
+        hint: ['Glue a square as $abab$: the boundary of the square is twice one loop, and there is only one independent loop.', '正方形を $abab$ と貼り合わせます。正方形の境界は1つのループの2倍で、独立なループは1つしかありません。'],
+        sol: [['For the projective plane the square has boundary $2(a-b)$ and $a-b$ generates all loops, so $H_1=\\mathbb Z/2$.', '射影平面では正方形の境界は $2(a-b)$ で、$a-b$ がすべてのループを生成するので $H_1=\\mathbb Z/2$ です。'], ['The Klein bottle has $\\mathbb Z\\oplus\\mathbb Z/2$, the torus $\\mathbb Z^2$, the sphere $0$.', 'クラインの壺は $\\mathbb Z\\oplus\\mathbb Z/2$、トーラスは $\\mathbb Z^2$、球面は $0$ です。']],
+        set: { surf: 2, ring: 0 },
+      };
+      const m = r.int(2, 9), ev = m % 2 === 0;
+      return {
+        q: [`A disk is glued to a circle along its boundary by a map that wraps $${m}$ times around the circle. Its $H_1(\\mathbb Z)=\\mathbb Z/${m}$. What is its first Betti number over $\\mathbb F_2$?`, `円板の境界を、円周を $${m}$ 回巻く写像で円周に貼り合わせます。その $H_1(\\mathbb Z)=\\mathbb Z/${m}$ です。$\\mathbb F_2$ 上の第1ベッチ数はいくつですか。`],
+        a: { type: 'int', v: ev ? 1 : 0 },
+        hint: [`Reduce the boundary map $\\partial_2=(${m})$ modulo 2.`, `境界写像 $\\partial_2=(${m})$ を2を法として考えます。`],
+        sol: [[`The chain complex is $\\mathbb Z\\xrightarrow{${m}}\\mathbb Z\\xrightarrow{0}\\mathbb Z$. Over $\\mathbb F_2$ the map $${m}$ becomes ${ev ? '0' : '1, an isomorphism'}.`, `チェイン複体は $\\mathbb Z\\xrightarrow{${m}}\\mathbb Z\\xrightarrow{0}\\mathbb Z$ です。$\\mathbb F_2$ 上では写像 $${m}$ は${ev ? '0' : '1、つまり同型'}になります。`], [`So $\\beta_1(\\mathbb F_2)=${ev ? 1 : 0}$${ev ? ' and also $\\beta_2(\\mathbb F_2)=1$: mod 2 the disk becomes a cycle' : ': torsion of odd order is invisible mod 2'}.`, `よって $\\beta_1(\\mathbb F_2)=${ev ? 1 : 0}$ です${ev ? '。さらに $\\beta_2(\\mathbb F_2)=1$ で、2を法とすると円板はサイクルになります' : '。奇数位数のねじれは2を法とすると見えません'}。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. Borsuk-Ulam ---------- */
+  Q['at-borsuk'] = [
+    (r) => {
+      const a = r.step(-3, 3, 0.5) || 1.5, b = r.step(-3, 3, 0.5) || -0.5;
+      return {
+        q: [`For $g(x)=f(x)-f(-x)$ on the sphere, $g(x)=(${n(a)},\\,${n(b)})$ at some point $x$. What is $g(-x)$?`, `球面上の $g(x)=f(x)-f(-x)$ について、ある点 $x$ で $g(x)=(${n(a)},\\,${n(b)})$ です。$g(-x)$ は何ですか。`],
+        a: { type: 'tuple', v: [-a, -b], labels: ['$g_1$', '$g_2$'] },
+        sol: [['$g(-x)=f(-x)-f(x)=-g(x)$: $g$ is odd.', '$g(-x)=f(-x)-f(x)=-g(x)$ で、$g$ は奇関数です。'], [`So $g(-x)=(${n(-a)},\\,${n(-b)})$. This is why the zeros of $g$ come in antipodal pairs.`, `よって $g(-x)=(${n(-a)},\\,${n(-b)})$ です。$g$ の零点が対蹠点の組で現れるのはこのためです。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const A = r.pick([1, 2, 3, -1, -2]), B = r.pick([1, 2, 3, -1, -2, 0.5]), Cc = r.pick([1, 2, -1]), th = ((Math.atan2(-A, B) * 180 / PI) % 180 + 180) % 180;
+        return {
+          q: [`On the circle, $f(\\theta)=${A}\\cos\\theta${B < 0 ? '-' : '+'}${n(Math.abs(B))}\\sin\\theta${Cc < 0 ? '-' : '+'}${Math.abs(Cc)}\\cos2\\theta$. Find the angle $\\theta\\in[0^\\circ,180^\\circ)$ with $f(\\theta)=f(\\theta+180^\\circ)$, to one decimal.`, `円周上で $f(\\theta)=${A}\\cos\\theta${B < 0 ? '-' : '+'}${n(Math.abs(B))}\\sin\\theta${Cc < 0 ? '-' : '+'}${Math.abs(Cc)}\\cos2\\theta$ です。$f(\\theta)=f(\\theta+180^\\circ)$ となる $\\theta\\in[0^\\circ,180^\\circ)$ を小数第1位まで求めてください。`],
+          a: { type: 'num', v: th, tol: 0.06, unit: ['°', '°'] },
+          hint: ['$\\cos2\\theta$ takes the same value at antipodal points, so it cancels in $g$.', '$\\cos2\\theta$ は対蹠点で同じ値をとるので、$g$ では打ち消し合います。'],
+          sol: [[`$g(\\theta)=2(${A}\\cos\\theta${B < 0 ? '-' : '+'}${n(Math.abs(B))}\\sin\\theta)$.`, `$g(\\theta)=2(${A}\\cos\\theta${B < 0 ? '-' : '+'}${n(Math.abs(B))}\\sin\\theta)$ です。`], [`It vanishes where $\\tan\\theta=${n(-A / B, 4)}$, at $\\theta=${n(th, 2)}^\\circ$ and its antipode $${n(th + 180, 2)}^\\circ$.`, `$\\tan\\theta=${n(-A / B, 4)}$ となる所、つまり $\\theta=${n(th, 2)}^\\circ$ とその対蹠点 $${n(th + 180, 2)}^\\circ$ で0になります。`]],
+        };
+      }
+      const k = r.pick([1, 3, 5, 7]);
+      return {
+        q: [`On the circle, $f(\\theta)=\\cos(${k}\\theta)$. How many antipodal pairs $\\{\\theta,\\theta+\\pi\\}$ have $f(\\theta)=f(\\theta+\\pi)$?`, `円周上で $f(\\theta)=\\cos(${k}\\theta)$ です。$f(\\theta)=f(\\theta+\\pi)$ となる対蹠点の組 $\\{\\theta,\\theta+\\pi\\}$ はいくつありますか。`],
+        a: { type: 'int', v: k },
+        hint: [`For odd $k$, $\\cos(k(\\theta+\\pi))=-\\cos(k\\theta)$.`, `$k$ が奇数なら $\\cos(k(\\theta+\\pi))=-\\cos(k\\theta)$ です。`],
+        sol: [[`$g(\\theta)=2\\cos(${k}\\theta)$, which has $${2 * k}$ zeros on the circle.`, `$g(\\theta)=2\\cos(${k}\\theta)$ は円周上に $${2 * k}$ 個の零点をもちます。`], [`They pair up as $\\theta,\\theta+\\pi$: $${k}$ pairs, an odd number, as the degree argument predicts.`, `それらは $\\theta,\\theta+\\pi$ の組になり、$${k}$ 組です。写像度の議論のとおり奇数です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) return {
+        q: ['Which statement is false?', '次のうち誤っているものはどれですか。'],
+        a: { type: 'choice', opts: [['Any three continuous functions on $S^2$ agree at some antipodal pair', '$S^2$ 上の任意の3つの連続関数は、ある対蹠点の組で一致する'], ['Any two continuous functions on $S^2$ agree at some antipodal pair', '$S^2$ 上の任意の2つの連続関数は、ある対蹠点の組で一致する'], ['Any continuous function on the circle agrees at some antipodal pair', '円周上の任意の連続関数は、ある対蹠点の組で一致する'], ['Any continuous map of the closed disk to itself has a fixed point', '閉円板からそれ自身への任意の連続写像は不動点をもつ']], v: 0 },
+        hint: ['Try the coordinate functions of the sphere.', '球面の座標関数を試してください。'],
+        sol: [['The three coordinates $x\\mapsto(x_1,x_2,x_3)$ never agree at $x$ and $-x$, because $x\\ne-x$.', '3つの座標 $x\\mapsto(x_1,x_2,x_3)$ は $x\\ne-x$ なので、$x$ と $-x$ で決して一致しません。'], ['The other three are Borsuk–Ulam in dimensions 2 and 1, and Brouwer.', 'ほかの3つは2次元と1次元のボルスク・ウラムの定理、そしてブラウワーの定理です。']],
+      };
+      const k = r.int(1, 8), odd = k % 2 === 1;
+      return {
+        q: [`Is the circle map $z\\mapsto z^{${k}}$ odd, that is, does it satisfy $h(-z)=-h(z)$?`, `円周の写像 $z\\mapsto z^{${k}}$ は奇写像、つまり $h(-z)=-h(z)$ を満たしますか。`],
+        a: { type: 'choice', opts: [['yes', 'はい'], ['no', 'いいえ']], v: odd ? 0 : 1, fixed: true },
+        sol: [[`$(-z)^{${k}}=(-1)^{${k}}z^{${k}}$.`, `$(-z)^{${k}}=(-1)^{${k}}z^{${k}}$ です。`], [`${odd ? 'So it is odd, with odd degree ' + k + ', as every odd circle map must have.' : 'So it is even, not odd; its degree ' + k + ' is even, and no odd map has even degree.'}`, `${odd ? 'よって奇写像で、写像度は奇数の ' + k + ' です。円周の奇写像はすべて奇数の写像度をもちます。' : 'よって奇写像ではなく偶写像です。写像度 ' + k + ' は偶数で、奇写像が偶数の写像度をもつことはありません。'}`]],
+      };
+    },
+  ];
+
+  /* ---------- 6. Brouwer and Sperner ---------- */
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const randBar = (r) => { const a = r.int(1, 8), b = r.int(1, 9 - a), c = 10 - a - b; return [a / 10, b / 10, c / 10]; };
+  Q['at-sperner'] = [
+    (r) => {
+      let v, fv, lab;
+      do { v = randBar(r); fv = randBar(r); lab = [0, 1, 2].find((i) => fv[i] < v[i]); } while (lab === undefined);
+      return {
+        q: [`A vertex has barycentric coordinates $v=(${v.map((x) => n(x)).join(',\\,')})$ and $f(v)=(${fv.map((x) => n(x)).join(',\\,')})$. Which label does the rule "smallest $i$ with $f(v)_i<v_i$" give?`, `ある頂点の重心座標が $v=(${v.map((x) => n(x)).join(',\\,')})$、$f(v)=(${fv.map((x) => n(x)).join(',\\,')})$ です。「$f(v)_i<v_i$ となる最小の $i$」という規則ではどのラベルになりますか。`],
+        a: { type: 'int', v: lab + 1 },
+        sol: [[`Compare coordinate by coordinate: ${[0, 1, 2].map((i) => `$${n(fv[i])}${fv[i] < v[i] ? '<' : '\\ge'}${n(v[i])}$`).join(', ')}.`, `座標ごとに比べます：${[0, 1, 2].map((i) => `$${n(fv[i])}${fv[i] < v[i] ? '<' : '\\ge'}${n(v[i])}$`).join('、')}。`], [`The first drop is in coordinate $${lab + 1}$, so the label is $${lab + 1}$. Some coordinate always drops unless $f(v)=v$, because both sum to 1.`, `最初に減るのは第 $${lab + 1}$ 座標なのでラベルは $${lab + 1}$ です。どちらも和が1なので、$f(v)=v$ でない限りどれかの座標は必ず減ります。`]],
+      };
+    },
+    (r) => {
+      const s = r.pick([0.2, 0.4, 0.5, 0.6]), q = randBar(r), v = randBar(r);
+      const fv = [(1 - s) * v[2] + s * q[0], (1 - s) * v[0] + s * q[1], (1 - s) * v[1] + s * q[2]], lab = [0, 1, 2].find((i) => fv[i] < v[i] - 1e-12);
+      return {
+        q: [`With $\\gamma=1$, $s=${n(s)}$ and $q=(${q.map((x) => n(x)).join(',\\,')})$, the map is $f(\\lambda)=(1-s)P\\lambda+s\\,q$ with $P(\\lambda_1,\\lambda_2,\\lambda_3)=(\\lambda_3,\\lambda_1,\\lambda_2)$. Compute $f(v)$ for $v=(${v.map((x) => n(x)).join(',\\,')})$.`, `$\\gamma=1$、$s=${n(s)}$、$q=(${q.map((x) => n(x)).join(',\\,')})$ のとき、写像は $f(\\lambda)=(1-s)P\\lambda+s\\,q$（$P(\\lambda_1,\\lambda_2,\\lambda_3)=(\\lambda_3,\\lambda_1,\\lambda_2)$）です。$v=(${v.map((x) => n(x)).join(',\\,')})$ に対して $f(v)$ を計算してください。`],
+        a: { type: 'tuple', v: fv, labels: ['$f_1$', '$f_2$', '$f_3$'] },
+        sol: [[`$P v=(${n(v[2])},\\,${n(v[0])},\\,${n(v[1])})$.`, `$P v=(${n(v[2])},\\,${n(v[0])},\\,${n(v[1])})$ です。`], [`$f(v)=${n(1 - s)}\\,Pv+${n(s)}\\,q=(${fv.map((x) => n(x, 4)).join(',\\,')})$, whose coordinates still sum to 1.`, `$f(v)=${n(1 - s)}\\,Pv+${n(s)}\\,q=(${fv.map((x) => n(x, 4)).join(',\\,')})$ で、座標の和は1のままです。`]].concat(lab === undefined ? [] : [[`Its Sperner label is $${lab + 1}$, the first coordinate that drops.`, `シュペルナーのラベルは、最初に減る座標の $${lab + 1}$ です。`]]),
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const s = r.pick([0.3, 0.5, 0.6, 0.8]), q = randBar(r), c = 1 - s;
+        // solve l = c P l + s q, P l = (l3, l1, l2): l1 = c l3 + s q1, l2 = c l1 + s q2, l3 = c l2 + s q3
+        const l3 = (s * q[2] + c * s * q[1] + c * c * s * q[0]) / (1 - c ** 3), l1 = c * l3 + s * q[0], l2 = c * l1 + s * q[1];
+        const xy = [l2 + 0.5 * l3, l3 * Math.sqrt(3) / 2];
+        return {
+          q: [`Find the fixed point of $f(\\lambda)=(1-s)P\\lambda+s\\,q$ with $s=${n(s)}$, $q=(${q.map((x) => n(x)).join(',\\,')})$ and $P(\\lambda_1,\\lambda_2,\\lambda_3)=(\\lambda_3,\\lambda_1,\\lambda_2)$.`, `$s=${n(s)}$、$q=(${q.map((x) => n(x)).join(',\\,')})$、$P(\\lambda_1,\\lambda_2,\\lambda_3)=(\\lambda_3,\\lambda_1,\\lambda_2)$ のとき、$f(\\lambda)=(1-s)P\\lambda+s\\,q$ の不動点を求めてください。`],
+          a: { type: 'tuple', v: [l1, l2, l3], labels: ['$\\lambda_1$', '$\\lambda_2$', '$\\lambda_3$'], tol: 2e-3 },
+          hint: ['Write $\\lambda_1=c\\lambda_3+sq_1$, $\\lambda_2=c\\lambda_1+sq_2$, $\\lambda_3=c\\lambda_2+sq_3$ with $c=1-s$, and substitute around the cycle.', '$c=1-s$ として $\\lambda_1=c\\lambda_3+sq_1$、$\\lambda_2=c\\lambda_1+sq_2$、$\\lambda_3=c\\lambda_2+sq_3$ と書き、順に代入します。'],
+          sol: [[`Going around the cycle, $\\lambda_3(1-c^3)=s(q_3+cq_2+c^2q_1)$, so $\\lambda_3=${n(l3, 4)}$.`, `一巡すると $\\lambda_3(1-c^3)=s(q_3+cq_2+c^2q_1)$ なので $\\lambda_3=${n(l3, 4)}$ です。`], [`Then $\\lambda_1=${n(l1, 4)}$ and $\\lambda_2=${n(l2, 4)}$. Because $f$ contracts distances by $1-s$, this fixed point is unique, and Sperner's triangles shrink onto it.`, `すると $\\lambda_1=${n(l1, 4)}$、$\\lambda_2=${n(l2, 4)}$ です。$f$ は距離を $1-s$ 倍に縮めるので不動点は一意で、シュペルナーの三角形はそこへ縮んでいきます。`]],
+          set: { s, gamma: 1, qx: r2(q[1] + 0.5 * q[2]), qy: r2(q[2] * Math.sqrt(3) / 2) },
+        };
+      }
+      return {
+        q: ['A program reports that a Sperner-labeled subdivision of a triangle contains exactly four fully labeled small triangles. What do you conclude?', 'あるプログラムが、三角形のシュペルナーのラベル付けをした細分に全ラベルの小三角形がちょうど4個あると報告しました。何がいえますか。'],
+        a: { type: 'choice', opts: [['The count is wrong: it must be odd', '数が誤っている：奇数でなければならない'], ['The map has four fixed points', '写像には不動点が4つある'], ['The subdivision is too coarse to say anything', '細分が粗すぎて何もいえない'], ['The labeling has no fixed point', 'ラベル付けには不動点がない']], v: 0 },
+        hint: ['Count the edges labeled $\\{1,2\\}$ twice, once from the small triangles and once along the boundary.', 'ラベル $\\{1,2\\}$ の辺を、小三角形の側からと境界に沿ってとの2通りに数えます。'],
+        sol: [['Each fully labeled triangle has one $\\{1,2\\}$ edge, every other triangle has zero or two, interior edges are counted twice, and the side from corner 1 to corner 2 carries an odd number of $\\{1,2\\}$ edges.', '全ラベル三角形は $\\{1,2\\}$ の辺を1本、ほかの三角形は0本か2本もち、内部の辺は2回数えられます。頂点1から頂点2への辺には奇数本の $\\{1,2\\}$ の辺があります。'], ['So the number of fully labeled triangles is odd, and four is impossible: the count must contain an error.', 'よって全ラベル三角形の数は奇数で、4個はありえません。数え方に誤りがあります。']],
+      };
+    },
+  ];
 })();
