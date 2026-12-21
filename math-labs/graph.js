@@ -104,6 +104,9 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'compact-objects': ['nuclear-physics', 'general-relativity'],
+    'galaxies-dark-matter': ['cosmology', 'astrodynamics'],
+    'early-universe': ['particle-physics', 'quantum-many-body'],
     'numerical-analysis': ['numerical-linear-algebra', 'numerical-pdes', 'ordinary-differential-equations', 'approximation-theory'],
     'graph-theory': ['spectral-graph-theory', 'linear-programming', 'combinatorics', 'ramsey-theory', 'computational-complexity', 'algorithms', 'surfaces'],
     'soft-matter': ['phase-transitions', 'viscous-flow'],
@@ -111,7 +114,7 @@
     'quark-model': ['root-systems', 'group-theory'],
     'neutrino-oscillations': ['linear-algebra', 'stellar-astrophysics'],
     'feynman-diagrams': ['particle-physics', 'scattering-theory', 'relativistic-electrodynamics'],
-    'black-holes': ['astrodynamics', 'gravitational-waves'],
+    'black-holes': ['astrodynamics', 'gravitational-waves', 'compact-objects'],
     'astrophysical-fluids': ['stellar-astrophysics', 'plasma-physics'],
     'monte-carlo-methods': ['statistical-mechanics', 'numerical-analysis', 'critical-phenomena'],
     'molecular-dynamics': ['kinetic-theory', 'statistical-mechanics'],
@@ -366,6 +369,9 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'compact-objects': ['quantum-many-body', 'stellar-astrophysics'],
+    'galaxies-dark-matter': ['classical-mechanics', 'general-relativity'],
+    'early-universe': ['cosmology', 'statistical-mechanics', 'nuclear-physics'],
     'soft-matter': ['statistical-mechanics', 'fluctuations-brownian-motion'],
     'statistical-learning': ['linear-models', 'optimization'],
     'quark-model': ['particle-physics', 'lie-groups', 'representation-theory'],

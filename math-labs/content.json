@@ -66152,6 +66152,668 @@
     ]
   },
   {
+    "slug": "compact-objects",
+    "title": [
+      "Compact objects: white dwarfs, neutron stars and the Chandrasekhar limit",
+      "コンパクト天体：白色矮星・中性子星・チャンドラセカール限界"
+    ],
+    "description": [
+      "When a star runs out of fuel, what holds up its remains is no longer heat but quantum mechanics and, for the densest of them, the curvature of spacetime. A white dwarf packs a solar mass into a ball the size of the Earth and is supported by electrons that the Pauli principle forbids from sharing a state; a neutron star packs one and a half solar masses into a city-sized sphere of nuclear matter. Both kinds of support have a ceiling. Electrons that are squeezed until they move near the speed of light lose the argument with gravity, which is why white dwarfs cannot exceed about 1.4 solar masses, and general relativity makes pressure itself a source of gravity, which is why neutron stars collapse to black holes above roughly two solar masses. These experiments rebuild Landau’s energy argument for the maximum mass from a Fermi sphere of electrons, integrate the Tolman–Oppenheimer–Volkoff equations for neutron stars and compare them with Newtonian stars made of the same matter, and spin up a pulsar to see how its tilted magnetic field becomes a lighthouse and how its slowing spin reveals the field’s strength and the star’s age.",
+      "星が燃料を使い果たすと、残骸を支えるのはもはや熱ではなく、量子力学と、最も密度の高い天体では時空の曲がりです。白色矮星は太陽ほどの質量を地球ほどの大きさの球に詰め込み、パウリの原理によって同じ状態を共有できない電子に支えられています。中性子星は太陽の 1.5 倍ほどの質量を、都市ほどの大きさの核物質の球に詰め込んでいます。どちらの支え方にも上限があります。光速近くまで押し込まれた電子は重力との勝負に負けるので、白色矮星は太陽質量の約 1.4 倍を超えられません。また一般相対論では圧力そのものが重力の源になるので、中性子星は太陽質量のおよそ 2 倍を超えるとブラックホールに崩壊します。ここでの実験では、電子のフェルミ球からランダウのエネルギーによる最大質量の議論を組み立て直し、中性子星についてトルマン・オッペンハイマー・ヴォルコフ方程式を積分して同じ物質でできたニュートン重力の星と比べ、パルサーを回して、傾いた磁場が灯台になるしくみと、自転が遅くなる割合から磁場の強さと星の年齢が分かるしくみを見ます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Fermi-Dirac statistics and degeneracy pressure, hydrostatic equilibrium of stars, the Schwarzschild metric",
+      "フェルミ・ディラック統計と縮退圧、星の静水圧平衡、シュワルツシルト計量"
+    ],
+    "source": "J. M. Lattimer and M. Prakash · The physics of neutron stars, Science 304, 536 (2004)",
+    "url": "https://arxiv.org/abs/astro-ph/0405262",
+    "labs": [
+      {
+        "id": "co-fermi-landau",
+        "title": [
+          "1. Landau’s argument: a Fermi sphere against gravity",
+          "1. ランダウの議論：重力に抗うフェルミ球"
+        ],
+        "body": [
+          "In 1932 Landau found the maximum mass of a dead star with nothing more than an energy estimate. Put \\(N\\) electrons in a sphere of radius \\(R\\). The Pauli principle allows one electron per state, two per spin pair, so they fill every momentum state up to the Fermi momentum \\(p_F=\\hbar(3\\pi^2n)^{1/3}\\), a sphere in momentum space whose radius grows as \\(1/R\\) when the star is squeezed. Write \\(x=p_F/m_ec\\). Each electron carries on average the kinetic energy \\(\\langle\\varepsilon\\rangle\\) of the Fermi sphere, while gravity binds it by about \\(\\tfrac35GM\\mu_em_u/R\\), where \\(\\mu_e\\) nucleons come with each electron and supply the mass. While the electrons are slow, \\(\\langle\\varepsilon\\rangle=\\tfrac3{10}x^2m_ec^2\\) grows as \\(1/R^2\\) and beats gravity’s \\(1/R\\) at small radius, so the energy has a minimum: that is the white dwarf. Heavier stars sit deeper in the well and at smaller radius, \\(R\\propto M^{-1/3}\\). Squeeze far enough and \\(x\\) exceeds 1: the fastest electrons approach the speed of light, \\(\\langle\\varepsilon\\rangle\\to\\tfrac34xm_ec^2\\), and kinetic and gravitational energy both scale as \\(1/R\\). Their ratio now depends only on the mass. Below a critical mass \\(M_L\\) the electrons still win and a minimum survives; above it gravity wins at every radius and the star collapses. In the scene each dot is an occupied momentum state, drawn in units of \\(p_F\\) so that the lattice never changes; the orange sphere at \\(p=m_ec\\) shrinks inside it as you compress the star, and the states outside it are the relativistic electrons that soften the pressure.",
+          "1932 年、ランダウはエネルギーの見積もりだけで、燃え尽きた星の最大質量を求めました。半径 \\(R\\) の球に \\(N\\) 個の電子を入れます。パウリの原理により一つの状態には電子が一つ（スピンの対で二つ）しか入れないので、電子はフェルミ運動量 \\(p_F=\\hbar(3\\pi^2n)^{1/3}\\) までのすべての運動量状態を埋めます。これは運動量空間の球で、星を押し縮めると半径が \\(1/R\\) に比例して大きくなります。\\(x=p_F/m_ec\\) と書きます。電子は平均してフェルミ球の運動エネルギー \\(\\langle\\varepsilon\\rangle\\) をもち、一方で重力はおよそ \\(\\tfrac35GM\\mu_em_u/R\\) でそれを束縛します。ここで \\(\\mu_e\\) は電子 1 個あたりの核子の数で、質量を担います。電子が遅いうちは \\(\\langle\\varepsilon\\rangle=\\tfrac3{10}x^2m_ec^2\\) が \\(1/R^2\\) で増え、小さな半径では重力の \\(1/R\\) に勝つので、エネルギーには最小値があります。それが白色矮星です。重い星ほど井戸の深く、小さな半径にあり、\\(R\\propto M^{-1/3}\\) です。十分に押し縮めると \\(x\\) は 1 を超え、最も速い電子は光速に近づき、\\(\\langle\\varepsilon\\rangle\\to\\tfrac34xm_ec^2\\) となって、運動エネルギーと重力エネルギーはどちらも \\(1/R\\) に比例します。その比はもはや質量だけで決まります。臨界質量 \\(M_L\\) より軽ければ電子がまだ勝って最小値が残りますが、重ければどの半径でも重力が勝ち、星は崩壊します。シーンの点は一つひとつが占有された運動量状態で、\\(p_F\\) を単位に描いているので格子は変わりません。星を圧縮すると、\\(p=m_ec\\) の橙色の球がその内側に縮み、球の外にある状態が、圧力を弱める相対論的な電子です。"
+        ],
+        "formula": "\\langle\\varepsilon\\rangle=\\frac{3m_ec^2}{x^3}\\int_0^x\\bigl(\\sqrt{1+t^2}-1\\bigr)t^2\\,dt,\\qquad R=\\frac{\\hbar}{m_ecx}\\Bigl(\\frac{9\\pi N}{4}\\Bigr)^{1/3},\\qquad \\frac EN=\\langle\\varepsilon\\rangle-\\frac35\\frac{GM\\mu_em_u}{R},\\qquad M_L=\\Bigl(\\frac54\\Bigr)^{3/2}\\frac{3\\sqrt\\pi}{2}\\frac{(\\hbar c/G)^{3/2}}{(\\mu_em_u)^2}=\\frac{6.99}{\\mu_e^2}\\,M_\\odot",
+        "example": [
+          "Take one solar mass of carbon and oxygen, \\(\\mu_e=2\\). It holds \\(N=M_\\odot/2m_u=5.99\\times10^{56}\\) electrons, so \\(R=6250\\ \\mathrm{km}/x\\). Gravity per electron is \\(-g\\,x\\,m_ec^2\\) with \\(g=\\tfrac34(M/M_L)^{2/3}\\). Here \\(M_L=6.99/4=1.75\\,M_\\odot\\), so \\(g=0.517\\). The minimum lies where \\(d\\langle\\varepsilon\\rangle/dx=g\\), at \\(x=1.23\\). There the fastest electrons move at \\(x/\\sqrt{1+x^2}=0.78\\,c\\), the radius is \\(R=5080\\) km, and each electron is bound by \\(0.26\\,m_ec^2\\), about 134 keV. The full calculation with a realistic density profile gives 5700 km, so the uniform sphere is within about 11 percent.",
+          "炭素と酸素からなる 1 太陽質量の星をとり、\\(\\mu_e=2\\) とします。電子の数は \\(N=M_\\odot/2m_u=5.99\\times10^{56}\\) なので、\\(R=6250\\ \\mathrm{km}/x\\) です。電子 1 個あたりの重力エネルギーは \\(-g\\,x\\,m_ec^2\\) で、\\(g=\\tfrac34(M/M_L)^{2/3}\\) です。ここで \\(M_L=6.99/4=1.75\\,M_\\odot\\) なので、\\(g=0.517\\) です。最小値は \\(d\\langle\\varepsilon\\rangle/dx=g\\) となる \\(x=1.23\\) にあります。そこでは最も速い電子の速さが \\(x/\\sqrt{1+x^2}=0.78\\,c\\)、半径は \\(R=5080\\) km で、電子 1 個は \\(0.26\\,m_ec^2\\)、約 134 keV で束縛されています。現実的な密度分布を使った完全な計算では 5700 km なので、一様な球の見積もりは約 11 パーセント以内に入っています。"
+        ],
+        "caution": [
+          "The star is treated as a sphere of uniform density, so \\(M_L\\approx1.75\\,M_\\odot\\) overshoots Chandrasekhar’s exact \\(5.83/\\mu_e^2=1.46\\,M_\\odot\\), which comes from solving hydrostatic equilibrium with the full degenerate pressure. The scaling with \\(\\mu_e^{-2}\\) and with \\((\\hbar c/G)^{3/2}\\) is exact. The lattice of states is schematic: a real star has about \\(10^{57}\\) of them, not a thousand.",
+          "星を一様な密度の球として扱っているので、\\(M_L\\approx1.75\\,M_\\odot\\) は、縮退圧をそのまま使って静水圧平衡を解いたチャンドラセカールの厳密な値 \\(5.83/\\mu_e^2=1.46\\,M_\\odot\\) より大きくなります。\\(\\mu_e^{-2}\\) と \\((\\hbar c/G)^{3/2}\\) への依存のしかたは厳密です。状態の格子は模式的なもので、実際の星には千個ではなく約 \\(10^{57}\\) 個の状態があります。"
+        ],
+        "question": [
+          "Why does the energy minimum disappear above \\(M_L\\)?",
+          "\\(M_L\\) を超えるとエネルギーの最小値が消えるのはなぜですか？"
+        ],
+        "answer": [
+          "Once the electrons are ultra-relativistic their kinetic energy scales as \\(1/R\\), the same as gravity, so the sign of the total is fixed by the mass alone; above \\(M_L\\) it is negative and keeps falling as \\(R\\) shrinks.",
+          "電子が超相対論的になると運動エネルギーは重力と同じく \\(1/R\\) に比例するので、全エネルギーの符号は質量だけで決まります。\\(M_L\\) を超えると負になり、\\(R\\) が小さくなるほど下がり続けます。"
+        ],
+        "params": [
+          [
+            "M",
+            "Mass \\(M\\) (\\(M_\\odot\\))",
+            "質量 \\(M\\)（\\(M_\\odot\\)）",
+            0.1,
+            2.2,
+            0.01,
+            1
+          ],
+          [
+            "lx",
+            "Compression \\(\\log_{10}x\\), \\(x=p_F/m_ec\\)",
+            "圧縮 \\(\\log_{10}x\\)、\\(x=p_F/m_ec\\)",
+            -1.3,
+            1.7,
+            0.01,
+            0.09
+          ],
+          [
+            "mue",
+            "Composition",
+            "組成",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "\\(\\mu_e=2\\) (He, C, O)",
+                "\\(\\mu_e=2\\)（He・C・O）"
+              ],
+              [
+                "\\(\\mu_e=2.15\\) (Fe)",
+                "\\(\\mu_e=2.15\\)（Fe）"
+              ]
+            ]
+          ]
+        ],
+        "source": "J. M. Lattimer and M. Prakash · The physics of neutron stars, Science 304, 536 (2004)",
+        "url": "https://arxiv.org/abs/astro-ph/0405262"
+      },
+      {
+        "id": "co-tov",
+        "title": [
+          "2. Neutron stars: the Tolman–Oppenheimer–Volkoff equations and the maximum mass",
+          "2. 中性子星：トルマン・オッペンハイマー・ヴォルコフ方程式と最大質量"
+        ],
+        "body": [
+          "A neutron star is a single nucleus of about \\(10^{57}\\) neutrons, with a sprinkling of protons and electrons, held together by gravity. Its structure follows from the same balance as any star: at each radius the pressure gradient carries the weight of the layers above. In Newton’s theory that weight is \\(Gm\\rho/r^2\\). In general relativity three things change, and all of them strengthen gravity. The energy density \\(\\varepsilon\\), not only the rest mass, attracts; pressure attracts too, through the terms \\(P/c^2\\) and \\(4\\pi r^3P/c^2\\); and the factor \\(1/(1-2Gm/rc^2)\\) grows as the star approaches its own Schwarzschild radius. These are the Tolman–Oppenheimer–Volkoff equations. Integrate outward from a chosen central density until the pressure vanishes, and the radius and mass of one star come out. Repeating for every central density traces the mass-radius curve. The fatal feature is the pressure term: to hold up a heavier star the matter must push harder, but a harder push is itself extra weight. Beyond some central density the extra pressure costs more than it supports, the mass turns over, and stars past the peak are unstable to collapse into a black hole. For an ideal gas of free neutrons Oppenheimer and Volkoff found the peak in 1939 at only 0.71 solar masses, below the measured masses of real neutron stars. The strong repulsion between nucleons at short range makes nuclear matter much stiffer: the SLy equation of state, a fit to nuclear many-body calculations, reaches about 2.05 solar masses, enough for the heaviest pulsar measured, \\(2.08\\pm0.07\\,M_\\odot\\). Newton’s theory with the same matter has no such peak at all. Drag the gold star along the curve and watch the Newtonian twin of the same central density run away.",
+          "中性子星は、約 \\(10^{57}\\) 個の中性子にわずかな陽子と電子が混ざった、重力でまとまった一つの巨大な原子核です。その構造は、ふつうの星と同じつり合いから決まります。各半径で、圧力の勾配がその上にある層の重さを支えます。ニュートンの理論では、その重さは \\(Gm\\rho/r^2\\) です。一般相対論では三つのことが変わり、どれも重力を強めます。静止質量だけでなくエネルギー密度 \\(\\varepsilon\\) が引力を生みます。圧力も \\(P/c^2\\) と \\(4\\pi r^3P/c^2\\) の項を通じて引力を生みます。そして因子 \\(1/(1-2Gm/rc^2)\\) は、星が自分自身のシュワルツシルト半径に近づくにつれて大きくなります。これがトルマン・オッペンハイマー・ヴォルコフ方程式です。選んだ中心密度から外向きに、圧力が消えるところまで積分すると、一つの星の半径と質量が得られます。あらゆる中心密度でこれを繰り返すと、質量半径曲線が描けます。致命的なのは圧力の項です。重い星を支えるには物質がより強く押し返さなければなりませんが、その押し返しそのものが余分な重さになります。ある中心密度を超えると、増えた圧力は支える以上の重さを生み、質量は折り返し、ピークを越えた星はブラックホールへの崩壊に対して不安定になります。自由中性子の理想気体について、オッペンハイマーとヴォルコフは 1939 年に、ピークがわずか太陽質量の 0.71 倍にあることを見いだしました。これは実際の中性子星の測定質量より小さい値です。核子どうしの近距離での強い斥力によって核物質ははるかに硬くなります。核多体計算に合わせた SLy 状態方程式は約 2.05 太陽質量に達し、測定された最も重いパルサー \\(2.08\\pm0.07\\,M_\\odot\\) に届きます。同じ物質でもニュートンの理論にはこのようなピークがまったくありません。金色の星を曲線に沿ってドラッグし、同じ中心密度のニュートン重力の双子が暴走するようすを見てください。"
+        ],
+        "formula": "\\frac{dP}{dr}=-\\frac{G}{r^2}\\,\\frac{\\varepsilon+P}{c^2}\\,\\frac{m+4\\pi r^3P/c^2}{1-2Gm/rc^2},\\qquad \\frac{dm}{dr}=\\frac{4\\pi r^2\\varepsilon}{c^2},\\qquad \\text{Newton: }\\frac{dP}{dr}=-\\frac{Gm\\rho}{r^2},\\qquad 1+z=\\Bigl(1-\\frac{2GM}{Rc^2}\\Bigr)^{-1/2}",
+        "example": [
+          "With SLy matter and a central density of \\(10^{15}\\ \\mathrm{g\\,cm^{-3}}\\), four times nuclear density, the equations give \\(M=1.58\\,M_\\odot\\) and \\(R=11.4\\) km. The compactness is \\(GM/Rc^2=1.477\\times1.58/11.4=0.205\\), so light leaving the surface is redshifted by \\(1+z=(1-0.410)^{-1/2}=1.302\\). A Newtonian star with the same center weighs \\(4.8\\,M_\\odot\\) at 16.5 km: it is three times heavier because neither its energy nor its pressure adds to gravity. Raising the central density to \\(2\\times10^{15}\\ \\mathrm{g\\,cm^{-3}}\\) reaches the maximum, \\(2.06\\,M_\\odot\\) at 9.9 km.",
+          "SLy の物質で中心密度を核密度の 4 倍の \\(10^{15}\\ \\mathrm{g\\,cm^{-3}}\\) とすると、方程式から \\(M=1.58\\,M_\\odot\\)、\\(R=11.4\\) km が得られます。コンパクトさは \\(GM/Rc^2=1.477\\times1.58/11.4=0.205\\) なので、表面を出る光の赤方偏移は \\(1+z=(1-0.410)^{-1/2}=1.302\\) です。同じ中心をもつニュートン重力の星は 16.5 km で \\(4.8\\,M_\\odot\\) になります。エネルギーも圧力も重力に加わらないので、3 倍重いのです。中心密度を \\(2\\times10^{15}\\ \\mathrm{g\\,cm^{-3}}\\) まで上げると最大値の \\(2.06\\,M_\\odot\\)（9.9 km）に達します。"
+        ],
+        "caution": [
+          "The SLy matter is the piecewise polytrope of Read and collaborators with a single crust piece, which shifts radii by about 0.1 km and the maximum mass by under one percent from the published fit. Newtonian stars use the rest-mass density as the source of gravity. Real neutron stars rotate and may contain exotic phases at their centers; the true maximum mass is still being measured.",
+          "SLy の物質には、リードらの区分的ポリトロープを外殻一つで使っています。そのため半径は公表された近似より約 0.1 km、最大質量は 1 パーセント未満ずれます。ニュートン重力の星では、静止質量密度を重力の源としています。実際の中性子星は自転し、中心に特異な相を含むかもしれません。本当の最大質量は今も測定が続いています。"
+        ],
+        "question": [
+          "Why does a free neutron gas give a maximum of only 0.71 solar masses?",
+          "自由中性子気体の最大質量が太陽質量の 0.71 倍にしかならないのはなぜですか？"
+        ],
+        "answer": [
+          "Without nuclear repulsion the gas is soft, and as the neutrons turn relativistic its pressure grows only as fast as its energy density, so in general relativity the added pressure adds more weight than support well before the star can reach observed masses.",
+          "核力の斥力がないと気体は柔らかく、中性子が相対論的になると圧力はエネルギー密度と同じ速さでしか増えません。そのため一般相対論では、観測される質量に届くずっと前に、圧力の増加が支えより多くの重さを生んでしまいます。"
+        ],
+        "params": [
+          [
+            "lrc",
+            "Central density \\(\\log_{10}\\rho_c\\) (\\(\\mathrm{g\\,cm^{-3}}\\))",
+            "中心密度 \\(\\log_{10}\\rho_c\\)（\\(\\mathrm{g\\,cm^{-3}}\\)）",
+            14.3,
+            16.2,
+            0.01,
+            15
+          ],
+          [
+            "eos",
+            "Matter",
+            "物質",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "nuclear matter (SLy)",
+                "核物質（SLy）"
+              ],
+              [
+                "free neutron gas",
+                "自由中性子気体"
+              ]
+            ]
+          ]
+        ],
+        "source": "J. M. Lattimer and M. Prakash · The physics of neutron stars, Science 304, 536 (2004)",
+        "url": "https://arxiv.org/abs/astro-ph/0405262"
+      },
+      {
+        "id": "co-pulsar",
+        "title": [
+          "3. Pulsars: a magnetic lighthouse and its spin-down",
+          "3. パルサー：磁気の灯台と自転の減速"
+        ],
+        "body": [
+          "In 1967 Jocelyn Bell found a radio source that ticked every 1.337 seconds. Only a neutron star could spin that fast without flying apart, and the pulses are its beam sweeping past us. The star’s magnetic field is close to a dipole whose axis is tilted by an angle \\(\\alpha\\) from the spin axis. Charged particles torn off the surface stream out along the open field lines above the magnetic poles and radiate in a narrow cone around each pole. The field lines that close inside the light cylinder, where corotation would reach the speed of light, \\(R_{LC}=cP/2\\pi\\), trap the plasma; those that reach it stay open, and the cone of open lines widens with the emission height, so the beam half-angle is about \\(\\rho\\approx1.5\\sqrt{r_{\\rm em}/R_{LC}}\\). We sit at an angle \\(\\zeta\\) from the spin axis. As the star turns through phase \\(\\phi\\), the angle \\(\\psi\\) between our line of sight and the pole follows spherical trigonometry, and we see a pulse whenever \\(\\psi<\\rho\\). If \\(|\\alpha-\\zeta|>\\rho\\) the beam never reaches us, which is why most pulsars in the Galaxy are invisible from the Earth. If the far pole also passes within \\(\\rho\\), an interpulse appears half a turn later. The rotating magnet also radiates energy at the expense of its spin, so the period lengthens at the rate \\(\\dot P\\). Equating magnetic dipole radiation to the loss of rotational energy gives the surface field and a characteristic age from \\(P\\) and \\(\\dot P\\) alone. On the \\(P\\)–\\(\\dot P\\) diagram young pulsars sit at the top left, magnetars at the top right, and the old recycled millisecond pulsars at the bottom left. Press Play to spin the star, drag the pole to change \\(\\alpha\\), and drag the gold pulsar through the diagram.",
+          "1967 年、ジョスリン・ベルは 1.337 秒ごとに時を刻む電波源を見つけました。それほど速く回ってばらばらにならないのは中性子星だけで、パルスはそのビームが私たちの前を横切るものです。星の磁場は双極子に近く、その軸は自転軸から角度 \\(\\alpha\\) だけ傾いています。表面から引きはがされた荷電粒子は、磁極の上の開いた磁力線に沿って流れ出し、各極のまわりの狭い円錐に放射します。共回転の速さが光速に達する光円柱 \\(R_{LC}=cP/2\\pi\\) の内側で閉じる磁力線はプラズマを閉じ込め、そこに届く磁力線は開いたままです。開いた磁力線の円錐は放射の高さとともに広がるので、ビームの半開き角はおよそ \\(\\rho\\approx1.5\\sqrt{r_{\\rm em}/R_{LC}}\\) です。私たちは自転軸から角度 \\(\\zeta\\) の方向にいます。星が位相 \\(\\phi\\) だけ回るとき、視線と磁極のなす角 \\(\\psi\\) は球面三角法に従い、\\(\\psi<\\rho\\) となるたびにパルスが見えます。\\(|\\alpha-\\zeta|>\\rho\\) ならビームは私たちに届きません。銀河系のパルサーの大部分が地球から見えないのはこのためです。遠い方の極も \\(\\rho\\) 以内を通れば、半回転後にインターパルスが現れます。回転する磁石は自転を犠牲にしてエネルギーも放射するので、周期は \\(\\dot P\\) の割合で長くなります。磁気双極子放射を回転エネルギーの損失と等しいとおくと、\\(P\\) と \\(\\dot P\\) だけから表面磁場と特性年齢が得られます。\\(P\\)–\\(\\dot P\\) 図では、若いパルサーは左上、マグネターは右上、再加速された古いミリ秒パルサーは左下にあります。Play を押して星を回し、磁極をドラッグして \\(\\alpha\\) を変え、金色のパルサーを図の中でドラッグしてください。"
+        ],
+        "formula": "\\cos\\psi=\\cos\\alpha\\cos\\zeta+\\sin\\alpha\\sin\\zeta\\cos\\phi,\\qquad \\cos\\rho=\\cos\\alpha\\cos\\zeta+\\sin\\alpha\\sin\\zeta\\cos\\tfrac W2,\\qquad B=3.2\\times10^{19}\\sqrt{P\\dot P}\\ \\mathrm G,\\qquad \\tau=\\frac{P}{2\\dot P},\\qquad \\dot E=\\frac{4\\pi^2I\\dot P}{P^3}",
+        "example": [
+          "The Crab pulsar has \\(P=0.0334\\) s and \\(\\dot P=4.21\\times10^{-13}\\). Its field is \\(B=3.2\\times10^{19}\\sqrt{1.41\\times10^{-14}}\\) \\(=3.8\\times10^{12}\\) G, its characteristic age \\(\\tau=0.0334/(8.42\\times10^{-13})\\ \\mathrm s\\) \\(=1260\\) yr, close to the 970 years since the supernova of 1054, and with \\(I=10^{45}\\ \\mathrm{g\\,cm^2}\\) it loses \\(\\dot E=4.5\\times10^{38}\\ \\mathrm{erg\\,s^{-1}}\\), the power that lights the Crab Nebula. Its light cylinder is at 1590 km, so \\(\\rho=1.5\\sqrt{300/1590}=0.65\\) rad, \\(37^\\circ\\). Seen at \\(\\zeta=60^\\circ\\) with \\(\\alpha=45^\\circ\\), the pulse lasts \\(W=2\\arccos\\frac{0.796-0.354}{0.612}=87.6^\\circ\\) of each turn.",
+          "かにパルサーは \\(P=0.0334\\) s、\\(\\dot P=4.21\\times10^{-13}\\) です。磁場は \\(B=3.2\\times10^{19}\\sqrt{1.41\\times10^{-14}}\\) \\(=3.8\\times10^{12}\\) G、特性年齢は \\(\\tau=0.0334/(8.42\\times10^{-13})\\ \\mathrm s\\) \\(=1260\\) 年で、1054 年の超新星からの 970 年に近い値です。\\(I=10^{45}\\ \\mathrm{g\\,cm^2}\\) とすると、\\(\\dot E=4.5\\times10^{38}\\ \\mathrm{erg\\,s^{-1}}\\) を失っていて、これがかに星雲を輝かせる力です。光円柱は 1590 km にあるので、\\(\\rho=1.5\\sqrt{300/1590}=0.65\\) rad、\\(37^\\circ\\) です。\\(\\alpha=45^\\circ\\) の星を \\(\\zeta=60^\\circ\\) から見ると、パルスは各回転のうち \\(W=2\\arccos\\frac{0.796-0.354}{0.612}=87.6^\\circ\\) の間続きます。"
+        ],
+        "caution": [
+          "The beam assumes emission at a height of 300 km, or a fifth of the light cylinder when that is closer, and an intensity that falls to a tenth at the beam edge; real profiles have cores, cones and many components. The field formula takes \\(R=10\\) km and \\(I=10^{45}\\ \\mathrm{g\\,cm^2}\\), and the age assumes a braking index of 3 and a birth period much shorter than today’s. In the scene the field lines and beams are drawn far smaller than the light cylinder.",
+          "ビームは高さ 300 km（光円柱の 5 分の 1 の方が近ければその高さ）からの放射を仮定し、強度はビームの縁で 10 分の 1 に下がるとしています。実際のパルス形状には中心成分や円錐成分など多くの成分があります。磁場の式は \\(R=10\\) km、\\(I=10^{45}\\ \\mathrm{g\\,cm^2}\\) を使い、年齢は制動指数 3 と、今よりずっと短い誕生時の周期を仮定しています。シーンの磁力線とビームは、光円柱よりはるかに小さく描いています。"
+        ],
+        "question": [
+          "Why does a pulsar with \\(\\alpha=20^\\circ\\) seen from \\(\\zeta=70^\\circ\\) and \\(\\rho=15^\\circ\\) show no pulses?",
+          "\\(\\alpha=20^\\circ\\) のパルサーを \\(\\zeta=70^\\circ\\) から見ると、\\(\\rho=15^\\circ\\) のときパルスが見えないのはなぜですか？"
+        ],
+        "answer": [
+          "The closest the magnetic pole ever comes to the line of sight is \\(|\\alpha-\\zeta|=50^\\circ\\), larger than \\(\\rho\\), and the far pole stays at least \\(90^\\circ\\) away, so neither beam crosses the Earth.",
+          "磁極が視線に最も近づくときでも \\(|\\alpha-\\zeta|=50^\\circ\\) で \\(\\rho\\) より大きく、遠い方の極は少なくとも \\(90^\\circ\\) 離れているので、どちらのビームも地球を横切りません。"
+        ],
+        "params": [
+          [
+            "alpha",
+            "Magnetic inclination \\(\\alpha\\) (°)",
+            "磁軸の傾き \\(\\alpha\\)（°）",
+            0,
+            90,
+            1,
+            45
+          ],
+          [
+            "zeta",
+            "Line of sight \\(\\zeta\\) (°)",
+            "視線の角度 \\(\\zeta\\)（°）",
+            0,
+            180,
+            1,
+            60
+          ],
+          [
+            "lp",
+            "Period \\(\\log_{10}P\\) (s)",
+            "周期 \\(\\log_{10}P\\)（s）",
+            -2.8,
+            1.2,
+            0.01,
+            -1.48
+          ],
+          [
+            "lpd",
+            "Spin-down \\(\\log_{10}\\dot P\\)",
+            "周期の増加率 \\(\\log_{10}\\dot P\\)",
+            -21,
+            -11,
+            0.01,
+            -12.38
+          ]
+        ],
+        "source": "J. M. Lattimer and M. Prakash · The physics of neutron stars, Science 304, 536 (2004)",
+        "url": "https://arxiv.org/abs/astro-ph/0405262"
+      }
+    ]
+  },
+  {
+    "slug": "galaxies-dark-matter",
+    "title": [
+      "Galaxies and dark matter: rotation curves and lensing",
+      "銀河と暗黒物質：回転曲線と重力レンズ"
+    ],
+    "description": [
+      "Most of the mass in the universe gives off no light, and we know it is there only because gravity counts everything. Stars far out in spiral galaxies orbit as fast as those near the middle, which Newton’s laws allow only if the galaxy sits inside a much larger halo of unseen matter. Galaxies in clusters move so fast that the visible members could not hold them together, as Zwicky saw in the Coma cluster in 1933. And mass bends light, so the images of background galaxies, stretched into arcs and doubled by a foreground lens, weigh that lens directly, whatever it is made of. These three lines of evidence measure the same dark matter with different physics: orbital dynamics, the virial theorem and general relativity. The experiments build the rotation curve of a disk galaxy from its stars and a dark halo and let the disk wind up under differential rotation, release a cluster of galaxies and watch it collapse and settle until its velocity spread reveals its mass, and trace light through point-mass and isothermal lenses to make Einstein rings, multiple images and the light curve of a microlensing event.",
+      "宇宙の質量の大部分は光を出さず、それがあると分かるのは、重力がすべてを数に入れるからにすぎません。渦巻銀河の外側の星は中心近くの星と同じくらい速く公転していて、ニュートンの法則がそれを許すのは、銀河がはるかに大きな、見えない物質のハローの中にある場合だけです。銀河団の銀河はとても速く動いていて、見えるメンバーだけではつなぎとめられません。1933 年にツビッキーがかみのけ座銀河団で見たとおりです。そして質量は光を曲げるので、手前のレンズによって弧に引き伸ばされたり二重になったりした背景の銀河の像は、レンズが何でできていようと、その質量を直接量ります。この三つの証拠は、軌道の力学、ビリアル定理、一般相対論という異なる物理で、同じ暗黒物質を測っています。ここでの実験では、星と暗黒物質のハローから円盤銀河の回転曲線を組み立てて差動回転で円盤が巻き込まれるようすを見せ、銀河団を放して崩壊し落ち着くまでを追ってその速度の広がりから質量を求め、点質量と等温球のレンズに光を通して、アインシュタインリング、多重像、マイクロレンズ現象の光度曲線を作ります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Newtonian gravitation and circular orbits, the virial theorem, light deflection in general relativity",
+      "ニュートンの重力と円軌道、ビリアル定理、一般相対論での光の曲がり"
+    ],
+    "source": "Y. Sofue and V. Rubin · Rotation curves of spiral galaxies, Annual Review of Astronomy and Astrophysics 39, 137 (2001)",
+    "url": "https://arxiv.org/abs/astro-ph/0010594",
+    "labs": [
+      {
+        "id": "gd-rotation",
+        "title": [
+          "1. Rotation curves: the flat curve and the dark halo",
+          "1. 回転曲線：平らな曲線と暗黒物質のハロー"
+        ],
+        "body": [
+          "A star on a circular orbit of radius \\(r\\) needs a centripetal pull \\(v^2/r\\), and gravity supplies \\(GM(<r)/r^2\\) where the mass inside the orbit sets it, so measuring \\(v\\) at each radius weighs the galaxy shell by shell: \\(M(<r)=v^2r/G\\). The light of a spiral galaxy falls off exponentially with radius, with a scale length \\(R_d\\) of a few kiloparsecs. If the stars and gas were all the mass, the disk’s rotation speed would rise to a peak at \\(2.15R_d\\) and then fall toward the Keplerian \\(v\\propto r^{-1/2}\\), as the planets slow with distance from the Sun. In the 1970s Vera Rubin and Kent Ford measured optical spectra of the gas across spiral galaxies, and radio astronomers followed the 21 cm line of neutral hydrogen far beyond the visible disk. The curves did not fall. They stayed flat to the last measured point, so \\(M(<r)\\) keeps growing in proportion to \\(r\\) where there is almost no light. A halo of dark matter with density falling as \\(r^{-2}\\) at large radius, an isothermal sphere, gives exactly such a flat curve, and a core of radius \\(r_c\\) keeps its central density finite. The speeds add in quadrature because the masses add. In the scene each star moves at the speed of the curve for its radius. The gold stars began on one straight spoke; because the angular speed \\(v/r\\) falls outward, the spoke winds into a trailing arc within a few hundred million years. Drag the gold ring to probe a radius, and switch off the halo to see the Keplerian decline that is not observed.",
+          "半径 \\(r\\) の円軌道を回る星には向心的な引力 \\(v^2/r\\) が必要で、重力は軌道の内側の質量によって \\(GM(<r)/r^2\\) を与えます。したがって各半径で \\(v\\) を測れば、銀河を殻ごとに量れます。\\(M(<r)=v^2r/G\\) です。渦巻銀河の光は半径とともに指数関数的に弱まり、その長さの尺度 \\(R_d\\) は数キロパーセクです。星とガスがすべての質量なら、円盤の回転速度は \\(2.15R_d\\) で最大になり、その後は、惑星の速さが太陽から離れるほど遅くなるのと同じく、ケプラー的な \\(v\\propto r^{-1/2}\\) に向かって落ちるはずです。1970 年代、ヴェラ・ルービンとケント・フォードは渦巻銀河のあちこちでガスの可視光スペクトルを測り、電波天文学者は中性水素の 21 cm 線を、見える円盤のはるか外まで追いました。曲線は落ちませんでした。最後に測った点まで平らなままで、光がほとんどないところでも \\(M(<r)\\) は \\(r\\) に比例して増え続けるのです。大きな半径で密度が \\(r^{-2}\\) で減る暗黒物質のハロー、つまり等温球は、まさにそのような平らな曲線を与えます。半径 \\(r_c\\) のコアがあれば、中心密度は有限にとどまります。質量が足し合わされるので、速さは 2 乗して足し合わされます。シーンでは、各星がその半径での曲線の速さで動きます。金色の星は一本のまっすぐな線の上から出発しました。角速度 \\(v/r\\) は外側ほど小さいので、その線は数億年のうちに後ろに引きずられた弧に巻き込まれます。金色の輪をドラッグして半径を調べ、ハローを消して、観測されないケプラー的な減少を見てください。"
+        ],
+        "formula": "v^2(r)=v_{\\rm disk}^2+v_{\\rm halo}^2,\\qquad v_{\\rm disk}^2=\\frac{2GM_d}{R_d}\\,y^2\\bigl[I_0(y)K_0(y)-I_1(y)K_1(y)\\bigr],\\ y=\\frac{r}{2R_d},\\qquad v_{\\rm halo}^2=v_\\infty^2\\Bigl[1-\\frac{r_c}{r}\\arctan\\frac{r}{r_c}\\Bigr],\\qquad M(<r)=\\frac{v^2r}{G}",
+        "example": [
+          "Take a disk of \\(5\\times10^{10}\\,M_\\odot\\) with \\(R_d=3\\) kpc and a halo with \\(v_\\infty=180\\) km/s and \\(r_c=4\\) kpc. At \\(r=15\\) kpc the disk alone gives 131 km/s and the halo 145 km/s, so \\(v=\\sqrt{131^2+145^2}=196\\) km/s. The mass inside is \\(v^2r/G=196^2\\times15/4.30\\times10^{-6}\\), that is \\(1.33\\times10^{11}\\,M_\\odot\\), while the disk holds only \\(4.8\\times10^{10}\\,M_\\odot\\) there: 64 percent of the mass is dark. One orbit at this radius takes \\(2\\pi r/v=471\\) million years.",
+          "質量 \\(5\\times10^{10}\\,M_\\odot\\)、\\(R_d=3\\) kpc の円盤と、\\(v_\\infty=180\\) km/s、\\(r_c=4\\) kpc のハローを考えます。\\(r=15\\) kpc では円盤だけで 131 km/s、ハローが 145 km/s を与えるので、\\(v=\\sqrt{131^2+145^2}=196\\) km/s です。内側の質量は \\(v^2r/G=196^2\\times15/4.30\\times10^{-6}\\)、つまり \\(1.33\\times10^{11}\\,M_\\odot\\) ですが、そこまでに円盤がもつのは \\(4.8\\times10^{10}\\,M_\\odot\\) だけです。質量の 64 パーセントは暗黒物質です。この半径を 1 周するには \\(2\\pi r/v=471\\) 百万年かかります。"
+        ],
+        "caution": [
+          "The disk is an infinitely thin exponential disk with no bulge and no gas layer of its own, and \\(M(<r)=v^2r/G\\) treats the mass as spherical, which overstates the dark fraction slightly in the inner disk. Real halos fitted to data are often closer to the Navarro-Frenk-White profile, with density rising as \\(r^{-1}\\) toward the center. The disk thickness in the scene is exaggerated, and the stars do not include spiral arms.",
+          "円盤は無限に薄い指数関数円盤とし、バルジや独立したガスの層は入れていません。\\(M(<r)=v^2r/G\\) は質量を球対称とみなすので、円盤の内側では暗黒物質の割合を少し大きく見積もります。データに合わせた実際のハローは、中心に向かって密度が \\(r^{-1}\\) で増えるナヴァロ・フレンク・ホワイトの分布に近いことが多いです。シーンの円盤の厚みは誇張しており、星には渦巻腕を入れていません。"
+        ],
+        "question": [
+          "Why does a flat rotation curve imply that the enclosed mass grows in proportion to \\(r\\)?",
+          "平らな回転曲線が、内側の質量が \\(r\\) に比例して増えることを意味するのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(M(<r)=v^2r/G\\): with \\(v\\) constant the mass is proportional to \\(r\\), and a density falling as \\(r^{-2}\\) supplies exactly that.",
+          "\\(M(<r)=v^2r/G\\) なので、\\(v\\) が一定なら質量は \\(r\\) に比例し、\\(r^{-2}\\) で減る密度がちょうどそれを与えるからです。"
+        ],
+        "params": [
+          [
+            "md",
+            "Disk mass \\(M_d\\) (\\(10^{10}\\,M_\\odot\\))",
+            "円盤の質量 \\(M_d\\)（\\(10^{10}\\,M_\\odot\\)）",
+            1,
+            15,
+            0.5,
+            5
+          ],
+          [
+            "rd",
+            "Disk scale length \\(R_d\\) (kpc)",
+            "円盤の長さの尺度 \\(R_d\\)（kpc）",
+            1,
+            6,
+            0.1,
+            3
+          ],
+          [
+            "vh",
+            "Halo speed \\(v_\\infty\\) (km/s)",
+            "ハローの速さ \\(v_\\infty\\)（km/s）",
+            0,
+            300,
+            5,
+            180
+          ],
+          [
+            "rc",
+            "Halo core radius \\(r_c\\) (kpc)",
+            "ハローのコア半径 \\(r_c\\)（kpc）",
+            0.5,
+            15,
+            0.5,
+            4
+          ],
+          [
+            "r",
+            "Radius \\(r\\) (kpc)",
+            "半径 \\(r\\)（kpc）",
+            1,
+            40,
+            0.5,
+            15
+          ]
+        ],
+        "source": "Y. Sofue and V. Rubin · Rotation curves of spiral galaxies, Annual Review of Astronomy and Astrophysics 39, 137 (2001)",
+        "url": "https://arxiv.org/abs/astro-ph/0010594"
+      },
+      {
+        "id": "gd-virial",
+        "title": [
+          "2. The virial theorem: weighing a cluster of galaxies",
+          "2. ビリアル定理：銀河団の質量を量る"
+        ],
+        "body": [
+          "A cluster of galaxies is a swarm of hundreds of galaxies bound by their mutual gravity, and it can be weighed without knowing a single orbit. For any bound system whose size stays steady, the time average of the kinetic energy \\(K\\) and the potential energy \\(W\\) obey the virial theorem \\(2K+W=0\\). It follows from Newton’s laws: the moment of inertia \\(I=\\sum m r^2\\) has \\(\\tfrac12\\ddot I=2K+W\\), and a quantity that neither grows nor shrinks has a vanishing average second derivative. An observer measures only the spread of velocities along the line of sight, \\(\\sigma\\), from redshifts, and the projected positions on the sky. For random orbits \\(K=\\tfrac32M\\sigma^2\\), and \\(W=-GM^2/2R_H\\) where \\(R_H\\) is the harmonic mean separation; projecting the separations onto the sky shrinks them on average by \\(2/\\pi\\). Putting these together gives the projected virial mass \\(M_{\\rm VT}=3\\pi\\sigma^2R_H/G\\). In 1933 Fritz Zwicky applied the argument to the Coma cluster and found that its galaxies move far too fast to be held by the mass of their stars: the cluster must contain hundreds of times more matter than shines. Here 64 equal galaxies start in a sphere with a chosen virial ratio \\(Q_0=2K/|W|\\) and are followed with Newton’s law. A cold start collapses, overshoots, rings and relaxes; the ratio settles near 1, and the mass inferred from a single snapshot of velocities and positions settles near the true mass. Drag the gold point along the time axis or press Play.",
+          "銀河団は、互いの重力で束縛された数百個の銀河の群れで、一つの軌道も知らずにその質量を量ることができます。大きさが一定に保たれる束縛系では、運動エネルギー \\(K\\) と位置エネルギー \\(W\\) の時間平均がビリアル定理 \\(2K+W=0\\) を満たします。これはニュートンの法則から出てきます。慣性モーメント \\(I=\\sum m r^2\\) は \\(\\tfrac12\\ddot I=2K+W\\) を満たし、増えも減りもしない量の 2 階微分の平均は 0 になるからです。観測者が測れるのは、赤方偏移から得られる視線方向の速度の広がり \\(\\sigma\\) と、天球に投影された位置だけです。軌道が乱雑なら \\(K=\\tfrac32M\\sigma^2\\) で、\\(R_H\\) を調和平均の間隔とすると \\(W=-GM^2/2R_H\\) です。間隔を天球に投影すると、平均して \\(2/\\pi\\) 倍に縮みます。これらを組み合わせると、投影したビリアル質量 \\(M_{\\rm VT}=3\\pi\\sigma^2R_H/G\\) が得られます。1933 年、フリッツ・ツビッキーはこの議論をかみのけ座銀河団に当てはめ、銀河が星の質量ではとうていつなぎとめられないほど速く動いていることを見いだしました。銀河団には、輝いている物質の数百倍の物質があるはずなのです。ここでは 64 個の同じ銀河を、選んだビリアル比 \\(Q_0=2K/|W|\\) で球の中から出発させ、ニュートンの法則で追います。冷たい状態から始めると、崩壊し、行き過ぎ、振動してから緩和します。比は 1 の近くに落ち着き、速度と位置の一枚のスナップショットから推定した質量も、本当の質量の近くに落ち着きます。金色の点を時間軸に沿ってドラッグするか、Play を押してください。"
+        ],
+        "formula": "\\tfrac12\\ddot I=2K+W,\\qquad \\langle2K+W\\rangle=0,\\qquad K=\\tfrac32M\\sigma^2,\\qquad W=-\\frac{GM^2}{2R_H},\\qquad M_{\\rm VT}=\\frac{3\\pi\\sigma^2R_H}{G}",
+        "example": [
+          "The Coma cluster has a line-of-sight velocity dispersion of about \\(\\sigma=1000\\) km/s, and take a projected harmonic radius of \\(R_H=1\\) Mpc. In units of kpc and km/s, \\(\\sigma^2R_H=10^9\\) and \\(G=4.30\\times10^{-6}\\), so \\(M_{\\rm VT}=3\\pi\\times10^9/4.30\\times10^{-6}\\), which is \\(2.2\\times10^{15}\\,M_\\odot\\). The stars in all its galaxies account for only a few percent of that, and the hot gas seen in X-rays for about 15 percent; the rest is dark matter. A galaxy crosses the cluster in \\(R_H/\\sigma\\approx1\\) billion years, so the cluster has had time to relax.",
+          "かみのけ座銀河団の視線方向の速度分散はおよそ \\(\\sigma=1000\\) km/s で、投影した調和半径を \\(R_H=1\\) Mpc とします。kpc と km/s を単位にすると \\(\\sigma^2R_H=10^9\\)、\\(G=4.30\\times10^{-6}\\) なので、\\(M_{\\rm VT}=3\\pi\\times10^9/4.30\\times10^{-6}\\)、つまり \\(2.2\\times10^{15}\\,M_\\odot\\) です。すべての銀河の星はその数パーセントにすぎず、X 線で見える高温ガスが約 15 パーセントで、残りは暗黒物質です。銀河が銀河団を横切るのに \\(R_H/\\sigma\\approx10\\) 億年かかるので、銀河団には緩和する時間がありました。"
+        ],
+        "caution": [
+          "The simulation uses \\(G=M=1\\) with an initial radius of 1, equal masses and a softened potential \\(1/\\sqrt{r^2+\\epsilon^2}\\) with \\(\\epsilon=0.05\\), which keeps close encounters gentle and leaves the relaxed ratio a few percent below 1. Real clusters are not isolated: they keep accreting galaxies and groups, and their galaxies sit inside a smooth dark halo rather than carrying all the mass themselves.",
+          "シミュレーションは \\(G=M=1\\)、はじめの半径 1、等しい質量とし、ポテンシャルを \\(\\epsilon=0.05\\) の \\(1/\\sqrt{r^2+\\epsilon^2}\\) でなまらせています。これで近接遭遇がおだやかになり、緩和後の比は 1 より数パーセント小さくなります。実際の銀河団は孤立しておらず、銀河や銀河群を取り込み続け、銀河は自分ですべての質量を担うのではなく、なめらかな暗黒物質のハローの中にあります。"
+        ],
+        "question": [
+          "For a steady bound system, the total energy is \\(E=K+W\\). What is \\(E\\) in terms of \\(K\\)?",
+          "定常な束縛系の全エネルギーは \\(E=K+W\\) です。\\(E\\) を \\(K\\) で表すとどうなりますか？"
+        ],
+        "answer": [
+          "\\(E=-K\\): the virial theorem gives \\(W=-2K\\), so \\(E=K-2K=-K\\). Losing energy therefore makes a bound system hotter.",
+          "\\(E=-K\\) です。ビリアル定理から \\(W=-2K\\) なので \\(E=K-2K=-K\\) です。したがって、エネルギーを失うと束縛系はかえって熱くなります。"
+        ],
+        "params": [
+          [
+            "q0",
+            "Initial virial ratio \\(Q_0=2K/|W|\\)",
+            "はじめのビリアル比 \\(Q_0=2K/|W|\\)",
+            0,
+            1.8,
+            0.05,
+            0.3
+          ],
+          [
+            "seed",
+            "Random start",
+            "乱数の初期配置",
+            1,
+            6,
+            1,
+            1
+          ],
+          [
+            "ts",
+            "Snapshot time \\(t\\)",
+            "スナップショットの時刻 \\(t\\)",
+            0,
+            16,
+            0.1,
+            16
+          ]
+        ],
+        "source": "Y. Sofue and V. Rubin · Rotation curves of spiral galaxies, Annual Review of Astronomy and Astrophysics 39, 137 (2001)",
+        "url": "https://arxiv.org/abs/astro-ph/0010594"
+      },
+      {
+        "id": "gd-lensing",
+        "title": [
+          "3. Gravitational lensing: Einstein rings and multiple images",
+          "3. 重力レンズ：アインシュタインリングと多重像"
+        ],
+        "body": [
+          "Light passing a mass \\(M\\) at impact parameter \\(b\\) is bent by \\(4GM/c^2b\\), twice the Newtonian value. Put a lens at distance \\(D_l\\) and a source at \\(D_s\\), and a ray that reaches us from angle \\(\\theta\\) came from a source at angle \\(\\beta\\), where the lens equation \\(\\beta=\\theta-\\alpha(\\theta)\\) subtracts the bending scaled by \\(D_{ls}/D_s\\). Every point of the sky is mapped back to the source plane, and a small source can appear at several places at once. For a point mass the scaled deflection is \\(\\theta_E^2/\\theta\\), with the Einstein radius \\(\\theta_E=\\sqrt{4GMD_{ls}/c^2D_lD_s}\\). A source exactly behind the lens is seen as a ring of that radius; a source a little off axis appears as two images on opposite sides, one outside the ring and brighter, one inside and fainter, both stretched along the ring into arcs. Lensing conserves surface brightness, so stretching an image magnifies its flux. For a galaxy whose mass follows the isothermal sphere of a flat rotation curve, the deflection has the same size \\(\\theta_E\\) at every radius, and two images form only while the source lies within \\(\\theta_E\\) of the axis. Because the Einstein radius depends only on the mass inside it, \\(M(<\\theta_E)=\\theta_E^2c^2D_lD_s/4GD_{ls}\\), a measured ring weighs the lens, dark matter and all. When the lens is a star in our own Galaxy, \\(\\theta_E\\) is under a milliarcsecond, the images cannot be separated, and all we see is the source brightening and fading as it passes: microlensing, used to search for dark compact objects and to find planets. Drag the source across the lens.",
+          "質量 \\(M\\) のそばを衝突パラメータ \\(b\\) で通る光は \\(4GM/c^2b\\) だけ曲げられます。ニュートン力学の値の 2 倍です。距離 \\(D_l\\) にレンズ、\\(D_s\\) に光源を置くと、角度 \\(\\theta\\) から届く光線は角度 \\(\\beta\\) にある光源から来たもので、レンズ方程式 \\(\\beta=\\theta-\\alpha(\\theta)\\) は \\(D_{ls}/D_s\\) をかけた曲がりを差し引きます。空のどの点も光源面に写し戻され、小さな光源が一度に何か所にも見えることがあります。点質量では、かけ合わせた曲がりは \\(\\theta_E^2/\\theta\\) で、アインシュタイン半径は \\(\\theta_E=\\sqrt{4GMD_{ls}/c^2D_lD_s}\\) です。レンズの真後ろにある光源はその半径のリングとして見えます。少し軸から外れた光源は反対側に二つの像として現れ、一つはリングの外で明るく、一つは内側で暗く、どちらもリングに沿って弧に引き伸ばされます。重力レンズは表面輝度を保存するので、像を引き伸ばすと光束が増えます。平らな回転曲線を与える等温球の質量分布をもつ銀河では、曲がりはどの半径でも同じ大きさ \\(\\theta_E\\) で、光源が軸から \\(\\theta_E\\) 以内にあるときだけ二つの像ができます。アインシュタイン半径はその内側の質量だけで決まり \\(M(<\\theta_E)=\\theta_E^2c^2D_lD_s/4GD_{ls}\\) なので、測ったリングは、暗黒物質も含めてレンズの質量を量ります。レンズが銀河系の中の星なら \\(\\theta_E\\) は 1 ミリ秒角に満たず、像を分けることはできず、見えるのは光源が通り過ぎるときに明るくなって暗くなることだけです。これがマイクロレンズで、暗いコンパクト天体の探索や惑星の発見に使われています。光源をレンズの前でドラッグしてください。"
+        ],
+        "formula": "\\beta=\\theta-\\alpha(\\theta),\\qquad \\alpha_{\\rm point}=\\frac{\\theta_E^2}{\\theta},\\quad \\alpha_{\\rm SIS}=\\theta_E\\,\\frac{\\theta}{|\\theta|},\\qquad \\theta_E=\\sqrt{\\frac{4GM}{c^2}\\frac{D_{ls}}{D_lD_s}},\\qquad \\theta_\\pm=\\tfrac12\\Bigl(\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2}\\Bigr),\\qquad A=\\frac{u^2+2}{u\\sqrt{u^2+4}},\\ u=\\frac{\\beta}{\\theta_E}",
+        "example": [
+          "A galaxy with \\(3\\times10^{11}\\,M_\\odot\\) inside its Einstein ring, at \\(D_l=1\\) Gpc in front of a source at \\(D_s=2\\) Gpc with \\(D_{ls}=1\\) Gpc, has \\(4GM/c^2=0.0574\\) pc and \\(\\theta_E=\\sqrt{0.0574\\times10^9/(2\\times10^{18})}\\) rad, that is \\(5.36\\times10^{-6}\\) rad or 1.1 arcseconds. A point source at \\(\\beta=0.5\\,\\theta_E\\) has images at \\(\\theta_\\pm=\\tfrac12(0.5\\pm\\sqrt{4.25})\\), that is \\(+1.28\\) and \\(-0.78\\,\\theta_E\\), magnified 1.59 and 0.59 times, for a total of \\(A=2.18\\).",
+          "アインシュタインリングの内側に \\(3\\times10^{11}\\,M_\\odot\\) をもつ銀河が \\(D_l=1\\) Gpc にあり、\\(D_s=2\\) Gpc の光源の手前にあって \\(D_{ls}=1\\) Gpc とすると、\\(4GM/c^2=0.0574\\) pc で、\\(\\theta_E=\\sqrt{0.0574\\times10^9/(2\\times10^{18})}\\) rad、つまり \\(5.36\\times10^{-6}\\) rad、1.1 秒角です。\\(\\beta=0.5\\,\\theta_E\\) にある点光源の像は \\(\\theta_\\pm=\\tfrac12(0.5\\pm\\sqrt{4.25})\\)、つまり \\(+1.28\\) と \\(-0.78\\,\\theta_E\\) にあり、1.59 倍と 0.59 倍に増光され、合計で \\(A=2.18\\) です。"
+        ],
+        "caution": [
+          "Distances are angular-diameter distances chosen for illustration; in an expanding universe \\(D_{ls}\\) is not \\(D_s-D_l\\). The lens is thin and circularly symmetric, so the four-image configurations and the caustic structure of elliptical lenses do not appear, and the light curve is for a point source; a source as large as \\(\\theta_E\\) caps the peak.",
+          "距離は説明のために選んだ角径距離で、膨張する宇宙では \\(D_{ls}\\) は \\(D_s-D_l\\) になりません。レンズは薄く円対称なので、楕円のレンズの四つの像の配置や火線の構造は現れません。光度曲線は点光源のもので、\\(\\theta_E\\) ほどの大きさの光源ではピークが頭打ちになります。"
+        ],
+        "question": [
+          "Why does an Einstein ring measure the lens mass regardless of what the mass is made of?",
+          "アインシュタインリングが、質量が何でできているかによらずレンズの質量を測るのはなぜですか？"
+        ],
+        "answer": [
+          "The deflection depends only on the gravitating mass inside the light path, so \\(\\theta_E\\) fixes \\(M(<\\theta_E)\\) through the distances alone, whether that mass shines or is dark.",
+          "曲がりは光の通り道の内側にある重力を及ぼす質量だけで決まるので、その質量が輝いていても暗くても、\\(\\theta_E\\) は距離だけを通じて \\(M(<\\theta_E)\\) を決めます。"
+        ],
+        "params": [
+          [
+            "model",
+            "Lens",
+            "レンズ",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "point mass",
+                "点質量"
+              ],
+              [
+                "isothermal sphere",
+                "等温球"
+              ]
+            ]
+          ],
+          [
+            "scale",
+            "Lens and distances",
+            "レンズと距離",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "star in the Galaxy",
+                "銀河系内の星"
+              ],
+              [
+                "galaxy",
+                "銀河"
+              ],
+              [
+                "galaxy cluster",
+                "銀河団"
+              ]
+            ]
+          ],
+          [
+            "bx",
+            "Source \\(\\beta_x/\\theta_E\\)",
+            "光源 \\(\\beta_x/\\theta_E\\)",
+            -2.4,
+            2.4,
+            0.01,
+            0.45
+          ],
+          [
+            "by",
+            "Source \\(\\beta_y/\\theta_E\\)",
+            "光源 \\(\\beta_y/\\theta_E\\)",
+            -2.4,
+            2.4,
+            0.01,
+            0.2
+          ],
+          [
+            "size",
+            "Source radius \\(/\\theta_E\\)",
+            "光源の半径 \\(/\\theta_E\\)",
+            0.02,
+            0.4,
+            0.01,
+            0.08
+          ]
+        ],
+        "source": "Y. Sofue and V. Rubin · Rotation curves of spiral galaxies, Annual Review of Astronomy and Astrophysics 39, 137 (2001)",
+        "url": "https://arxiv.org/abs/astro-ph/0010594"
+      }
+    ]
+  },
+  {
+    "slug": "early-universe",
+    "title": [
+      "The early universe: nucleosynthesis, recombination and the CMB",
+      "初期宇宙：元素合成・再結合・宇宙マイクロ波背景放射"
+    ],
+    "description": [
+      "The first few hundred thousand years of the universe left two fossils that we can still measure: the light elements and the cosmic microwave background. A few minutes after the big bang the universe was a nuclear reactor that ran for about a quarter of an hour, and the helium it made, a quarter of all ordinary matter by mass, records how fast the universe expanded and how long a free neutron lives. Some 380,000 years later the plasma cooled enough for electrons to join protons into hydrogen atoms, the universe became transparent, and the light released then reaches us today as a nearly perfect blackbody at 2.7 kelvin, imprinted with the sound waves that were ringing in the plasma at that moment. Both fossils are computed with ordinary physics: statistical mechanics for the equilibrium abundances, the weak and nuclear rates for when equilibrium fails, and the expansion rate from the Friedmann equation. These experiments follow the neutron fraction through freeze-out and decay to the helium abundance, solve the Saha equation and Peebles’ three-level atom for recombination and the surface of last scattering, and place that surface around us in three dimensions to show how the size of its hot and cold spots measures the geometry of space.",
+      "宇宙の最初の数十万年は、今でも測ることのできる二つの化石を残しました。軽い元素と宇宙マイクロ波背景放射です。ビッグバンから数分後の宇宙は、約 15 分間だけ動いた原子炉で、そのときできたヘリウム（ふつうの物質の質量の 4 分の 1）は、宇宙がどれだけ速く膨張し、自由な中性子がどれだけ生きるかを記録しています。約 38 万年後、プラズマが十分に冷えて電子が陽子と結びついて水素原子になると、宇宙は透明になりました。そのとき放たれた光は、ほぼ完全な 2.7 ケルビンの黒体として今日私たちに届き、その瞬間にプラズマの中で鳴っていた音波を刻んでいます。どちらの化石もふつうの物理で計算できます。平衡での存在量には統計力学を、平衡が破れる時期には弱い相互作用と原子核の反応率を、膨張率にはフリードマン方程式を使います。ここでの実験では、中性子の割合を凍結と崩壊を通してヘリウムの存在量まで追い、再結合と最終散乱面についてサハの式とピーブルスの 3 準位原子を解き、その面を 3 次元で私たちのまわりに置いて、熱い点と冷たい点の大きさが空間の幾何をどう測るかを見ます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "The Friedmann equation and the radiation era, Boltzmann statistics and chemical equilibrium, beta decay and nuclear binding",
+      "フリードマン方程式と放射優勢期、ボルツマン統計と化学平衡、ベータ崩壊と原子核の結合"
+    ],
+    "source": "B. D. Fields, P. Molaro and S. Sarkar (Particle Data Group) · Big-Bang nucleosynthesis, in Review of Particle Physics (2024)",
+    "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf",
+    "labs": [
+      {
+        "id": "eu-bbn",
+        "title": [
+          "1. Big Bang nucleosynthesis: helium from the neutron-proton freeze-out",
+          "1. ビッグバン元素合成：中性子と陽子の凍結からできるヘリウム"
+        ],
+        "body": [
+          "One second after the big bang the universe was a soup of photons, electrons, positrons and neutrinos at about 1 MeV, with a trace of neutrons and protons, one baryon for every 1.6 billion photons. Weak reactions such as \\(n+\\nu_e\\leftrightarrow p+e^-\\) turned neutrons into protons and back, and while they were fast the ratio followed equilibrium, \\(n/p=e^{-Q/T}\\), with \\(Q=1.293\\) MeV the neutron-proton mass difference. The rates fall steeply with temperature, as \\(T^5\\), while the expansion rate falls only as \\(T^2\\), set by the energy density of the relativistic particles through \\(g_*\\). When the two cross, near 0.7 MeV, the reactions can no longer keep up and the ratio freezes at about one neutron for six protons. From then on free neutrons decay with lifetime \\(\\tau_n\\). Nuclei cannot yet form: deuterium is bound by only 2.22 MeV, and with over a billion photons per baryon there are always enough photons in the high-energy tail to break it apart. This deuterium bottleneck holds until the temperature falls to about 0.08 MeV, some three and a half minutes in. Then deuterium survives, and within moments almost every surviving neutron ends up in helium-4, the most tightly bound light nucleus. Each helium nucleus holds two neutrons, so the helium mass fraction is twice the neutron fraction at that moment, \\(Y_p=2X_n\\). The result depends on physics we can vary: more neutrino species speed up the expansion, freeze-out happens earlier and hotter, and more helium is made, which is how helium counted the neutrino families before particle colliders did. Drag the cursor through the cooling universe.",
+          "ビッグバンから 1 秒後、宇宙はおよそ 1 MeV の光子、電子、陽電子、ニュートリノのスープで、わずかな中性子と陽子が混ざっていました。光子 16 億個につきバリオン 1 個です。\\(n+\\nu_e\\leftrightarrow p+e^-\\) のような弱い相互作用の反応が中性子と陽子を互いに変え、反応が速いうちは比は平衡値 \\(n/p=e^{-Q/T}\\) に従いました。\\(Q=1.293\\) MeV は中性子と陽子の質量差です。反応率は温度とともに \\(T^5\\) で急に下がりますが、膨張率は \\(T^2\\) でしか下がりません。膨張率は相対論的な粒子のエネルギー密度によって \\(g_*\\) を通じて決まります。両者が交わる 0.7 MeV 付近で反応は追いつけなくなり、比は陽子 6 個に中性子 1 個ほどで凍結します。それ以降、自由な中性子は寿命 \\(\\tau_n\\) で崩壊します。原子核はまだできません。重水素の束縛エネルギーは 2.22 MeV しかなく、バリオン 1 個あたり 10 億個以上の光子があるので、高エネルギー側の裾にはそれを壊すのに十分な光子が常にあるからです。この重水素のボトルネックは、温度が約 0.08 MeV に下がる、およそ 3 分半後まで続きます。そこで重水素が生き残れるようになり、すぐに、生き残っていたほとんどすべての中性子が、最も強く束縛された軽い原子核であるヘリウム 4 に入ります。ヘリウムの原子核には中性子が二つずつ入るので、ヘリウムの質量比はそのときの中性子の割合の 2 倍、\\(Y_p=2X_n\\) です。結果は変えることのできる物理に依存します。ニュートリノの種類が多いと膨張が速くなり、凍結がより早く高温で起こり、より多くのヘリウムができます。粒子加速器より先に、ヘリウムがニュートリノの世代の数を数えたのはこのためです。冷えていく宇宙の中でカーソルをドラッグしてください。"
+        ],
+        "formula": "\\frac{dX_n}{dt}=\\lambda_{pn}(1-X_n)-\\lambda_{np}X_n,\\qquad \\lambda_{np}=\\frac{255}{\\tau_n}\\,\\frac{12+6q+q^2}{q^5},\\quad \\lambda_{pn}=\\lambda_{np}e^{-q},\\quad q=\\frac QT,\\qquad H=1.66\\sqrt{g_*}\\,\\frac{T^2}{M_{\\rm Pl}},\\qquad Y_p=2X_n(t_{\\rm nuc})",
+        "example": [
+          "At \\(T=1\\) MeV equilibrium gives \\(n/p=e^{-1.293}=0.274\\), so \\(X_n=0.274/1.274=0.215\\). The reactions fall behind and the fraction freezes at \\(X_n=0.148\\). Deuterium takes over at \\(T_{\\rm nuc}=0.080\\) MeV, which after electron-positron annihilation is \\(t=1.32\\ \\mathrm s/0.080^2\\), that is 207 s. By then free decay has reduced the neutrons by \\(e^{-207/879.4}=0.790\\), to \\(X_n=0.117\\), so \\(Y_p=2\\times0.117=0.234\\).",
+          "\\(T=1\\) MeV では平衡から \\(n/p=e^{-1.293}=0.274\\) なので \\(X_n=0.274/1.274=0.215\\) です。反応は遅れをとり、割合は \\(X_n=0.148\\) で凍結します。重水素ができ始めるのは \\(T_{\\rm nuc}=0.080\\) MeV で、電子と陽電子の対消滅の後では \\(t=1.32\\ \\mathrm s/0.080^2\\)、つまり 207 秒にあたります。そのときまでに自由崩壊で中性子は \\(e^{-207/879.4}=0.790\\) 倍に減り、\\(X_n=0.117\\) となるので、\\(Y_p=2\\times0.117=0.234\\) です。"
+        ],
+        "caution": [
+          "This is a two-step model: the weak rates are the high-temperature approximation of Bernstein, Brown and Feinberg, the bottleneck is placed where Saha equilibrium gives deuterium one percent of \\(X_nX_p\\), and all neutrons then go to helium at once. It lands about 0.01 below full reaction-network codes, which give 0.247 at the measured \\(\\eta=6.1\\times10^{-10}\\); the dependence on \\(N_\\nu\\), \\(\\tau_n\\) and \\(\\eta\\) is right. Deuterium, helium-3 and lithium-7, which pin down \\(\\eta\\), need the full network.",
+          "これは 2 段階のモデルです。弱い相互作用の反応率にはバーンスタイン、ブラウン、ファインバーグの高温近似を使い、ボトルネックはサハ平衡で重水素が \\(X_nX_p\\) の 1 パーセントになるところに置き、その後すべての中性子が一度にヘリウムになるとしています。結果は、測定された \\(\\eta=6.1\\times10^{-10}\\) で 0.247 を与える完全な反応ネットワークの計算より約 0.01 低くなりますが、\\(N_\\nu\\)、\\(\\tau_n\\)、\\(\\eta\\) への依存は正しく出ます。\\(\\eta\\) を決める重水素、ヘリウム 3、リチウム 7 には完全なネットワークが必要です。"
+        ],
+        "question": [
+          "Why does a fourth neutrino species increase the helium abundance?",
+          "4 種類目のニュートリノがあるとヘリウムの存在量が増えるのはなぜですか？"
+        ],
+        "answer": [
+          "It adds to \\(g_*\\), so the universe expands faster at a given temperature; the weak reactions freeze out earlier, at a higher temperature where more neutrons remain, and less time passes before the bottleneck, so fewer decay.",
+          "\\(g_*\\) が増え、同じ温度で宇宙がより速く膨張するからです。弱い相互作用の反応は中性子がより多く残っている高い温度で早く凍結し、ボトルネックまでの時間も短くなって、崩壊する中性子も減ります。"
+        ],
+        "params": [
+          [
+            "tau",
+            "Neutron lifetime \\(\\tau_n\\) (s)",
+            "中性子の寿命 \\(\\tau_n\\)（s）",
+            700,
+            1000,
+            0.1,
+            879.4
+          ],
+          [
+            "nu",
+            "Neutrino species \\(N_\\nu\\)",
+            "ニュートリノの種類 \\(N_\\nu\\)",
+            1,
+            6,
+            0.1,
+            3
+          ],
+          [
+            "leta",
+            "Baryons per photon \\(\\log_{10}\\eta\\)",
+            "光子あたりのバリオン \\(\\log_{10}\\eta\\)",
+            -10,
+            -8.7,
+            0.01,
+            -9.21
+          ],
+          [
+            "lt",
+            "Cursor \\(\\log_{10}(T/\\mathrm{MeV})\\)",
+            "カーソル \\(\\log_{10}(T/\\mathrm{MeV})\\)",
+            -1.6,
+            1,
+            0.01,
+            -1.3
+          ]
+        ],
+        "source": "B. D. Fields, P. Molaro and S. Sarkar (Particle Data Group) · Big-Bang nucleosynthesis, in Review of Particle Physics (2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf"
+      },
+      {
+        "id": "eu-saha",
+        "title": [
+          "2. The Saha equation and recombination: when the universe turned transparent",
+          "2. サハの式と再結合：宇宙が透明になったとき"
+        ],
+        "body": [
+          "Before recombination the universe was an ionized plasma, and photons scattered off free electrons so often that light could travel only a short way. Hydrogen holds its electron with 13.6 eV, yet the plasma became neutral only when the temperature fell to about 0.26 eV, around 3000 K. The reason is the enormous number of photons: \\(1/\\eta\\approx1.6\\times10^9\\) per baryon. Even when the typical photon is far too weak, the few in the Wien tail above 13.6 eV outnumber the atoms and ionize them again. In chemical equilibrium the balance \\(p+e^-\\leftrightarrow\\mathrm H+\\gamma\\) is the Saha equation, in which the factor \\((m_ekT/2\\pi\\hbar^2)^{3/2}/n_H\\), about \\(10^{18}\\) at recombination, measures how many quantum states are open to a free electron, and it must be beaten by \\(e^{-13.6\\,\\mathrm{eV}/kT}\\). Saha says the switch happens fast, near \\(z=1370\\). Real recombination is slower, as Peebles showed in 1968. An electron captured directly to the ground state emits a photon that ionizes the next atom, and so does the Lyman-alpha photon from \\(n=2\\to1\\), which is trapped by resonant scattering. Atoms reach the ground state only when that photon is redshifted out of the line or through the slow two-photon decay of the \\(2s\\) level, at 8.2 per second. This bottleneck delays recombination to \\(z\\approx1270\\) and leaves about three electrons per ten thousand atoms free forever. The visibility function, the probability that a photon last scattered at redshift \\(z\\), peaks near \\(z_*\\approx1090\\): that is the surface of last scattering, the moment the CMB was released. Drag the gold point to compare the two predictions at any redshift.",
+          "再結合の前、宇宙は電離したプラズマで、光子は自由電子にひんぱんに散乱され、光はわずかな距離しか進めませんでした。水素は 13.6 eV で電子を束縛していますが、プラズマが中性になったのは、温度が約 0.26 eV、およそ 3000 K に下がったときでした。理由は光子の数の多さで、バリオン 1 個あたり \\(1/\\eta\\approx1.6\\times10^9\\) 個あります。ふつうの光子のエネルギーがはるかに足りなくても、13.6 eV を超えるウィーン側の裾にある少数の光子が原子の数を上回り、原子を再び電離させます。化学平衡では、\\(p+e^-\\leftrightarrow\\mathrm H+\\gamma\\) のつり合いはサハの式で表されます。再結合のころ約 \\(10^{18}\\) になる因子 \\((m_ekT/2\\pi\\hbar^2)^{3/2}/n_H\\) は、自由電子が入れる量子状態の多さを測り、\\(e^{-13.6\\,\\mathrm{eV}/kT}\\) がこれに打ち勝たなければなりません。サハの式は、切り替わりが \\(z=1370\\) 付近で急に起こると言います。1968 年にピーブルスが示したように、実際の再結合はもっとゆっくりです。基底状態に直接捕まった電子は、次の原子を電離する光子を放ちます。\\(n=2\\to1\\) のライマンα光子も同じで、共鳴散乱によって閉じ込められます。原子が基底状態に落ち着けるのは、その光子が赤方偏移で線から外れるか、毎秒 8.2 回というゆっくりした \\(2s\\) 準位の 2 光子崩壊を通るときだけです。このボトルネックが再結合を \\(z\\approx1270\\) まで遅らせ、原子 1 万個あたり約 3 個の電子を永久に自由なまま残します。光子が最後に散乱されたのが赤方偏移 \\(z\\) である確率を表す可視関数は \\(z_*\\approx1090\\) 付近で最大になります。これが最終散乱面で、CMB が放たれた瞬間です。金色の点をドラッグして、どの赤方偏移でも二つの予言を比べてください。"
+        ],
+        "formula": "\\frac{x_e^2}{1-x_e}=\\frac{1}{n_H}\\Bigl(\\frac{m_ekT}{2\\pi\\hbar^2}\\Bigr)^{3/2}e^{-E_0/kT},\\qquad \\frac{dx_e}{dt}=C_r\\Bigl[\\beta(1-x_e)e^{-3E_0/4kT}-n_H\\alpha_Bx_e^2\\Bigr],\\qquad C_r=\\frac{\\Lambda_{2s1s}+\\Lambda_\\alpha}{\\Lambda_{2s1s}+\\Lambda_\\alpha+\\beta},\\qquad g(z)=e^{-\\tau}\\frac{d\\tau}{dz}",
+        "example": [
+          "At \\(z=1100\\) the radiation is at \\(T=2.7255\\times1101=3001\\) K, so \\(kT=0.259\\) eV and \\(e^{-13.6/0.259}=1.4\\times10^{-23}\\). The hydrogen density is \\(n_H=1.9\\times10^{-7}\\times1101^3=253\\ \\mathrm{cm^{-3}}\\) and the thermal factor is \\(4.0\\times10^{20}\\ \\mathrm{cm^{-3}}\\). Saha therefore gives \\(x_e^2/(1-x_e)=2.2\\times10^{-5}\\), that is \\(x_e=0.0047\\): almost fully neutral. The three-level atom still has \\(x_e=0.145\\) at that redshift, thirty times more, because the atoms cannot get rid of their Lyman-alpha photons fast enough.",
+          "\\(z=1100\\) では放射の温度は \\(T=2.7255\\times1101=3001\\) K なので、\\(kT=0.259\\) eV、\\(e^{-13.6/0.259}=1.4\\times10^{-23}\\) です。水素の密度は \\(n_H=1.9\\times10^{-7}\\times1101^3=253\\ \\mathrm{cm^{-3}}\\)、熱的な因子は \\(4.0\\times10^{20}\\ \\mathrm{cm^{-3}}\\) です。したがってサハの式から \\(x_e^2/(1-x_e)=2.2\\times10^{-5}\\)、つまり \\(x_e=0.0047\\) で、ほとんど完全に中性です。3 準位原子ではこの赤方偏移でもまだ \\(x_e=0.145\\) と 30 倍多く残ります。原子がライマンα光子を十分速く手放せないからです。"
+        ],
+        "caution": [
+          "Helium is left out: it recombines earlier and adds a few percent to the free electrons above \\(z\\approx1600\\). The case-B coefficient carries the factor 1.14 used in RECFAST to mimic a many-level atom; the result places last scattering about one percent below the \\(z_*=1090\\) of full codes. The universe is taken as flat with \\(\\Omega_mh^2=0.143\\) and \\(h=0.674\\), and reionization by the first stars, near \\(z\\approx8\\), is not included.",
+          "ヘリウムは省いています。ヘリウムはもっと早く再結合し、\\(z\\approx1600\\) より上で自由電子を数パーセント増やします。B ケースの係数には、多準位の原子をまねるために RECFAST で使われる因子 1.14 をかけています。その結果、最終散乱は完全な計算の \\(z_*=1090\\) より約 1 パーセント低い位置になります。宇宙は \\(\\Omega_mh^2=0.143\\)、\\(h=0.674\\) の平坦な宇宙とし、\\(z\\approx8\\) 付近での最初の星による再電離は含めていません。"
+        ],
+        "question": [
+          "Why does hydrogen recombine at about 0.26 eV rather than at its binding energy of 13.6 eV?",
+          "水素が束縛エネルギーの 13.6 eV ではなく約 0.26 eV で再結合するのはなぜですか？"
+        ],
+        "answer": [
+          "There are about \\(1.6\\times10^9\\) photons per baryon, so until \\(kT\\) is a small fraction of 13.6 eV the photons in the high-energy tail of the Planck spectrum still outnumber the atoms and keep ionizing them.",
+          "バリオン 1 個あたり約 \\(1.6\\times10^9\\) 個の光子があるので、\\(kT\\) が 13.6 eV のごく一部になるまでは、プランク分布の高エネルギー側の裾にある光子が原子の数を上回り、原子を電離し続けるからです。"
+        ],
+        "params": [
+          [
+            "ombh2",
+            "Baryon density \\(\\Omega_bh^2\\)",
+            "バリオン密度 \\(\\Omega_bh^2\\)",
+            0.01,
+            0.04,
+            0.0001,
+            0.0224
+          ],
+          [
+            "z",
+            "Redshift \\(z\\)",
+            "赤方偏移 \\(z\\)",
+            300,
+            1800,
+            5,
+            1100
+          ]
+        ],
+        "source": "B. D. Fields, P. Molaro and S. Sarkar (Particle Data Group) · Big-Bang nucleosynthesis, in Review of Particle Physics (2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf"
+      },
+      {
+        "id": "eu-cmb",
+        "title": [
+          "3. The cosmic microwave background: a blackbody and the size of the sound horizon",
+          "3. 宇宙マイクロ波背景放射：黒体と音響地平線の大きさ"
+        ],
+        "body": [
+          "The light released at last scattering has been travelling ever since, stretched by a factor of 1091, and arrives as a blackbody at \\(T_0=2.7255\\) K whose spectrum the FIRAS instrument on COBE measured to better than 50 parts per million: the expansion redshifts a blackbody into a blackbody at a lower temperature. Its temperature is the same in every direction to one part in a hundred thousand, and the small differences are the imprint of sound. Before recombination photons and baryons formed one fluid, with the photons giving it pressure and the baryons inertia, so that sound travelled at \\(c_s=c/\\sqrt{3(1+R)}\\), where \\(R=3\\rho_b/4\\rho_\\gamma\\). Every initial bump in density launched a spherical sound wave, and at recombination the waves froze where they were. The distance a wave could travel by then, the sound horizon \\(r_s\\), is fixed by well-understood physics at about 144 Mpc today. Seen from 13.9 Gpc away it subtends about 0.6 degrees, and that angle sets the spacing of the peaks in the angular power spectrum, \\(\\ell_A=\\pi D_M/r_s\\approx302\\), with the first peak shifted to \\(\\ell_1\\approx220\\) by the evolving gravitational potentials. Here the last-scattering surface is drawn as a sphere around us, cut open to show the observer. If space were curved, light from the surface would be focused or spread on its way to us: in a closed universe the spots would look larger and the first peak would move to lower \\(\\ell\\), in an open one smaller and higher. The measured \\(\\ell_1\\) shows that space is flat to within a fraction of a percent. Drag the knob to move the surface and watch the peak.",
+          "最終散乱で放たれた光はそれ以来ずっと進み続け、1091 倍に引き伸ばされて、\\(T_0=2.7255\\) K の黒体として届きます。COBE 衛星の FIRAS はそのスペクトルを 50 ppm よりよい精度で測りました。膨張は黒体を、温度の低い黒体へと赤方偏移させるのです。温度はどの方向でも 10 万分の 1 の精度で同じで、そのわずかな違いが音の痕跡です。再結合の前、光子とバリオンは一つの流体をなし、光子が圧力を、バリオンが慣性を与えていたので、音は \\(c_s=c/\\sqrt{3(1+R)}\\) の速さで伝わりました。ここで \\(R=3\\rho_b/4\\rho_\\gamma\\) です。密度のはじめのこぶはそれぞれ球状の音波を送り出し、再結合のとき、波はそのときの位置で凍りつきました。それまでに波が進めた距離、音響地平線 \\(r_s\\) は、よく理解された物理によって、今日の尺度で約 144 Mpc と決まります。13.9 Gpc 先から見ると、それは約 0.6 度に見え、この角度が角度パワースペクトルのピークの間隔 \\(\\ell_A=\\pi D_M/r_s\\approx302\\) を決めます。第 1 ピークは、時間変化する重力ポテンシャルによって \\(\\ell_1\\approx220\\) にずれます。ここでは最終散乱面を私たちのまわりの球として描き、切り開いて観測者を見せています。空間が曲がっていれば、面からの光は私たちに届くまでに集束したり広がったりします。閉じた宇宙では点が大きく見えて第 1 ピークは小さな \\(\\ell\\) へ、開いた宇宙では点が小さく見えて大きな \\(\\ell\\) へ移ります。測定された \\(\\ell_1\\) は、空間が 1 パーセントよりよい精度で平坦であることを示しています。つまみをドラッグして面を動かし、ピークを見てください。"
+        ],
+        "formula": "B_\\nu=\\frac{2h\\nu^3}{c^2}\\,\\frac{1}{e^{h\\nu/kT_0}-1},\\qquad r_s=\\int_0^{t_*}\\frac{c_s\\,dt}{a},\\quad c_s=\\frac{c}{\\sqrt{3(1+R)}},\\qquad \\theta_*=\\frac{r_s}{D_M},\\qquad \\ell_A=\\frac{\\pi}{\\theta_*},\\qquad \\ell_1\\approx(1-\\phi_1)\\,\\ell_A",
+        "example": [
+          "With \\(\\Omega_bh^2=0.0224\\) the baryons slow the sound to \\(c/\\sqrt{3(1+0.62)}=0.45c\\) at recombination, and integrating gives \\(r_s=144.3\\) Mpc. In a flat universe the comoving distance to \\(z_*=1090\\) is \\(D_M=13.86\\) Gpc, so \\(\\theta_*=144.3/13860=0.01041\\) rad, about \\(0.60^\\circ\\). Then \\(\\ell_A=\\pi/0.01041=302\\), and with the phase shift \\(\\phi_1\\approx0.27\\) the first peak sits at \\(\\ell_1\\approx0.73\\times302=221\\), where it is observed. The spectrum today peaks at 160.2 GHz, a wavelength of about 1.9 mm.",
+          "\\(\\Omega_bh^2=0.0224\\) では、再結合のときバリオンが音速を \\(c/\\sqrt{3(1+0.62)}=0.45c\\) に下げ、積分すると \\(r_s=144.3\\) Mpc になります。平坦な宇宙では \\(z_*=1090\\) までの共動距離は \\(D_M=13.86\\) Gpc なので、\\(\\theta_*=144.3/13860=0.01041\\) rad、約 \\(0.60^\\circ\\) です。すると \\(\\ell_A=\\pi/0.01041=302\\) で、位相のずれ \\(\\phi_1\\approx0.27\\) を入れると第 1 ピークは \\(\\ell_1\\approx0.73\\times302=221\\) にあり、観測されるとおりです。今日のスペクトルは 160.2 GHz、波長約 1.9 mm で最大になります。"
+        ],
+        "caution": [
+          "The hot and cold spots are a schematic random field with structure at the acoustic scales, drawn six times larger than true so that they can be seen; peak heights are not computed. The phase shift of the first peak is taken as the constant 0.267 of Doran and Lilley. Varying \\(\\Omega_k\\) keeps \\(\\Omega_mh^2=0.143\\) and \\(h=0.674\\) and adjusts \\(\\Omega_\\Lambda\\); the redshift of last scattering is held at 1090.",
+          "熱い点と冷たい点は、音響スケールに構造をもつ模式的な乱数の場で、見えるように実際の 6 倍の大きさで描いています。ピークの高さは計算していません。第 1 ピークの位相のずれは、ドーランとリリーによる一定値 0.267 としています。\\(\\Omega_k\\) を変えるときは \\(\\Omega_mh^2=0.143\\)、\\(h=0.674\\) を保ち、\\(\\Omega_\\Lambda\\) を調整しています。最終散乱の赤方偏移は 1090 に固定しています。"
+        ],
+        "question": [
+          "Why does the position of the first acoustic peak measure the curvature of space?",
+          "第 1 音響ピークの位置が空間の曲率を測るのはなぜですか？"
+        ],
+        "answer": [
+          "The sound horizon \\(r_s\\) is a ruler of known length set by early-universe physics, and curvature changes the angle it subtends at a given distance, so \\(\\ell_1\\propto D_M/r_s\\) shifts with \\(\\Omega_k\\).",
+          "音響地平線 \\(r_s\\) は初期宇宙の物理で決まる長さの分かったものさしで、曲率はそれが決まった距離で張る角度を変えるので、\\(\\ell_1\\propto D_M/r_s\\) が \\(\\Omega_k\\) とともにずれるからです。"
+        ],
+        "params": [
+          [
+            "omk",
+            "Curvature \\(\\Omega_k\\)",
+            "曲率 \\(\\Omega_k\\)",
+            -0.1,
+            0.1,
+            0.002,
+            0
+          ],
+          [
+            "ombh2",
+            "Baryon density \\(\\Omega_bh^2\\)",
+            "バリオン密度 \\(\\Omega_bh^2\\)",
+            0.01,
+            0.04,
+            0.0001,
+            0.0224
+          ]
+        ],
+        "source": "B. D. Fields, P. Molaro and S. Sarkar (Particle Data Group) · Big-Bang nucleosynthesis, in Review of Particle Physics (2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf"
+      }
+    ]
+  },
+  {
     "slug": "astrophysical-fluids",
     "title": [
       "Astrophysical fluids: Jeans instability, accretion disks and shocks",
