@@ -230,7 +230,7 @@ NUMBERED=re.compile(r'^\s*\d+\s*[.)．]\s*')
 def lede_of(t,lang):
  h=HUB_BY.get(t['slug'])
  if h:return h['description_ja' if lang else 'description']
- return re.split(r'(?<=[.。])\s',t['description'][lang],1)[0]
+ return re.split(r'(?<=[.。])\s',t['description'][lang],maxsplit=1)[0]
 def head_of(title,lang):return re.split('[：]' if lang else '[:]',title)[0].strip()
 def prereq_html(t,lang,prefix):
  # Link a prerequisite to its encyclopedia entry when its wording names that entry, or the graph lists it.

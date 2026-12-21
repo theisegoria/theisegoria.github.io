@@ -104,6 +104,20 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'homology': ['fundamental-group', 'surfaces'],
+    'classical-field-theory': ['special-relativity', 'lie-groups'],
+    'banach-spaces': ['uniform-convergence', 'fourier-analysis'],
+    'non-inertial-frames': ['geophysical-fluids', 'rigid-body-dynamics'],
+    'canonical-transformations': ['differential-forms', 'quantum-mechanics'],
+    'nonlinear-oscillators-chaos': ['vibration-resonance', 'ergodic-theory'],
+    'quantum-many-body': ['superconductivity', 'solid-state-physics'],
+    'dimensional-analysis': ['fluid-dynamics', 'classical-mechanics'],
+    'measurement-uncertainty': ['numerical-analysis'],
+    'green-functions': ['fourier-analysis', 'electrostatics'],
+    'circuits': ['crossovers-filters', 'switching-converters'],
+    'rocket-engines': ['astrodynamics', 'jet-engines'],
+    'asymptotic-methods': ['special-functions'],
+    'hydraulic-excavators': ['linkages', 'structural-mechanics'],
     'number-theory': ['information-theory', 'graph-theory'],
     'partial-differential-equations': ['classical-mechanics', 'thermodynamics'],
     'linear-algebra': ['quantum-mechanics', 'calculus-of-variations'],
@@ -289,6 +303,20 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'homology': ['algebraic-topology', 'modules'],
+    'classical-field-theory': ['lagrangian-mechanics', 'linear-waves', 'calculus-of-variations'],
+    'banach-spaces': ['metric-spaces', 'functional-analysis'],
+    'non-inertial-frames': ['classical-mechanics', 'vector-calculus'],
+    'canonical-transformations': ['hamiltonian-mechanics', 'lagrangian-mechanics'],
+    'nonlinear-oscillators-chaos': ['hamiltonian-mechanics', 'dynamical-systems'],
+    'quantum-many-body': ['quantum-mechanics', 'statistical-mechanics'],
+    'dimensional-analysis': ['calculus', 'linear-algebra'],
+    'measurement-uncertainty': ['statistics-inference', 'probability-inference'],
+    'green-functions': ['distributions', 'ordinary-differential-equations', 'partial-differential-equations'],
+    'circuits': ['electromagnetism', 'ordinary-differential-equations'],
+    'rocket-engines': ['thermodynamics', 'fluid-dynamics'],
+    'asymptotic-methods': ['complex-analysis', 'sequences-series'],
+    'hydraulic-excavators': ['robot-kinematics', 'fluid-dynamics'],
     'optimization': ['calculus', 'linear-algebra'],                                  // Derivatives, vectors, and matrices
     'algebraic-topology': ['graph-theory', 'linear-algebra'],            // Sets, graphs, and elementary linear algebra
     'information-theory': ['probability-inference'],                     // Probability and logarithms
