@@ -60,8 +60,16 @@
 :root:lang(ja), :lang(ja) { --f-serif: var(--f-jp); --lh-body: 1.9; --t-h1: clamp(1.9rem, 1.4rem + 2.2vw, 2.75rem); }
 @media (max-width: 760px) { :root { --s-section: var(--s-8); } }
 
-/* Pages whose own stylesheets predate the tokens read them through these names. */
-html.ig-editorial {
+/* Pages whose own stylesheets predate the tokens read them through these names.
+   The doubled class outweighs a page's own :root and :root[data-theme] palette, so research
+   articles share the site's ink, rules and single accent in both themes. Data colors
+   (--warm, --c1 ... and chart palettes) are left to each page. */
+html.ig-document.ig-editorial {
+  --ink: var(--c-ink); --muted: var(--c-muted); --rule: var(--c-rule); --accent: var(--c-accent);
+  --accent-soft: color-mix(in srgb, var(--c-accent) 9%, transparent);
+  --ink-soft: var(--c-muted); --ink-faint: var(--c-faint); --paper: var(--c-paper);
+}
+html.ig-document.ig-editorial {
   --paper-deep: var(--c-surface); --ground: var(--c-paper); --bg: var(--c-paper);
   --surface: var(--c-surface); --surface-2: var(--c-surface); --surface2: var(--c-surface);
   --text: var(--c-ink); --muted: var(--c-muted); --line: var(--c-rule); --line-firm: var(--c-rule-strong);

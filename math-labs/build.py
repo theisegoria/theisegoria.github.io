@@ -213,6 +213,44 @@ for _pf in sorted((ROOT/'math-labs/content-patches').glob('*.json')) if (ROOT/'m
    _l[_k]=_v
 (ROOT/'math-labs/content.json').write_text(json.dumps(D,ensure_ascii=False,indent=2)+'\n')
 spec=importlib.util.spec_from_file_location('shell',ROOT/'tools/site-shell.py');shell=importlib.util.module_from_spec(spec);spec.loader.exec_module(shell)
+# ---------- entry template helpers ----------
+import re
+# The hub's list gives each entry's one-sentence description (the page lede) and its subject group.
+HUB=json.loads((ROOT/'tools/math-encyclopedia.json').read_text())
+HUB_BY={e['route'].strip('/'):e for e in HUB}
+_hs=importlib.util.spec_from_file_location('hub',ROOT/'tools/build-math-hub.py');_hub=importlib.util.module_from_spec(_hs);_hs.loader.exec_module(_hub)
+GROUP_NAMES={g:(en,j) for g,en,j in _hub.GROUPS}
+_graph_src=(ROOT/'math-labs/graph.js').read_text()
+def _graph(name):
+ m=re.search(r'const '+name+r'\s*=\s*\{(.*?)\n\s*\};',_graph_src,re.S);out={}
+ for k,v in re.findall(r"'([a-z0-9-]+)'\s*:\s*\[([^\]]*)\]",m[1] if m else ''):out[k]=re.findall(r"'([a-z0-9-]+)'",v)
+ return out
+PREREQ_G,CROSS_G=_graph('PREREQ'),_graph('CROSS')
+NUMBERED=re.compile(r'^\s*\d+\s*[.)．]\s*')
+def lede_of(t,lang):
+ h=HUB_BY.get(t['slug'])
+ if h:return h['description_ja' if lang else 'description']
+ return re.split(r'(?<=[.。])\s',t['description'][lang],1)[0]
+def head_of(title,lang):return re.split('[：]' if lang else '[:]',title)[0].strip()
+def prereq_html(t,lang,prefix):
+ # Link a prerequisite to its encyclopedia entry when its wording names that entry, or the graph lists it.
+ text=html.escape(t['prerequisite'][lang]);done=set()
+ named={head_of(e['title_ja' if lang else 'title'],lang):e for e in HUB if e['route'].strip('/')!=t['slug']}
+ listed={s for s in PREREQ_G.get(t['slug'],[])}
+ for name,e in sorted(named.items(),key=lambda kv:-len(kv[0])):
+  if len(name)<3 or e['route'] in done:continue
+  pat=re.compile(('' if lang else r'(?<![\w>])')+re.escape(html.escape(name))+('' if lang else r'(?![\w<])'),0 if lang else re.I)
+  piece_match=any(p.strip().lower()==name.lower() for p in re.split(r',|;|、|・|と| and ',t['prerequisite'][lang]))
+  if (piece_match or e['route'].strip('/') in listed) and pat.search(text):
+   text=pat.sub(lambda m:f'<a href="{e["route_ja"] if lang else e["route"]}">{m[0]}</a>',text,count=1);done.add(e['route'])
+ return text
+def related_for(t):
+ s=t['slug'];me=HUB_BY.get(s);grp=me['group'] if me else t['group']
+ linked=set(PREREQ_G.get(s,[]))|set(CROSS_G.get(s,[]))|{k for k,v in PREREQ_G.items() if s in v}|{k for k,v in CROSS_G.items() if s in v}
+ others=[e for e in HUB if e['route'].strip('/')!=s]
+ same=[e for e in others if e['group']==grp]
+ order=[e for e in same if e['route'].strip('/') in linked]+[e for e in others if e['route'].strip('/') in linked and e['group']!=grp]+[e for e in same if e['route'].strip('/') not in linked]
+ return order[:8]
 for t in D:
  for lang in [0,1]:
   ja=lang==1; prefix='/ja' if ja else '';route=prefix+'/'+t['slug']+'/';alt=('' if ja else '/ja')+'/'+t['slug']+'/'
@@ -221,10 +259,26 @@ for t in D:
   sections=[]
   for l in t['labs']:
    controls=''.join(f'<label>{esc(a[2 if ja else 1])} <output for="{l["id"]}-{a[0]}">{a[6]}</output><input id="{l["id"]}-{a[0]}" data-key="{a[0]}" type="range" min="{a[3]}" max="{a[4]}" step="{a[5]}" value="{a[6]}"'+(f' data-options="{esc(json.dumps(a[7],ensure_ascii=False),quote=True)}"' if len(a)>7 else '')+'></label>' for a in l['params'])
-   sections.append(f'''<section class="experiment" id="{l['id']}" data-lab="{l['id']}"><div class="section-head"><h2>{esc(l['title'][lang])}</h2></div><p>{esc(l['body'][lang])}</p><div class="controls">{controls}</div><div class="plot" role="img" aria-label="{esc(l['title'][lang])}"></div><p class="readout" aria-live="polite"></p><div class="formula" data-tex="{esc(l['formula'],quote=True)}"></div><div class="notes"><p><strong>{'計算例' if ja else 'Worked example'}.</strong> {esc(l['example'][lang])}</p><p><strong>{'注意点' if ja else 'Watch out'}.</strong> {esc(l['caution'][lang])}</p></div><div class="practice" data-practice="{l['id']}"><details><summary>{esc(l['question'][lang])}</summary><p>{esc(l['answer'][lang])}</p></details></div><a class="source" href="{l['url']}">{'参考文献' if ja else 'Reference'}: {esc(l['source'])}</a></section>''')
-  links=''.join(f'<a href="#{l["id"]}">{esc(l["title"][lang])}</a>' for l in t['labs'])
-  related=''.join(f'<a href="{prefix}/{u["slug"]}/">{esc(u["title"][lang])}</a>' for u in D if u!=t)
+   # The number lives in the label above the heading, so the h2 holds the title alone.
+   num=len(sections)+1;plain_title=NUMBERED.sub('',l['title'][lang])
+   sections.append(f'''<section class="experiment" id="{l['id']}" data-lab="{l['id']}"><div class="section-head"><p class="label">{f'実験 {num}' if ja else f'Experiment {num}'}</p><h2>{esc(plain_title)}</h2></div><p>{esc(l['body'][lang])}</p><div class="controls">{controls}</div><div class="plot" role="img" aria-label="{esc(plain_title)}"></div><p class="readout" aria-live="polite"></p><div class="formula" data-tex="{esc(l['formula'],quote=True)}"></div><div class="notes"><aside class="note"><p class="label">{'計算例' if ja else 'Worked example'}</p><p>{esc(l['example'][lang])}</p></aside><aside class="note"><p class="label">{'注意点' if ja else 'Watch out'}</p><p>{esc(l['caution'][lang])}</p></aside></div><div class="practice" data-practice="{l['id']}"><details><summary>{esc(l['question'][lang])}</summary><p>{esc(l['answer'][lang])}</p></details></div><a class="source" href="{l['url']}">{'参考文献' if ja else 'Reference'}: {esc(l['source'])}</a></section>''')
+  # Contents: a numbered list of plain links (the number sits outside the link); a rail on wide screens.
+  toc=''.join(f'<li><a href="#{l["id"]}">{esc(NUMBERED.sub("",l["title"][lang]))}</a></li>' for l in t['labs'])
+  method=('予想してから操作し、各実験の練習問題で理解を確かめてください。練習問題は三つの難易度で毎回新しく生成されます。グラフは数式の図示であり、証明ではありません。' if ja else 'Predict, manipulate, then test yourself: every experiment ends with practice questions that are generated fresh at three levels. Graphs illustrate the mathematics; they do not replace a proof.')
+  toc_html=f'<nav class="lesson-toc" data-spy aria-labelledby="toc-h"><p class="label" id="toc-h">{"この項目の内容" if ja else "In this entry"}</p><ol>{toc}</ol><p class="method">{method}</p></nav>'
+  lede=lede_of(t,lang);full=t['description'][lang]
+  same=lambda a,b:re.sub(r'\W','',a)==re.sub(r'\W','',b)
+  overview=''.join(f'<p>{esc(p.strip())}</p>' for p in re.split(r'\n\s*\n',full) if p.strip()) if not same(full,lede) else ''
+  overview_html=f'<section class="overview" aria-label="{"概要" if ja else "Overview"}">{overview}</section>' if overview else ''
+  hub=HUB_BY.get(t['slug']);grp=hub['group'] if hub else t['group']
+  gname=GROUP_NAMES.get(grp,(grp,grp))[1 if ja else 0]
+  label_html=f'<p class="page-label"><a href="{prefix}/math-encyclopedia/#{grp}">{esc(gname)}</a></p>'
+  n=len(t['labs'])
+  meta=(f'<p class="meta-row"><span>実験 {n} 件</span><span>三段階の練習問題</span><a href="{alt}" hreflang="en" lang="en">English</a></p>' if ja else f'<p class="meta-row"><span>{n} experiments</span><span>Practice at three levels</span><a href="{alt}" hreflang="ja" lang="ja">日本語</a></p>')
+  prereq=f'<aside class="prereq"><p class="label">{"前提知識" if ja else "Before you begin"}</p><p>{prereq_html(t,lang,prefix)}</p></aside>'
+  rel=''.join(f'<li><a href="{(e["route_ja"] if ja else e["route"])}"><span class="t">{esc(e["title_ja" if ja else "title"])}</span><span class="d">{esc(e["description_ja" if ja else "description"])}</span></a></li>' for e in related_for(t))
+  related=f'<ul class="related">{rel}</ul><p class="all-entries"><a href="{prefix}/math-encyclopedia/">{"百科事典のすべての項目" if ja else "All encyclopedia entries"}</a></p>'
   seealso=(f'<section class="connections in-practice"><h2>{"実物で見る" if ja else "In practice"}</h2><p>{"この分野の数学と物理が働いている様子を、実物を分解した解説で見られます。" if ja else "Where this mathematics and physics is at work, in explainers that take the real thing apart."}</p><div class="lesson-nav">'+''.join(f'<a href="{(rj[0] if ja and rj else prefix+r)}">{esc(tj if ja else te)}</a>' for r,te,tj,*rj in extra_seealso[t['slug']])+'</div></section>') if t['slug'] in extra_seealso else ''
-  page=f'''<!doctype html><html lang="{'ja' if ja else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(t['title'][lang])} · Isegoria</title><meta name="description" content="{esc(t['description'][lang])}"><link rel="canonical" href="https://theisegoria.github.io{route}"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/{t['slug']}/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/{t['slug']}/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/{t['slug']}/"><script src="/assets/lang.js"></script><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v={SITE_CSS_V}"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v={ASSET_V["labs.css"]}"><script type="importmap">{{"imports":{{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v={ASSET_V["experience.js"]}"></script><script defer src="/assets/math-notation.js?v=20261221"></script><script defer src="/math-labs/practice.js?v={ASSET_V["practice.js"]}"></script><script defer src="/math-labs/app.js?v={ASSET_V["app.js"]}"></script></head><body data-topic="{t['slug']}" data-v="{topic_v(t['slug'])}"><main class="math-wrap"><header class="lesson-intro"><p class="eyebrow">ISEGORIA / {'数学百科事典' if ja else 'MATH ENCYCLOPEDIA'}</p><h1>{esc(t['title'][lang])}</h1><p class="deck">{esc(t['description'][lang])}</p><p>{'前提知識' if ja else 'Before you begin'}: {esc(t['prerequisite'][lang])}</p><nav class="lesson-nav" aria-label="{'実験' if ja else 'Experiments'}">{links}</nav><p class="method">{'予想してから操作し、各実験の練習問題で理解を確かめてください。練習問題は三つの難易度で毎回新しく生成されます。グラフは数式の図示であり、証明ではありません。' if ja else 'Predict, manipulate, then test yourself: every experiment ends with practice questions that are generated fresh at three levels. Graphs illustrate the mathematics; they do not replace a proof.'}</p></header>{''.join(sections)}{seealso}<section class="connections"><h2>{'次に読む' if ja else 'Continue exploring'}</h2><div class="lesson-nav">{related}</div><p><a href="{prefix}/math-encyclopedia/">{'数学百科事典に戻る' if ja else 'Back to the math encyclopedia'}</a></p></section>{SUPPORT_JA if ja else SUPPORT_EN}</main><noscript>{'対話実験にはJavaScriptが必要です。本文と計算例はそのまま読めます。' if ja else 'Enable JavaScript for the experiments. Explanations and worked examples remain readable.'}</noscript></body></html>'''
+  page=f'''<!doctype html><html lang="{'ja' if ja else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(t['title'][lang])} · Isegoria</title><meta name="description" content="{esc(t['description'][lang])}"><link rel="canonical" href="https://theisegoria.github.io{route}"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/{t['slug']}/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/{t['slug']}/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/{t['slug']}/"><script src="/assets/lang.js"></script><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v={SITE_CSS_V}"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v={ASSET_V["labs.css"]}"><script type="importmap">{{"imports":{{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v={ASSET_V["experience.js"]}"></script><script defer src="/assets/math-notation.js?v=20261221b"></script><script defer src="/math-labs/practice.js?v={ASSET_V["practice.js"]}"></script><script defer src="/math-labs/app.js?v={ASSET_V["app.js"]}"></script></head><body data-topic="{t['slug']}" data-v="{topic_v(t['slug'])}"><main class="math-wrap"><header class="lesson-intro">{label_html}<h1>{esc(t['title'][lang])}</h1><p class="lede">{esc(lede)}</p>{meta}</header>{prereq}{overview_html}{toc_html}{''.join(sections)}{seealso}<section class="connections"><h2>{'次に読む' if ja else 'Continue exploring'}</h2>{related}</section></main><noscript>{'対話実験にはJavaScriptが必要です。本文と計算例はそのまま読めます。' if ja else 'Enable JavaScript for the experiments. Explanations and worked examples remain readable.'}</noscript></body></html>'''
   path=ROOT/route.strip('/')/'index.html';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(page)
 print(f'Generated {len(D)*2} pages and {sum(len(t["labs"]) for t in D)} experiments')

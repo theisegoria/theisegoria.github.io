@@ -84,8 +84,11 @@
       shown.forEach((it,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.id='ig-search-opt-'+i;if(i===active)li.setAttribute('aria-selected','true');const a=document.createElement('a');a.href=it.href;const b=document.createElement('span');b.className='ig-search-title';b.textContent=it.title;a.append(b);if(it.desc){const d=document.createElement('span');d.className='ig-search-desc';d.textContent=it.desc;a.append(d)}if(it.tags&&/interactive/.test(it.tags)){const k=document.createElement('span');k.className='ig-search-tag';k.textContent=t('interactive','操作できる');a.append(k)}li.append(a);list.append(li)});
       input.setAttribute('aria-activedescendant',shown.length?'ig-search-opt-'+active:'');
     };
-    const open=()=>{if(dialog.open)return;active=0;input.value='';dialog.showModal();render();load().then(render);input.focus()};
-    button.addEventListener('click',open);mobile?.addEventListener('click',open);document.addEventListener('click',(e)=>{const t=e.target.closest&&e.target.closest('[data-open-search]');if(t){e.preventDefault();open()}});
+    const open=(q)=>{if(dialog.open)return;active=0;input.value=typeof q==='string'?q:'';dialog.showModal();render();load().then(render);input.focus()};
+    button.addEventListener('click',open);mobile?.addEventListener('click',open);document.addEventListener('click',(e)=>{const t=e.target.closest&&e.target.closest('[data-open-search]');if(t&&t.tagName!=='INPUT'){e.preventDefault();open()}});
+    // An inline search field on a page opens the same dialog, carrying over anything already typed.
+    document.addEventListener('focusin',(e)=>{const f=e.target;if(f&&f.tagName==='INPUT'&&f.hasAttribute('data-open-search')){const q=f.value;f.value='';f.blur();open(q)}});
+    document.addEventListener('input',(e)=>{const f=e.target;if(f&&f.tagName==='INPUT'&&f.hasAttribute('data-open-search')){const q=f.value;f.value='';open(q)}});
     input.addEventListener('input',()=>{active=0;render()});
     dialog.addEventListener('keydown',(e)=>{
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!shown.length)return;active=(active+(e.key==='ArrowDown'?1:shown.length-1))%shown.length;render();list.children[active]?.scrollIntoView({block:'nearest'})}
@@ -107,12 +110,14 @@
   }
   /* Jump links on long pages stay in view under the header and mark the section being read. */
   function spy(){
-    const nav=document.querySelector('nav.ig-page-nav');if(!nav||window.self!==window.top)return;
+    // The sticky jump menu, or a page's own contents rail (nav[data-spy]) on pages without one.
+    const nav=document.querySelector('nav.ig-page-nav')||document.querySelector('nav[data-spy]');if(!nav||window.self!==window.top)return;
+    const rail=!nav.classList.contains('ig-page-nav');
     const pairs=[...nav.querySelectorAll('a[href^="#"]')].map((a)=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter((p)=>p[1]);
     if(pairs.length<3||!('IntersectionObserver' in window))return;
     const header=document.getElementById('ig-header'),root=document.documentElement;
     const size=()=>root.style.setProperty('--ig-header-h',(header?header.offsetHeight:0)+'px');size();addEventListener('resize',size);
-    root.classList.add('ig-spy');
+    if(!rail)root.classList.add('ig-spy');
     const visible=new Set();let current=null;
     const mark=()=>{const first=pairs.find((p)=>visible.has(p[1]));const next=first?first[0]:current;if(next===current)return;current=next;pairs.forEach(([a])=>{if(a===current)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(current&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:current.offsetLeft-nav.clientWidth/2+current.offsetWidth/2,behavior:'smooth'})};
     const io=new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}mark()},{rootMargin:'-22% 0px -55% 0px'});

@@ -76,13 +76,16 @@ html.ig-scrolled #ig-header{border-bottom-color:var(--c-rule)}
 .ig-page-nav[data-overflow]{mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
 .ig-page-nav a{flex:none;display:inline-flex;align-items:center;min-height:32px;margin:0;padding:0;border-bottom:2px solid transparent;color:inherit;font:inherit;letter-spacing:0;text-transform:none;text-decoration:none}
 .ig-page-nav a:hover{color:var(--c-accent)}
-.wrap>.ig-page-nav{width:100%}
+.wrap .ig-page-nav,.math-wrap .ig-page-nav{width:100%}
 html.ig-spy .ig-page-nav{position:sticky;top:var(--ig-header-h,var(--header-h));z-index:900;box-shadow:0 0 0 100vmax var(--c-paper);clip-path:inset(0 -100vmax)}
 html.ig-spy .ig-page-nav a[aria-current="true"]{color:var(--c-ink);border-bottom-color:var(--c-accent)}
 html.ig-spy{scroll-padding-top:calc(var(--ig-header-h,var(--header-h)) + 72px)}
 html.ig-spy .ig-site [id]{scroll-margin-top:calc(var(--ig-header-h,var(--header-h)) + 72px)}
 
 /* ---------- page families that predate the grid ---------- */
+/* Research articles: PDF and section pills become quiet Inter buttons. */
+html.ig-editorial .pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--c-rule-strong);border-radius:6px;background:var(--c-surface);color:var(--c-ink);font:500 var(--t-meta)/1.2 var(--f-sans);letter-spacing:0;text-decoration:none;box-shadow:none}
+html.ig-editorial .pill:hover{border-color:var(--c-rule-strong);color:var(--c-accent);background:var(--c-surface)}
 .ig-site .experience .masthead{display:none}
 .ig-site .mechanics-visual,.ig-site .chapter-nav{top:calc(var(--header-h) + 12px)}
 .ig-site .experience{background:var(--c-paper)}
