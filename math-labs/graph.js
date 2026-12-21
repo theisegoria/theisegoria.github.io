@@ -104,6 +104,7 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'information-theory': ['coding-theory', 'statistical-mechanics', 'quantum-information'],
     'optimization': ['linear-programming', 'numerical-linear-algebra', 'numerical-analysis', 'calculus-of-variations'],
     'calculus-of-variations': ['classical-mechanics', 'lagrangian-mechanics', 'riemannian-geometry', 'differential-geometry', 'path-integrals', 'optimization'],
     'algebraic-topology': ['homology', 'surfaces', 'fundamental-group', 'smooth-manifolds'],
@@ -197,13 +198,13 @@
     'statistical-mechanics': ['thermodynamics', 'probability-inference', 'quantum-mechanics'],
     'measure-theory': ['probability-inference', 'numerical-analysis', 'partial-differential-equations', 'fractal-geometry', 'ergodic-theory', 'martingales', 'limit-theorems', 'multiple-integrals', 'functional-analysis', 'hilbert-spaces'],
     'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory', 'stochastic-processes', 'spectral-graph-theory'],
-    'differential-forms': ['differential-geometry', 'algebraic-topology', 'electromagnetism'],
+    'differential-forms': ['differential-geometry', 'algebraic-topology', 'electromagnetism', 'vector-calculus', 'homology', 'fundamental-group'],
     'general-relativity': ['special-relativity', 'differential-geometry', 'classical-mechanics'],
     'functional-analysis': ['measure-theory', 'linear-algebra', 'numerical-analysis', 'banach-spaces', 'hilbert-spaces', 'metric-spaces', 'linear-operators'],
     'plasma-physics': ['electromagnetism', 'fluid-dynamics', 'statistical-mechanics'],
     'lie-groups': ['quantum-mechanics', 'differential-geometry', 'group-theory'],
     'hamiltonian-mechanics': ['dynamical-systems', 'numerical-analysis', 'statistical-mechanics'],
-    'stochastic-processes': ['partial-differential-equations', 'statistical-mechanics', 'measure-theory'],
+    'stochastic-processes': ['partial-differential-equations', 'statistical-mechanics', 'measure-theory', 'martingales', 'stochastic-calculus', 'fluctuations-brownian-motion'],
     'solid-state-physics': ['fourier-analysis', 'linear-algebra', 'statistical-mechanics'],
     'control-theory': ['dynamical-systems', 'complex-analysis', 'fourier-analysis'],
     'logic-computability': ['number-theory', 'graph-theory', 'information-theory', 'automata-languages', 'first-order-logic', 'computational-complexity', 'algorithms'],
@@ -460,7 +461,7 @@
     'statistics-inference': ['probability-inference'],                   // Probability and algebra
     'statistical-mechanics': ['probability-inference'],                  // Probability and energy
     'markov-chains': ['probability-inference', 'linear-algebra'],        // Probability and linear algebra
-    'differential-forms': ['differential-geometry'],                     // Multivariable calculus and differential geometry
+    'differential-forms': ['differential-geometry', 'vector-calculus'],                     // Multivariable calculus and differential geometry
     'general-relativity': ['special-relativity', 'differential-geometry'],// Special relativity and differential geometry
     'functional-analysis': ['linear-algebra', 'metric-spaces'],                           // Linear algebra and real analysis
     'plasma-physics': ['electromagnetism'],                              // Electromagnetism and differential equations

@@ -307,4 +307,199 @@
       };
     },
   ];
+
+  /* ---------- 4. Huffman codes and the Kraft inequality ---------- */
+  const avg = (ps, len) => ps.reduce((s, p, i) => s + p * len[i], 0);
+  // a random distribution on k outcomes in steps of 0.05, sorted from most to least probable
+  function fives(r, k) { let w; do { const cuts = r.sample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], k - 1).sort((a, b) => a - b); w = cuts.map((c, i) => c - (i ? cuts[i - 1] : 0)).concat([20 - cuts[k - 2]]); } while (new Set(w).size < 2); return w.sort((a, b) => b - a).map((x) => x / 20); }
+  const L = { seq: (k, f) => Array.from({ length: k }, (_, i) => f(i)) };
+  Q['it-huffman'] = [
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const k = r.int(4, 6), len = L.seq(k, () => r.int(1, 4)).sort((a, b) => a - b), v = len.reduce((s, l) => s + 2 ** -l, 0);
+        const okk = v <= 1 + 1e-12;
+        return {
+          q: [`Can a binary prefix code have codeword lengths $${len.join(', ')}$?`, `2進の語頭符号で、符号語の長さを $${len.join(', ')}$ にできますか。`],
+          a: { type: 'choice', fixed: true, opts: [['Yes', 'はい'], ['No', 'いいえ']], v: okk ? 0 : 1 },
+          hint: ['Kraft: a prefix code with these lengths exists exactly when $\\sum 2^{-\\ell_i}\\le 1$.', 'クラフトの不等式：$\\sum 2^{-\\ell_i}\\le 1$ のときに限り、その長さの語頭符号が存在します。'],
+          sol: [[`$\\sum 2^{-\\ell_i} = ${len.map((l) => `2^{-${l}}`).join('+')} = ${n(v, 5)}$.`, `$\\sum 2^{-\\ell_i} = ${len.map((l) => `2^{-${l}}`).join('+')} = ${n(v, 5)}$ です。`], [okk ? 'This is at most 1, so the codewords fit into the binary tree without one being the start of another.' : 'This exceeds 1: the codewords would need more than the whole unit interval, so some codeword would be the start of another.', okk ? '1 以下なので、どの符号語も他の符号語の先頭にならないように2分木に収まります。' : '1 を超えるので単位区間全体より多くが必要になり、ある符号語が他の符号語の先頭になってしまいます。']],
+        };
+      }
+      const k = r.int(3, 5), ps = fives(r, k), len = L.seq(k, (i) => Math.min(i + 1, k - 1)), v = avg(ps, len);
+      const code = len.map((l, i) => (i < k - 1 ? '1'.repeat(i) + '0' : '1'.repeat(k - 1)));
+      return {
+        q: [`Letters with probabilities $${ps.map((p) => n(p)).join(', ')}$ get the codewords ${code.join(', ')}. What is the average codeword length?`, `確率 $${ps.map((p) => n(p)).join(', ')}$ の文字に符号語 ${code.join(', ')} を割り当てます。平均符号長はいくつですか。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'] },
+        hint: ['Average length is $\\sum_i p_i\\ell_i$.', '平均符号長は $\\sum_i p_i\\ell_i$ です。'],
+        sol: [[`$L = ${ps.map((p, i) => `${n(p)}\\cdot${len[i]}`).join('+')}$.`, `$L = ${ps.map((p, i) => `${n(p)}\\cdot${len[i]}`).join('+')}$ です。`], [`$L = ${n(v, 4)}$ bits per letter, which can never fall below the entropy.`, `$L = ${n(v, 4)}$ ビット／文字で、エントロピーを下回ることはありません。`]],
+      };
+    },
+    (r) => {
+      const k = r.int(4, 6), ps = fives(r, k);
+      let nodes = ps.map((p, i) => ({ p, leaves: [i] })); const len = ps.map(() => 0), steps = [];
+      while (nodes.length > 1) { nodes.sort((a, b) => a.p - b.p); const [a, b] = nodes.splice(0, 2); [...a.leaves, ...b.leaves].forEach((i) => len[i]++); steps.push(n(a.p + b.p)); nodes.push({ p: a.p + b.p, leaves: [...a.leaves, ...b.leaves] }); }
+      const v = avg(ps, len), Hv = H(ps);
+      return {
+        q: [`Build a Huffman code for probabilities $${ps.map((p) => n(p)).join(', ')}$. What is its average length?`, `確率 $${ps.map((p) => n(p)).join(', ')}$ に対するハフマン符号を作ってください。平均符号長はいくつですか。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'] },
+        hint: ['Repeatedly merge the two least probable nodes; each merge adds one bit to every letter below it.', '最も確率の小さい2つの節点を繰り返し併合します。併合のたびに、その下のすべての文字に1ビットが加わります。'],
+        sol: [[`The merges create nodes of probability $${steps.join(', ')}$.`, `併合によって確率 $${steps.join(', ')}$ の節点ができます。`], [`The code lengths are $${len.join(', ')}$, so $L = ${ps.map((p, i) => `${n(p)}\\cdot${len[i]}`).join('+')} = ${n(v, 4)}$.`, `符号長は $${len.join(', ')}$ なので $L = ${ps.map((p, i) => `${n(p)}\\cdot${len[i]}`).join('+')} = ${n(v, 4)}$ です。`], [`The entropy is $${n(Hv, 4)}$ bits, so the code wastes $${n(v - Hv, 3)}$ bits per letter, less than one, as the source-coding theorem promises.`, `エントロピーは $${n(Hv, 4)}$ ビットなので、この符号の無駄は1文字あたり $${n(v - Hv, 3)}$ ビットで、情報源符号化定理のとおり1未満です。`]],
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const p = r.pick([0.9, 0.8, 0.7, 0.95, 0.85]), q = 1 - p, ps = [p * p, p * q, q * p, q * q];
+        // Huffman on the four pairs
+        let nodes = ps.map((x, i) => ({ p: x, leaves: [i] })); const len = ps.map(() => 0);
+        while (nodes.length > 1) { nodes.sort((a, b) => a.p - b.p); const [a, b] = nodes.splice(0, 2); [...a.leaves, ...b.leaves].forEach((i) => len[i]++); nodes.push({ p: a.p + b.p, leaves: [...a.leaves, ...b.leaves] }); }
+        const L2 = avg(ps, len), v = L2 / 2;
+        return {
+          q: [`A binary source emits 1 with probability $${n(p)}$. Coding single symbols needs 1 bit each. Huffman-code pairs of symbols instead: how many bits per symbol does that cost?`, `1 を確率 $${n(p)}$ で出す二値情報源では、1記号ずつの符号化に1ビットずつ必要です。代わりに2記号ずつハフマン符号化すると、1記号あたり何ビットになりますか。`],
+          a: { type: 'num', v, unit: ['bits', 'ビット'] },
+          hint: ['List the four pairs with their probabilities, Huffman-code them, and divide the average length by 2.', '4つの組とその確率を並べてハフマン符号化し、平均符号長を2で割ります。'],
+          sol: [[`The pairs have probabilities $${ps.map((x) => n(x, 4)).join(', ')}$ and Huffman lengths $${len.join(', ')}$.`, `組の確率は $${ps.map((x) => n(x, 4)).join(', ')}$ で、ハフマン符号長は $${len.join(', ')}$ です。`], [`$L_2 = ${n(L2, 4)}$ bits per pair, so $L_2/2 = ${n(v, 4)}$ bits per symbol.`, `組あたり $L_2 = ${n(L2, 4)}$ ビットなので、1記号あたり $L_2/2 = ${n(v, 4)}$ ビットです。`], [`The entropy is $H(${n(p)}) = ${n(H2(p), 4)}$: blocking moves the rate from 1 toward it, as the source-coding theorem says.`, `エントロピーは $H(${n(p)}) = ${n(H2(p), 4)}$ です。情報源符号化定理のとおり、まとめることでレートが 1 からこの値へ近づきます。`]],
+        };
+      }
+      const eps = r.pick([0.3, 0.2, 0.15, 0.1, 0.06, 0.04, 0.025, 0.12]), v = Math.ceil(1 / eps - 1e-9);
+      return {
+        q: [`Huffman-coding blocks of $n$ symbols guarantees $L_n/n < H + 1/n$. What is the smallest $n$ for which this bound alone guarantees a redundancy below $${n(eps)}$ bits per symbol, whatever the source?`, `$n$ 記号ずつのハフマン符号化では $L_n/n < H + 1/n$ が保証されます。この上界だけで、どんな情報源でも1記号あたりの冗長度が $${n(eps)}$ ビット未満になると保証できる最小の $n$ はいくつですか。`],
+        a: { type: 'int', v },
+        hint: ['You need $1/n \\le$ the target; equality is allowed because the bound is strict.', '$1/n$ が目標値以下であればよく、上界が厳密な不等号なので等号でも構いません。'],
+        sol: [[`The redundancy $L_n/n - H$ is strictly below $1/n$, so it suffices that $1/n \\le ${n(eps)}$, that is $n \\ge ${n(1 / eps, 4)}$.`, `冗長度 $L_n/n - H$ は $1/n$ 未満なので、$1/n \\le ${n(eps)}$、つまり $n \\ge ${n(1 / eps, 4)}$ であれば十分です。`], [`The smallest such integer is $n = ${v}$. A source can come arbitrarily close to the bound, so no smaller block length is guaranteed in general.`, `これを満たす最小の整数は $n = ${v}$ です。上界に限りなく近い情報源もあるので、一般にはこれより短いブロック長では保証できません。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. mutual information and capacity ---------- */
+  const chanQ = (a, b, q) => { const py = (1 - q) * a + q * (1 - b), HYX = (1 - q) * H2(a) + q * H2(b); return { py, HYX, HY: H2(py), I: H2(py) - HYX }; };
+  const zC = (b) => lg(1 + (1 - b) * b ** (b / (1 - b)));
+  Q['it-capacity'] = [
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const f = r.pick([0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4]), v = 1 - H2(f);
+        return {
+          q: [`What is the capacity of a binary symmetric channel that flips each bit with probability $${n(f)}$?`, `各ビットを確率 $${n(f)}$ で反転させる二値対称通信路の容量はいくつですか。`],
+          a: { type: 'num', v, unit: ['bits', 'ビット'] },
+          hint: ['$C = 1 - H(f)$, reached by a uniform input.', '$C = 1 - H(f)$ で、一様な入力で達成されます。'],
+          sol: [[`$H(${n(f)}) = ${n(H2(f), 4)}$ bits are lost to noise per use.`, `1回の使用あたり $H(${n(f)}) = ${n(H2(f), 4)}$ ビットが雑音で失われます。`], [`$C = 1 - ${n(H2(f), 4)} = ${n(v, 4)}$ bits per use: the most that can be sent reliably with long codes.`, `$C = 1 - ${n(H2(f), 4)} = ${n(v, 4)}$ ビット／回で、長い符号で確実に送れる最大の量です。`]],
+          set: { a: f, b: f, q: 0.5 },
+        };
+      }
+      const q = r.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5]), v = H2(q);
+      return {
+        q: [`A noiseless binary channel ($a = b = 0$) is used with $P(X = 1) = ${n(q)}$. What is $I(X;Y)$?`, `雑音のない二値通信路（$a = b = 0$）を $P(X = 1) = ${n(q)}$ で使います。$I(X;Y)$ はいくつですか。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'] },
+        hint: ['With no noise, $Y = X$, so $H(Y\\mid X) = 0$.', '雑音がなければ $Y = X$ なので $H(Y\\mid X) = 0$ です。'],
+        sol: [[`$I = H(Y) - H(Y\\mid X) = H(X) - 0$.`, `$I = H(Y) - H(Y\\mid X) = H(X) - 0$ です。`], [`$I = H(${n(q)}) = ${n(v, 4)}$ bits: everything the input carries arrives.`, `$I = H(${n(q)}) = ${n(v, 4)}$ ビットで、入力が運ぶものがすべて届きます。`]],
+        set: { a: 0, b: 0, q },
+      };
+    },
+    (r) => {
+      const a = r.step(0, 0.3, 0.05), b = r.step(0.05, 0.6, 0.05), q = r.step(0.2, 0.8, 0.1), c = chanQ(a, b, q);
+      return {
+        q: [`A binary channel turns 0 into 1 with probability $a = ${n(a)}$ and 1 into 0 with probability $b = ${n(b)}$. With $P(X = 1) = ${n(q)}$, find $I(X;Y)$ to three decimals.`, `0 を確率 $a = ${n(a)}$ で 1 に、1 を確率 $b = ${n(b)}$ で 0 に変える二値通信路を $P(X = 1) = ${n(q)}$ で使います。$I(X;Y)$ を小数第3位まで求めてください。`],
+        a: { type: 'num', v: c.I, tol: 6e-4, unit: ['bits', 'ビット'] },
+        hint: ['Find $P(Y = 1)$, then $I = H(Y) - \\big[(1-q)H(a) + qH(b)\\big]$.', '$P(Y = 1)$ を求め、$I = H(Y) - \\big[(1-q)H(a) + qH(b)\\big]$ を計算します。'],
+        sol: [[`$P(Y = 1) = ${n(1 - q)}\\cdot${n(a)} + ${n(q)}\\cdot${n(1 - b)} = ${n(c.py, 4)}$, so $H(Y) = ${n(c.HY, 4)}$.`, `$P(Y = 1) = ${n(1 - q)}\\cdot${n(a)} + ${n(q)}\\cdot${n(1 - b)} = ${n(c.py, 4)}$ なので $H(Y) = ${n(c.HY, 4)}$ です。`], [`$H(Y\\mid X) = ${n(1 - q)}\\cdot${n(H2(a), 4)} + ${n(q)}\\cdot${n(H2(b), 4)} = ${n(c.HYX, 4)}$.`, `$H(Y\\mid X) = ${n(1 - q)}\\cdot${n(H2(a), 4)} + ${n(q)}\\cdot${n(H2(b), 4)} = ${n(c.HYX, 4)}$ です。`], [`$I = ${n(c.HY, 4)} - ${n(c.HYX, 4)} = ${n(c.I, 4)}$ bits per use, the height of the curve at this input.`, `$I = ${n(c.HY, 4)} - ${n(c.HYX, 4)} = ${n(c.I, 4)}$ ビット／回で、この入力での曲線の高さです。`]],
+        set: { a, b, q },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 2);
+      if (kind === 0) {
+        const b = r.pick([0.1, 0.2, 0.25, 0.4, 0.5, 0.6, 0.75]), v = zC(b);
+        return {
+          q: [`In a Z channel a 0 always arrives intact and a 1 turns into 0 with probability $b = ${n(b)}$. Its capacity is $\\log_2\\big(1 + (1-b)\\,b^{b/(1-b)}\\big)$. Evaluate it.`, `Z 通信路では 0 は必ずそのまま届き、1 は確率 $b = ${n(b)}$ で 0 に変わります。容量は $\\log_2\\big(1 + (1-b)\\,b^{b/(1-b)}\\big)$ です。値を求めてください。`],
+          a: { type: 'num', v, unit: ['bits', 'ビット'] },
+          hint: [`First compute $b^{b/(1-b)}$ with $b/(1-b) = ${n(b / (1 - b), 4)}$.`, `まず $b/(1-b) = ${n(b / (1 - b), 4)}$ として $b^{b/(1-b)}$ を計算します。`],
+          sol: [[`$b^{b/(1-b)} = ${n(b ** (b / (1 - b)), 4)}$, so $1 + (1-b)\\,b^{b/(1-b)} = ${n(1 + (1 - b) * b ** (b / (1 - b)), 4)}$.`, `$b^{b/(1-b)} = ${n(b ** (b / (1 - b)), 4)}$ なので $1 + (1-b)\\,b^{b/(1-b)} = ${n(1 + (1 - b) * b ** (b / (1 - b)), 4)}$ です。`], [`$C = ${n(v, 4)}$ bits, more than the $${n(1 - H2(b / 2), 4)}$ bits of a symmetric channel with the same average error $b/2$ at a uniform input: knowing which symbol is safe is worth something.`, `$C = ${n(v, 4)}$ ビットです。どちらの記号が安全かがわかっている分、同じ平均誤り $b/2$ の対称通信路の $${n(1 - H2(b / 2), 4)}$ ビットより大きくなります。`]],
+          set: { a: 0, b, q: 0.4 },
+        };
+      }
+      if (kind === 1) {
+        const b = r.pick([0.2, 0.3, 0.5, 0.7]);
+        return {
+          q: [`For a Z channel with $b = ${n(b)}$ (only 1s are corrupted), is the capacity-achieving input probability $P(X = 1)$ below, equal to, or above $\\tfrac12$?`, `$b = ${n(b)}$ の Z 通信路（1 だけが壊れる）で、容量を達成する入力確率 $P(X = 1)$ は $\\tfrac12$ より小さい、等しい、大きいのどれですか。`],
+          a: { type: 'choice', fixed: true, opts: [['Below one half', '$\\tfrac12$ より小さい'], ['Exactly one half', 'ちょうど $\\tfrac12$'], ['Above one half', '$\\tfrac12$ より大きい']], v: 0 },
+          hint: ['Which symbol is the channel kind to?', '通信路はどちらの記号に優しいでしょうか。'],
+          sol: [['A 0 is never corrupted while a 1 is, so each 1 delivers less information than each 0.', '0 は決して壊れませんが 1 は壊れるので、1 が届ける情報は 0 より少なくなります。'], ['The optimum shifts toward sending 0, so $q^* < \\tfrac12$; the figure shows the peak left of the middle.', '最適な入力は 0 を多く送る側にずれ、$q^* < \\tfrac12$ となります。図でも山の頂上は中央より左にあります。']],
+          set: { a: 0, b, q: 0.5 },
+        };
+      }
+      const C = r.pick([0.9, 0.75, 0.5, 0.25, 0.1]);
+      let lo = 0, hi = 0.5; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (1 - H2(m) > C) lo = m; else hi = m; }
+      const v = (lo + hi) / 2;
+      return {
+        q: [`For which flip probability $f < \\tfrac12$ does a binary symmetric channel have capacity $${n(C)}$ bits? Three decimals.`, `二値対称通信路の容量が $${n(C)}$ ビットになる反転確率 $f < \\tfrac12$ はいくつですか（小数第3位まで）。`],
+        a: { type: 'num', v, tol: 6e-4 },
+        hint: [`Solve $H(f) = ${n(1 - C)}$ on $0 < f < \\tfrac12$, where $H$ is increasing.`, `$H$ が増加する $0 < f < \\tfrac12$ で $H(f) = ${n(1 - C)}$ を解きます。`],
+        sol: [[`$1 - H(f) = ${n(C)}$ means $H(f) = ${n(1 - C)}$.`, `$1 - H(f) = ${n(C)}$ は $H(f) = ${n(1 - C)}$ を意味します。`], [`Bisection gives $f = ${n(v, 4)}$: check $H(${n(v, 4)}) = ${n(H2(v), 4)}$.`, `二分法で $f = ${n(v, 4)}$ が得られます。確かめると $H(${n(v, 4)}) = ${n(H2(v), 4)}$ です。`], [`Losing ${n((1 - C) * 100, 3)}% of the capacity takes only ${n(v * 100, 3)}% flips: the first errors are the most expensive.`, `容量の ${n((1 - C) * 100, 3)}% を失うのに反転は ${n(v * 100, 3)}% しか要りません。最初の誤りほど高くつきます。`]],
+      };
+    },
+  ];
+
+  /* ---------- 6. entropy on the simplex ---------- */
+  // a distribution on three outcomes with entries in steps of 0.05, each between 0.1 and 0.8
+  const tri = (r) => { for (;;) { const a = r.int(2, 16), b = r.int(2, 16), c = 20 - a - b; if (c >= 2 && c <= 16) return [a / 20, b / 20, c / 20]; } };
+  const crossE = (q, p) => q.reduce((s, x, i) => s - x * lg(p[i]), 0);
+  const tup = (p) => `(${p.map((x) => n(x)).join(', ')})`;
+  Q['it-simplex'] = [
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const p = tri(r), v = H(p);
+        return {
+          q: [`Find the entropy of $P = ${tup(p)}$ in bits.`, `$P = ${tup(p)}$ のエントロピーを求めてください（ビット）。`],
+          a: { type: 'num', v, unit: ['bits', 'ビット'] },
+          hint: ['$H = -\\sum p_i\\log_2 p_i$.', '$H = -\\sum p_i\\log_2 p_i$ です。'],
+          sol: [[`$H = ${p.map((x) => `${n(xlog(x), 4)}`).join('+')}$.`, `$H = ${p.map((x) => `${n(xlog(x), 4)}`).join('+')}$ です。`], [`$H = ${n(v, 4)}$ bits, the height of the dome above this point, below the maximum $\\log_2 3 = 1.585$.`, `$H = ${n(v, 4)}$ ビットで、この点の上のドームの高さです。最大値 $\\log_2 3 = 1.585$ を下回ります。`]],
+          set: { p1: p[0], p2: p[1] },
+        };
+      }
+      const k = r.pick([3, 4, 5, 6, 8, 10]), v = lg(k);
+      return {
+        q: [`What is the largest possible entropy of a distribution on ${k} outcomes?`, `${k} 通りの結果上の分布のエントロピーの最大値はいくつですか。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'], show: `\\log_2 ${k}` },
+        hint: ['Entropy is concave and symmetric in the outcomes, so its peak is at the center of the simplex.', 'エントロピーは凹で結果について対称なので、頂上は単体の中心にあります。'],
+        sol: [['By symmetry and concavity the maximum is at the uniform distribution.', '対称性と凹性から、最大は一様分布でとられます。'], [`$H = \\log_2 ${k} = ${n(v, 4)}$ bits${k === 3 ? ', the top of the dome in the figure' : ''}.`, `$H = \\log_2 ${k} = ${n(v, 4)}$ ビットです${k === 3 ? '。図のドームの頂上です' : ''}。`]],
+        set: k === 3 ? { p1: 0.33, p2: 0.33 } : undefined,
+      };
+    },
+    (r) => {
+      const p = tri(r); let q; do { q = tri(r); } while (q.join() === p.join());
+      const v = crossE(q, p);
+      return {
+        q: [`The tangent plane of $H$ at the model $P = ${tup(p)}$ has height $-\\sum_i q_i\\log_2 P_i$ over $Q$. Find it for $Q = ${tup(q)}$.`, `モデル $P = ${tup(p)}$ における $H$ の接平面は、$Q$ の上で高さ $-\\sum_i q_i\\log_2 P_i$ をもちます。$Q = ${tup(q)}$ に対して求めてください。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'] },
+        hint: ['This is the cross-entropy $H(Q,P)$: average the surprises $-\\log_2 P_i$ with weights $q_i$.', 'これは交差エントロピー $H(Q,P)$ です。驚き $-\\log_2 P_i$ を重み $q_i$ で平均します。'],
+        sol: [[`The surprises under $P$ are $${p.map((x) => n(-lg(x), 4)).join(', ')}$.`, `$P$ のもとでの驚きは $${p.map((x) => n(-lg(x), 4)).join(', ')}$ です。`], [`$H(Q,P) = ${q.map((x, i) => `${n(x)}\\cdot${n(-lg(p[i]), 4)}`).join('+')} = ${n(v, 4)}$ bits.`, `$H(Q,P) = ${q.map((x, i) => `${n(x)}\\cdot${n(-lg(p[i]), 4)}`).join('+')} = ${n(v, 4)}$ ビットです。`], [`It exceeds $H(Q) = ${n(H(q), 4)}$, because the plane lies above the dome: that is the cost of coding $Q$ with a code built for $P$.`, `平面はドームの上にあるので、$H(Q) = ${n(H(q), 4)}$ を上回ります。$P$ 用に作った符号で $Q$ を符号化するコストです。`]],
+        set: { p1: p[0], p2: p[1], q1: q[0], q2: q[1] },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const q = tri(r), v = lg(3) - H(q);
+        return {
+          q: [`The model is uniform, $P = (\\tfrac13, \\tfrac13, \\tfrac13)$. Find the gap $D(Q\\,\\|\\,P)$ between the tangent plane and the dome at $Q = ${tup(q)}$.`, `モデルが一様 $P = (\\tfrac13, \\tfrac13, \\tfrac13)$ のとき、$Q = ${tup(q)}$ での接平面とドームの差 $D(Q\\,\\|\\,P)$ を求めてください。`],
+          a: { type: 'num', v, unit: ['bits', 'ビット'] },
+          hint: ['At the top of the dome the tangent plane is flat, at height $\\log_2 3$.', 'ドームの頂上では接平面は水平で、高さは $\\log_2 3$ です。'],
+          sol: [['With every $P_i = \\tfrac13$, the plane has height $\\sum q_i\\log_2 3 = \\log_2 3$ everywhere.', 'すべての $P_i = \\tfrac13$ なので、平面の高さはどこでも $\\sum q_i\\log_2 3 = \\log_2 3$ です。'], [`$D = \\log_2 3 - H(Q) = 1.585 - ${n(H(q), 4)} = ${n(v, 4)}$ bits: how far $Q$ is from maximal uncertainty.`, `$D = \\log_2 3 - H(Q) = 1.585 - ${n(H(q), 4)} = ${n(v, 4)}$ ビットで、$Q$ が最大の不確実性からどれだけ離れているかを表します。`]],
+          set: { p1: 0.33, p2: 0.33, q1: q[0], q2: q[1] },
+        };
+      }
+      const p = tri(r); let q; do { q = tri(r); } while (q.join() === p.join());
+      const v = q.reduce((s, x, i) => s + x * lg(x / p[i]), 0);
+      return {
+        q: [`Find $D(Q\\,\\|\\,P)$ for $P = ${tup(p)}$ and $Q = ${tup(q)}$, the vertical gap between the tangent plane at $P$ and the dome at $Q$.`, `$P = ${tup(p)}$、$Q = ${tup(q)}$ に対して、$P$ での接平面と $Q$ でのドームの鉛直方向の差 $D(Q\\,\\|\\,P)$ を求めてください。`],
+        a: { type: 'num', v, unit: ['bits', 'ビット'] },
+        hint: ['$D(Q\\,\\|\\,P) = H(Q,P) - H(Q) = \\sum q_i\\log_2(q_i/P_i)$.', '$D(Q\\,\\|\\,P) = H(Q,P) - H(Q) = \\sum q_i\\log_2(q_i/P_i)$ です。'],
+        sol: [[`$H(Q,P) = ${n(crossE(q, p), 4)}$ and $H(Q) = ${n(H(q), 4)}$.`, `$H(Q,P) = ${n(crossE(q, p), 4)}$、$H(Q) = ${n(H(q), 4)}$ です。`], [`$D = ${n(crossE(q, p), 4)} - ${n(H(q), 4)} = ${n(v, 4)}$ bits, positive as concavity demands; it vanishes only when $Q = P$.`, `$D = ${n(crossE(q, p), 4)} - ${n(H(q), 4)} = ${n(v, 4)}$ ビットで、凹性のとおり正です。0 になるのは $Q = P$ のときだけです。`]],
+        set: { p1: p[0], p2: p[1], q1: q[0], q2: q[1] },
+      };
+    },
+  ];
 })();

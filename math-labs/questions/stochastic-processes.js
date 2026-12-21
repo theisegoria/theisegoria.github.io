@@ -326,4 +326,181 @@
       };
     },
   ];
+
+  /* ---------- 4. the reflection principle ---------- */
+  Q['sp-reflection'] = [
+    (r) => {
+      const z = r.pick([0.5, 0.8, 1, 1.2, 1.5, 1.8, 2]), ph = Number(Phi(z).toFixed(4)), v = 2 * (1 - ph);
+      return {
+        q: [`For standard Brownian motion, $P(B_1 \\ge ${n(z)}) = 1 - \\Phi(${n(z)}) = ${n(1 - ph, 4)}$. What is the probability that the path reaches the level $${n(z)}$ at some time in $[0, 1]$?`, `標準ブラウン運動で $P(B_1 \\ge ${n(z)}) = 1 - \\Phi(${n(z)}) = ${n(1 - ph, 4)}$ です。$[0, 1]$ のどこかで経路が水準 $${n(z)}$ に達する確率はいくつですか。`],
+        a: { type: 'num', v, tol: 2e-4 },
+        hint: ['Reflection principle: $P(\\max_{t\\le1}B_t \\ge a) = 2P(B_1 \\ge a)$.', '鏡像原理：$P(\\max_{t\\le1}B_t \\ge a) = 2P(B_1 \\ge a)$ です。'],
+        sol: [['Paths that reach $a$ and end below it are mirror images of paths that end above it, so both groups have the same probability.', '$a$ に達して下で終わる経路は、上で終わる経路の鏡像なので、両者の確率は等しくなります。'], [`$P(M_1 \\ge ${n(z)}) = 2\\times${n(1 - ph, 4)} = ${n(v, 4)}$: twice the chance of ending above the level.`, `$P(M_1 \\ge ${n(z)}) = 2\\times${n(1 - ph, 4)} = ${n(v, 4)}$ で、水準より上で終わる確率の2倍です。`]],
+        set: { a: z },
+      };
+    },
+    (r) => {
+      const z = r.pick([0.5, 1, 1.5, 2]), t = r.pick([0.25, 1, 4, 9]), a = z * Math.sqrt(t), ph = Number(Phi(z).toFixed(4)), v = 2 * (1 - ph);
+      return {
+        q: [`A Brownian particle starts at 0. Find the probability that it first hits the level $a = ${n(a)}$ by time $t = ${n(t)}$. Use $\\Phi(${n(z)}) = ${n(ph, 4)}$.`, `0 から出発するブラウン粒子が、時刻 $t = ${n(t)}$ までに水準 $a = ${n(a)}$ に初めて到達する確率を求めてください。$\\Phi(${n(z)}) = ${n(ph, 4)}$ を使ってください。`],
+        a: { type: 'num', v, tol: 2e-4 },
+        hint: ['$\\{\\tau_a \\le t\\} = \\{M_t \\ge a\\}$, and $B_t$ has standard deviation $\\sqrt t$.', '$\\{\\tau_a \\le t\\} = \\{M_t \\ge a\\}$ で、$B_t$ の標準偏差は $\\sqrt t$ です。'],
+        sol: [[`$P(\\tau_a \\le t) = 2P(B_t \\ge a) = 2\\big(1 - \\Phi(a/\\sqrt t)\\big)$ with $a/\\sqrt t = ${n(a)}/${n(Math.sqrt(t))} = ${n(z)}$.`, `$P(\\tau_a \\le t) = 2P(B_t \\ge a) = 2\\big(1 - \\Phi(a/\\sqrt t)\\big)$ で、$a/\\sqrt t = ${n(a)}/${n(Math.sqrt(t))} = ${n(z)}$ です。`], [`$= 2(1 - ${n(ph, 4)}) = ${n(v, 4)}$. Only the ratio $a/\\sqrt t$ matters: the diffusive scaling of experiment 1.`, `$= 2(1 - ${n(ph, 4)}) = ${n(v, 4)}$ です。効くのは比 $a/\\sqrt t$ だけで、実験1の拡散的スケーリングそのものです。`]],
+        set: t === 1 ? { a } : undefined,
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const t = r.pick([1, 4, 0.25, 9, 2]), v = 0.6744897501960817 * Math.sqrt(t);
+        return {
+          q: [`Find the median of the running maximum $M_t = \\max_{s\\le t}B_s$ for $t = ${n(t)}$.`, `$t = ${n(t)}$ のとき、最大値 $M_t = \\max_{s\\le t}B_s$ の中央値を求めてください。`],
+          a: { type: 'num', v, rel: 0.003 },
+          hint: ['Solve $P(M_t \\ge m) = \\tfrac12$ with the reflection principle.', '鏡像原理を使って $P(M_t \\ge m) = \\tfrac12$ を解きます。'],
+          sol: [['$2\\big(1 - \\Phi(m/\\sqrt t)\\big) = \\tfrac12$ gives $\\Phi(m/\\sqrt t) = \\tfrac34$, so $m/\\sqrt t = 0.6745$.', '$2\\big(1 - \\Phi(m/\\sqrt t)\\big) = \\tfrac12$ から $\\Phi(m/\\sqrt t) = \\tfrac34$、つまり $m/\\sqrt t = 0.6745$ です。'], [`$m = 0.6745\\sqrt{${n(t)}} = ${n(v, 4)}$: the maximum is the absolute value of a normal variable, $|B_t|$, in distribution.`, `$m = 0.6745\\sqrt{${n(t)}} = ${n(v, 4)}$ です。分布としては最大値は正規変数の絶対値 $|B_t|$ と同じです。`]],
+          set: t === 1 ? { a: 0.65 } : undefined,
+        };
+      }
+      const a = r.pick([0.5, 1, 1.5]), c = r.pick([-0.5, 0, 0.5].filter((x) => x <= a)), z = 2 * a - c, ph = Number(Phi(z).toFixed(4)), v = 1 - ph;
+      return {
+        q: [`Find $P(M_1 \\ge ${n(a)},\\ B_1 \\le ${n(c)})$, the chance that the path reaches $${n(a)}$ but ends at or below $${n(c)}$. Use $\\Phi(${n(z)}) = ${n(ph, 4)}$.`, `経路が $${n(a)}$ に達するが $${n(c)}$ 以下で終わる確率 $P(M_1 \\ge ${n(a)},\\ B_1 \\le ${n(c)})$ を求めてください。$\\Phi(${n(z)}) = ${n(ph, 4)}$ を使ってください。`],
+        a: { type: 'num', v, tol: 2e-4 },
+        hint: ['Reflect the part of the path after $\\tau_a$ in the level $a$: an endpoint $\\le c$ becomes an endpoint $\\ge 2a - c$.', '$\\tau_a$ の後の部分を水準 $a$ で反転すると、$c$ 以下の終点は $2a - c$ 以上の終点になります。'],
+        sol: [[`Reflection maps these paths one to one onto paths with $B_1 \\ge 2a - c = ${n(z)}$, which automatically reach $a$.`, `反転によってこれらの経路は $B_1 \\ge 2a - c = ${n(z)}$ となる経路と1対1に対応し、それらは自動的に $a$ に達します。`], [`$P = 1 - \\Phi(${n(z)}) = ${n(v, 4)}$.`, `$P = 1 - \\Phi(${n(z)}) = ${n(v, 4)}$ です。`]],
+        set: { a },
+      };
+    },
+  ];
+
+  /* ---------- 5. Ornstein-Uhlenbeck ---------- */
+  Q['sp-ou'] = [
+    (r) => {
+      const kind = r.int(0, 1), th = r.step(0.2, 3, 0.1), sg = r.step(0.4, 2, 0.1);
+      if (kind === 0) {
+        const v = sg * sg / (2 * th);
+        return {
+          q: [`Find the stationary variance of $dX = -${n(th)}X\\,dt + ${n(sg)}\\,dW$.`, `$dX = -${n(th)}X\\,dt + ${n(sg)}\\,dW$ の定常分散を求めてください。`],
+          a: { type: 'num', v },
+          hint: ['Noise adds variance at rate $\\sigma^2$; the drift removes it at rate $2\\theta$ times the variance.', 'ノイズは分散を速さ $\\sigma^2$ で加え、ドリフトは分散の $2\\theta$ 倍の速さで取り除きます。'],
+          sol: [['Balance: $\\sigma^2 = 2\\theta\\,\\operatorname{Var}X$.', '釣り合い：$\\sigma^2 = 2\\theta\\,\\operatorname{Var}X$ です。'], [`$\\operatorname{Var}X = ${n(sg)}^2/(2\\cdot${n(th)}) = ${n(v, 4)}$, the width of the band in the figure squared.`, `$\\operatorname{Var}X = ${n(sg)}^2/(2\\cdot${n(th)}) = ${n(v, 4)}$ で、図の帯の幅の2乗です。`]],
+          set: { theta: th, sigma: sg },
+        };
+      }
+      const tau = r.step(0.1, 3, 0.05), v = Math.exp(-th * tau);
+      return {
+        q: [`For the stationary Ornstein–Uhlenbeck process with $\\theta = ${n(th)}$, find the correlation of $X_t$ and $X_{t+${n(tau)}}$.`, `$\\theta = ${n(th)}$ の定常なオルンシュタイン・ウーレンベック過程で、$X_t$ と $X_{t+${n(tau)}}$ の相関を求めてください。`],
+        a: { type: 'num', v },
+        hint: ['The correlation decays as $e^{-\\theta\\tau}$.', '相関は $e^{-\\theta\\tau}$ のように減衰します。'],
+        sol: [[`$\\rho(\\tau) = e^{-\\theta\\tau} = e^{-${n(th * tau, 4)}}$.`, `$\\rho(\\tau) = e^{-\\theta\\tau} = e^{-${n(th * tau, 4)}}$ です。`], [`$\\rho = ${n(v, 4)}$, the slope of the regression line in the right panel.`, `$\\rho = ${n(v, 4)}$ で、右図の回帰直線の傾きです。`]],
+        set: { theta: th, lag: tau },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1), th = r.step(0.2, 3, 0.1);
+      if (kind === 0) {
+        const v = Math.LN2 / th;
+        return {
+          q: [`With mean reversion $\\theta = ${n(th)}$, how long does it take for the expected deviation $E[X_t\\mid X_0] = X_0e^{-\\theta t}$ to halve?`, `平均回帰 $\\theta = ${n(th)}$ のとき、期待されるずれ $E[X_t\\mid X_0] = X_0e^{-\\theta t}$ が半分になるまでの時間はいくらですか。`],
+          a: { type: 'num', v },
+          hint: ['Solve $e^{-\\theta t} = \\tfrac12$.', '$e^{-\\theta t} = \\tfrac12$ を解きます。'],
+          sol: [['$\\theta t = \\ln 2$.', '$\\theta t = \\ln 2$ です。'], [`$t_{1/2} = 0.6931/${n(th)} = ${n(v, 4)}$, whatever the noise level: the noise spreads the paths but does not change their mean.`, `$t_{1/2} = 0.6931/${n(th)} = ${n(v, 4)}$ で、ノイズの大きさによりません。ノイズは経路を広げますが平均は変えません。`]],
+          set: { theta: th },
+        };
+      }
+      const x = r.step(-2, 2, 0.1) || 1, tau = r.step(0.1, 2, 0.1), v = x * Math.exp(-th * tau);
+      return {
+        q: [`An Ornstein–Uhlenbeck process with $\\theta = ${n(th)}$ is observed at $X_t = ${n(x)}$. What is the best prediction $E[X_{t+${n(tau)}}\\mid X_t]$?`, `$\\theta = ${n(th)}$ のオルンシュタイン・ウーレンベック過程が $X_t = ${n(x)}$ と観測されました。最良の予測 $E[X_{t+${n(tau)}}\\mid X_t]$ はいくつですか。`],
+        a: { type: 'num', v },
+        hint: ['The mean relaxes exponentially toward 0.', '平均は 0 へ指数関数的に戻ります。'],
+        sol: [[`$E[X_{t+\\tau}\\mid X_t] = X_te^{-\\theta\\tau} = ${n(x)}\\,e^{-${n(th * tau, 4)}}$.`, `$E[X_{t+\\tau}\\mid X_t] = X_te^{-\\theta\\tau} = ${n(x)}\\,e^{-${n(th * tau, 4)}}$ です。`], [`$= ${n(v, 4)}$. Sampled every $\\tau$, the process is the AR(1) recursion $X_{n+1} = ${n(Math.exp(-th * tau), 4)}X_n + \\varepsilon_n$.`, `$= ${n(v, 4)}$ です。$\\tau$ ごとに標本化すると、過程は AR(1) の漸化式 $X_{n+1} = ${n(Math.exp(-th * tau), 4)}X_n + \\varepsilon_n$ になります。`]],
+        set: { theta: th, lag: tau },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const dt = r.pick([0.1, 0.25, 0.5, 1]), rho = r.pick([0.9, 0.8, 0.75, 0.6, 0.5]), v = -Math.log(rho) / dt;
+        return {
+          q: [`Samples of a stationary OU process taken every $${n(dt)}$ time units have lag-one correlation $${n(rho)}$. Estimate $\\theta$.`, `定常な OU 過程を $${n(dt)}$ 時間単位ごとに標本化すると、1つずれの相関が $${n(rho)}$ でした。$\\theta$ を推定してください。`],
+          a: { type: 'num', v },
+          hint: ['Invert $\\rho = e^{-\\theta\\Delta t}$.', '$\\rho = e^{-\\theta\\Delta t}$ を逆に解きます。'],
+          sol: [[`$\\theta = -\\ln\\rho/\\Delta t = -\\ln ${n(rho)}/${n(dt)}$.`, `$\\theta = -\\ln\\rho/\\Delta t = -\\ln ${n(rho)}/${n(dt)}$ です。`], [`$\\theta = ${n(v, 4)}$: the AR(1) coefficient fitted to the samples recovers the continuous-time rate.`, `$\\theta = ${n(v, 4)}$ です。標本に当てはめた AR(1) 係数から連続時間の速さが求まります。`]],
+          set: v >= 0.1 && v <= 3 ? { theta: Math.round(v * 20) / 20, lag: dt } : undefined,
+        };
+      }
+      const th = r.step(0.3, 2, 0.1), sg = r.step(0.5, 1.5, 0.1), tau = r.step(0.2, 2, 0.1), v = sg * sg / (2 * th) * (1 - Math.exp(-2 * th * tau));
+      return {
+        q: [`For $dX = -${n(th)}X\\,dt + ${n(sg)}\\,dW$, find the conditional variance $\\operatorname{Var}(X_{t+${n(tau)}}\\mid X_t)$.`, `$dX = -${n(th)}X\\,dt + ${n(sg)}\\,dW$ について、条件付き分散 $\\operatorname{Var}(X_{t+${n(tau)}}\\mid X_t)$ を求めてください。`],
+        a: { type: 'num', v },
+        hint: ['Stationary variance times the part not explained by the past: $\\tfrac{\\sigma^2}{2\\theta}(1 - \\rho^2)$ with $\\rho = e^{-\\theta\\tau}$.', '定常分散に、過去で説明できない割合を掛けます：$\\rho = e^{-\\theta\\tau}$ として $\\tfrac{\\sigma^2}{2\\theta}(1 - \\rho^2)$ です。'],
+        sol: [[`$\\tfrac{\\sigma^2}{2\\theta} = ${n(sg * sg / (2 * th), 4)}$ and $\\rho^2 = e^{-2\\theta\\tau} = ${n(Math.exp(-2 * th * tau), 4)}$.`, `$\\tfrac{\\sigma^2}{2\\theta} = ${n(sg * sg / (2 * th), 4)}$、$\\rho^2 = e^{-2\\theta\\tau} = ${n(Math.exp(-2 * th * tau), 4)}$ です。`], [`$\\operatorname{Var} = ${n(sg * sg / (2 * th), 4)}\\times(1 - ${n(Math.exp(-2 * th * tau), 4)}) = ${n(v, 4)}$: the scatter of the right panel about its regression line.`, `$\\operatorname{Var} = ${n(sg * sg / (2 * th), 4)}\\times(1 - ${n(Math.exp(-2 * th * tau), 4)}) = ${n(v, 4)}$ で、右図の回帰直線のまわりのばらつきです。`]],
+        set: { theta: th, sigma: sg, lag: tau },
+      };
+    },
+  ];
+
+  /* ---------- 6. Levy's construction and the Brownian bridge ---------- */
+  Q['sp-bridge'] = [
+    (r) => {
+      const kind = r.int(0, 1), num = r.pick([1, 3, 5, 7]), den = 8, t = num / den;
+      if (kind === 0) {
+        const v = t * (1 - t);
+        return {
+          q: [`A Brownian bridge runs from $0$ at $t = 0$ to $b$ at $t = 1$. What is its variance at $t = ${frac(num, den)}$?`, `ブラウン・ブリッジが $t = 0$ で $0$、$t = 1$ で $b$ をとります。$t = ${frac(num, den)}$ での分散はいくつですか。`],
+          a: { type: 'num', v },
+          hint: ['$\\operatorname{Var}=t(1-t)$, whatever $b$ is.', '$b$ によらず $\\operatorname{Var}=t(1-t)$ です。'],
+          sol: [[`$t(1-t) = ${frac(num, den)}\\cdot${frac(den - num, den)}$.`, `$t(1-t) = ${frac(num, den)}\\cdot${frac(den - num, den)}$ です。`], [`$= ${n(v, 4)}$: pinned at both ends, the bridge is most uncertain in the middle.`, `$= ${n(v, 4)}$ です。両端が固定されているので、ブリッジは真ん中で最も不確かです。`]],
+        };
+      }
+      const b = r.step(-2, 2, 0.1) || 1, v = b * t;
+      return {
+        q: [`What is the mean of the Brownian bridge from $0$ to $b = ${n(b)}$ at $t = ${frac(num, den)}$?`, `$0$ から $b = ${n(b)}$ へのブラウン・ブリッジの $t = ${frac(num, den)}$ での平均はいくつですか。`],
+        a: { type: 'num', v },
+        hint: ['The mean is the straight line from $(0,0)$ to $(1,b)$.', '平均は $(0,0)$ から $(1,b)$ への直線です。'],
+        sol: [[`$E[B_t] = bt = ${n(b)}\\cdot${frac(num, den)}$.`, `$E[B_t] = bt = ${n(b)}\\cdot${frac(num, den)}$ です。`], [`$= ${n(v, 4)}$, the dashed line in the figure.`, `$= ${n(v, 4)}$ で、図の破線です。`]],
+        set: { b },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1), k = r.int(1, 10);
+      if (kind === 0) {
+        const v = 2 ** -(k + 1);
+        return {
+          q: [`At level $${k}$ of Lévy's construction, each new midpoint is moved by a normal kick. What is the variance of that kick?`, `レヴィの構成の段階 $${k}$ では、新しい中点がそれぞれ正規分布に従って動かされます。その分散はいくつですか。`],
+          a: { type: 'num', v, show: `2^{-${k + 1}}` },
+          hint: ['At level $k$ each interval being halved has length $\\ell = 2^{-(k-1)}$, and the midpoint of a bridge over an interval of length $\\ell$ has variance $\\ell/4$.', '段階 $k$ で半分にされる各区間の長さは $\\ell = 2^{-(k-1)}$ で、長さ $\\ell$ の区間上のブリッジの中点の分散は $\\ell/4$ です。'],
+          sol: [[`At level $${k}$ the intervals being halved have length $\\ell = 2^{-${k - 1}}$, and the midpoint of a bridge over length $\\ell$ has variance $\\tfrac\\ell2\\cdot\\tfrac\\ell2/\\ell = \\ell/4$.`, `段階 $${k}$ で半分にされる区間の長さは $\\ell = 2^{-${k - 1}}$ で、長さ $\\ell$ のブリッジの中点の分散は $\\tfrac\\ell2\\cdot\\tfrac\\ell2/\\ell = \\ell/4$ です。`], [`Variance $= 2^{-${k - 1}}/4 = 2^{-${k + 1}} = ${n(2 ** -(k + 1), 6)}$.`, `分散 $= 2^{-${k - 1}}/4 = 2^{-${k + 1}} = ${n(2 ** -(k + 1), 6)}$ です。`]],
+          set: { level: k },
+        };
+      }
+      const v = 2 ** k + 1;
+      return {
+        q: [`How many points does Lévy's construction have after level $${k}$, counting both ends?`, `レヴィの構成で段階 $${k}$ の後の点の数は、両端を含めていくつですか。`],
+        a: { type: 'int', v },
+        hint: ['Each level doubles the number of intervals.', '各段階で区間の数が2倍になります。'],
+        sol: [[`Level $${k}$ has $2^{${k}}$ intervals.`, `段階 $${k}$ には $2^{${k}}$ 個の区間があります。`], [`So $2^{${k}} + 1 = ${v}$ points; refining forever fills in a continuous path.`, `したがって点の数は $2^{${k}} + 1 = ${v}$ です。限りなく細かくすると連続な経路が埋まります。`]],
+        set: { level: k },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const s = r.pick([0.25, 0.2, 0.4, 0.5]), t = r.pick([0.6, 0.75, 0.8]), v = s * (1 - t);
+        return {
+          q: [`Find the covariance of the Brownian bridge (from $0$ to $b$ on $[0,1]$) at times $s = ${n(s)}$ and $t = ${n(t)}$.`, `$[0,1]$ 上の $0$ から $b$ へのブラウン・ブリッジの、時刻 $s = ${n(s)}$ と $t = ${n(t)}$ での共分散を求めてください。`],
+          a: { type: 'num', v },
+          hint: ['Write $W^{\\text{br}}_t = B_t - tB_1$ for a Brownian motion $B$ and expand.', 'ブラウン運動 $B$ を使って $W^{\\text{br}}_t = B_t - tB_1$ と書いて展開します。'],
+          sol: [['$\\operatorname{Cov}(B_s - sB_1, B_t - tB_1) = s - st - st + st = s(1-t)$ for $s \\le t$.', '$s \\le t$ のとき $\\operatorname{Cov}(B_s - sB_1, B_t - tB_1) = s - st - st + st = s(1-t)$ です。'], [`$= ${n(s)}\\times${n(1 - t)} = ${n(v, 4)}$, smaller than the Brownian covariance $s = ${n(s)}$ because both ends are pinned.`, `$= ${n(s)}\\times${n(1 - t)} = ${n(v, 4)}$ で、両端が固定されている分、ブラウン運動の共分散 $s = ${n(s)}$ より小さくなります。`]],
+        };
+      }
+      const b = r.pick([0.5, 1, 1.5, -0.5, -1]), ph = Number(Phi(b).toFixed(4)), v = ph;
+      return {
+        q: [`For the bridge from $0$ to $b = ${n(b)}$, find $P(B_{1/2} > 0)$. Use $\\Phi(${n(Math.abs(b))}) = ${n(Number(Phi(Math.abs(b)).toFixed(4)), 4)}$.`, `$0$ から $b = ${n(b)}$ へのブリッジについて $P(B_{1/2} > 0)$ を求めてください。$\\Phi(${n(Math.abs(b))}) = ${n(Number(Phi(Math.abs(b)).toFixed(4)), 4)}$ を使ってください。`],
+        a: { type: 'num', v, tol: 2e-4 },
+        hint: ['$B_{1/2}$ is normal with mean $b/2$ and variance $\\tfrac14$: the first step of Lévy\'s construction.', '$B_{1/2}$ は平均 $b/2$、分散 $\\tfrac14$ の正規分布で、レヴィの構成の最初の段階です。'],
+        sol: [[`$P(B_{1/2} > 0) = P\\big(Z > -\\tfrac{b/2}{1/2}\\big) = \\Phi(b) = \\Phi(${n(b)})$.`, `$P(B_{1/2} > 0) = P\\big(Z > -\\tfrac{b/2}{1/2}\\big) = \\Phi(b) = \\Phi(${n(b)})$ です。`], [`$= ${n(v, 4)}$${b < 0 ? ', using $\\Phi(-x) = 1 - \\Phi(x)$' : ''}.`, `$= ${n(v, 4)}$ です${b < 0 ? '。$\\Phi(-x) = 1 - \\Phi(x)$ を使いました' : ''}。`]],
+        set: { b, level: 1 },
+      };
+    },
+  ];
 })();

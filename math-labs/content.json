@@ -4280,8 +4280,8 @@
       "情報理論：不確実性と符号"
     ],
     "description": [
-      "Entropy, noisy channels, and information distance.",
-      "エントロピー・雑音のある通信路・情報距離を探ります。"
+      "Information theory, founded by Claude Shannon in 1948, measures information by the uncertainty it removes. An outcome of probability \\(p\\) carries a surprise of \\(-\\log_2 p\\) bits, and the entropy \\(H(X)=-\\sum_xp(x)\\log_2p(x)\\) is the average surprise of a source: the number of yes-or-no questions needed, on average, to pin down its output. Two theorems give these quantities an operational meaning. The source-coding theorem says that a source can be compressed to \\(H\\) bits per symbol and no further, and Huffman's algorithm builds the best prefix code for any finite source, with codeword lengths that obey the Kraft inequality \\(\\sum2^{-\\ell_i}\\le1\\). The channel-coding theorem says that a noisy channel can carry information reliably at any rate below its capacity \\(C=\\max I(X;Y)\\), where the mutual information \\(I(X;Y)=H(Y)-H(Y\\mid X)\\) is the uncertainty about the input that the output removes. The Kullback–Leibler divergence \\(D(P\\,\\|\\,Q)\\) measures the price of believing \\(Q\\) when the truth is \\(P\\); it is never negative, and that fact, Gibbs' inequality, is the concavity of entropy seen from above. The experiments measure the entropy of a coin, send bits through a symmetric channel, compare distributions by divergence, build Huffman codes and watch block coding approach the entropy, compute the capacity of asymmetric channels with the Blahut–Arimoto algorithm, and look at entropy as a dome over the probability simplex with its tangent planes.",
+      "情報理論は1948年にクロード・シャノンが創始した分野で、情報を、それが取り除く不確実性によって測ります。確率 \\(p\\) の結果は \\(-\\log_2 p\\) ビットの驚きを運び、エントロピー \\(H(X)=-\\sum_xp(x)\\log_2p(x)\\) は情報源の平均の驚き、つまり出力を特定するのに平均して必要な「はい・いいえ」の質問の数です。2つの定理がこれらの量に操作的な意味を与えます。情報源符号化定理は、情報源を1記号あたり \\(H\\) ビットまで圧縮でき、それ以上は圧縮できないことを述べます。ハフマンのアルゴリズムは任意の有限な情報源に対して最良の語頭符号を作り、その符号語の長さはクラフトの不等式 \\(\\sum2^{-\\ell_i}\\le1\\) を満たします。通信路符号化定理は、雑音のある通信路でも容量 \\(C=\\max I(X;Y)\\) 未満のどんなレートでも確実に情報を送れることを述べます。ここで相互情報量 \\(I(X;Y)=H(Y)-H(Y\\mid X)\\) は、出力が取り除く入力についての不確実性です。カルバック・ライブラー・ダイバージェンス \\(D(P\\,\\|\\,Q)\\) は、真の分布が \\(P\\) なのに \\(Q\\) を信じる代償を測ります。これは決して負にならず、この事実（ギブスの不等式）はエントロピーの凹性を上から見たものです。ここでの実験では、コインのエントロピーを測り、対称通信路にビットを通し、ダイバージェンスで分布を比べ、ハフマン符号を作ってブロック符号化がエントロピーに近づく様子を見て、ブラフト・有本法で非対称な通信路の容量を計算し、確率単体の上のドームとしてのエントロピーとその接平面を眺めます。"
     ],
     "group": "applications",
     "prerequisite": [
@@ -4298,31 +4298,31 @@
           "1. エントロピー"
         ],
         "body": [
-          "Tune a binary source. On the left each outcome is a block whose width is its probability and whose height is its surprise −log₂ p(x), so the total shaded area is the entropy, the average surprise. On the right, the entropy peaks at one bit for a fair coin.",
-          "二値情報源を調整します。左図では各結果をブロックで表し、幅が確率、高さが驚き −log₂ p(x) です。したがって網掛けの総面積がエントロピー、すなわち平均の驚きになります。右図のエントロピーは公平なコインで最大の1ビットになります。"
+          "A binary source emits 1 with probability \\(p\\) and 0 with probability \\(1-p\\). An outcome of probability \\(p\\) carries the surprise \\(-\\log_2 p\\) bits: a certain event carries none, a fair coin flip carries one bit, and halving a probability adds one bit. The entropy is the average surprise, weighted by how often each outcome happens. In the left panel each outcome is a block whose width is its probability and whose height is its surprise, so each block's area is that outcome's contribution and the total shaded area is \\(H\\). The dashed line at height \\(H\\) is the average surprise. As \\(p\\) moves toward 0 the block for 1 becomes very tall but very thin, and its area shrinks: a rare outcome is shocking but seldom happens. The right panel plots the binary entropy function \\(H(p)\\); drag the point along it. It is symmetric about \\(p=\\tfrac12\\), where it reaches its maximum of one bit, and it falls to zero at both ends, where the output is certain. The curve is concave, with infinite slope at the ends: the first departure from certainty is the most informative. Entropy measures uncertainty in a distribution, not meaning, and it is the shortest average description of the source that any code can achieve.",
+          "二値情報源は 1 を確率 \\(p\\)、0 を確率 \\(1-p\\) で出します。確率 \\(p\\) の結果は \\(-\\log_2 p\\) ビットの驚きを運びます。確実な事象は驚きが 0、公平なコイン投げは1ビットで、確率が半分になるごとに1ビット増えます。エントロピーは、各結果の起こりやすさで重みづけした驚きの平均です。左図では各結果をブロックで表し、幅が確率、高さが驚きなので、各ブロックの面積がその結果の寄与で、網掛けの総面積が \\(H\\) です。高さ \\(H\\) の破線が平均の驚きです。\\(p\\) を 0 に近づけると 1 のブロックは非常に高く細くなり、面積は縮みます。まれな結果は衝撃的ですが、めったに起こりません。右図は二値エントロピー関数 \\(H(p)\\) で、曲線に沿って点をドラッグできます。\\(p=\\tfrac12\\) について対称で、そこで最大値の1ビットに達し、出力が確実になる両端で 0 に落ちます。曲線は凹で、両端での傾きは無限大です。確実さから最初に外れることが最も多くの情報をもたらします。エントロピーは意味ではなく分布の不確実性を測り、どんな符号でも達成できる情報源の最短の平均記述長です。"
         ],
-        "formula": "H(X)=-\\sum_xp(x)\\log_2p(x)",
+        "formula": "H(X)=-\\sum_xp(x)\\log_2p(x),\\qquad H(p)=-p\\log_2p-(1-p)\\log_2(1-p)",
         "example": [
-          "For p = 0.9, H = 0.9·log₂(1/0.9) + 0.1·log₂(10) ≈ 0.469 bits.",
-          "p = 0.9 なら H = 0.9·log₂(1/0.9) + 0.1·log₂(10) ≈ 0.469 ビットです。"
+          "For \\(p=0.9\\): \\(H=0.9\\log_2\\tfrac1{0.9}+0.1\\log_2 10\\) \\(\\approx0.9\\cdot0.152+0.1\\cdot3.322\\) \\(\\approx0.469\\) bits. A source that says 1 nine times out of ten carries less than half a bit per symbol, so a long output can be compressed to under half its length.",
+          "\\(p=0.9\\) では \\(H=0.9\\log_2\\tfrac1{0.9}+0.1\\log_2 10\\) \\(\\approx0.9\\cdot0.152+0.1\\cdot3.322\\) \\(\\approx0.469\\) ビットです。10回に9回 1 を出す情報源は1記号あたり半ビット未満しか運ばないので、長い出力は半分以下の長さに圧縮できます。"
         ],
         "caution": [
-          "Entropy measures uncertainty in a distribution, not the meaning of a message.",
-          "エントロピーはメッセージの意味ではなく分布の不確実性を測ります。"
+          "Entropy measures uncertainty in a distribution, not the meaning or value of a message, and it describes long runs of independent symbols; one short message can be shorter or longer than its entropy.",
+          "エントロピーはメッセージの意味や価値ではなく分布の不確実性を測り、独立な記号の長い列を記述するものです。短いメッセージ1つは、エントロピーより短くも長くもなり得ます。"
         ],
         "question": [
           "When is binary entropy maximal?",
-          "二値エントロピーが最大になるのは？"
+          "二値エントロピーが最大になるのはいつですか？"
         ],
         "answer": [
-          "At p=1/2.",
-          "p=1/2のときです。"
+          "At \\(p=\\tfrac12\\), where both outcomes are equally likely and \\(H=1\\) bit.",
+          "\\(p=\\tfrac12\\) のときで、両方の結果が同じ確からしさになり \\(H=1\\) ビットです。"
         ],
         "params": [
           [
             "p",
-            "Probability of one",
-            "1の確率",
+            "Probability of one \\(p\\)",
+            "1の確率 \\(p\\)",
             0.01,
             0.99,
             0.01,
@@ -4339,31 +4339,31 @@
           "2. 雑音のある通信路"
         ],
         "body": [
-          "Each bit is flipped with probability f. The mutual information is the output uncertainty H(Y) minus the part caused by noise, H(Y | X) = H(f). Drag the input probability: the gap is widest for a uniform input, and that maximum is the capacity 1 − H(f).",
-          "各ビットは確率 f で反転します。相互情報量は出力の不確実性 H(Y) から雑音による部分 H(Y | X) = H(f) を引いたものです。入力確率をドラッグすると、差は一様な入力で最大になり、その最大値が容量 1 − H(f) です。"
+          "The binary symmetric channel flips each bit independently with probability \\(f\\). The left panel shows the channel as a diagram, with arrow widths proportional to the transition probabilities, and 32 bits sent through it; flipped bits are drawn in orange. How much does the received bit \\(Y\\) tell us about the sent bit \\(X\\)? The output has uncertainty \\(H(Y)\\), but part of it is pure noise: even if we knew \\(X\\), the flip would still leave \\(H(Y\\mid X)=H(f)\\) bits of doubt. The rest, the mutual information \\(I(X;Y)=H(Y)-H(Y\\mid X)\\), is the uncertainty about the input that the output removes. In the right panel the blue curve is \\(H(Y)\\) as a function of the input probability \\(P(X=1)\\), the orange line is the noise floor \\(H(f)\\), and the gold gap between them is \\(I(X;Y)\\). Drag the point: the gap is widest at a uniform input, where \\(H(Y)=1\\), and that maximum is the capacity \\(C=1-H(f)\\). Shannon's channel-coding theorem gives it an operational meaning: with long enough codes, information can be sent at any rate below \\(C\\) with an error probability as small as we like, and at no rate above it. At \\(f=\\tfrac12\\) the output is independent of the input and the capacity is zero.",
+          "二値対称通信路は、各ビットを独立に確率 \\(f\\) で反転させます。左図は通信路の図で、矢印の太さは遷移確率に比例します。その下に、通信路を通した32ビットを示し、反転したビットをオレンジで示します。受信ビット \\(Y\\) は送信ビット \\(X\\) について何を教えてくれるでしょうか。出力の不確実性は \\(H(Y)\\) ですが、その一部は純粋な雑音です。たとえ \\(X\\) がわかっていても、反転のせいで \\(H(Y\\mid X)=H(f)\\) ビットの疑いが残ります。残りの相互情報量 \\(I(X;Y)=H(Y)-H(Y\\mid X)\\) が、出力が取り除く入力についての不確実性です。右図の青い曲線は入力確率 \\(P(X=1)\\) の関数としての \\(H(Y)\\)、オレンジの線は雑音の下限 \\(H(f)\\) で、その間の金色の差が \\(I(X;Y)\\) です。点をドラッグしてください。差は \\(H(Y)=1\\) となる一様な入力で最も大きく、その最大値が容量 \\(C=1-H(f)\\) です。シャノンの通信路符号化定理がこれに操作的な意味を与えます。十分長い符号を使えば、\\(C\\) 未満のどんなレートでも誤り確率をいくらでも小さくして情報を送れ、\\(C\\) を超えるレートでは送れません。\\(f=\\tfrac12\\) では出力は入力から独立になり、容量は 0 です。"
         ],
         "formula": "I(X;Y)=H(Y)-H(Y\\mid X),\\qquad C=\\max_{P_X}I(X;Y)=1-H(f)",
         "example": [
-          "The noiseless binary channel (f = 0) has one bit of capacity; at f = 0.1 the capacity is about 0.531 bits.",
-          "雑音のない二値通信路（f = 0）の容量は1ビット、f = 0.1 では約0.531ビットです。"
+          "At \\(f=0.1\\): \\(H(0.1)=0.1\\log_2 10+0.9\\log_2\\tfrac{1}{0.9}\\approx0.469\\), so \\(C=1-0.469=0.531\\) bits per use. A code of rate \\(0.5\\) can therefore be made as reliable as we like, even though one bit in ten is flipped.",
+          "\\(f=0.1\\) では \\(H(0.1)=0.1\\log_2 10+0.9\\log_2\\tfrac{1}{0.9}\\approx0.469\\) なので \\(C=1-0.469=0.531\\) ビット／回です。したがって、10ビットに1ビットが反転しても、レート \\(0.5\\) の符号はいくらでも確実にできます。"
         ],
         "caution": [
-          "Capacity is an asymptotic coding limit, not the success rate of one short message.",
-          "容量は漸近的な符号化限界で、短い一通の成功率ではありません。"
+          "Capacity is an asymptotic coding limit over long blocks, not the success rate of one short message, and the theorem says such codes exist without saying they are easy to decode.",
+          "容量は長いブロックについての漸近的な符号化限界で、短いメッセージ1つの成功率ではありません。また定理はそのような符号の存在を述べるだけで、復号が容易だとは言っていません。"
         ],
         "question": [
           "What happens at a flip probability of one half?",
           "反転確率が1/2だとどうなりますか？"
         ],
         "answer": [
-          "The output is independent of the input and mutual information is zero.",
-          "出力は入力から独立し、相互情報量は0です。"
+          "The output is independent of the input, so \\(H(Y\\mid X)=H(Y)=1\\) and the mutual information and the capacity are zero.",
+          "出力は入力から独立になるので \\(H(Y\\mid X)=H(Y)=1\\) となり、相互情報量も容量も 0 です。"
         ],
         "params": [
           [
             "noise",
-            "Flip probability f",
-            "反転確率 f",
+            "Flip probability \\(f\\)",
+            "反転確率 \\(f\\)",
             0,
             0.5,
             0.01,
@@ -4371,8 +4371,8 @@
           ],
           [
             "input",
-            "Input probability P(X = 1)",
-            "入力確率 P(X = 1)",
+            "Input probability \\(P(X=1)\\)",
+            "入力確率 \\(P(X=1)\\)",
             0.01,
             0.99,
             0.01,
@@ -4389,31 +4389,31 @@
           "3. ダイバージェンス"
         ],
         "body": [
-          "Compare an observed two-outcome distribution P with a model Q. The left panel shows the two terms of the sum; one can be negative, yet the total is never negative. The right panel shows D(P ‖ Q) and the reverse D(Q ‖ P) as the model moves, both zero only at q = p.",
-          "観測された2値の分布 P とモデル Q を比べます。左図は和の2つの項を示し、一方は負になり得ますが合計は負になりません。右図はモデルを動かしたときの D(P ‖ Q) と逆向きの D(Q ‖ P) で、どちらも q = p のときだけ0になります。"
+          "Suppose outcomes really follow \\(P\\), but we believe a model \\(Q\\) and build our code for it. The Kullback–Leibler divergence \\(D(P\\,\\|\\,Q)=\\sum_xP(x)\\log_2\\frac{P(x)}{Q(x)}\\) is the number of extra bits per symbol this mistake costs: the code for \\(Q\\) spends \\(-\\log_2Q(x)\\) bits on outcome \\(x\\), the ideal code spends \\(-\\log_2P(x)\\), and \\(D\\) is the average difference. The left panel compares an observed two-outcome distribution \\(P\\) (solid) with a model \\(Q\\) (dashed) and writes each term of the sum below its pair of bars. One term can be negative, where the model overestimates the outcome, yet the total is never negative: this is Gibbs' inequality, \\(D(P\\,\\|\\,Q)\\ge0\\), with equality only when \\(Q=P\\). The right panel plots \\(D(P\\,\\|\\,Q)\\) and the reverse \\(D(Q\\,\\|\\,P)\\) as the model probability \\(q\\) moves; drag the point. Both vanish at \\(q=p\\) and nowhere else, but they differ elsewhere, so the divergence is not symmetric and is not a distance. It grows without bound as \\(q\\to0\\) or \\(q\\to1\\) while \\(p\\) stays inside: a model that rules out an outcome that actually happens pays an unbounded price. The cross-entropy \\(H(P,Q)=H(P)+D(P\\,\\|\\,Q)\\) in the readout is the average code length actually spent.",
+          "結果が実際には \\(P\\) に従うのに、モデル \\(Q\\) を信じてそれに合わせた符号を作ったとします。カルバック・ライブラー・ダイバージェンス \\(D(P\\,\\|\\,Q)=\\sum_xP(x)\\log_2\\frac{P(x)}{Q(x)}\\) は、この誤りが1記号あたりに余分にかかるビット数です。\\(Q\\) 用の符号は結果 \\(x\\) に \\(-\\log_2Q(x)\\) ビットを使い、理想の符号は \\(-\\log_2P(x)\\) ビットを使うので、\\(D\\) はその差の平均です。左図は観測した2つの結果の分布 \\(P\\)（実線）とモデル \\(Q\\)（破線）を比べ、和の各項を棒の組の下に書いています。モデルが結果を過大評価している項は負になり得ますが、合計は決して負になりません。これがギブスの不等式 \\(D(P\\,\\|\\,Q)\\ge0\\) で、等号は \\(Q=P\\) のときだけ成り立ちます。右図はモデル確率 \\(q\\) を動かしたときの \\(D(P\\,\\|\\,Q)\\) と逆向きの \\(D(Q\\,\\|\\,P)\\) です。点をドラッグしてください。両方とも \\(q=p\\) でだけ 0 になりますが、それ以外では値が異なるので、ダイバージェンスは対称ではなく距離でもありません。\\(p\\) が内側にあるまま \\(q\\to0\\) または \\(q\\to1\\) とすると際限なく大きくなります。実際に起こる結果を排除するモデルは、際限のない代償を払います。読み取り欄の交差エントロピー \\(H(P,Q)=H(P)+D(P\\,\\|\\,Q)\\) が、実際に費やす平均符号長です。"
         ],
-        "formula": "D_{\\mathrm{KL}}(P\\|Q)=\\sum_xP(x)\\log_2\\frac{P(x)}{Q(x)}\\ \\ge 0",
+        "formula": "D(P\\,\\|\\,Q)=\\sum_xP(x)\\log_2\\frac{P(x)}{Q(x)}\\ \\ge 0,\\qquad H(P,Q)=H(P)+D(P\\,\\|\\,Q)",
         "example": [
-          "\\(D_{\\mathrm{KL}}(P\\|Q)\\) is zero only when the two distributions agree: for p = 0.7 and q = 0.5 it equals 0.7·log₂(1.4) + 0.3·log₂(0.6) ≈ 0.119 bits.",
-          "\\(D_{\\mathrm{KL}}(P\\|Q)\\) が0になるのは2つの分布が一致するときだけです。p = 0.7、q = 0.5 では 0.7·log₂(1.4) + 0.3·log₂(0.6) ≈ 0.119 ビットです。"
+          "For \\(p=0.7\\) and \\(q=0.5\\): \\(D(P\\,\\|\\,Q)=0.7\\log_2 1.4+0.3\\log_2 0.6\\) \\(\\approx0.340-0.221=0.119\\) bits. The second term is negative, but the sum is positive. The reverse is \\(D(Q\\,\\|\\,P)=0.5\\log_2\\tfrac{0.5}{0.7}+0.5\\log_2\\tfrac{0.5}{0.3}\\) \\(\\approx0.126\\) bits, a different number.",
+          "\\(p=0.7\\)、\\(q=0.5\\) では \\(D(P\\,\\|\\,Q)=0.7\\log_2 1.4+0.3\\log_2 0.6\\) \\(\\approx0.340-0.221=0.119\\) ビットです。第2項は負ですが和は正です。逆向きは \\(D(Q\\,\\|\\,P)=0.5\\log_2\\tfrac{0.5}{0.7}+0.5\\log_2\\tfrac{0.5}{0.3}\\) \\(\\approx0.126\\) ビットで、異なる値になります。"
         ],
         "caution": [
-          "It is not symmetric and is not a metric.",
-          "対称ではなく、距離関数でもありません。"
+          "\\(D\\) is not symmetric and does not satisfy the triangle inequality, so it is not a metric, although it behaves like a squared distance for nearby distributions.",
+          "\\(D\\) は対称でなく三角不等式も満たさないので距離関数ではありませんが、近い分布どうしでは距離の2乗のようにふるまいます。"
         ],
         "question": [
-          "Why can a tiny Q(x) be costly?",
-          "Q(x)が小さいとコストが大きいのはなぜですか？"
+          "Why can a tiny \\(Q(x)\\) be costly?",
+          "\\(Q(x)\\) が小さいとコストが大きいのはなぜですか？"
         ],
         "answer": [
-          "Underestimating an event that occurs makes log(P/Q) large.",
-          "起こる事象を過小評価するとlog(P/Q)が大きくなるためです。"
+          "An event that occurs but is underestimated contributes \\(P(x)\\log_2\\frac{P(x)}{Q(x)}\\), which grows without bound as \\(Q(x)\\to0\\).",
+          "起こる事象を過小評価すると、その項 \\(P(x)\\log_2\\frac{P(x)}{Q(x)}\\) は \\(Q(x)\\to0\\) で際限なく大きくなるためです。"
         ],
         "params": [
           [
             "p",
-            "Observed probability",
-            "観測確率",
+            "Observed probability \\(p\\)",
+            "観測確率 \\(p\\)",
             0.05,
             0.95,
             0.05,
@@ -4421,12 +4421,189 @@
           ],
           [
             "q",
-            "Model probability",
-            "モデル確率",
+            "Model probability \\(q\\)",
+            "モデル確率 \\(q\\)",
             0.05,
             0.95,
             0.05,
             0.5
+          ]
+        ],
+        "source": "Cover and Thomas · Elements of Information Theory",
+        "url": "https://web.stanford.edu/~montanar/TEACHING/Stat316/Cover_Thomas.pdf"
+      },
+      {
+        "id": "it-huffman",
+        "title": [
+          "4. Huffman codes, the Kraft inequality and the source-coding theorem",
+          "4. ハフマン符号・クラフトの不等式・情報源符号化定理"
+        ],
+        "body": [
+          "A prefix code assigns each letter a string of bits so that no codeword is the start of another; a stream of codewords can then be read without separators. The Kraft inequality says exactly which lengths are possible: a binary prefix code with lengths \\(\\ell_1,\\dots,\\ell_m\\) exists if and only if \\(\\sum2^{-\\ell_i}\\le1\\), because a codeword of length \\(\\ell\\) claims the fraction \\(2^{-\\ell}\\) of all infinite bit strings, those that begin with it. Huffman's algorithm finds the prefix code with the smallest average length: repeatedly merge the two least probable letters or groups into one node, until a single tree remains. Here eight letters have probabilities \\(p_i\\propto i^{-s}\\); raise the skew \\(s\\) and watch the tree grow lopsided, with short codewords for common letters and long ones for rare letters. The bars under the tree compare \\(p_i\\) with \\(2^{-\\ell_i}\\): Huffman rounds each probability to a power of one half, and its lengths always fill the interval exactly. The average length \\(L_1\\) lies between \\(H\\) and \\(H+1\\). Coding blocks of \\(n\\) letters at once spreads that one wasted bit over \\(n\\) letters, so \\(H\\le L_n/n<H+1/n\\): this is Shannon's source-coding theorem, and the graph shows the Huffman rate squeezed down toward the entropy as \\(n\\) grows.",
+          "語頭符号は各文字にビット列を割り当て、どの符号語も他の符号語の先頭にならないようにしたものです。そうすれば符号語の列を区切りなしで読めます。クラフトの不等式は、どの長さが可能かを正確に述べます。長さ \\(\\ell_1,\\dots,\\ell_m\\) の2進語頭符号が存在するのは \\(\\sum2^{-\\ell_i}\\le1\\) のときに限ります。長さ \\(\\ell\\) の符号語は、それで始まる無限ビット列全体、つまり全体の \\(2^{-\\ell}\\) の割合を占めるからです。ハフマンのアルゴリズムは平均符号長が最小の語頭符号を見つけます。最も確率の小さい2つの文字またはグループを1つの節点に併合することを、木が1本になるまで繰り返します。ここでは8文字の確率が \\(p_i\\propto i^{-s}\\) です。偏り \\(s\\) を大きくすると木が片寄って育ち、よく使う文字には短い符号語が、まれな文字には長い符号語が割り当てられます。木の下の帯は \\(p_i\\) と \\(2^{-\\ell_i}\\) を比べます。ハフマン符号は各確率を 1/2 のべきに丸め、その長さは常に区間をちょうど埋めます。平均符号長 \\(L_1\\) は \\(H\\) と \\(H+1\\) の間にあります。\\(n\\) 文字ずつまとめて符号化すると、無駄な1ビットが \\(n\\) 文字に分散されるので \\(H\\le L_n/n<H+1/n\\) となります。これがシャノンの情報源符号化定理で、グラフは \\(n\\) とともにハフマン符号のレートがエントロピーへ押し下げられる様子を示します。"
+        ],
+        "formula": "\\sum_i2^{-\\ell_i}\\le1,\\qquad H\\le\\frac{L_n}{n}<H+\\frac1n",
+        "example": [
+          "For probabilities \\(0.4,0.2,0.2,0.1,0.1\\), Huffman merges \\(0.1+0.1=0.2\\), then \\(0.2+0.2=0.4\\), then \\(0.2+0.4=0.6\\), then \\(0.4+0.6=1\\). One optimal set of lengths is \\(1,3,3,3,3\\) with \\(L=0.4+3\\cdot0.6=2.2\\) bits, against \\(H\\approx2.122\\) bits, and the Kraft sum is \\(\\tfrac12+4\\cdot\\tfrac18=1\\).",
+          "確率 \\(0.4,0.2,0.2,0.1,0.1\\) では、ハフマン符号は \\(0.1+0.1=0.2\\)、次に \\(0.2+0.2=0.4\\)、次に \\(0.2+0.4=0.6\\)、最後に \\(0.4+0.6=1\\) と併合します。最適な長さの一例は \\(1,3,3,3,3\\) で \\(L=0.4+3\\cdot0.6=2.2\\) ビット、エントロピーは \\(H\\approx2.122\\) ビット、クラフトの和は \\(\\tfrac12+4\\cdot\\tfrac18=1\\) です。"
+        ],
+        "caution": [
+          "Ties in the merging can give different trees with the same average length. The theorem concerns independent letters with known probabilities; practical compressors also learn the probabilities and exploit dependence between letters.",
+          "併合で同点があると、平均符号長が同じ別の木ができることがあります。定理は確率が既知の独立な文字についてのものです。実用的な圧縮器は確率の学習や文字間の依存の利用も行います。"
+        ],
+        "question": [
+          "Why is the Kraft sum of a Huffman code exactly 1?",
+          "ハフマン符号のクラフトの和がちょうど 1 になるのはなぜですか？"
+        ],
+        "answer": [
+          "Every internal node of the Huffman tree has two children, so the tree is full and its leaves split the unit interval completely; a code with a sum below 1 could shorten a codeword.",
+          "ハフマン木の内部節点はどれも子を2つもつので木は完全で、葉が単位区間を残らず分割します。和が 1 未満の符号なら、どれかの符号語を短くできます。"
+        ],
+        "params": [
+          [
+            "skew",
+            "Skew \\(s\\)",
+            "偏り \\(s\\)",
+            0,
+            3,
+            0.05,
+            1
+          ],
+          [
+            "block",
+            "Block length \\(n\\)",
+            "ブロック長 \\(n\\)",
+            1,
+            4,
+            1,
+            1
+          ]
+        ],
+        "source": "Cover and Thomas · Elements of Information Theory",
+        "url": "https://web.stanford.edu/~montanar/TEACHING/Stat316/Cover_Thomas.pdf"
+      },
+      {
+        "id": "it-capacity",
+        "title": [
+          "5. Mutual information and capacity: asymmetric channels and Blahut–Arimoto",
+          "5. 相互情報量と容量：非対称な通信路とブラフト・有本法"
+        ],
+        "body": [
+          "A general binary channel turns a sent 0 into a received 1 with probability \\(a\\), and a sent 1 into a 0 with probability \\(b\\). With \\(a=b\\) it is the symmetric channel of experiment 2; with \\(a=0\\) it is the Z channel, a model of an optical link where a pulse can be lost but never created. The information diagram under the channel shows the two entropies as overlapping bars: \\(H(X)\\) and \\(H(Y)\\) overlap in exactly \\(I(X;Y)=H(X)+H(Y)-H(X,Y)\\), and together they span the joint entropy. The mutual information is symmetric, and it is zero exactly when input and output are independent. The capacity \\(C=\\max_qI(X;Y)\\) is the largest overlap any input distribution \\(q=P(X=1)\\) can achieve. Because \\(I\\) is a concave function of \\(q\\), the curve on the right has a single peak, but for an asymmetric channel the peak is not at \\(q=\\tfrac12\\): it is better to send more of the symbol that the channel protects. Drag the input point to climb the curve by hand, or press Run to watch the Blahut–Arimoto algorithm do it. Starting from the uniform input, each step reweights the inputs by how much information each one currently delivers, and the lower and upper bounds in the readout squeeze the capacity between them.",
+          "一般の二値通信路は、送った 0 を確率 \\(a\\) で 1 として受け取らせ、送った 1 を確率 \\(b\\) で 0 にします。\\(a=b\\) なら実験2の対称通信路、\\(a=0\\) なら Z 通信路で、パルスが消えることはあっても生まれることはない光通信のモデルです。通信路の下の情報図は2つのエントロピーを重なり合う帯で表します。\\(H(X)\\) と \\(H(Y)\\) はちょうど \\(I(X;Y)=H(X)+H(Y)-H(X,Y)\\) だけ重なり、全体で同時エントロピーにわたります。相互情報量は対称で、入力と出力が独立なときに限り 0 です。容量 \\(C=\\max_qI(X;Y)\\) は、入力分布 \\(q=P(X=1)\\) で達成できる最大の重なりです。\\(I\\) は \\(q\\) の凹関数なので右の曲線の山は1つですが、非対称な通信路ではその頂上は \\(q=\\tfrac12\\) にありません。通信路がよく守る記号を多めに送るほうが得だからです。入力の点をドラッグして手で曲線を登るか、実行ボタンを押してブラフト・有本法が登る様子を見てください。一様な入力から出発し、各段階で入力を、それぞれが現在届けている情報量に応じて重みづけし直します。読み取り欄の下限と上限が、容量を両側から挟み込みます。"
+        ],
+        "formula": "I(X;Y)=H(X)+H(Y)-H(X,Y),\\qquad C_Z=\\log_2\\!\\big(1+(1-b)\\,b^{b/(1-b)}\\big)",
+        "example": [
+          "For the Z channel with \\(b=\\tfrac12\\): \\(b/(1-b)=1\\), so \\(C=\\log_2(1+\\tfrac12\\cdot\\tfrac12)=\\log_2 1.25\\approx0.322\\) bits, reached at \\(q^*=0.4\\). A uniform input gives only \\(I=H(0.25)-\\tfrac12H(0.5)\\) \\(\\approx0.811-0.5=0.311\\) bits.",
+          "\\(b=\\tfrac12\\) の Z 通信路では \\(b/(1-b)=1\\) なので \\(C=\\log_2(1+\\tfrac12\\cdot\\tfrac12)=\\log_2 1.25\\approx0.322\\) ビットで、\\(q^*=0.4\\) で達成されます。一様な入力では \\(I=H(0.25)-\\tfrac12H(0.5)\\) \\(\\approx0.811-0.5=0.311\\) ビットにとどまります。"
+        ],
+        "caution": [
+          "The bounds are those of the Blahut–Arimoto algorithm for discrete memoryless channels; capacity still assumes long codes, and the diagram's bars are a bookkeeping picture of entropies, not a picture of sets.",
+          "上下限は離散無記憶通信路に対するブラフト・有本法のものです。容量はやはり長い符号を前提にしています。図の帯はエントロピーの帳簿を表す図で、集合の図ではありません。"
+        ],
+        "question": [
+          "Why is the best input for the Z channel not uniform?",
+          "Z 通信路の最適な入力が一様でないのはなぜですか？"
+        ],
+        "answer": [
+          "A 0 always arrives intact while a 1 may be lost, so each 0 is more reliable; shifting the input toward 0 raises \\(H(Y)\\) less than it lowers the noise term \\(qH(b)\\), up to the optimum \\(q^*<\\tfrac12\\).",
+          "0 は必ずそのまま届きますが 1 は失われることがあるので、0 のほうが信頼できます。入力を 0 側へずらすと、\\(H(Y)\\) の減少より雑音の項 \\(qH(b)\\) の減少のほうが大きく、最適値 \\(q^*<\\tfrac12\\) まで得をします。"
+        ],
+        "params": [
+          [
+            "a",
+            "0 to 1 probability \\(a\\)",
+            "0 から 1 への確率 \\(a\\)",
+            0,
+            0.5,
+            0.01,
+            0
+          ],
+          [
+            "b",
+            "1 to 0 probability \\(b\\)",
+            "1 から 0 への確率 \\(b\\)",
+            0,
+            0.9,
+            0.01,
+            0.5
+          ],
+          [
+            "q",
+            "Input probability \\(q=P(X=1)\\)",
+            "入力確率 \\(q=P(X=1)\\)",
+            0.01,
+            0.99,
+            0.01,
+            0.5
+          ]
+        ],
+        "source": "Cover and Thomas · Elements of Information Theory",
+        "url": "https://web.stanford.edu/~montanar/TEACHING/Stat316/Cover_Thomas.pdf"
+      },
+      {
+        "id": "it-simplex",
+        "title": [
+          "6. Entropy on the simplex: concavity and the tangent plane",
+          "6. 単体上のエントロピー：凹性と接平面"
+        ],
+        "body": [
+          "Every distribution \\(p=(p_1,p_2,p_3)\\) on three outcomes is a point of a triangle, the probability simplex, with the certain outcomes at the corners and the uniform distribution at the center. Plotting \\(H(p)\\) as height over the triangle gives a dome: zero at the corners, \\(\\log_2 3\\approx1.585\\) bits at the top, and concave everywhere. Concavity has a precise information-theoretic meaning. The tangent plane of the dome at a model \\(P\\) is the linear function \\(p\\mapsto-\\sum_ip_i\\log_2P_i\\), so its height above any other distribution \\(Q\\) is the cross-entropy \\(H(Q,P)\\), the average code length spent on \\(Q\\) by a code built for \\(P\\). The vertical gap between the plane and the dome at \\(Q\\) is therefore \\(H(Q,P)-H(Q)=D(Q\\,\\|\\,P)\\), the divergence of experiment 3, and the fact that the dome lies under all its tangent planes is Gibbs' inequality. Drag the gold point \\(P\\) and the teal point \\(Q\\) across the dome, or turn the view. The panel on the right cuts the dome along the segment from \\(P\\) to \\(Q\\): the entropy is a concave curve and the tangent plane becomes a straight line, touching at \\(P\\) and standing \\(D(Q\\,\\|\\,P)\\) above the curve at \\(Q\\). Move \\(P\\) to the top of the dome and the plane becomes flat, so the gap is \\(\\log_2 3-H(Q)\\).",
+          "3つの結果上の分布 \\(p=(p_1,p_2,p_3)\\) はどれも三角形（確率単体）の1点で、確実な結果が頂点に、一様分布が中心にあります。三角形の上に \\(H(p)\\) を高さとしてとるとドームになります。頂点で 0、頂上で \\(\\log_2 3\\approx1.585\\) ビットで、至るところ凹です。凹性には情報理論的な正確な意味があります。モデル \\(P\\) でのドームの接平面は一次関数 \\(p\\mapsto-\\sum_ip_i\\log_2P_i\\) なので、他の分布 \\(Q\\) の上での高さは交差エントロピー \\(H(Q,P)\\)、つまり \\(P\\) 用に作った符号で \\(Q\\) を符号化したときの平均符号長です。したがって \\(Q\\) での平面とドームの鉛直方向の差は \\(H(Q,P)-H(Q)=D(Q\\,\\|\\,P)\\) で、実験3のダイバージェンスそのものです。ドームがすべての接平面の下にあることは、ギブスの不等式です。ドーム上の金色の点 \\(P\\) と青緑の点 \\(Q\\) をドラッグするか、視点を回してください。右図は \\(P\\) から \\(Q\\) への線分でドームを切ったものです。エントロピーは凹な曲線、接平面は直線になり、\\(P\\) で接し、\\(Q\\) では曲線より \\(D(Q\\,\\|\\,P)\\) だけ上にあります。\\(P\\) をドームの頂上へ動かすと平面は水平になり、差は \\(\\log_2 3-H(Q)\\) になります。"
+        ],
+        "formula": "H(Q)\\le H(P)+\\nabla H(P)\\cdot(Q-P)=H(Q,P),\\qquad H(Q,P)-H(Q)=D(Q\\,\\|\\,P)",
+        "example": [
+          "Take \\(P=(0.6,0.25,0.15)\\) and \\(Q=(0.2,0.3,0.5)\\). The surprises under \\(P\\) are \\(0.737,\\ 2,\\ 2.737\\) bits, so \\(H(Q,P)=0.2\\cdot0.737+0.3\\cdot2+0.5\\cdot2.737\\) \\(\\approx2.116\\). With \\(H(Q)\\approx1.485\\), the gap is \\(D(Q\\,\\|\\,P)\\approx0.631\\) bits.",
+          "\\(P=(0.6,0.25,0.15)\\)、\\(Q=(0.2,0.3,0.5)\\) とします。\\(P\\) のもとでの驚きは \\(0.737,\\ 2,\\ 2.737\\) ビットなので \\(H(Q,P)=0.2\\cdot0.737+0.3\\cdot2+0.5\\cdot2.737\\) \\(\\approx2.116\\) です。\\(H(Q)\\approx1.485\\) なので、差は \\(D(Q\\,\\|\\,P)\\approx0.631\\) ビットです。"
+        ],
+        "caution": [
+          "The points are kept at least \\(0.08\\) from every edge so that the tangent plane stays in view; at an edge some \\(P_i\\to0\\) and the plane rises without bound over the opposite corner.",
+          "接平面が画面に収まるように、点はどの辺からも \\(0.08\\) 以上離しています。辺の上では \\(P_i\\to0\\) となり、平面は向かいの頂点の上で際限なく高くなります。"
+        ],
+        "question": [
+          "Where is the tangent plane horizontal?",
+          "接平面が水平になるのはどこですか？"
+        ],
+        "answer": [
+          "Only at the uniform distribution, where all surprises equal \\(\\log_2 3\\): the top of the dome.",
+          "一様分布だけです。そこではすべての驚きが \\(\\log_2 3\\) に等しく、ドームの頂上です。"
+        ],
+        "params": [
+          [
+            "p1",
+            "Model \\(P_1\\)",
+            "モデル \\(P_1\\)",
+            0.08,
+            0.84,
+            0.01,
+            0.6
+          ],
+          [
+            "p2",
+            "Model \\(P_2\\)",
+            "モデル \\(P_2\\)",
+            0.08,
+            0.84,
+            0.01,
+            0.25
+          ],
+          [
+            "q1",
+            "Distribution \\(Q_1\\)",
+            "分布 \\(Q_1\\)",
+            0.08,
+            0.84,
+            0.01,
+            0.2
+          ],
+          [
+            "q2",
+            "Distribution \\(Q_2\\)",
+            "分布 \\(Q_2\\)",
+            0.08,
+            0.84,
+            0.01,
+            0.3
           ]
         ],
         "source": "Cover and Thomas · Elements of Information Theory",
@@ -8436,8 +8613,8 @@
       "微分形式：循環・カール・引き戻し"
     ],
     "description": [
-      "Move between line integrals, area integrals, and coordinate changes.",
-      "線積分・面積分・座標変換の関係を調べます。"
+      "Differential forms are the objects that integrals are made of. A 1-form such as \\(\\omega=P\\,dx+Q\\,dy\\) is integrated along curves, a 2-form such as \\(f\\,dx\\wedge dy\\) over surfaces, and a 3-form over regions of space. The wedge product \\(\\wedge\\) is antisymmetric, \\(dx\\wedge dy=-dy\\wedge dx\\), so forms keep track of orientation automatically, and under a change of variables a form transforms by pullback, which multiplies by the Jacobian determinant. One operation, the exterior derivative \\(d\\), turns a \\(k\\)-form into a \\((k+1)\\)-form and unifies the gradient, the curl and the divergence of vector calculus. It satisfies \\(d^2=0\\), because mixed partial derivatives are equal, and it obeys the general Stokes theorem \\(\\int_{\\partial M}\\omega=\\int_Md\\omega\\): the integral of a form over the boundary of a region equals the integral of its derivative over the region. The fundamental theorem of calculus, Green's theorem, the classical Stokes theorem and the divergence theorem are all this one statement. A form is closed when \\(d\\omega=0\\) and exact when \\(\\omega=d\\eta\\); every exact form is closed, and on a region with holes the closed forms that are not exact detect the holes, which is the start of de Rham cohomology. The experiments integrate 1-forms along paths, check Stokes on a disk and a cap, pull back the area form, watch \\(d^2=0\\) cancel the corners of a square, follow the winding form around the punctured plane, and push a surface around in space with its boundary fixed.",
+      "微分形式は積分を組み立てる部品です。\\(\\omega=P\\,dx+Q\\,dy\\) のような1形式は曲線に沿って、\\(f\\,dx\\wedge dy\\) のような2形式は曲面上で、3形式は空間の領域で積分します。ウェッジ積 \\(\\wedge\\) は反対称で \\(dx\\wedge dy=-dy\\wedge dx\\) なので、形式は向きを自動的に記録します。変数変換のもとで形式は引き戻しによって変換され、そのときヤコビ行列式が掛かります。外微分 \\(d\\) というただ1つの操作が \\(k\\) 形式を \\((k+1)\\) 形式に変え、ベクトル解析の勾配・回転・発散をまとめます。混合偏導関数が等しいので \\(d^2=0\\) が成り立ち、一般のストークスの定理 \\(\\int_{\\partial M}\\omega=\\int_Md\\omega\\) が成り立ちます。領域の境界上での形式の積分は、領域上でのその微分の積分に等しいということです。微積分学の基本定理、グリーンの定理、古典的なストークスの定理、発散定理はすべてこの1つの主張です。\\(d\\omega=0\\) となる形式を閉形式、\\(\\omega=d\\eta\\) と書ける形式を完全形式といいます。完全形式はすべて閉形式で、穴のある領域では完全でない閉形式が穴を検出します。これがド・ラーム・コホモロジーの出発点です。ここでの実験では、経路に沿って1形式を積分し、円板と球冠でストークスの定理を確かめ、面積形式を引き戻し、\\(d^2=0\\) が正方形の角を打ち消す様子を見て、穴のあいた平面で回転形式を追い、境界を固定したまま空間で曲面を押し動かします。"
     ],
     "group": "geometry",
     "prerequisite": [
@@ -8454,31 +8631,31 @@
           "1. 線積分"
         ],
         "body": [
-          "Integrate a one-form ω along a circular path traced a chosen number of turns. Pick an exact form d(xy), a form with nonzero dω, or the angle form dθ, which is closed but has a hole at the origin. Drag the centre of the path and its starting point: the path is coloured by the sign of ω(γ̇), and the graph shows the integral accumulating as the path is traced.",
-          "円形の経路を指定した回数だけたどり、1形式 ω を積分します。完全形式 d(xy)、dω が 0 でない形式、原点に穴をもつ閉形式である角度形式 dθ から選べます。経路の中心と出発点をドラッグできます。経路は ω(γ̇) の符号で色分けされ、右のグラフは経路をたどるにつれて積分が積み上がる様子を示します。"
+          "A 1-form \\(\\omega=P\\,dx+Q\\,dy\\) eats a velocity vector and returns a number, \\(\\omega(\\dot\\gamma)=P\\dot x+Q\\dot y\\), so it can be integrated along any oriented path: \\(\\int_\\gamma\\omega=\\int_0^1\\omega_{\\gamma(t)}(\\dot\\gamma(t))\\,dt\\), the same number for every parametrization that keeps the direction. Here the path is a circle traced a chosen number of turns. The path is colored by the sign of \\(\\omega(\\dot\\gamma)\\): warm where it runs with the arrows of the form, cool where it runs against them, thicker where the contribution is larger. The graph on the right shows the integral accumulating as the path is traced. Choose the form. The exact form \\(d(xy)\\) obeys the fundamental theorem for line integrals: its integral is the change of \\(xy\\) between the ends, and every whole turn adds nothing. The form \\(-y\\,dx+x\\,dy\\) has \\(d\\omega=2\\,dx\\wedge dy\\), so each turn adds twice the enclosed area. The angle form \\(d\\theta\\) is the interesting one: away from the origin \\(d(d\\theta)=0\\), so it is closed, yet a turn around the hole adds \\(2\\pi\\). Drag the center of the path across the origin and watch the integral per turn jump between \\(0\\) and \\(2\\pi\\).",
+          "1形式 \\(\\omega=P\\,dx+Q\\,dy\\) は速度ベクトルを受け取って数 \\(\\omega(\\dot\\gamma)=P\\dot x+Q\\dot y\\) を返すので、向きのついた任意の経路に沿って積分できます。\\(\\int_\\gamma\\omega=\\int_0^1\\omega_{\\gamma(t)}(\\dot\\gamma(t))\\,dt\\) で、向きを保つどんなパラメータ付けでも同じ値になります。ここでは経路は、選んだ回数だけたどる円です。経路は \\(\\omega(\\dot\\gamma)\\) の符号で色分けしています。形式の矢印に沿って進むところは暖色、逆らうところは寒色で、寄与が大きいほど太く描きます。右のグラフは、経路をたどるにつれて積み上がる積分です。形式を選んでください。完全形式 \\(d(xy)\\) は線積分の基本定理に従い、積分は両端での \\(xy\\) の差で、1周ごとの寄与は 0 です。形式 \\(-y\\,dx+x\\,dy\\) は \\(d\\omega=2\\,dx\\wedge dy\\) なので、1周ごとに囲む面積の2倍が加わります。興味深いのは角度形式 \\(d\\theta\\) です。原点以外では \\(d(d\\theta)=0\\) なので閉形式ですが、穴のまわりを1周すると \\(2\\pi\\) 加わります。経路の中心をドラッグして原点をまたがせ、1周あたりの積分が \\(0\\) と \\(2\\pi\\) の間で跳ぶ様子を見てください。"
         ],
         "formula": "\\int_\\gamma\\omega=\\int_0^1\\omega_{\\gamma(t)}(\\dot\\gamma(t))\\,dt,\\qquad \\int_\\gamma df=f(\\gamma(1))-f(\\gamma(0))",
         "example": [
-          "For ω = dθ, a circle once around the origin gives 2π; a circle that does not enclose the origin gives 0.",
-          "ω = dθ では、原点のまわりを1周する円で 2π、原点を囲まない円で 0 になります。"
+          "For \\(\\omega=d\\theta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2}\\) on the circle \\(x=r\\cos t\\), \\(y=r\\sin t\\): \\(\\omega(\\dot\\gamma)=\\frac{r^2\\sin^2t+r^2\\cos^2t}{r^2}=1\\), so one turn gives \\(\\int_0^{2\\pi}1\\,dt=2\\pi\\). A circle that does not enclose the origin gives 0.",
+          "円 \\(x=r\\cos t\\)、\\(y=r\\sin t\\) 上の \\(\\omega=d\\theta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2}\\) では \\(\\omega(\\dot\\gamma)=\\frac{r^2\\sin^2t+r^2\\cos^2t}{r^2}=1\\) なので、1周で \\(\\int_0^{2\\pi}1\\,dt=2\\pi\\) です。原点を囲まない円では 0 になります。"
         ],
         "caution": [
-          "dθ satisfies dω = 0 away from the origin, but it is not the differential of any function on the punctured plane; path independence needs an exact form, or a closed form on a simply connected domain.",
-          "dθ は原点以外で dω = 0 を満たしますが、穴のあいた平面上のどの関数の微分でもありません。経路によらないためには、完全形式か、単連結な領域上の閉形式である必要があります。"
+          "\\(d\\theta\\) satisfies \\(d\\omega=0\\) away from the origin, but it is not the differential of any function on the punctured plane; path independence needs an exact form, or a closed form on a simply connected domain.",
+          "\\(d\\theta\\) は原点以外で \\(d\\omega=0\\) を満たしますが、穴のあいた平面上のどの関数の微分でもありません。経路によらないためには、完全形式か、単連結な領域上の閉形式である必要があります。"
         ],
         "question": [
           "What changes when the path winds around a hole?",
           "経路が穴のまわりを回ると何が変わりますか？"
         ],
         "answer": [
-          "A field can be locally curl-free yet have nonzero circulation around a missing point.",
-          "場は局所的にカールがなくても、除かれた点の周囲で非零の循環を持ち得ます。"
+          "A closed form can have nonzero circulation around a missing point: \\(d\\theta\\) gives \\(2\\pi\\) per turn around the origin, even though \\(d(d\\theta)=0\\) everywhere it is defined.",
+          "閉形式でも、除かれた点のまわりでは循環が 0 でないことがあります。\\(d\\theta\\) は定義されるところではどこでも \\(d(d\\theta)=0\\) ですが、原点のまわり1周ごとに \\(2\\pi\\) を与えます。"
         ],
         "params": [
           [
             "field",
-            "1-form ω",
-            "1形式 ω",
+            "1-form \\(\\omega\\)",
+            "1形式 \\(\\omega\\)",
             0,
             2,
             1,
@@ -8527,25 +8704,25 @@
           "2. ストークスの定理"
         ],
         "body": [
-          "For the one-form ω = (−y/2 + y³/3) dx + (x/2 − x³/3 + 0.4x²) dy, the floor is coloured by dω, positive in the middle and negative outside the dashed circle. Drag the loop's centre and its edge: the circulation of ω around the loop always equals the integral of dω over the disk inside it. In space, ω is the vector field F = (P, Q, 0), dω is the vertical curl ∇×F, and the loop also bounds a spherical cap; raise the cap and its flux, computed on the curved surface itself, stays equal to the circulation. The graph checks the theorem for every radius at once, and reversing the orientation flips both sides together.",
-          "1形式 ω = (−y/2 + y³/3) dx + (x/2 − x³/3 + 0.4x²) dy について、床の色は dω を表します。中央で正、破線の円の外で負です。輪の中心と縁をドラッグしてください。輪に沿った ω の循環は、いつも内側の円板上の dω の積分に等しくなります。空間では ω はベクトル場 F = (P, Q, 0)、dω は鉛直なカール ∇×F で、輪は球冠の縁にもなっています。球冠を持ち上げても、曲面そのものの上で計算した流束は循環に等しいままです。グラフはすべての半径について同時に定理を確かめます。向きを反転すると両辺がそろって符号を変えます。"
+          "Stokes' theorem in the plane, also called Green's theorem, says that the circulation of a 1-form around the boundary of a region equals the integral of its exterior derivative over the region: \\(\\oint_{\\partial S}\\omega=\\iint_Sd\\omega\\), where \\(d(P\\,dx+Q\\,dy)=(\\partial_xQ-\\partial_yP)\\,dx\\wedge dy\\). The reason is local. Around a tiny square the circulation is its area times \\(\\partial_xQ-\\partial_yP\\), and when the region is cut into tiny squares the shared inner edges are traversed twice in opposite directions and cancel, leaving only the outer boundary. Here \\(\\omega=(-\\tfrac y2+\\tfrac{y^3}3)\\,dx\\) \\(+\\,(\\tfrac x2-\\tfrac{x^3}3+0.4x^2)\\,dy\\), so \\(d\\omega=(1-x^2-y^2+0.8x)\\,dx\\wedge dy\\): the floor is warm in the middle, where \\(d\\omega>0\\), and cool outside the dashed circle. Drag the violet center and the gold edge of the loop. The graph checks the theorem for every radius about the chosen center at once: the circulation (line) and the area integral (dots) coincide. In space, \\(\\omega\\) is the vector field \\(\\mathbf F=(P,Q,0)\\) and \\(d\\omega\\) is the vertical curl. Raise the cap: its flux, computed on the curved surface with its own normal, stays equal to the circulation, because both caps share the same boundary. Reversing the orientation flips both sides together.",
+          "平面のストークスの定理（グリーンの定理とも呼ばれます）は、領域の境界をまわる1形式の循環が、その外微分の領域上の積分に等しいことを述べます。\\(\\oint_{\\partial S}\\omega=\\iint_Sd\\omega\\) で、\\(d(P\\,dx+Q\\,dy)=(\\partial_xQ-\\partial_yP)\\,dx\\wedge dy\\) です。理由は局所的です。小さな正方形のまわりの循環はその面積の \\(\\partial_xQ-\\partial_yP\\) 倍で、領域を小さな正方形に切り分けると、共有された内側の辺は逆向きに2回たどられて打ち消し合い、外側の境界だけが残ります。ここでは \\(\\omega=(-\\tfrac y2+\\tfrac{y^3}3)\\,dx\\) \\(+\\,(\\tfrac x2-\\tfrac{x^3}3+0.4x^2)\\,dy\\) なので \\(d\\omega=(1-x^2-y^2+0.8x)\\,dx\\wedge dy\\) です。床は \\(d\\omega>0\\) の中央で暖色、破線の円の外で寒色です。輪の紫の中心と金色の縁をドラッグしてください。グラフは、選んだ中心のまわりのあらゆる半径について定理を一度に確かめます。循環（線）と面積分（点）が一致します。空間では \\(\\omega\\) はベクトル場 \\(\\mathbf F=(P,Q,0)\\)、\\(d\\omega\\) は鉛直方向の回転です。球冠を持ち上げてください。曲がった曲面上で自分の法線を使って計算した流束は、2つの曲面が同じ境界をもつので、循環と等しいままです。向きを反転すると両辺が同時に符号を変えます。"
         ],
-        "formula": "\\oint_{\\partial S}\\omega=\\iint_S d\\omega,\\qquad d(P\\,dx+Q\\,dy)=\\Big(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\Big)dx\\wedge dy,\\qquad \\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_{S'}(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S",
+        "formula": "\\oint_{\\partial S}\\omega=\\iint_S d\\omega,\\qquad d(P\\,dx+Q\\,dy)=(\\partial_xQ-\\partial_yP)\\,dx\\wedge dy",
         "example": [
-          "Changing orientation reverses both integrals together.",
-          "向きを反転すると二つの積分が同時に符号反転します。"
+          "For the unit disk centered at the origin, \\(\\iint(1-x^2-y^2+0.8x)\\,dA\\) \\(=\\pi-\\tfrac\\pi2+0=\\tfrac\\pi2\\approx1.571\\), since \\(\\iint r^2\\,dA=\\tfrac\\pi2\\) and the \\(x\\) term integrates to 0 by symmetry. The circulation of \\(\\omega\\) around the unit circle gives the same \\(\\tfrac\\pi2\\).",
+          "原点を中心とする単位円板では \\(\\iint r^2\\,dA=\\tfrac\\pi2\\)、\\(x\\) の項は対称性から 0 なので、\\(\\iint(1-x^2-y^2+0.8x)\\,dA\\) \\(=\\pi-\\tfrac\\pi2+0=\\tfrac\\pi2\\approx1.571\\) です。単位円のまわりの \\(\\omega\\) の循環も同じ \\(\\tfrac\\pi2\\) を与えます。"
         ],
         "caution": [
-          "Equality assumes a smooth form and an oriented surface with compatible boundary.",
-          "等式には滑らかな形式と、境界と整合する向き付き曲面が必要です。"
+          "Equality assumes a smooth form on the whole region and an oriented surface whose boundary carries the induced orientation: counterclockwise when the normal points up.",
+          "等式には、領域全体で滑らかな形式と、誘導された向きを境界にもつ向き付き曲面が必要です。法線が上向きなら境界は反時計回りです。"
         ],
         "question": [
-          "Why do both sides change sign?",
-          "両辺の符号が変わるのはなぜですか？"
+          "Why do both sides change sign together?",
+          "両辺の符号が同時に変わるのはなぜですか？"
         ],
         "answer": [
-          "Reversing orientation reverses the induced boundary orientation.",
-          "向きを反転すると誘導された境界の向きも反転するためです。"
+          "Reversing the orientation of the surface reverses the induced orientation of its boundary, so the line integral and the surface integral both flip.",
+          "曲面の向きを反転すると、境界に誘導される向きも反転するので、線積分と面積分の両方の符号が変わるためです。"
         ],
         "params": [
           [
@@ -8571,7 +8748,7 @@
                 "時計回り"
               ],
               [
-                "Anticlockwise",
+                "Counterclockwise",
                 "反時計回り"
               ]
             ]
@@ -8596,13 +8773,13 @@
           "3. 引き戻しと面積"
         ],
         "body": [
-          "The map φ(u, v) = (su + kv, v + cu²) bends the (u, v) square into the plane. Drag the small cell: its image has signed area close to det Dφ times the cell's area, and the dashed parallelogram, Dφ applied to the cell, is the linear approximation. With enough bend and shear, det Dφ changes sign along a fold line, where the image folds over and orientation reverses.",
-          "写像 φ(u, v) = (su + kv, v + cu²) は (u, v) 正方形を平面へ曲げて写します。小さなセルをドラッグしてください。像の符号付き面積はセルの面積の det Dφ 倍に近く、破線の平行四辺形（セルに Dφ を施したもの）がその線形近似です。曲げとせん断が十分大きいと det Dφ は折り目の線で符号を変え、そこで像が折り返されて向きが反転します。"
+          "A smooth map \\(\\phi\\) from a \\((u,v)\\) square into the \\((x,y)\\) plane pulls forms back: \\(\\phi^*(f\\,dx\\wedge dy)\\) \\(=f(\\phi(u,v))\\det D\\phi\\,du\\wedge dv\\). This is the change-of-variables formula written in the language of forms, and it explains the Jacobian determinant: a tiny cell with sides \\(du\\) and \\(dv\\) is carried to an approximate parallelogram spanned by the columns of \\(D\\phi\\), whose signed area is \\(\\det D\\phi\\,du\\,dv\\). The map here is \\(\\phi(u,v)=(su+kv,\\ v+cu^2)\\), with a stretch \\(s\\), a shear \\(k\\) and a bend \\(c\\), chosen so that \\(\\det D\\phi=s-2cku\\) depends on \\(u\\) alone. On the left the square is colored by the determinant, warm where the map keeps orientation and cool where it reverses it. Drag the small gold cell: its image on the right, computed exactly, nearly fills the dashed parallelogram \\(D\\phi\\) applied to the cell, and the readout compares the signed area ratio with \\(\\det D\\phi\\). Increase the bend and the shear until a fold line, where \\(\\det D\\phi=0\\), enters the square. Beyond it the image folds back over itself and orientation reverses, so the integral of the pullback counts the overlapping sheets with opposite signs.",
+          "\\((u,v)\\) 正方形から \\((x,y)\\) 平面への滑らかな写像 \\(\\phi\\) は形式を引き戻します。\\(\\phi^*(f\\,dx\\wedge dy)\\) \\(=f(\\phi(u,v))\\det D\\phi\\,du\\wedge dv\\) です。これは変数変換の公式を形式の言葉で書いたもので、ヤコビ行列式の意味を説明します。辺が \\(du\\) と \\(dv\\) の小さなセルは、\\(D\\phi\\) の列が張るほぼ平行四辺形に運ばれ、その符号付き面積は \\(\\det D\\phi\\,du\\,dv\\) です。ここでの写像は \\(\\phi(u,v)=(su+kv,\\ v+cu^2)\\) で、伸び \\(s\\)、せん断 \\(k\\)、曲げ \\(c\\) をもち、\\(\\det D\\phi=s-2cku\\) が \\(u\\) だけによるように選んであります。左では正方形を行列式で色分けし、写像が向きを保つところを暖色、反転するところを寒色で示します。金色の小さなセルをドラッグしてください。右の厳密に計算した像は、セルに \\(D\\phi\\) を施した破線の平行四辺形をほぼ埋め、読み取り欄で符号付き面積比と \\(\\det D\\phi\\) を比べます。曲げとせん断を大きくすると、\\(\\det D\\phi=0\\) となる折り目が正方形に入ってきます。その先では像が折り返して重なり、向きが反転するので、引き戻しの積分は重なった部分を逆の符号で数えます。"
         ],
         "formula": "\\phi^*(f\\,dx\\wedge dy)=f(\\phi(u,v))\\,\\det D\\phi\\;du\\wedge dv,\\qquad \\det D\\phi=s-2cku",
         "example": [
-          "A positive determinant preserves orientation; a negative one reverses it.",
-          "行列式が正なら向きを保ち、負なら反転します。"
+          "With \\(s=1.2\\), \\(k=0.3\\), \\(c=0.4\\): \\(D\\phi=\\begin{pmatrix}1.2&0.3\\\\0.8u&1\\end{pmatrix}\\), so \\(\\det D\\phi=1.2-0.24u\\). At \\(u=0.5\\) a cell of area \\(0.09\\) maps to area about \\(1.08\\times0.09\\approx0.097\\), and the fold line \\(u=5\\) lies far outside the square.",
+          "\\(s=1.2\\)、\\(k=0.3\\)、\\(c=0.4\\) では \\(D\\phi=\\begin{pmatrix}1.2&0.3\\\\0.8u&1\\end{pmatrix}\\) なので \\(\\det D\\phi=1.2-0.24u\\) です。\\(u=0.5\\) では面積 \\(0.09\\) のセルが面積約 \\(1.08\\times0.09\\approx0.097\\) に写り、折り目 \\(u=5\\) は正方形のはるか外にあります。"
         ],
         "caution": [
           "The map is chosen for its simple Jacobian. Where it folds, the integral of the pullback counts overlapping parts of the image with opposite signs.",
@@ -8613,14 +8790,14 @@
           "行列式は何を表しますか？"
         ],
         "answer": [
-          "The signed local area scale of the map.",
-          "写像の符号付き局所面積倍率です。"
+          "The signed local area scale of the map: its size is the area factor, and its sign says whether orientation is kept or reversed.",
+          "写像の符号付き局所面積倍率です。大きさが面積の倍率、符号が向きを保つか反転するかを表します。"
         ],
         "params": [
           [
             "scale",
-            "Horizontal scale s",
-            "横方向の倍率 s",
+            "Horizontal scale \\(s\\)",
+            "横方向の倍率 \\(s\\)",
             0.5,
             2,
             0.05,
@@ -8628,8 +8805,8 @@
           ],
           [
             "shear",
-            "Shear k",
-            "せん断 k",
+            "Shear \\(k\\)",
+            "せん断 \\(k\\)",
             -1,
             1,
             0.05,
@@ -8637,12 +8814,231 @@
           ],
           [
             "bend",
-            "Bend c",
-            "曲げ c",
+            "Bend \\(c\\)",
+            "曲げ \\(c\\)",
             0,
             1,
             0.05,
             0.4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Differential Forms",
+        "url": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/"
+      },
+      {
+        "id": "df-exterior-d",
+        "title": [
+          "4. The exterior derivative and d² = 0",
+          "4. 外微分と d² = 0"
+        ],
+        "body": [
+          "The exterior derivative of a function is its differential \\(df=\\partial_xf\\,dx+\\partial_yf\\,dy\\), and the exterior derivative of a 1-form is \\(d(P\\,dx+Q\\,dy)=(\\partial_xQ-\\partial_yP)\\,dx\\wedge dy\\). Applying \\(d\\) twice always gives zero: \\(d(df)=(\\partial_x\\partial_yf-\\partial_y\\partial_xf)\\,dx\\wedge dy=0\\), because mixed partial derivatives of a smooth function are equal. In space the same identity reads \\(\\nabla\\times\\nabla f=0\\) and \\(\\nabla\\cdot(\\nabla\\times\\mathbf A)=0\\). Stokes' theorem turns \\(d^2=0\\) into a statement about boundaries: the boundary of a region has no boundary, \\(\\partial\\partial=0\\). Watch it happen on a square \\(Q\\) with corners \\(A,B,C,D\\). The color is a potential \\(f\\), and the arrows are \\(\\omega=df+\\tfrac k2(x\\,dy-y\\,dx)\\). With \\(k=0\\) the form is exact, and the integral along each edge is just \\(f(\\text{end})-f(\\text{start})\\): the bars on the right show four edge integrals whose sum telescopes, each corner value added once and subtracted once, so the circulation \\(\\oint_{\\partial Q}df\\) is zero for every square. Drag the square anywhere and resize it from its corner: the sum stays zero. Now raise \\(k\\). The added part has \\(d\\omega=k\\,dx\\wedge dy\\), the corners no longer cancel, and the circulation becomes \\(k\\) times the area \\(h^2\\), wherever the square sits.",
+          "関数の外微分はその微分 \\(df=\\partial_xf\\,dx+\\partial_yf\\,dy\\) で、1形式の外微分は \\(d(P\\,dx+Q\\,dy)=(\\partial_xQ-\\partial_yP)\\,dx\\wedge dy\\) です。\\(d\\) を2回施すと常に 0 になります。滑らかな関数の混合偏導関数は等しいので \\(d(df)=(\\partial_x\\partial_yf-\\partial_y\\partial_xf)\\,dx\\wedge dy=0\\) です。空間では同じ恒等式が \\(\\nabla\\times\\nabla f=0\\) と \\(\\nabla\\cdot(\\nabla\\times\\mathbf A)=0\\) になります。ストークスの定理は \\(d^2=0\\) を境界についての主張に変えます。領域の境界には境界がない、つまり \\(\\partial\\partial=0\\) です。頂点 \\(A,B,C,D\\) をもつ正方形 \\(Q\\) で確かめましょう。色はポテンシャル \\(f\\)、矢印は \\(\\omega=df+\\tfrac k2(x\\,dy-y\\,dx)\\) です。\\(k=0\\) では形式は完全で、各辺に沿った積分は単に \\(f(\\text{終点})-f(\\text{始点})\\) です。右の棒は4つの辺の積分を示し、その和は各角の値が1回足されて1回引かれるので打ち消し合い、循環 \\(\\oint_{\\partial Q}df\\) はどの正方形でも 0 です。正方形をどこへドラッグしても、角から大きさを変えても、和は 0 のままです。次に \\(k\\) を大きくしてください。加えた部分は \\(d\\omega=k\\,dx\\wedge dy\\) をもつので角の値は打ち消し合わなくなり、循環は正方形の位置によらず面積 \\(h^2\\) の \\(k\\) 倍になります。"
+        ],
+        "formula": "d(df)=\\big(\\partial_x\\partial_yf-\\partial_y\\partial_xf\\big)\\,dx\\wedge dy=0,\\qquad \\oint_{\\partial Q}\\omega=\\iint_Qd\\omega",
+        "example": [
+          "For \\(f=x^2y-\\tfrac{y^3}3\\): \\(df=2xy\\,dx+(x^2-y^2)\\,dy\\), and \\(\\partial_x(x^2-y^2)-\\partial_y(2xy)=2x-2x=0\\). On the unit square \\([0,1]^2\\) the edges give \\(f(1,0)-f(0,0)=0\\), \\(f(1,1)-f(1,0)=\\tfrac23\\), \\(f(0,1)-f(1,1)=-1\\), \\(f(0,0)-f(0,1)=\\tfrac13\\), summing to 0.",
+          "\\(f=x^2y-\\tfrac{y^3}3\\) では \\(df=2xy\\,dx+(x^2-y^2)\\,dy\\) で、\\(\\partial_x(x^2-y^2)-\\partial_y(2xy)=2x-2x=0\\) です。単位正方形 \\([0,1]^2\\) では各辺が \\(f(1,0)-f(0,0)=0\\)、\\(f(1,1)-f(1,0)=\\tfrac23\\)、\\(f(0,1)-f(1,1)=-1\\)、\\(f(0,0)-f(0,1)=\\tfrac13\\) を与え、和は 0 です。"
+        ],
+        "caution": [
+          "Equality of mixed partials needs \\(f\\) to be twice continuously differentiable; the edge integrals are computed numerically and agree with the telescoping values to many digits.",
+          "混合偏導関数が等しいためには \\(f\\) が2回連続微分可能である必要があります。辺の積分は数値的に計算しており、打ち消し合いの値と多くの桁まで一致します。"
+        ],
+        "question": [
+          "Why is the circulation of an exact form zero around every closed loop?",
+          "完全形式の循環がどの閉じた輪でも 0 になるのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(\\oint df=f(\\text{end})-f(\\text{start})\\) and a closed loop ends where it starts; equivalently \\(\\iint d(df)=0\\) since \\(d^2=0\\).",
+          "\\(\\oint df=f(\\text{終点})-f(\\text{始点})\\) で、閉じた輪は出発点で終わるからです。同じことですが、\\(d^2=0\\) なので \\(\\iint d(df)=0\\) です。"
+        ],
+        "params": [
+          [
+            "pot",
+            "Potential f",
+            "ポテンシャル f",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "polynomial",
+                "多項式"
+              ],
+              [
+                "trigonometric",
+                "三角関数"
+              ],
+              [
+                "exponential",
+                "指数関数"
+              ]
+            ]
+          ],
+          [
+            "mix",
+            "Non-exact part \\(k\\)",
+            "完全でない部分 \\(k\\)",
+            -2,
+            2,
+            0.1,
+            0
+          ],
+          [
+            "size",
+            "Side \\(h\\)",
+            "辺の長さ \\(h\\)",
+            0.2,
+            1.6,
+            0.05,
+            1
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Differential Forms",
+        "url": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/"
+      },
+      {
+        "id": "df-winding",
+        "title": [
+          "5. Closed but not exact: the winding form on the punctured plane",
+          "5. 閉形式だが完全でない：穴のあいた平面の回転形式"
+        ],
+        "body": [
+          "On the plane with the origin removed, the angle form \\(d\\theta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2}\\) is closed, \\(d(d\\theta)=0\\), yet it is not exact: there is no function \\(\\theta\\) on the whole punctured plane whose differential it is, because the polar angle cannot be defined continuously all the way round. Locally it is exact. Cut the plane along a ray from the origin at angle \\(\\alpha\\); on what remains, the branch of \\(\\theta\\) with values in \\([\\alpha,\\alpha+2\\pi)\\) is a genuine smooth function, shown by the color, and \\(d\\theta\\) is its differential. So along any piece of path that does not cross the cut, \\(\\int d\\theta\\) is the change of the branch. The loop is a smooth closed curve through six points you can drag; the presets wind once, twice, not at all, and once clockwise in a figure eight. On the right the violet dashed curve is the running integral and the teal curve is the branch value: they agree until the loop crosses the cut, where the branch jumps by \\(2\\pi\\) and the integral carries on. Hence \\(\\oint d\\theta=2\\pi w\\), where \\(w\\) is the winding number, the signed count of crossings of any cut. Turn the cut: the crossings move but their signed count does not. Adding an exact form \\(\\lambda\\,d(xy)\\) changes nothing, since every closed form here is \\(c\\,d\\theta+df\\) and only \\(c=\\frac1{2\\pi}\\oint\\omega\\) is seen by loops.",
+          "原点を除いた平面では、角度形式 \\(d\\theta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2}\\) は閉形式 \\(d(d\\theta)=0\\) ですが、完全形式ではありません。極角を一周ぐるりと連続に定義することはできないので、穴のあいた平面全体で \\(d\\theta\\) を微分にもつ関数 \\(\\theta\\) は存在しません。局所的には完全です。原点から角度 \\(\\alpha\\) の半直線に沿って平面を切ると、残りの部分では値が \\([\\alpha,\\alpha+2\\pi)\\) にある \\(\\theta\\) の枝は本物の滑らかな関数になり（色で表示）、\\(d\\theta\\) はその微分です。したがって切れ目を横切らない経路の部分では、\\(\\int d\\theta\\) は枝の変化量です。輪は、ドラッグできる6つの点を通る滑らかな閉曲線です。プリセットは1回まわる輪、2回まわる輪、まわらない輪、そして時計回りに1回まわる8の字です。右図の紫の破線は積み上がる積分、青緑の曲線は枝の値です。輪が切れ目を横切るまでは一致し、横切ると枝は \\(2\\pi\\) 跳びますが、積分はそのまま続きます。こうして \\(\\oint d\\theta=2\\pi w\\) となります。\\(w\\) は回転数で、どの切れ目についても横切る符号付き回数です。切れ目を回してみてください。横切る点は動きますが、符号付きの回数は変わりません。完全形式 \\(\\lambda\\,d(xy)\\) を加えても何も変わりません。ここでの閉形式はすべて \\(c\\,d\\theta+df\\) の形で、輪に見えるのは \\(c=\\frac1{2\\pi}\\oint\\omega\\) だけだからです。"
+        ],
+        "formula": "d\\theta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2},\\qquad \\oint_\\gamma d\\theta=2\\pi\\,w(\\gamma),\\qquad H^1_{\\mathrm{dR}}(\\mathbb R^2\\setminus0)\\cong\\mathbb R",
+        "example": [
+          "A loop that starts at \\(\\theta=0\\), goes once counterclockwise around the origin and returns has a continuous angle running from \\(0\\) to \\(2\\pi\\), so \\(\\oint d\\theta=2\\pi\\) and \\(w=1\\). With the cut along the negative \\(x\\)-axis the branch jumps from \\(\\pi\\) to \\(-\\pi\\) once on the way, exactly where the integral and the branch part company.",
+          "\\(\\theta=0\\) から出発し、原点のまわりを反時計回りに1回まわって戻る輪では、連続な角度が \\(0\\) から \\(2\\pi\\) まで進むので \\(\\oint d\\theta=2\\pi\\)、\\(w=1\\) です。切れ目を負の \\(x\\) 軸にとると、途中で枝が \\(\\pi\\) から \\(-\\pi\\) へ1回跳び、そこで積分と枝の値が分かれます。"
+        ],
+        "caution": [
+          "The winding number is only defined for loops that avoid the origin; drag a point so that the curve passes through it and the integral is undefined. The numerical integral adds the small angle steps between closely spaced points on the curve, so it is exact up to rounding.",
+          "回転数は原点を避ける輪についてだけ定義されます。曲線が原点を通るように点をドラッグすると、積分は定義されません。数値積分は曲線上の密な点の間の小さな角度の増分を足し合わせるので、丸め誤差を除いて正確です。"
+        ],
+        "question": [
+          "Why is \\(d\\theta\\) closed but not exact?",
+          "\\(d\\theta\\) が閉形式なのに完全形式でないのはなぜですか？"
+        ],
+        "answer": [
+          "Locally it is \\(d\\) of an angle function, so \\(d(d\\theta)=0\\); but a loop around the origin gives \\(2\\pi\\ne0\\), which no exact form can give.",
+          "局所的には角度関数の \\(d\\) なので \\(d(d\\theta)=0\\) ですが、原点のまわりの輪は \\(2\\pi\\ne0\\) を与え、完全形式ではそれは起こり得ないからです。"
+        ],
+        "params": [
+          [
+            "loop",
+            "Loop",
+            "輪",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "once around",
+                "1回まわる"
+              ],
+              [
+                "twice around",
+                "2回まわる"
+              ],
+              [
+                "misses the origin",
+                "原点を囲まない"
+              ],
+              [
+                "figure eight",
+                "8の字"
+              ]
+            ]
+          ],
+          [
+            "cut",
+            "Cut direction \\(\\alpha\\) (°)",
+            "切れ目の向き \\(\\alpha\\)（°）",
+            0,
+            355,
+            5,
+            230
+          ],
+          [
+            "lam",
+            "Exact part \\(\\lambda\\)",
+            "完全形式の部分 \\(\\lambda\\)",
+            0,
+            2,
+            0.1,
+            0
+          ]
+        ],
+        "source": "MIT OpenCourseWare · Differential Forms",
+        "url": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/"
+      },
+      {
+        "id": "df-stokes-3d",
+        "title": [
+          "6. The general Stokes theorem in space: one boundary, many surfaces",
+          "6. 空間での一般のストークスの定理：1つの境界と多くの曲面"
+        ],
+        "body": [
+          "The general Stokes theorem \\(\\int_{\\partial M}\\omega=\\int_Md\\omega\\) holds in every dimension. In space a vector field \\(\\mathbf F\\) is the same thing as a 2-form \\(\\beta=F_1\\,dy\\wedge dz+F_2\\,dz\\wedge dx+F_3\\,dx\\wedge dy\\), whose integral over a surface is the flux \\(\\iint\\mathbf F\\cdot\\mathbf n\\,dS\\), and \\(d\\beta=(\\nabla\\cdot\\mathbf F)\\,dx\\wedge dy\\wedge dz\\). The loop \\(C\\) of radius \\(R\\) on the floor bounds the flat disk \\(S_0\\) and every cap \\(S_h\\) of the family \\(z=h(1-\\rho^2/R^2)\\); the cap is colored by the flux density \\(\\mathbf F\\cdot\\mathbf n\\), and the arrows show the field. Drag the gold top of the cap up or down, or the violet point to change the loop. With the first field, \\(\\mathbf F=\\nabla\\times\\mathbf A\\) for \\(\\mathbf A=\\tfrac{1+z}2(-y,x,0)\\), the 2-form is exact, \\(\\beta=d\\eta\\), so Stokes for the surface says its flux through any cap is the circulation \\(\\oint_C\\eta\\): the flux stays at \\(\\pi R^2\\) however far the cap is pushed, even below the floor, because the field squeezes in from the sides as it rises. With the second field, \\(\\nabla\\cdot\\mathbf F=2\\) and \\(\\beta\\) is not closed. The cap and the disk together bound the region \\(V\\) between them, and Stokes for that solid region says the two fluxes differ by \\(\\iiint_Vd\\beta=2\\,\\mathrm{vol}(V)\\): the dashed line on the right rises with the height, and its gap from the flat line is exactly that volume term. The readout computes every number independently, on the curved surface itself.",
+          "一般のストークスの定理 \\(\\int_{\\partial M}\\omega=\\int_Md\\omega\\) はどの次元でも成り立ちます。空間では、ベクトル場 \\(\\mathbf F\\) は2形式 \\(\\beta=F_1\\,dy\\wedge dz+F_2\\,dz\\wedge dx+F_3\\,dx\\wedge dy\\) と同じもので、その曲面上の積分は流束 \\(\\iint\\mathbf F\\cdot\\mathbf n\\,dS\\)、\\(d\\beta=(\\nabla\\cdot\\mathbf F)\\,dx\\wedge dy\\wedge dz\\) です。床の半径 \\(R\\) の輪 \\(C\\) は、平らな円板 \\(S_0\\) と、曲面族 \\(z=h(1-\\rho^2/R^2)\\) のすべての曲面 \\(S_h\\) の境界です。曲面は流束密度 \\(\\mathbf F\\cdot\\mathbf n\\) で色分けし、矢印で場を示しています。曲面の金色の頂点を上下にドラッグするか、紫の点で輪を変えてください。1つめの場は \\(\\mathbf A=\\tfrac{1+z}2(-y,x,0)\\) に対する \\(\\mathbf F=\\nabla\\times\\mathbf A\\) で、2形式は完全形式 \\(\\beta=d\\eta\\) です。曲面についてのストークスの定理から、どの曲面を通る流束も循環 \\(\\oint_C\\eta\\) に等しく、曲面をどこまで押しても、床の下へ押しても、流束は \\(\\pi R^2\\) のままです。場は上がるにつれて横から絞り込まれるからです。2つめの場は \\(\\nabla\\cdot\\mathbf F=2\\) で、\\(\\beta\\) は閉形式ではありません。曲面と円板はその間の領域 \\(V\\) の境界になり、この立体領域についてのストークスの定理から、2つの流束の差は \\(\\iiint_Vd\\beta=2\\,\\mathrm{vol}(V)\\) です。右図の破線は高さとともに上がり、水平な線との差がちょうどこの体積項です。読み取り欄はすべての数を、曲がった曲面そのものの上で独立に計算しています。"
+        ],
+        "formula": "\\int_{\\partial M}\\omega=\\int_M d\\omega:\\qquad \\iint_{S_h}d\\eta=\\oint_C\\eta,\\qquad \\iint_{S_h}\\beta-\\iint_{S_0}\\beta=\\iiint_V d\\beta",
+        "example": [
+          "For \\(R=1\\) and \\(h=0.6\\): the first field gives flux \\(\\pi\\approx3.142\\) through \\(S_h\\), the same as \\(\\oint_C\\mathbf A\\cdot d\\mathbf r=\\tfrac12\\oint(x\\,dy-y\\,dx)=\\pi\\). The region under the cap has volume \\(\\pi R^2h/2=0.3\\pi\\), so the second field gives \\(\\pi+2\\cdot0.3\\pi=1.6\\pi\\approx5.027\\).",
+          "\\(R=1\\)、\\(h=0.6\\) では、1つめの場の \\(S_h\\) を通る流束は \\(\\pi\\approx3.142\\) で、\\(\\oint_C\\mathbf A\\cdot d\\mathbf r=\\tfrac12\\oint(x\\,dy-y\\,dx)=\\pi\\) と同じです。曲面の下の領域の体積は \\(\\pi R^2h/2=0.3\\pi\\) なので、2つめの場では \\(\\pi+2\\cdot0.3\\pi=1.6\\pi\\approx5.027\\) です。"
+        ],
+        "caution": [
+          "Orientations must match: the normal of each cap points upward and the loop runs counterclockwise seen from above. When the cap dips below the floor the region \\(V\\) lies under the disk, and its volume counts as negative.",
+          "向きはそろえる必要があります。各曲面の法線は上向きで、輪は上から見て反時計回りです。曲面が床の下へへこむと領域 \\(V\\) は円板の下にあり、その体積は負として数えます。"
+        ],
+        "question": [
+          "Why does the flux of a curl not depend on the surface?",
+          "回転の流束が曲面によらないのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(\\nabla\\cdot(\\nabla\\times\\mathbf A)=0\\), that is \\(d(d\\eta)=0\\): two surfaces with the same boundary enclose a region on which the integrand of the difference vanishes.",
+          "\\(\\nabla\\cdot(\\nabla\\times\\mathbf A)=0\\)、つまり \\(d(d\\eta)=0\\) だからです。同じ境界をもつ2つの曲面は領域を囲み、その上で差の被積分関数が 0 になります。"
+        ],
+        "params": [
+          [
+            "field3",
+            "Field",
+            "場",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "curl A (divergence 0)",
+                "回転 A（発散 0）"
+              ],
+              [
+                "divergence 2",
+                "発散 2"
+              ]
+            ]
+          ],
+          [
+            "R",
+            "Loop radius \\(R\\)",
+            "輪の半径 \\(R\\)",
+            0.5,
+            1.5,
+            0.05,
+            1
+          ],
+          [
+            "h",
+            "Cap height \\(h\\)",
+            "曲面の高さ \\(h\\)",
+            -1,
+            1.5,
+            0.05,
+            0.6
           ]
         ],
         "source": "MIT OpenCourseWare · Differential Forms",
@@ -9771,8 +10167,8 @@
       "確率過程：ブラウン運動とノイズ"
     ],
     "description": [
-      "Random walks rescaled into Brownian motion, quadratic variation, and densities that obey Fokker–Planck.",
-      "ランダムウォークからブラウン運動へのスケーリング・二次変分・フォッカー・プランク方程式に従う密度を扱います。"
+      "A stochastic process is a random function of time, and Brownian motion is the central example: a continuous path \\(B_t\\) that starts at 0, has independent increments, and moves by a normal amount of variance \\(t-s\\) between times \\(s\\) and \\(t\\). It arises as the universal scaling limit of random walks (Donsker's theorem), it is self-similar, \\(B_{ct}\\) has the law of \\(\\sqrt c\\,B_t\\), and its paths are continuous but nowhere differentiable, with infinite length and quadratic variation exactly \\(t\\). That last fact, \\((dB)^2=dt\\), is why stochastic calculus has an extra term. Symmetry gives strong results almost for free: reflecting a path after it first reaches a level \\(a\\) shows that the running maximum is as likely to pass \\(a\\) as twice the chance of ending above it, the reflection principle. Adding a restoring drift gives the Ornstein–Uhlenbeck process \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\), the basic model of noise that does not wander off: a bead in a trap, a velocity under friction, an interest rate. Its distribution evolves by the Fokker–Planck equation, and its correlations decay exponentially, so sampled at equal steps it is a first-order autoregression. Brownian motion can also be built rather than simulated: Lévy's construction refines a straight line by random midpoint kicks and converges to a continuous path, and conditioning on the endpoint gives the Brownian bridge. The experiments rescale random walks, add up quadratic variation, watch a density obey Fokker–Planck, reflect paths at a level, measure Ornstein–Uhlenbeck correlations, and build a Brownian bridge level by level.",
+      "確率過程は時間のランダムな関数で、その中心的な例がブラウン運動です。0 から出発する連続な経路 \\(B_t\\) で、増分は独立であり、時刻 \\(s\\) から \\(t\\) までに分散 \\(t-s\\) の正規分布に従う量だけ動きます。ランダムウォークの普遍的なスケーリング極限として現れ（ドンスカーの定理）、自己相似で \\(B_{ct}\\) は \\(\\sqrt c\\,B_t\\) と同じ分布をもち、経路は連続ですがどこでも微分不可能で、長さは無限、二次変分はちょうど \\(t\\) です。最後の事実 \\((dB)^2=dt\\) こそ、確率解析に追加の項がある理由です。対称性からは強い結果がほとんどただで得られます。水準 \\(a\\) に初めて達した後の経路を反転すると、最大値が \\(a\\) を越える確率は、\\(a\\) より上で終わる確率の2倍であることがわかります。これが鏡像原理です。引き戻すドリフトを加えると、オルンシュタイン・ウーレンベック過程 \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\) が得られます。遠くへさまよわないノイズの基本模型で、トラップの中のビーズ、摩擦を受ける速度、金利などを表します。その分布はフォッカー・プランク方程式に従って変化し、相関は指数関数的に減衰するので、等間隔で標本化すると1次の自己回帰になります。ブラウン運動はシミュレーションするだけでなく組み立てることもできます。レヴィの構成は直線をランダムな中点の移動で細かくしていき、連続な経路に収束します。終点を条件づけるとブラウン・ブリッジが得られます。ここでの実験では、ランダムウォークのスケールを変え、二次変分を足し合わせ、密度がフォッカー・プランク方程式に従う様子を見て、経路を水準で反転し、オルンシュタイン・ウーレンベック過程の相関を測り、ブラウン・ブリッジを段階ごとに組み立てます。"
     ],
     "group": "applications",
     "prerequisite": [
@@ -9789,31 +10185,31 @@
           "1. ランダムウォークからブラウン運動へ"
         ],
         "body": [
-          "Take n coin-flip steps, shrink time by n and space by √n. As n grows, the paths stop looking like staircases and start looking like one universal random curve. Zoom in: a quarter of the time and half of the space looks statistically the same as the whole.",
-          "コイン投げの歩みを n 回とり、時間を n 分の 1、空間を √n 分の 1 に縮めます。n を増やすと経路は階段に見えなくなり、一つの普遍的なランダム曲線に見え始めます。拡大してください。時間を 4 分の 1、空間を 2 分の 1 にした部分は、統計的に全体と同じに見えます。"
+          "Take \\(n\\) steps of \\(\\pm1\\) chosen by fair coin flips, shrink time by \\(n\\) and space by \\(\\sqrt n\\), so the rescaled walk \\(W_n(t)\\) reaches time 1 after all \\(n\\) steps. Why \\(\\sqrt n\\)? The variance of \\(n\\) independent \\(\\pm1\\) steps is \\(n\\), so dividing by \\(\\sqrt n\\) is the only choice that keeps the endpoint variance at 1: a smaller divisor lets the walk blow up, a larger one flattens it to zero. As \\(n\\) grows, the paths stop looking like staircases and start looking like one universal random curve. Donsker's theorem makes this precise: the whole rescaled path converges in distribution to Brownian motion, whatever the step distribution, provided it has mean 0 and variance 1. Raise the number of steps with the slider and watch the forty walks on the left smooth out, while the histogram of \\(W_n(1)\\) from 2000 walks on the right settles onto the standard normal density. Then zoom in: a quarter of the time and half of the space looks statistically the same as the whole, because Brownian motion is self-similar, \\(B_{ct}\\overset d=\\sqrt c\\,B_t\\). The shaded bands are \\(\\pm\\sqrt t\\) and \\(\\pm2\\sqrt t\\), which contain about 68% and 95% of the paths at each time. Zoom far with few steps and the staircase reappears: the limit needs \\(n\\) to grow faster than the zoom.",
+          "公平なコイン投げで \\(\\pm1\\) の歩みを \\(n\\) 回とり、時間を \\(n\\) 分の 1、空間を \\(\\sqrt n\\) 分の 1 に縮めます。縮尺を変えた歩み \\(W_n(t)\\) は \\(n\\) 歩すべてで時刻 1 に達します。なぜ \\(\\sqrt n\\) なのでしょうか。独立な \\(\\pm1\\) の歩み \\(n\\) 回の分散は \\(n\\) なので、終点の分散を 1 に保つには \\(\\sqrt n\\) で割るしかありません。それより小さく割ると歩みは発散し、大きく割ると 0 につぶれます。\\(n\\) を増やすと経路は階段に見えなくなり、一つの普遍的なランダム曲線に見え始めます。ドンスカーの定理はこれを正確にします。平均 0、分散 1 であれば歩みの分布によらず、縮尺を変えた経路全体がブラウン運動に分布収束します。スライダーで歩数を増やし、左の40本の歩みが滑らかになり、右の2000本の \\(W_n(1)\\) のヒストグラムが標準正規密度に落ち着く様子を見てください。次に拡大してください。時間を 4 分の 1、空間を 2 分の 1 にした部分は統計的に全体と同じに見えます。ブラウン運動は自己相似 \\(B_{ct}\\overset d=\\sqrt c\\,B_t\\) だからです。影の帯は \\(\\pm\\sqrt t\\) と \\(\\pm2\\sqrt t\\) で、各時刻で経路のおよそ 68% と 95% を含みます。少ない歩数で大きく拡大すると階段が再び見えます。極限には、拡大より速く \\(n\\) を大きくする必要があります。"
         ],
         "formula": "W_n(t)=\\frac{1}{\\sqrt n}\\sum_{i\\le nt}\\xi_i\\ \\xrightarrow{\\ d\\ }\\ B(t),\\qquad B(ct)\\overset{d}{=}\\sqrt c\\,B(t)",
         "example": [
-          "At \\(t=1\\), the endpoint histogram approaches the standard normal density; the shaded bands are \\(\\pm\\sqrt t\\) and \\(\\pm2\\sqrt t\\).",
-          "\\(t=1\\) での終点のヒストグラムは標準正規密度に近づきます。影の帯は \\(\\pm\\sqrt t\\) と \\(\\pm2\\sqrt t\\) です。"
+          "With \\(n=256\\) steps, \\(W_n(1)=(H-T)/16\\), where \\(H\\) and \\(T\\) count heads and tails. Its variance is \\(256/16^2=1\\), and \\(P(|W_n(1)|\\le1)\\) is close to the normal value \\(0.683\\). At \\(t=\\tfrac14\\) the spread is \\(\\sqrt{1/4}=\\tfrac12\\), half that at \\(t=1\\).",
+          "\\(n=256\\) 歩では \\(W_n(1)=(H-T)/16\\) です（\\(H\\)、\\(T\\) は表と裏の回数）。分散は \\(256/16^2=1\\) で、\\(P(|W_n(1)|\\le1)\\) は正規分布の値 \\(0.683\\) に近くなります。\\(t=\\tfrac14\\) での広がりは \\(\\sqrt{1/4}=\\tfrac12\\) で、\\(t=1\\) での半分です。"
         ],
         "caution": [
-          "Donsker’s theorem is convergence in distribution of whole paths. Any single simulated path is still a staircase at fine enough scale.",
+          "Donsker's theorem is convergence in distribution of whole paths. Any single simulated path is still a staircase at fine enough scale.",
           "ドンスカーの定理は経路全体の分布収束です。シミュレーションした個々の経路は、十分細かく見ればやはり階段です。"
         ],
         "question": [
-          "Why scale space by √n rather than n?",
-          "空間を n ではなく √n で縮めるのはなぜですか？"
+          "Why scale space by \\(\\sqrt n\\) rather than \\(n\\)?",
+          "空間を \\(n\\) ではなく \\(\\sqrt n\\) で縮めるのはなぜですか？"
         ],
         "answer": [
-          "The variance of n independent ±1 steps is n, so dividing by \\(\\sqrt n\\) is the only choice that keeps the endpoint variance at 1.",
-          "独立な ±1 の歩み n 回の分散は n なので、\\(\\sqrt n\\) で割るのが終点の分散を 1 に保つ唯一の選び方だからです。"
+          "The variance of \\(n\\) independent \\(\\pm1\\) steps is \\(n\\), so dividing by \\(\\sqrt n\\) is the only choice that keeps the endpoint variance at 1.",
+          "独立な \\(\\pm1\\) の歩み \\(n\\) 回の分散は \\(n\\) なので、\\(\\sqrt n\\) で割るのが終点の分散を 1 に保つ唯一の選び方だからです。"
         ],
         "params": [
           [
             "k",
-            "Steps n = 2^k",
-            "歩数 n = 2^k",
+            "Steps \\(n=2^k\\)",
+            "歩数 \\(n=2^k\\)",
             2,
             12,
             1,
@@ -9848,13 +10244,13 @@
           "2. 二次変分"
         ],
         "body": [
-          "Cut [0, 1] into 2^m pieces and add up the increments of a Brownian path two ways. The sum of absolute increments grows without bound, so the path has infinite length. The sum of squared increments settles at exactly t. That single fact, dB² = dt, is why stochastic calculus needs an extra term.",
-          "[0, 1] を 2^m 個に分け、ブラウン経路の増分を二通りに足し合わせます。増分の絶対値の和は際限なく増えるので、経路の長さは無限です。一方、増分の二乗の和はちょうど t に落ち着きます。この一つの事実 dB² = dt こそ、確率解析に追加の項が必要な理由です。"
+          "Cut \\([0,1]\\) into \\(2^m\\) equal pieces and add up the increments \\(\\Delta B\\) of one Brownian path in two ways. Each increment has standard deviation \\(\\sqrt{\\Delta t}\\), far larger than \\(\\Delta t\\) when the pieces are small. So the sum of absolute increments \\(\\sum|\\Delta B|\\), about \\(2^m\\sqrt{2/\\pi}\\,2^{-m/2}\\), grows without bound as the partition refines: the path has infinite length. The sum of squared increments \\(\\sum(\\Delta B)^2\\) behaves differently: it has mean exactly \\(t\\) and a variance \\(2t\\Delta t\\) that shrinks to zero, so it settles at \\(t\\) itself. For a smooth curve the same sum tends to zero, because each squared increment is of order \\(\\Delta t^2\\). The graph on the right, on a log scale, shows the three sums as the partition level \\(m\\) rises; drag the slider and watch the chords on the left hug the path more closely. The single fact \\((dB)^2=dt\\) is the source of the extra term in stochastic calculus. It also makes the stochastic integral depend on where the integrand is evaluated: the left-point (Itô) sum of \\(B\\,\\Delta B\\) tends to \\(\\tfrac12(B_1^2-1)\\), while the midpoint (Stratonovich) sum tends to \\(\\tfrac12B_1^2\\), as ordinary calculus would predict. The two differ by exactly half the quadratic variation, and the readout computes both.",
+          "\\([0,1]\\) を \\(2^m\\) 個の等しい区間に分け、1本のブラウン経路の増分 \\(\\Delta B\\) を二通りに足し合わせます。各増分の標準偏差は \\(\\sqrt{\\Delta t}\\) で、区間が小さいと \\(\\Delta t\\) よりはるかに大きくなります。そのため増分の絶対値の和 \\(\\sum|\\Delta B|\\) はおよそ \\(2^m\\sqrt{2/\\pi}\\,2^{-m/2}\\) で、分割を細かくすると際限なく増えます。経路の長さは無限です。増分の2乗の和 \\(\\sum(\\Delta B)^2\\) はふるまいが違います。平均はちょうど \\(t\\)、分散は 0 に縮む \\(2t\\Delta t\\) なので、\\(t\\) そのものに落ち着きます。滑らかな曲線では、各増分の2乗が \\(\\Delta t^2\\) 程度なので同じ和は 0 に近づきます。右の対数目盛のグラフは、分割段階 \\(m\\) を上げたときの3つの和を示します。スライダーを動かし、左の弦が経路にぴったり沿っていく様子を見てください。\\((dB)^2=dt\\) というただ一つの事実が、確率解析の追加の項の源です。またこれにより、確率積分は被積分関数をどこで評価するかに依存します。\\(B\\,\\Delta B\\) の左端点（伊藤）和は \\(\\tfrac12(B_1^2-1)\\) に近づき、中点（ストラトノヴィッチ）和は通常の微積分の予想どおり \\(\\tfrac12B_1^2\\) に近づきます。両者の差はちょうど二次変分の半分で、読み取り欄で両方を計算します。"
         ],
         "formula": "\\sum_k\\bigl(B_{t_{k+1}}-B_{t_k}\\bigr)^2\\longrightarrow t,\\qquad \\int_0^tB\\,dB=\\tfrac12B_t^2-\\tfrac12t\\ \\ (\\text{It\\^o})",
         "example": [
-          "The left-point (Itô) sum of \\(B\\,\\Delta B\\) tends to \\(\\tfrac12(B_1^2-1)\\); the midpoint (Stratonovich) sum tends to \\(\\tfrac12B_1^2\\). The readout computes both.",
-          "\\(B\\,\\Delta B\\) の左端点（伊藤）和は \\(\\tfrac12(B_1^2-1)\\) に、中点（ストラトノヴィッチ）和は \\(\\tfrac12B_1^2\\) に近づきます。読み取り欄で両方を計算します。"
+          "With \\(2^{10}=1024\\) pieces, \\(\\Delta t\\approx0.001\\) and each \\(|\\Delta B|\\) is about \\(0.8\\sqrt{\\Delta t}\\approx0.025\\), so \\(\\sum|\\Delta B|\\approx1024\\cdot0.025\\approx25.5\\), while \\(\\sum(\\Delta B)^2\\) has mean 1 and standard deviation \\(\\sqrt{2/1024}\\approx0.044\\).",
+          "\\(2^{10}=1024\\) 個に分けると \\(\\Delta t\\approx0.001\\) で、各 \\(|\\Delta B|\\) はおよそ \\(0.8\\sqrt{\\Delta t}\\approx0.025\\) なので \\(\\sum|\\Delta B|\\approx1024\\cdot0.025\\approx25.5\\) です。一方 \\(\\sum(\\Delta B)^2\\) の平均は 1、標準偏差は \\(\\sqrt{2/1024}\\approx0.044\\) です。"
         ],
         "caution": [
           "The path is sampled at \\(2^{14}\\) points, so level \\(m=14\\) is the finest partition the data can show; beyond that the path is a straight-line interpolation.",
@@ -9871,8 +10267,8 @@
         "params": [
           [
             "m",
-            "Partition level m (2^m pieces)",
-            "分割段階 m（2^m 個）",
+            "Partition level \\(m\\) (\\(2^m\\) pieces)",
+            "分割段階 \\(m\\)（\\(2^m\\) 個）",
             1,
             14,
             1,
@@ -9898,16 +10294,16 @@
           "3. 経路とその密度"
         ],
         "body": [
-          "An Ornstein–Uhlenbeck particle is pulled toward zero and kicked by noise. The surface is its exact density p(x, t) over the (t, x) plane: a spike at x₀ that drifts toward zero and spreads until the pull and the noise balance. Individual paths wander over it, yet the density they build obeys a deterministic equation. Drag the time slice: the histogram of the simulated paths matches the exact Gaussian solution.",
-          "オルンシュタイン・ウーレンベック過程の粒子は 0 へ引き戻されながらノイズに揺さぶられます。曲面は (t, x) 平面上の厳密な密度 p(x, t) で、x₀ に尖った山が 0 へ移りながら広がり、引き戻しとノイズが釣り合ったところで落ち着きます。個々の経路はその上をさまよいますが、それらが作る密度は決定論的な方程式に従います。時刻の断面をドラッグしてください。シミュレーション経路のヒストグラムは厳密なガウス解と一致します。"
+          "An Ornstein–Uhlenbeck particle obeys \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\): a drift pulls it back toward zero at a rate proportional to its distance, and white noise of strength \\(\\sigma\\) kicks it about. Individual paths wander unpredictably, yet the density \\(p(x,t)\\) that many of them build obeys a deterministic partial differential equation, the Fokker–Planck equation below, in which the drift term transports probability toward zero and the diffusion term spreads it out. Starting from a spike at \\(x_0\\), the solution stays Gaussian: its mean decays as \\(x_0e^{-\\theta t}\\) and its variance grows toward the balance value \\(\\sigma^2/2\\theta\\), at which the noise pumps variance in exactly as fast as the drift pulls it out. The surface shows this exact density over the \\((t,x)\\) floor, with 30 of 600 simulated paths draped over it; the ridge is the mean. Drag the gold time slice: on the right, the histogram of all 600 paths at that time matches the exact Gaussian solution. Set \\(\\theta=0\\) and the pull vanishes: the spread then grows like \\(\\sigma\\sqrt t\\) forever, pure Brownian diffusion. Raise \\(\\theta\\) and the density reaches equilibrium quickly; raise \\(\\sigma\\) and the equilibrium widens. Play runs the time slice forward from \\(t=0\\).",
+          "オルンシュタイン・ウーレンベック過程の粒子は \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\) に従います。ドリフトは距離に比例する速さで粒子を 0 へ引き戻し、強さ \\(\\sigma\\) の白色雑音が粒子を揺さぶります。個々の経路は予測できない動きをしますが、多くの経路が作る密度 \\(p(x,t)\\) は決定論的な偏微分方程式、下のフォッカー・プランク方程式に従います。ドリフトの項は確率を 0 へ運び、拡散の項は確率を広げます。\\(x_0\\) の尖った山から出発すると、解はガウス分布のままです。平均は \\(x_0e^{-\\theta t}\\) のように減衰し、分散は釣り合いの値 \\(\\sigma^2/2\\theta\\) へ増えていきます。そこではノイズが分散を注ぎ込む速さと、ドリフトが引き抜く速さがちょうど等しくなります。曲面は \\((t,x)\\) の床の上のこの厳密な密度で、600本のシミュレーション経路のうち30本を重ねています。尾根が平均です。金色の時刻の断面をドラッグしてください。右図では、その時刻での600本すべてのヒストグラムが厳密なガウス解と一致します。\\(\\theta=0\\) にすると引き戻しが消え、広がりは \\(\\sigma\\sqrt t\\) のように増え続けます。純粋なブラウン拡散です。\\(\\theta\\) を大きくすると密度はすぐに平衡に達し、\\(\\sigma\\) を大きくすると平衡が広がります。再生ボタンは時刻の断面を \\(t=0\\) から進めます。"
         ],
         "formula": "dX=-\\theta X\\,dt+\\sigma\\,dW,\\qquad \\partial_tp=\\partial_x(\\theta xp)+\\tfrac{\\sigma^2}{2}\\partial_x^2p",
         "example": [
-          "Starting from \\(x_0\\), \\(X_t\\sim\\mathcal N\\!\\bigl(x_0e^{-\\theta t},\\ \\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta t})\\bigr)\\). At \\(\\theta=0\\) this is Brownian motion with variance \\(\\sigma^2t\\).",
-          "\\(x_0\\) から出発すると \\(X_t\\sim\\mathcal N\\!\\bigl(x_0e^{-\\theta t},\\ \\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta t})\\bigr)\\) です。\\(\\theta=0\\) では分散 \\(\\sigma^2t\\) のブラウン運動になります。"
+          "Starting from \\(x_0\\), \\(X_t\\) is normal with mean \\(x_0e^{-\\theta t}\\) and variance \\(\\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta t})\\). With \\(\\theta=1\\), \\(\\sigma=1\\), \\(x_0=1.5\\) and \\(t=1\\): mean \\(1.5e^{-1}\\approx0.552\\) and variance \\(\\tfrac12(1-e^{-2})\\approx0.432\\). At \\(\\theta=0\\) this is Brownian motion with variance \\(\\sigma^2t\\).",
+          "\\(x_0\\) から出発すると、\\(X_t\\) は平均 \\(x_0e^{-\\theta t}\\)、分散 \\(\\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta t})\\) の正規分布に従います。\\(\\theta=1\\)、\\(\\sigma=1\\)、\\(x_0=1.5\\)、\\(t=1\\) では、平均 \\(1.5e^{-1}\\approx0.552\\)、分散 \\(\\tfrac12(1-e^{-2})\\approx0.432\\) です。\\(\\theta=0\\) では分散 \\(\\sigma^2t\\) のブラウン運動になります。"
         ],
         "caution": [
-          "The paths use the exact Gaussian transition over each small step, so there is no discretisation bias, only sampling noise from 600 paths.",
+          "The paths use the exact Gaussian transition over each small step, so there is no discretization bias, only sampling noise from 600 paths.",
           "経路は小さな各刻みで厳密なガウス遷移を使うので離散化の偏りはなく、600 本の経路による標本誤差だけがあります。"
         ],
         "question": [
@@ -9921,8 +10317,8 @@
         "params": [
           [
             "theta",
-            "Mean reversion θ",
-            "平均回帰の強さ θ",
+            "Mean reversion \\(\\theta\\)",
+            "平均回帰の強さ \\(\\theta\\)",
             0,
             3,
             0.05,
@@ -9930,8 +10326,8 @@
           ],
           [
             "sigma",
-            "Noise σ",
-            "ノイズ σ",
+            "Noise \\(\\sigma\\)",
+            "ノイズ \\(\\sigma\\)",
             0.2,
             2,
             0.05,
@@ -9939,8 +10335,8 @@
           ],
           [
             "x0",
-            "Start x₀",
-            "出発点 x₀",
+            "Start \\(x_0\\)",
+            "出発点 \\(x_0\\)",
             -2,
             2,
             0.05,
@@ -9948,12 +10344,189 @@
           ],
           [
             "t",
-            "Time slice t",
-            "時刻の断面 t",
+            "Time slice \\(t\\)",
+            "時刻の断面 \\(t\\)",
             0.05,
             4,
             0.05,
             1
+          ]
+        ],
+        "source": "Gregory F. Lawler · Stochastic Calculus: An Introduction with Applications",
+        "url": "https://www.math.uchicago.edu/~lawler/finbook.pdf"
+      },
+      {
+        "id": "sp-reflection",
+        "title": [
+          "4. The reflection principle: first passage and the running maximum",
+          "4. 鏡像原理：初到達と最大値"
+        ],
+        "body": [
+          "How likely is a Brownian path to reach a level \\(a>0\\) before time 1? Call \\(\\tau_a\\) the first time it does, and \\(M_1=\\max_{t\\le1}B_t\\) the running maximum, so \\(\\{\\tau_a\\le1\\}=\\{M_1\\ge a\\}\\). The reflection principle answers with one symmetry argument. After \\(\\tau_a\\) the path starts afresh from \\(a\\), and its future is as likely to go down as up. So reflect everything after \\(\\tau_a\\) in the line at height \\(a\\): this turns each path that reaches \\(a\\) and ends below it into a path that ends above it, and back again, without changing probabilities. Hence the paths that reach \\(a\\) split evenly between ending above and below, and \\(P(M_1\\ge a)=2P(B_1\\ge a)=2\\big(1-\\Phi(a)\\big)\\). The left panel shows one path in blue and, after its first passage, its mirror image \\(2a-B_t\\) in violet; drag the level on the axis and press Play to replay the path. The right panel collects the maxima of 4000 simulated paths: their histogram follows the density \\(2\\varphi(m)\\) of \\(|B_1|\\), because the maximum and the absolute endpoint have the same law, and the orange tail beyond \\(a\\) carries probability \\(2(1-\\Phi(a))\\). Differentiating in time gives the first-passage density \\(\\frac{a}{\\sqrt{2\\pi s^3}}e^{-a^2/2s}\\), whose heavy tail means that \\(E[\\tau_a]=\\infty\\), even though \\(\\tau_a\\) is finite with probability 1.",
+          "ブラウン経路が時刻 1 までに水準 \\(a>0\\) に達する確率はどれくらいでしょうか。初めて達する時刻を \\(\\tau_a\\)、最大値を \\(M_1=\\max_{t\\le1}B_t\\) とすると、\\(\\{\\tau_a\\le1\\}=\\{M_1\\ge a\\}\\) です。鏡像原理は、ひとつの対称性の議論でこれに答えます。\\(\\tau_a\\) の後、経路は \\(a\\) から新たに出発し、その先は下がるのも上がるのも同じ確からしさです。そこで \\(\\tau_a\\) より後の部分をすべて高さ \\(a\\) の直線で反転します。すると、\\(a\\) に達して下で終わる経路は上で終わる経路に、またその逆に移り、確率は変わりません。したがって \\(a\\) に達する経路は上で終わるものと下で終わるものに等しく分かれ、\\(P(M_1\\ge a)=2P(B_1\\ge a)=2\\big(1-\\Phi(a)\\big)\\) となります。左図は青い経路1本と、その初到達の後の鏡像 \\(2a-B_t\\)（紫）です。軸上の水準をドラッグし、再生ボタンで経路を描き直せます。右図は4000本のシミュレーション経路の最大値を集めたものです。最大値と終点の絶対値は同じ分布をもつので、ヒストグラムは \\(|B_1|\\) の密度 \\(2\\varphi(m)\\) に従い、\\(a\\) より先のオレンジの裾の確率は \\(2(1-\\Phi(a))\\) です。時間で微分すると初到達時刻の密度 \\(\\frac{a}{\\sqrt{2\\pi s^3}}e^{-a^2/2s}\\) が得られます。その裾は重く、\\(\\tau_a\\) は確率 1 で有限なのに \\(E[\\tau_a]=\\infty\\) です。"
+        ],
+        "formula": "P\\Big(\\max_{t\\le1}B_t\\ge a\\Big)=2P(B_1\\ge a)=2\\big(1-\\Phi(a)\\big),\\qquad f_{\\tau_a}(s)=\\frac{a}{\\sqrt{2\\pi s^3}}\\,e^{-a^2/2s}",
+        "example": [
+          "For \\(a=1\\): \\(P(B_1\\ge1)=1-\\Phi(1)\\approx0.1587\\), so \\(P(M_1\\ge1)\\approx0.3173\\). Almost a third of all paths touch the level 1 before time 1, although only about one in six ends above it. The median of \\(M_1\\) solves \\(\\Phi(m)=\\tfrac34\\), giving \\(m\\approx0.674\\).",
+          "\\(a=1\\) では \\(P(B_1\\ge1)=1-\\Phi(1)\\approx0.1587\\) なので \\(P(M_1\\ge1)\\approx0.3173\\) です。時刻 1 までに水準 1 に触れる経路はほぼ3分の1ありますが、その上で終わるのは約6分の1だけです。\\(M_1\\) の中央値は \\(\\Phi(m)=\\tfrac34\\) を解いて \\(m\\approx0.674\\) です。"
+        ],
+        "caution": [
+          "The argument uses the strong Markov property at the random time \\(\\tau_a\\). The simulated maxima are taken on a grid of 1024 steps, which misses peaks between grid points and biases the histogram slightly to the left.",
+          "この議論はランダムな時刻 \\(\\tau_a\\) での強マルコフ性を使います。シミュレーションの最大値は 1024 刻みの格子上でとっているので、格子点の間の山を取りこぼし、ヒストグラムはわずかに左へ偏ります。"
+        ],
+        "question": [
+          "Why is \\(P(M_1\\ge a)\\) exactly twice \\(P(B_1\\ge a)\\)?",
+          "\\(P(M_1\\ge a)\\) がちょうど \\(P(B_1\\ge a)\\) の2倍になるのはなぜですか？"
+        ],
+        "answer": [
+          "Every path that ends above \\(a\\) has reached \\(a\\), and reflection after \\(\\tau_a\\) pairs the paths that reach \\(a\\) and end below it with those that end above it, one to one with equal probability.",
+          "\\(a\\) より上で終わる経路はすべて \\(a\\) に達しており、\\(\\tau_a\\) の後の反転によって、\\(a\\) に達して下で終わる経路と上で終わる経路が等しい確率で1対1に対応するからです。"
+        ],
+        "params": [
+          [
+            "a",
+            "Level \\(a\\)",
+            "水準 \\(a\\)",
+            0.2,
+            2,
+            0.05,
+            1
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            50,
+            1,
+            36
+          ]
+        ],
+        "source": "Gregory F. Lawler · Stochastic Calculus: An Introduction with Applications",
+        "url": "https://www.math.uchicago.edu/~lawler/finbook.pdf"
+      },
+      {
+        "id": "sp-ou",
+        "title": [
+          "5. The Ornstein–Uhlenbeck process: mean reversion, correlation and AR(1)",
+          "5. オルンシュタイン・ウーレンベック過程：平均回帰・相関・AR(1)"
+        ],
+        "body": [
+          "Brownian motion wanders off without limit. Add a restoring force and you get the Ornstein–Uhlenbeck process \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\), introduced in 1930 as the velocity of a Brownian particle slowed by friction and used today for any noisy quantity that is pulled back to a mean. Over a time \\(\\tau\\) the solution is \\(X_{t+\\tau}=e^{-\\theta\\tau}X_t+\\varepsilon\\), with \\(\\varepsilon\\) normal of variance \\(\\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta\\tau})\\) and independent of the past. Three facts follow. The stationary distribution is normal with variance \\(\\sigma^2/2\\theta\\), shown as the teal band. The correlation between values a lag \\(\\tau\\) apart is \\(e^{-\\theta\\tau}\\), so the process forgets its past exponentially, with half-life \\(\\ln2/\\theta\\). And sampled every \\(\\Delta t\\) it is exactly a first-order autoregression, \\(X_{n+1}=aX_n+\\varepsilon_n\\) with \\(a=e^{-\\theta\\Delta t}\\), which is how the path here is generated, with no discretization error. Drag the gold point on the left to set the lag. On the right every pair \\((X_t,X_{t+\\tau})\\) along 200 time units is plotted: the cloud is an ellipse whose regression line has slope \\(e^{-\\theta\\tau}\\), steep for short lags and flattening to a round cloud as the lag grows. The dashed least-squares line, fitted to the data, tracks the exact one, more closely when the reversion is fast and the path contains many independent stretches.",
+          "ブラウン運動は際限なくさまよいます。復元力を加えるとオルンシュタイン・ウーレンベック過程 \\(dX=-\\theta X\\,dt+\\sigma\\,dW\\) が得られます。1930年に摩擦で減速されるブラウン粒子の速度として導入され、今では平均へ引き戻されるあらゆるノイズを含む量に使われています。時間 \\(\\tau\\) の間の解は \\(X_{t+\\tau}=e^{-\\theta\\tau}X_t+\\varepsilon\\) で、\\(\\varepsilon\\) は分散 \\(\\tfrac{\\sigma^2}{2\\theta}(1-e^{-2\\theta\\tau})\\) の正規分布に従い、過去から独立です。ここから3つの事実が導かれます。定常分布は分散 \\(\\sigma^2/2\\theta\\) の正規分布で、青緑の帯で示しています。ずれ \\(\\tau\\) だけ離れた値の相関は \\(e^{-\\theta\\tau}\\) なので、過程は過去を指数関数的に忘れ、半減期は \\(\\ln2/\\theta\\) です。そして \\(\\Delta t\\) ごとに標本化すると、ちょうど1次の自己回帰 \\(X_{n+1}=aX_n+\\varepsilon_n\\)、\\(a=e^{-\\theta\\Delta t}\\) になります。ここでの経路はこの方法で生成しているので離散化の誤差はありません。左の金色の点をドラッグするとずれが変わります。右図は200時間単位にわたるすべての組 \\((X_t,X_{t+\\tau})\\) です。点の雲は楕円で、その回帰直線の傾きは \\(e^{-\\theta\\tau}\\) です。短いずれでは急で、ずれが大きくなると平らになり、雲は丸くなります。データに当てはめた破線の最小2乗直線は厳密な直線に沿い、引き戻しが速く経路に独立な区間が多いほどよく一致します。"
+        ],
+        "formula": "dX=-\\theta X\\,dt+\\sigma\\,dW,\\qquad \\operatorname{Corr}(X_t,X_{t+\\tau})=e^{-\\theta\\tau},\\qquad X_{n+1}=e^{-\\theta\\Delta t}X_n+\\varepsilon_n",
+        "example": [
+          "With \\(\\theta=1\\), \\(\\sigma=1\\) and \\(\\tau=0.5\\): the stationary variance is \\(\\tfrac12\\), the correlation is \\(e^{-0.5}\\approx0.607\\), and the half-life is \\(\\ln2\\approx0.693\\). Given \\(X_t=1\\), the best prediction of \\(X_{t+0.5}\\) is \\(0.607\\), with variance \\(\\tfrac12(1-e^{-1})\\approx0.316\\).",
+          "\\(\\theta=1\\)、\\(\\sigma=1\\)、\\(\\tau=0.5\\) では、定常分散は \\(\\tfrac12\\)、相関は \\(e^{-0.5}\\approx0.607\\)、半減期は \\(\\ln2\\approx0.693\\) です。\\(X_t=1\\) のとき \\(X_{t+0.5}\\) の最良の予測は \\(0.607\\) で、その分散は \\(\\tfrac12(1-e^{-1})\\approx0.316\\) です。"
+        ],
+        "caution": [
+          "This is the stationary process, started from its equilibrium distribution; experiment 3 shows the same equation started from a point. Sample statistics from one finite path fluctuate around the exact values.",
+          "これは平衡分布から出発させた定常な過程です。実験3は同じ方程式を1点から出発させたものです。有限な1本の経路から求めた標本統計量は、厳密な値のまわりでゆらぎます。"
+        ],
+        "question": [
+          "What is the correlation after one half-life?",
+          "半減期だけたった後の相関はいくつですか？"
+        ],
+        "answer": [
+          "Exactly \\(\\tfrac12\\), since \\(e^{-\\theta\\cdot\\ln2/\\theta}=\\tfrac12\\).",
+          "ちょうど \\(\\tfrac12\\) です。\\(e^{-\\theta\\cdot\\ln2/\\theta}=\\tfrac12\\) だからです。"
+        ],
+        "params": [
+          [
+            "theta",
+            "Mean reversion \\(\\theta\\)",
+            "平均回帰の強さ \\(\\theta\\)",
+            0.1,
+            3,
+            0.05,
+            1
+          ],
+          [
+            "sigma",
+            "Noise \\(\\sigma\\)",
+            "ノイズ \\(\\sigma\\)",
+            0.2,
+            2,
+            0.05,
+            1
+          ],
+          [
+            "lag",
+            "Lag \\(\\tau\\)",
+            "ずれ \\(\\tau\\)",
+            0,
+            3,
+            0.05,
+            0.5
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            50,
+            1,
+            17
+          ]
+        ],
+        "source": "Gregory F. Lawler · Stochastic Calculus: An Introduction with Applications",
+        "url": "https://www.math.uchicago.edu/~lawler/finbook.pdf"
+      },
+      {
+        "id": "sp-bridge",
+        "title": [
+          "6. Building Brownian motion: Lévy’s construction and the Brownian bridge",
+          "6. ブラウン運動を組み立てる：レヴィの構成とブラウン・ブリッジ"
+        ],
+        "body": [
+          "Brownian motion can be constructed, not just simulated step by step. Fix the value \\(b\\) at time 1 and start with the straight line from \\((0,0)\\) to \\((1,b)\\). At each level, halve every interval and move its midpoint away from the average of the two ends by an independent normal kick of variance \\(\\Delta t/4\\), where \\(\\Delta t\\) is the length of the interval being halved. Paul Lévy showed that this refinement converges uniformly to a continuous random path, which gives a direct proof that continuous Brownian paths exist. The variance \\(\\Delta t/4\\) is not arbitrary: it is the variance of the midpoint of a Brownian path pinned at both ends of an interval of length \\(\\Delta t\\), so every level is exact, not an approximation. The result is the Brownian bridge from 0 to \\(b\\): a Gaussian process with mean \\(bt\\), variance \\(t(1-t)\\) and covariance \\(s(1-t)\\) for \\(s\\le t\\). Drag the endpoint to move \\(b\\) and see the whole picture tilt while its spread stays the same; raise the level, or press Play to build it level by level, with the latest kicks drawn in orange. The right panel checks the variance at every dyadic time over 2000 independent bridges against \\(t(1-t)\\). Letting the endpoint itself be random, \\(b\\sim\\mathcal N(0,1)\\), turns the bridge back into Brownian motion, since \\(t(1-t)+t^2=t\\).",
+          "ブラウン運動は1歩ずつシミュレーションするだけでなく、組み立てることもできます。時刻 1 での値 \\(b\\) を固定し、\\((0,0)\\) から \\((1,b)\\) への直線から始めます。各段階で、すべての区間を半分にし、その中点を両端の平均から、分散 \\(\\Delta t/4\\) の独立な正規分布の分だけ動かします。\\(\\Delta t\\) は半分にされる区間の長さです。ポール・レヴィは、この細分が連続なランダム経路に一様収束することを示しました。これは連続なブラウン経路が存在することの直接的な証明になります。分散 \\(\\Delta t/4\\) は任意ではありません。長さ \\(\\Delta t\\) の区間の両端で固定されたブラウン経路の中点の分散なので、どの段階も近似ではなく厳密です。こうして得られるのが 0 から \\(b\\) へのブラウン・ブリッジで、平均 \\(bt\\)、分散 \\(t(1-t)\\)、\\(s\\le t\\) での共分散 \\(s(1-t)\\) のガウス過程です。終点をドラッグして \\(b\\) を動かすと、全体が傾く一方で広がりは変わりません。段階を上げるか、再生ボタンで段階ごとに組み立ててください。最新の移動はオレンジで描きます。右図は、2000本の独立なブリッジについて各2進時刻での分散を \\(t(1-t)\\) と比べます。終点そのものを \\(b\\sim\\mathcal N(0,1)\\) とランダムにすると、\\(t(1-t)+t^2=t\\) なので、ブリッジはブラウン運動に戻ります。"
+        ],
+        "formula": "B_{\\frac{s+t}2}=\\tfrac12\\big(B_s+B_t\\big)+\\sqrt{\\tfrac{t-s}4}\\,Z,\\qquad \\operatorname{Var}W^{\\text{br}}_t=t(1-t)",
+        "example": [
+          "Level 1 places the midpoint: \\(B_{1/2}=\\tfrac b2+\\tfrac12Z\\), variance \\(\\tfrac14=\\tfrac12(1-\\tfrac12)\\). Level 2 places \\(B_{1/4}=\\tfrac12B_{1/2}+\\sqrt{1/8}\\,Z'\\), whose variance is \\(\\tfrac14\\cdot\\tfrac14+\\tfrac18=\\tfrac3{16}=\\tfrac14\\cdot\\tfrac34\\), exactly \\(t(1-t)\\) at \\(t=\\tfrac14\\).",
+          "段階1で中点を置きます。\\(B_{1/2}=\\tfrac b2+\\tfrac12Z\\) で、分散は \\(\\tfrac14=\\tfrac12(1-\\tfrac12)\\) です。段階2で \\(B_{1/4}=\\tfrac12B_{1/2}+\\sqrt{1/8}\\,Z'\\) を置くと、分散は \\(\\tfrac14\\cdot\\tfrac14+\\tfrac18=\\tfrac3{16}=\\tfrac14\\cdot\\tfrac34\\) で、\\(t=\\tfrac14\\) でのちょうど \\(t(1-t)\\) です。"
+        ],
+        "caution": [
+          "Between the constructed points the figure joins values by straight lines; the construction defines the path at dyadic times, and continuity extends it to all times in the limit.",
+          "図は構成した点の間を直線で結んでいます。構成は2進時刻での経路を定め、極限では連続性によってすべての時刻へ広がります。"
+        ],
+        "question": [
+          "Why does the variance of the bridge not depend on \\(b\\)?",
+          "ブリッジの分散が \\(b\\) によらないのはなぜですか？"
+        ],
+        "answer": [
+          "The bridge to \\(b\\) is the bridge to 0 plus the straight line \\(bt\\), a deterministic shift that moves the mean but not the spread.",
+          "\\(b\\) へのブリッジは 0 へのブリッジに直線 \\(bt\\) を足したものです。決定論的なずらしなので、平均は動きますが広がりは変わりません。"
+        ],
+        "params": [
+          [
+            "level",
+            "Level",
+            "段階",
+            0,
+            10,
+            1,
+            5
+          ],
+          [
+            "b",
+            "End value \\(b\\)",
+            "終点の値 \\(b\\)",
+            -2,
+            2,
+            0.05,
+            0.5
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            50,
+            1,
+            12
           ]
         ],
         "source": "Gregory F. Lawler · Stochastic Calculus: An Introduction with Applications",
