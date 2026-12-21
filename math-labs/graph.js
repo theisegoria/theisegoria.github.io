@@ -104,6 +104,12 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'fields-in-matter': ['magnetism-ising', 'semiconductor-physics'],
+    'em-waves-in-media': ['optics', 'plasma-physics'],
+    'waveguides-transmission-lines': ['radiation-antennas', 'microwave-ovens'],
+    'martingales': ['stochastic-processes', 'game-theory'],
+    'poisson-processes': ['stochastic-processes', 'complex-systems'],
+    'statistical-estimation': ['information-theory', 'optimization'],
     'fourier-transform': ['quantum-mechanics', 'distributions'],
     'limit-theorems': ['statistics-inference', 'random-matrices'],
     'hilbert-spaces': ['special-functions', 'quantum-mechanics'],
@@ -310,6 +316,12 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'fields-in-matter': ['electrostatics', 'electromagnetism'],
+    'em-waves-in-media': ['electromagnetism', 'fields-in-matter'],
+    'waveguides-transmission-lines': ['em-waves-in-media', 'circuits'],
+    'martingales': ['probability-inference', 'markov-chains'],
+    'poisson-processes': ['probability-inference', 'markov-chains'],
+    'statistical-estimation': ['statistics-inference', 'probability-inference'],
     'fourier-transform': ['fourier-analysis', 'multiple-integrals'],
     'limit-theorems': ['probability-inference', 'measure-theory'],
     'hilbert-spaces': ['functional-analysis', 'linear-operators'],

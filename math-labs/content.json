@@ -51802,6 +51802,264 @@
     ]
   },
   {
+    "slug": "fields-in-matter",
+    "title": [
+      "Fields in matter: dielectrics, magnets and boundary conditions",
+      "物質中の場：誘電体・磁性体・境界条件"
+    ],
+    "description": [
+      "Matter answers an applied field by polarizing, and the field we measure is the sum of the field we applied and the field of that response. In an insulator the electrons cannot leave their atoms, but each atom or molecule stretches into a small dipole, and a dielectric full of them carries a polarization \\(\\mathbf P\\), dipole moment per unit volume. Where \\(\\mathbf P\\) ends, at a surface, it leaves a bound charge \\(\\sigma_b=\\mathbf P\\cdot\\hat{\\mathbf n}\\), and that charge opposes the field that made it. The bookkeeping is done by the displacement \\(\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P\\), whose sources are the free charges alone, \\(\\nabla\\cdot\\mathbf D=\\rho_f\\); in a linear material \\(\\mathbf D=\\varepsilon_r\\varepsilon_0\\mathbf E\\), so a slab of dielectric between capacitor plates lowers the field and raises the capacitance by up to \\(\\varepsilon_r\\). At a boundary with no free charge, Gauss's law on a thin pillbox and the circulation of \\(\\mathbf E\\) around a thin loop give two rules: the normal part of \\(\\mathbf D\\) and the tangential part of \\(\\mathbf E\\) are continuous, and field lines therefore bend by the law \\(\\tan\\theta_2/\\tan\\theta_1=\\varepsilon_2/\\varepsilon_1\\). Magnetic materials respond in the same way with a magnetization \\(\\mathbf M\\) and \\(\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)\\), but a ferromagnet is not linear: its domains remember their history, and the curve of \\(B\\) against \\(H\\) is a loop whose remanence makes permanent magnets and whose area is the heat lost in every transformer core. These experiments put a slab into a real capacitor and count the bound charge that stops some field lines, bend lines of \\(\\mathbf D\\) at a plane and around a dielectric rod, and drive a wound steel ring round its hysteresis loop.",
+      "物質は、加えられた場に対して分極することで応え、私たちが測る場は、加えた場とその応答がつくる場の和になります。絶縁体では電子は原子から離れられませんが、原子や分子の一つ一つが引き伸ばされて小さな双極子になり、それで満たされた誘電体は分極 \\(\\mathbf P\\)、すなわち単位体積あたりの双極子モーメントをもちます。\\(\\mathbf P\\) が途切れる表面には分極電荷 \\(\\sigma_b=\\mathbf P\\cdot\\hat{\\mathbf n}\\) が残り、その電荷はもとの場を打ち消す向きにはたらきます。この勘定をまとめるのが電束密度 \\(\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P\\) で、その源は自由電荷だけ、\\(\\nabla\\cdot\\mathbf D=\\rho_f\\) です。線形な物質では \\(\\mathbf D=\\varepsilon_r\\varepsilon_0\\mathbf E\\) なので、コンデンサーの極板の間に誘電体を入れると場は弱まり、静電容量は最大で \\(\\varepsilon_r\\) 倍になります。自由電荷のない境界では、薄い円筒に対するガウスの法則と、細いループに沿った \\(\\mathbf E\\) の周回積分から二つの規則が出てきます。\\(\\mathbf D\\) の法線成分と \\(\\mathbf E\\) の接線成分は連続で、そのため力線は \\(\\tan\\theta_2/\\tan\\theta_1=\\varepsilon_2/\\varepsilon_1\\) という法則で曲がります。磁性体も同じように磁化 \\(\\mathbf M\\) で応え、\\(\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)\\) となりますが、強磁性体は線形ではありません。磁区が履歴を覚えているので、\\(B\\) と \\(H\\) の曲線はループになり、その残留磁化が永久磁石をつくり、その面積があらゆる変圧器の鉄心で失われる熱になります。ここでの実験では、本物のコンデンサーに誘電体を差し込んで力線の一部を止める分極電荷を数え、平面と誘電体の棒のまわりで \\(\\mathbf D\\) の線が曲がる様子を見て、銅線を巻いた鋼の環をヒステリシスループに沿って動かします。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Electrostatics (Gauss law, potential, capacitors), electromagnetism (magnetic fields of currents), vector calculus (flux and circulation)",
+      "静電気学（ガウスの法則、電位、コンデンサー）、電磁気学（電流がつくる磁場）、ベクトル解析（流束と周回積分）"
+    ],
+    "source": "MIT OpenCourseWare · 6.641 Electromagnetic Fields, Forces, and Motion (Spring 2009)",
+    "url": "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2009/",
+    "labs": [
+      {
+        "id": "fim-slab",
+        "title": [
+          "1. A dielectric slab in a capacitor",
+          "1. コンデンサーの中の誘電体"
+        ],
+        "body": [
+          "Two aluminium plates, 10 cm square and 1 cm apart, hold a dielectric slab that you can slide in by its gold handle. Under the slab the gap is a layer of air in series with a layer of dielectric; beside it the gap is all air; and the two parts sit in parallel, so \\(C=\\varepsilon_0A\\bigl[f/d_{\\rm eff}+(1-f)/d\\bigr]\\) with \\(d_{\\rm eff}=(d-t)+t/\\varepsilon_r\\). The physics is in the charges. The free charge on the plates sets \\(D\\), which is the same in the air and in the slab, because no free charge sits on the slab's surface. Inside the slab the molecules polarize, the polarization \\(P=\\varepsilon_0(\\varepsilon_r-1)E\\) ends at the two faces, and the bound charge \\(\\sigma_b=P=\\sigma_f(1-1/\\varepsilon_r)\\) there cancels most of the field: the figure draws field lines with density proportional to \\(E\\), and you can count the lines that leave the top plate but stop on the slab. The profile on the right shows \\(D\\) flat, \\(E\\) dropping by \\(\\varepsilon_r\\) in the slab, and \\(P\\) filling the gap between them. The slab is pulled in either way. With the charge fixed the stored energy \\(Q^2/2C\\) falls as \\(C\\) rises, and the force is \\(-dU/dx\\). With the battery connected the energy \\(CV^2/2\\) rises instead, because the battery pushes in charge \\(V\\,dC\\) and does work \\(V^2dC\\), twice what the field gains; the force is the same expression, \\((V^2/2)\\,dC/dx\\), now equal to \\(+dU/dx\\).",
+          "10 cm 四方、間隔 1 cm の 2 枚のアルミニウム板の間に、金色のハンドルで差し込める誘電体の板があります。誘電体の下では、すき間は空気の層と誘電体の層の直列になり、その横ではすき間は空気だけです。この二つの部分は並列なので、\\(d_{\\rm eff}=(d-t)+t/\\varepsilon_r\\) として \\(C=\\varepsilon_0A\\bigl[f/d_{\\rm eff}+(1-f)/d\\bigr]\\) となります。物理は電荷の中にあります。極板の自由電荷が \\(D\\) を決め、誘電体の表面には自由電荷がないので、\\(D\\) は空気の中でも誘電体の中でも同じです。誘電体の中では分子が分極し、分極 \\(P=\\varepsilon_0(\\varepsilon_r-1)E\\) は二つの面で途切れ、そこにできる分極電荷 \\(\\sigma_b=P=\\sigma_f(1-1/\\varepsilon_r)\\) が場の大部分を打ち消します。図では力線を \\(E\\) に比例する密度で描いているので、上の極板を出て誘電体の上で止まる力線を数えることができます。右の分布図では、\\(D\\) は平らで、\\(E\\) は誘電体の中で \\(\\varepsilon_r\\) 分の 1 に下がり、\\(P\\) がその差を埋めています。誘電体はどちらの場合も引き込まれます。電荷が一定なら、蓄えられたエネルギー \\(Q^2/2C\\) は \\(C\\) が増えると減り、力は \\(-dU/dx\\) です。電池をつないだままなら、逆にエネルギー \\(CV^2/2\\) は増えます。電池が電荷 \\(V\\,dC\\) を送り込んで仕事 \\(V^2dC\\) をし、それは場が得るエネルギーの 2 倍だからです。力は同じ式 \\((V^2/2)\\,dC/dx\\) で、こんどは \\(+dU/dx\\) に等しくなります。"
+        ],
+        "formula": "C=\\varepsilon_0A\\Bigl[\\frac{f}{d_{\\rm eff}}+\\frac{1-f}{d}\\Bigr],\\quad d_{\\rm eff}=d-t+\\frac{t}{\\varepsilon_r},\\qquad \\nabla\\cdot\\mathbf D=\\rho_f,\\quad \\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P,\\quad \\sigma_b=\\mathbf P\\cdot\\hat{\\mathbf n},\\qquad F=\\frac{V^2}{2}\\frac{dC}{dx}",
+        "example": [
+          "Take \\(\\varepsilon_r=4\\), \\(t=0.7d\\), the slab all the way in and 100 V across the plates. Then \\(d_{\\rm eff}=0.3+0.7/4=0.475\\) cm and \\(C=\\varepsilon_0A/d_{\\rm eff}=18.64\\) pF, against \\(8.854\\) pF empty. The free charge density is \\(\\sigma_f=\\varepsilon_0V/d_{\\rm eff}=186.4\\ \\mathrm{nC/m^2}\\), so \\(E=21.05\\) kV/m in the air and \\(5.26\\) kV/m in the slab; the line integral \\(21.05\\times0.3+5.26\\times0.7=100\\) V checks. The bound charge is \\(186.4\\times\\tfrac34=139.8\\ \\mathrm{nC/m^2}\\). Halfway in, the pull is \\(\\tfrac12V^2\\varepsilon_0W(1/d_{\\rm eff}-1/d)=0.489\\ \\mu\\)N.",
+          "\\(\\varepsilon_r=4\\)、\\(t=0.7d\\) で、誘電体を奥まで入れ、極板間に 100 V をかけます。すると \\(d_{\\rm eff}=0.3+0.7/4=0.475\\) cm、\\(C=\\varepsilon_0A/d_{\\rm eff}=18.64\\) pF で、空のときは \\(8.854\\) pF です。自由電荷の面密度は \\(\\sigma_f=\\varepsilon_0V/d_{\\rm eff}=186.4\\ \\mathrm{nC/m^2}\\) なので、空気中で \\(E=21.05\\) kV/m、誘電体中で \\(5.26\\) kV/m です。線積分 \\(21.05\\times0.3+5.26\\times0.7=100\\) V で確かめられます。分極電荷は \\(186.4\\times\\tfrac34=139.8\\ \\mathrm{nC/m^2}\\) です。半分まで入れたとき、引き込む力は \\(\\tfrac12V^2\\varepsilon_0W(1/d_{\\rm eff}-1/d)=0.489\\ \\mu\\)N です。"
+        ],
+        "caution": [
+          "The plates are treated as infinite: the fringing field at their edges and at the end of the slab is left out, so the capacitance is the parallel-plate value and the force comes from energy alone, which is exact even though the fringing field is what actually pulls on the slab. The dielectric is linear and isotropic; ferroelectrics such as barium titanate are neither. The gap is drawn four times its true height.",
+          "極板は無限に広いものとして扱い、極板の縁と誘電体の端の周辺の場は省いています。そのため静電容量は平行板の値で、力はエネルギーだけから求めています。実際に誘電体を引くのはその周辺の場ですが、この求め方は厳密に正しい答えを与えます。誘電体は線形で等方的とします。チタン酸バリウムのような強誘電体はそのどちらでもありません。すき間は実際の 4 倍の高さで描いています。"
+        ],
+        "question": [
+          "Why is D the same in the air and in the slab, while E is not?",
+          "空気中と誘電体中で E は違うのに、D が同じなのはなぜですか？"
+        ],
+        "answer": [
+          "Gauss for \\(\\mathbf D\\) counts free charge only, and a thin pillbox across the slab surface encloses none, so the normal component of \\(D\\) does not change there. \\(E\\) also feels the bound charge on that surface, which lowers it by the factor \\(\\varepsilon_r\\) inside.",
+          "\\(\\mathbf D\\) に対するガウスの法則は自由電荷しか数えず、誘電体の表面をまたぐ薄い円筒は自由電荷を含みません。そのため \\(D\\) の法線成分はそこで変わりません。\\(E\\) はその面の分極電荷も感じるので、内部では \\(\\varepsilon_r\\) 分の 1 になります。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Circuit",
+            "回路",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Battery connected, fixed V",
+                "電池につないだまま（V 一定）"
+              ],
+              [
+                "Isolated, fixed Q",
+                "切り離す（Q 一定）"
+              ]
+            ]
+          ],
+          [
+            "ins",
+            "Fraction of the slab inside",
+            "差し込んだ割合",
+            0,
+            1,
+            0.01,
+            0.55
+          ],
+          [
+            "er",
+            "Relative permittivity \\(\\varepsilon_r\\)",
+            "比誘電率 \\(\\varepsilon_r\\)",
+            1,
+            12,
+            0.1,
+            4
+          ],
+          [
+            "t",
+            "Slab thickness \\(t/d\\)",
+            "誘電体の厚さ \\(t/d\\)",
+            0.1,
+            1,
+            0.05,
+            0.7
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.641 Electromagnetic Fields, Forces, and Motion (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2009/"
+      },
+      {
+        "id": "fim-refraction",
+        "title": [
+          "2. Field lines at a boundary",
+          "2. 境界での力線の屈折"
+        ],
+        "body": [
+          "Put a thin pillbox across a boundary between two dielectrics: with no free charge inside it, the flux of \\(\\mathbf D\\) through its two faces must cancel, so \\(D_n\\) is the same on both sides. Run a thin rectangular loop across the boundary: the circulation of an electrostatic field is zero, so \\(E_t\\) is the same on both sides. Together these bend every field line. Writing \\(\\tan\\theta=E_t/E_n\\) for the angle from the normal, \\(E_t\\) is unchanged while \\(E_n=D_n/\\varepsilon\\) is cut by \\(\\varepsilon\\), so \\(\\tan\\theta_2/\\tan\\theta_1=\\varepsilon_2/\\varepsilon_1\\): lines bend away from the normal on entering a material of higher permittivity, the opposite of light entering glass, and there is no critical angle. The figure draws lines of \\(\\mathbf D\\) as level curves of a stream function, which is continuous across the boundary, so the lines are continuous and their spacing measures \\(|\\mathbf D|\\). Switch to the dielectric rod and the same two rules, applied at every point of a circle, fix the whole solution: the field inside the rod is exactly uniform, \\(E_{\\rm in}=2\\varepsilon_1E_0/(\\varepsilon_1+\\varepsilon_2)\\), and outside it is the applied field plus that of a line dipole. Drag the gold point around the rod: the readout measures the two angles there and finds the same ratio \\(\\varepsilon_2/\\varepsilon_1\\) everywhere. The surface charge \\(\\sigma_b=\\varepsilon_0(E_{1n}-E_{2n})\\) is the bound charge of both media together.",
+          "二つの誘電体の境界をまたいで薄い円筒をとります。中に自由電荷がなければ、二つの面を通る \\(\\mathbf D\\) の流束は打ち消し合わなければならないので、\\(D_n\\) は両側で等しくなります。境界をまたいで細い長方形のループをとると、静電場の周回積分は 0 なので、\\(E_t\\) が両側で等しくなります。この二つが合わさって、すべての力線が曲がります。法線からの角度を \\(\\tan\\theta=E_t/E_n\\) と書くと、\\(E_t\\) は変わらず、\\(E_n=D_n/\\varepsilon\\) は \\(\\varepsilon\\) で割られるので、\\(\\tan\\theta_2/\\tan\\theta_1=\\varepsilon_2/\\varepsilon_1\\) となります。誘電率の大きい物質に入ると力線は法線から離れる向きに曲がり、光がガラスに入るときとは逆で、臨界角もありません。図では \\(\\mathbf D\\) の線を、境界で連続な流れ関数の等高線として描いているので、線はつながっていて、その間隔が \\(|\\mathbf D|\\) を表します。誘電体の棒に切り替えると、円周上のすべての点に同じ二つの規則を当てはめることで、解の全体が決まります。棒の中の場はちょうど一様で \\(E_{\\rm in}=2\\varepsilon_1E_0/(\\varepsilon_1+\\varepsilon_2)\\)、外側は加えた場に線双極子の場を足したものです。金色の点を棒のまわりでドラッグしてください。読み取り欄はその点での二つの角度を測り、どこでも同じ比 \\(\\varepsilon_2/\\varepsilon_1\\) になることを示します。表面電荷 \\(\\sigma_b=\\varepsilon_0(E_{1n}-E_{2n})\\) は、両方の媒質の分極電荷を合わせたものです。"
+        ],
+        "formula": "D_{1n}=D_{2n},\\qquad E_{1t}=E_{2t},\\qquad \\frac{\\tan\\theta_2}{\\tan\\theta_1}=\\frac{\\varepsilon_2}{\\varepsilon_1},\\qquad \\mathbf E_{\\rm in}=\\frac{2\\varepsilon_1}{\\varepsilon_1+\\varepsilon_2}\\mathbf E_0,\\qquad \\sigma_b=2\\varepsilon_0E_0\\frac{\\varepsilon_2-\\varepsilon_1}{\\varepsilon_2+\\varepsilon_1}\\cos\\beta",
+        "example": [
+          "A field in air meets glass with \\(\\varepsilon_2=4\\) at \\(40^\\circ\\) from the normal. Then \\(\\tan\\theta_2=4\\tan40^\\circ=3.356\\) and \\(\\theta_2=73.4^\\circ\\). The tangential part \\(\\sin40^\\circ=0.643\\) is kept and the normal part drops from \\(\\cos40^\\circ=0.766\\) to \\(0.192\\), so \\(|\\mathbf E_2|=0.671|\\mathbf E_1|\\), while \\(|\\mathbf D_2|=4\\times0.671=2.68\\,|\\mathbf D_1|\\). The surface charge is \\(\\varepsilon_0E_1\\cos40^\\circ(1/4-1)=-0.575\\,\\varepsilon_0E_1\\). A glass rod of the same permittivity in a field \\(E_0\\) has \\(E_{\\rm in}=2/5\\,E_0\\) inside it.",
+          "空気中の場が、法線から \\(40^\\circ\\) の角度で \\(\\varepsilon_2=4\\) のガラスに入ります。すると \\(\\tan\\theta_2=4\\tan40^\\circ=3.356\\)、\\(\\theta_2=73.4^\\circ\\) です。接線成分 \\(\\sin40^\\circ=0.643\\) はそのままで、法線成分は \\(\\cos40^\\circ=0.766\\) から \\(0.192\\) に下がるので、\\(|\\mathbf E_2|=0.671|\\mathbf E_1|\\)、一方 \\(|\\mathbf D_2|=4\\times0.671=2.68\\,|\\mathbf D_1|\\) です。表面電荷は \\(\\varepsilon_0E_1\\cos40^\\circ(1/4-1)=-0.575\\,\\varepsilon_0E_1\\) です。同じ誘電率のガラスの棒を場 \\(E_0\\) の中に置くと、中の場は \\(E_{\\rm in}=2/5\\,E_0\\) になります。"
+        ],
+        "caution": [
+          "The rules assume no free charge on the boundary. If there is free surface charge \\(\\sigma_f\\), \\(D_n\\) jumps by \\(\\sigma_f\\) and the refraction law no longer holds. The rod is infinitely long and seen end on; a dielectric sphere in a uniform field also has a uniform interior field, but with the factor \\(3\\varepsilon_1/(\\varepsilon_2+2\\varepsilon_1)\\). Fields are in units of the applied field and lengths in units of the radius.",
+          "これらの規則は、境界に自由電荷がないことを前提にしています。自由な表面電荷 \\(\\sigma_f\\) があると \\(D_n\\) は \\(\\sigma_f\\) だけ跳び、屈折の法則は成り立ちません。棒は無限に長く、端から見ています。一様な場の中の誘電体の球も内部の場は一様ですが、係数は \\(3\\varepsilon_1/(\\varepsilon_2+2\\varepsilon_1)\\) になります。場は加えた場を単位とし、長さは半径を単位とします。"
+        ],
+        "question": [
+          "Why do electric field lines bend away from the normal when they enter a material of higher permittivity?",
+          "誘電率の大きい物質に入ると、電場の力線が法線から離れる向きに曲がるのはなぜですか？"
+        ],
+        "answer": [
+          "The tangential component of \\(E\\) is unchanged but the normal component is divided by the permittivity, because \\(D_n=\\varepsilon E_n\\) is continuous. A smaller normal part with the same tangential part means a larger angle from the normal.",
+          "\\(D_n=\\varepsilon E_n\\) が連続なので、\\(E\\) の接線成分は変わらず、法線成分は誘電率で割られます。接線成分が同じで法線成分が小さくなれば、法線からの角度は大きくなります。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Boundary",
+            "境界",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Plane",
+                "平面"
+              ],
+              [
+                "Dielectric rod",
+                "誘電体の棒"
+              ]
+            ]
+          ],
+          [
+            "e1",
+            "Permittivity \\(\\varepsilon_1\\) (above or outside)",
+            "誘電率 \\(\\varepsilon_1\\)（上または外側）",
+            1,
+            10,
+            0.1,
+            1
+          ],
+          [
+            "e2",
+            "Permittivity \\(\\varepsilon_2\\) (below or inside)",
+            "誘電率 \\(\\varepsilon_2\\)（下または内側）",
+            1,
+            10,
+            0.1,
+            4
+          ],
+          [
+            "th",
+            "Angle of the applied field from the vertical (°)",
+            "加える場の鉛直からの角度（°）",
+            0,
+            80,
+            1,
+            40
+          ],
+          [
+            "pb",
+            "Point on the rod (°)",
+            "棒の上の点（°）",
+            0,
+            355,
+            5,
+            300
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.641 Electromagnetic Fields, Forces, and Motion (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2009/"
+      },
+      {
+        "id": "fim-hysteresis",
+        "title": [
+          "3. Magnetization and the hysteresis loop",
+          "3. 磁化とヒステリシスループ"
+        ],
+        "body": [
+          "A Rowland ring is the cleanest magnetic experiment there is: a closed ring of steel wound with \\(N\\) turns, so that a current \\(I\\) makes a field \\(H=NI/2\\pi R\\) that runs round inside the metal with no ends and no poles. The steel answers with a magnetization \\(M\\), and the flux density is \\(B=\\mu_0(H+M)\\). In a ferromagnet \\(M\\) is huge, hundreds or thousands of times \\(H\\), because neighbouring atomic moments are locked parallel into domains, and an applied field grows the domains that point its way. Their walls snag on defects and jump, so the process is irreversible: bring the current back to zero and the ring stays magnetized at the remanence \\(B_r\\); drive it negative and \\(B\\) reaches zero only at the coercive field \\(-H_c\\). The figure uses the Jiles–Atherton model, which writes \\(M\\) as a reversible part that follows the anhysteretic curve \\(M_s\\,\\mathcal L(H_e/a)\\), with \\(\\mathcal L(x)=\\coth x-1/x\\) the Langevin function and \\(H_e=H+\\alpha M\\) the field including the pull of neighbouring domains, plus an irreversible part dragged behind it by a pinning strength \\(k\\). Drag the gold point round the loop or press Play: the flux in the cut-away ring follows, and stays when the current is zero. The loop's area \\(\\oint H\\,dB\\) is energy per unit volume turned into heat on each cycle, which is why transformer cores are made of soft silicon steel with a thin loop, and permanent magnets of hard steel with a fat one. The peak field is set in units of \\(H_{\\rm ref}\\): 5 kA/m for mild steel, 0.6 kA/m for silicon steel and 45 kA/m for magnet steel.",
+          "ローランドリングは、もっともすっきりした磁気の実験です。鋼の閉じた環に \\(N\\) 回巻いた導線があり、電流 \\(I\\) は端も極もない場 \\(H=NI/2\\pi R\\) を金属の中に一周させます。鋼は磁化 \\(M\\) で応え、磁束密度は \\(B=\\mu_0(H+M)\\) になります。強磁性体では隣り合う原子の磁気モーメントが平行にそろって磁区をつくり、加えた場はその向きの磁区を成長させるので、\\(M\\) は \\(H\\) の数百倍から数千倍にもなります。磁区の壁は欠陥に引っかかって跳ぶので、この過程は不可逆です。電流を 0 に戻しても環は残留磁束密度 \\(B_r\\) で磁化したままで、逆向きに流して保磁力 \\(-H_c\\) に達したときにはじめて \\(B\\) が 0 になります。図はジャイルズ・アサートン模型を使っています。この模型では \\(M\\) を、無履歴曲線 \\(M_s\\,\\mathcal L(H_e/a)\\) に従う可逆な部分と、ピン止めの強さ \\(k\\) によってその後ろに引きずられる不可逆な部分に分けます。\\(\\mathcal L(x)=\\coth x-1/x\\) はランジュバン関数、\\(H_e=H+\\alpha M\\) は隣の磁区からの引きを含めた場です。金色の点をループに沿ってドラッグするか、再生を押してください。切り取った環の中の磁束がそれに従い、電流が 0 でも残ります。ループの面積 \\(\\oint H\\,dB\\) は、1 周期ごとに単位体積あたりで熱に変わるエネルギーです。変圧器の鉄心がループの細い軟らかいケイ素鋼でつくられ、永久磁石がループの太い硬い鋼でつくられるのはそのためです。最大の場は \\(H_{\\rm ref}\\) を単位として設定します。軟鋼では 5 kA/m、ケイ素鋼では 0.6 kA/m、磁石鋼では 45 kA/m です。"
+        ],
+        "formula": "H=\\frac{NI}{2\\pi R},\\qquad \\mathbf B=\\mu_0(\\mathbf H+\\mathbf M),\\qquad M_{\\rm an}=M_s\\Bigl[\\coth\\frac{H_e}{a}-\\frac{a}{H_e}\\Bigr],\\ \\ H_e=H+\\alpha M,\\qquad \\frac{dM_{\\rm irr}}{dH}=\\frac{M_{\\rm an}-M_{\\rm irr}}{\\delta k-\\alpha(M_{\\rm an}-M_{\\rm irr})},\\quad M=cM_{\\rm an}+(1-c)M_{\\rm irr}",
+        "example": [
+          "For the mild steel model driven to \\(7.5\\) kA/m, the loop crosses \\(H=0\\) at \\(B_r=0.630\\) T and \\(B=0\\) at \\(H_c=316\\) A/m. With \\(N=200\\) turns on a ring of mean radius 5 cm, the reverse current that demagnetizes it is \\(I=H_c\\,2\\pi R/N=316\\times0.314/200=0.496\\) A. The loop's area is \\(2.27\\ \\mathrm{kJ/m^3}\\) per cycle: at 50 Hz that is \\(113\\ \\mathrm{kW/m^3}\\), or about \\(14\\) W per kilogram of steel, which is why real transformer cores use silicon steel, whose model loop here loses about \\(0.41\\ \\mathrm{kJ/m^3}\\) per cycle.",
+          "軟鋼の模型を \\(7.5\\) kA/m まで振ると、ループは \\(B_r=0.630\\) T で \\(H=0\\) を横切り、\\(H_c=316\\) A/m で \\(B=0\\) を横切ります。平均半径 5 cm の環に \\(N=200\\) 回巻いてあると、消磁に必要な逆向きの電流は \\(I=H_c\\,2\\pi R/N=316\\times0.314/200=0.496\\) A です。ループの面積は 1 周期あたり \\(2.27\\ \\mathrm{kJ/m^3}\\) で、50 Hz なら \\(113\\ \\mathrm{kW/m^3}\\)、鋼 1 キログラムあたりおよそ \\(14\\) W になります。実際の変圧器の鉄心にケイ素鋼を使うのはそのためで、ここでのケイ素鋼の模型のループは 1 周期あたり約 \\(0.41\\ \\mathrm{kJ/m^3}\\) しか失いません。"
+        ],
+        "caution": [
+          "The Jiles–Atherton model is a phenomenological fit with five parameters, not a calculation from domains; the parameter sets here are chosen to resemble each kind of steel, not to match a datasheet. Eddy currents, which add to the loss at mains frequency, are left out, and so is the slow aging of real magnets. A quarter of the ring is cut away to show the flux; a real gap would shear the loop over and change the result.",
+          "ジャイルズ・アサートン模型は 5 つのパラメータをもつ現象論的なあてはめで、磁区からの計算ではありません。ここでのパラメータは、それぞれの種類の鋼に似せて選んだもので、特定の製品のデータに合わせたものではありません。商用周波数で損失を増やす渦電流と、実際の磁石のゆっくりした劣化は省いています。磁束が見えるように環の 4 分の 1 を切り取って描いていますが、本当にすき間があればループは傾き、結果は変わります。"
+        ],
+        "question": [
+          "Why does a permanent magnet need a material with a wide hysteresis loop?",
+          "永久磁石には、ヒステリシスループの広い材料が必要なのはなぜですか？"
+        ],
+        "answer": [
+          "It must keep a large remanence \\(B_r\\) with no current, and resist being demagnetized by stray and self fields, which takes a large coercivity \\(H_c\\). Both mean a wide, tall loop; a transformer core wants the opposite, a thin loop that wastes little energy per cycle.",
+          "電流がなくても大きな残留磁束密度 \\(B_r\\) を保ち、外からの場や自分自身の場で消磁されないようにする必要があり、それには大きな保磁力 \\(H_c\\) がいります。どちらも幅が広く背の高いループを意味します。変圧器の鉄心はその逆で、1 周期あたりの損失が少ない細いループが望まれます。"
+        ],
+        "params": [
+          [
+            "mat",
+            "Material",
+            "材料",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Mild steel",
+                "軟鋼"
+              ],
+              [
+                "Silicon steel",
+                "ケイ素鋼"
+              ],
+              [
+                "Magnet steel",
+                "磁石鋼"
+              ]
+            ]
+          ],
+          [
+            "amp",
+            "Peak field \\(H_{\\max}/H_{\\rm ref}\\)",
+            "最大の場 \\(H_{\\max}/H_{\\rm ref}\\)",
+            0.2,
+            3,
+            0.05,
+            1.5
+          ],
+          [
+            "ph",
+            "Point on the cycle (°)",
+            "周期上の位置（°）",
+            0,
+            360,
+            1,
+            90
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.641 Electromagnetic Fields, Forces, and Motion (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2009/"
+      }
+    ]
+  },
+  {
     "slug": "hilbert-spaces",
     "title": [
       "Hilbert spaces and compact operators: the spectral theorem in infinite dimensions",
@@ -52037,6 +52295,227 @@
     ]
   },
   {
+    "slug": "em-waves-in-media",
+    "title": [
+      "Electromagnetic waves in matter: Fresnel, dispersion and skin depth",
+      "物質中の電磁波：フレネル・分散・表皮深さ"
+    ],
+    "description": [
+      "Light in matter is a wave that drives every charge it meets, and everything optics knows about glass, water and metal comes from how those charges answer back. In a transparent dielectric the bound electrons oscillate a little behind the field and reradiate, and the sum of their wavelets with the incident wave is a wave that travels more slowly, at \\(c/n\\) with \\(n=\\sqrt{\\varepsilon_r}\\). Where two media meet, Maxwell's equations require the tangential parts of \\(\\mathbf E\\) and \\(\\mathbf H\\) to match on both sides; that one requirement gives the law of reflection, Snell's law and the Fresnel equations for how much is reflected, which depends on the polarization and vanishes for p light at Brewster's angle, while beyond the critical angle all of it is reflected. The response is not instantaneous, so \\(n\\) depends on frequency: a bound electron is a damped oscillator with a resonance \\(\\omega_0\\), and the Lorentz model makes \\(\\varepsilon(\\omega)=1+\\omega_p^2/(\\omega_0^2-\\omega^2-i\\gamma\\omega)\\) complex, its real part giving the index and its imaginary part absorption, with the two tied together by causality through the Kramers–Kronig relations. In a metal the electrons are free, \\(\\omega_0=0\\), and \\(\\varepsilon\\) is negative below the plasma frequency \\(\\omega_p\\): a wave cannot propagate, dies within a skin depth, and is reflected, which is why metals shine, and why above \\(\\omega_p\\), in the ultraviolet, they turn transparent. These experiments reflect a laser from a glass block with its field drawn on the beams, drive a bound electron through its resonance while the index and absorption are plotted beside it, and follow the skin depth and reflectance of copper, aluminium and sodium from radio waves to the ultraviolet.",
+      "物質の中の光は、出会うすべての電荷を揺さぶる波であり、ガラスや水や金属について光学が知っていることはすべて、それらの電荷がどう応えるかから生まれます。透明な誘電体では束縛電子が場より少し遅れて振動して再放射し、その素元波と入射波の和が、ゆっくり進む波、すなわち \\(n=\\sqrt{\\varepsilon_r}\\) として速さ \\(c/n\\) の波になります。二つの媒質が接するところでは、マクスウェル方程式により \\(\\mathbf E\\) と \\(\\mathbf H\\) の接線成分が両側で一致しなければなりません。このただ一つの要請から、反射の法則、スネルの法則、そしてどれだけ反射されるかを与えるフレネルの式が出てきます。反射は偏光によって異なり、p 偏光ではブルースター角で 0 になり、臨界角を超えるとすべてが反射されます。応答は瞬間的ではないので、\\(n\\) は周波数によります。束縛電子は共鳴 \\(\\omega_0\\) をもつ減衰振動子で、ローレンツ模型では \\(\\varepsilon(\\omega)=1+\\omega_p^2/(\\omega_0^2-\\omega^2-i\\gamma\\omega)\\) が複素数になり、実部が屈折率を、虚部が吸収を与え、両者は因果律によってクラマース・クローニッヒの関係で結ばれています。金属では電子は自由で \\(\\omega_0=0\\) となり、プラズマ周波数 \\(\\omega_p\\) より下では \\(\\varepsilon\\) が負になります。波は伝わることができず、表皮深さの中で消え、反射されます。金属が光るのはそのためで、\\(\\omega_p\\) より上の紫外では金属は透明になります。ここでの実験では、光線の上に電場を描いたレーザー光をガラスのブロックで反射させ、束縛電子をその共鳴を通して駆動しながら横に屈折率と吸収を描き、銅、アルミニウム、ナトリウムの表皮深さと反射率を電波から紫外まで追います。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Electromagnetism (Maxwell equations, plane waves), fields in matter (permittivity, boundary conditions), complex numbers, the damped driven oscillator",
+      "電磁気学（マクスウェル方程式、平面波）、物質中の場（誘電率、境界条件）、複素数、減衰のある強制振動"
+    ],
+    "source": "MIT OpenCourseWare · 8.07 Electromagnetism II (Fall 2012)",
+    "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/",
+    "labs": [
+      {
+        "id": "emw-fresnel",
+        "title": [
+          "1. Reflection and refraction: the Fresnel equations",
+          "1. 反射と屈折：フレネルの式"
+        ],
+        "body": [
+          "A laser beam in a medium of index \\(n_1\\) strikes the flat face of a block of index \\(n_2\\). Drag the gold source to change the angle. The reflected beam leaves at the same angle, the transmitted beam bends by Snell's law \\(n_1\\sin\\theta_i=n_2\\sin\\theta_t\\), and the thickness of each beam shows its share of the power. How much is reflected comes from matching the tangential fields at the surface, and the answer depends on the polarization. For s light, whose field is perpendicular to the plane of incidence, \\(r_s=(n_1\\cos\\theta_i-n_2\\cos\\theta_t)/(n_1\\cos\\theta_i+n_2\\cos\\theta_t)\\); for p light, whose field lies in that plane, \\(r_p=(n_2\\cos\\theta_i-n_1\\cos\\theta_t)/(n_2\\cos\\theta_i+n_1\\cos\\theta_t)\\). The thin waves drawn along the beams are those fields with their true amplitudes and signs: going into a denser medium the reflected s wave is flipped. \\(r_p\\) passes through zero at Brewster's angle \\(\\tan\\theta_B=n_2/n_1\\), where the reflected and refracted beams are at right angles and the dipoles in the glass, oscillating along the would-be reflected beam, cannot radiate that way; the reflection from water or a road at that angle is pure s light, and polarizing sunglasses remove it. Make \\(n_1>n_2\\) and past the critical angle \\(\\sin\\theta_c=n_2/n_1\\) Snell's law has no solution: both reflectances are exactly one, the field leaks a fraction of a wavelength into the second medium as an evanescent wave, and the reflected wave returns with a phase shift that differs between s and p. The graph beside the scene plots \\(R_s\\) and \\(R_p\\) for every angle.",
+          "屈折率 \\(n_1\\) の媒質の中のレーザー光が、屈折率 \\(n_2\\) のブロックの平らな面に当たります。金色の光源をドラッグすると角度が変わります。反射光は同じ角度で出ていき、透過光はスネルの法則 \\(n_1\\sin\\theta_i=n_2\\sin\\theta_t\\) に従って曲がり、それぞれの光線の太さは光の強さの配分を表します。どれだけ反射されるかは、表面で場の接線成分をつなぐことから決まり、その答えは偏光によって異なります。場が入射面に垂直な s 偏光では \\(r_s=(n_1\\cos\\theta_i-n_2\\cos\\theta_t)/(n_1\\cos\\theta_i+n_2\\cos\\theta_t)\\)、場が入射面内にある p 偏光では \\(r_p=(n_2\\cos\\theta_i-n_1\\cos\\theta_t)/(n_2\\cos\\theta_i+n_1\\cos\\theta_t)\\) です。光線に沿って描いた細い波は、本当の振幅と符号をもったその場です。密な媒質に入るとき、反射した s 波は反転します。\\(r_p\\) はブルースター角 \\(\\tan\\theta_B=n_2/n_1\\) で 0 を通ります。そこでは反射光と屈折光が直角になり、ガラスの中で反射光の方向に沿って振動する双極子はその方向へ放射できないのです。その角度で水面や道路から反射した光は純粋な s 偏光で、偏光サングラスはそれを取り除きます。\\(n_1>n_2\\) にして臨界角 \\(\\sin\\theta_c=n_2/n_1\\) を超えると、スネルの法則に解がなくなります。どちらの反射率もちょうど 1 になり、場は減衰波として第 2 の媒質に波長の何分の 1 かだけしみ込み、反射波は s と p で異なる位相のずれをもって戻ります。横のグラフは、すべての角度について \\(R_s\\) と \\(R_p\\) を描いたものです。"
+        ],
+        "formula": "n_1\\sin\\theta_i=n_2\\sin\\theta_t,\\qquad r_s=\\frac{n_1\\cos\\theta_i-n_2\\cos\\theta_t}{n_1\\cos\\theta_i+n_2\\cos\\theta_t},\\qquad r_p=\\frac{n_2\\cos\\theta_i-n_1\\cos\\theta_t}{n_2\\cos\\theta_i+n_1\\cos\\theta_t},\\qquad R=|r|^2,\\quad T=1-R,\\qquad \\tan\\theta_B=\\frac{n_2}{n_1},\\quad \\sin\\theta_c=\\frac{n_2}{n_1}",
+        "example": [
+          "Air to glass, \\(n_2=1.5\\), at \\(45^\\circ\\): \\(\\sin\\theta_t=\\sin45^\\circ/1.5=0.471\\), so \\(\\theta_t=28.13^\\circ\\), \\(\\cos\\theta_t=0.882\\). Then \\(r_s=(0.707-1.323)/(0.707+1.323)=-0.303\\) and \\(R_s=0.092\\), while \\(r_p=(1.061-0.882)/(1.061+0.882)=0.092\\) and \\(R_p=0.0085\\). At normal incidence both are \\(0.04\\); the Brewster angle is \\(\\arctan1.5=56.31^\\circ\\). From inside the glass the critical angle is \\(\\arcsin(1/1.5)=41.81^\\circ\\).",
+          "空気からガラス（\\(n_2=1.5\\)）に \\(45^\\circ\\) で入ると、\\(\\sin\\theta_t=\\sin45^\\circ/1.5=0.471\\) なので \\(\\theta_t=28.13^\\circ\\)、\\(\\cos\\theta_t=0.882\\) です。すると \\(r_s=(0.707-1.323)/(0.707+1.323)=-0.303\\)、\\(R_s=0.092\\)、一方 \\(r_p=(1.061-0.882)/(1.061+0.882)=0.092\\)、\\(R_p=0.0085\\) です。垂直入射ではどちらも \\(0.04\\) で、ブルースター角は \\(\\arctan1.5=56.31^\\circ\\) です。ガラスの内側からの臨界角は \\(\\arcsin(1/1.5)=41.81^\\circ\\) です。"
+        ],
+        "caution": [
+          "The sign of \\(r_p\\) depends on how the p field directions are chosen; here they are chosen so that \\(r_p=-r_s\\) at normal incidence, and the waves drawn on the beams follow the same choice. The media are lossless and non-magnetic, the surface is flat and infinite, and the wave is a plane wave, so the finite beam width drawn in the scene is for illustration; the field waves are drawn with a wavelength far longer than that of light.",
+          "\\(r_p\\) の符号は p 偏光の場の向きの選び方によります。ここでは垂直入射で \\(r_p=-r_s\\) となるように選び、光線に描いた波も同じ選び方に従っています。媒質は損失がなく磁性もなく、表面は平らで無限に広く、波は平面波とします。そのため図の光線の有限の幅は説明のためのものです。場の波は、光よりずっと長い波長で描いています。"
+        ],
+        "question": [
+          "Why does light reflected from a lake at a low sun appear strongly polarized?",
+          "日が低いとき、湖で反射した光が強く偏光しているのはなぜですか？"
+        ],
+        "answer": [
+          "Near Brewster's angle (about \\(53^\\circ\\) for water) the p reflectance is almost zero, so the reflected light is mostly s-polarized, with its field horizontal. Polarizing sunglasses block horizontal fields and remove the glare.",
+          "ブルースター角（水では約 \\(53^\\circ\\)）の近くでは p 偏光の反射率がほぼ 0 なので、反射光はほとんど s 偏光で、場は水平です。偏光サングラスは水平な場を遮り、ぎらつきを取り除きます。"
+        ],
+        "params": [
+          [
+            "n1",
+            "Index \\(n_1\\) of the first medium",
+            "第 1 の媒質の屈折率 \\(n_1\\)",
+            1,
+            2.5,
+            0.01,
+            1
+          ],
+          [
+            "n2",
+            "Index \\(n_2\\) of the block",
+            "ブロックの屈折率 \\(n_2\\)",
+            1,
+            2.5,
+            0.01,
+            1.5
+          ],
+          [
+            "th",
+            "Angle of incidence \\(\\theta_i\\) (°)",
+            "入射角 \\(\\theta_i\\)（°）",
+            0,
+            89,
+            0.5,
+            45
+          ],
+          [
+            "pol",
+            "Polarization",
+            "偏光",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "s (perpendicular)",
+                "s（垂直）"
+              ],
+              [
+                "p (in the plane)",
+                "p（面内）"
+              ]
+            ]
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.07 Electromagnetism II (Fall 2012)",
+        "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/"
+      },
+      {
+        "id": "emw-lorentz",
+        "title": [
+          "2. Dispersion: the Lorentz oscillator",
+          "2. 分散：ローレンツ振動子"
+        ],
+        "body": [
+          "Model each electron in a dielectric as a charge on a spring: natural frequency \\(\\omega_0\\), damping \\(\\gamma\\), driven by the light's field \\(E_0\\cos\\omega t\\). In steady state it oscillates at the driving frequency with amplitude \\(1/\\sqrt{(\\omega_0^2-\\omega^2)^2+\\gamma^2\\omega^2}\\) times its static response and a lag \\(\\phi\\) with \\(\\tan\\phi=\\gamma\\omega/(\\omega_0^2-\\omega^2)\\). The animation shows that one electron against the field: well below resonance its dipole moment follows the field almost in step, at \\(\\omega_0\\) it lags by a quarter cycle and absorbs most, above it the dipole swings against the field. A density \\(N\\) of such dipoles gives the permittivity \\(\\varepsilon(\\omega)=1+\\omega_p^2/(\\omega_0^2-\\omega^2-i\\gamma\\omega)\\) with \\(\\omega_p^2=Ne^2/\\varepsilon_0m\\), and the complex index \\(n+i\\kappa=\\sqrt{\\varepsilon}\\). Plotted against frequency, \\(n\\) rises slowly below the resonance (normal dispersion, why blue light bends more than red in glass), swings down through it (anomalous dispersion, shaded) while \\(\\kappa\\) peaks, and between \\(\\omega_0\\) and \\(\\omega_L=\\sqrt{\\omega_0^2+\\omega_p^2}\\) the real permittivity is negative and the medium reflects strongly, the reststrahlen band of ionic crystals. The two curves are not independent: causality, the fact that the dipole cannot respond before the field arrives, makes \\(\\varepsilon(\\omega)\\) analytic in the upper half plane, and the Kramers–Kronig relations then fix the index at every frequency from the absorption at all frequencies.",
+          "誘電体の中の電子を、ばねにつながれた電荷と見なします。固有振動数 \\(\\omega_0\\)、減衰 \\(\\gamma\\) で、光の場 \\(E_0\\cos\\omega t\\) に駆動されます。定常状態では駆動の周波数で振動し、振幅は静的な応答の \\(1/\\sqrt{(\\omega_0^2-\\omega^2)^2+\\gamma^2\\omega^2}\\) 倍、遅れ \\(\\phi\\) は \\(\\tan\\phi=\\gamma\\omega/(\\omega_0^2-\\omega^2)\\) です。アニメーションはその一つの電子を場と並べて示します。共鳴よりずっと下では双極子モーメントは場にほぼそろって追従し、\\(\\omega_0\\) では 4 分の 1 周期遅れて吸収が最大になり、その上では双極子は場と逆向きに振れます。密度 \\(N\\) のこうした双極子から、\\(\\omega_p^2=Ne^2/\\varepsilon_0m\\) として誘電率 \\(\\varepsilon(\\omega)=1+\\omega_p^2/(\\omega_0^2-\\omega^2-i\\gamma\\omega)\\) と、複素屈折率 \\(n+i\\kappa=\\sqrt{\\varepsilon}\\) が得られます。周波数に対して描くと、\\(n\\) は共鳴より下でゆっくり増え（正常分散。ガラスで青い光が赤い光より大きく曲がる理由です）、共鳴を通るところで下がり（異常分散、陰の部分）、そこで \\(\\kappa\\) が山になります。\\(\\omega_0\\) と \\(\\omega_L=\\sqrt{\\omega_0^2+\\omega_p^2}\\) の間では誘電率の実部が負になり、媒質は強く反射します。イオン結晶の残留線の帯です。二つの曲線は独立ではありません。双極子は場が届く前には応答できないという因果律によって \\(\\varepsilon(\\omega)\\) は上半平面で解析的になり、クラマース・クローニッヒの関係によって、あらゆる周波数での屈折率がすべての周波数での吸収から決まります。"
+        ],
+        "formula": "m\\ddot x+m\\gamma\\dot x+m\\omega_0^2x=-eE_0\\cos\\omega t,\\qquad \\varepsilon(\\omega)=1+\\frac{\\omega_p^2}{\\omega_0^2-\\omega^2-i\\gamma\\omega},\\quad \\omega_p^2=\\frac{Ne^2}{\\varepsilon_0m},\\qquad n+i\\kappa=\\sqrt{\\varepsilon},\\qquad \\tan\\phi=\\frac{\\gamma\\omega}{\\omega_0^2-\\omega^2},\\qquad \\int_0^\\infty\\omega\\,\\varepsilon(\\omega)\\,d\\omega=\\frac{\\pi}{2}\\omega_p^2",
+        "example": [
+          "Take \\(\\omega_p=0.7\\,\\omega_0\\) and \\(\\gamma=0.12\\,\\omega_0\\). At \\(\\omega=0.9\\,\\omega_0\\), \\(\\omega_0^2-\\omega^2=0.19\\) and \\(\\gamma\\omega=0.108\\), so \\(\\varepsilon=1+0.49(0.19+0.108i)/(0.19^2+0.108^2)=2.950+1.108i\\), giving \\(n=1.746\\) and \\(\\kappa=0.317\\). The lag is \\(\\arctan(0.108/0.19)=29.6^\\circ\\). The intensity falls by \\(e\\) in \\(\\lambda_0/4\\pi\\kappa=0.25\\,\\lambda_0\\): this close to resonance the medium is nearly opaque. For a static field \\(n=\\sqrt{1.49}=1.22\\).",
+          "\\(\\omega_p=0.7\\,\\omega_0\\)、\\(\\gamma=0.12\\,\\omega_0\\) とします。\\(\\omega=0.9\\,\\omega_0\\) では \\(\\omega_0^2-\\omega^2=0.19\\)、\\(\\gamma\\omega=0.108\\) なので、\\(\\varepsilon=1+0.49(0.19+0.108i)/(0.19^2+0.108^2)=2.950+1.108i\\) となり、\\(n=1.746\\)、\\(\\kappa=0.317\\) です。遅れは \\(\\arctan(0.108/0.19)=29.6^\\circ\\) です。強度は \\(\\lambda_0/4\\pi\\kappa=0.25\\,\\lambda_0\\) で \\(1/e\\) になり、共鳴にこれほど近いと媒質はほとんど不透明です。静的な場では \\(n=\\sqrt{1.49}=1.22\\) です。"
+        ],
+        "caution": [
+          "Real materials have many resonances, each with its own strength; a single oscillator is the simplest case. The model treats the local field as the applied field, which is accurate for a gas; in a dense solid the Clausius–Mossotti correction shifts the resonance. Frequencies are in units of \\(\\omega_0\\).",
+          "本物の物質には多くの共鳴があり、それぞれに強さがあります。一つの振動子はもっとも簡単な場合です。この模型は局所的な場を加えた場と同じに扱っていて、気体では正確ですが、密な固体ではクラウジウス・モソッティの補正が共鳴をずらします。周波数は \\(\\omega_0\\) を単位とします。"
+        ],
+        "question": [
+          "Why does glass bend blue light more than red light?",
+          "ガラスが赤い光より青い光を大きく曲げるのはなぜですか？"
+        ],
+        "answer": [
+          "Glass's electronic resonances are in the ultraviolet, so visible light sits below them, on the rising side of \\(n(\\omega)\\). Blue is closer to the resonance than red, so its index is higher and it refracts more: normal dispersion.",
+          "ガラスの電子の共鳴は紫外にあるので、可視光はその下、\\(n(\\omega)\\) が増えていく側にあります。青は赤より共鳴に近いので屈折率が大きく、より強く屈折します。これが正常分散です。"
+        ],
+        "params": [
+          [
+            "w",
+            "Driving frequency \\(\\omega/\\omega_0\\)",
+            "駆動の周波数 \\(\\omega/\\omega_0\\)",
+            0.2,
+            2.2,
+            0.01,
+            0.9
+          ],
+          [
+            "g",
+            "Damping \\(\\gamma/\\omega_0\\)",
+            "減衰 \\(\\gamma/\\omega_0\\)",
+            0.02,
+            0.6,
+            0.01,
+            0.12
+          ],
+          [
+            "wp",
+            "Strength \\(\\omega_p/\\omega_0\\)",
+            "強さ \\(\\omega_p/\\omega_0\\)",
+            0.2,
+            1.5,
+            0.05,
+            0.7
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.07 Electromagnetism II (Fall 2012)",
+        "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/"
+      },
+      {
+        "id": "emw-skin",
+        "title": [
+          "3. Metals: skin depth and the plasma frequency",
+          "3. 金属：表皮深さとプラズマ周波数"
+        ],
+        "body": [
+          "In a metal the conduction electrons are free: set \\(\\omega_0=0\\) in the Lorentz model and it becomes the Drude model, \\(\\varepsilon(\\omega)=1-\\omega_p^2/\\omega(\\omega+i\\gamma)\\), with the plasma frequency set by the electron density and the collision rate by the d.c. conductivity, \\(\\gamma=\\varepsilon_0\\omega_p^2/\\sigma\\). Three regimes follow, and the graph runs through all of them from 1 MHz to the ultraviolet. At low frequency, \\(\\omega\\ll\\gamma\\), the current simply follows Ohm's law, the wave diffuses into the metal and dies within the skin depth \\(\\delta=\\sqrt{2/\\mu_0\\sigma\\omega}\\): 8.4 mm in copper at 50 Hz, 1.3 micrometres at the 2.45 GHz of a microwave oven. That is why thick cables are no better than thin ones at high frequency, and why a thin metal film shields so well. Between \\(\\gamma\\) and \\(\\omega_p\\), which for metals covers the infrared and the visible, the electrons respond with inertia rather than resistance, \\(\\varepsilon\\) is large and negative, the skin depth levels off near \\(c/\\omega_p\\), a few tens of nanometres, and almost all the light is reflected: metals shine. Above \\(\\omega_p\\), \\(\\varepsilon\\) turns positive, the electrons can no longer screen the field, and the metal becomes transparent. For the alkali metals this happens in the near ultraviolet, as R. W. Wood found in 1933: sodium transmits light below about 210 nm, close to the free-electron estimate \\(hc/\\hbar\\omega_p=205\\) nm. The panel below the reflectance shows the field just inside the surface at the chosen frequency, decaying as \\(e^{-z/\\delta}\\) while it oscillates.",
+          "金属では伝導電子は自由です。ローレンツ模型で \\(\\omega_0=0\\) とするとドルーデ模型 \\(\\varepsilon(\\omega)=1-\\omega_p^2/\\omega(\\omega+i\\gamma)\\) になり、プラズマ周波数は電子密度で、衝突率は直流の伝導率で \\(\\gamma=\\varepsilon_0\\omega_p^2/\\sigma\\) と決まります。そこから三つの領域が生まれ、グラフは 1 MHz から紫外までそのすべてを通ります。低い周波数 \\(\\omega\\ll\\gamma\\) では、電流はただオームの法則に従い、波は金属の中へ拡散して、表皮深さ \\(\\delta=\\sqrt{2/\\mu_0\\sigma\\omega}\\) の中で消えます。銅では 50 Hz で 8.4 mm、電子レンジの 2.45 GHz では 1.3 マイクロメートルです。高い周波数では太いケーブルが細いものより優れていない理由、薄い金属の膜がよく遮へいする理由がこれです。\\(\\gamma\\) と \\(\\omega_p\\) の間、金属では赤外と可視にあたる領域では、電子は抵抗ではなく慣性で応答し、\\(\\varepsilon\\) は大きな負の値になり、表皮深さは \\(c/\\omega_p\\) の近く、数十ナノメートルで平らになり、光はほとんどすべて反射されます。金属が光るのはそのためです。\\(\\omega_p\\) より上では \\(\\varepsilon\\) が正になり、電子はもう場を遮れず、金属は透明になります。アルカリ金属ではこれが近紫外で起こり、1933 年に R. W. ウッドが見つけたように、ナトリウムは約 210 nm より短い波長の光を通します。自由電子からの見積もり \\(hc/\\hbar\\omega_p=205\\) nm に近い値です。反射率の下の図は、選んだ周波数で表面のすぐ内側の場が振動しながら \\(e^{-z/\\delta}\\) のように減衰する様子です。"
+        ],
+        "formula": "\\varepsilon(\\omega)=1-\\frac{\\omega_p^2}{\\omega(\\omega+i\\gamma)},\\quad \\gamma=\\frac{\\varepsilon_0\\omega_p^2}{\\sigma},\\qquad \\delta=\\frac{c}{\\omega\\kappa}\\ \\xrightarrow{\\ \\omega\\ll\\gamma\\ }\\ \\sqrt{\\frac{2}{\\mu_0\\sigma\\omega}},\\qquad R=\\Bigl|\\frac{1-N}{1+N}\\Bigr|^2,\\qquad 1-R\\approx\\sqrt{\\frac{8\\varepsilon_0\\omega}{\\sigma}}",
+        "example": [
+          "Copper has \\(8.47\\times10^{28}\\) free electrons per cubic metre, so \\(\\omega_p=\\sqrt{Ne^2/\\varepsilon_0m}=1.64\\times10^{16}\\ \\mathrm{s^{-1}}\\), \\(\\hbar\\omega_p=10.8\\) eV, and with \\(\\sigma=5.96\\times10^7\\) S/m the collision rate is \\(\\gamma=4.0\\times10^{13}\\ \\mathrm{s^{-1}}\\), a relaxation time of 25 fs. At 2.45 GHz, \\(\\delta=\\sqrt{2/(\\mu_0\\sigma\\omega)}\\) \\(=\\sqrt{2/(4\\pi\\times10^{-7}\\times5.96\\times10^7\\times1.54\\times10^{10})}\\) \\(=1.32\\ \\mu\\)m, and the Hagen–Rubens law gives \\(1-R=\\sqrt{8\\varepsilon_0\\omega/\\sigma}=1.35\\times10^{-4}\\): a microwave oven wall absorbs about one part in seven thousand.",
+          "銅は 1 立方メートルあたり \\(8.47\\times10^{28}\\) 個の自由電子をもつので、\\(\\omega_p=\\sqrt{Ne^2/\\varepsilon_0m}=1.64\\times10^{16}\\ \\mathrm{s^{-1}}\\)、\\(\\hbar\\omega_p=10.8\\) eV です。\\(\\sigma=5.96\\times10^7\\) S/m から衝突率は \\(\\gamma=4.0\\times10^{13}\\ \\mathrm{s^{-1}}\\)、緩和時間にして 25 fs です。2.45 GHz では \\(\\delta=\\sqrt{2/(\\mu_0\\sigma\\omega)}\\) \\(=\\sqrt{2/(4\\pi\\times10^{-7}\\times5.96\\times10^7\\times1.54\\times10^{10})}\\) \\(=1.32\\ \\mu\\)m で、ハーゲン・ルーベンスの法則から \\(1-R=\\sqrt{8\\varepsilon_0\\omega/\\sigma}=1.35\\times10^{-4}\\) です。電子レンジの壁は約 7000 分の 1 しか吸収しません。"
+        ],
+        "caution": [
+          "The free-electron Drude model leaves out interband transitions, which colour copper and gold and make real aluminium dip in reflectance near 1.5 eV; it also ignores the anomalous skin effect, which matters in very pure metals at low temperature. The numbers are free-electron estimates from the electron density and room-temperature conductivity.",
+          "自由電子のドルーデ模型はバンド間遷移を省いています。銅や金の色はそれによるもので、本物のアルミニウムの反射率が 1.5 eV 付近でへこむのもそのためです。また、低温のとても純粋な金属で重要になる異常表皮効果も無視しています。数値は電子密度と室温の伝導率からの自由電子の見積もりです。"
+        ],
+        "question": [
+          "Why are metals shiny but transparent in the far ultraviolet?",
+          "金属が光っているのに、遠紫外では透明なのはなぜですか？"
+        ],
+        "answer": [
+          "Below the plasma frequency the free electrons follow the field and screen it out, so \\(\\varepsilon<0\\) and the wave is reflected. Above it they cannot keep up, \\(\\varepsilon\\) becomes positive and the wave propagates through.",
+          "プラズマ周波数より下では自由電子が場に追従して場を遮るので \\(\\varepsilon<0\\) となり、波は反射されます。それより上では電子が追従できず、\\(\\varepsilon\\) が正になって波は通り抜けます。"
+        ],
+        "params": [
+          [
+            "metal",
+            "Metal",
+            "金属",
+            0,
+            2,
+            1,
+            2,
+            [
+              [
+                "Copper",
+                "銅"
+              ],
+              [
+                "Aluminium",
+                "アルミニウム"
+              ],
+              [
+                "Sodium",
+                "ナトリウム"
+              ]
+            ]
+          ],
+          [
+            "lf",
+            "Frequency \\(\\log_{10}(f/\\mathrm{Hz})\\)",
+            "周波数 \\(\\log_{10}(f/\\mathrm{Hz})\\)",
+            6,
+            17,
+            0.02,
+            14.8
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.07 Electromagnetism II (Fall 2012)",
+        "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/"
+      }
+    ]
+  },
+  {
     "slug": "railway-wheelsets",
     "title": [
       "Railway wheelsets: how a train steers itself",
@@ -52239,6 +52718,226 @@
         ],
         "source": "S. Iwnicki, M. Spiryagin, C. Cole and T. McSweeney (eds.) · Handbook of Railway Vehicle Dynamics, 2nd edition, CRC Press (2019)",
         "url": "https://www.routledge.com/Handbook-of-Railway-Vehicle-Dynamics-Second-Edition/Iwnicki-Spiryagin-Cole-McSweeney/p/book/9781138602854"
+      }
+    ]
+  },
+  {
+    "slug": "waveguides-transmission-lines",
+    "title": [
+      "Waveguides and transmission lines: guided waves and resonant cavities",
+      "導波管と伝送線路：導かれる波と共振空洞"
+    ],
+    "description": [
+      "Once a signal's wavelength is no longer much larger than the circuit that carries it, wires stop behaving like wires and become guides for electromagnetic waves. A pair of conductors, a coaxial cable or a printed trace over a ground plane, carries a wave of voltage and current that travels at nearly the speed of light, and the ratio of voltage to current in that wave is a property of the line itself, its characteristic impedance \\(Z_0\\), typically 50 or 75 ohms. Where the line meets a load of a different impedance part of the wave is reflected, with reflection coefficient \\(\\Gamma=(Z_L-Z_0)/(Z_L+Z_0)\\): an open end returns the pulse upright, a short returns it inverted, and only a matched load absorbs it all, which is why every high-speed link is terminated. At microwave frequencies a single hollow metal pipe does better than a pair of wires. The field inside must vanish along the walls, so only certain transverse patterns, the modes, fit; each has a cutoff frequency below which it cannot travel at all, and above it the wave zigzags between the walls, its crests running faster than light while its energy travels slower. Close both ends of the pipe and the travelling waves become standing waves at discrete frequencies, the resonances of a cavity, like the modes of a violin string in three dimensions, and counting them at high frequency gives Weyl's law, the starting point of the theory of black-body radiation. These experiments send a pulse down a line and watch its echoes in time and space, show the field of the modes in a WR-90 waveguide beside their dispersion curves, and let you tune a copper cavity by moving its lid.",
+      "信号の波長が、それを運ぶ回路より十分大きいとは言えなくなると、導線は導線としてふるまうのをやめ、電磁波を導く道になります。一対の導体、すなわち同軸ケーブルやグランド面の上のプリント配線は、ほぼ光の速さで進む電圧と電流の波を運び、その波の電圧と電流の比は線路そのものの性質、特性インピーダンス \\(Z_0\\) で、ふつう 50 Ω か 75 Ω です。線路が異なるインピーダンスの負荷につながるところでは、波の一部が反射係数 \\(\\Gamma=(Z_L-Z_0)/(Z_L+Z_0)\\) で反射されます。開放端はパルスをそのまま返し、短絡端は反転させて返し、整合した負荷だけがすべてを吸収します。あらゆる高速の伝送路が終端されているのはそのためです。マイクロ波の周波数では、一対の導線より中空の金属管 1 本のほうが優れています。内部の場は壁に沿って 0 にならなければならないので、断面には特定の模様、すなわちモードしか収まりません。各モードにはしゃ断周波数があり、それより下ではまったく進めず、それより上では波は壁の間をジグザグに進み、山は光より速く動き、エネルギーは光より遅く進みます。管の両端を閉じると、進む波は離散的な周波数の定在波、すなわち空洞の共振になります。3 次元のバイオリンの弦のモードのようなもので、高い周波数でそれを数えるとワイルの法則が得られ、黒体放射の理論の出発点になります。ここでの実験では、線路にパルスを送ってそのこだまを時間と空間の中で見て、WR-90 導波管のモードの場を分散曲線と並べて示し、ふたを動かして銅の空洞を同調させます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Electromagnetic waves in matter (reflection, boundary conditions on conductors), circuits (impedance), the wave equation and separation of variables",
+      "物質中の電磁波（反射、導体での境界条件）、電気回路（インピーダンス）、波動方程式と変数分離"
+    ],
+    "source": "MIT OpenCourseWare · 6.013 Electromagnetics and Applications (Spring 2009)",
+    "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/",
+    "labs": [
+      {
+        "id": "wg-tline",
+        "title": [
+          "1. Echoes on a transmission line",
+          "1. 伝送線路のこだま"
+        ],
+        "body": [
+          "A coaxial cable is two conductors with a fixed geometry, so it has an inductance \\(\\mathcal L\\) and a capacitance \\(\\mathcal C\\) per metre, and the telegrapher's equations \\(\\partial V/\\partial x=-\\mathcal L\\,\\partial I/\\partial t\\), \\(\\partial I/\\partial x=-\\mathcal C\\,\\partial V/\\partial t\\) combine into a wave equation with speed \\(1/\\sqrt{\\mathcal{LC}}\\), about two thirds of \\(c\\) in a polyethylene cable. A wave going one way has \\(V=Z_0I\\) with \\(Z_0=\\sqrt{\\mathcal L/\\mathcal C}\\); a wave going the other way has \\(V=-Z_0I\\). At a load the voltage and current must also satisfy \\(V=Z_LI\\), and the only way to meet both conditions is to add a reflected wave with \\(\\Gamma_L=(Z_L-Z_0)/(Z_L+Z_0)\\) times the incident voltage. Here a source with internal resistance \\(Z_s\\) launches a short pulse of height \\(Z_0/(Z_0+Z_s)\\) times its voltage. At the load a fraction \\(\\Gamma_L\\) comes back; at the source, which looks to the line like another load, a fraction \\(\\Gamma_S\\) of that returns again, and so on, each echo smaller by \\(\\Gamma_L\\Gamma_S\\). The left graph shows the line at one moment, with the forward and backward waves dashed; the right graph shows the whole history as a picture in position and time, where every bounce is a diagonal line, the lattice diagram engineers use to find reflections. Drag the time, change the load, and press Play to send the pulse. A load equal to \\(Z_0\\) swallows the pulse on arrival; a short or an open sends all of it back; a source matched to the line absorbs the echo.",
+          "同軸ケーブルは形の決まった 2 本の導体なので、1 メートルあたりのインダクタンス \\(\\mathcal L\\) とキャパシタンス \\(\\mathcal C\\) をもち、電信方程式 \\(\\partial V/\\partial x=-\\mathcal L\\,\\partial I/\\partial t\\)、\\(\\partial I/\\partial x=-\\mathcal C\\,\\partial V/\\partial t\\) を組み合わせると、速さ \\(1/\\sqrt{\\mathcal{LC}}\\) の波動方程式になります。ポリエチレンのケーブルでは \\(c\\) のおよそ 3 分の 2 です。一方向に進む波では \\(Z_0=\\sqrt{\\mathcal L/\\mathcal C}\\) として \\(V=Z_0I\\)、反対向きの波では \\(V=-Z_0I\\) です。負荷では電圧と電流が \\(V=Z_LI\\) も満たさなければならず、両方の条件を満たす唯一の方法は、入射電圧の \\(\\Gamma_L=(Z_L-Z_0)/(Z_L+Z_0)\\) 倍の反射波を加えることです。ここでは内部抵抗 \\(Z_s\\) の電源が、電圧の \\(Z_0/(Z_0+Z_s)\\) 倍の高さの短いパルスを送り出します。負荷でその \\(\\Gamma_L\\) 倍が戻り、線路から見ればもう一つの負荷である電源で、さらにその \\(\\Gamma_S\\) 倍が戻り、こだまは \\(\\Gamma_L\\Gamma_S\\) 倍ずつ小さくなっていきます。左のグラフはある瞬間の線路で、前進波と後退波を破線で示しています。右のグラフは全体の履歴を位置と時間の図にしたもので、反射のたびに斜めの線が現れます。技術者が反射を調べるのに使う格子図です。時刻をドラッグし、負荷を変え、再生を押してパルスを送ってください。\\(Z_0\\) に等しい負荷は到着したパルスを吸収し、短絡や開放はすべてを返し、線路に整合した電源はこだまを吸収します。"
+        ],
+        "formula": "\\frac{\\partial^2V}{\\partial x^2}=\\mathcal{LC}\\,\\frac{\\partial^2V}{\\partial t^2},\\qquad Z_0=\\sqrt{\\frac{\\mathcal L}{\\mathcal C}},\\qquad \\Gamma_L=\\frac{Z_L-Z_0}{Z_L+Z_0},\\quad \\Gamma_S=\\frac{Z_s-Z_0}{Z_s+Z_0},\\qquad V^+=V_s\\frac{Z_0}{Z_0+Z_s},\\qquad \\mathrm{VSWR}=\\frac{1+|\\Gamma|}{1-|\\Gamma|}",
+        "example": [
+          "A 50 Ω line from a 20 Ω source into a 150 Ω load: the launched pulse is \\(50/70=0.714\\,V_s\\). At the load \\(\\Gamma_L=100/200=0.5\\), so \\(0.357\\,V_s\\) returns, upright. At the source \\(\\Gamma_S=-30/70=-0.429\\), so \\(-0.153\\,V_s\\) goes out again, inverted, then \\(-0.077\\,V_s\\) comes back, and so on. A step would settle at \\(150/170=0.882\\,V_s\\), the d.c. divider, which is what the geometric series of all these echoes adds up to. The VSWR on the line is \\(1.5/0.5=3\\).",
+          "50 Ω の線路で、20 Ω の電源から 150 Ω の負荷を駆動します。送り出すパルスは \\(50/70=0.714\\,V_s\\) です。負荷では \\(\\Gamma_L=100/200=0.5\\) なので、\\(0.357\\,V_s\\) がそのままの向きで戻ります。電源では \\(\\Gamma_S=-30/70=-0.429\\) なので、\\(-0.153\\,V_s\\) が反転して再び出ていき、次に \\(-0.077\\,V_s\\) が戻り、以下同様です。ステップ入力なら \\(150/170=0.882\\,V_s\\) に落ち着きます。これは直流の分圧で、これらのこだまの等比級数の和になっています。線路上の電圧定在波比は \\(1.5/0.5=3\\) です。"
+        ],
+        "caution": [
+          "The line is lossless and the loads are pure resistances; a reactive load (a capacitor, an inductor) reflects a changed shape rather than a scaled copy. Time is measured in one-way transit times and the pulse is a Gaussian of fixed width. Real cables add a small loss that rounds and shrinks the echoes.",
+          "線路は損失がなく、負荷は純粋な抵抗とします。リアクタンスをもつ負荷（コンデンサーやコイル）は、縮尺した複製ではなく形の変わったパルスを反射します。時間は片道の伝搬時間を単位とし、パルスは幅の決まったガウス形です。本物のケーブルにはわずかな損失があり、こだまを丸め、小さくします。"
+        ],
+        "question": [
+          "Why does a fast digital signal need a 50 ohm resistor at the end of its line?",
+          "高速のデジタル信号の線路の終端に 50 Ω の抵抗が必要なのはなぜですか？"
+        ],
+        "answer": [
+          "Without it each edge is reflected back and forth, and the echoes add ringing that can be read as extra bits. A load equal to \\(Z_0\\) makes \\(\\Gamma_L=0\\): the wave is absorbed on its first arrival.",
+          "それがないと、信号の立ち上がりのたびに反射が行き来し、そのこだまが余分なビットと読まれかねないリンギングを加えます。\\(Z_0\\) に等しい負荷では \\(\\Gamma_L=0\\) となり、波は最初の到着で吸収されます。"
+        ],
+        "params": [
+          [
+            "RL",
+            "Load resistance \\(Z_L\\) (Ω)",
+            "負荷抵抗 \\(Z_L\\)（Ω）",
+            0,
+            500,
+            1,
+            150
+          ],
+          [
+            "open",
+            "Load",
+            "負荷",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Resistor",
+                "抵抗"
+              ],
+              [
+                "Open circuit",
+                "開放"
+              ]
+            ]
+          ],
+          [
+            "RS",
+            "Source resistance \\(Z_s\\) (Ω)",
+            "電源の内部抵抗 \\(Z_s\\)（Ω）",
+            5,
+            200,
+            1,
+            20
+          ],
+          [
+            "t",
+            "Time \\(t\\) (transit times)",
+            "時刻 \\(t\\)（伝搬時間）",
+            0,
+            6,
+            0.01,
+            1.4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.013 Electromagnetics and Applications (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/"
+      },
+      {
+        "id": "wg-rect",
+        "title": [
+          "2. Modes of a rectangular waveguide",
+          "2. 方形導波管のモード"
+        ],
+        "body": [
+          "Inside a hollow copper pipe of width \\(a\\) and height \\(b\\) the fields obey the wave equation, and on the walls the tangential electric field must vanish. Separating variables, a transverse-electric (TE) mode has an electric field across the guide that varies as \\(\\cos\\) and \\(\\sin\\) of \\(m\\pi y/a\\) and \\(n\\pi z/b\\), with whole numbers \\(m,n\\), times a wave \\(e^{i(\\beta x-\\omega t)}\\) along it. The wave equation then demands \\(\\beta^2=(\\omega/c)^2-k_c^2\\) with \\(k_c^2=(m\\pi/a)^2+(n\\pi/b)^2\\): each mode has a cutoff frequency \\(f_c=ck_c/2\\pi\\). Above it \\(\\beta\\) is real and the mode travels; below it \\(\\beta\\) is imaginary and the field dies away as \\(e^{-\\alpha x}\\) within a few millimetres, which is how the perforated door of a microwave oven keeps 2.45 GHz inside. The 3D view draws the field of the chosen mode in a WR-90 guide, the standard X-band size, 22.86 mm by 10.16 mm, and the graph beside it is the dispersion of five modes. The lowest, \\(\\mathrm{TE_{10}}\\), has a single half-wave across the broad side and cuts off at \\(c/2a=6.56\\) GHz; between that and the next cutoff, \\(\\mathrm{TE_{20}}\\) at 13.1 GHz, it is the only mode that propagates, and that single-mode band, 8.2 to 12.4 GHz in practice, is what the guide is used for. A mode is a plane wave bouncing between the side walls at an angle; its crests sweep along the guide at the phase velocity \\(v_p=\\omega/\\beta>c\\), while energy moves at the group velocity \\(v_g=d\\omega/d\\beta<c\\), and \\(v_pv_g=c^2\\).",
+          "幅 \\(a\\)、高さ \\(b\\) の中空の銅の管の中では、場は波動方程式に従い、壁の上では電場の接線成分が 0 でなければなりません。変数を分離すると、横電場（TE）モードの電場は導波管を横切る向きで、整数 \\(m,n\\) について \\(m\\pi y/a\\) と \\(n\\pi z/b\\) の \\(\\cos\\) と \\(\\sin\\) で変化し、それに管に沿った波 \\(e^{i(\\beta x-\\omega t)}\\) がかかります。すると波動方程式から、\\(k_c^2=(m\\pi/a)^2+(n\\pi/b)^2\\) として \\(\\beta^2=(\\omega/c)^2-k_c^2\\) が要求されます。各モードにはしゃ断周波数 \\(f_c=ck_c/2\\pi\\) があります。それより上では \\(\\beta\\) は実数でモードは進み、それより下では \\(\\beta\\) は虚数で、場は数ミリメートルのうちに \\(e^{-\\alpha x}\\) のように消えます。電子レンジの穴のあいた扉が 2.45 GHz を中に閉じ込めるのはこの仕組みです。3D 表示は、X 帯の標準寸法 22.86 mm × 10.16 mm の WR-90 導波管の中の、選んだモードの場を描いたもので、横のグラフは五つのモードの分散です。最低次の \\(\\mathrm{TE_{10}}\\) は広い辺に半波長が一つ収まり、\\(c/2a=6.56\\) GHz でしゃ断されます。それと次のしゃ断周波数、13.1 GHz の \\(\\mathrm{TE_{20}}\\) の間では、それだけが伝わるモードで、この単一モードの帯域、実際には 8.2 GHz から 12.4 GHz が導波管の使い道です。モードとは、側壁の間をある角度で反射しながら進む平面波です。その山は位相速度 \\(v_p=\\omega/\\beta>c\\) で管に沿って動き、エネルギーは群速度 \\(v_g=d\\omega/d\\beta<c\\) で進み、\\(v_pv_g=c^2\\) です。"
+        ],
+        "formula": "\\beta=\\sqrt{\\frac{\\omega^2}{c^2}-k_c^2},\\quad k_c^2=\\Bigl(\\frac{m\\pi}{a}\\Bigr)^2+\\Bigl(\\frac{n\\pi}{b}\\Bigr)^2,\\qquad f_c=\\frac c2\\sqrt{\\frac{m^2}{a^2}+\\frac{n^2}{b^2}},\\qquad \\lambda_g=\\frac{\\lambda_0}{\\sqrt{1-(f_c/f)^2}},\\qquad v_g=c\\sqrt{1-(f_c/f)^2},\\quad v_pv_g=c^2",
+        "example": [
+          "In WR-90 at 10 GHz the \\(\\mathrm{TE_{10}}\\) cutoff is \\(c/2a=2.998\\times10^8/0.04572=6.557\\) GHz, so \\(\\sqrt{1-(6.557/10)^2}=0.755\\). The free-space wavelength is 29.98 mm and the guide wavelength \\(29.98/0.755=39.71\\) mm; the group velocity is \\(0.755\\,c\\) and the phase velocity \\(1.324\\,c\\). At 5 GHz, below cutoff, \\(\\alpha=(2\\pi/c)\\sqrt{6.557^2-5^2}\\times10^9=88.9\\ \\mathrm{m^{-1}}\\): the field falls by \\(e\\) every 11 mm.",
+          "WR-90 で 10 GHz のとき、\\(\\mathrm{TE_{10}}\\) のしゃ断周波数は \\(c/2a=2.998\\times10^8/0.04572=6.557\\) GHz なので、\\(\\sqrt{1-(6.557/10)^2}=0.755\\) です。自由空間の波長は 29.98 mm、管内波長は \\(29.98/0.755=39.71\\) mm で、群速度は \\(0.755\\,c\\)、位相速度は \\(1.324\\,c\\) です。しゃ断より下の 5 GHz では \\(\\alpha=(2\\pi/c)\\sqrt{6.557^2-5^2}\\times10^9=88.9\\ \\mathrm{m^{-1}}\\) で、場は 11 mm ごとに \\(1/e\\) になります。"
+        ],
+        "caution": [
+          "Only TE modes are drawn; TM modes, with the magnetic field transverse, also exist for \\(m,n\\ge1\\) and share the TE cutoffs. The walls are perfect conductors; real copper adds a small loss that rises near cutoff. The field strokes are scaled for visibility, and the near wall and the top are cut away.",
+          "描いているのは TE モードだけです。磁場が横向きの TM モードも \\(m,n\\ge1\\) で存在し、TE と同じしゃ断周波数をもちます。壁は完全導体とします。本物の銅はわずかな損失を加え、それはしゃ断の近くで大きくなります。場の線は見やすいように縮尺し、手前の壁と上面は切り取っています。"
+        ],
+        "question": [
+          "Why can a phase velocity faster than light not carry a signal?",
+          "光より速い位相速度で信号を送れないのはなぜですか？"
+        ],
+        "answer": [
+          "The phase velocity is how fast the pattern of crests moves along the guide, like the point where a wave meets a beach at a slant. Energy and information travel with the group velocity, \\(v_g=c^2/v_p<c\\).",
+          "位相速度は山の模様が管に沿って動く速さで、斜めに打ち寄せる波と浜辺の交点の動きのようなものです。エネルギーと情報は群速度 \\(v_g=c^2/v_p<c\\) で進みます。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Mode",
+            "モード",
+            0,
+            4,
+            1,
+            0,
+            [
+              [
+                "TE10",
+                "TE10"
+              ],
+              [
+                "TE20",
+                "TE20"
+              ],
+              [
+                "TE01",
+                "TE01"
+              ],
+              [
+                "TE11",
+                "TE11"
+              ],
+              [
+                "TE21",
+                "TE21"
+              ]
+            ]
+          ],
+          [
+            "f",
+            "Frequency (GHz)",
+            "周波数（GHz）",
+            4,
+            25,
+            0.05,
+            10
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.013 Electromagnetics and Applications (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/"
+      },
+      {
+        "id": "wg-cavity",
+        "title": [
+          "3. A cavity resonator",
+          "3. 空洞共振器"
+        ],
+        "body": [
+          "Close a length \\(d\\) of waveguide with metal at both ends and the travelling waves bounce back and forth into standing waves. Now the field must also vanish on the end walls, so \\(\\beta\\) is quantized too, \\(\\beta=p\\pi/d\\), and the box rings only at the frequencies \\(f_{mnp}=\\tfrac c2\\sqrt{(m/a)^2+(n/b)^2+(p/d)^2}\\). For each set of indices there are up to two field patterns, a TE mode with no electric field along \\(d\\) and a TM mode with no magnetic field along it; TE needs \\(p\\ge1\\) and TM needs \\(m,n\\ge1\\). The lowest mode of a box whose height \\(b\\) is the smallest side is \\(\\mathrm{TE_{101}}\\): one half-wave across \\(a\\), one along \\(d\\), and the electric field pointing across \\(b\\), largest in the middle. Drag the lid to change \\(d\\) and watch the spectrum slide: modes with \\(p=0\\) stay put, others move. This is how cavity wavemeters, klystrons and the tuning screws of microwave filters work. The graph also counts the modes below each frequency. Hermann Weyl proved in 1911 that for large frequencies the count depends only on the box's volume, \\(N\\approx8\\pi Vf^3/3c^3\\), with a correction from its edges, whatever its shape. Multiplied by the energy per mode, that count is the Rayleigh–Jeans law of black-body radiation, and its failure at high frequency is what forced Planck's quantum.",
+          "導波管を長さ \\(d\\) だけ切り取って両端を金属で閉じると、進む波は行き来して定在波になります。こんどは場が両端の壁でも 0 でなければならないので、\\(\\beta\\) も \\(\\beta=p\\pi/d\\) と量子化され、箱は周波数 \\(f_{mnp}=\\tfrac c2\\sqrt{(m/a)^2+(n/b)^2+(p/d)^2}\\) でしか鳴りません。それぞれの添字の組には最大で二つの場の模様があります。\\(d\\) 方向の電場をもたない TE モードと、\\(d\\) 方向の磁場をもたない TM モードで、TE には \\(p\\ge1\\)、TM には \\(m,n\\ge1\\) が必要です。高さ \\(b\\) がいちばん短い辺である箱の最低次のモードは \\(\\mathrm{TE_{101}}\\) です。\\(a\\) 方向に半波長が一つ、\\(d\\) 方向に一つで、電場は \\(b\\) を横切る向きで、中央で最大になります。ふたをドラッグして \\(d\\) を変えると、スペクトルがずれていく様子が見えます。\\(p=0\\) のモードは動かず、ほかは動きます。空洞波長計、クライストロン、マイクロ波フィルターの調整ねじはこの仕組みで働きます。グラフでは、各周波数より下にあるモードの数も数えています。ヘルマン・ワイルは 1911 年に、高い周波数ではその数が形によらず箱の体積だけで決まり、\\(N\\approx8\\pi Vf^3/3c^3\\) に辺からの補正がつくことを証明しました。この数に 1 モードあたりのエネルギーをかけたものが黒体放射のレイリー・ジーンズの法則で、高い周波数でのその破綻がプランクの量子を必要としたのです。"
+        ],
+        "formula": "f_{mnp}=\\frac c2\\sqrt{\\Bigl(\\frac ma\\Bigr)^2+\\Bigl(\\frac nb\\Bigr)^2+\\Bigl(\\frac pd\\Bigr)^2},\\qquad \\mathrm{TE}:\\ p\\ge1,\\ (m,n)\\ne(0,0);\\quad \\mathrm{TM}:\\ m,n\\ge1,\\qquad N(f)\\approx\\frac{8\\pi V}{3c^3}f^3-\\frac{a+b+d}{c}f",
+        "example": [
+          "A WR-90 cavity 30 mm long resonates in \\(\\mathrm{TE_{101}}\\) at \\(\\tfrac c2\\sqrt{1/0.02286^2+1/0.030^2}=1.499\\times10^8\\times54.98=8.244\\) GHz. To tune it to 10 GHz, solve \\((2f/c)^2=1/a^2+1/d^2\\): \\(1/d^2=66.71^2-43.74^2=2537\\ \\mathrm{m^{-2}}\\), so \\(d=19.85\\) mm. The next modes are \\(\\mathrm{TE_{102}}\\) at \\(\\tfrac c2\\sqrt{1/a^2+4/d^2}=11.95\\) GHz and \\(\\mathrm{TE_{201}}\\) at 14.03 GHz, so the fundamental is well isolated.",
+          "長さ 30 mm の WR-90 の空洞は、\\(\\mathrm{TE_{101}}\\) で \\(\\tfrac c2\\sqrt{1/0.02286^2+1/0.030^2}=1.499\\times10^8\\times54.98=8.244\\) GHz で共振します。10 GHz に同調させるには \\((2f/c)^2=1/a^2+1/d^2\\) を解いて、\\(1/d^2=66.71^2-43.74^2=2537\\ \\mathrm{m^{-2}}\\)、\\(d=19.85\\) mm とします。次のモードは 11.95 GHz の \\(\\mathrm{TE_{102}}\\) と 14.03 GHz の \\(\\mathrm{TE_{201}}\\) なので、基本モードは十分に離れています。"
+        ],
+        "caution": [
+          "The walls are perfect conductors, so every resonance is infinitely sharp; real copper gives a quality factor of several thousand. The figure draws the electric field at its peak; a quarter cycle later it is zero and the energy sits in the magnetic field. Field strokes are scaled for visibility, and two walls are cut away.",
+          "壁は完全導体とするので、どの共振も無限に鋭くなります。本物の銅では Q 値は数千です。図は電場が最大の瞬間を描いています。4 分の 1 周期後には電場は 0 になり、エネルギーは磁場にあります。場の線は見やすいように縮尺し、二つの壁は切り取っています。"
+        ],
+        "question": [
+          "Why does a longer cavity have more modes below a given frequency?",
+          "長い空洞ほど、ある周波数より下にあるモードが多いのはなぜですか？"
+        ],
+        "answer": [
+          "Each mode is a point \\((m/a,n/b,p/d)\\) on a lattice, and the modes below \\(f\\) are the points inside a sphere of radius \\(2f/c\\). A longer \\(d\\) packs the lattice more densely along one axis, so more points fit: the count grows with the volume.",
+          "各モードは格子上の点 \\((m/a,n/b,p/d)\\) で、\\(f\\) より下のモードは半径 \\(2f/c\\) の球の中の点です。\\(d\\) が長いと格子は一つの軸に沿って密になり、より多くの点が収まります。数は体積とともに増えるのです。"
+        ],
+        "params": [
+          [
+            "d",
+            "Length \\(d\\) (mm)",
+            "長さ \\(d\\)（mm）",
+            10,
+            60,
+            0.5,
+            30
+          ],
+          [
+            "sel",
+            "Mode, in order of frequency",
+            "モード（周波数の低い順）",
+            0,
+            80,
+            1,
+            0
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.013 Electromagnetics and Applications (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/"
       }
     ]
   },
@@ -53189,6 +53888,745 @@
         ],
         "source": "W. Singhose, J. Lawrence, K. Sorensen and D. Kim · Applications and Educational Uses of Crane Oscillation Control, FME Transactions 34 (2006) 175–183",
         "url": "https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol34/4/1._singhose_175-183.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "martingales",
+    "title": [
+      "Martingales: fair games, optional stopping and convergence",
+      "マルチンゲール：公平なゲーム、任意停止定理、収束定理"
+    ],
+    "description": [
+      "A martingale is the mathematical form of a fair game. A sequence of integrable random variables \\(X_0,X_1,\\dots\\), adapted to a filtration \\(\\mathcal F_n\\) that records what is known at time \\(n\\), is a martingale when \\(\\mathbb E[X_{n+1}\\mid\\mathcal F_n]=X_n\\): given the whole past, the expected next value is the present one. Sums of independent mean-zero steps are martingales, and so are many quantities built from a process that are not sums at all: \\(S_n^2-n\\) for a fair \\(\\pm1\\) walk, \\((q/p)^{S_n}\\) for a biased one, the fraction of red balls in Pólya's urn, a likelihood ratio under the null hypothesis, \\(u(B_t)\\) for Brownian motion \\(B\\) and a harmonic function \\(u\\). A stopping time \\(\\tau\\) is a random time whose occurrence can be decided from the information available at that time, such as the first visit to a set. The optional stopping theorem says that a fair game stays fair when you choose when to stop by such a rule, \\(\\mathbb E X_\\tau=\\mathbb E X_0\\), provided some control holds: \\(\\tau\\) bounded, or the stopped process \\(X_{\\tau\\wedge n}\\) bounded, or more generally uniformly integrable. With it one computes hitting probabilities and expected durations in a line or two, and the conditions are not a technicality: the doubling strategy wins with probability one and still has expected gain zero at every finite horizon. Doob's convergence theorem says that a martingale bounded in \\(L^1\\) converges almost surely, so a bounded martingale cannot oscillate forever; its limit is random and carries the memory of the early steps. Martingales run through modern probability: Doob's maximal inequality, the Azuma and Hoeffding concentration bounds, the martingale central limit theorem, the stochastic integral, and the pricing of derivatives, where a price is an expectation under which discounted prices are martingales. The experiments stop planar Brownian motion on leaving an annulus or a disc and read off exit probabilities and times from harmonic functions, watch optional stopping fail for the doubling strategy, and run Pólya's urn until each urn settles at its own Beta-distributed limit.",
+      "マルチンゲールは公平なゲームを数学の形にしたものです。時刻 \\(n\\) までにわかっていることを表すフィルトレーション \\(\\mathcal F_n\\) に適合した可積分な確率変数の列 \\(X_0,X_1,\\dots\\) は、\\(\\mathbb E[X_{n+1}\\mid\\mathcal F_n]=X_n\\) を満たすときマルチンゲールといいます。過去をすべて知ったうえでの次の値の期待値が、いまの値に等しいということです。平均 0 の独立な歩みの和はマルチンゲールで、和ではない多くの量もそうです。公平な \\(\\pm1\\) 歩行の \\(S_n^2-n\\)、偏った歩行の \\((q/p)^{S_n}\\)、ポリアの壺の赤い球の割合、帰無仮説のもとでの尤度比、ブラウン運動 \\(B\\) と調和関数 \\(u\\) から作る \\(u(B_t)\\) などです。停止時刻 \\(\\tau\\) とは、起きたかどうかをその時点までの情報で判定できる確率的な時刻で、ある集合に初めて入る時刻がその例です。任意停止定理は、そのような規則でやめる時を選んでも公平なゲームは公平なままで \\(\\mathbb E X_\\tau=\\mathbb E X_0\\) となる、と述べます。ただし何らかの制御が必要です。\\(\\tau\\) が有界であるか、止めた過程 \\(X_{\\tau\\wedge n}\\) が有界であるか、より一般に一様可積分であることです。これを使うと、到達確率や平均の継続時間が 1 行か 2 行で計算できます。条件は単なる技術的なものではありません。倍賭け戦略は確率 1 で勝ちますが、どの有限の期限でも期待利得は 0 です。ドゥーブの収束定理は、\\(L^1\\) で有界なマルチンゲールはほとんど確実に収束すると述べます。有界なマルチンゲールは振動し続けることができません。極限は確率的で、最初のほうの歩みの記憶をもっています。マルチンゲールは現代確率論のいたるところに現れます。ドゥーブの最大不等式、アズマとヘフディングの集中不等式、マルチンゲール中心極限定理、確率積分、そしてデリバティブの価格付けです。価格付けでは、割り引いた価格がマルチンゲールになる期待値として価格を求めます。ここでの実験では、平面のブラウン運動を環状領域や円板から出たところで止めて調和関数から出口の確率と時間を読み取り、倍賭け戦略で任意停止定理が破れる様子を見て、ポリアの壺を走らせてそれぞれの壺がベータ分布に従う自分の極限に落ち着くのを見ます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Conditional expectation and independence; random walks and Markov chains; the Laplacian and harmonic functions in the plane; the Beta and binomial distributions",
+      "条件付き期待値と独立性、ランダムウォークとマルコフ連鎖、平面のラプラシアンと調和関数、ベータ分布と二項分布"
+    ],
+    "source": "R. Durrett · Probability: Theory and Examples, 5th edition (Cambridge)",
+    "url": "https://services.math.duke.edu/~rtd/PTE/pte.html",
+    "labs": [
+      {
+        "id": "mg-exit",
+        "title": [
+          "1. Optional stopping in the plane: exit probabilities and exit times",
+          "1. 平面での任意停止：出口の確率と出るまでの時間"
+        ],
+        "body": [
+          "Start a planar Brownian motion \\(B_t\\) at a point \\(x_0\\) of the annulus \\(a<|x|<R\\) and stop it at the time \\(\\tau\\) it first touches one of the two circles. Which one does it hit first? Look for a function \\(u\\) that makes \\(u(B_t)\\) a martingale. By Itô's formula \\(du(B_t)=\\nabla u\\cdot dB_t+\\tfrac12\\Delta u\\,dt\\), so any harmonic \\(u\\), one with \\(\\Delta u=0\\), will do, and the radial harmonic functions in the plane are \\(\\alpha+\\beta\\log|x|\\). Choose the one equal to 0 on the inner circle and 1 on the outer: \\(u(x)=\\log(|x|/a)/\\log(R/a)\\). The stopped martingale \\(u(B_{t\\wedge\\tau})\\) stays between 0 and 1, so optional stopping applies, and \\(u(x_0)=\\mathbb E\\,u(B_\\tau)=P(\\text{outer circle first})\\). The same argument works in any domain: the exit distribution of Brownian motion, the harmonic measure, solves the Dirichlet problem, which is Kakutani's probabilistic solution of it. For the exit time use a function with constant Laplacian. In the disc \\(|x|<R\\), \\(|B_t|^2-2t\\) is a martingale, since \\(\\tfrac12\\Delta|x|^2=2\\) in two dimensions; stopping it gives \\(\\mathbb E|B_\\tau|^2-2\\,\\mathbb E\\tau=|x_0|^2\\), and \\(|B_\\tau|=R\\) yields \\(\\mathbb E\\tau=(R^2-|x_0|^2)/2\\). In \\(d\\) dimensions the 2 becomes \\(d\\). The 3D view draws each path on the graph of \\(u\\) or of \\(v=(R^2-|x|^2)/2\\), so the height of a path is the martingale itself: it wanders, but on average it neither climbs nor falls. Drag the gold starting point across the domain and compare the share of paths that reach the outer circle with \\(u(x_0)\\). Let \\(a\\) shrink: \\(u(x_0)\\to1\\), which is the statement that planar Brownian motion never hits a fixed point, although it comes arbitrarily close to every point.",
+          "平面のブラウン運動 \\(B_t\\) を環状領域 \\(a<|x|<R\\) の点 \\(x_0\\) から出発させ、2 つの円のどちらかに初めて触れる時刻 \\(\\tau\\) で止めます。どちらに先に当たるでしょうか。\\(u(B_t)\\) をマルチンゲールにする関数 \\(u\\) を探します。伊藤の公式より \\(du(B_t)=\\nabla u\\cdot dB_t+\\tfrac12\\Delta u\\,dt\\) なので、\\(\\Delta u=0\\) を満たす調和関数ならどれでもよく、平面の動径方向の調和関数は \\(\\alpha+\\beta\\log|x|\\) です。内側の円で 0、外側の円で 1 となるものを選ぶと \\(u(x)=\\log(|x|/a)/\\log(R/a)\\) です。止めたマルチンゲール \\(u(B_{t\\wedge\\tau})\\) は 0 と 1 の間にあるので任意停止定理が使え、\\(u(x_0)=\\mathbb E\\,u(B_\\tau)=P(\\text{外側の円が先})\\) となります。同じ議論はどんな領域でも使えます。ブラウン運動の出口の分布、つまり調和測度がディリクレ問題を解くというのが、角谷による確率論的な解法です。出るまでの時間には、ラプラシアンが一定の関数を使います。円板 \\(|x|<R\\) では 2 次元で \\(\\tfrac12\\Delta|x|^2=2\\) なので \\(|B_t|^2-2t\\) がマルチンゲールで、止めると \\(\\mathbb E|B_\\tau|^2-2\\,\\mathbb E\\tau=|x_0|^2\\) となり、\\(|B_\\tau|=R\\) から \\(\\mathbb E\\tau=(R^2-|x_0|^2)/2\\) が得られます。\\(d\\) 次元では 2 が \\(d\\) になります。3D 図では各経路を \\(u\\) または \\(v=(R^2-|x|^2)/2\\) のグラフの上に描いているので、経路の高さがマルチンゲールそのものです。高さはさまよいますが、平均すると上りも下りもしません。金色の出発点を領域の中でドラッグし、外側の円に着いた経路の割合を \\(u(x_0)\\) と比べてください。\\(a\\) を小さくすると \\(u(x_0)\\to1\\) となります。平面のブラウン運動は、どの点にもいくらでも近づくのに、決まった 1 点には当たらないということです。"
+        ],
+        "formula": "u(x)=\\frac{\\log(|x|/a)}{\\log(R/a)},\\quad \\Delta u=0\\ \\Rightarrow\\ P_{x_0}(|B_\\tau|=R)=u(x_0),\\qquad |B_t|^2-2t\\ \\text{martingale}\\ \\Rightarrow\\ \\mathbb E_{x_0}\\tau=\\frac{R^2-|x_0|^2}{2}",
+        "example": [
+          "With \\(a=0.5\\), \\(R=2\\) and \\(|x_0|=1\\), \\(u(x_0)=\\log 2/\\log 4=0.5\\): the point midway in the logarithmic sense is a fair coin, although it is nearer the inner circle. In the disc of radius 2 a path started at the center leaves after \\(\\mathbb E\\tau=2\\) on average, and one started at \\(|x_0|=1\\) after \\(1.5\\).",
+          "\\(a=0.5\\)、\\(R=2\\)、\\(|x_0|=1\\) では \\(u(x_0)=\\log 2/\\log 4=0.5\\) です。この点は内側の円に近いのに、対数の意味での中点なので、どちらに着くかは五分五分です。半径 2 の円板では、中心から出発した経路は平均 \\(\\mathbb E\\tau=2\\) で出ていき、\\(|x_0|=1\\) から出発すると \\(1.5\\) です。"
+        ],
+        "caution": [
+          "Optional stopping needs control: here the stopped martingales are bounded, so it holds. The paths are simulated with a small time step and stopped at the first step outside the domain, which detects each exit slightly late; the shares and means agree with the formulas within sampling error. The 3D heights for the disc are scaled to fit.",
+          "任意停止定理には制御が必要です。ここでは止めたマルチンゲールが有界なので成り立ちます。経路は小さな時間刻みでシミュレーションし、初めて領域の外に出た刻みで止めているので、出たことの検出はわずかに遅れます。割合と平均は標本誤差の範囲で公式と一致します。円板の 3D 図の高さは収まるように縮尺しています。"
+        ],
+        "question": [
+          "Why does the probability of reaching the outer circle tend to 1 as the inner radius shrinks to 0?",
+          "内側の半径を 0 に近づけると、外側の円に着く確率が 1 に近づくのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(u(x_0)=\\log(|x_0|/a)/\\log(R/a)\\) and both logarithms grow like \\(\\log(1/a)\\), so their ratio tends to 1. Planar Brownian motion is neighborhood recurrent but does not hit points.",
+          "\\(u(x_0)=\\log(|x_0|/a)/\\log(R/a)\\) で、2 つの対数はどちらも \\(\\log(1/a)\\) のように増えるので、比は 1 に近づきます。平面のブラウン運動は近傍再帰的ですが、点には当たりません。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Domain",
+            "領域",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Annulus: which circle first",
+                "環状領域：どちらの円が先か"
+              ],
+              [
+                "Disc: time to exit",
+                "円板：出るまでの時間"
+              ]
+            ]
+          ],
+          [
+            "ri",
+            "Inner radius \\(a\\)",
+            "内側の半径 \\(a\\)",
+            0.2,
+            1.2,
+            0.05,
+            0.5
+          ],
+          [
+            "x0",
+            "Start \\(x_0\\): first coordinate",
+            "出発点 \\(x_0\\)：第 1 座標",
+            -1.95,
+            1.95,
+            0.05,
+            1
+          ],
+          [
+            "y0",
+            "Start \\(x_0\\): second coordinate",
+            "出発点 \\(x_0\\)：第 2 座標",
+            -1.95,
+            1.95,
+            0.05,
+            0.3
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "R. Durrett · Probability: Theory and Examples, 5th edition (Cambridge)",
+        "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+      },
+      {
+        "id": "mg-doubling",
+        "title": [
+          "2. When optional stopping fails: the doubling strategy",
+          "2. 任意停止定理が破れるとき：倍賭け戦略"
+        ],
+        "body": [
+          "Bet 1 on a fair coin. If you lose, bet 2; if you lose again, bet 4, doubling after every loss, and stop at the first win. Whenever the win comes, at round \\(\\tau\\), it repays all the losses \\(1+2+\\dots+2^{\\tau-2}=2^{\\tau-1}-1\\) and leaves exactly 1 over. Since a fair coin comes up heads eventually with probability one, \\(X_\\tau=1\\) almost surely. Yet the fortune \\(X_k\\) is a martingale, a sum of fair bets, and it starts at 0. Optional stopping would give \\(\\mathbb E X_\\tau=0\\), so it must fail here, and the experiment shows why. Suppose the bankroll allows at most \\(n\\) rounds. Then the gambler stops at \\(\\tau\\wedge n\\), a bounded stopping time, the theorem applies, and indeed \\(\\mathbb E X_{\\tau\\wedge n}=(1-q^n)\\cdot1-q^n(2^n-1)=1-(2q)^n\\), which is exactly 0 when \\(p=q=\\tfrac12\\). The rare ruin, with probability \\(2^{-n}\\), costs \\(2^n-1\\) and balances the near-certain gain. As \\(n\\to\\infty\\) the loss is ever rarer and ever larger: \\(X_{\\tau\\wedge n}\\to1\\) almost surely while \\(\\mathbb E X_{\\tau\\wedge n}=0\\) for every \\(n\\), so the family is not uniformly integrable and the limit cannot be taken inside the expectation. The theorem needs \\(\\mathbb E\\tau<\\infty\\) together with bounded increments, or a bounded stopped process, and the doubling strategy has bounded \\(\\mathbb E\\tau=2\\) but increments \\(2^{k-1}\\) that are not bounded. At a roulette table, where red wins with probability \\(18/37\\) or \\(18/38\\), \\(2q>1\\) and the expected result of a bounded doubling run is negative and grows in size with the bankroll. The figure shows every possible history at once, with widths by probability; Play runs the rounds.",
+          "公平なコインに 1 賭けます。負けたら 2 を、また負けたら 4 を賭け、負けるたびに倍にして、初めて勝ったところでやめます。勝ちが \\(\\tau\\) 回目に来れば、それまでの損失 \\(1+2+\\dots+2^{\\tau-2}=2^{\\tau-1}-1\\) を取り戻し、ちょうど 1 が残ります。公平なコインはいつか確率 1 で表を出すので、ほとんど確実に \\(X_\\tau=1\\) です。しかし資産 \\(X_k\\) は公平な賭けの和なのでマルチンゲールで、0 から始まります。任意停止定理を使えば \\(\\mathbb E X_\\tau=0\\) となるはずなので、ここでは定理が破れているはずです。実験でその理由がわかります。資金で賭けられるのが最大 \\(n\\) 回だとします。すると賭けをやめるのは有界な停止時刻 \\(\\tau\\wedge n\\) で、定理が使え、実際 \\(\\mathbb E X_{\\tau\\wedge n}=(1-q^n)\\cdot1-q^n(2^n-1)=1-(2q)^n\\) となり、\\(p=q=\\tfrac12\\) ならちょうど 0 です。確率 \\(2^{-n}\\) のまれな破産で \\(2^n-1\\) を失い、ほぼ確実な勝ちと釣り合います。\\(n\\to\\infty\\) とすると損失はますますまれに、ますます大きくなります。ほとんど確実に \\(X_{\\tau\\wedge n}\\to1\\) なのに、どの \\(n\\) でも \\(\\mathbb E X_{\\tau\\wedge n}=0\\) です。この族は一様可積分でなく、極限を期待値の中に入れられません。定理には、増分が有界で \\(\\mathbb E\\tau<\\infty\\) であることか、止めた過程が有界であることが必要です。倍賭け戦略では \\(\\mathbb E\\tau=2\\) は有限ですが、増分 \\(2^{k-1}\\) が有界ではありません。赤が確率 \\(18/37\\) や \\(18/38\\) で勝つルーレットでは \\(2q>1\\) で、回数に上限のある倍賭けの期待値は負になり、資金が大きいほどその大きさも増えます。図はありうる履歴をすべて同時に、確率に応じた太さで描いています。再生すると回が進みます。"
+        ],
+        "formula": "\\mathbb E X_{\\tau\\wedge n}=(1-q^n)-q^n(2^n-1)=1-(2q)^n,\\qquad X_{\\tau\\wedge n}\\to X_\\tau=1\\ \\text{a.s.},\\qquad \\mathbb E X_{\\tau\\wedge n}=0\\ne1\\ \\ (p=\\tfrac12)",
+        "example": [
+          "With a fair coin and room for \\(n=10\\) rounds, the gambler wins 1 with probability \\(1-2^{-10}\\approx0.99902\\) and loses \\(1023\\) with probability \\(2^{-10}\\approx0.00098\\): \\(0.99902-1023\\times0.00098=0\\). At European roulette, \\(q=19/37\\), the same run has mean \\(1-(38/37)^{10}\\approx-0.306\\).",
+          "公平なコインで \\(n=10\\) 回まで賭けられるとき、確率 \\(1-2^{-10}\\approx0.99902\\) で 1 勝ち、確率 \\(2^{-10}\\approx0.00098\\) で \\(1023\\) 負けます。\\(0.99902-1023\\times0.00098=0\\) です。ヨーロッパ式ルーレット（\\(q=19/37\\)）では、同じ賭け方の平均は \\(1-(38/37)^{10}\\approx-0.306\\) です。"
+        ],
+        "caution": [
+          "The conclusion \\(X_\\tau=1\\) uses an unlimited bankroll and unlimited time; any real limit makes the stopping time bounded and the expected gain at most zero. The logarithmic vertical scale makes the doubling losses equally spaced.",
+          "\\(X_\\tau=1\\) という結論は、無限の資金と無限の時間を前提にしています。現実の上限があれば停止時刻は有界になり、期待利得は 0 以下です。縦軸を対数目盛にしているので、倍々に増える損失が等間隔に並びます。"
+        ],
+        "question": [
+          "Which hypothesis of the optional stopping theorem does the unlimited doubling strategy violate?",
+          "上限のない倍賭け戦略は、任意停止定理のどの仮定を破っていますか？"
+        ],
+        "answer": [
+          "The stopped fortunes \\(X_{\\tau\\wedge n}\\) are not uniformly integrable: their negative parts, \\(2^n-1\\) with probability \\(2^{-n}\\), keep mass at infinity. Equivalently the stakes are unbounded, so \\(\\mathbb E\\tau<\\infty\\) with bounded increments does not hold.",
+          "止めた資産 \\(X_{\\tau\\wedge n}\\) が一様可積分でありません。負の部分は確率 \\(2^{-n}\\) で \\(2^n-1\\) となり、無限遠に質量を残します。言いかえると賭け金が有界でないので、増分が有界で \\(\\mathbb E\\tau<\\infty\\) という条件が成り立ちません。"
+        ],
+        "params": [
+          [
+            "game",
+            "Game",
+            "賭け",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Fair coin",
+                "公平なコイン"
+              ],
+              [
+                "European roulette, red",
+                "ヨーロッパ式ルーレット、赤"
+              ],
+              [
+                "American roulette, red",
+                "アメリカ式ルーレット、赤"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Rounds the bankroll allows \\(n\\)",
+            "資金で賭けられる回数 \\(n\\)",
+            1,
+            20,
+            1,
+            10
+          ]
+        ],
+        "source": "R. Durrett · Probability: Theory and Examples, 5th edition (Cambridge)",
+        "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+      },
+      {
+        "id": "mg-polya",
+        "title": [
+          "3. Pólya's urn: a martingale that converges to a random limit",
+          "3. ポリアの壺：確率的な極限に収束するマルチンゲール"
+        ],
+        "body": [
+          "An urn holds \\(r\\) red and \\(b\\) blue balls. Draw one at random, put it back together with another of the same color, and repeat. After \\(n\\) draws there are \\(r+b+n\\) balls, and the red fraction \\(X_n\\) satisfies \\(\\mathbb E[X_{n+1}\\mid X_n]=X_n\\): with \\(R\\) red among \\(N\\), the fraction becomes \\((R+1)/(N+1)\\) with probability \\(R/N\\) and \\(R/(N+1)\\) otherwise, which averages to \\(R/N\\). So \\(X_n\\) is a martingale with values in \\([0,1]\\), and Doob's convergence theorem says it converges almost surely. The paths in the experiment show it: each wanders early on and then freezes. What is striking is that the limit is not a constant. Success breeds success, so the first few draws push each urn toward its own long-run mix, and the limit \\(X_\\infty\\) has the \\(\\mathrm{Beta}(r,b)\\) distribution. The reason is exchangeability: the probability of any particular sequence of draws with \\(k\\) reds in \\(n\\) depends only on \\(k\\), and equals \\(B(r+k,b+n-k)/B(r,b)\\), which is what one gets by first choosing \\(p\\) from \\(\\mathrm{Beta}(r,b)\\) and then tossing a \\(p\\)-coin \\(n\\) times. By de Finetti's theorem the urn is exactly such a mixture, and the number of red draws is beta-binomial. Starting from one ball of each color, every count \\(0,\\dots,n\\) of red draws is equally likely and the limit is uniform. Being a martingale, \\(X_n\\) keeps the mean \\(r/(r+b)\\) at every \\(n\\), while its variance grows as \\(\\mathrm{Var}\\,X_n=\\mathrm{Var}\\,X_\\infty\\cdot n/(n+r+b)\\): the spread is decided early. Drag the slice to compare the histogram of \\(X_n\\) with the limit density, and press Run to watch the urns settle.",
+          "壺に赤い球が \\(r\\) 個、青い球が \\(b\\) 個入っています。1 個を無作為に取り出し、同じ色の球をもう 1 個添えて戻し、これを繰り返します。\\(n\\) 回取り出すと球は \\(r+b+n\\) 個になり、赤の割合 \\(X_n\\) は \\(\\mathbb E[X_{n+1}\\mid X_n]=X_n\\) を満たします。\\(N\\) 個のうち赤が \\(R\\) 個なら、確率 \\(R/N\\) で割合は \\((R+1)/(N+1)\\) に、それ以外は \\(R/(N+1)\\) になり、平均すると \\(R/N\\) です。したがって \\(X_n\\) は \\([0,1]\\) に値をとるマルチンゲールで、ドゥーブの収束定理によりほとんど確実に収束します。実験の経路がそれを示しています。どの経路も初めはさまよい、やがて動かなくなります。目を引くのは、極限が定数でないことです。成功が成功を呼ぶので、最初の数回の取り出しがそれぞれの壺を自分の長期的な配合へ押しやり、極限 \\(X_\\infty\\) は \\(\\mathrm{Beta}(r,b)\\) 分布に従います。理由は交換可能性です。\\(n\\) 回のうち赤が \\(k\\) 回となる特定の取り出し方の確率は \\(k\\) だけによって \\(B(r+k,b+n-k)/B(r,b)\\) となり、これはまず \\(\\mathrm{Beta}(r,b)\\) から \\(p\\) を選び、次に確率 \\(p\\) のコインを \\(n\\) 回投げたときの確率と同じです。デ・フィネッティの定理により壺はちょうどそのような混合で、赤の回数はベータ二項分布に従います。各色 1 個から始めると、赤の回数 \\(0,\\dots,n\\) はどれも同じ確率で、極限は一様分布です。マルチンゲールなので \\(X_n\\) はどの \\(n\\) でも平均 \\(r/(r+b)\\) を保ち、分散は \\(\\mathrm{Var}\\,X_n=\\mathrm{Var}\\,X_\\infty\\cdot n/(n+r+b)\\) と増えていきます。広がりは早い段階で決まるのです。断面をドラッグして \\(X_n\\) のヒストグラムを極限の密度と比べ、実行を押して壺が落ち着く様子を見てください。"
+        ],
+        "formula": "\\mathbb E[X_{n+1}\\mid\\mathcal F_n]=X_n,\\qquad X_n\\to X_\\infty\\sim\\mathrm{Beta}(r,b)\\ \\text{a.s.},\\qquad \\mathrm{Var}\\,X_n=\\frac{rb}{(r+b)^2(r+b+1)}\\cdot\\frac{n}{n+r+b}",
+        "example": [
+          "From \\(r=2\\) red and \\(b=3\\) blue the mean stays at \\(0.4\\) and the limit has variance \\(6/(25\\cdot6)=0.04\\), a standard deviation of \\(0.2\\). After \\(n=400\\) draws the variance is already \\(0.04\\cdot400/405\\approx0.0395\\).",
+          "赤 \\(r=2\\) 個、青 \\(b=3\\) 個から始めると、平均は \\(0.4\\) のままで、極限の分散は \\(6/(25\\cdot6)=0.04\\)、標準偏差は \\(0.2\\) です。\\(n=400\\) 回のあとで分散はすでに \\(0.04\\cdot400/405\\approx0.0395\\) です。"
+        ],
+        "caution": [
+          "Each urn converges, but to its own limit: the convergence is almost sure, path by path, and the limit is a random variable rather than \\(r/(r+b)\\). Adding more than one ball per draw changes the Beta parameters but not the picture.",
+          "どの壺も収束しますが、極限は壺ごとに違います。収束は経路ごとのほとんど確実な収束で、極限は \\(r/(r+b)\\) ではなく確率変数です。1 回に 2 個以上の球を添えるとベータ分布の母数は変わりますが、様子は変わりません。"
+        ],
+        "question": [
+          "Starting from one red and one blue ball, what is the probability that exactly 3 of the first 5 draws are red?",
+          "赤 1 個、青 1 個から始めるとき、最初の 5 回のうちちょうど 3 回が赤である確率はいくつですか？"
+        ],
+        "answer": [
+          "\\(1/6\\). With one ball of each color the number of red draws in \\(n\\) draws is uniform on \\(\\{0,\\dots,n\\}\\), so each of the six values has probability \\(1/6\\).",
+          "\\(1/6\\) です。各色 1 個から始めると、\\(n\\) 回のうちの赤の回数は \\(\\{0,\\dots,n\\}\\) 上で一様なので、6 つの値はどれも確率 \\(1/6\\) です。"
+        ],
+        "params": [
+          [
+            "r0",
+            "Red balls at the start \\(r\\)",
+            "はじめの赤い球 \\(r\\)",
+            1,
+            6,
+            1,
+            2
+          ],
+          [
+            "b0",
+            "Blue balls at the start \\(b\\)",
+            "はじめの青い球 \\(b\\)",
+            1,
+            6,
+            1,
+            3
+          ],
+          [
+            "n",
+            "Slice \\(n\\)",
+            "断面 \\(n\\)",
+            1,
+            400,
+            1,
+            400
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "R. Durrett · Probability: Theory and Examples, 5th edition (Cambridge)",
+        "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+      }
+    ]
+  },
+  {
+    "slug": "poisson-processes",
+    "title": [
+      "Poisson processes and queues",
+      "ポアソン過程と待ち行列"
+    ],
+    "description": [
+      "A Poisson process of rate \\(\\lambda\\) is the mathematical model of events that arrive one at a time, independently, at a steady average rate: calls at an exchange, decays of a radioactive sample, customers at a counter, requests at a server. There are three equivalent definitions. The counts \\(N(s,t]\\) in disjoint intervals are independent and Poisson distributed with mean \\(\\lambda(t-s)\\); or the gaps between arrivals are independent exponential variables with mean \\(1/\\lambda\\); or, in a short interval \\(h\\), one arrival occurs with probability \\(\\lambda h+o(h)\\) and two or more with probability \\(o(h)\\). The exponential gaps make the process memoryless: whatever has happened, the time to the next arrival is again exponential with mean \\(1/\\lambda\\). Two operations keep a process Poisson. Superposition of independent Poisson streams of rates \\(\\lambda_1,\\lambda_2\\) gives a Poisson stream of rate \\(\\lambda_1+\\lambda_2\\), and thinning, keeping each arrival independently with probability \\(p\\), gives a Poisson stream of rate \\(p\\lambda\\), independent of the discarded one. Given that \\(n\\) arrivals fall in \\([0,t]\\), their times are distributed as \\(n\\) independent uniform points, sorted. Queueing theory puts Poisson arrivals in front of servers. In Kendall's notation M/M/\\(c\\) means Poisson arrivals, exponential service and \\(c\\) servers; the number in the system is then a continuous-time Markov chain of birth–death type, with birth rate \\(\\lambda\\) and death rate \\(\\mu\\min(n,c)\\). Its stationary law follows from detailed balance, \\(\\lambda\\pi_n=\\mu_{n+1}\\pi_{n+1}\\), and exists exactly when the traffic intensity \\(\\rho=\\lambda/(c\\mu)\\) is below 1. Little's law \\(L=\\lambda W\\), relating the mean number in a system to the mean time spent there, holds for any stationary queueing system whatever the distributions. The experiments lay Poisson streams on a line to see exponential gaps, thinning, superposition and the inspection paradox, run an M/M/\\(c\\) queue against the Erlang C formula and Little's law, and solve the forward equations of birth–death chains to watch their laws relax to equilibrium.",
+      "率 \\(\\lambda\\) のポアソン過程は、一定の平均の速さで 1 つずつ独立に起こる出来事のモデルです。交換機への呼び出し、放射性試料の崩壊、窓口に来る客、サーバーへの要求などです。同値な定義が 3 つあります。互いに素な区間での個数 \\(N(s,t]\\) は独立で、平均 \\(\\lambda(t-s)\\) のポアソン分布に従う。あるいは、到着の間隔は平均 \\(1/\\lambda\\) の独立な指数分布に従う。あるいは、短い区間 \\(h\\) で到着が 1 回起こる確率は \\(\\lambda h+o(h)\\)、2 回以上起こる確率は \\(o(h)\\) である。間隔が指数分布なので過程は無記憶です。何が起きていても、次の到着までの時間はやはり平均 \\(1/\\lambda\\) の指数分布です。過程をポアソンのまま保つ操作が 2 つあります。率 \\(\\lambda_1,\\lambda_2\\) の独立なポアソン到着列の重ね合わせは率 \\(\\lambda_1+\\lambda_2\\) のポアソン到着列になり、各到着を独立に確率 \\(p\\) で残す間引きは率 \\(p\\lambda\\) のポアソン到着列になり、捨てたほうとは独立です。\\([0,t]\\) に \\(n\\) 回の到着があったという条件のもとでは、到着時刻は \\(n\\) 個の独立な一様分布の点を並べたものと同じ分布です。待ち行列理論はポアソン到着を窓口の前に置きます。ケンドールの記号で M/M/\\(c\\) は、ポアソン到着、指数分布のサービス、\\(c\\) 個の窓口を表します。このとき系内の客数は出生死滅型の連続時間マルコフ連鎖で、出生率は \\(\\lambda\\)、死亡率は \\(\\mu\\min(n,c)\\) です。その定常分布は詳細つり合い \\(\\lambda\\pi_n=\\mu_{n+1}\\pi_{n+1}\\) から求まり、トラフィック密度 \\(\\rho=\\lambda/(c\\mu)\\) が 1 より小さいときちょうど存在します。系内の平均客数と系内にいる平均時間を結ぶリトルの法則 \\(L=\\lambda W\\) は、分布によらずどんな定常な待ち行列でも成り立ちます。ここでの実験では、ポアソン到着列を直線上に並べて指数分布の間隔、間引き、重ね合わせ、検査のパラドックスを見て、M/M/\\(c\\) 待ち行列をアーランの C 式とリトルの法則に照らして動かし、出生死滅過程の前進方程式を解いて分布が平衡へ緩和する様子を見ます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Exponential, Poisson and geometric distributions; discrete-time Markov chains and stationary distributions; linear systems of differential equations",
+      "指数分布・ポアソン分布・幾何分布、離散時間マルコフ連鎖と定常分布、線形微分方程式系"
+    ],
+    "source": "R. G. Gallager · Discrete Stochastic Processes (MIT OpenCourseWare 6.262)",
+    "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/",
+    "labs": [
+      {
+        "id": "pp-arrivals",
+        "title": [
+          "1. Arrivals on a line: exponential gaps, thinning, superposition and the inspection paradox",
+          "1. 直線上の到着：指数分布の間隔、間引き、重ね合わせ、検査のパラドックス"
+        ],
+        "body": [
+          "Generate stream A by laying down independent exponential gaps of mean \\(1/\\lambda_A\\), and stream B the same way with rate \\(\\lambda_B\\). Merge them: the superposition is again a Poisson process, of rate \\(\\lambda_A+\\lambda_B\\), because the minimum of independent exponential clocks of rates \\(\\lambda_A\\) and \\(\\lambda_B\\) is exponential of rate \\(\\lambda_A+\\lambda_B\\), and each merged arrival comes from A with probability \\(\\lambda_A/(\\lambda_A+\\lambda_B)\\), independently of the rest. Now thin the merged stream, keeping each arrival with probability \\(p\\) by an independent coin: the kept arrivals form a Poisson process of rate \\(\\Lambda=p(\\lambda_A+\\lambda_B)\\). One way to see it is that a geometric number of exponential gaps, summed, is exponential again: \\(\\sum_{i=1}^{G}E_i\\sim\\mathrm{Exp}(p\\lambda)\\) when \\(G\\) is geometric with parameter \\(p\\). The left histogram confirms that the gaps of the kept stream have density \\(\\Lambda e^{-\\Lambda x}\\). The inspection paradox appears when you ask a different question. Arrive at a fixed time \\(t\\) and look at the gap that contains it. Its length is not exponential with mean \\(1/\\Lambda\\): a long gap covers more of the time line, so it is more likely to contain \\(t\\), in proportion to its length. The covering gap has the length-biased density \\(x\\,\\Lambda e^{-\\Lambda x}/\\mathbb E[\\text{gap}]=\\Lambda^2xe^{-\\Lambda x}\\), a Gamma(2) law with mean \\(2/\\Lambda\\), twice the typical gap. This is why the bus you wait for seems to come from an unusually long interval. Split the covering gap at \\(t\\): the age (time since the last arrival) and the residual (time to the next) are independent exponentials of mean \\(1/\\Lambda\\), so the residual alone is exactly the memoryless waiting time. Drag the gold inspection time along the timeline to see the covering gap, and compare the two histograms on the right.",
+          "平均 \\(1/\\lambda_A\\) の独立な指数分布の間隔を並べて到着列 A を作り、率 \\(\\lambda_B\\) で同じように到着列 B を作ります。2 つを合わせると、重ね合わせはやはり率 \\(\\lambda_A+\\lambda_B\\) のポアソン過程です。率 \\(\\lambda_A\\) と \\(\\lambda_B\\) の独立な指数分布の時計の最小値は率 \\(\\lambda_A+\\lambda_B\\) の指数分布で、合わせた到着のそれぞれは、ほかとは独立に確率 \\(\\lambda_A/(\\lambda_A+\\lambda_B)\\) で A から来るからです。次に、合わせた到着列を間引きます。各到着を独立なコインで確率 \\(p\\) で残すと、残った到着は率 \\(\\Lambda=p(\\lambda_A+\\lambda_B)\\) のポアソン過程になります。ひとつの見方は、幾何分布に従う個数の指数分布の間隔を足すと再び指数分布になる、ということです。\\(G\\) が母数 \\(p\\) の幾何分布なら \\(\\sum_{i=1}^{G}E_i\\sim\\mathrm{Exp}(p\\lambda)\\) です。左のヒストグラムは、残した到着列の間隔の密度が \\(\\Lambda e^{-\\Lambda x}\\) であることを確かめています。検査のパラドックスは別の問いを立てると現れます。決まった時刻 \\(t\\) に来て、\\(t\\) を含む間隔を見ます。その長さは平均 \\(1/\\Lambda\\) の指数分布ではありません。長い間隔ほど時間軸を多く覆うので、長さに比例して \\(t\\) を含みやすいのです。\\(t\\) を含む間隔は長さで重みをつけた密度 \\(x\\,\\Lambda e^{-\\Lambda x}/\\mathbb E[\\text{間隔}]=\\Lambda^2xe^{-\\Lambda x}\\) をもち、これは平均 \\(2/\\Lambda\\) のガンマ（形状 2）分布で、典型的な間隔の 2 倍です。待っているバスがいつも特別に長い間隔から来るように感じるのはこのためです。\\(t\\) を含む間隔を \\(t\\) で分けると、経過時間（前の到着から）と残り時間（次の到着まで）は平均 \\(1/\\Lambda\\) の独立な指数分布なので、残り時間だけを見るとまさに無記憶の待ち時間です。金色の観測時刻を時間軸に沿ってドラッグして \\(t\\) を含む間隔を見て、右の 2 つのヒストグラムを比べてください。"
+        ],
+        "formula": "N_A+N_B\\sim\\mathrm{PP}(\\lambda_A+\\lambda_B),\\quad \\text{thinning}\\sim\\mathrm{PP}(p\\lambda),\\quad f_{\\text{gap}}(x)=\\Lambda e^{-\\Lambda x},\\quad f_{\\text{covering gap}}(x)=\\Lambda^2xe^{-\\Lambda x},\\ \\ \\mathbb E=\\frac2\\Lambda",
+        "example": [
+          "With \\(\\lambda_A=1\\), \\(\\lambda_B=0.5\\) and \\(p=0.6\\), \\(\\Lambda=0.6\\times1.5=0.9\\): the mean gap is \\(1/0.9\\approx1.11\\), but an inspector sees a gap of mean \\(2/0.9\\approx2.22\\), and still waits on average only \\(1.11\\) for the next arrival.",
+          "\\(\\lambda_A=1\\)、\\(\\lambda_B=0.5\\)、\\(p=0.6\\) では \\(\\Lambda=0.6\\times1.5=0.9\\) です。平均の間隔は \\(1/0.9\\approx1.11\\) ですが、観測者が見る間隔の平均は \\(2/0.9\\approx2.22\\) で、それでも次の到着まで平均 \\(1.11\\) しか待ちません。"
+        ],
+        "caution": [
+          "Thinning stays Poisson only when the coins are independent of the process; keeping every second arrival gives Erlang gaps, not exponential ones. The timeline shows thirty time units of a long run; the histograms use the whole run.",
+          "間引いてもポアソンのままなのは、コインが過程と独立なときだけです。1 つおきに残すと間隔はアーラン分布になり、指数分布になりません。時間軸は長い実行のうち 30 単位時間を示し、ヒストグラムは実行全体を使っています。"
+        ],
+        "question": [
+          "Why is the gap containing a fixed time longer on average than a typical gap?",
+          "決まった時刻を含む間隔が、典型的な間隔より平均して長いのはなぜですか？"
+        ],
+        "answer": [
+          "Long gaps cover more of the time axis, so a fixed time falls in a gap with probability proportional to its length. Weighting the exponential density by \\(x\\) gives \\(\\Lambda^2xe^{-\\Lambda x}\\), with mean \\(2/\\Lambda\\).",
+          "長い間隔ほど時間軸を多く覆うので、決まった時刻がある間隔に入る確率はその長さに比例します。指数分布の密度に \\(x\\) の重みをつけると \\(\\Lambda^2xe^{-\\Lambda x}\\) となり、平均は \\(2/\\Lambda\\) です。"
+        ],
+        "params": [
+          [
+            "la",
+            "Rate of stream A \\(\\lambda_A\\)",
+            "到着列 A の率 \\(\\lambda_A\\)",
+            0.1,
+            3,
+            0.1,
+            1
+          ],
+          [
+            "lb",
+            "Rate of stream B \\(\\lambda_B\\)",
+            "到着列 B の率 \\(\\lambda_B\\)",
+            0,
+            3,
+            0.1,
+            0.5
+          ],
+          [
+            "p",
+            "Keep probability \\(p\\)",
+            "残す確率 \\(p\\)",
+            0.05,
+            1,
+            0.05,
+            0.6
+          ],
+          [
+            "t",
+            "Inspection time \\(t\\)",
+            "観測時刻 \\(t\\)",
+            0,
+            30,
+            0.1,
+            12.3
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "R. G. Gallager · Discrete Stochastic Processes (MIT OpenCourseWare 6.262)",
+        "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/"
+      },
+      {
+        "id": "pp-queue",
+        "title": [
+          "2. M/M/1 and M/M/c queues: utilization, waiting and Little's law",
+          "2. M/M/1 と M/M/c 待ち行列：利用率、待ち時間、リトルの法則"
+        ],
+        "body": [
+          "Customers arrive as a Poisson stream of rate \\(\\lambda\\), wait in a single line and are served first come, first served by \\(c\\) identical servers, each taking an exponential time of mean \\(1/\\mu\\). The number in the system \\(N(t)\\) is a birth–death chain with birth rate \\(\\lambda\\) and death rate \\(\\mu\\min(n,c)\\): when \\(n\\le c\\) everyone present is being served, and beyond that exactly \\(c\\) are. Detailed balance gives the stationary law. With offered load \\(a=\\lambda/\\mu\\) and utilization \\(\\rho=a/c\\), \\(\\pi_n=\\pi_0a^n/n!\\) for \\(n\\le c\\) and \\(\\pi_n=\\pi_c\\rho^{n-c}\\) beyond, which can be normalized exactly when \\(\\rho<1\\). The probability that an arriving customer has to wait is the Erlang C formula \\(C(c,a)=\\dfrac{a^c/(c!(1-\\rho))}{\\sum_{k<c}a^k/k!+a^c/(c!(1-\\rho))}\\), since Poisson arrivals see time averages (PASTA). The mean queue length is \\(L_q=C\\rho/(1-\\rho)\\), the mean wait \\(W_q=L_q/\\lambda\\), the mean time in the system \\(W=W_q+1/\\mu\\), and the mean number in the system \\(L=\\lambda W\\). For one server these collapse to \\(L=\\rho/(1-\\rho)\\) and \\(W=1/(\\mu-\\lambda)\\), and the factor \\(1/(1-\\rho)\\) is the whole story of congestion: at 90% utilization the mean number present is 9, at 99% it is 99. The last of those identities, Little's law \\(L=\\lambda W\\), is far more general than the Erlang formulas. It holds for any system in equilibrium, any arrival and service distributions, any discipline, because the area under \\(N(t)\\) can be counted two ways: as time times the average number present, or as customers times the average time each spends. The experiment simulates the queue exactly and checks both: the time average of \\(N\\) against the Erlang value, and \\(\\hat\\lambda\\hat W\\) against the time average of \\(N\\) on the same run. Press Run to watch the queue fill and drain; push \\(\\rho\\) past 1 to see it grow without bound.",
+          "客は率 \\(\\lambda\\) のポアソン到着列として来て、1 列に並び、同じ \\(c\\) 個の窓口で先着順にサービスを受けます。サービス時間はそれぞれ平均 \\(1/\\mu\\) の指数分布です。系内の客数 \\(N(t)\\) は、出生率 \\(\\lambda\\)、死亡率 \\(\\mu\\min(n,c)\\) の出生死滅過程です。\\(n\\le c\\) なら全員がサービスを受けていて、それを超えるとちょうど \\(c\\) 人がサービス中です。詳細つり合いから定常分布が得られます。呼量 \\(a=\\lambda/\\mu\\)、利用率 \\(\\rho=a/c\\) として、\\(n\\le c\\) で \\(\\pi_n=\\pi_0a^n/n!\\)、それより先は \\(\\pi_n=\\pi_c\\rho^{n-c}\\) で、正規化できるのは \\(\\rho<1\\) のときちょうどです。到着した客が待たされる確率はアーランの C 式 \\(C(c,a)=\\dfrac{a^c/(c!(1-\\rho))}{\\sum_{k<c}a^k/k!+a^c/(c!(1-\\rho))}\\) です。ポアソン到着は時間平均を見るからです（PASTA）。平均の待ち行列の長さは \\(L_q=C\\rho/(1-\\rho)\\)、平均の待ち時間は \\(W_q=L_q/\\lambda\\)、系内にいる平均時間は \\(W=W_q+1/\\mu\\)、系内の平均客数は \\(L=\\lambda W\\) です。窓口が 1 つなら \\(L=\\rho/(1-\\rho)\\)、\\(W=1/(\\mu-\\lambda)\\) となり、混雑のすべては因子 \\(1/(1-\\rho)\\) にあります。利用率 90% で平均客数は 9、99% では 99 です。最後の関係、リトルの法則 \\(L=\\lambda W\\) はアーランの式よりずっと一般的です。平衡状態にあるどんな系でも、到着とサービスの分布やサービスの順序によらず成り立ちます。\\(N(t)\\) の下の面積を 2 通りに数えられるからです。時間と平均客数の積として、あるいは客の数と一人あたりの平均滞在時間の積としてです。実験では待ち行列を厳密にシミュレーションして両方を確かめます。\\(N\\) の時間平均をアーランの値と比べ、同じ実行で \\(\\hat\\lambda\\hat W\\) を \\(N\\) の時間平均と比べます。実行を押して待ち行列が増えたり減ったりする様子を見て、\\(\\rho\\) を 1 より大きくすると際限なく増えていくのを見てください。"
+        ],
+        "formula": "\\rho=\\frac{\\lambda}{c\\mu},\\quad C(c,a)=\\frac{\\frac{a^c}{c!(1-\\rho)}}{\\sum_{k=0}^{c-1}\\frac{a^k}{k!}+\\frac{a^c}{c!(1-\\rho)}},\\quad L_q=\\frac{C\\rho}{1-\\rho},\\quad W=\\frac{L_q}{\\lambda}+\\frac1\\mu,\\quad L=\\lambda W",
+        "example": [
+          "With \\(\\lambda=2.4\\), \\(\\mu=1\\) and \\(c=3\\): \\(a=2.4\\), \\(\\rho=0.8\\), \\(C\\approx0.647\\), \\(L_q\\approx2.59\\), \\(W\\approx2.08\\) and \\(L\\approx4.99\\). A single server three times as fast (\\(\\mu=3\\)) has \\(\\rho=0.8\\) too, \\(L=4\\) and \\(W=1/(3-2.4)\\approx1.67\\): fewer customers in the system and a shorter stay, although its line is longer, \\(L_q=3.2\\) against \\(2.59\\).",
+          "\\(\\lambda=2.4\\)、\\(\\mu=1\\)、\\(c=3\\) では \\(a=2.4\\)、\\(\\rho=0.8\\)、\\(C\\approx0.647\\)、\\(L_q\\approx2.59\\)、\\(W\\approx2.08\\)、\\(L\\approx4.99\\) です。3 倍速い窓口 1 つ（\\(\\mu=3\\)）でも \\(\\rho=0.8\\) で、\\(L=4\\)、\\(W=1/(3-2.4)\\approx1.67\\) です。系内の客は少なく滞在も短くなりますが、列は \\(L_q=3.2\\) と、\\(2.59\\) より長くなります。"
+        ],
+        "caution": [
+          "The Erlang formulas are stationary averages; a run that starts empty needs a warm-up, which is shaded and left out of the averages. Little's law needs only that the system is stable and the averages exist. The queue picture is schematic.",
+          "アーランの式は定常状態での平均です。空の状態から始める実行には立ち上がりの時間が必要で、そこは網掛けにして平均から除いています。リトルの法則に必要なのは、系が安定で平均が存在することだけです。待ち行列の図は模式図です。"
+        ],
+        "question": [
+          "Why does the mean number in an M/M/1 queue blow up as the utilization approaches 1?",
+          "M/M/1 待ち行列の平均客数が、利用率が 1 に近づくと発散するのはなぜですか？"
+        ],
+        "answer": [
+          "The stationary law is geometric, \\(\\pi_n=(1-\\rho)\\rho^n\\), with mean \\(\\rho/(1-\\rho)\\). As \\(\\rho\\to1\\) the chain drifts down ever more weakly, so excursions away from 0 become longer and higher.",
+          "定常分布は幾何分布 \\(\\pi_n=(1-\\rho)\\rho^n\\) で、平均は \\(\\rho/(1-\\rho)\\) です。\\(\\rho\\to1\\) では連鎖を下へ戻す力がますます弱くなるので、0 から離れる遠征が長く高くなります。"
+        ],
+        "params": [
+          [
+            "lam",
+            "Arrival rate \\(\\lambda\\)",
+            "到着率 \\(\\lambda\\)",
+            0.1,
+            4,
+            0.1,
+            2.4
+          ],
+          [
+            "mu",
+            "Service rate per server \\(\\mu\\)",
+            "窓口ごとのサービス率 \\(\\mu\\)",
+            0.2,
+            3,
+            0.1,
+            1
+          ],
+          [
+            "c",
+            "Servers \\(c\\)",
+            "窓口の数 \\(c\\)",
+            1,
+            4,
+            1,
+            3
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "R. G. Gallager · Discrete Stochastic Processes (MIT OpenCourseWare 6.262)",
+        "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/"
+      },
+      {
+        "id": "pp-birthdeath",
+        "title": [
+          "3. Continuous-time birth–death chains: the generator, detailed balance and the M/M/∞ queue",
+          "3. 連続時間の出生死滅過程：生成作用素、詳細つり合い、M/M/∞ 待ち行列"
+        ],
+        "body": [
+          "A continuous-time Markov chain on \\(\\{0,1,2,\\dots\\}\\) is described by its generator \\(Q\\): the off-diagonal entry \\(q_{ij}\\) is the rate of jumping from \\(i\\) to \\(j\\), and each row sums to zero. A birth–death chain jumps only to neighbors, up at rate \\(\\lambda_n\\) and down at rate \\(\\mu_n\\), so \\(Q\\) is tridiagonal. The law \\(p(t)\\), with \\(p_n(t)=P(N_t=n)\\), solves the forward Kolmogorov equations \\(p'=pQ\\), that is \\(p_n'=\\lambda_{n-1}p_{n-1}+\\mu_{n+1}p_{n+1}-(\\lambda_n+\\mu_n)p_n\\): probability flows in from the two neighbors and out at the total rate. The experiment solves these equations numerically, truncated at 60 states, and shades \\(p_n(t)\\) over the \\((t,n)\\) plane. A stationary law solves \\(\\pi Q=0\\), and for a birth–death chain it satisfies the stronger detailed balance \\(\\lambda_n\\pi_n=\\mu_{n+1}\\pi_{n+1}\\): across each edge the flow up equals the flow down. Hence \\(\\pi_n=\\pi_0\\prod_{k<n}\\lambda_k/\\mu_{k+1}\\), which exists exactly when the products are summable. In the M/M/\\(\\infty\\) queue every customer is served at once, so \\(\\lambda_n=\\lambda\\) and \\(\\mu_n=n\\mu\\), and detailed balance gives \\(\\pi_n=e^{-\\rho}\\rho^n/n!\\), Poisson with \\(\\rho=\\lambda/\\mu\\), for every \\(\\rho\\). The transient law is explicit too: each customer present at time 0 is still there with probability \\(e^{-\\mu t}\\), independently, and arrivals since then that are still present form a Poisson number with mean \\(\\rho(1-e^{-\\mu t})\\), so \\(N_t\\) is a binomial plus an independent Poisson, and the mean relaxes as \\(\\rho+(N_0-\\rho)e^{-\\mu t}\\). The rings in the slice show this exact law on top of the numerical solution. Switch to M/M/1, with \\(\\mu_n=\\mu\\): the stationary law is geometric when \\(\\rho<1\\) and does not exist when \\(\\rho\\ge1\\), and relaxation slows dramatically as \\(\\rho\\to1\\). Drag the gold time slice across the picture.",
+          "\\(\\{0,1,2,\\dots\\}\\) 上の連続時間マルコフ連鎖は生成作用素 \\(Q\\) で表されます。非対角成分 \\(q_{ij}\\) は \\(i\\) から \\(j\\) へ跳ぶ率で、各行の和は 0 です。出生死滅過程は隣にしか跳ばず、上へは率 \\(\\lambda_n\\)、下へは率 \\(\\mu_n\\) で跳ぶので、\\(Q\\) は三重対角です。\\(p_n(t)=P(N_t=n)\\) を並べた分布 \\(p(t)\\) は前進コルモゴロフ方程式 \\(p'=pQ\\)、つまり \\(p_n'=\\lambda_{n-1}p_{n-1}+\\mu_{n+1}p_{n+1}-(\\lambda_n+\\mu_n)p_n\\) を満たします。確率は 2 つの隣から流れ込み、全体の率で流れ出ます。実験ではこの方程式を 60 状態で打ち切って数値的に解き、\\(p_n(t)\\) を \\((t,n)\\) 平面に濃淡で描きます。定常分布は \\(\\pi Q=0\\) を満たし、出生死滅過程ではさらに強い詳細つり合い \\(\\lambda_n\\pi_n=\\mu_{n+1}\\pi_{n+1}\\) を満たします。各辺で上への流れと下への流れが等しいのです。したがって \\(\\pi_n=\\pi_0\\prod_{k<n}\\lambda_k/\\mu_{k+1}\\) で、積の和が有限のときちょうど存在します。M/M/\\(\\infty\\) 待ち行列ではどの客もすぐにサービスを受けるので \\(\\lambda_n=\\lambda\\)、\\(\\mu_n=n\\mu\\) で、詳細つり合いから、どんな \\(\\rho=\\lambda/\\mu\\) でも \\(\\pi_n=e^{-\\rho}\\rho^n/n!\\)、つまりポアソン分布が得られます。過渡的な分布も明示的です。時刻 0 にいた客はそれぞれ独立に確率 \\(e^{-\\mu t}\\) でまだ残っていて、その後に来てまだ残っている客の数は平均 \\(\\rho(1-e^{-\\mu t})\\) のポアソン分布に従うので、\\(N_t\\) は二項分布と独立なポアソン分布の和で、平均は \\(\\rho+(N_0-\\rho)e^{-\\mu t}\\) と緩和します。断面の輪は、この厳密な分布を数値解に重ねたものです。\\(\\mu_n=\\mu\\) の M/M/1 に切り替えると、定常分布は \\(\\rho<1\\) で幾何分布になり、\\(\\rho\\ge1\\) では存在せず、\\(\\rho\\to1\\) で緩和が極端に遅くなります。金色の時刻の断面を図の上でドラッグしてください。"
+        ],
+        "formula": "p'(t)=p(t)\\,Q,\\quad Q=\\begin{pmatrix}-\\lambda_0&\\lambda_0&&\\\\ \\mu_1&-(\\lambda_1+\\mu_1)&\\lambda_1&\\\\ &\\mu_2&-(\\lambda_2+\\mu_2)&\\ddots\\\\ &&\\ddots&\\ddots\\end{pmatrix},\\quad \\lambda_n\\pi_n=\\mu_{n+1}\\pi_{n+1},\\quad \\text{M/M/}\\infty:\\ \\pi=\\mathrm{Poisson}(\\rho)",
+        "example": [
+          "With \\(\\lambda=4\\), \\(\\mu=1\\) and \\(N_0=12\\), the M/M/\\(\\infty\\) queue has \\(\\rho=4\\) and mean \\(4+8e^{-t}\\): about \\(5.79\\) at \\(t=1.5\\), and \\(4.0004\\) by \\(t=10\\). The stationary law is Poisson(4), with \\(\\pi_4=e^{-4}4^4/24\\approx0.195\\).",
+          "\\(\\lambda=4\\)、\\(\\mu=1\\)、\\(N_0=12\\) では M/M/\\(\\infty\\) 待ち行列は \\(\\rho=4\\) で、平均は \\(4+8e^{-t}\\) です。\\(t=1.5\\) で約 \\(5.79\\)、\\(t=10\\) では \\(4.0004\\) です。定常分布はポアソン(4) で、\\(\\pi_4=e^{-4}4^4/24\\approx0.195\\) です。"
+        ],
+        "caution": [
+          "The numerical solution truncates the chain at 60 customers and forbids births there; for M/M/1 with \\(\\rho\\ge1\\) the truncated chain has a stationary law that the infinite chain does not. Detailed balance holds for every birth–death chain, but not for Markov chains in general.",
+          "数値解では連鎖を客 60 人で打ち切り、そこでの出生を禁じています。\\(\\rho\\ge1\\) の M/M/1 では、打ち切った連鎖には定常分布がありますが、無限の連鎖にはありません。詳細つり合いはすべての出生死滅過程で成り立ちますが、マルコフ連鎖一般では成り立ちません。"
+        ],
+        "question": [
+          "Why is the stationary number in an M/M/∞ queue Poisson whatever the load?",
+          "M/M/∞ 待ち行列の定常状態での客数が、負荷によらずポアソン分布になるのはなぜですか？"
+        ],
+        "answer": [
+          "Detailed balance gives \\(\\pi_{n+1}/\\pi_n=\\lambda/((n+1)\\mu)=\\rho/(n+1)\\), the ratio of consecutive Poisson\\((\\rho)\\) probabilities. Equivalently, customers never interact, so those present form a thinned Poisson stream.",
+          "詳細つり合いから \\(\\pi_{n+1}/\\pi_n=\\lambda/((n+1)\\mu)=\\rho/(n+1)\\) となり、これはポアソン\\((\\rho)\\) 分布の隣り合う確率の比です。言いかえると、客どうしは互いに影響しないので、いる客は間引かれたポアソン到着列になります。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Chain",
+            "連鎖",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "M/M/∞",
+                "M/M/∞"
+              ],
+              [
+                "M/M/1",
+                "M/M/1"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "Birth rate \\(\\lambda\\)",
+            "出生率 \\(\\lambda\\)",
+            0.2,
+            8,
+            0.2,
+            4
+          ],
+          [
+            "mu",
+            "Service rate \\(\\mu\\)",
+            "サービス率 \\(\\mu\\)",
+            0.5,
+            3,
+            0.1,
+            1
+          ],
+          [
+            "n0",
+            "Start \\(N_0\\)",
+            "初期値 \\(N_0\\)",
+            0,
+            25,
+            1,
+            12
+          ],
+          [
+            "t",
+            "Time slice \\(t\\)",
+            "時刻の断面 \\(t\\)",
+            0,
+            10,
+            0.05,
+            1.5
+          ]
+        ],
+        "source": "R. G. Gallager · Discrete Stochastic Processes (MIT OpenCourseWare 6.262)",
+        "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/"
+      }
+    ]
+  },
+  {
+    "slug": "statistical-estimation",
+    "title": [
+      "Estimation and testing: likelihood, Cramér–Rao and Neyman–Pearson",
+      "推定と検定：尤度、クラメール–ラオの不等式、ネイマン–ピアソンの補題"
+    ],
+    "description": [
+      "Statistical inference turns data into statements about the distribution that produced them. In a parametric model the data \\(x_1,\\dots,x_n\\) are independent draws from a density \\(f(x;\\theta)\\) with an unknown parameter \\(\\theta\\), and everything the data say about \\(\\theta\\) is carried by the likelihood \\(L(\\theta)=\\prod f(x_i;\\theta)\\), or its logarithm \\(\\ell(\\theta)\\). Fisher's proposal was to estimate \\(\\theta\\) by the value \\(\\hat\\theta\\) that makes the observed data most probable, the maximum-likelihood estimate. Its precision is read from the curvature of \\(\\ell\\) at the peak: the observed information \\(J(\\hat\\theta)=-\\ell''(\\hat\\theta)\\), whose expectation per observation is the Fisher information \\(I(\\theta)=\\mathbb E[(\\partial_\\theta\\log f)^2]\\). For large \\(n\\), \\(\\hat\\theta\\) is approximately normal with mean \\(\\theta\\) and variance \\(1/(nI(\\theta))\\), which gives the Wald interval \\(\\hat\\theta\\pm1.96/\\sqrt{J}\\); the likelihood-ratio interval \\(\\{\\theta:\\ 2(\\hat\\ell-\\ell(\\theta))\\le3.84\\}\\) uses the whole curve instead of its quadratic approximation, and by Wilks' theorem has the same coverage. The information also bounds every unbiased estimator: the Cramér–Rao inequality \\(\\mathrm{Var}\\,T\\ge1/(nI(\\theta))\\) says no unbiased procedure can beat the curvature of the likelihood, and the maximum-likelihood estimator attains the bound asymptotically. Testing asks a yes-or-no question. To decide between two simple hypotheses \\(H_0\\) and \\(H_1\\) with probability at most \\(\\alpha\\) of rejecting \\(H_0\\) wrongly, the Neyman–Pearson lemma says the most powerful test rejects when the likelihood ratio \\(L_1/L_0\\) exceeds a threshold; sweeping the threshold traces the ROC curve of power against size, and no other test lies above it. The experiments put a log-likelihood surface over the mean and standard deviation of a normal sample and let you drag the data, compare the variances of several estimators of a center with the Cramér–Rao bound for normal, Laplace and Cauchy data, and move the threshold of a likelihood-ratio test along its ROC curve.",
+      "統計的推測は、データを、それを生んだ分布についての主張に変えます。パラメトリックモデルでは、データ \\(x_1,\\dots,x_n\\) は未知のパラメータ \\(\\theta\\) をもつ密度 \\(f(x;\\theta)\\) からの独立な標本で、データが \\(\\theta\\) について語ることはすべて尤度 \\(L(\\theta)=\\prod f(x_i;\\theta)\\)、またはその対数 \\(\\ell(\\theta)\\) に含まれます。フィッシャーは、観測したデータを最も起こりやすくする値 \\(\\hat\\theta\\)、つまり最尤推定量で \\(\\theta\\) を推定することを提案しました。その精度は山頂での \\(\\ell\\) の曲がり具合から読み取れます。観測情報量 \\(J(\\hat\\theta)=-\\ell''(\\hat\\theta)\\) で、その 1 観測あたりの期待値がフィッシャー情報量 \\(I(\\theta)=\\mathbb E[(\\partial_\\theta\\log f)^2]\\) です。\\(n\\) が大きいと \\(\\hat\\theta\\) は近似的に平均 \\(\\theta\\)、分散 \\(1/(nI(\\theta))\\) の正規分布に従い、ここからワルド区間 \\(\\hat\\theta\\pm1.96/\\sqrt{J}\\) が得られます。尤度比区間 \\(\\{\\theta:\\ 2(\\hat\\ell-\\ell(\\theta))\\le3.84\\}\\) は 2 次近似の代わりに曲線全体を使い、ウィルクスの定理により同じ被覆確率をもちます。情報量はすべての不偏推定量にも限界を与えます。クラメール・ラオの不等式 \\(\\mathrm{Var}\\,T\\ge1/(nI(\\theta))\\) は、どんな不偏な手続きも尤度の曲がり具合を超えられないことを述べ、最尤推定量は漸近的にこの下界を達成します。検定は、はいかいいえの問いを立てます。2 つの単純仮説 \\(H_0\\) と \\(H_1\\) のどちらかを、\\(H_0\\) を誤って棄却する確率を \\(\\alpha\\) 以下にして決めるとき、ネイマン・ピアソンの補題は、尤度比 \\(L_1/L_0\\) がしきい値を超えたら棄却する検定が最強力だと述べます。しきい値を動かすと検出力と有意水準の ROC 曲線が描かれ、ほかのどんな検定もその上には来ません。ここでの実験では、正規標本の平均と標準偏差の上に対数尤度曲面を描いてデータをドラッグし、正規・ラプラス・コーシーのデータで中心のいくつかの推定量の分散をクラメール・ラオの下界と比べ、尤度比検定のしきい値を ROC 曲線に沿って動かします。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Random variables, expectation and variance; the normal distribution and the central limit theorem; derivatives and Taylor expansion; confidence intervals and hypothesis tests at an introductory level",
+      "確率変数・期待値・分散、正規分布と中心極限定理、微分とテイラー展開、入門的な信頼区間と仮説検定"
+    ],
+    "source": "P. Rigollet · Statistics for Applications (MIT OpenCourseWare 18.650)",
+    "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+    "labs": [
+      {
+        "id": "se-likelihood",
+        "title": [
+          "1. Likelihood surfaces: the estimate, the information and two kinds of interval",
+          "1. 尤度曲面：推定値、情報量、2 種類の区間"
+        ],
+        "body": [
+          "Take \\(n\\) observations and the model \\(X_i\\sim N(\\mu,\\sigma^2)\\). Up to a constant the log-likelihood is \\(\\ell(\\mu,\\sigma)=-n\\log\\sigma-\\sum(x_i-\\mu)^2/2\\sigma^2\\), a surface over the half-plane of parameters, drawn here relative to its maximum. Setting the gradient to zero gives the maximum-likelihood estimates \\(\\hat\\mu=\\bar x\\) and \\(\\hat\\sigma^2=\\tfrac1n\\sum(x_i-\\bar x)^2\\), the peak of the surface, which moves as you drag the data. How sharply the surface falls away from the peak is the information: the Hessian of \\(-\\ell\\) at the peak is diagonal, with entries \\(n/\\hat\\sigma^2\\) for \\(\\mu\\) and \\(2n/\\hat\\sigma^2\\) for \\(\\sigma\\). A narrow ridge means the data pin the parameter down; a flat one means they do not. Two kinds of 95% interval come from this picture. The Wald interval replaces \\(\\ell\\) by its quadratic approximation at the peak and reads off \\(\\hat\\theta\\pm1.96\\,J^{-1/2}\\), symmetric by construction. The likelihood-ratio interval keeps the values of \\(\\theta\\) at which the profile log-likelihood, maximized over the other parameter, is within \\(1.92=3.84/2\\) of its peak. For \\(\\mu\\) the profile is \\(-\\tfrac n2\\log\\big(1+(\\bar x-\\mu)^2/\\hat\\sigma^2\\big)\\), very nearly a parabola, and the two intervals almost agree. For \\(\\sigma\\) the profile \\(-n\\big(\\log(\\sigma/\\hat\\sigma)+\\hat\\sigma^2/2\\sigma^2-\\tfrac12\\big)\\) is skewed, steep on the small side and long on the large side, and the likelihood-ratio interval follows it while the Wald interval does not; the gap is largest for small \\(n\\). Jointly, Wilks' theorem says \\(2(\\hat\\ell-\\ell(\\theta_0))\\) is approximately \\(\\chi^2_2\\) at the true \\(\\theta_0\\), so the violet loop where it equals \\(5.99\\) is a 95% confidence region for \\((\\mu,\\sigma)\\) together. Drag the gold point on the surface to test a hypothesis \\((\\mu_0,\\sigma_0)\\), and drag the data to see the surface, the estimate and the intervals respond.",
+          "\\(n\\) 個の観測値とモデル \\(X_i\\sim N(\\mu,\\sigma^2)\\) を考えます。定数を除くと対数尤度は \\(\\ell(\\mu,\\sigma)=-n\\log\\sigma-\\sum(x_i-\\mu)^2/2\\sigma^2\\) で、パラメータの半平面の上の曲面です。ここでは最大値を基準に描いています。勾配を 0 とおくと最尤推定値 \\(\\hat\\mu=\\bar x\\)、\\(\\hat\\sigma^2=\\tfrac1n\\sum(x_i-\\bar x)^2\\) が得られ、これが曲面の山頂で、データをドラッグすると動きます。山頂から曲面がどれだけ急に下がるかが情報量です。山頂での \\(-\\ell\\) のヘッセ行列は対角で、成分は \\(\\mu\\) について \\(n/\\hat\\sigma^2\\)、\\(\\sigma\\) について \\(2n/\\hat\\sigma^2\\) です。尾根が細ければデータはパラメータをよく絞り込み、平らなら絞り込めません。この図から 2 種類の 95% 区間が得られます。ワルド区間は \\(\\ell\\) を山頂での 2 次近似で置きかえて \\(\\hat\\theta\\pm1.96\\,J^{-1/2}\\) を読み取り、作り方から対称です。尤度比区間は、ほかのパラメータについて最大化したプロファイル対数尤度が山頂から \\(1.92=3.84/2\\) 以内にある \\(\\theta\\) を集めます。\\(\\mu\\) のプロファイルは \\(-\\tfrac n2\\log\\big(1+(\\bar x-\\mu)^2/\\hat\\sigma^2\\big)\\) でほとんど放物線なので、2 つの区間はほぼ一致します。\\(\\sigma\\) のプロファイル \\(-n\\big(\\log(\\sigma/\\hat\\sigma)+\\hat\\sigma^2/2\\sigma^2-\\tfrac12\\big)\\) はゆがんでいて、小さい側で急、大きい側で長く伸びます。尤度比区間はそれに従いますが、ワルド区間は従いません。差は \\(n\\) が小さいほど大きくなります。2 つを同時に考えると、ウィルクスの定理により真の \\(\\theta_0\\) で \\(2(\\hat\\ell-\\ell(\\theta_0))\\) は近似的に \\(\\chi^2_2\\) に従うので、これが \\(5.99\\) に等しい紫のループは \\((\\mu,\\sigma)\\) をまとめた 95% 信頼領域です。曲面上の金色の点をドラッグして仮説 \\((\\mu_0,\\sigma_0)\\) を検定し、データをドラッグして曲面、推定値、区間がどう変わるかを見てください。"
+        ],
+        "formula": "\\hat\\mu=\\bar x,\\quad \\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2,\\quad J=\\mathrm{diag}\\Big(\\frac{n}{\\hat\\sigma^2},\\frac{2n}{\\hat\\sigma^2}\\Big),\\quad \\text{Wald: }\\hat\\theta\\pm\\frac{1.96}{\\sqrt{J}},\\quad \\text{LR: }2(\\hat\\ell-\\ell_p(\\theta))\\le3.84",
+        "example": [
+          "With \\(n=10\\) and \\(\\hat\\sigma=1\\), the Wald interval for \\(\\sigma\\) is \\(1\\pm1.96/\\sqrt{20}=[0.56,1.44]\\), while the likelihood-ratio interval is about \\([0.68,1.67]\\): shifted to the right, because a large \\(\\sigma\\) is harder to rule out than a small one. For \\(\\mu\\) the two intervals are \\(\\bar x\\pm0.620\\) and \\(\\bar x\\pm0.684\\).",
+          "\\(n=10\\)、\\(\\hat\\sigma=1\\) のとき、\\(\\sigma\\) のワルド区間は \\(1\\pm1.96/\\sqrt{20}=[0.56,1.44]\\) ですが、尤度比区間はおよそ \\([0.68,1.67]\\) で右にずれています。大きい \\(\\sigma\\) は小さい \\(\\sigma\\) より否定しにくいからです。\\(\\mu\\) では 2 つの区間は \\(\\bar x\\pm0.620\\) と \\(\\bar x\\pm0.684\\) です。"
+        ],
+        "caution": [
+          "These intervals use \\(\\hat\\sigma\\) with divisor \\(n\\) and normal (or \\(\\chi^2\\)) approximations; for small samples the exact \\(t\\) interval for \\(\\mu\\) is wider than both. The surface is cut off 8 units below the peak, and its height is the log-likelihood relative to the maximum, not a probability.",
+          "これらの区間は除数 \\(n\\) の \\(\\hat\\sigma\\) と正規（または \\(\\chi^2\\)）近似を使っています。小さな標本では、\\(\\mu\\) の厳密な \\(t\\) 区間はどちらよりも広くなります。曲面は山頂から 8 下で切っていて、高さは最大値を基準にした対数尤度であり、確率ではありません。"
+        ],
+        "question": [
+          "Why is the likelihood-ratio interval for σ not symmetric about the estimate?",
+          "σ の尤度比区間が推定値について対称でないのはなぜですか？"
+        ],
+        "answer": [
+          "The profile log-likelihood in \\(\\sigma\\) is not a parabola: it falls steeply as \\(\\sigma\\to0\\), where the data would be very unlikely, and slowly for large \\(\\sigma\\). The interval follows the curve, so it extends further to the right; the Wald interval ignores this skew.",
+          "\\(\\sigma\\) のプロファイル対数尤度は放物線ではありません。データがとても起こりにくくなる \\(\\sigma\\to0\\) の側では急に下がり、大きい \\(\\sigma\\) の側ではゆっくり下がります。区間は曲線に従うので右側に長く伸びます。ワルド区間はこのゆがみを無視します。"
+        ],
+        "params": [
+          [
+            "n",
+            "Observations \\(n\\)",
+            "観測値の数 \\(n\\)",
+            3,
+            30,
+            1,
+            10
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            9
+          ],
+          [
+            "mu0",
+            "Hypothesis \\(\\mu_0\\)",
+            "仮説 \\(\\mu_0\\)",
+            -3,
+            3,
+            0.05,
+            0.5
+          ],
+          [
+            "s0",
+            "Hypothesis \\(\\sigma_0\\)",
+            "仮説 \\(\\sigma_0\\)",
+            0.3,
+            3,
+            0.05,
+            1.4
+          ]
+        ],
+        "source": "P. Rigollet · Statistics for Applications (MIT OpenCourseWare 18.650)",
+        "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+      },
+      {
+        "id": "se-cramer-rao",
+        "title": [
+          "2. The Cramér–Rao bound: how good can an unbiased estimator be?",
+          "2. クラメール–ラオの下界：不偏推定量はどこまで良くなれるか"
+        ],
+        "body": [
+          "To estimate the center \\(\\theta\\) of a symmetric distribution from \\(n\\) observations there are many unbiased candidates: the sample mean, the median, the interquartile mean (the average of the middle half). Which is best depends on the shape of the distribution, and the Cramér–Rao inequality says how good any of them can possibly be: \\(\\mathrm{Var}\\,T\\ge1/(nI)\\), where \\(I=\\mathbb E[(\\partial_\\theta\\log f(X-\\theta))^2]\\) is the Fisher information for location. The proof is one application of the Cauchy–Schwarz inequality: the score \\(\\partial_\\theta\\ell\\) has mean 0 and variance \\(nI\\), and an unbiased \\(T\\) has covariance exactly 1 with it, so \\(1\\le\\mathrm{Var}\\,T\\cdot nI\\). Equality needs \\(T\\) to be an affine function of the score, which happens only in exponential families. The experiment plots \\(n\\,\\mathrm{Var}\\) for each estimator against \\(n\\), so the bound becomes the horizontal line \\(1/I\\). For normal data \\(I=1\\) and the mean sits exactly on the line: it is efficient at every \\(n\\). The median needs \\(\\pi/2\\approx1.57\\) times as many observations to do as well, and the interquartile mean about 1.2 times. For the Laplace law \\(f=\\tfrac12e^{-|x-\\theta|}\\), \\(I=1\\) again, but now the mean has \\(n\\,\\mathrm{Var}=2\\), twice the bound, and the median, which is the maximum-likelihood estimator here, approaches the bound. For the Cauchy law \\(I=\\tfrac12\\), so the bound is 2; the sample mean of Cauchy variables is again standard Cauchy for every \\(n\\), so averaging gains nothing and its variance is infinite, while the median has \\(n\\,\\mathrm{Var}\\to\\pi^2/4\\approx2.47\\). The lesson is that efficiency is relative to a model: the mean is optimal for normal data and useless for Cauchy data, and the information \\(I\\) measures how much each observation can tell you. Play draws the samples and builds the histograms of the three estimators against the normal law with the Cramér–Rao variance.",
+          "対称な分布の中心 \\(\\theta\\) を \\(n\\) 個の観測値から推定する不偏な候補はたくさんあります。標本平均、中央値、四分位平均（中央の半分の平均）などです。どれが最良かは分布の形によって決まり、クラメール・ラオの不等式は、どれもどこまで良くなれるかを示します。\\(\\mathrm{Var}\\,T\\ge1/(nI)\\) で、\\(I=\\mathbb E[(\\partial_\\theta\\log f(X-\\theta))^2]\\) は位置についてのフィッシャー情報量です。証明はコーシー・シュワルツの不等式を 1 回使うだけです。スコア \\(\\partial_\\theta\\ell\\) は平均 0、分散 \\(nI\\) で、不偏な \\(T\\) とスコアの共分散はちょうど 1 なので、\\(1\\le\\mathrm{Var}\\,T\\cdot nI\\) となります。等号には \\(T\\) がスコアの 1 次関数であることが必要で、それが起きるのは指数型分布族だけです。実験では各推定量の \\(n\\,\\mathrm{Var}\\) を \\(n\\) に対して描くので、下界は水平線 \\(1/I\\) になります。正規データでは \\(I=1\\) で、平均はちょうど線の上にあり、どの \\(n\\) でも有効です。中央値が同じ精度を出すには \\(\\pi/2\\approx1.57\\) 倍、四分位平均は約 1.2 倍の観測値が必要です。ラプラス分布 \\(f=\\tfrac12e^{-|x-\\theta|}\\) でも \\(I=1\\) ですが、こんどは平均の \\(n\\,\\mathrm{Var}\\) が 2 で下界の 2 倍になり、ここでの最尤推定量である中央値が下界に近づきます。コーシー分布では \\(I=\\tfrac12\\) なので下界は 2 です。コーシー分布に従う変数の標本平均はどの \\(n\\) でも再び標準コーシー分布に従うので、平均しても何も得られず分散は無限大ですが、中央値は \\(n\\,\\mathrm{Var}\\to\\pi^2/4\\approx2.47\\) です。教訓は、有効性はモデルに相対的だということです。平均は正規データには最適で、コーシーデータには役に立ちません。情報量 \\(I\\) は、1 つの観測値がどれだけのことを教えてくれるかを測ります。再生すると標本を引き、3 つの推定量のヒストグラムを、クラメール・ラオの分散をもつ正規分布と比べながら作っていきます。"
+        ],
+        "formula": "\\mathrm{Var}_\\theta T\\ge\\frac{1}{nI(\\theta)},\\qquad I=\\mathbb E\\big[(\\partial_\\theta\\log f(X;\\theta))^2\\big]:\\quad I_{\\text{normal}}=\\frac1{\\sigma^2},\\ \\ I_{\\text{Laplace}}=\\frac1{b^2},\\ \\ I_{\\text{Cauchy}}=\\frac1{2\\gamma^2}",
+        "example": [
+          "With 20 normal observations the bound on the variance is \\(1/20=0.05\\), which the mean attains; the median's variance is about \\(0.075\\). With 20 Laplace observations the mean has variance \\(2/20=0.1\\) and the median about \\(0.06\\), close to the bound \\(0.05\\).",
+          "正規分布の観測値 20 個では分散の下界は \\(1/20=0.05\\) で、平均がこれを達成します。中央値の分散は約 \\(0.075\\) です。ラプラス分布の観測値 20 個では、平均の分散は \\(2/20=0.1\\)、中央値は約 \\(0.06\\) で、下界 \\(0.05\\) に近くなります。"
+        ],
+        "caution": [
+          "The bound applies to unbiased estimators under regularity conditions (the support must not depend on \\(\\theta\\)); biased estimators can have smaller variance, and for the uniform distribution on \\([0,\\theta]\\) the variance falls like \\(1/n^2\\), faster than the bound suggests. The plotted variances are simulated, so they wobble around their true values.",
+          "この下界は、正則条件（台が \\(\\theta\\) によらないことなど）のもとでの不偏推定量に当てはまります。偏りのある推定量は分散がもっと小さいこともあり、\\([0,\\theta]\\) 上の一様分布では分散は \\(1/n^2\\) のように、下界が示すより速く減ります。描いた分散はシミュレーションなので、真の値のまわりで揺れています。"
+        ],
+        "question": [
+          "Why does averaging Cauchy observations not improve the estimate of their center?",
+          "コーシー分布の観測値を平均しても中心の推定が良くならないのはなぜですか？"
+        ],
+        "answer": [
+          "The characteristic function of a standard Cauchy variable is \\(e^{-|t|}\\), so the mean of \\(n\\) of them has characteristic function \\((e^{-|t|/n})^n=e^{-|t|}\\): the same distribution as one observation. The law of large numbers needs a finite mean, which the Cauchy law lacks.",
+          "標準コーシー分布の特性関数は \\(e^{-|t|}\\) なので、\\(n\\) 個の平均の特性関数は \\((e^{-|t|/n})^n=e^{-|t|}\\) で、観測値 1 個と同じ分布です。大数の法則には有限の平均が必要ですが、コーシー分布にはそれがありません。"
+        ],
+        "params": [
+          [
+            "fam",
+            "Distribution",
+            "分布",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Normal",
+                "正規"
+              ],
+              [
+                "Laplace",
+                "ラプラス"
+              ],
+              [
+                "Cauchy",
+                "コーシー"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Sample size \\(n\\)",
+            "標本の大きさ \\(n\\)",
+            5,
+            200,
+            1,
+            20
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "P. Rigollet · Statistics for Applications (MIT OpenCourseWare 18.650)",
+        "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+      },
+      {
+        "id": "se-neyman-pearson",
+        "title": [
+          "3. Neyman–Pearson: size, power and the ROC curve",
+          "3. ネイマン–ピアソン：有意水準、検出力、ROC 曲線"
+        ],
+        "body": [
+          "A test of \\(H_0\\) against \\(H_1\\) is a rule for rejecting \\(H_0\\), and it can go wrong in two ways: rejecting a true \\(H_0\\), with probability \\(\\alpha\\), the size, or accepting a false one, with probability \\(\\beta\\); \\(1-\\beta\\) is the power. Lowering one error raises the other. The Neyman–Pearson lemma settles the trade-off for two simple hypotheses with densities \\(f_0\\) and \\(f_1\\): among all tests of size at most \\(\\alpha\\), the most powerful rejects when the likelihood ratio \\(\\Lambda(x)=f_1(x)/f_0(x)\\) exceeds the threshold \\(k\\) that gives size \\(\\alpha\\). The proof is a one-line comparison: for any other region \\(R'\\) of size \\(\\le\\alpha\\), \\(\\int(\\mathbf 1_R-\\mathbf 1_{R'})(f_1-kf_0)\\ge0\\), because the integrand is never negative. In the first case, \\(n\\) normal observations with mean 0 under \\(H_0\\) and \\(\\mu_1>0\\) under \\(H_1\\), the ratio is \\(\\exp(\\sqrt n\\mu_1z-n\\mu_1^2/2)\\) in terms of \\(Z=\\sqrt n\\bar X\\), increasing in \\(z\\), so the best test rejects when \\(Z>c\\), with size \\(1-\\Phi(c)\\) and power \\(1-\\Phi(c-\\sqrt n\\mu_1)\\). The same test is best against every \\(\\mu_1>0\\), so it is uniformly most powerful. In the second case the alternative changes the spread, \\(N(0,\\sigma_1^2)\\) with \\(\\sigma_1>1\\); the ratio depends on \\(x^2\\), so the best region is both tails, \\(|x|>c\\). Sweeping \\(c\\) traces the receiver operating characteristic, power against size, and the lemma says the likelihood-ratio test's curve lies above that of every other test; the dashed curve shows a reasonable-looking competitor (a two-sided test in the first case, a one-sided test in the second) falling short. The area under the ROC curve is the probability that a draw from \\(H_1\\) scores higher than an independent draw from \\(H_0\\): \\(\\Phi(\\sqrt n\\mu_1/\\sqrt2)\\) in the first case and \\(\\tfrac2\\pi\\arctan\\sigma_1\\) in the second. Drag the threshold on the densities and watch the point move along the curve.",
+          "\\(H_0\\) と \\(H_1\\) の検定とは、\\(H_0\\) を棄却する規則のことで、2 通りに誤りえます。正しい \\(H_0\\) を棄却する確率 \\(\\alpha\\)（有意水準）と、誤った \\(H_0\\) を受け入れる確率 \\(\\beta\\) です。\\(1-\\beta\\) が検出力です。一方の誤りを減らすと他方が増えます。密度 \\(f_0\\) と \\(f_1\\) をもつ 2 つの単純仮説について、ネイマン・ピアソンの補題がこの兼ね合いに決着をつけます。有意水準 \\(\\alpha\\) 以下のすべての検定のうちで最強力なのは、尤度比 \\(\\Lambda(x)=f_1(x)/f_0(x)\\) が有意水準 \\(\\alpha\\) を与えるしきい値 \\(k\\) を超えたら棄却する検定です。証明は 1 行の比較です。有意水準 \\(\\alpha\\) 以下のほかの棄却域 \\(R'\\) に対して、被積分関数が負にならないので \\(\\int(\\mathbf 1_R-\\mathbf 1_{R'})(f_1-kf_0)\\ge0\\) となります。1 つ目の場合、\\(H_0\\) で平均 0、\\(H_1\\) で平均 \\(\\mu_1>0\\) の \\(n\\) 個の正規観測値では、\\(Z=\\sqrt n\\bar X\\) を使って比は \\(\\exp(\\sqrt n\\mu_1z-n\\mu_1^2/2)\\) と書け、\\(z\\) について増加するので、最良の検定は \\(Z>c\\) で棄却し、有意水準は \\(1-\\Phi(c)\\)、検出力は \\(1-\\Phi(c-\\sqrt n\\mu_1)\\) です。同じ検定がすべての \\(\\mu_1>0\\) に対して最良なので、一様最強力検定です。2 つ目の場合、対立仮説は広がりを変え、\\(\\sigma_1>1\\) の \\(N(0,\\sigma_1^2)\\) です。比は \\(x^2\\) によるので、最良の棄却域は両側の裾 \\(|x|>c\\) です。\\(c\\) を動かすと、検出力と有意水準の受信者動作特性（ROC）曲線が描かれ、補題は、尤度比検定の曲線がほかのどの検定の曲線よりも上にあると述べます。破線は、もっともらしく見える競合する検定（1 つ目の場合は両側検定、2 つ目の場合は片側検定）が及ばない様子を示します。ROC 曲線の下の面積は、\\(H_1\\) からの値が独立な \\(H_0\\) からの値より大きくなる確率で、1 つ目の場合は \\(\\Phi(\\sqrt n\\mu_1/\\sqrt2)\\)、2 つ目の場合は \\(\\tfrac2\\pi\\arctan\\sigma_1\\) です。密度の上のしきい値をドラッグして、点が曲線に沿って動く様子を見てください。"
+        ],
+        "formula": "\\text{reject }H_0\\iff\\Lambda(x)=\\frac{f_1(x)}{f_0(x)}>k,\\qquad \\alpha=P_0(\\Lambda>k),\\quad 1-\\beta=P_1(\\Lambda>k),\\qquad \\text{shift: }1-\\beta=1-\\Phi(c-\\sqrt n\\mu_1)",
+        "example": [
+          "With \\(n=9\\) and \\(\\mu_1=0.5\\), \\(\\sqrt n\\mu_1=1.5\\). At size \\(\\alpha=0.05\\), \\(c=1.645\\) and the power is \\(1-\\Phi(0.145)\\approx0.442\\); the two-sided test at the same size has power about \\(0.323\\). Doubling \\(n\\) to 36 makes \\(\\sqrt n\\mu_1=3\\) and the power \\(\\approx0.912\\).",
+          "\\(n=9\\)、\\(\\mu_1=0.5\\) では \\(\\sqrt n\\mu_1=1.5\\) です。有意水準 \\(\\alpha=0.05\\) では \\(c=1.645\\) で、検出力は \\(1-\\Phi(0.145)\\approx0.442\\) です。同じ有意水準の両側検定の検出力は約 \\(0.323\\) です。\\(n\\) を 36 にすると \\(\\sqrt n\\mu_1=3\\) で、検出力は \\(\\approx0.912\\) になります。"
+        ],
+        "caution": [
+          "The lemma is about two simple hypotheses; for composite alternatives a uniformly most powerful test exists only in special cases, such as one-sided tests in families with monotone likelihood ratio. A small p-value is not the probability that \\(H_0\\) is true.",
+          "この補題は 2 つの単純仮説についてのものです。複合対立仮説では、単調尤度比をもつ族での片側検定のような特別な場合にしか一様最強力検定は存在しません。小さな p 値は \\(H_0\\) が正しい確率ではありません。"
+        ],
+        "question": [
+          "Why does the most powerful test for a shift in the mean reject in one tail, but the test for a change in spread in both?",
+          "平均のずれに対する最強力検定は片側で棄却するのに、広がりの変化に対する検定が両側で棄却するのはなぜですか？"
+        ],
+        "answer": [
+          "The best region is where the likelihood ratio is large. For a shift the ratio \\(e^{\\sqrt n\\mu_1z-n\\mu_1^2/2}\\) grows with \\(z\\), so it is one tail; for a larger spread the ratio grows with \\(x^2\\), large in both tails.",
+          "最良の棄却域は尤度比が大きいところです。ずれでは比 \\(e^{\\sqrt n\\mu_1z-n\\mu_1^2/2}\\) が \\(z\\) とともに増えるので片側の裾、広がりが大きくなる場合は比が \\(x^2\\) とともに増えるので両側の裾で大きくなります。"
+        ],
+        "params": [
+          [
+            "kind",
+            "Alternative",
+            "対立仮説",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Shifted mean",
+                "平均のずれ"
+              ],
+              [
+                "Larger spread",
+                "大きい広がり"
+              ]
+            ]
+          ],
+          [
+            "d",
+            "Alternative mean \\(\\mu_1\\)",
+            "対立仮説の平均 \\(\\mu_1\\)",
+            0,
+            3,
+            0.05,
+            0.5
+          ],
+          [
+            "s1",
+            "Alternative standard deviation \\(\\sigma_1\\)",
+            "対立仮説の標準偏差 \\(\\sigma_1\\)",
+            1,
+            4,
+            0.05,
+            2
+          ],
+          [
+            "n",
+            "Observations \\(n\\)",
+            "観測値の数 \\(n\\)",
+            1,
+            25,
+            1,
+            9
+          ],
+          [
+            "c",
+            "Threshold \\(c\\)",
+            "しきい値 \\(c\\)",
+            -3,
+            6,
+            0.01,
+            1.64
+          ]
+        ],
+        "source": "P. Rigollet · Statistics for Applications (MIT OpenCourseWare 18.650)",
+        "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
       }
     ]
   }
