@@ -300,4 +300,196 @@
       };
     },
   ];
+  /* ---------- 4. KKT on the polygon x >= 0, y >= 0, x + 2y <= 4, 2x + y <= 4.5 ---------- */
+  const r05 = (x) => Math.round(x * 20) / 20;
+  const POLY = '$x\\ge0$, $y\\ge0$, $x+2y\\le4$, $2x+y\\le4.5$';
+  Q['opt-kkt'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.pick([0.3, 0.5, 0.8, 1, 1.2, 1.5]), b = r.pick([0.2, 0.4, 0.5, 0.6, 0.8]);
+        return {
+          q: [`Minimize $f = (x - ${n(a)})^2 + (y - ${n(b)})^2$ over the polygon ${POLY}. Where is the minimum?`, `多角形 ${POLY} の上で $f = (x - ${n(a)})^2 + (y - ${n(b)})^2$ を最小にします。最小点はどこですか。`],
+          a: { type: 'tuple', v: [a, b], labels: ['$x_*$', '$y_*$'], tol: 1e-6 },
+          hint: ['Is the unconstrained minimizer feasible?', '制約なしの最小点は実行可能ですか。'],
+          sol: [[`The unconstrained minimizer $(${n(a)}, ${n(b)})$ satisfies all four constraints: $${n(a + 2 * b)}\\le4$ and $${n(2 * a + b)}\\le4.5$.`, `制約なしの最小点 $(${n(a)}, ${n(b)})$ は4つの制約をすべて満たします：$${n(a + 2 * b)}\\le4$、$${n(2 * a + b)}\\le4.5$ です。`], ['So it is the constrained minimizer too; no constraint is active and every multiplier is $0$.', 'したがってそれが制約つきの最小点でもあり、効いている制約はなく、乗数はすべて $0$ です。']],
+          set: { ax: a, ay: b, shape: 0 },
+        };
+      }
+      const s = r.pick([0.5, 1, 1.5, 2]);
+      return {
+        q: [`At a KKT point, the constraint $x + 2y \\le 4$ holds with slack: $4 - (x + 2y) = ${n(s)}$. What is its multiplier?`, `ある KKT 点で、制約 $x + 2y \\le 4$ には余裕があり、$4 - (x + 2y) = ${n(s)}$ です。その乗数はいくつですか。`],
+        a: { type: 'num', v: 0, tol: 1e-9 },
+        hint: ['Complementary slackness: $\\mu_i g_i = 0$.', '相補性：$\\mu_i g_i = 0$ です。'],
+        sol: [[`$g = -${n(s)} \\ne 0$, so $\\mu g = 0$ forces $\\mu = 0$.`, `$g = -${n(s)} \\ne 0$ なので、$\\mu g = 0$ から $\\mu = 0$ です。`], ['A constraint that is not touching exerts no force on the optimum.', '触れていない制約は最適点に力を及ぼしません。']],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const gam = r.pick([1, 3]), a = r.pick([0.5, 0.8, 1, 1.25, 1.5, 2]), b = r.pick([-0.25, -0.4, -0.5, -0.6]), mu = -2 * gam * b;
+        return {
+          q: [`Minimize $f = (x - ${n(a)})^2 + ${gam === 1 ? '' : gam}(y - (${n(b)}))^2$ over ${POLY}. The optimum is $(${n(a)}, 0)$ on the edge $y \\ge 0$. What is the multiplier $\\mu$ of $-y \\le 0$?`, `${POLY} の上で $f = (x - ${n(a)})^2 + ${gam === 1 ? '' : gam}(y - (${n(b)}))^2$ を最小にします。最適点は辺 $y \\ge 0$ 上の $(${n(a)}, 0)$ です。$-y \\le 0$ の乗数 $\\mu$ はいくつですか。`],
+          a: { type: 'num', v: mu },
+          hint: ['Stationarity: $\\nabla f + \\mu\\nabla g = 0$ with $\\nabla g = (0, -1)$.', '停留性：$\\nabla g = (0, -1)$ として $\\nabla f + \\mu\\nabla g = 0$ です。'],
+          sol: [[`At $(${n(a)}, 0)$, $\\nabla f = (0,\\ ${2 * gam}(0 - (${n(b)}))) = (0,\\ ${n(mu)})$.`, `$(${n(a)}, 0)$ では $\\nabla f = (0,\\ ${2 * gam}(0 - (${n(b)}))) = (0,\\ ${n(mu)})$ です。`], [`$\\nabla f + \\mu(0, -1) = 0$ gives $\\mu = ${n(mu)} > 0$, as dual feasibility requires: the wall pushes back.`, `$\\nabla f + \\mu(0, -1) = 0$ から $\\mu = ${n(mu)} > 0$ で、双対実行可能性の通りです。壁が押し返しています。`]],
+          set: { ax: a, ay: b, shape: gam === 1 ? 0 : 1 },
+        };
+      }
+      const a = r.pick([-0.25, -0.4, -0.5, -0.6]), b = r.pick([0.5, 0.8, 1, 1.25, 1.5]), mu = -2 * a;
+      return {
+        q: [`Minimize $f = (x - (${n(a)}))^2 + (y - ${n(b)})^2$ over ${POLY}. Find the minimum and the multiplier of $-x \\le 0$.`, `${POLY} の上で $f = (x - (${n(a)}))^2 + (y - ${n(b)})^2$ を最小にします。最小点と $-x \\le 0$ の乗数を求めてください。`],
+        a: { type: 'tuple', v: [0, b, mu], labels: ['$x_*$', '$y_*$', '$\\mu$'], tol: 1e-6 },
+        hint: ['The center lies just left of the wall $x = 0$; project onto it.', '中心は壁 $x = 0$ のすぐ左にあります。そこへ射影します。'],
+        sol: [[`The nearest feasible point is $(0, ${n(b)})$; the other constraints have slack there.`, `最も近い実行可能な点は $(0, ${n(b)})$ で、そこでは他の制約に余裕があります。`], [`$\\nabla f(0, ${n(b)}) = (${n(-2 * a)}, 0)$ and $\\nabla g = (-1, 0)$, so $\\mu = ${n(mu)}$.`, `$\\nabla f(0, ${n(b)}) = (${n(-2 * a)}, 0)$、$\\nabla g = (-1, 0)$ なので $\\mu = ${n(mu)}$ です。`]],
+        set: { ax: a, ay: b, shape: 0 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const xs = 5 / 3, ys = 7 / 6;
+        let a, b, m3, m4;
+        do { const u = r.pick([0.25, 0.4, 0.5, 0.6, 0.75, 0.9]), w = r.pick([0.25, 0.4, 0.5, 0.6, 0.75, 0.9]); a = r05(xs + (u + 2 * w) / 2); b = r05(ys + (2 * u + w) / 2); m4 = (2 * (2 * (a - xs)) - 2 * (b - ys)) / 3; m3 = (2 * (b - ys) - (2 * (a - xs)) / 2 * 1) / 1.5; } while (!(a <= 3.35 && b <= 2.75));
+        // solve -grad f = mu3 (1,2) + mu4 (2,1): 2(a - x) = mu3 + 2 mu4, 2(b - y) = 2 mu3 + mu4
+        const p = 2 * (a - xs), q = 2 * (b - ys); m3 = (2 * q - p) / 3; m4 = (2 * p - q) / 3;
+        return {
+          q: [`Minimize $f = (x - ${n(a)})^2 + (y - ${n(b)})^2$ over ${POLY}. The optimum is the corner $(5/3,\\ 7/6)$. Find the multipliers $\\mu_3$ of $x + 2y \\le 4$ and $\\mu_4$ of $2x + y \\le 4.5$.`, `${POLY} の上で $f = (x - ${n(a)})^2 + (y - ${n(b)})^2$ を最小にします。最適点は角 $(5/3,\\ 7/6)$ です。$x + 2y \\le 4$ の乗数 $\\mu_3$ と $2x + y \\le 4.5$ の乗数 $\\mu_4$ を求めてください。`],
+          a: { type: 'tuple', v: [m3, m4], labels: ['$\\mu_3$', '$\\mu_4$'], tol: 2e-3 },
+          hint: ['Write $-\\nabla f = \\mu_3(1, 2) + \\mu_4(2, 1)$ and solve the $2\\times2$ system.', '$-\\nabla f = \\mu_3(1, 2) + \\mu_4(2, 1)$ と書き、$2\\times2$ の連立方程式を解きます。'],
+          sol: [[`$-\\nabla f = (2(${n(a)} - 5/3),\\ 2(${n(b)} - 7/6)) = (${n(p, 4)},\\ ${n(q, 4)})$.`, `$-\\nabla f = (2(${n(a)} - 5/3),\\ 2(${n(b)} - 7/6)) = (${n(p, 4)},\\ ${n(q, 4)})$ です。`], [`$\\mu_3 + 2\\mu_4 = ${n(p, 4)}$ and $2\\mu_3 + \\mu_4 = ${n(q, 4)}$ give $\\mu_3 = (2\\cdot${n(q, 4)} - ${n(p, 4)})/3 = ${n(m3, 4)}$ and $\\mu_4 = ${n(m4, 4)}$.`, `$\\mu_3 + 2\\mu_4 = ${n(p, 4)}$、$2\\mu_3 + \\mu_4 = ${n(q, 4)}$ から $\\mu_3 = (2\\cdot${n(q, 4)} - ${n(p, 4)})/3 = ${n(m3, 4)}$、$\\mu_4 = ${n(m4, 4)}$ です。`], [`Both are ${m3 > 0 && m4 > 0 ? 'positive, so the corner satisfies the KKT conditions and, $f$ being convex, is the global minimum' : 'not both positive, so the corner would not be optimal'}.`, `${m3 > 0 && m4 > 0 ? 'どちらも正なので、角は KKT 条件を満たし、$f$ が凸なので大域的な最小点です' : 'どちらも正ではないので、角は最適ではありません'}。`]],
+          set: { ax: a, ay: b, shape: 0 },
+        };
+      }
+      const convex = r.chance(0.5), a = r.pick([1, 1.2, 1.5]), b = r.pick([0.6, 0.8, 1]);
+      return {
+        q: [`A point satisfies the KKT conditions for minimizing $f = (x - ${n(a)})^2 ${convex ? '+' : '-'} (y - ${n(b)})^2$ over the polygon ${POLY}. Is it the global minimum?`, `多角形 ${POLY} の上で $f = (x - ${n(a)})^2 ${convex ? '+' : '-'} (y - ${n(b)})^2$ を最小にする問題で、ある点が KKT 条件を満たします。それは大域的な最小点ですか。`],
+        a: { type: 'choice', fixed: true, opts: [['Yes, always', 'はい、必ずそうです'], ['Not necessarily', '必ずしもそうではありません'], ['Never', '決してそうではありません']], v: convex ? 0 : 1 },
+        hint: ['Is $f$ convex? Look at the sign of the $y^2$ term.', '$f$ は凸ですか。$y^2$ の項の符号を見ます。'],
+        sol: convex ? [['$f$ is a sum of squares, so it is convex, and the polygon is convex.', '$f$ は2乗の和なので凸で、多角形も凸です。'], ['For convex problems the KKT conditions are sufficient: any KKT point is a global minimum.', '凸問題では KKT 条件は十分条件なので、どの KKT 点も大域的な最小点です。']]
+          : [['$f$ has Hessian $\\mathrm{diag}(2, -2)$, a saddle, so it is not convex.', '$f$ のヘッセ行列は $\\mathrm{diag}(2, -2)$ で鞍形なので、凸ではありません。'], [`Here the KKT points include the saddle $(${n(a)}, ${n(b)})$ itself, which is not a minimum; KKT points are only candidates to compare.`, `ここでは KKT 点に鞍点 $(${n(a)}, ${n(b)})$ 自身が含まれ、それは最小点ではありません。KKT 点は比べるべき候補にすぎません。`]],
+        set: { ax: a, ay: b, shape: convex ? 0 : 2 },
+      };
+    },
+  ];
+
+  /* ---------- 5. Newton's method ---------- */
+  Q['opt-newton'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const A = r.pick([0.5, 1, 2, 3]), c = r.pick([-2, -1, 0.5, 1, 3]), d = r.int(-3, 3), x0 = r.pick([-4, -1, 2, 5, 7]);
+        return {
+          q: [`Take one Newton step for minimizing $f(x) = ${n(A)}(x - (${n(c)}))^2 ${d < 0 ? '-' : '+'} ${Math.abs(d)}$ from $x_0 = ${x0}$. Where do you land?`, `$f(x) = ${n(A)}(x - (${n(c)}))^2 ${d < 0 ? '-' : '+'} ${Math.abs(d)}$ の最小化で、$x_0 = ${x0}$ からニュートンステップを1回とります。どこに着きますか。`],
+          a: { type: 'num', v: c, tol: 1e-9 },
+          hint: ['$x_1 = x_0 - f\'(x_0)/f\'\'(x_0)$.', '$x_1 = x_0 - f\'(x_0)/f\'\'(x_0)$ です。'],
+          sol: [[`$f'(x_0) = ${n(2 * A)}(${x0} - (${n(c)})) = ${n(2 * A * (x0 - c))}$ and $f'' = ${n(2 * A)}$.`, `$f'(x_0) = ${n(2 * A)}(${x0} - (${n(c)})) = ${n(2 * A * (x0 - c))}$、$f'' = ${n(2 * A)}$ です。`], [`$x_1 = ${x0} - ${n(2 * A * (x0 - c))}/${n(2 * A)} = ${n(c)}$: on a quadratic the model is exact, so one step lands on the minimum.`, `$x_1 = ${x0} - ${n(2 * A * (x0 - c))}/${n(2 * A)} = ${n(c)}$ です。2次関数ではモデルが正確なので、1ステップで最小点に着きます。`]],
+        };
+      }
+      const x0 = r.pick([0, 1, 1.5, 2, -1]), x1 = x0 - (Math.exp(x0) - 2) / Math.exp(x0);
+      return {
+        q: [`Take one Newton step for minimizing $f(x) = e^x - 2x$ from $x_0 = ${n(x0)}$. Give $x_1$.`, `$f(x) = e^x - 2x$ の最小化で、$x_0 = ${n(x0)}$ からニュートンステップを1回とります。$x_1$ を求めてください。`],
+        a: { type: 'num', v: x1, tol: 5e-4 },
+        hint: ['$f\'(x) = e^x - 2$ and $f\'\'(x) = e^x$.', '$f\'(x) = e^x - 2$、$f\'\'(x) = e^x$ です。'],
+        sol: [[`$x_1 = x_0 - (e^{x_0} - 2)/e^{x_0} = ${n(x0)} - 1 + 2e^{-${n(x0)}}$.`, `$x_1 = x_0 - (e^{x_0} - 2)/e^{x_0} = ${n(x0)} - 1 + 2e^{-${n(x0)}}$ です。`], [`$x_1 \\approx ${n(x1, 4)}$, already close to the minimizer $\\ln2 \\approx 0.6931$.`, `$x_1 \\approx ${n(x1, 4)}$ で、すでに最小点 $\\ln2 \\approx 0.6931$ に近づいています。`]],
+      };
+    },
+    (r) => {
+      const h11 = r.pick([2, 3, 4]), h22 = r.pick([1, 2, 5]), h12 = r.pick([0, 1, -1]), g1 = r.nz(-4, 4), g2 = r.nz(-4, 4), det = h11 * h22 - h12 * h12;
+      const d1 = -(h22 * g1 - h12 * g2) / det, d2 = -(-h12 * g1 + h11 * g2) / det, lam2 = -(g1 * d1 + g2 * d2);
+      const Hs = `\\begin{pmatrix}${h11}&${h12}\\\\${h12}&${h22}\\end{pmatrix}`;
+      if (r.int(0, 1) === 0) {
+        return {
+          q: [`At a point $x_k$, $\\nabla f = (${g1}, ${g2})$ and $H = ${Hs}$. Find the Newton step $d = -H^{-1}\\nabla f$.`, `点 $x_k$ で $\\nabla f = (${g1}, ${g2})$、$H = ${Hs}$ です。ニュートンステップ $d = -H^{-1}\\nabla f$ を求めてください。`],
+          a: { type: 'tuple', v: [d1, d2], labels: ['$d_1$', '$d_2$'], tol: 2e-3 },
+          hint: ['Solve $Hd = -\\nabla f$; $\\det H = ' + det + '$.', '$Hd = -\\nabla f$ を解きます。$\\det H = ' + det + '$ です。'],
+          sol: [[`$H^{-1} = \\tfrac1{${det}}\\begin{pmatrix}${h22}&${-h12}\\\\${-h12}&${h11}\\end{pmatrix}$.`, `$H^{-1} = \\tfrac1{${det}}\\begin{pmatrix}${h22}&${-h12}\\\\${-h12}&${h11}\\end{pmatrix}$ です。`], [`$d = -H^{-1}\\nabla f = (${n(d1, 4)},\\ ${n(d2, 4)})$, the minimizer of the quadratic model.`, `$d = -H^{-1}\\nabla f = (${n(d1, 4)},\\ ${n(d2, 4)})$ で、2次モデルの最小点への移動です。`]],
+        };
+      }
+      return {
+        q: [`Near the minimum, $\\nabla f = (${g1}, ${g2})\\times10^{-3}$ and $H = ${Hs}$. Estimate $f(x_k) - p^*$ by half the Newton decrement, $\\lambda^2/2 = \\tfrac12\\nabla f^{\\top}H^{-1}\\nabla f$.`, `最小点の近くで $\\nabla f = (${g1}, ${g2})\\times10^{-3}$、$H = ${Hs}$ です。ニュートン減少量の半分 $\\lambda^2/2 = \\tfrac12\\nabla f^{\\top}H^{-1}\\nabla f$ で $f(x_k) - p^*$ を見積もってください。`],
+        a: { type: 'num', v: lam2 / 2 * 1e-6, rel: 0.01 },
+        hint: ['Compute $H^{-1}\\nabla f$ first; the factor $10^{-3}$ appears squared.', 'まず $H^{-1}\\nabla f$ を計算します。因子 $10^{-3}$ は2乗で効きます。'],
+        sol: [[`With $g = (${g1}, ${g2})$, $g^{\\top}H^{-1}g = ${n(lam2, 4)}$.`, `$g = (${g1}, ${g2})$ として $g^{\\top}H^{-1}g = ${n(lam2, 4)}$ です。`], [`So $\\lambda^2/2 = \\tfrac12\\cdot${n(lam2, 4)}\\times10^{-6} \\approx ${n(lam2 / 2 * 1e-6, 4)}$: the gap is tiny once the gradient is small.`, `よって $\\lambda^2/2 = \\tfrac12\\cdot${n(lam2, 4)}\\times10^{-6} \\approx ${n(lam2 / 2 * 1e-6, 4)}$ です。勾配が小さくなればギャップは非常に小さくなります。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const C = r.pick([0.5, 1, 2]), e0 = r.pick([0.1, 0.05, 0.2, 0.01]); let e = e0, k = 0; const seq = [e];
+        while (e >= 1e-12 && k < 30) { e = C * e * e; k++; seq.push(e); }
+        return {
+          q: [`Newton's error obeys $e_{k+1} = ${n(C)}\\,e_k^2$ with $e_0 = ${n(e0)}$. How many steps until $e_k < 10^{-12}$?`, `ニュートン法の誤差が $e_{k+1} = ${n(C)}\\,e_k^2$、$e_0 = ${n(e0)}$ に従います。$e_k < 10^{-12}$ になるのは何ステップ後ですか。`],
+          a: { type: 'int', v: k },
+          hint: ['Iterate: each step roughly squares the error.', '反復してください。各ステップで誤差はほぼ2乗になります。'],
+          sol: [[`The errors are ${seq.slice(0, k + 1).map((x) => `$${n(x, 3)}$`).join(', ')}.`, `誤差は ${seq.slice(0, k + 1).map((x) => `$${n(x, 3)}$`).join('、')} です。`], [`So $${k}$ steps: the exponent doubles each time, while linear convergence with rate $1/2$ would need about $${Math.ceil(Math.log(1e-12 / e0) / Math.log(0.5))}$.`, `したがって $${k}$ ステップです。指数が毎回倍になります。速さ $1/2$ の1次収束なら約 $${Math.ceil(Math.log(1e-12 / e0) / Math.log(0.5))}$ ステップ必要です。`]],
+        };
+      }
+      const p = r.pick([4, 6, 8]), fac = (p - 2) / (p - 1);
+      return {
+        q: [`Newton's method minimizes $f(x) = x^{${p}}$, whose minimum at $0$ has $f''(0) = 0$. By what factor does $|x_k|$ shrink each step?`, `ニュートン法で $f(x) = x^{${p}}$ を最小にします。最小点 $0$ では $f''(0) = 0$ です。$|x_k|$ は毎ステップ何倍になりますか。`],
+        a: { type: 'num', v: fac, show: frac(p - 2, p - 1) },
+        hint: ['Compute $x - f\'(x)/f\'\'(x)$ for this power.', 'このべき関数で $x - f\'(x)/f\'\'(x)$ を計算します。'],
+        sol: [[`$f' = ${p}x^{${p - 1}}$ and $f'' = ${p * (p - 1)}x^{${p - 2}}$, so $f'/f'' = x/${p - 1}$.`, `$f' = ${p}x^{${p - 1}}$、$f'' = ${p * (p - 1)}x^{${p - 2}}$ なので $f'/f'' = x/${p - 1}$ です。`], [`$x_{k+1} = x_k(1 - 1/${p - 1}) = ${frac(p - 2, p - 1)}\\,x_k$: only linear convergence, because the Hessian vanishes at the minimum and the quadratic theory no longer applies.`, `$x_{k+1} = x_k(1 - 1/${p - 1}) = ${frac(p - 2, p - 1)}\\,x_k$ で、1次収束にすぎません。最小点でヘッセ行列が $0$ になり、2次収束の理論が当てはまらないからです。`]],
+      };
+    },
+  ];
+
+  /* ---------- 6. heavy-ball momentum ---------- */
+  Q['opt-momentum'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.pick([9, 19, 49, 99, 4, 24]), rate = (k - 1) / (k + 1);
+        return {
+          q: [`Gradient descent with its best constant step on $f = \\tfrac12(x^2 + ${k}y^2)$ converges at what rate $\\rho = (\\kappa - 1)/(\\kappa + 1)$?`, `$f = \\tfrac12(x^2 + ${k}y^2)$ で最良の一定刻み幅の勾配降下法は、どの速さ $\\rho = (\\kappa - 1)/(\\kappa + 1)$ で収束しますか。`],
+          a: { type: 'num', v: rate, show: frac(k - 1, k + 1) },
+          hint: ['The condition number is the ratio of the curvatures.', '条件数は曲率の比です。'],
+          sol: [[`$\\kappa = ${k}$, so $\\rho = ${k - 1}/${k + 1} = ${frac(k - 1, k + 1)} \\approx ${n(rate, 4)}$.`, `$\\kappa = ${k}$ なので $\\rho = ${k - 1}/${k + 1} = ${frac(k - 1, k + 1)} \\approx ${n(rate, 4)}$ です。`], ['The error shrinks by this factor per step, and $f$ by its square.', '誤差は毎ステップこの倍率で、$f$ はその2乗で縮みます。']],
+          set: { kappa: Math.max(4, k), beta: 0 },
+        };
+      }
+      const s = r.pick([3, 4, 5, 7, 9, 10]), k = s * s;
+      return {
+        q: [`The tuned heavy-ball method on a quadratic with $\\kappa = ${k}$ converges at the rate $(\\sqrt\\kappa - 1)/(\\sqrt\\kappa + 1)$. What is it?`, `$\\kappa = ${k}$ の2次関数で、調整された重い球の方法は速さ $(\\sqrt\\kappa - 1)/(\\sqrt\\kappa + 1)$ で収束します。その値はいくつですか。`],
+        a: { type: 'num', v: (s - 1) / (s + 1), show: frac(s - 1, s + 1) },
+        hint: [`$\\sqrt{${k}} = ${s}$.`, `$\\sqrt{${k}} = ${s}$ です。`],
+        sol: [[`$\\rho = (${s} - 1)/(${s} + 1) = ${frac(s - 1, s + 1)} \\approx ${n((s - 1) / (s + 1), 4)}$.`, `$\\rho = (${s} - 1)/(${s} + 1) = ${frac(s - 1, s + 1)} \\approx ${n((s - 1) / (s + 1), 4)}$ です。`], [`Gradient descent would have $${frac(k - 1, k + 1)} \\approx ${n((k - 1) / (k + 1), 4)}$, much closer to $1$.`, `勾配降下法なら $${frac(k - 1, k + 1)} \\approx ${n((k - 1) / (k + 1), 4)}$ で、ずっと $1$ に近くなります。`]],
+        set: { kappa: k, beta: Math.round(((s - 1) / (s + 1)) ** 2 * 100) / 100 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const s = r.pick([3, 4, 5, 6, 7, 9]), k = s * s, b = ((s - 1) / (s + 1)) ** 2;
+        return {
+          q: [`For $\\kappa = ${k}$, what is the best momentum $\\beta^* = \\big((\\sqrt\\kappa - 1)/(\\sqrt\\kappa + 1)\\big)^2$?`, `$\\kappa = ${k}$ のとき、最良の慣性 $\\beta^* = \\big((\\sqrt\\kappa - 1)/(\\sqrt\\kappa + 1)\\big)^2$ はいくつですか。`],
+          a: { type: 'num', v: b, show: frac((s - 1) ** 2, (s + 1) ** 2) },
+          hint: [`$\\sqrt{${k}} = ${s}$.`, `$\\sqrt{${k}} = ${s}$ です。`],
+          sol: [[`$\\beta^* = (${s - 1}/${s + 1})^2 = ${frac((s - 1) ** 2, (s + 1) ** 2)} \\approx ${n(b, 4)}$.`, `$\\beta^* = (${s - 1}/${s + 1})^2 = ${frac((s - 1) ** 2, (s + 1) ** 2)} \\approx ${n(b, 4)}$ です。`], [`With it, every mode converges at the rate $\\sqrt{\\beta^*} = ${frac(s - 1, s + 1)}$.`, `このとき、どのモードも速さ $\\sqrt{\\beta^*} = ${frac(s - 1, s + 1)}$ で収束します。`]],
+          set: { kappa: k, beta: Math.round(b * 100) / 100 },
+        };
+      }
+      const l = r.pick([1, 2, 4]), al = r.pick([0.1, 0.2, 0.25]), be = r.pick([0.5, 0.6, 0.8]), xm = r.pick([2, 1.5, 3]), x = r.pick([1.8, 1.2, 2.5]), xn = x - al * l * x + be * (x - xm);
+      return {
+        q: [`Heavy ball on $f = ${l === 2 ? '' : `\\tfrac{${l}}{2}`}x^2$ with $\\alpha = ${n(al)}$, $\\beta = ${n(be)}$: given $x_{k-1} = ${n(xm)}$ and $x_k = ${n(x)}$, find $x_{k+1}$.`, `$f = ${l === 2 ? '' : `\\tfrac{${l}}{2}`}x^2$ 上の重い球の方法で $\\alpha = ${n(al)}$、$\\beta = ${n(be)}$ とします。$x_{k-1} = ${n(xm)}$、$x_k = ${n(x)}$ のとき $x_{k+1}$ を求めてください。`],
+        a: { type: 'num', v: xn, tol: 1e-6 },
+        hint: ['$x_{k+1} = x_k - \\alpha f\'(x_k) + \\beta(x_k - x_{k-1})$.', '$x_{k+1} = x_k - \\alpha f\'(x_k) + \\beta(x_k - x_{k-1})$ です。'],
+        sol: [[`$f'(x_k) = ${l}\\cdot${n(x)} = ${n(l * x)}$, so the gradient part is $-${n(al)}\\cdot${n(l * x)} = ${n(-al * l * x)}$.`, `$f'(x_k) = ${l}\\cdot${n(x)} = ${n(l * x)}$ なので、勾配の部分は $-${n(al)}\\cdot${n(l * x)} = ${n(-al * l * x)}$ です。`], [`Momentum adds $${n(be)}(${n(x)} - ${n(xm)}) = ${n(be * (x - xm))}$, so $x_{k+1} = ${n(xn, 4)}$.`, `慣性が $${n(be)}(${n(x)} - ${n(xm)}) = ${n(be * (x - xm))}$ を加えるので、$x_{k+1} = ${n(xn, 4)}$ です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const s = r.pick([5, 7, 8, 10]), k = s * s, rg = (k - 1) / (k + 1), rh = (s - 1) / (s + 1), ratio = Math.log(rh) / Math.log(rg);
+        return {
+          q: [`For $\\kappa = ${k}$, how many times fewer steps does the tuned heavy ball need than the best gradient descent to reach the same small error? (Compare $\\ln\\rho$.)`, `$\\kappa = ${k}$ のとき、同じ小さな誤差に達するのに、調整された重い球は最良の勾配降下法の何分の1のステップで済みますか（$\\ln\\rho$ を比べます）。`],
+          a: { type: 'num', v: ratio, rel: 0.02 },
+          hint: ['Steps scale like $1/|\\ln\\rho|$.', 'ステップ数は $1/|\\ln\\rho|$ に比例します。'],
+          sol: [[`$\\rho_{\\text{GD}} = ${frac(k - 1, k + 1)}$ and $\\rho_{\\text{HB}} = ${frac(s - 1, s + 1)}$.`, `$\\rho_{\\text{GD}} = ${frac(k - 1, k + 1)}$、$\\rho_{\\text{HB}} = ${frac(s - 1, s + 1)}$ です。`], [`The ratio of step counts is $\\ln\\rho_{\\text{HB}}/\\ln\\rho_{\\text{GD}} = ${n(Math.log(rh), 4)}/${n(Math.log(rg), 4)} \\approx ${n(ratio, 3)}$.`, `ステップ数の比は $\\ln\\rho_{\\text{HB}}/\\ln\\rho_{\\text{GD}} = ${n(Math.log(rh), 4)}/${n(Math.log(rg), 4)} \\approx ${n(ratio, 3)}$ です。`], [`That is close to $\\sqrt\\kappa = ${s}$, the hallmark of acceleration.`, `これは $\\sqrt\\kappa = ${s}$ に近く、加速の特徴です。`]],
+          set: { kappa: k, beta: Math.round(((s - 1) / (s + 1)) ** 2 * 100) / 100 },
+        };
+      }
+      const s = r.pick([3, 4, 5]), k = s * s, bs = ((s - 1) / (s + 1)) ** 2, b = r.pick([0.64, 0.81, 0.9].filter((x) => x > bs + 0.02));
+      return {
+        q: [`On a quadratic with $\\kappa = ${k}$, the heavy ball uses $\\alpha = 4/(1+\\sqrt\\kappa)^2$ and $\\beta = ${n(b)}$, more than $\\beta^* = ${n(bs, 4)}$. At what rate does it converge?`, `$\\kappa = ${k}$ の2次関数で、重い球の方法が $\\alpha = 4/(1+\\sqrt\\kappa)^2$、$\\beta = ${n(b)}$（$\\beta^* = ${n(bs, 4)}$ より大きい）を使います。収束の速さはいくつですか。`],
+        a: { type: 'num', v: Math.sqrt(b), tol: 1e-4 },
+        hint: ['Above $\\beta^*$ the roots of $r^2 - (1 + \\beta - \\alpha\\ell)r + \\beta = 0$ are complex.', '$\\beta^*$ より上では $r^2 - (1 + \\beta - \\alpha\\ell)r + \\beta = 0$ の根は複素数です。'],
+        sol: [['For complex conjugate roots the product of the roots is $\\beta$, so each has modulus $\\sqrt\\beta$.', '複素共役な根では根の積が $\\beta$ なので、どちらの絶対値も $\\sqrt\\beta$ です。'], [`The rate is $\\sqrt{${n(b)}} = ${n(Math.sqrt(b), 4)}$, slower than the tuned $${frac(s - 1, s + 1)}$: too much momentum makes the spiral shrink slowly.`, `速さは $\\sqrt{${n(b)}} = ${n(Math.sqrt(b), 4)}$ で、調整した場合の $${frac(s - 1, s + 1)}$ より遅くなります。慣性が大きすぎると渦がゆっくりしか縮みません。`]],
+        set: { kappa: k, beta: b },
+      };
+    },
+  ];
 })();

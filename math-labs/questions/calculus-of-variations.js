@@ -273,4 +273,193 @@
       };
     },
   ];
+  /* ---------- 4. brachistochrone ---------- */
+  const G9 = 9.81, sq = Math.sqrt;
+  Q['cv-brachistochrone'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const y = r.pick([0.5, 0.8, 1, 1.5, 2, 2.5, 3]), v = sq(2 * G9 * y);
+        return {
+          q: [`A bead starts at rest and slides without friction down some wire. How fast is it moving when it is $${n(y)}$ m below its start ($g = 9.81$ m/s²)?`, `ビーズが静止から摩擦なしに針金を滑り降ります。出発点より $${n(y)}$ m 下にあるとき、速さはいくらですか（$g = 9.81$ m/s²）。`],
+          a: { type: 'num', v, unit: ['m/s', 'm/s'] },
+          hint: ['Energy is conserved and the wire does no work.', 'エネルギーは保存され、針金は仕事をしません。'],
+          sol: [[`$\\tfrac12mv^2 = mgy$ gives $v = \\sqrt{2gy} = \\sqrt{2\\cdot 9.81\\cdot ${n(y)}}$.`, `$\\tfrac12mv^2 = mgy$ から $v = \\sqrt{2gy} = \\sqrt{2\\cdot 9.81\\cdot ${n(y)}}$ です。`], [`So $v \\approx ${n(v, 3)}$ m/s, whatever the shape of the wire: only the time to get there depends on the shape.`, `よって $v \\approx ${n(v, 3)}$ m/s で、針金の形によりません。形によって変わるのは、そこに着くまでの時間だけです。`]],
+        };
+      }
+      const X = r.pick([1, 1.5, 2, 2.5, 3]), Y = r.pick([0.5, 1, 1.5, 2]), d = Math.hypot(X, Y), t = d * sq(2 / (G9 * Y));
+      return {
+        q: [`A straight wire runs from $A$ to $B$, $${n(X)}$ m across and $${n(Y)}$ m down. How long does a bead released from rest at $A$ take to reach $B$ ($g = 9.81$ m/s²)?`, `まっすぐな針金が $A$ から、水平に $${n(X)}$ m、下に $${n(Y)}$ m の $B$ まで張られています。$A$ で静かに放したビーズが $B$ に着くまでの時間はいくらですか（$g = 9.81$ m/s²）。`],
+        a: { type: 'num', v: t, unit: ['s', 's'] },
+        hint: ['Along the line the acceleration is constant: $g$ times the sine of the slope angle.', '直線に沿った加速度は一定で、$g$ に傾斜角の正弦を掛けたものです。'],
+        sol: [[`The wire has length $\\ell = \\sqrt{${n(X)}^2 + ${n(Y)}^2} = ${n(d, 4)}$ m and the acceleration along it is $gY/\\ell$.`, `針金の長さは $\\ell = \\sqrt{${n(X)}^2 + ${n(Y)}^2} = ${n(d, 4)}$ m で、それに沿った加速度は $gY/\\ell$ です。`], [`$\\ell = \\tfrac12(gY/\\ell)t^2$ gives $t = \\ell\\sqrt{2/(gY)} = ${n(d, 4)}\\sqrt{2/(9.81\\cdot ${n(Y)})}$.`, `$\\ell = \\tfrac12(gY/\\ell)t^2$ から $t = \\ell\\sqrt{2/(gY)} = ${n(d, 4)}\\sqrt{2/(9.81\\cdot ${n(Y)})}$ です。`], [`So $t \\approx ${n(t, 3)}$ s; the cycloid through the same points is faster.`, `よって $t \\approx ${n(t, 3)}$ s です。同じ2点を通るサイクロイドの方が速く着きます。`]],
+        set: { bx: X, by: Y },
+      };
+    },
+    (r) => {
+      const rr = r.pick([0.25, 0.4, 0.5, 0.6, 0.75, 0.8, 1]);
+      if (r.int(0, 1) === 0) {
+        const t = PI * sq(rr / G9);
+        return {
+          q: [`A cycloid wire $x = r(\\theta - \\sin\\theta)$, $y = r(1 - \\cos\\theta)$ ($y$ downward) has $r = ${n(rr)}$ m. How long does a bead released at the cusp take to reach the lowest point, $\\theta = \\pi$?`, `サイクロイドの針金 $x = r(\\theta - \\sin\\theta)$、$y = r(1 - \\cos\\theta)$（$y$ は下向き）で $r = ${n(rr)}$ m とします。尖点で放したビーズが最下点 $\\theta = \\pi$ に着くまでの時間はいくらですか。`],
+          a: { type: 'num', v: t, unit: ['s', 's'] },
+          hint: ['On the cycloid the time to the parameter value $\\theta$ is $\\theta\\sqrt{r/g}$.', 'サイクロイド上で、パラメータ $\\theta$ に達するまでの時間は $\\theta\\sqrt{r/g}$ です。'],
+          sol: [[`Along the cycloid $ds = 2r\\sin(\\theta/2)\\,d\\theta$ and $v = \\sqrt{2gy} = 2\\sqrt{gr}\\sin(\\theta/2)$, so $dt = \\sqrt{r/g}\\,d\\theta$.`, `サイクロイドに沿って $ds = 2r\\sin(\\theta/2)\\,d\\theta$、$v = \\sqrt{2gy} = 2\\sqrt{gr}\\sin(\\theta/2)$ なので $dt = \\sqrt{r/g}\\,d\\theta$ です。`], [`Hence $T = \\pi\\sqrt{${n(rr)}/9.81} \\approx ${n(t, 3)}$ s, the descent to the bottom of one arch.`, `したがって $T = \\pi\\sqrt{${n(rr)}/9.81} \\approx ${n(t, 3)}$ s で、アーチ1つの底までの降下時間です。`]],
+          set: { by: 2 * rr },
+        };
+      }
+      const th = r.pick([PI / 2, 2 * PI / 3, 3 * PI / 2]), lab = th === PI / 2 ? '\\pi/2' : th === 2 * PI / 3 ? '2\\pi/3' : '3\\pi/2', t = th * sq(rr / G9);
+      return {
+        q: [`The fastest wire to a point $B$ is the cycloid with $r = ${n(rr)}$ m, which reaches $B$ at the rolling angle $\\theta_B = ${lab}$. What is the descent time ($g = 9.81$ m/s²)?`, `点 $B$ への最速の針金は $r = ${n(rr)}$ m のサイクロイドで、回転角 $\\theta_B = ${lab}$ で $B$ に達します。降下時間はいくらですか（$g = 9.81$ m/s²）。`],
+        a: { type: 'num', v: t, unit: ['s', 's'] },
+        hint: ['$T = \\theta_B\\sqrt{r/g}$.', '$T = \\theta_B\\sqrt{r/g}$ です。'],
+        sol: [[`On the cycloid $dt = \\sqrt{r/g}\\,d\\theta$, so the time grows linearly with the rolling angle.`, `サイクロイド上では $dt = \\sqrt{r/g}\\,d\\theta$ なので、時間は回転角に比例して増えます。`], [`$T = ${lab}\\cdot\\sqrt{${n(rr)}/9.81} \\approx ${n(t, 3)}$ s.${th > PI ? ' Since $\\theta_B > \\pi$, the wire dips below $B$ and climbs back to it.' : ''}`, `$T = ${lab}\\cdot\\sqrt{${n(rr)}/9.81} \\approx ${n(t, 3)}$ s です。${th > PI ? '$\\theta_B > \\pi$ なので、針金は $B$ より下まで下がってから上り返します。' : ''}`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = sq(PI * PI + 4) / PI;
+        const rr = r.pick([0.3, 0.5, 0.7, 1]);
+        return {
+          q: [`The point $B$ lies at $(\\pi r, 2r)$ with $r = ${n(rr)}$ m ($y$ downward), the bottom of the cycloid's first arch. By what factor is the straight wire from $A$ to $B$ slower than the cycloid?`, `点 $B$ は $(\\pi r, 2r)$（$r = ${n(rr)}$ m、$y$ は下向き）で、サイクロイドの最初のアーチの底です。$A$ から $B$ への直線の針金は、サイクロイドの何倍の時間がかかりますか。`],
+          a: { type: 'num', v: k, show: '\\sqrt{\\pi^2+4}/\\pi' },
+          hint: ['Compute both times with $X = \\pi r$, $Y = 2r$; the factor $\\sqrt{r/g}$ cancels.', '$X = \\pi r$、$Y = 2r$ で両方の時間を計算すると、因子 $\\sqrt{r/g}$ が打ち消し合います。'],
+          sol: [[`Cycloid: $T_c = \\pi\\sqrt{r/g}$.`, `サイクロイドでは $T_c = \\pi\\sqrt{r/g}$ です。`], [`Line: $T_l = \\sqrt{X^2+Y^2}\\sqrt{2/(gY)} = r\\sqrt{\\pi^2+4}\\sqrt{1/(gr)} = \\sqrt{\\pi^2+4}\\sqrt{r/g}$.`, `直線では $T_l = \\sqrt{X^2+Y^2}\\sqrt{2/(gY)} = r\\sqrt{\\pi^2+4}\\sqrt{1/(gr)} = \\sqrt{\\pi^2+4}\\sqrt{r/g}$ です。`], [`The ratio $\\sqrt{\\pi^2+4}/\\pi \\approx ${n(k, 4)}$ does not depend on $r$: the line is about $${Math.round((k - 1) * 100)}\\%$ slower at every scale.`, `比 $\\sqrt{\\pi^2+4}/\\pi \\approx ${n(k, 4)}$ は $r$ によりません。どの大きさでも直線は約 $${Math.round((k - 1) * 100)}\\%$ 遅くなります。`]],
+        };
+      }
+      const rr = r.pick([0.5, 1, 2]), y = r.pick([0.25, 0.5, 1, 1.5].map((f) => f * rr).filter((v) => v < 2 * rr)), ang = Math.atan(sq(2 * rr / y - 1)) * 180 / PI;
+      return {
+        q: [`The brachistochrone satisfies $y(1 + y'^2) = 2r$ with $y$ measured downward. For $r = ${n(rr)}$, at what angle below the horizontal (in degrees) does the wire run at depth $y = ${n(y)}$?`, `最速降下曲線は $y(1 + y'^2) = 2r$（$y$ は下向き）を満たします。$r = ${n(rr)}$ のとき、深さ $y = ${n(y)}$ で針金は水平から下に何度傾いていますか。`],
+        a: { type: 'num', v: ang, tol: 0.05, unit: ['°', '°'] },
+        hint: ['Solve for $y\'$ and take the arctangent.', '$y\'$ について解き、逆正接をとります。'],
+        sol: [[`$y'^2 = 2r/y - 1 = ${n(2 * rr / y - 1, 4)}$, so $y' = ${n(sq(2 * rr / y - 1), 4)}$.`, `$y'^2 = 2r/y - 1 = ${n(2 * rr / y - 1, 4)}$ なので $y' = ${n(sq(2 * rr / y - 1), 4)}$ です。`], [`The angle is $\\arctan ${n(sq(2 * rr / y - 1), 4)} \\approx ${n(ang, 2)}^\\circ$. The wire is vertical at the start ($y \\to 0$) and horizontal at the depth $2r$, which is the Beltrami identity at work: steep where the bead is slow.`, `角度は $\\arctan ${n(sq(2 * rr / y - 1), 4)} \\approx ${n(ang, 2)}^\\circ$ です。針金は出発点（$y \\to 0$）で鉛直、深さ $2r$ で水平です。これがベルトラミの恒等式の意味で、ビーズが遅いところほど急になります。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. Dido's problem ---------- */
+  const arcLen = (R) => 2 * R * Math.asin(1 / R), arcArea = (R) => R * R * Math.asin(1 / R) - sq(R * R - 1);
+  Q['cv-isoperimetric'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const len = r.pick([2.2, 2.4, 2.5, 2.6, 2.8, 3]), h = sq((len / 2) ** 2 - 1);
+        return {
+          q: [`A fence of length $${n(len)}$ is laid on the shore $[-1, 1]$ as two straight sides meeting above the midpoint. What area does it enclose?`, `長さ $${n(len)}$ の柵を、海岸 $[-1, 1]$ の上に、中点の上で交わる2本の直線として置きます。囲む面積はいくらですか。`],
+          a: { type: 'num', v: h },
+          hint: ['Each side has length $\\ell/2$ and runs over a horizontal distance $1$.', '各辺の長さは $\\ell/2$ で、水平距離 $1$ を進みます。'],
+          sol: [[`The apex height is $h = \\sqrt{(${n(len)}/2)^2 - 1} = ${n(h, 4)}$.`, `頂点の高さは $h = \\sqrt{(${n(len)}/2)^2 - 1} = ${n(h, 4)}$ です。`], [`The triangle has base $2$ and height $h$, so its area is $h \\approx ${n(h, 4)}$, less than the circular arc of the same length encloses.`, `三角形の底辺は $2$、高さは $h$ なので、面積は $h \\approx ${n(h, 4)}$ です。同じ長さの円弧が囲む面積より小さくなります。`]],
+        };
+      }
+      return {
+        q: ['In Dido\'s problem the length constraint gets a Lagrange multiplier $\\lambda$. For the optimal arc, what is $\\lambda$?', 'ディドの問題では、長さの制約にラグランジュ乗数 $\\lambda$ をつけます。最適な円弧について $\\lambda$ は何ですか。'],
+        a: { type: 'choice', opts: [['The radius $R$ of the arc', '円弧の半径 $R$'], ['The curvature $1/R$ of the arc', '円弧の曲率 $1/R$'], ['The enclosed area $A$', '囲む面積 $A$'], ['The fence length $\\ell$', '柵の長さ $\\ell$']], v: 0 },
+        hint: ['The Euler–Lagrange equation says the curvature is $1/\\lambda$.', 'オイラー・ラグランジュ方程式は、曲率が $1/\\lambda$ であることを述べています。'],
+        sol: [['$\\frac{d}{dx}\\big(\\lambda y\'/\\sqrt{1+y\'^2}\\big) = -1$ says the curvature is $1/\\lambda$, so the arc has radius $R = \\lambda$.', '$\\frac{d}{dx}\\big(\\lambda y\'/\\sqrt{1+y\'^2}\\big) = -1$ は曲率が $1/\\lambda$ であることを述べるので、円弧の半径は $R = \\lambda$ です。'], ['It is also the price of fence: $dA^*/d\\ell = \\lambda = R$.', 'これは柵の値段でもあり、$dA^*/d\\ell = \\lambda = R$ です。']],
+      };
+    },
+    (r) => {
+      const R = r.pick([1.1, 1.25, 1.5, 2, 2.5]);
+      if (r.int(0, 1) === 0) {
+        const A = arcArea(R), len = arcLen(R);
+        return {
+          q: [`A circular-arc fence of radius $R = ${n(R)}$ joins $(-1, 0)$ to $(1, 0)$, bulging upward with its center below the shore. What area does it enclose with the shore?`, `半径 $R = ${n(R)}$ の円弧の柵が $(-1, 0)$ と $(1, 0)$ を結び、中心は海岸の下にあって上に膨らんでいます。海岸とともに囲む面積はいくらですか。`],
+          a: { type: 'num', v: A },
+          hint: ['It is a circular segment: sector minus triangle, with half-angle $\\arcsin(1/R)$.', '円の弓形です。半角 $\\arcsin(1/R)$ の扇形から三角形を引きます。'],
+          sol: [[`The half-angle is $\\alpha = \\arcsin(1/${n(R)}) = ${n(Math.asin(1 / R), 4)}$, so the sector has area $R^2\\alpha = ${n(R * R * Math.asin(1 / R), 4)}$.`, `半角は $\\alpha = \\arcsin(1/${n(R)}) = ${n(Math.asin(1 / R), 4)}$ なので、扇形の面積は $R^2\\alpha = ${n(R * R * Math.asin(1 / R), 4)}$ です。`], [`The triangle from the center has base $2$ and height $\\sqrt{R^2-1} = ${n(sq(R * R - 1), 4)}$, area $${n(sq(R * R - 1), 4)}$.`, `中心からの三角形は底辺 $2$、高さ $\\sqrt{R^2-1} = ${n(sq(R * R - 1), 4)}$ で、面積は $${n(sq(R * R - 1), 4)}$ です。`], [`So $A = ${n(A, 4)}$, enclosed by a fence of length $2R\\alpha = ${n(len, 4)}$.`, `よって $A = ${n(A, 4)}$ で、柵の長さは $2R\\alpha = ${n(len, 4)}$ です。`]],
+        };
+      }
+      const dl = r.pick([0.02, 0.05, 0.1]), gain = R * dl;
+      return {
+        q: [`The optimal fence for a certain length is an arc of radius $R = ${n(R)}$. Roughly how much extra area does $${n(dl)}$ more units of fence buy?`, `ある長さに対する最適な柵は半径 $R = ${n(R)}$ の円弧です。柵を $${n(dl)}$ だけ延ばすと、面積はおよそどれだけ増えますか。`],
+        a: { type: 'num', v: gain, rel: 0.02 },
+        hint: ['The multiplier is the sensitivity of the optimum to the constraint.', '乗数は、制約に対する最適値の感度です。'],
+        sol: [[`$dA^*/d\\ell = \\lambda = R = ${n(R)}$.`, `$dA^*/d\\ell = \\lambda = R = ${n(R)}$ です。`], [`So $\\Delta A \\approx ${n(R)}\\cdot ${n(dl)} = ${n(gain, 4)}$: one unit of fence is worth $R$ units of area at the margin.`, `よって $\\Delta A \\approx ${n(R)}\\cdot ${n(dl)} = ${n(gain, 4)}$ です。限界的には、柵1単位は面積 $R$ 単位に相当します。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const h = r.pick([0.3, 0.4, 0.5, 0.6, 0.75, 0.8]), R = (1 + h * h) / (2 * h);
+        return {
+          q: [`An optimal Dido fence over $[-1, 1]$ reaches its highest point at height $h = ${n(h)}$. What is the multiplier $\\lambda$?`, `$[-1, 1]$ 上の最適なディドの柵は、高さ $h = ${n(h)}$ で最も高くなります。乗数 $\\lambda$ はいくらですか。`],
+          a: { type: 'num', v: R, show: frac(Math.round((1 + h * h) * 100), Math.round(2 * h * 100)) },
+          hint: ['$\\lambda$ is the radius; the circle passes through $(\\pm1, 0)$ and $(0, h)$.', '$\\lambda$ は半径で、円は $(\\pm1, 0)$ と $(0, h)$ を通ります。'],
+          sol: [[`With center $(0, h - R)$, the point $(1, 0)$ gives $1 + (R - h)^2 = R^2$, so $R = (1 + h^2)/(2h)$.`, `中心を $(0, h - R)$ とすると、点 $(1, 0)$ から $1 + (R - h)^2 = R^2$、つまり $R = (1 + h^2)/(2h)$ です。`], [`$R = (1 + ${n(h * h)})/${n(2 * h)} = ${n(R, 4)}$, and $\\lambda = R$ because the Euler–Lagrange equation fixes the curvature at $1/\\lambda$.`, `$R = (1 + ${n(h * h)})/${n(2 * h)} = ${n(R, 4)}$ で、オイラー・ラグランジュ方程式が曲率を $1/\\lambda$ に定めるので $\\lambda = R$ です。`]],
+        };
+      }
+      const R = r.pick([1.25, 1.5, 2, 3]), at0 = r.chance(0.5), v = at0 ? R : (R * R - 1) ** 1.5 / (R * R);
+      return {
+        q: [`For the optimal arc of radius $R = \\lambda = ${n(R)}$, evaluate Legendre's quantity $F_{y'y'} = \\lambda/(1 + y'^2)^{3/2}$ at ${at0 ? 'the top, $x = 0$' : 'an end, $x = 1$'}.`, `半径 $R = \\lambda = ${n(R)}$ の最適な円弧について、ルジャンドルの量 $F_{y'y'} = \\lambda/(1 + y'^2)^{3/2}$ を${at0 ? '頂点 $x = 0$' : '端点 $x = 1$'}で求めてください。`],
+        a: { type: 'num', v },
+        hint: [at0 ? 'At the top the arc is horizontal.' : 'At $x = 1$, $y\' = -1/\\sqrt{R^2-1}$.', at0 ? '頂点で円弧は水平です。' : '$x = 1$ では $y\' = -1/\\sqrt{R^2-1}$ です。'],
+        sol: at0 ? [['At $x = 0$, $y\' = 0$, so $F_{y\'y\'} = \\lambda = ' + n(R) + '$.', '$x = 0$ では $y\' = 0$ なので $F_{y\'y\'} = \\lambda = ' + n(R) + '$ です。'], ['It is positive, as Legendre\'s condition requires for a minimum of $\\lambda\\ell - A$, so a maximum of the area.', '正なので、$\\lambda\\ell - A$ の最小、つまり面積の最大に対するルジャンドルの条件を満たします。']]
+          : [[`$1 + y'^2 = 1 + 1/(R^2 - 1) = R^2/(R^2 - 1)$.`, `$1 + y'^2 = 1 + 1/(R^2 - 1) = R^2/(R^2 - 1)$ です。`], [`So $F_{y'y'} = R\\,(R^2 - 1)^{3/2}/R^3 = (R^2 - 1)^{3/2}/R^2 = ${n(v, 4)}$.`, `よって $F_{y'y'} = R\\,(R^2 - 1)^{3/2}/R^3 = (R^2 - 1)^{3/2}/R^2 = ${n(v, 4)}$ です。`], ['It is smaller than at the top but still positive: Legendre\'s condition holds along the whole arc.', '頂点より小さいものの正のままで、ルジャンドルの条件は円弧全体で成り立ちます。']],
+      };
+    },
+  ];
+
+  /* ---------- 6. catenoid ---------- */
+  const USTAR = (() => { let lo = 0.5, hi = 2; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (m * Math.tanh(m) < 1) lo = m; else hi = m; } return (lo + hi) / 2; })();
+  const HMAX = USTAR / Math.cosh(USTAR);
+  const roots = (h) => { const g = (u) => u / Math.cosh(u) - h; let lo = 0, hi = USTAR; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (g(m) < 0) lo = m; else hi = m; } const u1 = lo; lo = USTAR; hi = 40; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (g(m) > 0) lo = m; else hi = m; } return [1 / Math.cosh(u1), 1 / Math.cosh(lo)]; };
+  const catA = (c, h) => PI * c * (2 * h + c * Math.sinh(2 * h / c));
+  Q['cv-catenoid'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.pick([2, 3, 4, 5, 6]), A = 2 * PI * a * a;
+        return {
+          q: [`A soap film between two rings of radius $${a}$ cm snaps into two flat discs. What is their total area?`, `半径 $${a}$ cm の2つのリングの間の石けん膜が切れて、2枚の平らな円板になりました。合計の面積はいくらですか。`],
+          a: { type: 'num', v: A, unit: ['cm²', 'cm²'], show: `${2 * a * a}\\pi` },
+          hint: ['Each disc spans one ring.', '円板はそれぞれ1つのリングに張ります。'],
+          sol: [[`Each disc has area $\\pi\\cdot ${a}^2 = ${a * a}\\pi$.`, `各円板の面積は $\\pi\\cdot ${a}^2 = ${a * a}\\pi$ です。`], [`Together $2\\pi a^2 = ${2 * a * a}\\pi \\approx ${n(A, 4)}$ cm², the Goldschmidt solution.`, `合わせて $2\\pi a^2 = ${2 * a * a}\\pi \\approx ${n(A, 4)}$ cm² で、これがゴールドシュミット解です。`]],
+        };
+      }
+      const c = r.pick([0.6, 0.7, 0.8, 0.9]), z = r.pick([0.2, 0.3, 0.4, 0.5]), rr = c * Math.cosh(z / c);
+      return {
+        q: [`A catenoid film has neck radius $c = ${n(c)}$. What is its radius $r = c\\cosh(z/c)$ at height $z = ${n(z)}$ above the neck?`, `首の半径が $c = ${n(c)}$ のカテノイドの膜があります。首から高さ $z = ${n(z)}$ での半径 $r = c\\cosh(z/c)$ はいくらですか。`],
+        a: { type: 'num', v: rr },
+        hint: ['Substitute into the catenary.', '懸垂線の式に代入します。'],
+        sol: [[`$z/c = ${n(z / c, 4)}$ and $\\cosh(${n(z / c, 4)}) = ${n(Math.cosh(z / c), 4)}$.`, `$z/c = ${n(z / c, 4)}$、$\\cosh(${n(z / c, 4)}) = ${n(Math.cosh(z / c), 4)}$ です。`], [`So $r = ${n(c)}\\cdot ${n(Math.cosh(z / c), 4)} = ${n(rr, 4)}$: the film flares out from its narrowest point.`, `よって $r = ${n(c)}\\cdot ${n(Math.cosh(z / c), 4)} = ${n(rr, 4)}$ で、膜は最も細いところから広がります。`]],
+      };
+    },
+    (r) => {
+      const c = r.pick([0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]), h = c * Math.acosh(1 / c);
+      if (r.int(0, 1) === 0) {
+        return {
+          q: [`Rings of radius $1$ hold a catenoid film with neck radius $c = ${n(c)}$. What is the half-separation $h$ of the rings?`, `半径 $1$ のリングが、首の半径 $c = ${n(c)}$ のカテノイドの膜を支えています。リングの間隔の半分 $h$ はいくらですか。`],
+          a: { type: 'num', v: h },
+          hint: ['The ring condition is $c\\cosh(h/c) = 1$.', 'リングの条件は $c\\cosh(h/c) = 1$ です。'],
+          sol: [[`$\\cosh(h/c) = 1/c = ${n(1 / c, 4)}$, so $h/c = \\cosh^{-1}(${n(1 / c, 4)}) = ${n(Math.acosh(1 / c), 4)}$.`, `$\\cosh(h/c) = 1/c = ${n(1 / c, 4)}$ なので $h/c = \\cosh^{-1}(${n(1 / c, 4)}) = ${n(Math.acosh(1 / c), 4)}$ です。`], [`$h = ${n(c)}\\cdot ${n(Math.acosh(1 / c), 4)} = ${n(h, 4)}$; a neck this wide is the stable film.`, `$h = ${n(c)}\\cdot ${n(Math.acosh(1 / c), 4)} = ${n(h, 4)}$ です。この太さの首は安定な膜です。`]],
+          set: { sep: Math.round(2 * h * 100) / 100, branch: 0 },
+        };
+      }
+      const A = catA(c, h);
+      return {
+        q: [`A catenoid film with neck radius $c = ${n(c)}$ spans rings of radius $1$ at $z = \\pm h$, $h = ${n(h, 4)}$. What is its area $\\pi c\\,(2h + c\\sinh(2h/c))$?`, `首の半径 $c = ${n(c)}$ のカテノイドの膜が、$z = \\pm h$（$h = ${n(h, 4)}$）にある半径 $1$ のリングに張っています。面積 $\\pi c\\,(2h + c\\sinh(2h/c))$ はいくらですか。`],
+        a: { type: 'num', v: A },
+        hint: ['Evaluate $\\sinh(2h/c)$ first.', 'まず $\\sinh(2h/c)$ を計算します。'],
+        sol: [[`$2h/c = ${n(2 * h / c, 4)}$ and $\\sinh(${n(2 * h / c, 4)}) = ${n(Math.sinh(2 * h / c), 4)}$.`, `$2h/c = ${n(2 * h / c, 4)}$、$\\sinh(${n(2 * h / c, 4)}) = ${n(Math.sinh(2 * h / c), 4)}$ です。`], [`$A = \\pi\\cdot ${n(c)}\\,(${n(2 * h, 4)} + ${n(c * Math.sinh(2 * h / c), 4)}) = ${n(A, 4)}$.`, `$A = \\pi\\cdot ${n(c)}\\,(${n(2 * h, 4)} + ${n(c * Math.sinh(2 * h / c), 4)}) = ${n(A, 4)}$ です。`], [A < 2 * PI ? `That is less than the two discs' $2\\pi \\approx 6.283$, so this film is the least-area surface.` : `That exceeds the two discs' $2\\pi \\approx 6.283$: the film is only metastable.`, A < 2 * PI ? '2枚の円板の $2\\pi \\approx 6.283$ より小さいので、この膜が面積最小の曲面です。' : '2枚の円板の $2\\pi \\approx 6.283$ を超えるので、この膜は準安定にすぎません。']],
+        set: { sep: Math.round(2 * h * 100) / 100, branch: 0 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.pick([3, 4, 5, 8, 10]), d = 2 * HMAX * a;
+        return {
+          q: [`Two coaxial rings of radius $${a}$ cm hold a soap film. Beyond what separation can no catenoid span them? (For radius $1$, $h_{\\max} \\approx 0.6627$.)`, `半径 $${a}$ cm の同軸のリング2つが石けん膜を支えています。間隔がいくらを超えるとカテノイドが張れなくなりますか（半径 $1$ では $h_{\\max} \\approx 0.6627$）。`],
+          a: { type: 'num', v: d, unit: ['cm', 'cm'], rel: 0.003 },
+          hint: ['Minimal surfaces scale: lengths scale with the ring radius.', '極小曲面は相似に拡大できます。長さはリングの半径に比例します。'],
+          sol: [[`Scaling the whole picture by $${a}$ maps catenoids to catenoids, so $h_{\\max}$ becomes $0.6627\\cdot ${a} = ${n(HMAX * a, 4)}$ cm.`, `図全体を $${a}$ 倍すると、カテノイドはカテノイドに移るので、$h_{\\max}$ は $0.6627\\cdot ${a} = ${n(HMAX * a, 4)}$ cm になります。`], [`The separation is $2h$, so the film snaps beyond about $${n(d, 3)}$ cm, about $1.33$ ring radii.`, `間隔は $2h$ なので、約 $${n(d, 3)}$ cm を超えると膜は切れます。リングの半径の約 $1.33$ 倍です。`]],
+        };
+      }
+      const h = r.pick([0.3, 0.4, 0.45, 0.56, 0.6, 0.64, 0.68, 0.72]), sol = h <= HMAX ? roots(h) : null, A = sol ? catA(sol[0], h) : 0;
+      const v = !sol ? 2 : A < 2 * PI ? 0 : 1;
+      return {
+        q: [`Rings of radius $1$ are held at $z = \\pm${n(h)}$. Which describes the soap film?`, `半径 $1$ のリングを $z = \\pm${n(h)}$ に置きます。石けん膜について正しいものはどれですか。`],
+        a: { type: 'choice', fixed: true, opts: [['A stable catenoid with less area than two discs', '2枚の円板より面積の小さい安定なカテノイド'], ['A catenoid that is a local minimum but has more area than two discs', '局所的に最小だが2枚の円板より面積の大きいカテノイド'], ['No catenoid exists: the film becomes two discs', 'カテノイドは存在せず、膜は2枚の円板になる']], v },
+        hint: ['Compare $h$ with $h_{\\max} \\approx 0.6627$ and with the crossover $h \\approx 0.528$.', '$h$ を $h_{\\max} \\approx 0.6627$ および境目 $h \\approx 0.528$ と比べます。'],
+        sol: sol ? [[`$h = ${n(h)} < h_{\\max}$, so $c\\cosh(h/c) = 1$ has the roots $c = ${n(sol[0], 4)}$ and $c = ${n(sol[1], 4)}$; the wide one is the local minimum.`, `$h = ${n(h)} < h_{\\max}$ なので、$c\\cosh(h/c) = 1$ の根は $c = ${n(sol[0], 4)}$ と $c = ${n(sol[1], 4)}$ で、太い方が局所的な最小です。`], [`Its area is $${n(A, 4)}$, ${A < 2 * PI ? 'below' : 'above'} $2\\pi \\approx 6.283$.`, `その面積は $${n(A, 4)}$ で、$2\\pi \\approx 6.283$ より${A < 2 * PI ? '小さい' : '大きい'}です。`]]
+          : [[`$h = ${n(h)} > h_{\\max} \\approx 0.6627$, so $c\\cosh(h/c) = 1$ has no root.`, `$h = ${n(h)} > h_{\\max} \\approx 0.6627$ なので、$c\\cosh(h/c) = 1$ には根がありません。`], ['No catenoid spans the rings; the film snaps and leaves a flat disc on each ring.', 'リングを張るカテノイドはなく、膜は切れて各リングに平らな円板が残ります。']],
+        set: { sep: Math.round(2 * h * 100) / 100, branch: 0 },
+      };
+    },
+  ];
 })();

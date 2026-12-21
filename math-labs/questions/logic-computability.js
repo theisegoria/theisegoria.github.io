@@ -364,4 +364,215 @@
       };
     },
   ];
+  /* ---------- 4. Rice's theorem and many-one reductions ---------- */
+  const YN = [['Yes', 'はい'], ['No', 'いいえ']];
+  const RPROPS = [
+    { en: 'M halts on every input', ja: 'M はすべての入力で停止する', rice: true, why: ['It depends only on the function $M$ computes, and some programs have it while others do not.', '$M$ が計算する関数だけで決まり、それをもつプログラムももたないプログラムもあります。'] },
+    { en: 'M accepts the empty string', ja: 'M は空文字列を受理する', rice: true, why: ['Whether $M$ accepts the empty string depends only on its behavior, and the property is nontrivial.', '空文字列を受理するかは振る舞いだけで決まり、性質は自明ではありません。'] },
+    { en: 'M computes the identity function', ja: 'M は恒等関数を計算する', rice: true, why: ['It is a nontrivial property of the computed function.', '計算される関数についての自明でない性質です。'] },
+    { en: 'M has fewer than 10 states', ja: 'M の状態は10個未満', rice: false, why: ['It is a property of the code, read off the table; it is decidable.', 'これは表から読み取れるコードの性質で、判定可能です。'] },
+    { en: 'M runs at least 100 steps on input 0', ja: 'M は入力 0 で少なくとも100ステップ動く', rice: false, why: ['Simulate 100 steps and look: it concerns running time, not the computed function, and it is decidable.', '100ステップ模倣すれば分かります。計算される関数ではなく実行時間についての性質で、判定可能です。'] },
+    { en: 'M is a Turing machine', ja: 'M はチューリング機械である', rice: false, why: ['Every program has it: the property is trivial, so the decider that always says yes works.', 'すべてのプログラムがもつ自明な性質なので、常に「はい」と答える判定器で足ります。'] },
+  ];
+  const HALTS = [true, true, true, true, false, false];
+  const INAMES = [['BB-2 on a blank tape', '空白のテープ上の BB-2'], ['BB-4 on a blank tape', '空白のテープ上の BB-4'], ['increment on 10111', '10111 上の 1 を足す機械'], ['unary addition on 111_11', '111_11 上の一進数の足し算'], ['run-right on a blank tape', '空白のテープ上の右へ進む機械'], ['ping-pong on a blank tape', '空白のテープ上の往復する機械']];
+  Q['lc-rice'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const P = r.pick(RPROPS);
+        return {
+          q: [`Does Rice's theorem show that the property “${P.en}” is undecidable?`, `ライスの定理によって、性質「${P.ja}」が決定不能だと分かりますか。`],
+          a: { type: 'choice', fixed: true, opts: YN, v: P.rice ? 0 : 1 },
+          hint: ['Rice covers exactly the nontrivial properties of the function a program computes.', 'ライスの定理が扱うのは、プログラムが計算する関数についての自明でない性質だけです。'],
+          sol: [P.why, [P.rice ? 'So Rice\'s theorem applies and the property is undecidable.' : 'So Rice\'s theorem does not apply.', P.rice ? 'したがってライスの定理が当てはまり、この性質は決定不能です。' : 'したがってライスの定理は当てはまりません。']],
+        };
+      }
+      const dec = r.chance(0.5);
+      return {
+        q: [`Suppose $A \\le_m B$ and $B$ is ${dec ? 'decidable' : 'undecidable'}. What follows about $A$?`, `$A \\le_m B$ で、$B$ が${dec ? '判定可能' : '決定不能'}だとします。$A$ について何が言えますか。`],
+        a: { type: 'choice', fixed: true, opts: [['$A$ is decidable', '$A$ は判定可能'], ['$A$ is undecidable', '$A$ は決定不能'], ['Nothing in general', '一般には何も言えない']], v: dec ? 0 : 2 },
+        hint: ['A reduction carries deciders from $B$ back to $A$, not the other way.', '帰着は $B$ の判定器を $A$ へ運びます。逆向きではありません。'],
+        sol: dec ? [['Decide $a \\in A$ by computing $f(a)$ and asking $B$\'s decider.', '$f(a)$ を計算して $B$ の判定器に尋ねれば、$a \\in A$ を判定できます。'], ['So $A$ is decidable.', 'よって $A$ は判定可能です。']]
+          : [['A hard $B$ says nothing about $A$: every decidable set reduces to an undecidable one too.', '$B$ が難しくても $A$ については何も分かりません。判定可能な集合も決定不能な集合に帰着します。'], ['Undecidability travels the other way: if $A$ is undecidable, so is $B$.', '決定不能性は逆向きに伝わります。$A$ が決定不能なら $B$ も決定不能です。']],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const inst = r.int(0, 5), prop = r.pick([0, 1, 3]), halts = HALTS[inst], inP = prop === 3 ? !halts : halts;
+        const pn = [['halts on input 0', '入力 0 で停止する'], ['halts on every input', 'すべての入力で停止する'], null, ['never halts on input 0', '入力 0 で決して停止しない']][prop];
+        return {
+          q: [`The reduction builds $M'(y)$: run $M$ on $x$, then run a machine $K$ that halts at once. For the instance ${INAMES[inst][0]}, is $M'$ in $P = $ “${pn[0]}”?`, `帰着は $M'(y)$ を作ります。$M$ を $x$ で動かし、次にすぐ停止する機械 $K$ を動かすのです。例「${INAMES[inst][1]}」について、$M'$ は $P = $「${pn[1]}」に属しますか。`],
+          a: { type: 'choice', fixed: true, opts: YN, v: inP ? 0 : 1 },
+          hint: ['First decide whether $M$ halts on $x$; then $M\'$ behaves like $K$ or never halts.', 'まず $M$ が $x$ で停止するかを決めます。すると $M\'$ は $K$ のように振る舞うか、決して停止しないかです。'],
+          sol: [[halts ? 'This machine halts on its input, so $M\'$ behaves exactly like $K$: it halts on every input.' : 'This machine never halts, so $M\'$ never gets to $K$: it halts on no input.', halts ? 'この機械は入力で停止するので、$M\'$ は $K$ とまったく同じに振る舞い、すべての入力で停止します。' : 'この機械は停止しないので、$M\'$ は $K$ に到達せず、どの入力でも停止しません。'], [`Hence $M' ${inP ? '\\in' : '\\notin'} P$.${prop === 3 ? ' Here halting maps to the complement of $P$.' : ''}`, `よって $M' ${inP ? '\\in' : '\\notin'} P$ です。${prop === 3 ? 'ここでは停止は $P$ の補集合に移ります。' : ''}`]],
+          set: { prop, inst },
+        };
+      }
+      const q = r.int(2, 6), len = r.int(0, 6), size = len + q + 1;
+      return {
+        q: [`$M'$ writes the input $x$ (one state per symbol, $|x| = ${len}$), then runs a ${q}-state machine $M$, then a one-state machine $K$. How many states does $M'$ have?`, `$M'$ は入力 $x$ を書き（1記号に1状態、$|x| = ${len}$）、次に ${q} 状態の機械 $M$ を、最後に1状態の機械 $K$ を動かします。$M'$ の状態はいくつですか。`],
+        a: { type: 'int', v: size },
+        hint: ['Add the three parts.', '3つの部分を足します。'],
+        sol: [[`$${len} + ${q} + 1 = ${size}$.`, `$${len} + ${q} + 1 = ${size}$ です。`], [`The count depends on the code of $M$, not on whether $M$ halts, which is why "at most 5 states" ${size <= 5 ? 'holds here' : 'fails here'} regardless of behavior and is decidable.`, `この数は $M$ が停止するかではなく $M$ のコードで決まります。そのため「状態5個以下」は振る舞いと無関係に${size <= 5 ? '成り立ち' : '成り立たず'}、判定可能です。`]],
+        set: { prop: 4 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        return {
+          q: ['Let $P$ = "never halts on input 0", a property the program that never halts does have. Where does the map $\\langle M, x\\rangle \\mapsto M\'$ send the halting instances?', '$P$ =「入力 0 で決して停止しない」とします。決して停止しないプログラムはこの性質をもちます。写像 $\\langle M, x\\rangle \\mapsto M\'$ は停止する例をどこへ送りますか。'],
+          a: { type: 'choice', opts: [['Into the complement of $P$, so $\\mathrm{HALT} \\le_m \\overline P$', '$P$ の補集合へ。したがって $\\mathrm{HALT} \\le_m \\overline P$'], ['Into $P$, so $\\mathrm{HALT} \\le_m P$', '$P$ の中へ。したがって $\\mathrm{HALT} \\le_m P$'], ['Nowhere useful: Rice\'s theorem fails for this $P$', 'どこへも役に立たない。この $P$ にはライスの定理が成り立たない']], v: 0 },
+          hint: ['A halting instance gives $M\'$ the behavior of $K$, which halts at once.', '停止する例では $M\'$ はすぐに停止する $K$ の振る舞いをもちます。'],
+          sol: [['If $M$ halts on $x$, $M\'$ halts on $0$, so $M\' \\notin P$; if not, $M\'$ never halts, so $M\' \\in P$.', '$M$ が $x$ で停止すれば $M\'$ は $0$ で停止するので $M\' \\notin P$、停止しなければ $M\'$ は決して停止しないので $M\' \\in P$ です。'], ['So halting reduces to $\\overline P$; since decidable sets are closed under complement, $P$ is undecidable as well.', 'したがって停止問題は $\\overline P$ に帰着します。判定可能な集合は補集合について閉じているので、$P$ も決定不能です。']],
+          set: { prop: 3 },
+        };
+      }
+      const a = r.int(1, 4), b = r.int(0, 5), c = r.int(1, 3), k = r.int(1, 6), mid = a * k + b, v = c * mid * mid;
+      return {
+        q: [`$A \\le_m B$ via $f(n) = ${a === 1 ? '' : a}n + ${b}$ and $B \\le_m C$ via $g(n) = ${c === 1 ? '' : c}n^2$. The composite $g\\circ f$ reduces $A$ to $C$. Where does it send $n = ${k}$?`, `$A \\le_m B$ を $f(n) = ${a === 1 ? '' : a}n + ${b}$ で、$B \\le_m C$ を $g(n) = ${c === 1 ? '' : c}n^2$ で与えます。合成 $g\\circ f$ は $A$ を $C$ に帰着させます。$n = ${k}$ はどこへ送られますか。`],
+        a: { type: 'int', v },
+        hint: ['Apply $f$ first, then $g$.', 'まず $f$、次に $g$ を適用します。'],
+        sol: [[`$f(${k}) = ${mid}$ and $g(${mid}) = ${c === 1 ? '' : c + '\\cdot '}${mid}^2 = ${v}$.`, `$f(${k}) = ${mid}$、$g(${mid}) = ${c === 1 ? '' : c + '\\cdot '}${mid}^2 = ${v}$ です。`], ['Since $n \\in A \\iff f(n) \\in B \\iff g(f(n)) \\in C$, many-one reducibility is transitive.', '$n \\in A \\iff f(n) \\in B \\iff g(f(n)) \\in C$ なので、多対一帰着は推移的です。']],
+      };
+    },
+  ];
+
+  /* ---------- 5. the diagonal lemma and incompleteness ---------- */
+  const PHI = [
+    { s: '¬Prov(x)', en: '"I am not provable"', ja: '「私は証明できない」', concl: 0 },
+    { s: 'Prov(x)', en: '"I am provable"', ja: '「私は証明できる」', concl: 1 },
+    { s: '¬True(x)', en: '"I am not true"', ja: '「私は真でない」', concl: 2 },
+  ];
+  const CONCL = [['If $T$ is consistent, $T \\nvdash G$', '$T$ が無矛盾なら $T \\nvdash G$'], ['$T \\vdash G$, by Löb\'s theorem', 'レーブの定理により $T \\vdash G$'], ['No formula $\\mathrm{True}(x)$ can define truth', 'どの式 $\\mathrm{True}(x)$ も真理を定義できない']];
+  Q['lc-incompleteness'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(0, 2), P = PHI[k];
+        return {
+          q: [`The diagonal lemma applied to $\\varphi(x) = ${P.s.replace('¬', '\\neg ').replace('Prov', '\\mathrm{Prov}').replace('True', '\\mathrm{True}')}$ gives a sentence $G$. What does $G$ say about itself?`, `対角化補題を $\\varphi(x) = ${P.s.replace('¬', '\\neg ').replace('Prov', '\\mathrm{Prov}').replace('True', '\\mathrm{True}')}$ に適用すると文 $G$ が得られます。$G$ は自分自身について何と述べていますか。`],
+          a: { type: 'choice', opts: PHI.map((p) => [p.en, p.ja]), v: k },
+          hint: ['$G \\leftrightarrow \\varphi(\\ulcorner G\\urcorner)$.', '$G \\leftrightarrow \\varphi(\\ulcorner G\\urcorner)$ です。'],
+          sol: [['The lemma gives $T \\vdash G \\leftrightarrow \\varphi(\\ulcorner G\\urcorner)$: $G$ is equivalent to $\\varphi$ applied to its own code.', '補題から $T \\vdash G \\leftrightarrow \\varphi(\\ulcorner G\\urcorner)$、つまり $G$ は自分の番号に $\\varphi$ を適用したものと同値です。'], [`So $G$ says ${P.en}.`, `したがって $G$ は${P.ja}と述べています。`]],
+          set: { phi: k },
+        };
+      }
+      const len = r.int(8, 30), g = 2 * len + 1;
+      return {
+        q: [`A string template $\\psi$ has ${len} symbols, one of which is the marker @. Substituting the quotation ⌜ψ⌝ (that is, ψ with one bracket on each side) for @ gives $G$. How many symbols does $G$ have?`, `文字列のひな形 $\\psi$ は ${len} 記号からなり、そのうち1つが印 @ です。@ に引用 ⌜ψ⌝（ψ の両側に括弧を1つずつ付けたもの）を代入すると $G$ になります。$G$ は何記号ですか。`],
+        a: { type: 'int', v: g },
+        hint: ['Remove the marker, add the quotation.', '印を取り除き、引用を加えます。'],
+        sol: [[`$G$ keeps the ${len - 1} other symbols and gains the ${len + 2} symbols of ⌜ψ⌝.`, `$G$ は他の ${len - 1} 記号を残し、⌜ψ⌝ の ${len + 2} 記号を加えます。`], [`$${len - 1} + ${len + 2} = ${g}$, more than twice $\\psi$: $G$ never contains its own quotation, only a term that evaluates to it.`, `$${len - 1} + ${len + 2} = ${g}$ で、$\\psi$ の2倍を超えます。$G$ は自分自身の引用を決して含まず、それに評価される項を含むだけです。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(0, 2), P = PHI[k];
+        return {
+          q: [`Apply the diagonal lemma to $\\varphi(x) = ${P.s.replace('¬', '\\neg ').replace('Prov', '\\mathrm{Prov}').replace('True', '\\mathrm{True}')}$, for a consistent, effectively axiomatized theory $T$ containing arithmetic. Which conclusion follows?`, `算術を含む、無矛盾で実効的に公理化された理論 $T$ について、対角化補題を $\\varphi(x) = ${P.s.replace('¬', '\\neg ').replace('Prov', '\\mathrm{Prov}').replace('True', '\\mathrm{True}')}$ に適用します。どの結論が導かれますか。`],
+          a: { type: 'choice', opts: CONCL, v: P.concl },
+          hint: ['Ask what would happen if $T$ proved $G$.', '$T$ が $G$ を証明したらどうなるかを考えます。'],
+          sol: [[[`If $T \\vdash G$, then $T \\vdash \\mathrm{Prov}(\\ulcorner G\\urcorner)$ and also $T \\vdash \\neg\\mathrm{Prov}(\\ulcorner G\\urcorner)$, a contradiction.`, 'Löb\'s theorem: if $T \\vdash \\mathrm{Prov}(\\ulcorner G\\urcorner) \\to G$ then $T \\vdash G$, and here that implication is half of the fixed point.', '$G \\leftrightarrow \\neg\\mathrm{True}(\\ulcorner G\\urcorner)$ and $\\mathrm{True}(\\ulcorner G\\urcorner) \\leftrightarrow G$ give $G \\leftrightarrow \\neg G$.'][P.concl], [`$T \\vdash G$ なら $T \\vdash \\mathrm{Prov}(\\ulcorner G\\urcorner)$ であり、$T \\vdash \\neg\\mathrm{Prov}(\\ulcorner G\\urcorner)$ でもあって矛盾します。`, 'レーブの定理：$T \\vdash \\mathrm{Prov}(\\ulcorner G\\urcorner) \\to G$ なら $T \\vdash G$ です。ここでその含意は不動点の半分です。', '$G \\leftrightarrow \\neg\\mathrm{True}(\\ulcorner G\\urcorner)$ と $\\mathrm{True}(\\ulcorner G\\urcorner) \\leftrightarrow G$ から $G \\leftrightarrow \\neg G$ となります。'][P.concl]], [[`So $T \\nvdash G$, which is what $G$ says: $G$ is true and unprovable.`, 'So Henkin\'s sentence is provable, and true.', 'So no formula defines truth in arithmetic: Tarski\'s undefinability theorem.'][P.concl], ['したがって $T \\nvdash G$ で、これはまさに $G$ の主張です。$G$ は真で証明できません。', 'したがってヘンキンの文は証明でき、真です。', 'したがって算術の中で真理を定義する式はありません。タルスキの定義不可能性定理です。'][P.concl]]],
+          set: { phi: k },
+        };
+      }
+      return {
+        q: ['$T$ proves $\\mathrm{Con}(T) \\to G$, where $G$ is the Gödel sentence. If $T$ also proved $\\mathrm{Con}(T)$, what would follow?', '$T$ は $\\mathrm{Con}(T) \\to G$ を証明します（$G$ はゲーデル文）。もし $T$ が $\\mathrm{Con}(T)$ も証明したら、何が導かれますか。'],
+        a: { type: 'choice', opts: [['$T \\vdash G$, so $T$ would be inconsistent', '$T \\vdash G$ となり、$T$ は矛盾する'], ['$T \\vdash \\neg G$, which is harmless', '$T \\vdash \\neg G$ となるが、害はない'], ['Nothing: the two facts are unrelated', '何も導かれない。2つの事実は無関係']], v: 0 },
+        hint: ['Use modus ponens inside $T$.', '$T$ の中で三段論法（モーダスポネンス）を使います。'],
+        sol: [['From $T \\vdash \\mathrm{Con}(T)$ and $T \\vdash \\mathrm{Con}(T) \\to G$, modus ponens gives $T \\vdash G$.', '$T \\vdash \\mathrm{Con}(T)$ と $T \\vdash \\mathrm{Con}(T) \\to G$ から、モーダスポネンスで $T \\vdash G$ です。'], ['But a consistent $T$ cannot prove $G$, so a consistent $T$ cannot prove $\\mathrm{Con}(T)$: the second incompleteness theorem.', 'しかし無矛盾な $T$ は $G$ を証明できないので、無矛盾な $T$ は $\\mathrm{Con}(T)$ を証明できません。これが第2不完全性定理です。']],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const names = ['Prov', 'True', 'Even', 'Small', 'Odd'], name = r.pick(names), neg = r.chance(0.5), phi = `${neg ? '¬' : ''}${name}(x)`, m = [...phi].length;
+        const psiLen = m - 1 + 7, G = 2 * psiLen + 1;
+        return {
+          q: [`Build the Gödel-style fixed point of the string $\\varphi$ = ${phi}, which has ${m} symbols: replace x by diag(@) to get $\\psi$, then replace @ by ⌜ψ⌝ to get $G$. How many symbols does $G$ have?`, `${m} 記号からなる文字列 $\\varphi$ = ${phi} のゲーデル式の不動点を作ります。x を diag(@) に置き換えて $\\psi$ を作り、次に @ を ⌜ψ⌝ に置き換えて $G$ を作ります。$G$ は何記号ですか。`],
+          a: { type: 'int', v: G },
+          hint: ['diag(@) has 7 symbols; then the quotation adds the length of $\\psi$ plus 2 brackets, minus the marker.', 'diag(@) は7記号です。次に引用で $\\psi$ の長さと括弧2つが加わり、印1つが消えます。'],
+          sol: [[`$|\\psi| = ${m} - 1 + 7 = ${psiLen}$.`, `$|\\psi| = ${m} - 1 + 7 = ${psiLen}$ です。`], [`$|G| = ${psiLen} - 1 + (${psiLen} + 2) = ${G}$; the term diag(⌜ψ⌝) inside $G$ evaluates to $G$ itself, which is how $G$ refers to itself without containing itself.`, `$|G| = ${psiLen} - 1 + (${psiLen} + 2) = ${G}$ です。$G$ の中の項 diag(⌜ψ⌝) は $G$ 自身に評価されます。こうして $G$ は自分自身を含まずに自分を指します。`]],
+        };
+      }
+      return {
+        q: ['Gödel\'s original proof that $T \\nvdash \\neg G$ needed an assumption stronger than consistency. Which one, and who removed it?', '$T \\nvdash \\neg G$ を示すゲーデルの元の証明は、無矛盾性より強い仮定を必要としました。それはどれで、誰が取り除きましたか。'],
+        a: { type: 'choice', opts: [['$\\omega$-consistency; Rosser', '$\\omega$ 無矛盾性。ロッサー'], ['Completeness; Henkin', '完全性。ヘンキン'], ['Soundness; Tarski', '健全性。タルスキ'], ['Decidability; Turing', '決定可能性。チューリング']], v: 0 },
+        hint: ['The extra assumption rules out proving $\\exists n\\,\\theta(n)$ while refuting each instance $\\theta(0), \\theta(1), \\dots$.', '追加の仮定は、各例 $\\theta(0), \\theta(1), \\dots$ を反駁しながら $\\exists n\\,\\theta(n)$ を証明することを禁じます。'],
+        sol: [['If $T \\vdash \\neg G$ then $T \\vdash \\exists p\\ \\mathrm{Proof}(p, \\ulcorner G\\urcorner)$, while (if $T$ is consistent) no actual $p$ is a proof, and $T$ refutes each instance.', '$T \\vdash \\neg G$ なら $T \\vdash \\exists p\\ \\mathrm{Proof}(p, \\ulcorner G\\urcorner)$ ですが、（$T$ が無矛盾なら）実際の $p$ はどれも証明ではなく、$T$ は各例を反駁します。'], ['$\\omega$-consistency forbids exactly this; Rosser\'s trick sentence ("for every proof of me there is a shorter proof of my negation") needs only consistency.', '$\\omega$ 無矛盾性はまさにこれを禁じます。ロッサーの工夫した文（「私の証明があれば、私の否定のより短い証明がある」）は無矛盾性だけで足ります。']],
+      };
+    },
+  ];
+
+  /* ---------- 6. Post's correspondence problem ---------- */
+  const PSETS = [
+    [['b', 'ca'], ['a', 'ab'], ['ca', 'a'], ['abc', 'c']],
+    [['a', 'baa'], ['ab', 'aa'], ['bba', 'bb']],
+    [['1', '111'], ['10111', '10'], ['10', '0']],
+  ];
+  const sp = (S, seq) => [seq.map((i) => S[i][0]).join(''), seq.map((i) => S[i][1]).join('')];
+  const solve = (S, max = 10) => { let fr = [[]]; for (let d = 1; d <= max; d++) { const nx = []; for (const s of fr) for (let i = 0; i < S.length; i++) { const t = s.concat(i), [a, b] = sp(S, t); if (a === b) return t; if (a.startsWith(b) || b.startsWith(a)) nx.push(t); } fr = nx; } return null; };
+  const dom = (S) => S.map(([t, b]) => `$\\tfrac{\\texttt{${t}}}{\\texttt{${b}}}$`).join(', ');
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  Q['lc-pcp'] = [
+    (r) => {
+      const k = r.int(0, 2), S = PSETS[k], L0 = r.int(2, 4), seq = Array.from({ length: L0 }, () => r.int(0, S.length - 1)), [a, b] = sp(S, seq);
+      if (r.int(0, 1) === 0) {
+        return {
+          q: [`With the dominoes ${dom(S)} (numbered from 1), the sequence $${seq.map((i) => i + 1).join(', ')}$ spells strings on top and bottom. How long is each?`, `ドミノ ${dom(S)}（1から番号付け）で、列 $${seq.map((i) => i + 1).join(', ')}$ は上と下に文字列を作ります。それぞれの長さはいくつですか。`],
+          a: { type: 'tuple', v: [a.length, b.length], labels: ['$|t|$', '$|b|$'], tol: 0 },
+          hint: ['Add the lengths of the tops, then of the bottoms.', '上の長さを足し、次に下の長さを足します。'],
+          sol: [[`Top: $\\texttt{${a}}$, length $${a.length}$. Bottom: $\\texttt{${b}}$, length $${b.length}$.`, `上は $\\texttt{${a}}$ で長さ $${a.length}$、下は $\\texttt{${b}}$ で長さ $${b.length}$ です。`], [a === b ? 'The strings agree: this is a match.' : 'A match needs equal strings, so equal lengths is necessary but not sufficient.', a === b ? '文字列が一致するので、これは一致です。' : '一致には文字列が等しいことが必要なので、長さが等しいことは必要条件ですが十分ではありません。']],
+          set: { inst: k },
+        };
+      }
+      const sol = solve(S), useSol = r.chance(0.5), s2 = useSol ? sol : seq, [a2, b2] = sp(S, s2), m = a2 === b2;
+      return {
+        q: [`With the dominoes ${dom(S)}, is the sequence $${s2.map((i) => i + 1).join(', ')}$ a match?`, `ドミノ ${dom(S)} で、列 $${s2.map((i) => i + 1).join(', ')}$ は一致ですか。`],
+        a: { type: 'choice', fixed: true, opts: YN, v: m ? 0 : 1 },
+        hint: ['Spell the top and bottom strings and compare.', '上下の文字列を書き出して比べます。'],
+        sol: [[`Top: $\\texttt{${a2}}$; bottom: $\\texttt{${b2}}$.`, `上は $\\texttt{${a2}}$、下は $\\texttt{${b2}}$ です。`], [m ? 'They are equal, so it is a match: checking a proposed answer is easy.' : 'They differ, so it is not a match.', m ? '等しいので一致です。提案された答えの確認は簡単です。' : '異なるので一致ではありません。']],
+        set: { inst: k },
+      };
+    },
+    (r) => {
+      const k = r.int(0, 2), S = PSETS[k], sol = solve(S);
+      if (r.int(0, 1) === 0) {
+        // a prefix of the shortest match after which exactly one domino keeps the strings consistent
+        const opts = []; for (let j = 0; j < sol.length; j++) { const pre = sol.slice(0, j), ok = S.map((_, i) => { const [a, b] = sp(S, pre.concat(i)); return a.startsWith(b) || b.startsWith(a); }); if (ok.filter(Boolean).length === 1) opts.push(j); }
+        const j = opts.length ? r.pick(opts) : 0, pre = sol.slice(0, j), nxt = S.findIndex((_, i) => { const [a, b] = sp(S, pre.concat(i)); return a.startsWith(b) || b.startsWith(a); }), [pa, pb] = sp(S, pre);
+        return {
+          q: [`Dominoes ${dom(S)}. ${pre.length ? `After the sequence $${pre.map((i) => i + 1).join(', ')}$ (top $\\texttt{${pa}}$, bottom $\\texttt{${pb}}$)` : 'At the start'}, which domino is the only one that keeps one string a prefix of the other?`, `ドミノ ${dom(S)}。${pre.length ? `列 $${pre.map((i) => i + 1).join(', ')}$ の後（上 $\\texttt{${pa}}$、下 $\\texttt{${pb}}$）` : '最初'}に、一方の文字列が他方の接頭辞であり続けるドミノはどれか1つだけです。それは何番ですか。`],
+          a: { type: 'int', v: nxt + 1 },
+          hint: ['Try each domino and compare the two strings letter by letter.', '各ドミノを試し、2つの文字列を1文字ずつ比べます。'],
+          sol: [[`Appending domino $${nxt + 1}$ gives top $\\texttt{${sp(S, pre.concat(nxt))[0]}}$ and bottom $\\texttt{${sp(S, pre.concat(nxt))[1]}}$, still consistent.`, `ドミノ $${nxt + 1}$ を加えると上は $\\texttt{${sp(S, pre.concat(nxt))[0]}}$、下は $\\texttt{${sp(S, pre.concat(nxt))[1]}}$ で、まだ食い違いません。`], ['Every other choice creates a disagreement that no later domino can repair, which is how the search prunes.', '他の選び方ではどれも、後のドミノでは直せない食い違いが生じます。探索はこうして枝を刈ります。']],
+          set: { inst: k },
+        };
+      }
+      return {
+        q: [`What is the length of the shortest match for the dominoes ${dom(S)}?`, `ドミノ ${dom(S)} の最短の一致の長さ（ドミノの枚数）はいくつですか。`],
+        a: { type: 'int', v: sol.length },
+        hint: ['Search by length, keeping only sequences whose strings still agree as far as they go.', '長さの順に探し、文字列が食い違わない列だけを残します。'],
+        sol: [[`The search finds $${sol.map((i) => i + 1).join(', ')}$, spelling $\\texttt{${sp(S, sol)[0]}}$ on both rows.`, `探索で $${sol.map((i) => i + 1).join(', ')}$ が見つかり、上下ともに $\\texttt{${sp(S, sol)[0]}}$ となります。`], [`No sequence of fewer than $${sol.length}$ dominoes matches, so the answer is $${sol.length}$.`, `$${sol.length}$ 枚より短い列で一致するものはないので、答えは $${sol.length}$ です。`]],
+        set: { inst: k },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(1, 6), b = r.int(1, 6), g = gcd(a, b), tot = (a + b) / g;
+        return {
+          q: [`A set has two dominoes: on the first the top is ${a} letter${a > 1 ? 's' : ''} longer than the bottom, on the second the bottom is ${b} letter${b > 1 ? 's' : ''} longer. At least how many dominoes must a match use, judging by lengths alone?`, `2枚のドミノの組があります。1枚目は上が下より ${a} 文字長く、2枚目は下が上より ${b} 文字長いものです。長さだけから考えて、一致には少なくとも何枚のドミノが必要ですか。`],
+          a: { type: 'int', v: tot },
+          hint: ['The total length difference must be zero: $n_1 a = n_2 b$ with $n_1, n_2 \\ge 1$.', '長さの差の合計は $0$ でなければなりません。$n_1, n_2 \\ge 1$ で $n_1 a = n_2 b$ です。'],
+          sol: [[`$n_1 \\cdot ${a} = n_2 \\cdot ${b}$ is smallest at $n_1 = ${b / g}$, $n_2 = ${a / g}$.`, `$n_1 \\cdot ${a} = n_2 \\cdot ${b}$ を満たす最小は $n_1 = ${b / g}$、$n_2 = ${a / g}$ です。`], [`So at least $${tot}$ dominoes. This is only a necessary condition; the letters must agree too.`, `したがって少なくとも $${tot}$ 枚です。これは必要条件にすぎず、文字も一致しなければなりません。`]],
+        };
+      }
+      const longer = r.chance(0.5);
+      return {
+        q: [longer ? 'In a domino set every top string is strictly longer than its bottom string. Can a match exist?' : 'A domino set has at least one domino with a longer top and one with a longer bottom. Does that guarantee a match?', longer ? 'あるドミノの組では、どのドミノも上の文字列が下より真に長いものです。一致は存在し得ますか。' : 'あるドミノの組には、上が長いドミノと下が長いドミノが少なくとも1枚ずつあります。それで一致は保証されますか。'],
+        a: { type: 'choice', fixed: true, opts: YN, v: 1 },
+        hint: ['Compare total lengths; then remember lengths are not letters.', '長さの合計を比べます。そして長さは文字そのものではないことを思い出します。'],
+        sol: longer ? [['Every domino adds more letters on top than on the bottom, so the top is always strictly longer.', 'どのドミノも上に下より多くの文字を加えるので、上は常に真に長くなります。'], ['Equal strings need equal lengths, so no match exists: a rare certificate of a no instance.', '等しい文字列には等しい長さが必要なので、一致は存在しません。「いいえ」の例の珍しい証拠です。']]
+          : [['Lengths can balance while letters still disagree, as in $\\tfrac{\\texttt{aa}}{\\texttt{b}}, \\tfrac{\\texttt{b}}{\\texttt{aa}}$, where every top starts with a different letter than its bottom.', '長さが釣り合っても文字が食い違うことがあります。$\\tfrac{\\texttt{aa}}{\\texttt{b}}, \\tfrac{\\texttt{b}}{\\texttt{aa}}$ では、どのドミノも上と下の最初の文字が違います。'], ['So no: deciding the general problem is impossible, and simple length tests settle only special cases.', 'したがって保証されません。一般の問題の判定は不可能で、簡単な長さの検査で決まるのは特別な場合だけです。']],
+      };
+    },
+  ];
 })();

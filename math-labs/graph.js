@@ -104,6 +104,8 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'optimization': ['linear-programming', 'numerical-linear-algebra', 'numerical-analysis', 'calculus-of-variations'],
+    'calculus-of-variations': ['classical-mechanics', 'lagrangian-mechanics', 'riemannian-geometry', 'differential-geometry', 'path-integrals', 'optimization'],
     'algebraic-topology': ['homology', 'surfaces', 'fundamental-group', 'smooth-manifolds'],
     'statistics-inference': ['statistical-estimation', 'linear-models', 'measurement-uncertainty'],
     'compact-objects': ['nuclear-physics', 'general-relativity'],
@@ -204,7 +206,7 @@
     'stochastic-processes': ['partial-differential-equations', 'statistical-mechanics', 'measure-theory'],
     'solid-state-physics': ['fourier-analysis', 'linear-algebra', 'statistical-mechanics'],
     'control-theory': ['dynamical-systems', 'complex-analysis', 'fourier-analysis'],
-    'logic-computability': ['number-theory', 'graph-theory', 'information-theory'],
+    'logic-computability': ['number-theory', 'graph-theory', 'information-theory', 'automata-languages', 'first-order-logic', 'computational-complexity', 'algorithms'],
     'hyperbolic-geometry': ['group-theory', 'general-relativity', 'complex-analysis'],
     'rigid-body-dynamics': ['lie-groups', 'hamiltonian-mechanics'],
     'elliptic-curves': ['complex-analysis', 'hyperbolic-geometry'],

@@ -1112,8 +1112,8 @@
       "最適化：最良の選択の幾何"
     ],
     "description": [
-      "Descent, conditioning, constraints, and shadow prices.",
-      "降下法・条件数・制約・影の価格を調べます。"
+      "Optimization looks for the best point among those allowed: the lowest cost, the shortest time, the best fit of a model to data. Its geometry is simple to state. At an unconstrained minimum of a smooth function the gradient vanishes and the surface curves upward; on a boundary the gradient need not vanish, but it must point straight into the wall, balanced by the forces of the active constraints. Lagrange multipliers measure those forces, and they double as prices: each says how fast the optimal value changes when its constraint is relaxed. The Karush–Kuhn–Tucker conditions collect these facts for inequality constraints, and for convex problems, where every chord of the objective lies above its graph and the feasible set has no dents, they are not only necessary but sufficient, so a local check certifies a global answer. Algorithms turn the geometry into steps. Gradient descent walks downhill and is slowed by ill conditioning, when the valley is far steeper across than along. Newton's method fits a quadratic model at each point and jumps to its minimum, so near the answer the number of correct digits doubles every step. Momentum, the heavy-ball method, lets each step remember the last and cuts the cost of a narrow valley from \\(\\kappa\\) to \\(\\sqrt\\kappa\\). The experiments follow gradient descent on an ill-conditioned bowl, slide a constraint across circular contours, read off shadow prices from the dual function, drag a quadratic across a polygon to watch the KKT conditions switch on, race Newton against gradient descent on a 3D surface, and give gradient descent momentum.",
+      "最適化は、許された点の中から最良の点を探します。最も安い費用、最も短い時間、データへの最もよいモデルの当てはまりなどです。その幾何は簡単に述べられます。滑らかな関数の制約のない最小点では勾配が \\(0\\) になり、曲面は上に曲がっています。境界の上では勾配は \\(0\\) でなくてもよいのですが、壁にまっすぐ向いていなければならず、効いている制約の力と釣り合います。ラグランジュ乗数はその力を測り、価格の役目も果たします。それぞれが、対応する制約を緩めたときに最適値がどれだけ速く変わるかを表すのです。カルーシュ・クーン・タッカー条件は、不等式制約についてこれらをまとめたものです。凸な問題、つまり目的関数のどの弦もグラフの上にあり、実行可能集合にへこみがない問題では、この条件は必要なだけでなく十分でもあるので、局所的な確認で大域的な答えが保証されます。アルゴリズムは幾何をステップに変えます。勾配降下法は坂を下り、谷が縦より横に非常に急な悪条件のときに遅くなります。ニュートン法は各点で2次モデルを当てはめてその最小点に跳ぶので、答えの近くでは正しい桁数が毎回倍になります。慣性を加えた重い球の方法は、各ステップに前のステップを覚えさせ、細い谷の費用を \\(\\kappa\\) から \\(\\sqrt\\kappa\\) に下げます。実験では、悪条件の鉢で勾配降下法を追い、円の等高線の上で制約を動かし、双対関数から影の価格を読み取り、多角形の上で2次関数を動かして KKT 条件が働き出す様子を見て、3D の曲面でニュートン法と勾配降下法を競わせ、勾配降下法に慣性を与えます。"
     ],
     "group": "applications",
     "prerequisite": [
@@ -1130,31 +1130,31 @@
           "1. 勾配降下法と条件数"
         ],
         "body": [
-          "Follow constant-step gradient descent on f from a starting point you can drag, both on its 3D graph and on its elliptical contours. Each coordinate is multiplied by its own factor every step, so strongly unequal curvatures force a small step and make the steep direction zigzag across the valley. The lower panel shows f on a log scale: the iterates fall along a straight line whose slope is set by ρ. Newton’s exact step, dashed, reaches this quadratic minimum at once.",
-          "f の 3D のグラフと楕円の等高線の両方で、ドラッグできる始点からの一定刻みの勾配降下法を追います。各座標は毎回それぞれの倍率で掛けられるので、曲率の差が大きいと刻みを小さくせざるを得ず、急な方向では谷を横切ってジグザグになります。下の図は f を対数目盛で示し、反復は ρ で決まる傾きの直線に沿って減ります。破線のニュートン法の厳密な1ステップは、この二次関数の最小点に一度で達します。"
+          "Gradient descent repeats the simplest rule there is: step against the gradient, \\(x_{n+1}=x_n-\\eta\\nabla f(x_n)\\). Its behavior is clearest on the quadratic bowl \\(f=\\tfrac12(x^2+\\kappa y^2)\\), whose curvatures are \\(1\\) and \\(\\kappa\\). Because the gradient is \\((x,\\kappa y)\\), each coordinate is simply multiplied every step, \\(x\\) by \\(1-\\eta\\) and \\(y\\) by \\(1-\\eta\\kappa\\). Both factors must be smaller than \\(1\\) in size, so the step must satisfy \\(\\eta<2/\\kappa\\): the steepest direction sets the speed limit for the whole problem. With such a small step, the shallow direction crawls, shrinking only by \\(1-\\eta\\) per step. The best compromise balances the two factors, \\(\\eta=2/(1+\\kappa)\\), and gives the rate \\(\\rho=(\\kappa-1)/(\\kappa+1)\\), which approaches \\(1\\) as the condition number \\(\\kappa\\) grows. When \\(1-\\eta\\kappa\\) is negative, the \\(y\\)-coordinate flips sign each step and the path zigzags across the valley. Drag the start on the 3D graph or on the contours and change \\(\\kappa\\) and \\(\\eta\\). The lower panel plots \\(f\\) on a log scale, where the iterates fall along a straight line of slope \\(2\\log_{10}\\rho\\). The dashed Newton step, which divides the gradient by the curvature, reaches this quadratic minimum in one move.",
+          "勾配降下法は最も簡単な規則、勾配と逆向きに進む \\(x_{n+1}=x_n-\\eta\\nabla f(x_n)\\) を繰り返します。その振る舞いは、曲率が \\(1\\) と \\(\\kappa\\) の2次の鉢 \\(f=\\tfrac12(x^2+\\kappa y^2)\\) で最もよく分かります。勾配は \\((x,\\kappa y)\\) なので、各座標は毎ステップ単に掛けられるだけで、\\(x\\) は \\(1-\\eta\\) 倍、\\(y\\) は \\(1-\\eta\\kappa\\) 倍です。両方の倍率の絶対値が \\(1\\) より小さくなければならないので、刻み幅は \\(\\eta<2/\\kappa\\) を満たす必要があります。最も急な方向が問題全体の速度制限を決めるのです。それほど小さな刻み幅では、緩やかな方向は毎ステップ \\(1-\\eta\\) 倍にしか縮まず、のろのろと進みます。最良の妥協は2つの倍率を釣り合わせる \\(\\eta=2/(1+\\kappa)\\) で、速さは \\(\\rho=(\\kappa-1)/(\\kappa+1)\\) です。条件数 \\(\\kappa\\) が大きくなると、これは \\(1\\) に近づきます。\\(1-\\eta\\kappa\\) が負のときは \\(y\\) 座標が毎回符号を変え、経路は谷を横切ってジグザグします。3D のグラフか等高線の上で始点をドラッグし、\\(\\kappa\\) と \\(\\eta\\) を変えてください。下の図は \\(f\\) を対数目盛で描き、反復点は傾き \\(2\\log_{10}\\rho\\) の直線に沿って下がります。破線のニュートンステップは勾配を曲率で割るので、この2次関数の最小点に一度で到達します。"
         ],
         "formula": "f(x,y)=\\tfrac12(x^2+\\kappa y^2),\\quad x_{n+1}=(1-\\eta)x_n,\\quad y_{n+1}=(1-\\eta\\kappa)y_n,\\quad \\rho=\\max(|1-\\eta|,|1-\\eta\\kappa|)",
         "example": [
-          "For κ = 4, constant-step gradient descent converges when 0 < η < 0.5, and η = 2/(1 + κ) = 0.4 gives the fastest rate ρ = 0.6.",
-          "κ = 4 のとき、一定刻みの勾配降下法は 0 < η < 0.5 で収束し、η = 2/(1 + κ) = 0.4 で最速の ρ = 0.6 になります。"
+          "For \\(\\kappa=4\\), constant-step gradient descent converges when \\(0<\\eta<0.5\\). The step \\(\\eta=2/(1+\\kappa)=0.4\\) gives the factors \\(0.6\\) and \\(-0.6\\), so \\(\\rho=0.6\\) and \\(f\\) falls by \\(\\rho^2=0.36\\) per step: below \\(10^{-6}\\) of its start after \\(14\\) steps.",
+          "\\(\\kappa=4\\) では、一定刻みの勾配降下法は \\(0<\\eta<0.5\\) で収束します。刻み幅 \\(\\eta=2/(1+\\kappa)=0.4\\) では倍率が \\(0.6\\) と \\(-0.6\\) になるので \\(\\rho=0.6\\) で、\\(f\\) は毎ステップ \\(\\rho^2=0.36\\) 倍になります。\\(14\\) ステップで初めの \\(10^{-6}\\) 未満になります。"
         ],
         "caution": [
-          "Newton’s one-step result is special to an invertible quadratic Hessian. It is not a general guarantee.",
-          "1ステップで収束する性質は、可逆なヘッセ行列を持つ二次関数に特有です。一般には保証されません。"
+          "Newton's one-step result is special to a quadratic with an invertible Hessian. On other functions Newton's method needs several steps, and far from the minimum it needs a line search.",
+          "ニュートン法が1ステップで済むのは、ヘッセ行列が可逆な2次関数に特有のことです。他の関数では何ステップかかかり、最小点から遠いところでは直線探索が必要です。"
         ],
         "question": [
           "Why can increasing the step size make progress worse?",
-          "刻み幅を大きくすると悪化することがあるのはなぜですか？"
+          "刻み幅を大きくすると、かえって進みが悪くなることがあるのはなぜですか？"
         ],
         "answer": [
-          "An update multiplier can have magnitude above one, amplifying errors.",
-          "更新の倍率の絶対値が1を超え、誤差を増幅するためです。"
+          "The factor \\(1-\\eta\\kappa\\) on the steep coordinate grows in size with \\(\\eta\\); once it passes \\(-1\\) the errors are amplified instead of damped.",
+          "急な座標の倍率 \\(1-\\eta\\kappa\\) の絶対値は \\(\\eta\\) とともに大きくなり、\\(-1\\) を越えると誤差は減衰せずに増幅されるからです。"
         ],
         "params": [
           [
             "k",
-            "Condition number κ",
-            "条件数 κ",
+            "Condition number \\(\\kappa\\)",
+            "条件数 \\(\\kappa\\)",
             1,
             10,
             1,
@@ -1162,8 +1162,8 @@
           ],
           [
             "eta",
-            "Step size η",
-            "刻み幅 η",
+            "Step size \\(\\eta\\)",
+            "刻み幅 \\(\\eta\\)",
             0.02,
             0.8,
             0.02,
@@ -1177,34 +1177,34 @@
         "id": "constraint",
         "title": [
           "2. Moving the constraint",
-          "2. 動く制約"
+          "2. 制約を動かす"
         ],
         "body": [
-          "Drag the constraint line x + y = b across the circular contours of x² + y², and slide a trial point along it. In 3D the constraint is a vertical plane cutting the bowl of f, and the cut is a parabola whose lowest point is the optimum. There the smallest reachable contour circle just touches the line; any other point of the line lies on a larger circle, as the lower panel shows. Switch to the inequality x + y ≥ b to see the constraint become inactive when the origin is feasible.",
-          "制約の直線 x + y = b を x² + y² の同心円の上でドラッグし、直線上の試験点を動かします。3D では制約は f の鉢を切る垂直な平面で、切り口は放物線になり、その最低点が最適点です。そこでは到達できる最小の等高線の円が直線にちょうど接し、直線上の他の点はより大きな円の上にあることが下の図から分かります。不等式 x + y ≥ b に切り替えると、原点が実行可能なとき制約が効かなくなる様子が見られます。"
+          "Minimize \\(f=x^2+y^2\\), the squared distance from the origin, subject to the constraint \\(x+y=b\\). On the left, the constraint is a line crossing the circular contours of \\(f\\). Slide a trial point along it and the contour through it shrinks until it just touches the line; that is the optimum. A tangent contour has its normal, \\(\\nabla f\\), perpendicular to the line, so \\(\\nabla f\\) is parallel to the constraint's own normal \\(\\nabla(x+y)=(1,1)\\). This is the Lagrange condition \\(\\nabla f=\\lambda\\nabla g\\), and it is why the method of multipliers works: a constrained optimum is a point where no move along the constraint can lower \\(f\\) to first order. Here \\((2x,2y)=\\lambda(1,1)\\) forces \\(x=y\\), and the constraint gives \\(x_*=y_*=b/2\\), \\(f_*=b^2/2\\) and \\(\\lambda_*=b\\). In 3D, the constraint is a vertical plane slicing the bowl of \\(f\\); the slice is a parabola whose lowest point is the optimum, and the gold ring is the tangent contour lifted to the height \\(f_*\\). Switch to the inequality \\(x+y\\ge b\\). Then the constraint only matters when it excludes the unconstrained minimum at the origin: for \\(b\\le0\\) the origin is feasible, the constraint is inactive and its multiplier is \\(0\\), which is complementary slackness, one of the KKT conditions of experiment 4.",
+          "原点からの距離の2乗 \\(f=x^2+y^2\\) を、制約 \\(x+y=b\\) のもとで最小にします。左の図では、制約は \\(f\\) の円の等高線を横切る直線です。試験点を直線に沿って動かすと、それを通る等高線は直線にちょうど接するまで縮みます。そこが最適点です。接する等高線では法線 \\(\\nabla f\\) が直線に垂直なので、\\(\\nabla f\\) は制約自身の法線 \\(\\nabla(x+y)=(1,1)\\) と平行です。これがラグランジュの条件 \\(\\nabla f=\\lambda\\nabla g\\) で、乗数法がうまくいく理由です。制約つきの最適点とは、制約に沿ったどの動きでも1次の範囲で \\(f\\) を下げられない点なのです。ここでは \\((2x,2y)=\\lambda(1,1)\\) から \\(x=y\\) となり、制約から \\(x_*=y_*=b/2\\)、\\(f_*=b^2/2\\)、\\(\\lambda_*=b\\) が得られます。3D では制約は \\(f\\) の鉢を切る鉛直な平面で、切り口は放物線、その最低点が最適点です。金色の輪は接する等高線を高さ \\(f_*\\) まで持ち上げたものです。不等式 \\(x+y\\ge b\\) に切り替えてください。すると制約が意味をもつのは、原点にある制約なしの最小点を除外するときだけです。\\(b\\le0\\) では原点が実行可能で、制約は効いておらず乗数は \\(0\\) です。これは相補性条件で、実験4の KKT 条件の1つです。"
         ],
         "formula": "\\min_{x+y=b}(x^2+y^2),\\qquad x_*=y_*=b/2,\\quad f_*=b^2/2,\\qquad \\nabla f(x_*)=\\lambda_*\\nabla(x+y)",
         "example": [
-          "For b=2, the best point is (1,1), with objective value 2.",
-          "b=2 の最適点は (1,1)、目的関数値は2です。"
+          "For \\(b=2\\) the best point is \\((1,1)\\), with \\(f_*=2\\) and \\(\\lambda_*=2\\): indeed \\(\\nabla f(1,1)=(2,2)=2\\cdot(1,1)\\). Any other point of the line, such as \\((2,0)\\), lies on a larger circle, \\(f=4\\).",
+          "\\(b=2\\) では最良の点は \\((1,1)\\) で、\\(f_*=2\\)、\\(\\lambda_*=2\\) です。実際 \\(\\nabla f(1,1)=(2,2)=2\\cdot(1,1)\\) です。直線上の他の点、たとえば \\((2,0)\\) はより大きな円 \\(f=4\\) の上にあります。"
         ],
         "caution": [
-          "This is an equality constraint. Replacing it with an inequality changes the feasible region and sometimes the optimum.",
-          "これは等式制約です。不等式に変えると実行可能領域や最適点が変わることがあります。"
+          "The Lagrange condition is necessary, not sufficient: it also holds at constrained maxima and saddles. Here \\(f\\) is convex and the constraint linear, so the point it finds is the global minimum.",
+          "ラグランジュの条件は必要条件であって十分条件ではありません。制約つきの最大点や鞍点でも成り立ちます。ここでは \\(f\\) が凸で制約が線形なので、見つかる点が大域的な最小点です。"
         ],
         "question": [
           "Why must x and y be equal at the optimum?",
-          "最適点で x と y が等しくなるのはなぜですか？"
+          "最適点で x と y が等しくなければならないのはなぜですか？"
         ],
         "answer": [
-          "Because x²+y²=b²/2+(x-y)²/2, minimized at x=y.",
-          "x²+y²=b²/2+(x-y)²/2 なので、x=y で最小になります。"
+          "On the line, \\(x^2+y^2=b^2/2+(x-y)^2/2\\), which is smallest when \\(x=y\\); equivalently, \\(\\nabla f=(2x,2y)\\) must be parallel to \\((1,1)\\).",
+          "直線上では \\(x^2+y^2=b^2/2+(x-y)^2/2\\) で、これは \\(x=y\\) のとき最小だからです。同じことですが、\\(\\nabla f=(2x,2y)\\) が \\((1,1)\\) と平行でなければなりません。"
         ],
         "params": [
           [
             "b",
-            "Constraint value b",
-            "制約値 b",
+            "Constraint value \\(b\\)",
+            "制約値 \\(b\\)",
             -3,
             3,
             0.1,
@@ -1220,12 +1220,12 @@
             0,
             [
               [
-                "x + y = b",
-                "x + y = b"
+                "\\(x+y=b\\)",
+                "\\(x+y=b\\)"
               ],
               [
-                "x + y ≥ b",
-                "x + y ≥ b"
+                "\\(x+y\\ge b\\)",
+                "\\(x+y\\ge b\\)"
               ]
             ]
           ]
@@ -1240,31 +1240,31 @@
           "3. 乗数と感度"
         ],
         "body": [
-          "On the left, the optimal value \\(f_*(b)=b^2/2\\) with its tangent: the slope is the multiplier \\(\\lambda_*\\). On the right, the dual function \\(g(\\lambda)\\), obtained by minimizing the Lagrangian for each fixed \\(\\lambda\\). It never rises above \\(f_*\\) (weak duality), and its maximum at \\(\\lambda=b\\) touches \\(f_*\\) exactly. Drag b on the left and λ on the right.",
-          "左図は最適値 \\(f_*(b)=b^2/2\\) とその接線で、傾きが乗数 \\(\\lambda_*\\) です。右図は、各 \\(\\lambda\\) についてラグランジアンを最小化して得る双対関数 \\(g(\\lambda)\\) です。g は \\(f_*\\) を超えず（弱双対性）、\\(\\lambda=b\\) での最大値はちょうど \\(f_*\\) に一致します。左で b、右で λ をドラッグできます。"
+          "A multiplier is a price. For the problem of experiment 2, the optimal value \\(f_*(b)=b^2/2\\) depends on the constraint level \\(b\\), and its slope is exactly the multiplier: \\(df_*/db=b=\\lambda_*\\). Relaxing the constraint by a small \\(\\Delta b\\) changes the best cost by about \\(\\lambda_*\\Delta b\\), which is why economists call multipliers shadow prices. The dual problem turns this into a second optimization. Fix a trial price \\(\\lambda\\), and minimize the Lagrangian \\(\\mathcal L=x^2+y^2+\\lambda(b-x-y)\\) with no constraint at all. The minimizer is \\(x=y=\\lambda/2\\), and the minimum value is the dual function \\(g(\\lambda)=\\lambda b-\\lambda^2/2\\). For every \\(\\lambda\\), \\(g(\\lambda)\\le f_*\\): any feasible point makes the penalty term zero, so the unconstrained minimum cannot exceed the constrained one. This is weak duality. The slope of \\(g\\) is \\(b-\\lambda\\), the amount by which the Lagrangian's minimizer violates the constraint, so raising the price toward \\(b\\) pushes the minimizer onto the line. At \\(\\lambda=b\\) the violation vanishes and \\(g\\) reaches \\(f_*\\): the duality gap \\(f_*-g(\\lambda)=(b-\\lambda)^2/2\\) closes. For convex problems that satisfy a mild regularity condition this strong duality always holds, and it is the basis of linear programming duality. Drag \\(b\\) on the left and \\(\\lambda\\) on the right.",
+          "乗数は価格です。実験2の問題では、最適値 \\(f_*(b)=b^2/2\\) は制約の水準 \\(b\\) に依存し、その傾きはちょうど乗数です：\\(df_*/db=b=\\lambda_*\\)。制約を小さな \\(\\Delta b\\) だけ緩めると、最良の費用は約 \\(\\lambda_*\\Delta b\\) 変わります。経済学者が乗数を影の価格と呼ぶのはこのためです。双対問題はこれをもう1つの最適化に変えます。試しの価格 \\(\\lambda\\) を固定し、ラグランジアン \\(\\mathcal L=x^2+y^2+\\lambda(b-x-y)\\) を制約なしで最小にします。最小点は \\(x=y=\\lambda/2\\) で、最小値が双対関数 \\(g(\\lambda)=\\lambda b-\\lambda^2/2\\) です。どの \\(\\lambda\\) でも \\(g(\\lambda)\\le f_*\\) です。実行可能な点ではペナルティの項が \\(0\\) になるので、制約なしの最小値が制約つきの最小値を超えることはありません。これが弱双対性です。\\(g\\) の傾きは \\(b-\\lambda\\) で、ラグランジアンの最小点が制約を破る量です。価格を \\(b\\) に向けて上げると、最小点は直線の上へ押されます。\\(\\lambda=b\\) で違反が消え、\\(g\\) は \\(f_*\\) に達して、双対ギャップ \\(f_*-g(\\lambda)=(b-\\lambda)^2/2\\) が閉じます。穏やかな正則性条件を満たす凸問題では、この強双対性が常に成り立ち、線形計画法の双対性の基礎になっています。左で \\(b\\) を、右で \\(\\lambda\\) をドラッグしてください。"
         ],
-        "formula": "L=x^2+y^2+\\lambda(b-x-y),\\quad g(\\lambda)=\\lambda b-\\lambda^2/2,\\quad \\lambda_*=b=\\frac{df_*}{db}",
+        "formula": "\\mathcal L=x^2+y^2+\\lambda(b-x-y),\\quad g(\\lambda)=\\lambda b-\\lambda^2/2\\le f_*,\\quad \\lambda_*=b=\\frac{df_*}{db}",
         "example": [
-          "At b=2, increasing b by 0.01 raises the optimum by about 0.02.",
-          "b=2 で b を0.01増やすと、最適値は約0.02増えます。"
+          "At \\(b=2\\), the trial price \\(\\lambda=1\\) gives \\(g(1)=2-0.5=1.5\\), below \\(f_*=2\\) by the gap \\((2-1)^2/2=0.5\\). Raising \\(b\\) by \\(0.01\\) raises the optimum by about \\(\\lambda_*\\cdot0.01=0.02\\).",
+          "\\(b=2\\) では、試しの価格 \\(\\lambda=1\\) で \\(g(1)=2-0.5=1.5\\) となり、\\(f_*=2\\) をギャップ \\((2-1)^2/2=0.5\\) だけ下回ります。\\(b\\) を \\(0.01\\) 上げると、最適値は約 \\(\\lambda_*\\cdot0.01=0.02\\) 上がります。"
         ],
         "caution": [
-          "Multiplier signs depend on the chosen constraint convention. Sensitivity is a local approximation.",
-          "乗数の符号は制約の書き方に依存します。感度は局所的な近似です。"
+          "The sign of a multiplier depends on how the constraint is written, and the sensitivity \\(df_*/db=\\lambda_*\\) is a first-order statement, exact here only because \\(f_*\\) is a parabola.",
+          "乗数の符号は制約の書き方によります。感度 \\(df_*/db=\\lambda_*\\) は1次の主張で、ここで厳密に成り立つのは \\(f_*\\) が放物線だからです。"
         ],
         "question": [
-          "What is the duality gap at λ=b?",
-          "λ=b の双対ギャップはいくつですか？"
+          "What is the duality gap at \\(\\lambda=b\\)?",
+          "\\(\\lambda=b\\) での双対ギャップはいくらですか？"
         ],
         "answer": [
-          "Zero: the primal minimum and dual maximum both equal b²/2.",
-          "0です。主問題の最小値も双対問題の最大値も b²/2 です。"
+          "Zero: the primal minimum and the dual maximum both equal \\(b^2/2\\).",
+          "\\(0\\) です。主問題の最小値と双対問題の最大値はどちらも \\(b^2/2\\) です。"
         ],
         "params": [
           [
             "b",
-            "Constraint value b",
-            "制約値 b",
+            "Constraint value \\(b\\)",
+            "制約値 \\(b\\)",
             -3,
             3,
             0.1,
@@ -1272,12 +1272,217 @@
           ],
           [
             "lambda",
-            "Trial multiplier λ",
-            "試す乗数 λ",
+            "Trial multiplier \\(\\lambda\\)",
+            "試す乗数 \\(\\lambda\\)",
             -4,
             4,
             0.1,
             0
+          ]
+        ],
+        "source": "Boyd and Vandenberghe · Convex Optimization",
+        "url": "https://stanford.edu/~boyd/cvxbook/"
+      },
+      {
+        "id": "opt-kkt",
+        "title": [
+          "4. Convexity and the KKT conditions",
+          "4. 凸性と KKT 条件"
+        ],
+        "body": [
+          "Real constraints are usually inequalities: budgets, capacities, nonnegativity. Minimize \\(f=(x-a)^2+\\gamma(y-b)^2\\) over the polygon cut out by four constraints \\(g_i(x)=A_ix-c_i\\le0\\). At the optimum \\(x_*\\) some constraints are active, holding with equality, and the rest have slack. The Karush–Kuhn–Tucker conditions say that there are multipliers \\(\\mu_i\\) with four properties: stationarity, \\(-\\nabla f(x_*)=\\sum\\mu_i\\nabla g_i(x_*)\\); primal feasibility, \\(g_i\\le0\\); dual feasibility, \\(\\mu_i\\ge0\\); and complementary slackness, \\(\\mu_ig_i=0\\). Geometrically, the downhill direction \\(-\\nabla f\\) must point out of the polygon, into the cone spanned by the outward normals of the active walls, so no feasible move goes downhill. A multiplier is zero on every wall that is not touching, and positive only when its wall pushes back. Drag the center \\((a,b)\\): inside the polygon nothing is active and all \\(\\mu_i=0\\); outside, the optimum slides along an edge with one active constraint or sticks in a corner with two. For a convex problem, where \\(f\\) is convex and the feasible set is convex, the KKT conditions are also sufficient, so the single KKT point is the global minimum. Choose the saddle shape \\(\\gamma=-1\\) to break convexity: several points then satisfy the KKT conditions, and they are only candidates that must be compared.",
+          "現実の制約はたいてい不等式です。予算、容量、非負性などです。4つの制約 \\(g_i(x)=A_ix-c_i\\le0\\) が切り取る多角形の上で \\(f=(x-a)^2+\\gamma(y-b)^2\\) を最小にします。最適点 \\(x_*\\) ではいくつかの制約が効いていて等号で成り立ち、残りには余裕があります。カルーシュ・クーン・タッカー条件は、次の4つの性質をもつ乗数 \\(\\mu_i\\) が存在することを述べます。停留性 \\(-\\nabla f(x_*)=\\sum\\mu_i\\nabla g_i(x_*)\\)、主実行可能性 \\(g_i\\le0\\)、双対実行可能性 \\(\\mu_i\\ge0\\)、そして相補性 \\(\\mu_ig_i=0\\) です。幾何的には、下り方向 \\(-\\nabla f\\) は多角形の外、効いている壁の外向き法線が張る錐の中を向いていなければならず、そのためどの実行可能な動きも下りになりません。接していない壁の乗数は \\(0\\) で、壁が押し返すときだけ正になります。中心 \\((a,b)\\) をドラッグしてください。多角形の内側では何も効いておらず、すべて \\(\\mu_i=0\\) です。外側では、最適点は制約が1つ効いた辺に沿って滑るか、2つ効いた角にとどまります。\\(f\\) が凸で実行可能集合も凸な凸問題では KKT 条件は十分でもあるので、ただ1つの KKT 点が大域的な最小点です。凸性を壊すには鞍形 \\(\\gamma=-1\\) を選んでください。すると KKT 条件を満たす点が複数現れ、それらは比べるべき候補にすぎなくなります。"
+        ],
+        "formula": "-\\nabla f(x_*)=\\sum_i\\mu_i\\nabla g_i(x_*),\\qquad g_i(x_*)\\le0,\\qquad \\mu_i\\ge0,\\qquad \\mu_i\\,g_i(x_*)=0",
+        "example": [
+          "With the center at \\((3,2)\\) and \\(\\gamma=1\\), the optimum is the corner \\(x_*=(5/3,7/6)\\) where \\(x+2y\\le4\\) and \\(2x+y\\le4.5\\) are both active. There \\(-\\nabla f=(8/3,5/3)=\\tfrac29(1,2)+\\tfrac{11}9(2,1)\\), so \\(\\mu_3=2/9\\) and \\(\\mu_4=11/9\\), both positive, and \\(f(x_*)=89/36\\approx2.472\\).",
+          "中心が \\((3,2)\\)、\\(\\gamma=1\\) のとき、最適点は \\(x+2y\\le4\\) と \\(2x+y\\le4.5\\) がともに効く角 \\(x_*=(5/3,7/6)\\) です。そこで \\(-\\nabla f=(8/3,5/3)=\\tfrac29(1,2)+\\tfrac{11}9(2,1)\\) なので、\\(\\mu_3=2/9\\)、\\(\\mu_4=11/9\\) でどちらも正、\\(f(x_*)=89/36\\approx2.472\\) です。"
+        ],
+        "caution": [
+          "The KKT conditions are necessary only under a constraint qualification, such as linearly independent active gradients; for linear constraints like these one always holds. Without convexity they are not sufficient.",
+          "KKT 条件が必要条件になるのは、効いている制約の勾配が1次独立であるといった制約想定が成り立つときだけです。ここのような線形の制約では常に成り立ちます。凸性がなければ十分条件ではありません。"
+        ],
+        "question": [
+          "What does complementary slackness say about a constraint with slack?",
+          "余裕のある制約について、相補性は何を述べていますか？"
+        ],
+        "answer": [
+          "Its multiplier is zero: \\(\\mu_ig_i=0\\) with \\(g_i<0\\) forces \\(\\mu_i=0\\), so a wall that is not touched exerts no force and has no shadow price.",
+          "その乗数は \\(0\\) です。\\(g_i<0\\) で \\(\\mu_ig_i=0\\) なら \\(\\mu_i=0\\) となり、触れていない壁は力を及ぼさず、影の価格もないからです。"
+        ],
+        "params": [
+          [
+            "ax",
+            "Center \\(a\\)",
+            "中心 \\(a\\)",
+            -0.75,
+            3.35,
+            0.05,
+            3
+          ],
+          [
+            "ay",
+            "Center \\(b\\)",
+            "中心 \\(b\\)",
+            -0.75,
+            2.75,
+            0.05,
+            2
+          ],
+          [
+            "shape",
+            "Shape of f",
+            "f の形",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Round, \\(\\gamma=1\\)",
+                "円形、\\(\\gamma=1\\)"
+              ],
+              [
+                "Stretched, \\(\\gamma=3\\)",
+                "細長い、\\(\\gamma=3\\)"
+              ],
+              [
+                "Saddle, \\(\\gamma=-1\\)",
+                "鞍形、\\(\\gamma=-1\\)"
+              ]
+            ]
+          ]
+        ],
+        "source": "Boyd and Vandenberghe · Convex Optimization",
+        "url": "https://stanford.edu/~boyd/cvxbook/"
+      },
+      {
+        "id": "opt-newton",
+        "title": [
+          "5. Newton’s method and quadratic convergence",
+          "5. ニュートン法と2次収束"
+        ],
+        "body": [
+          "Newton's method replaces \\(f\\) near the current point \\(x_k\\) by its second-order Taylor model \\(m(x_k+d)=f+\\nabla f\\cdot d+\\tfrac12d^{\\top}Hd\\) and jumps to the model's minimum, the Newton step \\(d=-H^{-1}\\nabla f\\). The 3D view shows the model as an orange paraboloid touching the graph at \\(x_k\\); its lowest point is where the next iterate lands. The test function is \\(f=e^{x+3y-0.1}+e^{x-3y-0.1}+e^{-x-0.1}\\), a standard example from Boyd and Vandenberghe: convex, smooth and not quadratic, with minimum \\(p^*=2\\sqrt2e^{-0.1}\\) at \\((-\\tfrac12\\ln2,0)\\). Because the model is exact to second order, the error after a step is quadratic in the error before it, \\(\\|x_{k+1}-x^*\\|\\le\\tfrac{L}{2m}\\|x_k-x^*\\|^2\\), where \\(m\\) bounds the curvature from below and \\(L\\) is the Lipschitz constant of the Hessian. Once the error is small, the number of correct digits doubles each step, which the log plot shows as a curve bending ever more steeply down. Gradient descent, by contrast, gains a fixed number of digits per step at best. Far from the minimum the quadratic model can be a poor guide, so damped Newton backtracks along the Newton direction until \\(f\\) drops enough; on this function it always accepts the full step. Freezing the Hessian at the start saves work but loses the second-order fit, and the convergence falls back to linear. The Newton decrement \\(\\lambda^2=\\nabla f^{\\top}H^{-1}\\nabla f\\) measures progress: \\(\\lambda^2/2\\) is the model's predicted drop and estimates \\(f-p^*\\). Step \\(k\\) through the iterates and compare the three methods.",
+          "ニュートン法は、現在の点 \\(x_k\\) の近くで \\(f\\) を2次のテイラーモデル \\(m(x_k+d)=f+\\nabla f\\cdot d+\\tfrac12d^{\\top}Hd\\) に置き換え、そのモデルの最小点、つまりニュートンステップ \\(d=-H^{-1}\\nabla f\\) に跳びます。3D 図では、モデルは \\(x_k\\) でグラフに接する橙の放物面で、その最低点に次の反復点が着地します。試験関数は Boyd と Vandenberghe の標準的な例 \\(f=e^{x+3y-0.1}+e^{x-3y-0.1}+e^{-x-0.1}\\) です。凸で滑らかですが2次関数ではなく、\\((-\\tfrac12\\ln2,0)\\) で最小値 \\(p^*=2\\sqrt2e^{-0.1}\\) をとります。モデルは2次まで正確なので、1ステップ後の誤差は前の誤差の2乗で抑えられます：\\(\\|x_{k+1}-x^*\\|\\le\\tfrac{L}{2m}\\|x_k-x^*\\|^2\\)。ここで \\(m\\) は曲率の下界、\\(L\\) はヘッセ行列のリプシッツ定数です。誤差が小さくなると正しい桁数は毎回倍になり、対数グラフではどんどん急に下へ曲がる曲線として現れます。対照的に、勾配降下法は良くても1ステップあたり決まった桁数しか得られません。最小点から遠いところでは2次モデルはあまり当てにならないので、減衰ニュートン法はニュートン方向に沿って \\(f\\) が十分下がるまで後退します。この関数では常に全ステップが受け入れられます。ヘッセ行列を始点で固定すると計算は減りますが、2次の当てはまりが失われ、収束は1次に戻ります。ニュートン減少量 \\(\\lambda^2=\\nabla f^{\\top}H^{-1}\\nabla f\\) が進み具合を測ります。\\(\\lambda^2/2\\) はモデルが予測する減少量で、\\(f-p^*\\) の見積もりになります。反復 \\(k\\) を進めて、3つの方法を比べてください。"
+        ],
+        "formula": "x_{k+1}=x_k-t_k\\,H(x_k)^{-1}\\nabla f(x_k),\\qquad \\|x_{k+1}-x^*\\|\\le\\frac{L}{2m}\\|x_k-x^*\\|^2,\\qquad \\lambda^2=\\nabla f^{\\top}H^{-1}\\nabla f",
+        "example": [
+          "From \\((-1.4,0.4)\\), Newton's errors \\(f-p^*\\) are \\(1.9\\), \\(0.11\\), \\(3.2\\times10^{-3}\\), \\(2.7\\times10^{-6}\\) and \\(1.9\\times10^{-12}\\): the exponent roughly doubles each step. Gradient descent with backtracking needs \\(29\\) steps to reach \\(10^{-12}\\), and Newton with the Hessian frozen at the start needs \\(24\\).",
+          "\\((-1.4,0.4)\\) から始めると、ニュートン法の誤差 \\(f-p^*\\) は \\(1.9\\)、\\(0.11\\)、\\(3.2\\times10^{-3}\\)、\\(2.7\\times10^{-6}\\)、\\(1.9\\times10^{-12}\\) で、指数が毎回ほぼ倍になります。バックトラック付きの勾配降下法では \\(10^{-12}\\) に達するまで \\(29\\) ステップ、始点でヘッセ行列を固定したニュートン法では \\(24\\) ステップかかります。"
+        ],
+        "caution": [
+          "Quadratic convergence is local. Each step costs a Hessian solve, which is expensive in high dimensions, and where the Hessian is not positive definite the pure Newton step can head uphill or toward a saddle.",
+          "2次収束は局所的な性質です。各ステップでヘッセ行列の連立方程式を解く必要があり、高次元では高くつきます。ヘッセ行列が正定値でないところでは、純粋なニュートンステップは上り坂や鞍点の方へ向かうことがあります。"
+        ],
+        "question": [
+          "Why does the number of correct digits double?",
+          "正しい桁数が倍になるのはなぜですか？"
+        ],
+        "answer": [
+          "The quadratic model is exact up to third-order terms, so the next error is about a constant times the square of the current one: an error of \\(10^{-3}\\) becomes about \\(10^{-6}\\).",
+          "2次モデルは3次の項を除いて正確なので、次の誤差はおよそ定数と今の誤差の2乗の積になるからです。\\(10^{-3}\\) の誤差はおよそ \\(10^{-6}\\) になります。"
+        ],
+        "params": [
+          [
+            "method",
+            "Method",
+            "方法",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "Gradient descent",
+                "勾配降下法"
+              ],
+              [
+                "Newton",
+                "ニュートン法"
+              ],
+              [
+                "Frozen Hessian",
+                "固定したヘッセ行列"
+              ]
+            ]
+          ],
+          [
+            "step",
+            "Iterate \\(k\\) shown",
+            "表示する反復 \\(k\\)",
+            0,
+            8,
+            1,
+            0
+          ],
+          [
+            "sx",
+            "Start \\(x_0\\)",
+            "始点 \\(x_0\\)",
+            -1.5,
+            0.8,
+            0.05,
+            -1.4
+          ],
+          [
+            "sy",
+            "Start \\(y_0\\)",
+            "始点 \\(y_0\\)",
+            -0.45,
+            0.45,
+            0.05,
+            0.4
+          ]
+        ],
+        "source": "Boyd and Vandenberghe · Convex Optimization",
+        "url": "https://stanford.edu/~boyd/cvxbook/"
+      },
+      {
+        "id": "opt-momentum",
+        "title": [
+          "6. Momentum: the heavy-ball method",
+          "6. 慣性：重い球の方法"
+        ],
+        "body": [
+          "Gradient descent forgets everything but the current slope, so in a long narrow valley it keeps rebuilding its speed along the floor while bouncing between the walls. Polyak's heavy-ball method adds memory: \\(x_{k+1}=x_k-\\alpha\\nabla f(x_k)+\\beta(x_k-x_{k-1})\\), the update of a ball rolling with friction, where \\(\\beta\\) is the fraction of the last step kept as momentum. On the quadratic \\(f=\\tfrac12(x^2+\\kappa y^2)\\) each coordinate obeys a linear recurrence \\(e_{k+1}=(1+\\beta-\\alpha\\ell)e_k-\\beta e_{k-1}\\), with \\(\\ell=1\\) or \\(\\kappa\\), and its convergence rate is the larger root of \\(r^2-(1+\\beta-\\alpha\\ell)r+\\beta=0\\). Gradient descent at its best step \\(\\eta=2/(1+\\kappa)\\) has the rate \\((\\kappa-1)/(\\kappa+1)\\approx1-2/\\kappa\\). With \\(\\alpha=4/(1+\\sqrt\\kappa)^2\\) and \\(\\beta^*=\\big((\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)\\big)^2\\), every root of both modes has modulus \\(\\sqrt{\\beta^*}\\), and the heavy ball converges at the rate \\((\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)\\approx1-2/\\sqrt\\kappa\\). The number of steps for a given accuracy therefore falls from order \\(\\kappa\\) to order \\(\\sqrt\\kappa\\), a tenfold saving when \\(\\kappa=100\\). The paths show the price: the ball overshoots and spirals into the minimum instead of creeping. Too much momentum and the spiral stops shrinking. Nesterov's accelerated gradient achieves a speedup of the same order, \\(\\sqrt\\kappa\\), for every smooth strongly convex function, not just quadratics.",
+          "勾配降下法は今の傾き以外をすべて忘れるので、長く細い谷では壁の間を跳ね返りながら、谷底に沿った速さを毎回作り直すことになります。ポリャクの重い球の方法は記憶を加えます：\\(x_{k+1}=x_k-\\alpha\\nabla f(x_k)+\\beta(x_k-x_{k-1})\\)。これは摩擦を受けて転がる球の更新式で、\\(\\beta\\) は前のステップのうち慣性として残す割合です。2次関数 \\(f=\\tfrac12(x^2+\\kappa y^2)\\) では、各座標は \\(\\ell=1\\) または \\(\\kappa\\) について線形漸化式 \\(e_{k+1}=(1+\\beta-\\alpha\\ell)e_k-\\beta e_{k-1}\\) に従い、収束の速さは \\(r^2-(1+\\beta-\\alpha\\ell)r+\\beta=0\\) の大きい方の根で決まります。勾配降下法は最良の刻み幅 \\(\\eta=2/(1+\\kappa)\\) で速さ \\((\\kappa-1)/(\\kappa+1)\\approx1-2/\\kappa\\) です。\\(\\alpha=4/(1+\\sqrt\\kappa)^2\\)、\\(\\beta^*=\\big((\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)\\big)^2\\) とすると、両方のモードの根の絶対値がすべて \\(\\sqrt{\\beta^*}\\) になり、重い球は速さ \\((\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)\\approx1-2/\\sqrt\\kappa\\) で収束します。したがって所定の精度に必要なステップ数は \\(\\kappa\\) の程度から \\(\\sqrt\\kappa\\) の程度に減り、\\(\\kappa=100\\) では10分の1になります。経路にはその代償が見えます。球は行き過ぎ、這うのではなく渦を巻いて最小点に入ります。慣性が大きすぎると渦は縮まなくなります。ネステロフの加速勾配法は、2次関数に限らず、滑らかで強凸なすべての関数で同じ程度、\\(\\sqrt\\kappa\\) 倍の加速を実現します。"
+        ],
+        "formula": "x_{k+1}=x_k-\\alpha\\nabla f(x_k)+\\beta(x_k-x_{k-1}),\\qquad \\alpha=\\frac{4}{(1+\\sqrt\\kappa)^2},\\quad \\beta^*=\\Big(\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\Big)^2,\\quad \\rho=\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}",
+        "example": [
+          "For \\(\\kappa=100\\), gradient descent has \\(\\rho=99/101\\approx0.980\\) and the heavy ball \\(\\rho=9/11\\approx0.818\\). Since \\(f\\) shrinks like \\(\\rho^{2k}\\), lowering it by a factor \\(10^6\\) takes about \\(345\\) gradient steps but only about \\(35\\) heavy-ball steps.",
+          "\\(\\kappa=100\\) では、勾配降下法の速さは \\(\\rho=99/101\\approx0.980\\)、重い球は \\(\\rho=9/11\\approx0.818\\) です。\\(f\\) は \\(\\rho^{2k}\\) のように縮むので、\\(10^6\\) 分の1に下げるには勾配降下法で約 \\(345\\) ステップ、重い球ではわずか約 \\(35\\) ステップです。"
+        ],
+        "caution": [
+          "The heavy ball's tuned rate is proved for quadratics; on general convex functions it can fail to converge. The \\(y\\) axis of the path plot is stretched for visibility, so the contours are narrower than drawn.",
+          "重い球の調整された速さが証明されているのは2次関数の場合です。一般の凸関数では収束しないこともあります。経路の図の \\(y\\) 軸は見やすさのため引き伸ばしているので、等高線は描かれているより細長くなります。"
+        ],
+        "question": [
+          "Why does momentum help most when the condition number is large?",
+          "条件数が大きいときに慣性が最も役立つのはなぜですか？"
+        ],
+        "answer": [
+          "The rate improves from about \\(1-2/\\kappa\\) to about \\(1-2/\\sqrt\\kappa\\), so the number of steps drops by a factor of about \\(\\sqrt\\kappa\\), which is largest for ill-conditioned problems.",
+          "速さが約 \\(1-2/\\kappa\\) から約 \\(1-2/\\sqrt\\kappa\\) に改善するので、ステップ数は約 \\(\\sqrt\\kappa\\) 分の1になり、悪条件の問題ほどその効果が大きくなるからです。"
+        ],
+        "params": [
+          [
+            "kappa",
+            "Condition number \\(\\kappa\\)",
+            "条件数 \\(\\kappa\\)",
+            4,
+            100,
+            1,
+            30
+          ],
+          [
+            "beta",
+            "Momentum \\(\\beta\\)",
+            "慣性 \\(\\beta\\)",
+            0,
+            0.95,
+            0.01,
+            0.48
           ]
         ],
         "source": "Boyd and Vandenberghe · Convex Optimization",
@@ -4236,8 +4441,8 @@
       "変分法：経路と原理"
     ],
     "description": [
-      "Extremal paths, action, and geodesics.",
-      "極値経路・作用・測地線を可視化します。"
+      "The calculus of variations asks which function, rather than which number, makes a quantity as small or as large as possible, or at least stationary. The quantity is an integral that depends on a whole path or shape: the time a bead takes to slide down a wire, the length of a route on the globe, the area of a soap film, the action of a moving body. Euler and Lagrange showed that a stationary function must satisfy a differential equation, the Euler–Lagrange equation, found by bending the candidate slightly and requiring that the integral not change to first order. That one idea explains the brachistochrone, the fastest wire, which turns out to be a cycloid; geodesics, which are great circles on a sphere; and the principle of least action, which makes Newton's laws the Euler–Lagrange equations of mechanics. Constraints enter through Lagrange multipliers, as in Dido's problem of enclosing the most area with a fence of given length. Being stationary is not the same as being least. The second variation, through Legendre's condition and conjugate points, decides which stationary shapes are minima, and it is why a soap film between two rings snaps when they are pulled too far apart. The experiments bend a thrown ball's path to find its Euler–Lagrange equation, compare a parallel of latitude with a great circle, watch an oscillator's action turn from a minimum into a saddle, race beads down a cycloid, solve Dido's problem with its multiplier, and stretch a catenoid soap film until it snaps.",
+      "変分法は、どの数ではなくどの関数が量を最小や最大に、少なくとも停留にするかを問います。その量は経路や形全体に依存する積分です。針金に沿ってビーズが滑り降りる時間、地球上の経路の長さ、石けん膜の面積、運動する物体の作用などです。オイラーとラグランジュは、停留する関数がある微分方程式、オイラー・ラグランジュ方程式を満たさなければならないことを示しました。候補を少しだけ曲げ、積分が1次の範囲で変わらないことを要請して得られる方程式です。この1つの考えで、最速の針金である最速降下曲線がサイクロイドになること、球面上の測地線が大円であること、そしてニュートンの法則を力学のオイラー・ラグランジュ方程式とする最小作用の原理が説明できます。制約はラグランジュ乗数で扱います。長さの決まった柵で最大の面積を囲むディドの問題がその例です。停留することと最小であることは同じではありません。第2変分が、ルジャンドルの条件と共役点を通じて、どの停留形が最小かを決めます。2つのリングの間の石けん膜を引き離しすぎると切れるのも、そのためです。実験では、投げ上げたボールの経路を曲げてオイラー・ラグランジュ方程式を求め、緯線と大円を比べ、振動子の作用が最小から鞍点に変わる様子を見て、サイクロイドでビーズを競争させ、ディドの問題を乗数とともに解き、カテノイドの石けん膜を切れるまで引き伸ばします。"
     ],
     "group": "geometry",
     "prerequisite": [
@@ -4250,35 +4455,35 @@
       {
         "id": "euler-lagrange",
         "title": [
-          "1. Euler–Lagrange",
+          "1. The Euler–Lagrange equation",
           "1. オイラー・ラグランジュ方程式"
         ],
         "body": [
-          "A ball is thrown up at t = 0 and caught at the same height at t = 1, with Lagrangian L = ½q̇² − gq. Bend the trial path q* + εη away from the stationary path, keeping both ends fixed, and choose the shape of the variation η. The action S(ε) has zero slope at ε = 0 for every shape, and the lower strip shows why: the Euler–Lagrange residual q̈ + g vanishes only on the stationary path.",
-          "t = 0 で投げ上げ、t = 1 で同じ高さで受け止めるボールを考えます。ラグランジアンは L = ½q̇² − gq です。両端を固定したまま試行経路 q* + εη を停留経路から曲げ、変分 η の形を選びます。作用 S(ε) はどの形でも ε = 0 で傾きが 0 になります。下の帯はその理由を示します。オイラー・ラグランジュ方程式の残差 q̈ + g が 0 になるのは停留経路だけです。"
+          "The calculus of variations asks which function makes an integral stationary. Here the integral is the action \\(S[q]=\\int_0^1L(q,\\dot q)\\,dt\\) of a ball thrown up at \\(t=0\\) and caught at the same height at \\(t=1\\), with Lagrangian \\(L=\\tfrac12\\dot q^2-gq\\) and \\(g=8\\). To test a path \\(q^*\\), bend it into the one-parameter family \\(q^*+\\varepsilon\\eta\\), where the variation \\(\\eta\\) vanishes at both ends so the endpoints stay put. Then \\(S\\) becomes an ordinary function of \\(\\varepsilon\\), and \\(q^*\\) is stationary when \\(dS/d\\varepsilon=0\\) at \\(\\varepsilon=0\\) for every admissible \\(\\eta\\). Differentiating under the integral and integrating by parts moves the derivative off \\(\\dot\\eta\\), and the boundary term drops out because \\(\\eta(0)=\\eta(1)=0\\). What is left is the integral of the Euler–Lagrange expression against \\(\\eta\\). Since \\(\\eta\\) is arbitrary, the fundamental lemma of the calculus of variations forces that expression to vanish at every time: this is the Euler–Lagrange equation. For this Lagrangian it reads \\(\\ddot q=-g\\), Newton's law for uniform gravity. Drag the handle and change the shape of \\(\\eta\\): the curve \\(S(\\varepsilon)\\) is always flat at \\(\\varepsilon=0\\), and the residual strip shows why, since \\(\\ddot q+g\\) is zero only on the stationary path.",
+          "変分法は、どの関数が積分を停留させるかを問います。ここでの積分は、\\(t=0\\) で投げ上げ \\(t=1\\) で同じ高さで受け止めるボールの作用 \\(S[q]=\\int_0^1L(q,\\dot q)\\,dt\\) で、ラグランジアンは \\(L=\\tfrac12\\dot q^2-gq\\)、\\(g=8\\) です。経路 \\(q^*\\) を調べるには、それを1パラメータ族 \\(q^*+\\varepsilon\\eta\\) に曲げます。変分 \\(\\eta\\) は両端で \\(0\\) なので、端点は動きません。すると \\(S\\) は \\(\\varepsilon\\) の普通の関数になり、許されるすべての \\(\\eta\\) について \\(\\varepsilon=0\\) で \\(dS/d\\varepsilon=0\\) となるとき \\(q^*\\) は停留します。積分記号の下で微分して部分積分すると、微分が \\(\\dot\\eta\\) から外れ、\\(\\eta(0)=\\eta(1)=0\\) なので境界項は消えます。残るのは、オイラー・ラグランジュの式と \\(\\eta\\) の積の積分です。\\(\\eta\\) は任意なので、変分法の基本補題により、その式はあらゆる時刻で \\(0\\) でなければなりません。これがオイラー・ラグランジュ方程式です。このラグランジアンでは \\(\\ddot q=-g\\) となり、一様な重力のもとでのニュートンの法則です。ハンドルをドラッグし \\(\\eta\\) の形を変えてください。曲線 \\(S(\\varepsilon)\\) はいつも \\(\\varepsilon=0\\) で平らです。その理由は残差の帯が示しています。\\(\\ddot q+g\\) は停留経路の上でだけ \\(0\\) になるからです。"
         ],
         "formula": "\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}=0,\\qquad \\frac{dS}{d\\varepsilon}\\Big|_{0}=-\\int_0^1\\Big(\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}\\Big)\\eta\\,dt",
         "example": [
-          "For L = ½q̇² − gq the equation is q̈ = −g, so with q(0) = q(1) = 0 the stationary path is q* = ½g t(1 − t), here 4t(1 − t) with g = 8.",
-          "L = ½q̇² − gq なら方程式は q̈ = −g で、q(0) = q(1) = 0 のもとで停留経路は q* = ½g t(1 − t)、g = 8 では 4t(1 − t) です。"
+          "With \\(g=8\\) and \\(q(0)=q(1)=0\\), integrating \\(\\ddot q=-8\\) twice gives \\(q^*=4t(1-t)\\). For \\(\\eta=\\sin\\pi t\\) the change of action is exactly \\(\\Delta S=\\tfrac12\\varepsilon^2\\int_0^1\\pi^2\\cos^2\\pi t\\,dt=\\pi^2\\varepsilon^2/4\\), because the term linear in \\(\\varepsilon\\) vanishes. At \\(\\varepsilon=0.3\\) the action rises by \\(0.222\\).",
+          "\\(g=8\\)、\\(q(0)=q(1)=0\\) のもとで \\(\\ddot q=-8\\) を2回積分すると \\(q^*=4t(1-t)\\) です。\\(\\eta=\\sin\\pi t\\) では、\\(\\varepsilon\\) の1次の項が消えるので、作用の変化はちょうど \\(\\Delta S=\\tfrac12\\varepsilon^2\\int_0^1\\pi^2\\cos^2\\pi t\\,dt=\\pi^2\\varepsilon^2/4\\) です。\\(\\varepsilon=0.3\\) では作用は \\(0.222\\) 増えます。"
         ],
         "caution": [
-          "Stationary does not always mean a global minimum.",
-          "停留は必ずしも大域的最小を意味しません。"
+          "A stationary path need not be a minimum. Here it is one, because \\(L\\) is convex in \\(\\dot q\\) and the time interval is short; the least-action experiment shows a stationary path that is only a saddle.",
+          "停留経路が最小とは限りません。ここで最小になるのは、\\(L\\) が \\(\\dot q\\) について凸で時間区間が短いからです。最小作用の実験では、鞍点にすぎない停留経路が現れます。"
         ],
         "question": [
-          "What is being varied?",
-          "何を変分するのですか？"
+          "Why must the variation vanish at both ends?",
+          "変分が両端で0でなければならないのはなぜですか？"
         ],
         "answer": [
-          "The whole path q(t), while endpoints are held fixed.",
-          "端点を固定したまま経路q(t)全体を変えます。"
+          "The boundary term \\(\\big[\\eta\\,\\partial L/\\partial\\dot q\\big]_0^1\\) from the integration by parts drops out only when \\(\\eta(0)=\\eta(1)=0\\); otherwise the endpoints would move and the problem would change.",
+          "部分積分で出る境界項 \\(\\big[\\eta\\,\\partial L/\\partial\\dot q\\big]_0^1\\) は \\(\\eta(0)=\\eta(1)=0\\) のときだけ消えるからです。そうでなければ端点が動き、問題そのものが変わってしまいます。"
         ],
         "params": [
           [
             "bend",
-            "Bend ε",
-            "曲がり ε",
+            "Bend \\(\\varepsilon\\)",
+            "曲がり \\(\\varepsilon\\)",
             -1,
             1,
             0.05,
@@ -4286,23 +4491,23 @@
           ],
           [
             "shape",
-            "Variation η",
-            "変分 η",
+            "Variation \\(\\eta\\)",
+            "変分 \\(\\eta\\)",
             0,
             2,
             1,
             0,
             [
               [
-                "sin πt",
-                "sin πt"
+                "\\(\\sin\\pi t\\)",
+                "\\(\\sin\\pi t\\)"
               ],
               [
-                "sin 2πt",
-                "sin 2πt"
+                "\\(\\sin2\\pi t\\)",
+                "\\(\\sin2\\pi t\\)"
               ],
               [
-                "lopsided",
+                "Lopsided",
                 "非対称"
               ]
             ]
@@ -4318,31 +4523,31 @@
           "2. 球面上の測地線"
         ],
         "body": [
-          "Two cities share a latitude. On a longitude–latitude map the parallel joining them is a straight line, but it is not the shortest route. Drag the handle to deform the path through a family that runs from the parallel through the great circle and beyond: the length is stationary, and least, at the great circle, which bulges toward the nearer pole on the map. On the globe the great circle is where a plane through the centre cuts the sphere; the parallel's plane misses the centre.",
-          "2つの都市が同じ緯度にあります。経度・緯度の地図では両者を結ぶ緯線は直線ですが、最短経路ではありません。ハンドルをドラッグして、緯線から大円を経てさらに先まで続く経路の族の中で経路を変形します。長さは大円で停留し最小になります。大円は地図上では近い方の極へ膨らみます。地球儀上では、大円は中心を通る平面が球面を切る線です。緯線の平面は中心を通りません。"
+          "Two cities share a latitude \\(\\varphi_0\\) and lie a longitude gap \\(\\Delta\\lambda\\) apart. On a longitude–latitude map the parallel joining them is a straight line, but the map is not to scale. The metric of the unit sphere is \\(ds^2=d\\varphi^2+\\cos^2\\!\\varphi\\,d\\lambda^2\\), so a degree of longitude is worth only \\(\\cos\\varphi\\) of a degree of latitude. A shortest path minimizes \\(\\int ds\\), and the Euler–Lagrange equation of this length functional defines the geodesics. On the sphere they are great circles, the curves cut out by planes through the center, and in map coordinates the great circle through the two cities obeys \\(\\tan\\varphi=A\\cos\\lambda\\), with \\(\\lambda\\) measured from the midpoint. The handle deforms the path through a one-parameter family that runs from the parallel (pull \\(0\\)) through the great circle (pull \\(1\\)) and beyond. The length curve below is stationary, and least, at the great circle. On the map it bulges toward the nearer pole, because it trades a little extra north–south distance for cheaper east–west travel at higher latitude. On the globe the plane of the great circle passes through the center, while the plane of the parallel misses it. This is why the great-circle route from Tokyo to Los Angeles arcs north toward the Aleutian Islands.",
+          "2つの都市が同じ緯度 \\(\\varphi_0\\) にあり、経度差 \\(\\Delta\\lambda\\) だけ離れています。経度・緯度の地図では2都市を結ぶ緯線は直線ですが、この地図は正しい縮尺ではありません。単位球面の計量は \\(ds^2=d\\varphi^2+\\cos^2\\!\\varphi\\,d\\lambda^2\\) なので、経度1度は緯度1度の \\(\\cos\\varphi\\) 倍の長さしかありません。最短経路は \\(\\int ds\\) を最小にし、この長さ汎関数のオイラー・ラグランジュ方程式が測地線を定めます。球面上の測地線は大円、つまり中心を通る平面で切り取られる曲線です。地図の座標では、2都市を通る大円は中点から測った経度 \\(\\lambda\\) について \\(\\tan\\varphi=A\\cos\\lambda\\) を満たします。ハンドルは、緯線（引き寄せ \\(0\\)）から大円（引き寄せ \\(1\\)）を通ってその先まで続く1パラメータ族に沿って経路を変形します。下の長さの曲線は大円で停留し、最小になります。地図の上で大円が近い方の極へ膨らむのは、南北方向に少し余分に進む代わりに、高緯度で東西方向の移動を安く済ませるからです。地球儀では大円の平面は中心を通りますが、緯線の平面は中心を通りません。東京からロサンゼルスへの大円航路がアリューシャン列島の方へ北に弧を描くのはこのためです。"
         ],
-        "formula": "\\delta\\int ds=0,\\qquad ds^2=d\\varphi^2+\\cos^2\\!\\varphi\\,d\\lambda^2",
+        "formula": "\\delta\\int ds=0,\\qquad ds^2=d\\varphi^2+\\cos^2\\!\\varphi\\,d\\lambda^2,\\qquad \\tan\\varphi=A\\cos\\lambda",
         "example": [
-          "At latitude 40° with a longitude gap of 100°, the parallel has length 1.337 on the unit sphere, about 8,520 km on Earth, while the great circle has length 1.254, about 7,990 km.",
-          "緯度 40°、経度差 100° では、緯線の長さは単位球面上で 1.337（地球上で約 8,520 km）、大円は 1.254（約 7,990 km）です。"
+          "At \\(\\varphi_0=40^\\circ\\) and \\(\\Delta\\lambda=100^\\circ\\), the parallel has length \\(\\Delta\\lambda\\cos\\varphi_0=1.745\\times0.766=1.337\\) on the unit sphere, about 8,520 km on Earth. The great circle has length \\(2\\arcsin\\big(\\cos\\varphi_0\\sin\\tfrac{\\Delta\\lambda}2\\big)\\) \\(=2\\arcsin(0.587)=1.254\\), about 7,990 km, a saving of about 530 km.",
+          "\\(\\varphi_0=40^\\circ\\)、\\(\\Delta\\lambda=100^\\circ\\) では、緯線の長さは単位球面上で \\(\\Delta\\lambda\\cos\\varphi_0=1.745\\times0.766=1.337\\)、地球上で約 8,520 km です。大円の長さは \\(2\\arcsin\\big(\\cos\\varphi_0\\sin\\tfrac{\\Delta\\lambda}2\\big)\\) \\(=2\\arcsin(0.587)=1.254\\)、約 7,990 km で、約 530 km 短くなります。"
         ],
         "caution": [
-          "A coordinate straight line need not be geometrically straight.",
-          "座標上の直線が幾何学的に直線とは限りません。"
+          "A straight line in coordinates need not be straight in the geometry: straightness belongs to the metric, not to the chart. Every great-circle arc is a geodesic, but an arc longer than half the circle is not the shortest path between its ends.",
+          "座標の上の直線が幾何的にまっすぐとは限りません。まっすぐさは地図ではなく計量の性質です。大円の弧はどれも測地線ですが、半周より長い弧は両端を結ぶ最短経路ではありません。"
         ],
         "question": [
           "Why does the shortest route look curved on the map?",
           "地図上で最短経路が曲がって見えるのはなぜですか？"
         ],
         "answer": [
-          "The map stretches east–west distances by 1/cos φ, so a path saves length by moving toward the pole, where degrees of longitude are shorter.",
-          "地図は東西方向の距離を 1/cos φ 倍に引き伸ばしているので、経度1度が短くなる極の方へ寄ると経路が短くなるからです。"
+          "The map stretches east–west distances by \\(1/\\cos\\varphi\\), so a path saves length by moving toward the pole, where degrees of longitude are shorter.",
+          "地図は東西方向の距離を \\(1/\\cos\\varphi\\) 倍に引き伸ばしているので、経度1度が短くなる極の方へ寄ると経路が短くなるからです。"
         ],
         "params": [
           [
             "latitude",
-            "Latitude of both cities (°)",
-            "両都市の緯度（°）",
+            "Latitude \\(\\varphi_0\\) of both cities (°)",
+            "両都市の緯度 \\(\\varphi_0\\)（°）",
             -80,
             80,
             5,
@@ -4350,8 +4555,8 @@
           ],
           [
             "arc",
-            "Longitude gap Δλ (°)",
-            "経度差 Δλ（°）",
+            "Longitude gap \\(\\Delta\\lambda\\) (°)",
+            "経度差 \\(\\Delta\\lambda\\)（°）",
             20,
             170,
             5,
@@ -4373,35 +4578,35 @@
       {
         "id": "least-action",
         "title": [
-          "3. Least action",
-          "3. 最小作用の原理"
+          "3. Least action, and when it is not least",
+          "3. 最小作用の原理と、最小でない場合"
         ],
         "body": [
-          "A harmonic oscillator, L = ½q̇² − ½q², travels from q(0) = 0 to q(T) = 1. Add a variation ε·sin(kπt/T) to the classical path and compare the change of action for three different k. For T < π every variation raises the action. Once T passes π, the first conjugate point, the slowest variation lowers it: the classical path is still stationary, but it is a saddle, not a minimum.",
-          "調和振動子 L = ½q̇² − ½q² が q(0) = 0 から q(T) = 1 まで運動します。古典経路に変分 ε·sin(kπt/T) を加え、3つの k について作用の変化を比べます。T < π ではどの変分も作用を上げます。T が最初の共役点 π を越えると最も遅い変分が作用を下げます。古典経路は停留したままですが、最小ではなく鞍点になります。"
+          "Hamilton's principle says that a mechanical motion makes the action \\(S=\\int L\\,dt\\) stationary, and the name least action suggests a minimum. The harmonic oscillator \\(L=\\tfrac12\\dot q^2-\\tfrac12q^2\\), traveling from \\(q(0)=0\\) to \\(q(T)=1\\), shows when that is true. Its Euler–Lagrange equation \\(\\ddot q=-q\\) gives the classical path \\(q^*=\\sin t/\\sin T\\), whose action is \\(\\tfrac12\\cot T\\). Because \\(L\\) is quadratic, the change of action along a variation \\(\\varepsilon\\eta\\) is exactly the second variation \\(\\tfrac12\\varepsilon^2\\int_0^T(\\dot\\eta^2-\\eta^2)\\,dt\\), with no higher terms. For the sine modes \\(\\eta_k=\\sin(k\\pi t/T)\\) this equals \\(\\varepsilon^2\\tfrac T4\\big((k\\pi/T)^2-1\\big)\\): the kinetic part penalizes fast wiggles, while the potential part rewards slow, large ones. While \\(T<\\pi\\) every mode raises the action, so the classical path is a true minimum. At \\(T=\\pi\\) the slowest mode costs nothing to second order: \\(t=\\pi\\) is a conjugate point, where the classical paths leaving \\(q(0)=0\\) with different speeds all meet again. Past it the \\(k=1\\) coefficient turns negative and the classical path becomes a saddle, stationary but not least. Choose \\(T\\) and the mode, and drag the amplitude to move along the three parabolas \\(\\Delta S(\\varepsilon)\\).",
+          "ハミルトンの原理は、力学的な運動が作用 \\(S=\\int L\\,dt\\) を停留させると述べます。最小作用という名前は最小を思わせます。\\(q(0)=0\\) から \\(q(T)=1\\) まで進む調和振動子 \\(L=\\tfrac12\\dot q^2-\\tfrac12q^2\\) で、それが正しい場合を調べます。オイラー・ラグランジュ方程式 \\(\\ddot q=-q\\) から古典経路 \\(q^*=\\sin t/\\sin T\\) が得られ、その作用は \\(\\tfrac12\\cot T\\) です。\\(L\\) は2次式なので、変分 \\(\\varepsilon\\eta\\) に沿った作用の変化はちょうど第2変分 \\(\\tfrac12\\varepsilon^2\\int_0^T(\\dot\\eta^2-\\eta^2)\\,dt\\) に等しく、高次の項はありません。正弦モード \\(\\eta_k=\\sin(k\\pi t/T)\\) ではこれは \\(\\varepsilon^2\\tfrac T4\\big((k\\pi/T)^2-1\\big)\\) です。運動エネルギーの部分は速い揺れを罰し、ポテンシャルの部分はゆっくりした大きな揺れを得にします。\\(T<\\pi\\) の間はどのモードも作用を上げるので、古典経路は本当に最小です。\\(T=\\pi\\) では最も遅いモードが2次の範囲で何の負担にもなりません。\\(t=\\pi\\) は共役点で、\\(q(0)=0\\) から異なる速さで出発した古典経路がすべて再び出会う点です。それを越えると \\(k=1\\) の係数が負になり、古典経路は鞍点、つまり停留するが最小でない経路になります。\\(T\\) とモードを選び、振幅をドラッグして3本の放物線 \\(\\Delta S(\\varepsilon)\\) の上を動いてください。"
         ],
         "formula": "S[q]=\\int_0^T\\tfrac12(\\dot q^2-q^2)\\,dt,\\qquad S[q^*+\\varepsilon\\eta_k]-S[q^*]=\\varepsilon^2\\,\\frac T4\\Big(\\frac{k^2\\pi^2}{T^2}-1\\Big)",
         "example": [
-          "For T = 3π/2 and k = 1 the coefficient is (3π/8)(4/9 − 1) ≈ −0.65, so the action decreases along that variation even though δS = 0.",
-          "T = 3π/2、k = 1 では係数が (3π/8)(4/9 − 1) ≈ −0.65 なので、δS = 0 であってもこの変分に沿って作用は減少します。"
+          "For \\(T=3\\pi/2\\) and \\(k=1\\) the coefficient is \\(\\tfrac{3\\pi}8\\big(\\tfrac49-1\\big)\\approx-0.654\\), so the amplitude \\(\\varepsilon=0.35\\) lowers the action by \\(0.080\\), even though \\(\\delta S=0\\). For \\(k=2\\) the coefficient is \\(\\tfrac{3\\pi}8\\big(\\tfrac{16}9-1\\big)\\approx0.916\\), so that variation raises it.",
+          "\\(T=3\\pi/2\\)、\\(k=1\\) では係数は \\(\\tfrac{3\\pi}8\\big(\\tfrac49-1\\big)\\approx-0.654\\) なので、\\(\\delta S=0\\) であっても振幅 \\(\\varepsilon=0.35\\) で作用は \\(0.080\\) 下がります。\\(k=2\\) では係数が \\(\\tfrac{3\\pi}8\\big(\\tfrac{16}9-1\\big)\\approx0.916\\) なので、その変分は作用を上げます。"
         ],
         "caution": [
-          "The phrase least action is shorthand; the action is stationary, not always least.",
-          "「最小作用」は略称で、作用は必ずしも最小ではなく停留します。"
+          "Least action is shorthand. Hamilton's principle only asks for \\(\\delta S=0\\), and past the first conjugate point the action of the true motion is a saddle value, not a minimum.",
+          "最小作用は略称です。ハミルトンの原理が求めるのは \\(\\delta S=0\\) だけで、最初の共役点を越えると実際の運動の作用は最小値ではなく鞍点の値になります。"
         ],
         "question": [
-          "What stays fixed in the variation?",
-          "変分で固定するものは？"
+          "What happens to the slowest variation at \\(T=\\pi\\)?",
+          "\\(T=\\pi\\) で最も遅い変分はどうなりますか？"
         ],
         "answer": [
-          "The endpoints and the time interval.",
-          "端点と時間区間です。"
+          "Its coefficient \\(\\tfrac T4\\big((\\pi/T)^2-1\\big)\\) vanishes, so to second order it costs no action: the classical paths through \\(q(0)=0\\) refocus at \\(t=\\pi\\), a conjugate point.",
+          "係数 \\(\\tfrac T4\\big((\\pi/T)^2-1\\big)\\) が \\(0\\) になるので、2次の範囲で作用を変えません。\\(q(0)=0\\) を通る古典経路が \\(t=\\pi\\) で再び集まります。これが共役点です。"
         ],
         "params": [
           [
             "amplitude",
-            "Variation amplitude ε",
-            "変分の振幅 ε",
+            "Variation amplitude \\(\\varepsilon\\)",
+            "変分の振幅 \\(\\varepsilon\\)",
             -1,
             1,
             0.05,
@@ -4409,35 +4614,35 @@
           ],
           [
             "span",
-            "Time span T",
-            "時間幅 T",
+            "Time span \\(T\\)",
+            "時間幅 \\(T\\)",
             0,
             3,
             1,
             1,
             [
               [
-                "π/2",
-                "π/2"
+                "\\(\\pi/2\\)",
+                "\\(\\pi/2\\)"
               ],
               [
-                "3π/4",
-                "3π/4"
+                "\\(3\\pi/4\\)",
+                "\\(3\\pi/4\\)"
               ],
               [
-                "5π/4",
-                "5π/4"
+                "\\(5\\pi/4\\)",
+                "\\(5\\pi/4\\)"
               ],
               [
-                "3π/2",
-                "3π/2"
+                "\\(3\\pi/2\\)",
+                "\\(3\\pi/2\\)"
               ]
             ]
           ],
           [
             "mode",
-            "Variation k",
-            "変分 k",
+            "Variation \\(k\\)",
+            "変分 \\(k\\)",
             1,
             3,
             1,
@@ -4454,6 +4659,189 @@
               [
                 "3",
                 "3"
+              ]
+            ]
+          ]
+        ],
+        "source": "University of Cambridge · Calculus of Variations",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/variational.html"
+      },
+      {
+        "id": "cv-brachistochrone",
+        "title": [
+          "4. The brachistochrone and the cycloid",
+          "4. 最速降下曲線とサイクロイド"
+        ],
+        "body": [
+          "In 1696 Johann Bernoulli challenged the mathematicians of Europe: which wire from \\(A\\) to a lower point \\(B\\) carries a bead there fastest under gravity, starting from rest and without friction? Measure \\(y\\) downward from \\(A\\). Energy conservation fixes the speed at depth \\(y\\) as \\(v=\\sqrt{2gy}\\), whatever the wire, so the descent time is the functional \\(T[y]=\\int ds/v\\). Its integrand does not depend on \\(x\\), so the Euler–Lagrange equation has a first integral, the Beltrami identity \\(F-y'F_{y'}=\\text{const}\\), which here becomes \\(y\\,(1+y'^2)=2r\\). The solution is the cycloid traced by a point on a circle of radius \\(r\\) rolling along the underside of the horizontal line through \\(A\\): \\(x=r(\\theta-\\sin\\theta)\\), \\(y=r(1-\\cos\\theta)\\). The end point fixes the rolling angle \\(\\theta_B\\) through \\((\\theta_B-\\sin\\theta_B)/(1-\\cos\\theta_B)=X/Y\\), then \\(r\\), and the time is \\(T=\\theta_B\\sqrt{r/g}\\). The straight line is the shortest wire but not the fastest. The cycloid drops steeply at first, so its bead gains speed early and spends the rest of the trip moving fast. Drag \\(B\\) far to the right and the fastest wire even dips below \\(B\\) and climbs back up to it. Bend the dashed trial wire by its control point: no shape beats the cycloid. The race replays the three descents with the same energy law for every bead.",
+          "1696年、ヨハン・ベルヌーイはヨーロッパの数学者に問題を出しました。静止から摩擦なしに重力で滑るビーズを、\\(A\\) からそれより低い点 \\(B\\) まで最も速く運ぶ針金はどれか、という問題です。\\(A\\) から下向きに \\(y\\) を測ります。エネルギー保存により、深さ \\(y\\) での速さは針金によらず \\(v=\\sqrt{2gy}\\) なので、降下時間は汎関数 \\(T[y]=\\int ds/v\\) です。被積分関数は \\(x\\) に依存しないので、オイラー・ラグランジュ方程式には第1積分、ベルトラミの恒等式 \\(F-y'F_{y'}=\\text{const}\\) があり、ここでは \\(y\\,(1+y'^2)=2r\\) になります。その解は、\\(A\\) を通る水平線の下側に沿って転がる半径 \\(r\\) の円の上の1点が描くサイクロイド \\(x=r(\\theta-\\sin\\theta)\\)、\\(y=r(1-\\cos\\theta)\\) です。終点から \\((\\theta_B-\\sin\\theta_B)/(1-\\cos\\theta_B)=X/Y\\) によって回転角 \\(\\theta_B\\) が決まり、次に \\(r\\) が決まって、時間は \\(T=\\theta_B\\sqrt{r/g}\\) です。直線は最も短い針金ですが、最も速くはありません。サイクロイドは最初に急に落ちるので、ビーズは早く速さを得て、残りの道のりを速く進みます。\\(B\\) を右に遠くまでドラッグすると、最速の針金は \\(B\\) より下まで下がってから \\(B\\) へ上り返します。破線の試行の針金を制御点で曲げてみてください。サイクロイドに勝つ形はありません。競争は、どのビーズにも同じエネルギーの法則を当てはめて3つの降下を再生します。"
+        ],
+        "formula": "T[y]=\\int_0^{X}\\frac{\\sqrt{1+y^{\\prime2}}}{\\sqrt{2gy}}\\,dx,\\qquad y\\,(1+y^{\\prime2})=2r,\\qquad x=r(\\theta-\\sin\\theta),\\ \\ y=r(1-\\cos\\theta)",
+        "example": [
+          "For \\(B=(2,1)\\) m, solving \\((\\theta-\\sin\\theta)/(1-\\cos\\theta)=2\\) gives \\(\\theta_B=3.508\\) and \\(r=1/(1-\\cos\\theta_B)=0.517\\) m, so \\(T=3.508\\sqrt{0.517/9.81}=0.806\\) s. Since \\(\\theta_B>\\pi\\), this wire dips below \\(B\\). The straight line takes \\(\\sqrt5\\,\\sqrt{2/9.81}=1.010\\) s, a quarter longer.",
+          "\\(B=(2,1)\\) m では、\\((\\theta-\\sin\\theta)/(1-\\cos\\theta)=2\\) を解いて \\(\\theta_B=3.508\\)、\\(r=1/(1-\\cos\\theta_B)=0.517\\) m となり、\\(T=3.508\\sqrt{0.517/9.81}=0.806\\) s です。\\(\\theta_B>\\pi\\) なので、この針金は \\(B\\) より下まで下がります。直線では \\(\\sqrt5\\,\\sqrt{2/9.81}=1.010\\) s かかり、4分の1ほど長くなります。"
+        ],
+        "caution": [
+          "The model ignores friction and the bead's rotation; with friction the fastest curve changes. The cycloid is also the tautochrone: released from rest anywhere on an upturned arch, a bead reaches the bottom in the same time \\(\\pi\\sqrt{r/g}\\).",
+          "このモデルは摩擦とビーズの回転を無視しています。摩擦があると最速の曲線は変わります。サイクロイドは等時曲線でもあり、上下を逆にしたアーチのどこから静かに放しても、ビーズは同じ時間 \\(\\pi\\sqrt{r/g}\\) で底に着きます。"
+        ],
+        "question": [
+          "Why is the speed at a given depth the same on every wire?",
+          "ある深さでの速さがどの針金でも同じなのはなぜですか？"
+        ],
+        "answer": [
+          "Without friction the normal force does no work, so \\(\\tfrac12mv^2=mgy\\) gives \\(v=\\sqrt{2gy}\\) at depth \\(y\\), whatever the path.",
+          "摩擦がなければ垂直抗力は仕事をしないので、\\(\\tfrac12mv^2=mgy\\) から深さ \\(y\\) で \\(v=\\sqrt{2gy}\\) となり、経路によらないからです。"
+        ],
+        "params": [
+          [
+            "bx",
+            "Horizontal distance \\(X\\) to \\(B\\) (m)",
+            "\\(B\\) までの水平距離 \\(X\\)（m）",
+            0.5,
+            4,
+            0.1,
+            2
+          ],
+          [
+            "by",
+            "Drop \\(Y\\) to \\(B\\) (m)",
+            "\\(B\\) までの落差 \\(Y\\)（m）",
+            0.5,
+            2,
+            0.1,
+            1
+          ]
+        ],
+        "source": "University of Cambridge · Calculus of Variations",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/variational.html"
+      },
+      {
+        "id": "cv-isoperimetric",
+        "title": [
+          "5. Dido’s problem: a multiplier and the second variation",
+          "5. ディドの問題：乗数と第2変分"
+        ],
+        "body": [
+          "Legend says Queen Dido was granted as much land as an oxhide could enclose, cut the hide into a thin strip, and laid it in an arc against the coast. With a straight shore from \\(-1\\) to \\(1\\) and a fence of fixed length \\(\\ell\\), which curve \\(y(x)\\) encloses the most area \\(A=\\int y\\,dx\\)? The length constraint \\(\\int\\sqrt{1+y'^2}\\,dx=\\ell\\) is handled as in ordinary calculus, with a Lagrange multiplier: make \\(\\int\\big(\\lambda\\sqrt{1+y'^2}-y\\big)dx\\) stationary. Its Euler–Lagrange equation, \\(\\frac{d}{dx}\\big(\\lambda y'/\\sqrt{1+y'^2}\\big)=-1\\), says that the fence has constant curvature \\(1/\\lambda\\), so the answer is a circular arc of radius \\(R=\\lambda\\) through the two ends. The multiplier has the same meaning as in optimization: \\(dA^*/d\\ell=\\lambda\\), the extra area bought by one more unit of fence. Stationary is not yet maximal. For a functional \\(\\int F(x,y,y')\\,dx\\), Legendre's necessary condition for a minimum is \\(F_{y'y'}\\ge0\\) along the curve. Here \\(F_{y'y'}=\\lambda/(1+y'^2)^{3/2}\\), and the strip shows it positive everywhere, which is the sign for a minimum of \\(\\lambda\\ell-A\\), so for a maximum of the area. The right panel tests the second variation directly: the trial fence moves along a variation \\(\\eta\\) while a correction keeps its length exactly \\(\\ell\\), and the area change \\(\\Delta A(\\varepsilon)\\) is flat at \\(0\\) and bends downward.",
+          "伝説によると、女王ディドは牛の皮1枚で囲めるだけの土地を与えられ、皮を細い紐に切って海岸に沿って弧状に並べました。\\(-1\\) から \\(1\\) までのまっすぐな海岸と長さ \\(\\ell\\) の柵があるとき、どの曲線 \\(y(x)\\) が最大の面積 \\(A=\\int y\\,dx\\) を囲むでしょうか。長さの制約 \\(\\int\\sqrt{1+y'^2}\\,dx=\\ell\\) は、普通の微積分と同じくラグランジュ乗数で扱います。\\(\\int\\big(\\lambda\\sqrt{1+y'^2}-y\\big)dx\\) を停留させるのです。そのオイラー・ラグランジュ方程式 \\(\\frac{d}{dx}\\big(\\lambda y'/\\sqrt{1+y'^2}\\big)=-1\\) は、柵の曲率が一定値 \\(1/\\lambda\\) であることを述べているので、答えは両端を通る半径 \\(R=\\lambda\\) の円弧です。乗数は最適化と同じ意味をもちます。\\(dA^*/d\\ell=\\lambda\\)、つまり柵を1単位延ばして得られる面積です。停留しただけではまだ最大とはいえません。汎関数 \\(\\int F(x,y,y')\\,dx\\) について、最小のためのルジャンドルの必要条件は曲線に沿って \\(F_{y'y'}\\ge0\\) となることです。ここでは \\(F_{y'y'}=\\lambda/(1+y'^2)^{3/2}\\) で、帯はそれが至るところ正であることを示しています。これは \\(\\lambda\\ell-A\\) が最小、つまり面積が最大となる向きの符号です。右の図は第2変分を直接確かめます。試行の柵は変分 \\(\\eta\\) に沿って動き、補正によって長さはちょうど \\(\\ell\\) に保たれます。面積の変化 \\(\\Delta A(\\varepsilon)\\) は \\(0\\) で平らで、下に曲がります。"
+        ],
+        "formula": "\\delta\\!\\int\\!\\big(\\lambda\\sqrt{1+y^{\\prime2}}-y\\big)\\,dx=0\\ \\Rightarrow\\ \\kappa=\\frac1\\lambda,\\qquad \\frac{dA^*}{d\\ell}=\\lambda=R,\\qquad F_{y^\\prime y^\\prime}=\\frac{\\lambda}{(1+y^{\\prime2})^{3/2}}>0",
+        "example": [
+          "For \\(\\ell=2.6\\), solving \\(2R\\arcsin(1/R)=2.6\\) gives \\(R=\\lambda=1.064\\). The arc encloses \\(A=R^2\\arcsin(1/R)-\\sqrt{R^2-1}=1.019\\). A parabola \\(y=c(1-x^2)\\) of the same length encloses \\(1.001\\), and two straight sides of length \\(1.3\\) enclose only \\(\\sqrt{1.3^2-1}=0.831\\).",
+          "\\(\\ell=2.6\\) では、\\(2R\\arcsin(1/R)=2.6\\) を解いて \\(R=\\lambda=1.064\\) です。円弧が囲む面積は \\(A=R^2\\arcsin(1/R)-\\sqrt{R^2-1}=1.019\\) です。同じ長さの放物線 \\(y=c(1-x^2)\\) は \\(1.001\\) を囲み、長さ \\(1.3\\) の2本の直線は \\(\\sqrt{1.3^2-1}=0.831\\) しか囲みません。"
+        ],
+        "caution": [
+          "Legendre's condition is necessary, not sufficient: a sufficient test also needs Jacobi's condition, that no conjugate point lies inside the interval, as the least-action experiment shows. The arc must stay a graph over \\([-1,1]\\), so \\(\\ell<\\pi\\), the semicircle.",
+          "ルジャンドルの条件は必要条件であって十分条件ではありません。十分であるためには、最小作用の実験が示すように、区間の内部に共役点がないというヤコビの条件も必要です。円弧が \\([-1,1]\\) 上のグラフであるためには、半円の長さ \\(\\pi\\) より短い \\(\\ell<\\pi\\) でなければなりません。"
+        ],
+        "question": [
+          "What does the multiplier \\(\\lambda\\) measure here?",
+          "ここで乗数 \\(\\lambda\\) は何を測っていますか？"
+        ],
+        "answer": [
+          "The marginal area per unit of fence, \\(dA^*/d\\ell=\\lambda\\), which equals the radius \\(R\\) of the optimal arc.",
+          "柵1単位あたりの面積の増分 \\(dA^*/d\\ell=\\lambda\\) で、最適な円弧の半径 \\(R\\) に等しくなります。"
+        ],
+        "params": [
+          [
+            "len",
+            "Fence length \\(\\ell\\)",
+            "柵の長さ \\(\\ell\\)",
+            2.1,
+            2.9,
+            0.05,
+            2.6
+          ],
+          [
+            "shape",
+            "Variation \\(\\eta\\)",
+            "変分 \\(\\eta\\)",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "\\(\\sin\\pi x\\)",
+                "\\(\\sin\\pi x\\)"
+              ],
+              [
+                "\\(\\cos\\tfrac{3\\pi x}{2}\\)",
+                "\\(\\cos\\tfrac{3\\pi x}{2}\\)"
+              ],
+              [
+                "Lopsided",
+                "非対称"
+              ]
+            ]
+          ],
+          [
+            "eps",
+            "Variation size \\(\\varepsilon\\)",
+            "変分の大きさ \\(\\varepsilon\\)",
+            -0.3,
+            0.3,
+            0.02,
+            0.12
+          ]
+        ],
+        "source": "University of Cambridge · Calculus of Variations",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/variational.html"
+      },
+      {
+        "id": "cv-catenoid",
+        "title": [
+          "6. The catenoid soap film and where it snaps",
+          "6. カテノイドの石けん膜と、それが切れるところ"
+        ],
+        "body": [
+          "Dip two coaxial wire rings of radius \\(1\\) in soapy water and pull them apart to a separation \\(2h\\). Surface tension draws the film to a surface of least area, a minimal surface with zero mean curvature. By symmetry the film is a surface of revolution \\(r(z)\\), with area \\(A=2\\pi\\int_{-h}^{h}r\\sqrt{1+r'^2}\\,dz\\). The integrand does not involve \\(z\\), so the Beltrami identity gives \\(r/\\sqrt{1+r'^2}=c\\), whose solution is the catenary \\(r=c\\cosh(z/c)\\). Rotated, it is the catenoid, and \\(c\\) is the radius of its neck. The rings demand \\(c\\cosh(h/c)=1\\). Plotting \\(h=c\\cosh^{-1}(1/c)\\) against \\(c\\) shows a hump: for \\(h<h_{\\max}\\approx0.6627\\) there are two solutions, a wide neck and a thin one, and for larger \\(h\\) there are none. Both are stationary, and the second variation separates them. The wide film is a local minimum, while the thin one has a pinching mode that lowers its area, so it is never seen. As the rings separate, the two branches approach each other and merge at \\(h_{\\max}\\), where the wide film loses its stability and the film snaps into two flat discs, the Goldschmidt solution of area \\(2\\pi\\). Even earlier, from \\(h\\approx0.528\\), the two discs have less area than the catenoid, which survives as a metastable film because breaking it requires a large disturbance.",
+          "半径 \\(1\\) の同軸の針金のリングを2つ石けん水に浸し、間隔 \\(2h\\) まで引き離します。表面張力が膜を面積最小の曲面、つまり平均曲率が \\(0\\) の極小曲面に引き寄せます。対称性から膜は回転面 \\(r(z)\\) で、面積は \\(A=2\\pi\\int_{-h}^{h}r\\sqrt{1+r'^2}\\,dz\\) です。被積分関数は \\(z\\) を含まないので、ベルトラミの恒等式から \\(r/\\sqrt{1+r'^2}=c\\) が得られ、その解は懸垂線 \\(r=c\\cosh(z/c)\\) です。これを回転させたものがカテノイドで、\\(c\\) はその首の半径です。リングは \\(c\\cosh(h/c)=1\\) を要求します。\\(h=c\\cosh^{-1}(1/c)\\) を \\(c\\) に対して描くと山形になります。\\(h<h_{\\max}\\approx0.6627\\) では解が2つ、太い首と細い首があり、それより大きい \\(h\\) では解がありません。どちらも停留しており、第2変分が両者を区別します。太い膜は局所的な最小ですが、細い膜には面積を下げるくびれのモードがあるので、実際には見られません。リングを離していくと2つの枝は近づき、\\(h_{\\max}\\) で合流します。そこで太い膜は安定性を失い、膜は切れて2枚の平らな円板、面積 \\(2\\pi\\) のゴールドシュミット解になります。それより前の \\(h\\approx0.528\\) から、2枚の円板の方がカテノイドより面積が小さくなりますが、膜を壊すには大きな乱れが必要なので、カテノイドは準安定な膜として残ります。"
+        ],
+        "formula": "A=2\\pi\\int_{-h}^{h}r\\sqrt{1+r^{\\prime2}}\\,dz,\\qquad r=c\\cosh\\frac zc,\\qquad c\\cosh\\frac hc=1,\\qquad A=\\pi c\\Big(2h+c\\sinh\\frac{2h}c\\Big)",
+        "example": [
+          "At \\(h=0.5\\), the equation \\(c\\cosh(0.5/c)=1\\) has the roots \\(c=0.848\\) and \\(c=0.235\\). The wide film has area \\(\\pi c\\big(2h+c\\sinh(2h/c)\\big)=5.99\\), just under the two discs' \\(2\\pi=6.28\\). The thin film has area \\(6.85\\), more than both.",
+          "\\(h=0.5\\) では、方程式 \\(c\\cosh(0.5/c)=1\\) の根は \\(c=0.848\\) と \\(c=0.235\\) です。太い膜の面積は \\(\\pi c\\big(2h+c\\sinh(2h/c)\\big)=5.99\\) で、2枚の円板の \\(2\\pi=6.28\\) をわずかに下回ります。細い膜の面積は \\(6.85\\) で、どちらよりも大きくなります。"
+        ],
+        "caution": [
+          "The model neglects gravity and the film's thickness, so the mean curvature is exactly zero. The snap itself is a fast dynamic event that this static model does not follow; it only says when no catenoid is left. The film is drawn translucent for clarity.",
+          "このモデルは重力と膜の厚さを無視しているので、平均曲率はちょうど \\(0\\) です。膜が切れる過程そのものは速い動的な現象で、この静的なモデルでは追えません。分かるのはカテノイドがなくなる時点だけです。膜は見やすさのため半透明に描いています。"
+        ],
+        "question": [
+          "Why are there two catenoids for the same rings?",
+          "同じリングにカテノイドが2つあるのはなぜですか？"
+        ],
+        "answer": [
+          "The condition \\(c\\cosh(h/c)=1\\) has two roots when \\(h<h_{\\max}\\). Both films are stationary, but only the wide one is a local minimum of area.",
+          "\\(h<h_{\\max}\\) のとき条件 \\(c\\cosh(h/c)=1\\) には根が2つあるからです。どちらの膜も停留しますが、面積の局所的な最小は太い方だけです。"
+        ],
+        "params": [
+          [
+            "sep",
+            "Ring separation \\(2h\\)",
+            "リングの間隔 \\(2h\\)",
+            0.2,
+            1.5,
+            0.01,
+            1
+          ],
+          [
+            "branch",
+            "Film",
+            "膜",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Wide neck",
+                "太い首"
+              ],
+              [
+                "Thin neck",
+                "細い首"
               ]
             ]
           ]
@@ -9956,8 +10344,8 @@
       "論理と計算可能性：何が計算できるか"
     ],
     "description": [
-      "Turing machines, the diagonal argument behind the halting problem, and Gödel numbering.",
-      "チューリング機械・停止問題の背後にある対角線論法・ゲーデル数を扱います。"
+      "Computability theory asks which problems a mechanical procedure can solve at all, given unlimited time and memory. Turing's answer in 1936 was a precise model: a machine with a finite table of rules, reading and writing one cell of an unbounded tape at a time. Every algorithm anyone has found can be run on such a machine, and one universal machine can simulate all the others by reading their tables from its tape. The same model shows what cannot be done. The halting problem, deciding whether a given program halts on a given input, is unsolvable, by a diagonal argument: a supposed decider can be turned against itself. Many-one reductions then spread undecidability: if every halting question can be translated computably into questions about a property, that property is undecidable too, and Rice's theorem says this happens for every nontrivial property of what programs do. Post's correspondence problem, a puzzle about matching dominoes, falls the same way. Gödel had found the same phenomenon in arithmetic five years earlier. By coding formulas as numbers, arithmetic can talk about its own proofs; the diagonal lemma then builds a sentence that says of itself that it is not provable, so any consistent, effectively axiomatized theory strong enough for arithmetic leaves some true statements unproved, and cannot prove its own consistency. The experiments step through Turing machines and busy beavers, flip the diagonal of a halting table, code formulas as prime powers, follow the reductions behind Rice's theorem, construct the Gödel sentence with actual strings, and play Post's dominoes.",
+      "計算可能性の理論は、時間と記憶が無制限にあるとして、機械的な手続きでそもそもどの問題が解けるかを問います。1936年のチューリングの答えは正確なモデルでした。有限の規則表をもち、無限に長いテープのマスを1つずつ読み書きする機械です。これまでに見つかったどのアルゴリズムもこの機械で実行でき、1台の万能機械が他の機械の表をテープから読んで、すべてを模倣できます。同じモデルで、何ができないかも分かります。与えられたプログラムが与えられた入力で停止するかを判定する停止問題は、対角線論法によって解けません。判定器があると仮定すると、それを自分自身に向けることができるのです。そして多対一帰着が決定不能性を広げます。どの停止性の問いも、ある性質についての問いに計算可能な方法で翻訳できるなら、その性質も決定不能です。ライスの定理は、プログラムの振る舞いについての自明でないすべての性質でこれが起きることを述べています。ドミノを合わせるパズルであるポストの対応問題も同じように決定不能です。ゲーデルはその5年前に、同じ現象を算術の中に見つけていました。式を数として符号化すると、算術は自分自身の証明について語れます。対角化補題によって「自分は証明できない」と自分について述べる文が作れるので、算術を扱える無矛盾で実効的に公理化された理論には、証明できない真の命題が残り、また自分自身の無矛盾性も証明できません。実験では、チューリング機械とビジービーバーを一歩ずつたどり、停止の表の対角線を反転させ、式を素数のべきで符号化し、ライスの定理の背後にある帰着を追い、実際の文字列でゲーデル文を組み立て、ポストのドミノで遊びます。"
     ],
     "group": "foundations",
     "prerequisite": [
@@ -9974,25 +10362,25 @@
           "1. チューリング機械を一歩ずつ"
         ],
         "body": [
-          "A head reads one cell, consults a finite table, writes, moves one cell and changes state. That is all. Choose a machine and scrub through its run; the space-time diagram below stacks every tape, so the whole computation is visible at once.",
-          "ヘッドがマスを一つ読み、有限の表を参照し、書き込み、一マス動き、状態を変えます。それだけです。機械を選んで実行の過程をたどってください。下の時空図はすべての時刻のテープを積み重ねるので、計算全体を一度に見られます。"
+          "A Turing machine is the simplest device that can carry out any algorithm. It has a tape of cells, unbounded in both directions, each holding a symbol from a finite alphabet \\(\\Gamma\\); a head that sits on one cell; and a finite set of states \\(Q\\). One step reads the symbol under the head and consults the transition table \\(\\delta(q,s)=(q',s',d)\\): write \\(s'\\), move one cell left or right, and switch to state \\(q'\\). The run stops when the machine enters the halting state. That is the whole model, yet the Church–Turing thesis holds that every effective procedure can be carried out this way, and every programming language ever proposed computes exactly the same functions. Choose a machine and scrub through its run. The transition table highlights the rule about to fire, and the space-time diagram below stacks every tape, so the whole computation is visible at once. The two busy beavers start on a blank tape and are champions: among all halting machines with two symbols and two or four states, none leaves more \\(1\\)s. The busy-beaver function \\(\\Sigma(n)\\), the most \\(1\\)s an \\(n\\)-state machine can leave before halting, grows faster than any computable function, and only five of its values are known.",
+          "チューリング機械は、どんなアルゴリズムでも実行できる最も簡単な装置です。両方向に無限に続くマスのテープがあり、各マスは有限のアルファベット \\(\\Gamma\\) の記号を1つもちます。1つのマスの上にヘッドがあり、状態は有限集合 \\(Q\\) に属します。1ステップでは、ヘッドの下の記号を読み、遷移表 \\(\\delta(q,s)=(q',s',d)\\) を参照して、\\(s'\\) を書き、左か右へ1マス動き、状態 \\(q'\\) に移ります。停止状態に入ると実行は終わります。モデルはこれだけですが、チャーチ＝チューリングのテーゼは、実効的な手続きはすべてこの方法で実行できると主張し、これまでに提案されたどのプログラミング言語もまったく同じ関数を計算します。機械を選び、実行の過程をたどってください。遷移表はこれから使われる規則を強調し、下の時空図はすべての時刻のテープを積み重ねるので、計算全体を一度に見られます。2つのビジービーバーは空白のテープから始める王者で、記号2つ、状態2つまたは4つの停止する機械の中で、これより多くの \\(1\\) を残すものはありません。\\(n\\) 状態の機械が停止までに残せる \\(1\\) の最大数であるビジービーバー関数 \\(\\Sigma(n)\\) は、どの計算可能な関数よりも速く増大し、値が分かっているのは5つだけです。"
         ],
-        "formula": "\\delta:\\ Q\\times\\Gamma\\to Q\\times\\Gamma\\times\\{L,R\\}",
+        "formula": "\\delta:\\ Q\\times\\Gamma\\to Q\\times\\Gamma\\times\\{L,R\\},\\qquad \\Sigma(2)=4,\\quad \\Sigma(3)=6,\\quad \\Sigma(4)=13,\\quad \\Sigma(5)=4098",
         "example": [
-          "The four-state busy beaver starts on a blank tape, halts after 107 steps and leaves 13 ones, the most any halting four-state, two-symbol machine can leave.",
-          "4 状態のビジービーバーは空白のテープから始めて 107 ステップで停止し、13 個の 1 を残します。停止する 4 状態 2 記号の機械が残せる最大数です。"
+          "The four-state busy beaver starts on a blank tape, halts after \\(107\\) steps and leaves \\(13\\) ones. The binary increment machine runs right to the end of \\(10111\\) (\\(23\\)), then carries leftward, turning the trailing \\(1\\)s into \\(0\\)s and the first \\(0\\) into a \\(1\\): it halts with \\(11000\\) (\\(24\\)).",
+          "4状態のビジービーバーは空白のテープから始めて \\(107\\) ステップで停止し、\\(13\\) 個の \\(1\\) を残します。二進数に1を足す機械は \\(10111\\)（\\(23\\)）の右端まで進み、左へ繰り上げて、末尾の \\(1\\) を \\(0\\) に、最初の \\(0\\) を \\(1\\) に変えます。\\(11000\\)（\\(24\\)）で停止します。"
         ],
         "caution": [
-          "Each table here is fixed and finite. What makes the model universal is that one fixed machine can read another machine’s table from its tape and simulate it.",
-          "ここでの表はどれも固定された有限のものです。このモデルを万能にするのは、ある固定された機械が別の機械の表をテープから読み取って模倣できることです。"
+          "Each table here is fixed and finite. What makes the model universal is that one fixed machine can read another machine's table from its tape and simulate it, so a single machine can run every program.",
+          "ここでの表はどれも固定された有限のものです。このモデルを万能にするのは、ある固定された機械が別の機械の表をテープから読み取って模倣できることで、1台の機械であらゆるプログラムを実行できます。"
         ],
         "question": [
           "Why can nobody compute the busy beaver function in general?",
           "なぜ一般にはビジービーバー関数を計算できないのですか？"
         ],
         "answer": [
-          "A program that computed it would bound every halting run and so would decide the halting problem.",
-          "それを計算するプログラムがあれば、停止するすべての実行の長さを抑えられ、停止問題を判定できてしまうからです。"
+          "A program that computed it would bound the running time of every halting \\(n\\)-state machine, so it could decide the halting problem by running each machine that long.",
+          "それを計算するプログラムがあれば、停止するすべての \\(n\\) 状態の機械の実行時間を抑えられ、各機械をその時間だけ動かせば停止問題を判定できてしまうからです。"
         ],
         "params": [
           [
@@ -10006,15 +10394,15 @@
             [
               [
                 "Binary increment",
-                "二進数に 1 を足す"
+                "二進数に1を足す"
               ],
               [
                 "Busy beaver, 2 states",
-                "ビジービーバー（2 状態）"
+                "ビジービーバー（2状態）"
               ],
               [
                 "Busy beaver, 4 states",
-                "ビジービーバー（4 状態）"
+                "ビジービーバー（4状態）"
               ],
               [
                 "Unary addition",
@@ -10038,29 +10426,29 @@
       {
         "id": "halting",
         "title": [
-          "2. The diagonal argument",
-          "2. 対角線論法"
+          "2. The halting problem and the diagonal argument",
+          "2. 停止問題と対角線論法"
         ],
         "body": [
-          "Suppose some program H could tell, for every program i and input j, whether i halts on j. Then build D: on input i, D does the opposite of what the table says program i does on i. D differs from every row on the diagonal, so D is not in the table, although the table was meant to list every program. Click cells to change the table: the contradiction survives every choice.",
-          "あるプログラム H が、すべてのプログラム i と入力 j について i が j で停止するかどうかを判定できると仮定します。そこで D を作ります。D は入力 i に対して、表が示すプログラム i の i での振る舞いと逆のことをします。D は対角線上ですべての行と異なるので表に含まれません。しかし表はすべてのプログラムを並べたはずでした。マスをクリックして表を変えてください。どう選んでも矛盾は残ります。"
+          "Is there a program \\(H\\) that, given any program \\(i\\) and input \\(j\\), always halts and correctly says whether \\(i\\) halts on \\(j\\)? Turing proved there is not, with Cantor's diagonal argument. List the programs \\(P_0,P_1,P_2,\\dots\\) as rows and the inputs \\(0,1,2,\\dots\\) as columns, and imagine the table of answers \\(H\\) would compute: cell \\((i,j)\\) is ✓ if \\(P_i\\) halts on \\(j\\) and \\(\\infty\\) if it runs forever. If \\(H\\) existed, we could write a program \\(D\\) that on input \\(i\\) asks \\(H\\) about cell \\((i,i)\\) and then does the opposite: it loops forever if the cell says halts, and halts if it says loops. \\(D\\) is a program, so it must be some row \\(P_d\\). But \\(D\\) differs from every row at that row's diagonal cell, and in particular from \\(P_d\\) at \\((d,d)\\): \\(D\\) halts on \\(d\\) exactly when it does not. The only assumption was that \\(H\\) exists, so no program decides halting. Click cells to change the table, or click a row name to suppose that \\(D\\) is that program: whatever you do, the flipped diagonal escapes the list. The halting set is still semi-decidable: run the program and say yes if it stops. What fails is the other half, certifying that it never will.",
+          "任意のプログラム \\(i\\) と入力 \\(j\\) を与えると、常に停止して \\(i\\) が \\(j\\) で停止するかを正しく答えるプログラム \\(H\\) は存在するでしょうか。チューリングはカントールの対角線論法で、存在しないことを証明しました。プログラム \\(P_0,P_1,P_2,\\dots\\) を行に、入力 \\(0,1,2,\\dots\\) を列に並べ、\\(H\\) が計算するはずの答えの表を考えます。マス \\((i,j)\\) は、\\(P_i\\) が \\(j\\) で停止すれば ✓、永遠に動けば \\(\\infty\\) です。もし \\(H\\) があれば、入力 \\(i\\) に対してマス \\((i,i)\\) について \\(H\\) に尋ね、その逆をするプログラム \\(D\\) が書けます。マスが停止を示せば永遠にループし、ループを示せば停止するのです。\\(D\\) もプログラムなので、ある行 \\(P_d\\) でなければなりません。しかし \\(D\\) はどの行とも、その行の対角線のマスで異なり、特に \\(P_d\\) とは \\((d,d)\\) で異なります。\\(D\\) が \\(d\\) で停止するのは、停止しないときに限るのです。仮定したのは \\(H\\) の存在だけなので、停止性を判定するプログラムはありません。マスをクリックして表を変えるか、行名をクリックして \\(D\\) がそのプログラムだと仮定してみてください。何をしても、反転した対角線は表から逃れます。それでも停止する組の集合は半決定可能です。プログラムを動かし、止まれば「はい」と答えればよいのです。できないのはもう半分、決して止まらないことを保証することです。"
         ],
         "formula": "D(i)=\\begin{cases}\\text{loop}&\\text{if }H(i,i)=\\text{halts}\\\\\\text{halt}&\\text{if }H(i,i)=\\text{loops}\\end{cases}\\qquad D(d)\\ \\text{halts}\\iff D(d)\\ \\text{loops}",
         "example": [
-          "If \\(D\\) were program number \\(d\\), the entry \\(H(d,d)\\) would have to equal its own opposite.",
-          "\\(D\\) がプログラム番号 \\(d\\) なら、成分 \\(H(d,d)\\) は自分自身の逆と等しくなければなりません。"
+          "If \\(D\\) were program number \\(d=3\\) and the table said \\(P_3\\) halts on input \\(3\\), then \\(D\\) on input \\(3\\) would loop, so \\(P_3=D\\) would not halt on \\(3\\) after all; if the table said it loops, \\(D\\) would halt. Either way the entry \\(H(3,3)\\) contradicts itself.",
+          "\\(D\\) がプログラム番号 \\(d=3\\) で、表が \\(P_3\\) は入力 \\(3\\) で停止すると示していれば、\\(D\\) は入力 \\(3\\) でループするので、結局 \\(P_3=D\\) は \\(3\\) で停止しません。表がループすると示していれば、\\(D\\) は停止します。どちらにしても成分 \\(H(3,3)\\) は自分自身と矛盾します。"
         ],
         "caution": [
-          "The table shown is hypothetical: its entries are chosen by you or by a seed, not computed. The argument is about any table, which is the point.",
-          "表示している表は仮想的なものです。成分は計算ではなく、あなたか乱数の種が決めています。論証はどんな表にも当てはまり、それこそが要点です。"
+          "The table shown is hypothetical: its entries are chosen by you or by a seed, not computed. The argument applies to any table, which is the point. Undecidable does not mean unknowable case by case: many particular programs are easy to settle.",
+          "表示している表は仮想的なものです。成分は計算ではなく、あなたか乱数の種が決めています。論証はどんな表にも当てはまり、それこそが要点です。決定不能とは、個々の場合が分からないという意味ではありません。多くの個別のプログラムは簡単に判定できます。"
         ],
         "question": [
           "Which assumption does the contradiction refute?",
           "この矛盾はどの仮定を否定しますか？"
         ],
         "answer": [
-          "That H exists as a program that always halts with the right answer.",
-          "H が常に停止して正しい答えを返すプログラムとして存在するという仮定です。"
+          "That \\(H\\) exists as a program that always halts with the right answer; everything else in the construction of \\(D\\) is mechanical.",
+          "\\(H\\) が常に停止して正しい答えを返すプログラムとして存在するという仮定です。\\(D\\) の構成のそれ以外の部分はすべて機械的です。"
         ],
         "params": [
           [
@@ -10092,13 +10480,13 @@
           "3. ゲーデル数"
         ],
         "body": [
-          "Give each symbol a code and turn a formula into one number: the k-th prime raised to the code of the k-th symbol. Unique factorisation means the number can be decoded, so statements about formulas become statements about numbers. Build your own formula from the palette.",
-          "各記号に番号を与え、式を一つの数に変えます。k 番目の素数を k 番目の記号の番号乗したものを掛け合わせるのです。素因数分解の一意性によりこの数は復号できるので、式についての命題が数についての命題になります。パレットから自分の式を作ってみてください。"
+          "To make arithmetic talk about formulas, Gödel turned every formula into a number. Give each symbol a code \\(c(s)\\), and send the formula \\(s_1s_2\\cdots s_k\\) to the product of the first \\(k\\) primes, each raised to the code of the matching symbol: \\(\\ulcorner s_1\\cdots s_k\\urcorner\\) \\(=2^{c(s_1)}3^{c(s_2)}\\cdots p_k^{c(s_k)}\\). Unique factorization guarantees that the number determines the formula: factor it, read off the exponents in order, and look up the symbols. A proof is a finite sequence of formulas, so it gets a number too, by coding the sequence of their codes the same way. The decisive point is that the syntactic notions become arithmetical. Whether \\(n\\) codes a formula, whether \\(m\\) codes a proof, and whether that proof ends with the formula coded by \\(n\\) are all checked by mechanical computations on numbers, so each is expressed by a formula of arithmetic. In particular there is a formula \\(\\mathrm{Prov}(x)\\), saying that some number codes a proof of the formula coded by \\(x\\). Arithmetic can therefore make statements about its own provability, which the diagonal lemma of experiment 5 exploits. Build a formula from the palette and watch the number grow: each symbol adds about \\(c(s)\\log_{10}p\\) decimal digits, so the numbers are astronomically large but never needed in full.",
+          "算術に式について語らせるため、ゲーデルはすべての式を数に変えました。各記号に番号 \\(c(s)\\) を与え、式 \\(s_1s_2\\cdots s_k\\) を、最初の \\(k\\) 個の素数をそれぞれ対応する記号の番号乗したものの積 \\(\\ulcorner s_1\\cdots s_k\\urcorner\\) \\(=2^{c(s_1)}3^{c(s_2)}\\cdots p_k^{c(s_k)}\\) に送ります。素因数分解の一意性により、数から式が決まります。素因数分解して指数を順に読み、記号を引けばよいのです。証明は式の有限列なので、その番号の列を同じように符号化すれば、証明にも番号がつきます。決定的なのは、構文の概念が算術的になることです。\\(n\\) が式の番号か、\\(m\\) が証明の番号か、その証明が \\(n\\) の表す式で終わるかは、どれも数についての機械的な計算で確かめられるので、それぞれ算術の式で表されます。特に、ある数が \\(x\\) の表す式の証明の番号になっていることを述べる式 \\(\\mathrm{Prov}(x)\\) があります。したがって算術は自分自身の証明可能性について述べることができ、実験5の対角化補題はそれを利用します。パレットから式を作り、数が大きくなる様子を見てください。各記号は約 \\(c(s)\\log_{10}p\\) 桁を加えるので、数は天文学的に大きくなりますが、全体が必要になることはありません。"
         ],
         "formula": "\\ulcorner s_1s_2\\cdots s_k\\urcorner=2^{c(s_1)}\\,3^{c(s_2)}\\,5^{c(s_3)}\\cdots p_k^{\\,c(s_k)}",
         "example": [
-          "With the codes shown, \\(\\ulcorner 0=0\\urcorner=2^{6}\\cdot3^{5}\\cdot5^{6}=243{,}000{,}000\\).",
-          "表の番号では \\(\\ulcorner 0=0\\urcorner=2^{6}\\cdot3^{5}\\cdot5^{6}=243{,}000{,}000\\) です。"
+          "With the codes shown, \\(\\ulcorner 0=0\\urcorner=2^{6}\\cdot3^{5}\\cdot5^{6}\\) \\(=64\\cdot243\\cdot15{,}625\\) \\(=243{,}000{,}000\\). Factoring \\(243{,}000{,}000\\) gives back the exponents \\(6,5,6\\), that is, the symbols \\(0\\), \\(=\\), \\(0\\).",
+          "表の番号では \\(\\ulcorner 0=0\\urcorner=2^{6}\\cdot3^{5}\\cdot5^{6}\\) \\(=64\\cdot243\\cdot15{,}625\\) \\(=243{,}000{,}000\\) です。\\(243{,}000{,}000\\) を素因数分解すると指数 \\(6,5,6\\)、つまり記号 \\(0\\)、\\(=\\)、\\(0\\) が戻ります。"
         ],
         "caution": [
           "The particular codes are a convention. What matters is that coding and decoding are mechanical, so provability becomes an arithmetical property.",
@@ -10109,8 +10497,8 @@
           "なぜ番号を並べて書くだけでなく素数を使うのですか？"
         ],
         "answer": [
-          "The product is a single natural number that arithmetic can talk about, and unique factorisation guarantees it decodes to exactly one sequence.",
-          "積は算術が扱える一つの自然数であり、素因数分解の一意性がそれをただ一つの記号列に復号できることを保証するからです。"
+          "The product is a single natural number that arithmetic can talk about, and unique factorization guarantees it decodes to exactly one sequence.",
+          "積は算術が扱える1つの自然数であり、素因数分解の一意性がそれをただ1つの記号列に復号できることを保証するからです。"
         ],
         "params": [
           [
@@ -10123,26 +10511,229 @@
             1,
             [
               [
-                "0 = 0",
-                "0 = 0"
+                "\\(0=0\\)",
+                "\\(0=0\\)"
               ],
               [
-                "S0 + S0 = SS0",
-                "S0 + S0 = SS0"
+                "\\(S0+S0=SS0\\)",
+                "\\(S0+S0=SS0\\)"
               ],
               [
-                "¬(0 = S0)",
-                "¬(0 = S0)"
+                "\\(\\neg(0=S0)\\)",
+                "\\(\\neg(0=S0)\\)"
               ],
               [
-                "∀x (x = x)",
-                "∀x (x = x)"
+                "\\(\\forall x\\,(x=x)\\)",
+                "\\(\\forall x\\,(x=x)\\)"
               ]
             ]
           ]
         ],
         "source": "Stanford Encyclopedia of Philosophy · Gödel’s Incompleteness Theorems",
         "url": "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      },
+      {
+        "id": "lc-rice",
+        "title": [
+          "4. Many-one reductions and Rice’s theorem",
+          "4. 多対一帰着とライスの定理"
+        ],
+        "body": [
+          "Once one problem is known to be undecidable, others follow by reduction. A set \\(A\\) many-one reduces to \\(B\\), written \\(A\\le_mB\\), when a computable function \\(f\\) translates questions: \\(a\\in A\\iff f(a)\\in B\\). A decider for \\(B\\) would then decide \\(A\\), so if \\(A\\) is undecidable, so is \\(B\\). Rice's theorem applies this to every property of what programs compute. Let \\(P\\) be a set of programs closed under behavior, so that two programs computing the same partial function are both in \\(P\\) or both out, and nontrivial, containing some programs but not all. Suppose the program that never halts is not in \\(P\\), and fix a program \\(K\\) in \\(P\\). Given an instance \\(\\langle M,x\\rangle\\) of the halting problem, build \\(M'\\): on any input \\(y\\), first run \\(M\\) on \\(x\\), then run \\(K\\) on \\(y\\). If \\(M\\) halts on \\(x\\), \\(M'\\) behaves exactly like \\(K\\) and lies in \\(P\\); if not, \\(M'\\) never halts and lies outside. So \\(\\mathrm{HALT}\\le_mP\\). If the empty behavior is in \\(P\\), the same map reduces halting to the complement of \\(P\\), which is just as undecidable. The diagram shows the map on six instances, four that halt and two that loop. Try the property about the number of states: it looks at code, not behavior, so the reduction fails and the property is decidable. A trivial property fails too, since every program has it.",
+          "ある問題が決定不能だと分かれば、他の問題も帰着によって決定不能になります。集合 \\(A\\) が \\(B\\) に多対一帰着する、\\(A\\le_mB\\) とは、計算可能な関数 \\(f\\) が問いを翻訳すること、つまり \\(a\\in A\\iff f(a)\\in B\\) となることです。このとき \\(B\\) の判定器があれば \\(A\\) も判定できるので、\\(A\\) が決定不能なら \\(B\\) も決定不能です。ライスの定理はこれを、プログラムが計算するものについてのあらゆる性質に当てはめます。\\(P\\) を振る舞いについて閉じたプログラムの集合、つまり同じ部分関数を計算する2つのプログラムはともに \\(P\\) に属するかともに属さない集合で、しかも自明でない、つまりあるプログラムは含むがすべては含まない集合とします。決して停止しないプログラムは \\(P\\) に属さないとし、\\(P\\) に属するプログラム \\(K\\) を固定します。停止問題の例 \\(\\langle M,x\\rangle\\) が与えられたら、\\(M'\\) を作ります。どの入力 \\(y\\) に対しても、まず \\(M\\) を \\(x\\) で動かし、次に \\(K\\) を \\(y\\) で動かすのです。\\(M\\) が \\(x\\) で停止すれば \\(M'\\) は \\(K\\) とまったく同じに振る舞い \\(P\\) に属し、停止しなければ \\(M'\\) は決して停止せず \\(P\\) の外にあります。よって \\(\\mathrm{HALT}\\le_mP\\) です。空の振る舞いが \\(P\\) に属する場合は、同じ写像が停止問題を \\(P\\) の補集合に帰着させ、それも同じく決定不能です。図は、停止する4つとループする2つ、合わせて6つの例での写像を示します。状態の数についての性質を試してください。これは振る舞いではなくコードを見るので帰着は失敗し、この性質は判定可能です。自明な性質も、すべてのプログラムがもつので失敗します。"
+        ],
+        "formula": "A\\le_mB\\iff\\exists f\\ \\text{computable}:\\ a\\in A\\Leftrightarrow f(a)\\in B,\\qquad M'(y)=\\big[\\,M(x);\\ K(y)\\,\\big],\\qquad \\mathrm{HALT}\\le_m P",
+        "example": [
+          "For \\(P=\\) “halts on input \\(0\\)”, take \\(K\\) to halt at once. The four-state busy beaver halts on the blank tape after \\(107\\) steps, so its \\(M'\\) runs those \\(107\\) steps and then halts on every input: \\(M'\\in P\\). The ping-pong machine never halts, so its \\(M'\\) never halts on \\(0\\): \\(M'\\notin P\\).",
+          "\\(P=\\)「入力 \\(0\\) で停止する」とし、\\(K\\) をすぐに停止する機械にとります。4状態のビジービーバーは空白のテープで \\(107\\) ステップ後に停止するので、その \\(M'\\) はその \\(107\\) ステップを実行してからどの入力でも停止し、\\(M'\\in P\\) です。往復する機械は停止しないので、その \\(M'\\) は \\(0\\) で決して停止せず、\\(M'\\notin P\\) です。"
+        ],
+        "caution": [
+          "Rice's theorem is about the input–output behavior of programs, not their text or running time. Properties such as “has at most five states” or “halts within 100 steps on input 0” are decidable.",
+          "ライスの定理はプログラムの入出力の振る舞いについての定理で、プログラムの文面や実行時間についてではありません。「状態が5個以下」や「入力 0 で100ステップ以内に停止する」といった性質は判定可能です。"
+        ],
+        "question": [
+          "Why must \\(P\\) be nontrivial?",
+          "\\(P\\) が自明でないことが必要なのはなぜですか？"
+        ],
+        "answer": [
+          "If every program, or none, has the property, the decider that always answers yes, or always no, is correct: a trivial property is decidable.",
+          "すべてのプログラムが性質をもつか、どれももたないなら、常に「はい」か常に「いいえ」と答える判定器が正しいからです。自明な性質は判定可能です。"
+        ],
+        "params": [
+          [
+            "prop",
+            "Property \\(P\\)",
+            "性質 \\(P\\)",
+            0,
+            5,
+            1,
+            0,
+            [
+              [
+                "Halts on 0",
+                "0 で停止"
+              ],
+              [
+                "Total",
+                "すべてで停止"
+              ],
+              [
+                "Outputs 1",
+                "1 を出力"
+              ],
+              [
+                "Never halts on 0",
+                "0 で停止しない"
+              ],
+              [
+                "At most 5 states",
+                "状態5個以下"
+              ],
+              [
+                "Trivial",
+                "自明"
+              ]
+            ]
+          ],
+          [
+            "inst",
+            "Instance",
+            "例",
+            0,
+            5,
+            1,
+            1
+          ]
+        ],
+        "source": "Stanford Encyclopedia of Philosophy · Computability and Complexity",
+        "url": "https://plato.stanford.edu/entries/computability/"
+      },
+      {
+        "id": "lc-incompleteness",
+        "title": [
+          "5. The diagonal lemma and Gödel’s incompleteness theorems",
+          "5. 対角化補題とゲーデルの不完全性定理"
+        ],
+        "body": [
+          "The diagonal lemma says that for every formula \\(\\varphi(x)\\) of arithmetic there is a sentence \\(G\\) with \\(T\\vdash G\\leftrightarrow\\varphi(\\ulcorner G\\urcorner)\\): a sentence that says of itself that it has the property \\(\\varphi\\). The proof is the halting argument's diagonal again. Let \\(\\mathrm{diag}(n)\\) be the code of the formula with code \\(n\\) applied to its own code, a computable function and so representable in \\(T\\). Put \\(\\psi(x)=\\varphi(\\mathrm{diag}(x))\\) and \\(G=\\psi(\\ulcorner\\psi\\urcorner)\\), the diagonal cell of the row \\(\\psi\\). Inside \\(G\\) sits the term \\(\\mathrm{diag}(\\ulcorner\\psi\\urcorner)\\), whose value is the code of \\(\\psi(\\ulcorner\\psi\\urcorner)\\), that is, of \\(G\\) itself; the right panel carries this out with actual strings. Gödel's first incompleteness theorem takes \\(\\varphi=\\neg\\mathrm{Prov}\\). Let \\(T\\) be consistent, effectively axiomatized, and strong enough to prove basic facts of arithmetic. If \\(T\\vdash G\\), a proof exists, so \\(T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)\\), and also \\(T\\vdash\\neg\\mathrm{Prov}(\\ulcorner G\\urcorner)\\), a contradiction. So \\(T\\nvdash G\\), which is exactly what \\(G\\) says: \\(G\\) is true but unprovable. Gödel needed \\(\\omega\\)-consistency to rule out \\(T\\vdash\\neg G\\); Rosser's variant removes that assumption. The second theorem formalizes this reasoning inside \\(T\\): \\(T\\vdash\\mathrm{Con}(T)\\to G\\), so if \\(T\\) is consistent it cannot prove its own consistency. Choose \\(\\varphi\\) to see the same construction give Henkin's sentence and Tarski's theorem.",
+          "対角化補題は、算術のどの式 \\(\\varphi(x)\\) にも \\(T\\vdash G\\leftrightarrow\\varphi(\\ulcorner G\\urcorner)\\) となる文 \\(G\\)、つまり自分自身について性質 \\(\\varphi\\) をもつと述べる文があることを主張します。証明は停止問題の対角線論法の再来です。番号 \\(n\\) の式をそれ自身の番号に適用した式の番号を \\(\\mathrm{diag}(n)\\) とします。これは計算可能な関数なので \\(T\\) の中で表現できます。\\(\\psi(x)=\\varphi(\\mathrm{diag}(x))\\)、\\(G=\\psi(\\ulcorner\\psi\\urcorner)\\) とおきます。\\(G\\) は行 \\(\\psi\\) の対角線のマスです。\\(G\\) の中には項 \\(\\mathrm{diag}(\\ulcorner\\psi\\urcorner)\\) があり、その値は \\(\\psi(\\ulcorner\\psi\\urcorner)\\)、つまり \\(G\\) 自身の番号です。右の図は実際の文字列でこれを実行します。ゲーデルの第1不完全性定理は \\(\\varphi=\\neg\\mathrm{Prov}\\) とします。\\(T\\) が無矛盾で、実効的に公理化され、算術の基本的な事実を証明できるとします。\\(T\\vdash G\\) なら証明が存在するので \\(T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)\\) ですが、\\(T\\vdash\\neg\\mathrm{Prov}(\\ulcorner G\\urcorner)\\) でもあり、矛盾します。よって \\(T\\nvdash G\\) で、これはまさに \\(G\\) が述べていることです。\\(G\\) は真ですが証明できません。\\(T\\vdash\\neg G\\) を除くためにゲーデルは \\(\\omega\\) 無矛盾性を必要としましたが、ロッサーの変形はその仮定を取り除きます。第2定理はこの推論を \\(T\\) の中で形式化します。\\(T\\vdash\\mathrm{Con}(T)\\to G\\) なので、\\(T\\) が無矛盾なら自分自身の無矛盾性を証明できません。\\(\\varphi\\) を選んで、同じ構成からヘンキンの文やタルスキの定理が得られる様子を見てください。"
+        ],
+        "formula": "T\\vdash G\\leftrightarrow\\varphi(\\ulcorner G\\urcorner),\\qquad G=\\psi(\\ulcorner\\psi\\urcorner),\\ \\ \\psi(x)=\\varphi(\\mathrm{diag}(x)),\\qquad T\\nvdash G,\\quad T\\nvdash\\mathrm{Con}(T)",
+        "example": [
+          "With \\(\\varphi(x)=\\neg\\mathrm{Prov}(x)\\), the row is \\(\\psi=\\neg\\mathrm{Prov}(\\mathrm{diag}(@))\\), where \\(@\\) marks the substitution point, and \\(G=\\neg\\mathrm{Prov}\\big(\\mathrm{diag}(\\ulcorner\\psi\\urcorner)\\big)\\). Evaluating \\(\\mathrm{diag}\\) on \\(\\ulcorner\\psi\\urcorner\\) puts \\(\\psi\\)'s own quotation in place of \\(@\\) and returns \\(G\\) exactly.",
+          "\\(\\varphi(x)=\\neg\\mathrm{Prov}(x)\\) では、行は \\(\\psi=\\neg\\mathrm{Prov}(\\mathrm{diag}(@))\\) で（\\(@\\) は代入する位置の印です）、\\(G=\\neg\\mathrm{Prov}\\big(\\mathrm{diag}(\\ulcorner\\psi\\urcorner)\\big)\\) です。\\(\\ulcorner\\psi\\urcorner\\) に \\(\\mathrm{diag}\\) を適用すると、\\(@\\) に \\(\\psi\\) 自身の引用が入り、ちょうど \\(G\\) が返ります。"
+        ],
+        "caution": [
+          "Incompleteness concerns effectively axiomatized theories. The set of all true sentences of arithmetic is complete, but it is not computably enumerable, so it is no usable axiom system. The theorems say nothing about everyday mathematics being doubtful.",
+          "不完全性は実効的に公理化された理論についての結果です。算術の真な文全体の集合は完全ですが、計算可能に枚挙できないので、使える公理系ではありません。定理は、日常の数学が疑わしいと述べているわけではありません。"
+        ],
+        "question": [
+          "Why is the unprovable sentence G true?",
+          "証明できない文 G が真なのはなぜですか？"
+        ],
+        "answer": [
+          "\\(G\\) says that \\(G\\) is not provable in \\(T\\), and the first theorem shows, for consistent \\(T\\), that indeed it is not; so what \\(G\\) asserts is the case.",
+          "\\(G\\) は「\\(G\\) は \\(T\\) で証明できない」と述べ、第1定理は無矛盾な \\(T\\) について実際に証明できないことを示すので、\\(G\\) の主張が成り立っているからです。"
+        ],
+        "params": [
+          [
+            "phi",
+            "Property \\(\\varphi(x)\\)",
+            "性質 \\(\\varphi(x)\\)",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "\\(\\neg\\mathrm{Prov}(x)\\)",
+                "\\(\\neg\\mathrm{Prov}(x)\\)"
+              ],
+              [
+                "\\(\\mathrm{Prov}(x)\\)",
+                "\\(\\mathrm{Prov}(x)\\)"
+              ],
+              [
+                "\\(\\neg\\mathrm{True}(x)\\)",
+                "\\(\\neg\\mathrm{True}(x)\\)"
+              ],
+              [
+                "\\(\\mathrm{Even}(x)\\)",
+                "\\(\\mathrm{Even}(x)\\)"
+              ]
+            ]
+          ],
+          [
+            "stage",
+            "Construction step",
+            "構成の段階",
+            0,
+            3,
+            1,
+            3
+          ]
+        ],
+        "source": "Stanford Encyclopedia of Philosophy · Gödel’s Incompleteness Theorems",
+        "url": "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      },
+      {
+        "id": "lc-pcp",
+        "title": [
+          "6. Post’s correspondence problem",
+          "6. ポストの対応問題"
+        ],
+        "body": [
+          "Emil Post found an undecidable problem that looks like a children's game. You are given a finite set of dominoes, each with a string on top and a string on the bottom, and unlimited copies of each. Is there a nonempty sequence of dominoes, repeats allowed, whose top strings and bottom strings spell the same word? Any proposed sequence is easy to check, letter by letter, and a computer can search all sequences in order of length, so the yes instances are semi-decidable. But no algorithm decides every instance. The proof is a reduction from the halting problem: given a Turing machine and input, one builds dominoes whose tops lag one configuration behind their bottoms, so a partial match spells out the machine's computation history, configuration after configuration. The bottom can only be caught up, and a match completed, by special dominoes that apply once the machine has halted. So a match exists exactly when the machine halts. Click dominoes to build a sequence. The strings are drawn letter by letter, each domino in its own color, and the first disagreement is outlined. The search finds the shortest match by trying sequences in order of length, pruning any whose strings stop agreeing. For the last set it proves no match exists, because every top is longer than its bottom. For general sets no such certificate need exist, and a search that has found nothing yet can never know whether to stop.",
+          "エミール・ポストは、子どもの遊びのように見える決定不能な問題を見つけました。上と下に文字列が書かれたドミノの有限な組が与えられ、それぞれ何枚でも使えます。同じドミノを繰り返してもよいとして、上の文字列と下の文字列が同じ単語になる空でないドミノの列はあるでしょうか。提案された列を確かめるのは1文字ずつ見ればよいので簡単で、コンピュータはすべての列を長さの順に探せるので、「はい」となる例は半決定可能です。しかし、すべての例を判定するアルゴリズムはありません。証明は停止問題からの帰着です。チューリング機械と入力が与えられたら、上が下より1つ前の様相だけ遅れるドミノを作ります。すると部分的な一致は機械の計算の履歴を様相ごとに書き出します。下が追いつき一致が完成するのは、機械が停止した後にだけ使える特別なドミノによってです。したがって一致が存在するのは、ちょうど機械が停止するときです。ドミノをクリックして列を作ってください。文字列は1文字ずつ、各ドミノの色で描かれ、最初の食い違いには枠がつきます。探索は列を長さの順に試し、文字列が合わなくなった列を刈り込んで、最短の一致を見つけます。最後の組では、どのドミノも上が下より長いので、一致がないことが証明されます。一般の組ではこのような証拠があるとは限らず、まだ何も見つけていない探索は、いつやめてよいかを決して知ることができません。"
+        ],
+        "formula": "\\exists\\,i_1,\\dots,i_k\\ (k\\ge1):\\quad t_{i_1}t_{i_2}\\cdots t_{i_k}=b_{i_1}b_{i_2}\\cdots b_{i_k},\\qquad \\mathrm{HALT}\\le_m\\mathrm{PCP}",
+        "example": [
+          "For Sipser's dominoes \\(\\tfrac{b}{ca},\\tfrac{a}{ab},\\tfrac{ca}{a},\\tfrac{abc}{c}\\), the sequence \\(2,1,3,2,4\\) spells a·b·ca·a·abc on top and ab·ca·a·ab·c on the bottom: both read abcaaabc, a match of five dominoes, and no shorter one exists.",
+          "シプサーのドミノ \\(\\tfrac{b}{ca},\\tfrac{a}{ab},\\tfrac{ca}{a},\\tfrac{abc}{c}\\) では、列 \\(2,1,3,2,4\\) は上で a·b·ca·a·abc、下で ab·ca·a·ab·c となり、どちらも abcaaabc と読めます。5枚のドミノの一致で、これより短いものはありません。"
+        ],
+        "caution": [
+          "The problem stays undecidable even with only a few dominoes over a two-letter alphabet; with a one-letter alphabet, or with two dominoes, it becomes decidable.",
+          "問題は、2文字のアルファベット上の少数のドミノでも決定不能のままです。1文字のアルファベットや、ドミノが2枚の場合には判定可能になります。"
+        ],
+        "question": [
+          "Why are the yes instances semi-decidable but not decidable?",
+          "「はい」となる例が半決定可能でも決定可能でないのはなぜですか？"
+        ],
+        "answer": [
+          "Searching sequences by length finds a match whenever one exists, but when none exists the search runs forever, and a decider for all instances would decide the halting problem.",
+          "列を長さの順に探せば、一致があれば必ず見つかりますが、一致がなければ探索は永遠に続きます。そしてすべての例の判定器があれば、停止問題を判定できてしまうからです。"
+        ],
+        "params": [
+          [
+            "inst",
+            "Domino set",
+            "ドミノの組",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "Sipser",
+                "シプサー"
+              ],
+              [
+                "Three dominoes",
+                "3枚"
+              ],
+              [
+                "Binary",
+                "2進"
+              ],
+              [
+                "No match",
+                "一致なし"
+              ]
+            ]
+          ]
+        ],
+        "source": "Stanford Encyclopedia of Philosophy · Turing Machines",
+        "url": "https://plato.stanford.edu/entries/turing-machine/"
       }
     ]
   },
