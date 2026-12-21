@@ -104,6 +104,10 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'group-theory': ['group-actions', 'symmetry-tilings', 'simple-groups', 'representation-theory', 'galois-theory', 'combinatorics', 'free-groups'],
+    'polarization-coherence': ['optics', 'quantum-information'],
+    'kinetic-theory': ['viscous-flow', 'heat-transfer'],
+    'masonry-arches': ['suspension-bridges', 'convex-geometry'],
     'interference-diffraction': ['acoustics'],
     'fourier-optics': ['camera-lenses', 'microprocessors'],
     'fluctuations-brownian-motion': ['markov-chains', 'neuron-biophysics'],
@@ -139,11 +143,11 @@
     'number-theory': ['information-theory', 'graph-theory'],
     'partial-differential-equations': ['classical-mechanics', 'thermodynamics'],
     'linear-algebra': ['quantum-mechanics', 'calculus-of-variations'],
-    'fourier-analysis': ['optics', 'information-theory'],
+    'fourier-analysis': ['optics', 'information-theory', 'fourier-transform', 'wavelets', 'distributions', 'approximation-theory', 'uniform-convergence', 'hilbert-spaces'],
     'dynamical-systems': ['classical-mechanics', 'nonlinear-oscillators-chaos', 'geophysical-fluids'],
     'differential-geometry': ['calculus-of-variations', 'algebraic-topology'],
     'statistical-mechanics': ['thermodynamics', 'probability-inference', 'quantum-mechanics'],
-    'measure-theory': ['probability-inference', 'numerical-analysis', 'partial-differential-equations'],
+    'measure-theory': ['probability-inference', 'numerical-analysis', 'partial-differential-equations', 'fractal-geometry', 'ergodic-theory', 'martingales', 'limit-theorems', 'multiple-integrals', 'functional-analysis', 'hilbert-spaces'],
     'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory', 'stochastic-processes', 'spectral-graph-theory'],
     'differential-forms': ['differential-geometry', 'algebraic-topology', 'electromagnetism'],
     'general-relativity': ['special-relativity', 'differential-geometry', 'classical-mechanics'],
@@ -321,6 +325,11 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'measure-theory': ['sequences-series', 'calculus', 'ordinals-cardinals'],
+    'group-theory': ['number-theory'],
+    'polarization-coherence': ['em-waves-in-media', 'linear-algebra'],
+    'kinetic-theory': ['statistical-mechanics', 'probability-inference'],
+    'masonry-arches': ['structural-mechanics', 'calculus-of-variations'],
     'interference-diffraction': ['linear-waves', 'fourier-analysis', 'optics'],
     'fourier-optics': ['interference-diffraction', 'fourier-analysis'],
     'fluctuations-brownian-motion': ['stochastic-processes', 'statistical-mechanics'],
@@ -494,7 +503,7 @@
     'numerical-analysis': ['calculus'],                    // Derivatives and integrals
     'dynamical-systems': ['calculus', 'ordinary-differential-equations', 'linear-algebra'],                    // Derivatives and integrals
     'partial-differential-equations': ['calculus'],                    // Derivatives and integrals
-    'fourier-analysis': ['calculus'],                    // Derivatives and integrals
+    'fourier-analysis': ['calculus', 'sequences-series'],                    // Derivatives and integrals
     // Undergraduate pure math core, batch 1 (December 2026)
     'proofs': ['set-theory'],
     'real-numbers': ['set-theory', 'sequences-series', 'proofs'],

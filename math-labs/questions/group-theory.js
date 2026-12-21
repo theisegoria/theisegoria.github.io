@@ -326,4 +326,227 @@
       };
     },
   ];
+
+  /* ---------- 4. Lagrange, cosets, normal subgroups and quotients ---------- */
+  const YN = (yes) => ({ type: 'choice', opts: [['Yes', 'はい'], ['No', 'いいえ']], v: yes ? 0 : 1, fixed: true });
+  Q['gt-lagrange'] = [
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const n = r.int(3, 8), divs = [1, 2, 4, 2 * n, n].filter((h) => (2 * n) % h === 0), h = r.pick(divs);
+        return {
+          q: [`The dihedral group $D_{${n}}$ has order $${2 * n}$. A subgroup $H$ has order $${h}$. How many left cosets $gH$ are there?`, `二面体群 $D_{${n}}$ の位数は $${2 * n}$ です。部分群 $H$ の位数が $${h}$ のとき、左剰余類 $gH$ はいくつありますか。`],
+          a: { type: 'int', v: 2 * n / h },
+          hint: ['The cosets are disjoint and all have $|H|$ elements.', '剰余類は互いに素で、どれも $|H|$ 個の元をもちます。'],
+          sol: [[`The left cosets partition $G$ into blocks of size $|H|=${h}$, so their number is $[G:H]=|G|/|H|=${2 * n}/${h}$.`, `左剰余類は $G$ を大きさ $|H|=${h}$ のブロックに分けるので、その個数は $[G:H]=|G|/|H|=${2 * n}/${h}$ です。`], [`$[G:H]=${2 * n / h}$. This counting argument is the whole proof of Lagrange's theorem.`, `$[G:H]=${2 * n / h}$ です。この数え上げがラグランジュの定理の証明のすべてです。`]],
+        };
+      }
+      const N = r.pick([12, 16, 18, 20, 24, 30, 36]), k = r.pick([5, 7, 8, 9, 10, 12].filter((x) => x < N)), yes = N % k === 0;
+      return {
+        q: [`Can a group of order $${N}$ have a subgroup of order $${k}$? (Answer what Lagrange's theorem allows.)`, `位数 $${N}$ の群は位数 $${k}$ の部分群をもてますか。（ラグランジュの定理が許すかどうかを答えてください。）`],
+        a: YN(yes),
+        hint: ['The order of a subgroup divides the order of the group.', '部分群の位数は群の位数を割り切ります。'],
+        sol: [[`$${k}$ ${yes ? 'divides' : 'does not divide'} $${N}$.`, `$${k}$ は $${N}$ を${yes ? '割り切ります' : '割り切りません'}。`], [yes ? `Lagrange does not rule it out. (The converse of Lagrange fails in general, e.g. $A_4$ of order $12$ has no subgroup of order $6$.)` : `So no such subgroup can exist: its cosets would split $${N}$ elements into blocks of $${k}$.`, yes ? `ラグランジュの定理はそれを否定しません。（ラグランジュの定理の逆は一般には成り立たず、たとえば位数 $12$ の $A_4$ には位数 $6$ の部分群がありません。）` : `したがってそのような部分群は存在できません。剰余類が $${N}$ 個の元を $${k}$ 個ずつのブロックに分けることになるからです。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), n = r.int(3, 8);
+      if (form === 0) {
+        const k = r.int(1, n - 1), good = tex([k, 1]);
+        const opts = [[`$${good}$`, `$${good}$`], [`$${tex([mod(-k, n), 1])}$`, `$${tex([mod(-k, n), 1])}$`], ['$s$', '$s$'], [`$${tex([mod(k + 1, n), 0])}$`, `$${tex([mod(k + 1, n), 0])}$`]];
+        const uniq = []; const seen = new Set(); for (const o of opts) if (!seen.has(o[0])) { seen.add(o[0]); uniq.push(o); }
+        return {
+          q: [`In $D_{${n}}$ let $H=\\langle s\\rangle=\\{e,s\\}$. The left coset $${rk(k)}H$ contains $${rk(k)}$ and which other element?`, `$D_{${n}}$ で $H=\\langle s\\rangle=\\{e,s\\}$ とします。左剰余類 $${rk(k)}H$ は $${rk(k)}$ と、もう1つどの元を含みますか。`],
+          a: { type: 'choice', opts: uniq, v: 0 },
+          hint: ['$gH=\\{ge,gs\\}$: multiply on the right.', '$gH=\\{ge,gs\\}$：右から掛けます。'],
+          sol: [[`$${rk(k)}H=\\{${rk(k)}e,\\ ${rk(k)}s\\}$.`, `$${rk(k)}H=\\{${rk(k)}e,\\ ${rk(k)}s\\}$ です。`], [`So the other element is $${good}$. The right coset $H${rk(k)}=\\{${rk(k)},\\ s${rk(k)}\\}=\\{${rk(k)},\\ ${tex([mod(-k, n), 1])}\\}$ is different, which is why $\\langle s\\rangle$ is not normal.`, `したがってもう1つの元は $${good}$ です。右剰余類 $H${rk(k)}=\\{${rk(k)},\\ s${rk(k)}\\}=\\{${rk(k)},\\ ${tex([mod(-k, n), 1])}\\}$ は異なり、だから $\\langle s\\rangle$ は正規ではありません。`]],
+          set: { n, sub: 2, d: 1, g: k },
+        };
+      }
+      const d = r.int(1, n), g = gcd(n, d), ord = n / g;
+      return {
+        q: [`How many left cosets does $H=\\langle r^{${d}}\\rangle$ have in $D_{${n}}$?`, `$D_{${n}}$ における $H=\\langle r^{${d}}\\rangle$ の左剰余類はいくつありますか。`],
+        a: { type: 'int', v: 2 * g },
+        hint: ['The order of $r^d$ in a cyclic group of order $n$ is $n/\\gcd(n,d)$.', '位数 $n$ の巡回群の中での $r^d$ の位数は $n/\\gcd(n,d)$ です。'],
+        sol: [[`$|H|=\\operatorname{ord}(r^{${d}})=${n}/\\gcd(${n},${d})=${ord}$.`, `$|H|=\\operatorname{ord}(r^{${d}})=${n}/\\gcd(${n},${d})=${ord}$ です。`], [`$[D_{${n}}:H]=${2 * n}/${ord}=${2 * g}$ cosets, each of size $${ord}$.`, `$[D_{${n}}:H]=${2 * n}/${ord}=${2 * g}$ 個の剰余類があり、それぞれ大きさ $${ord}$ です。`]],
+        set: { n, sub: 0, d, g: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2), n = r.int(3, 8);
+      if (form === 0) {
+        const d = r.int(1, n), g = gcd(n, d), yes = g <= 2;
+        return {
+          q: [`Is $H=\\langle r^{${d}},s\\rangle$ a normal subgroup of $D_{${n}}$?`, `$H=\\langle r^{${d}},s\\rangle$ は $D_{${n}}$ の正規部分群ですか。`],
+          a: YN(yes),
+          hint: ['Find $|H|$ and the index. A subgroup of index $2$ is always normal; otherwise test $rsr^{-1}$.', '$|H|$ と指数を求めます。指数 $2$ の部分群は常に正規です。そうでなければ $rsr^{-1}$ を調べます。'],
+          sol: [[`$\\langle r^{${d}}\\rangle=\\langle r^{${g}}\\rangle$ has order $${n / g}$, and adding $s$ doubles it: $|H|=${2 * n / g}$, index $${g}$.`, `$\\langle r^{${d}}\\rangle=\\langle r^{${g}}\\rangle$ の位数は $${n / g}$ で、$s$ を加えると2倍になり、$|H|=${2 * n / g}$、指数は $${g}$ です。`], [yes ? (g === 1 ? `Index $1$: $H$ is all of $D_{${n}}$, trivially normal.` : 'Index $2$: the two left cosets are $H$ and its complement, and so are the two right cosets, so $H$ is normal.') : `Not normal: $rsr^{-1}=r^2s$, which lies in $H$ only if $${g}$ divides $2$; it does not.`, yes ? (g === 1 ? `指数 $1$ なので $H$ は $D_{${n}}$ 全体で、自明に正規です。` : '指数 $2$ なので、2つの左剰余類は $H$ とその補集合で、右剰余類も同じです。したがって $H$ は正規です。') : `正規ではありません。$rsr^{-1}=r^2s$ が $H$ に入るのは $${g}$ が $2$ を割り切るときだけで、そうなっていないからです。`]],
+          set: { n, sub: 1, d, g: 1 },
+        };
+      }
+      if (form === 1) {
+        const d = r.int(1, n), g = gcd(n, d);
+        return {
+          q: [`What is the order of the quotient group $D_{${n}}/\\langle r^{${d}}\\rangle$?`, `商群 $D_{${n}}/\\langle r^{${d}}\\rangle$ の位数はいくつですか。`],
+          a: { type: 'int', v: 2 * g },
+          hint: ['$\\langle r^d\\rangle$ is normal (conjugating a rotation gives a rotation), and $|G/H|=|G|/|H|$.', '$\\langle r^d\\rangle$ は正規です（回転を共役しても回転です）。そして $|G/H|=|G|/|H|$ です。'],
+          sol: [[`$|\\langle r^{${d}}\\rangle|=${n / g}$, so $|G/H|=${2 * n}/${n / g}=${2 * g}$.`, `$|\\langle r^{${d}}\\rangle|=${n / g}$ なので $|G/H|=${2 * n}/${n / g}=${2 * g}$ です。`], [`The quotient is generated by the images of $r$ and $s$ with $\\bar r^{${g}}=\\bar e$, so it is ${g === 1 ? 'the group of order $2$' : g === 2 ? 'the Klein four-group, $D_2$' : `$D_{${g}}$`}${g <= 2 ? ', which is abelian' : ', which is not abelian'}.`, `商群は $r$ と $s$ の像で生成され $\\bar r^{${g}}=\\bar e$ なので、${g === 1 ? '位数 $2$ の群' : g === 2 ? 'クラインの四元群 $D_2$' : `$D_{${g}}$`}です。${g <= 2 ? 'これは可換です。' : 'これは可換ではありません。'}`]],
+          set: { n, sub: 0, d, g: 1 },
+        };
+      }
+      const good = tex([2 % n, 1]);
+      const opts = [[`$${good}$`, `$${good}$`], ['$s$', '$s$'], [`$${tex([mod(-2, n), 1])}$`, `$${tex([mod(-2, n), 1])}$`], ['$rs$', '$rs$']];
+      const uniq = []; const seen = new Set(); for (const o of opts) if (!seen.has(o[0])) { seen.add(o[0]); uniq.push(o); }
+      return {
+        q: [`In $D_{${n}}$, compute $rsr^{-1}$, and decide from it whether $\\langle s\\rangle$ is normal.`, `$D_{${n}}$ で $rsr^{-1}$ を計算し、それから $\\langle s\\rangle$ が正規かどうかを判断してください。`],
+        a: { type: 'choice', opts: uniq, v: 0 },
+        hint: ['Use $sr^{-1}=rs$.', '$sr^{-1}=rs$ を使います。'],
+        sol: [[`$rsr^{-1}=r(sr^{-1})=r(rs)=r^2s$.`, `$rsr^{-1}=r(sr^{-1})=r(rs)=r^2s$ です。`], [`$r^2s\\ne s$ for $n=${n}\\ge3$, so $r\\langle s\\rangle r^{-1}=\\{e,r^2s\\}\\ne\\langle s\\rangle$: the subgroup is not normal, and its left and right cosets differ.`, `$n=${n}\\ge3$ では $r^2s\\ne s$ なので、$r\\langle s\\rangle r^{-1}=\\{e,r^2s\\}\\ne\\langle s\\rangle$ です。この部分群は正規ではなく、左右の剰余類が異なります。`]],
+        set: { n, sub: 2, d: 1, g: 1 },
+      };
+    },
+  ];
+
+  /* ---------- 5. homomorphisms and the first isomorphism theorem ---------- */
+  Q['gt-homomorphism'] = [
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const m = r.int(3, 12), n = m * r.int(1, 2), a = r.int(1, m - 1), x = r.int(1, n - 1), v = (a * x) % m;
+        return {
+          q: [`For $\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$, $\\varphi(x)=${a}x\\bmod ${m}$, find $\\varphi(${x})$.`, `$\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$、$\\varphi(x)=${a}x\\bmod ${m}$ について $\\varphi(${x})$ を求めてください。`],
+          a: { type: 'int', v },
+          hint: ['Multiply, then reduce modulo the codomain.', '掛けてから終域の法で割った余りをとります。'],
+          sol: [[`$${a}\\cdot${x}=${a * x}$.`, `$${a}\\cdot${x}=${a * x}$ です。`], [`$${a * x}\\bmod ${m}=${v}$.`, `$${a * x}\\bmod ${m}=${v}$ です。`]],
+          set: { n, m, a, x },
+        };
+      }
+      const n = r.int(2, 18), m = r.int(2, 18), a = r.int(1, Math.min(m, 23)), yes = (a * n) % m === 0;
+      return {
+        q: [`Is $x\\mapsto ${a}x\\bmod ${m}$ a well-defined map $\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$?`, `$x\\mapsto ${a}x\\bmod ${m}$ は $\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$ のうまく定義された写像ですか。`],
+        a: YN(yes),
+        hint: ['$x$ and $x+n$ are the same element of $\\mathbb Z_n$; they must have the same image.', '$x$ と $x+n$ は $\\mathbb Z_n$ の同じ元なので、像も同じでなければなりません。'],
+        sol: [[`The images of $x$ and $x+${n}$ differ by $${a}\\cdot${n}=${a * n}$, which is ${yes ? '' : 'not '}a multiple of $${m}$.`, `$x$ と $x+${n}$ の像の差は $${a}\\cdot${n}=${a * n}$ で、これは $${m}$ の倍数で${yes ? 'す' : 'はありません'}。`], [yes ? 'So the rule respects the equivalence and defines a homomorphism.' : 'So the same element would have two images: the rule does not define a function on $\\mathbb Z_n$.', yes ? 'したがって規則は同値関係と両立し、準同型を定めます。' : 'したがって同じ元に2つの像ができてしまい、規則は $\\mathbb Z_n$ 上の関数を定めません。']],
+        set: { n, m, a: Math.min(a, 23), x: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      let n, m, a; do { m = r.int(2, 16); n = r.int(2, 24); a = r.int(1, m - 1); } while ((a * n) % m !== 0 || m < 2);
+      const g = gcd(a, m), im = m / g, ker = n / im;
+      if (form === 0) return {
+        q: [`$\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$, $x\\mapsto${a}x$, is a homomorphism. How many elements does $\\ker\\varphi$ have?`, `$\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$、$x\\mapsto${a}x$ は準同型です。$\\ker\\varphi$ の元はいくつですか。`],
+        a: { type: 'int', v: ker },
+        hint: ['Find the image first: the multiples of $\\gcd(a,m)$ in $\\mathbb Z_m$. Then use $|\\ker|\\cdot|\\operatorname{im}|=n$.', 'まず像を求めます。像は $\\mathbb Z_m$ の中の $\\gcd(a,m)$ の倍数です。次に $|\\ker|\\cdot|\\operatorname{im}|=n$ を使います。'],
+        sol: [[`The image is generated by $${a}$ in $\\mathbb Z_{${m}}$, the multiples of $\\gcd(${a},${m})=${g}$, so $|\\operatorname{im}\\varphi|=${m}/${g}=${im}$.`, `像は $\\mathbb Z_{${m}}$ で $${a}$ が生成するもの、つまり $\\gcd(${a},${m})=${g}$ の倍数なので、$|\\operatorname{im}\\varphi|=${m}/${g}=${im}$ です。`], [`By the first isomorphism theorem $|\\ker\\varphi|=${n}/${im}=${ker}$; the kernel is the multiples of $${n / ker}$ in $\\mathbb Z_{${n}}$.`, `第1同型定理より $|\\ker\\varphi|=${n}/${im}=${ker}$ で、核は $\\mathbb Z_{${n}}$ の中の $${n / ker}$ の倍数です。`]],
+        set: { n, m, a, x: 1 },
+      };
+      return {
+        q: [`$\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$, $x\\mapsto${a}x$, is a homomorphism. How many elements does its image have?`, `$\\varphi\\colon\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$、$x\\mapsto${a}x$ は準同型です。像の元はいくつですか。`],
+        a: { type: 'int', v: im },
+        hint: ['The image is the subgroup of $\\mathbb Z_m$ generated by $a$.', '像は $\\mathbb Z_m$ の中で $a$ が生成する部分群です。'],
+        sol: [[`The subgroup generated by $${a}$ in $\\mathbb Z_{${m}}$ is generated by $\\gcd(${a},${m})=${g}$.`, `$\\mathbb Z_{${m}}$ で $${a}$ が生成する部分群は $\\gcd(${a},${m})=${g}$ で生成されます。`], [`It has $${m}/${g}=${im}$ elements, and each fiber is a coset of a kernel of size $${ker}$: $${ker}\\cdot${im}=${n}$.`, `元は $${m}/${g}=${im}$ 個で、各ファイバーは大きさ $${ker}$ の核の剰余類です：$${ker}\\cdot${im}=${n}$。`]],
+        set: { n, m, a, x: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const n = r.int(2, 24), m = r.int(2, 24), g = gcd(n, m);
+        return {
+          q: [`How many group homomorphisms $\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$ are there?`, `群準同型 $\\mathbb Z_{${n}}\\to\\mathbb Z_{${m}}$ はいくつありますか。`],
+          a: { type: 'int', v: g },
+          hint: ['A homomorphism is fixed by $\\varphi(1)=a$, and it is well defined exactly when $n\\cdot a\\equiv0\\pmod m$.', '準同型は $\\varphi(1)=a$ で決まり、$n\\cdot a\\equiv0\\pmod m$ のときちょうどうまく定義されます。'],
+          sol: [[`We need $m\\mid na$, that is $\\frac{m}{\\gcd(n,m)}\\mid a$: $a$ must be a multiple of $${m / g}$ in $\\mathbb Z_{${m}}$.`, `$m\\mid na$、つまり $\\frac{m}{\\gcd(n,m)}\\mid a$ が必要で、$a$ は $\\mathbb Z_{${m}}$ の中の $${m / g}$ の倍数でなければなりません。`], [`There are $${m}/${m / g}=\\gcd(${n},${m})=${g}$ such $a$, so $${g}$ homomorphisms${g === 1 ? ': only the zero map' : ''}.`, `そのような $a$ は $${m}/${m / g}=\\gcd(${n},${m})=${g}$ 個なので、準同型は $${g}$ 個です${g === 1 ? '（零写像だけ）' : ''}。`]],
+          set: { n, m, a: (m / g) % m, x: 1 },
+        };
+      }
+      const N = r.pick([6, 8, 10, 12, 24]), kind = r.int(0, 1);
+      return {
+        q: kind ? [`A homomorphism maps a group of order $${2 * N}$ onto a group of order $${N}$. What is the order of its kernel?`, `位数 $${2 * N}$ の群から位数 $${N}$ の群への全射準同型があります。核の位数はいくつですか。`]
+          : [`The sign map $D_{${N}}\\to\\{\\pm1\\}$ sends rotations to $1$ and reflections to $-1$. What is the order of its kernel?`, `符号写像 $D_{${N}}\\to\\{\\pm1\\}$ は回転を $1$ に、反転を $-1$ に送ります。核の位数はいくつですか。`],
+        a: { type: 'int', v: kind ? 2 : N },
+        hint: ['First isomorphism theorem: $G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$, so $|\\ker\\varphi|=|G|/|\\operatorname{im}\\varphi|$.', '第1同型定理：$G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$ なので $|\\ker\\varphi|=|G|/|\\operatorname{im}\\varphi|$ です。'],
+        sol: kind ? [[`The image is the whole target, of order $${N}$.`, `像は行き先全体で、位数は $${N}$ です。`], [`$|\\ker|=${2 * N}/${N}=2$: every element of the target has exactly $2$ preimages.`, `$|\\ker|=${2 * N}/${N}=2$ です。行き先のどの元にもちょうど $2$ 個の逆像があります。`]]
+          : [[`The map is onto $\\{\\pm1\\}$ (it is a homomorphism because composing two reflections gives a rotation), so the image has order $2$.`, `この写像は $\\{\\pm1\\}$ への全射です（2つの反転の合成は回転なので準同型です）。像の位数は $2$ です。`], [`$|\\ker|=${2 * N}/2=${N}$: the kernel is the rotation subgroup $\\langle r\\rangle$, which is therefore normal, with quotient $D_{${N}}/\\langle r\\rangle\\cong\\{\\pm1\\}$.`, `$|\\ker|=${2 * N}/2=${N}$ です。核は回転の部分群 $\\langle r\\rangle$ で、したがって正規であり、商は $D_{${N}}/\\langle r\\rangle\\cong\\{\\pm1\\}$ です。`]],
+      };
+    },
+  ];
+
+  /* ---------- 6. rotation groups of the tetrahedron and the cube ---------- */
+  const SOL = [
+    { en: 'regular tetrahedron', ja: '正四面体', G: 12, parts: { face: 4, vertex: 4, edge: 6 }, burn: (c) => (c ** 4 + 11 * c * c) / 12, burnTex: '\\frac{c^4+11c^2}{12}', burnNum: (c) => `\\frac{${c}^4+11\\cdot${c}^2}{12}` },
+    { en: 'cube', ja: '立方体', G: 24, parts: { face: 6, vertex: 8, edge: 12 }, burn: (c) => (c ** 6 + 3 * c ** 4 + 12 * c ** 3 + 8 * c * c) / 24, burnTex: '\\frac{c^6+3c^4+12c^3+8c^2}{24}', burnNum: (c) => `\\frac{${c}^6+3\\cdot${c}^4+12\\cdot${c}^3+8\\cdot${c}^2}{24}` },
+  ];
+  const PART = { face: ['face', '面'], vertex: ['vertex', '頂点'], edge: ['edge', '辺'] };
+  Q['gt-cube'] = [
+    (r) => {
+      const form = r.int(0, 1), si = r.int(0, 1), S = SOL[si];
+      if (form === 0) {
+        const part = r.pick(['face', 'vertex']), cnt = S.parts[part], stab = S.G / cnt;
+        return {
+          q: [`A ${S.en} has $${cnt}$ ${PART[part][0]}s, any of which a rotation can carry to any other, and exactly $${stab}$ rotations (including the identity) keep a given ${PART[part][0]} in place. How many rotational symmetries does it have?`, `${S.ja}には $${cnt}$ 個の${PART[part][1]}があり、どの${PART[part][1]}も回転で他のどれにでも移せます。ある${PART[part][1]}をその場所に保つ回転は（恒等変換を含めて）ちょうど $${stab}$ 個です。回転対称はいくつありますか。`],
+          a: { type: 'int', v: S.G },
+          hint: ['Orbit-stabilizer: $|G|=|\\text{orbit}|\\cdot|\\text{stabilizer}|$.', '軌道・固定部分群の定理：$|G|=|\\text{軌道}|\\cdot|\\text{固定部分群}|$。'],
+          sol: [[`The orbit has $${cnt}$ elements and the stabilizer has $${stab}$.`, `軌道の元は $${cnt}$ 個、固定部分群の元は $${stab}$ 個です。`], [`$|G|=${cnt}\\cdot${stab}=${S.G}$: the cosets of the stabilizer correspond one to one with the places the ${PART[part][0]} can go.`, `$|G|=${cnt}\\cdot${stab}=${S.G}$ です。固定部分群の剰余類が、その${PART[part][1]}の行き先と1対1に対応します。`]],
+          set: { solid: si, axis: 1, k: 1, c: 2 },
+        };
+      }
+      const t = si ? r.pick(['face', 'vertex', 'edge']) : r.pick(['vertex', 'edge']), ord = t === 'face' ? 4 : t === 'vertex' ? 3 : 2;
+      const desc = { face: ['an axis through the centers of two opposite faces', '向かい合う2つの面の中心を通る軸'], vertex: [si ? 'an axis through two opposite vertices' : 'an axis through a vertex and the center of the opposite face', si ? '向かい合う2つの頂点を通る軸' : '頂点と向かいの面の中心を通る軸'], edge: ['an axis through the midpoints of two opposite edges', '向かい合う2つの辺の中点を通る軸'] }[t];
+      return {
+        q: [`What is the order of the smallest nonzero rotation of a ${S.en} about ${desc[0]}?`, `${S.ja}の、${desc[1]}のまわりの最小の（0でない）回転の位数はいくつですか。`],
+        a: { type: 'int', v: ord },
+        hint: ['Look along the axis: how many times does the picture repeat in a full turn?', '軸に沿って見ると、1回転の間に図は何回繰り返しますか。'],
+        sol: [[`Seen along this axis the ${S.en} has ${ord}-fold symmetry, so the smallest turn is $360^\\circ/${ord}=${360 / ord}^\\circ$.`, `この軸に沿って見ると${S.ja}は ${ord} 回対称なので、最小の回転は $360^\\circ/${ord}=${360 / ord}^\\circ$ です。`], [`Its order is $${ord}$: applying it $${ord}$ times gives the identity.`, `その位数は $${ord}$ で、$${ord}$ 回施すと恒等変換になります。`]],
+        set: { solid: si, axis: si ? (t === 'face' ? 1 : t === 'vertex' ? 4 : 8) : (t === 'vertex' ? 1 : 5), k: 1, c: 2 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const si = r.int(0, 1), c = r.int(2, 5), S = SOL[si], v = S.burn(c);
+        return {
+          q: [`Each face of a ${S.en} is painted with one of $c=${c}$ colors. How many colorings are different up to rotation?`, `${S.ja}の各面を $c=${c}$ 色のどれかで塗ります。回転で重なるものを同じとみなすと、塗り方は何通りですか。`],
+          a: { type: 'int', v },
+          hint: [`Burnside: average $c^{\\#\\text{cycles}}$ over the ${S.G} rotations; the result is $${S.burnTex}$.`, `バーンサイド：${S.G} 個の回転について $c^{\\#\\text{サイクル}}$ を平均すると $${S.burnTex}$ になります。`],
+          sol: [[si ? 'The identity fixes $c^6$ colorings; the 6 quarter turns $c^3$ each; the 3 half turns about face axes $c^4$; the 8 vertex turns $c^2$; the 6 edge turns $c^3$.' : 'The identity fixes $c^4$ colorings; each of the 8 vertex turns has cycles $(3)(1)$ and fixes $c^2$; each of the 3 edge turns has cycles $(2)(2)$ and fixes $c^2$.', si ? '恒等変換は $c^6$ 通りを固定し、6個の4分の1回転はそれぞれ $c^3$、面の軸の3個の半回転は $c^4$、頂点の軸の8個の回転は $c^2$、辺の軸の6個の回転は $c^3$ を固定します。' : '恒等変換は $c^4$ 通りを固定し、頂点の軸の8個の回転はサイクル $(3)(1)$ で $c^2$、辺の軸の3個の回転はサイクル $(2)(2)$ で $c^2$ を固定します。'], [`With $c=${c}$: $${S.burnNum(c)}=${v}$.`, `$c=${c}$ では $${S.burnNum(c)}=${v}$ です。`]],
+          set: { solid: si, axis: 1, k: 1, c: Math.min(c, 4) },
+        };
+      }
+      const si = r.int(0, 1), S = SOL[si];
+      const kinds = si ? [['90° turns about face axes', '面の軸のまわりの90°回転', 6, 'three axes, two directions each', '3本の軸、それぞれ2方向'], ['180° turns about face axes', '面の軸のまわりの180°回転', 3, 'one for each of the three axes', '3本の軸それぞれに1つ'], ['120° turns about vertex axes', '頂点の軸のまわりの120°回転', 8, 'four axes, two directions each', '4本の軸、それぞれ2方向'], ['180° turns about edge axes', '辺の軸のまわりの180°回転', 6, 'one for each of the six axes', '6本の軸それぞれに1つ']]
+        : [['120° turns about vertex axes', '頂点の軸のまわりの120°回転', 8, 'four axes, two directions each', '4本の軸、それぞれ2方向'], ['180° turns about edge axes', '辺の軸のまわりの180°回転', 3, 'one for each of the three axes', '3本の軸それぞれに1つ']];
+      const K = r.pick(kinds);
+      return {
+        q: [`How many rotational symmetries of a ${S.en} are ${K[0].replace('°', '^\\circ').replace(/(\d+)\^\\circ/, '$$$1^\\circ$$')}?`, `${S.ja}の回転対称のうち、${K[1].replace(/(\d+)°/, '$$$1^\\circ$$')}はいくつありますか。`],
+        a: { type: 'int', v: K[2] },
+        hint: ['Count the axes of that kind, then the nonidentity turns about each.', 'その種類の軸の本数を数え、それぞれのまわりの恒等変換でない回転を数えます。'],
+        sol: [[`${K[3][0].toUpperCase() + K[3].slice(1)}: $${K[2]}$ rotations.`, `${K[4]}なので $${K[2]}$ 個です。`], [`These form one conjugacy class, and all the classes add up to $${S.G}$ with the identity.`, `これらは1つの共役類をなし、恒等変換とあわせてすべての類の和は $${S.G}$ になります。`]],
+        set: { solid: si, axis: 1, k: 1, c: 2 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const c = r.int(2, 4), t = r.pick(['vertex', 'face90', 'face180', 'edge']);
+        const info = { vertex: ['a $120^\\circ$ rotation about a vertex axis', '頂点の軸のまわりの $120^\\circ$ 回転', 2, '$(3)(3)$', 4], face90: ['a $90^\\circ$ rotation about a face axis', '面の軸のまわりの $90^\\circ$ 回転', 3, '$(4)(1)(1)$', 1], face180: ['a $180^\\circ$ rotation about a face axis', '面の軸のまわりの $180^\\circ$ 回転', 4, '$(2)(2)(1)(1)$', 1], edge: ['a $180^\\circ$ rotation about an edge axis', '辺の軸のまわりの $180^\\circ$ 回転', 3, '$(2)(2)(2)$', 8] }[t];
+        return {
+          q: [`The faces of a cube are colored with $${c}$ colors in all possible ways. How many of these colorings are left unchanged by ${info[0]}?`, `立方体の面を $${c}$ 色であらゆる方法で塗ります。そのうち${info[1]}で変わらない塗り方はいくつですか。`],
+          a: { type: 'int', v: c ** info[2] },
+          hint: ['A coloring is fixed exactly when every cycle of faces is a single color.', '塗り方が固定されるのは、面のどのサイクルも1色で塗られているときちょうどです。'],
+          sol: [[`This rotation permutes the six faces with cycle type ${info[3]}: $${info[2]}$ cycles.`, `この回転は6つの面をサイクル型 ${info[3]} で入れ替え、サイクルは $${info[2]}$ 個です。`], [`Each cycle gets one color freely: $${c}^{${info[2]}}=${c ** info[2]}$ fixed colorings, the term this class contributes to Burnside's average.`, `各サイクルに自由に1色を選べるので、固定される塗り方は $${c}^{${info[2]}}=${c ** info[2]}$ 通りです。これがこの類のバーンサイドの平均への寄与です。`]],
+          set: { solid: 1, axis: info[4], k: t === 'face180' ? 2 : 1, c },
+        };
+      }
+      const si = r.int(0, 1), S = SOL[si], part = r.pick(['vertex', 'edge']), cnt = S.parts[part], v = S.G / cnt;
+      return {
+        q: [`How many rotations of a ${S.en} (including the identity) map a given ${PART[part][0]} to itself, possibly reversing it?`, `${S.ja}の回転のうち（恒等変換を含めて）、ある${PART[part][1]}を（向きが逆になってもよいので）それ自身に移すものはいくつありますか。`],
+        a: { type: 'int', v },
+        hint: [`All $${cnt}$ ${PART[part][0]}s lie in one orbit; use orbit-stabilizer with $|G|=${S.G}$.`, `$${cnt}$ 個の${PART[part][1]}はすべて1つの軌道に入ります。$|G|=${S.G}$ として軌道・固定部分群の定理を使います。`],
+        sol: [[`$|\\text{stabilizer}|=|G|/|\\text{orbit}|=${S.G}/${cnt}$.`, `$|\\text{固定部分群}|=|G|/|\\text{軌道}|=${S.G}/${cnt}$ です。`], [`That is $${v}$: ${part === 'vertex' ? 'the turns about the axis through that vertex' : 'the identity and the half turn about the axis through the edge midpoint'}.`, `つまり $${v}$ 個で、${part === 'vertex' ? 'その頂点を通る軸のまわりの回転' : '恒等変換と、その辺の中点を通る軸のまわりの半回転'}です。`]],
+        set: { solid: si, axis: 1, k: 1, c: 2 },
+      };
+    },
+  ];
 })();

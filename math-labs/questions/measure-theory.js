@@ -299,4 +299,217 @@
       };
     },
   ];
+
+  /* ---------- 4. the Cantor set, outer measure and the Vitali set ---------- */
+  const YN = (yes) => ({ type: 'choice', opts: [['Yes', 'はい'], ['No', 'いいえ']], v: yes ? 0 : 1, fixed: true });
+  Q['mt-cantor'] = [
+    (r) => {
+      const form = r.int(0, 1), k = r.int(1, 10);
+      if (form === 0) return {
+        q: [`What is the total length $\\lambda(C_{${k}})$ of the ${k}th stage of the middle-thirds Cantor construction?`, `中央の3分の1を取り除くカントールの構成の第 ${k} 段階 $\\lambda(C_{${k}})$ の全長はいくつですか。`],
+        a: { type: 'num', v: (2 / 3) ** k, show: `(2/3)^{${k}}` },
+        hint: ['Each stage keeps two thirds of every interval.', '各段階でどの区間もその3分の2が残ります。'],
+        sol: [[`$C_{${k}}$ has $2^{${k}}$ intervals of length $3^{-${k}}$.`, `$C_{${k}}$ は長さ $3^{-${k}}$ の区間を $2^{${k}}$ 個もちます。`], [`$\\lambda(C_{${k}})=(2/3)^{${k}}\\approx${n((2 / 3) ** k)}$, which tends to $0$: the Cantor set has measure $0$.`, `$\\lambda(C_{${k}})=(2/3)^{${k}}\\approx${n((2 / 3) ** k)}$ で、$0$ に近づきます。カントール集合の測度は $0$ です。`]],
+        set: { level: k, x: 0.25, guess: 0.05 },
+      };
+      return {
+        q: [`How much length has been removed from $[0,1]$ after ${k} stages of the Cantor construction?`, `カントールの構成を ${k} 段階進めたとき、$[0,1]$ から取り除かれた長さはいくつですか。`],
+        a: { type: 'num', v: 1 - (2 / 3) ** k },
+        hint: ['Stage $j$ removes $2^{j-1}$ intervals of length $3^{-j}$.', '第 $j$ 段階では長さ $3^{-j}$ の区間を $2^{j-1}$ 個取り除きます。'],
+        sol: [[`The removed length is $\\sum_{j=1}^{${k}}2^{j-1}3^{-j}=\\tfrac13\\sum_{j<${k}}(2/3)^j=1-(2/3)^{${k}}$.`, `取り除いた長さは $\\sum_{j=1}^{${k}}2^{j-1}3^{-j}=\\tfrac13\\sum_{j<${k}}(2/3)^j=1-(2/3)^{${k}}$ です。`], [`That is $${n(1 - (2 / 3) ** k)}$; in the limit all of the length is removed, yet uncountably many points remain.`, `これは $${n(1 - (2 / 3) ** k)}$ です。極限では長さはすべて取り除かれますが、非可算個の点が残ります。`]],
+        set: { level: k, x: 0.25, guess: 0.05 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const k = r.int(2, 5);
+        const digits = Array.from({ length: k }, () => r.pick([0, 2])); if (digits.every((x) => x === 0)) digits[r.int(0, k - 1)] = 2;
+        const num = digits.reduce((s, x, i) => s + x * 3 ** (k - 1 - i), 0), x = num / 3 ** k;
+        const cnum = digits.reduce((s, x, i) => s + (x / 2) * 2 ** (k - 1 - i), 0), c = cnum / 2 ** k;
+        return {
+          q: [`Find the Cantor function value $c(x)$ at $x=0.${digits.join('')}_3=${frac(num, 3 ** k)}$.`, `$x=0.${digits.join('')}_3=${frac(num, 3 ** k)}$ でのカントール関数の値 $c(x)$ を求めてください。`],
+          a: { type: 'num', v: c, show: frac(cnum, 2 ** k) },
+          hint: ['For a point of the Cantor set, replace each ternary digit $2$ by a binary digit $1$.', 'カントール集合の点では、3進数字の $2$ を2進数字の $1$ に置き換えます。'],
+          sol: [[`The ternary digits ${digits.join(', ')} become the binary digits ${digits.map((x) => x / 2).join(', ')}.`, `3進数字 ${digits.join('、')} は2進数字 ${digits.map((x) => x / 2).join('、')} になります。`], [`$c(x)=0.${digits.map((x) => x / 2).join('')}_2=${frac(cnum, 2 ** k)}$. This digit swap is a bijection from the Cantor set onto $[0,1]$ (up to dyadic endpoints), which is why the Cantor set is uncountable.`, `$c(x)=0.${digits.map((x) => x / 2).join('')}_2=${frac(cnum, 2 ** k)}$ です。この数字の置き換えはカントール集合から $[0,1]$ への（2進の端点を除いて）全単射で、だからカントール集合は非可算なのです。`]],
+          set: { level: Math.min(10, k + 1), x: Math.round(x * 1000) / 1000, guess: 0.05 },
+        };
+      }
+      const pts = [['\\tfrac14', 0.25, true, '0.0202\\ldots_3'], ['\\tfrac34', 0.75, true, '0.2020\\ldots_3'], ['\\tfrac1{10}', 0.1, true, '0.00220022\\ldots_3'], ['\\tfrac12', 0.5, false, '0.1111\\ldots_3'], ['\\tfrac49', 4 / 9, false, '0.11_3'], ['\\tfrac{7}{9}', 7 / 9, true, '0.21_3=0.20222\\ldots_3'], ['\\tfrac{5}{27}', 5 / 27, false, '0.012_3']];
+      const [tex, x, yes, tern] = r.pick(pts);
+      return {
+        q: [`Is $x=${tex}$ in the middle-thirds Cantor set?`, `$x=${tex}$ は中央の3分の1を取り除くカントール集合に入りますか。`],
+        a: YN(yes),
+        hint: ['$x$ is in the Cantor set exactly when it has a base-3 expansion with no digit $1$.', '$x$ がカントール集合に入るのは、数字 $1$ を含まない3進展開をもつときちょうどです。'],
+        sol: [[`In base $3$, $x=${tern}$.`, `3進法では $x=${tern}$ です。`], [yes ? 'An expansion using only $0$ and $2$ exists, so $x$ survives every stage.' : 'Every expansion has a $1$, so $x$ lies in a removed middle third at some stage.', yes ? '$0$ と $2$ だけの展開があるので、$x$ はどの段階でも残ります。' : 'どの展開にも $1$ が現れるので、$x$ はある段階で取り除かれる中央の3分の1に入ります。']],
+        set: { level: 6, x: Math.round(x * 1000) / 1000, guess: 0.05 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const c = r.step(0.005, 0.2, 0.005), N = Math.floor(3 / c + 1e-9) + 1;
+        return {
+          q: [`Suppose the Vitali set $V$ had measure $\\lambda(V)=${n(c)}$. Its translates $V+q$ by the rationals $q\\in[-1,1]$ are disjoint and lie in $[-1,2]$. How many of them are needed before their total measure exceeds $3$?`, `ヴィタリ集合 $V$ の測度が $\\lambda(V)=${n(c)}$ だったとします。有理数 $q\\in[-1,1]$ による平行移動 $V+q$ は互いに素で $[-1,2]$ に入ります。その全測度が $3$ を超えるには何個必要ですか。`],
+          a: { type: 'int', v: N },
+          hint: ['Translation does not change Lebesgue measure, so $N$ translates have total $N\\lambda(V)$.', '平行移動はルベーグ測度を変えないので、$N$ 個の平行移動の全測度は $N\\lambda(V)$ です。'],
+          sol: [[`We need $N\\cdot${n(c)}>3$, so $N>${n(3 / c)}$ and the smallest is $N=${N}$.`, `$N\\cdot${n(c)}>3$ が必要なので $N>${n(3 / c)}$ で、最小は $N=${N}$ です。`], ['But they all fit inside $[-1,2]$, of length $3$: a contradiction. With $\\lambda(V)=0$ instead, the translates could not cover $[0,1]$. So no value works and $V$ is not Lebesgue measurable.', 'しかしそれらはすべて長さ $3$ の $[-1,2]$ に収まるので矛盾です。逆に $\\lambda(V)=0$ なら平行移動は $[0,1]$ を覆えません。どの値も合わないので、$V$ はルベーグ可測ではありません。']],
+          set: { level: 4, x: 0.25, guess: c },
+        };
+      }
+      if (form === 1) {
+        const v = Math.log(2) / Math.log(3);
+        return {
+          q: ['The Cantor set is made of $2$ copies of itself scaled by $\\tfrac13$. Find its similarity dimension $s$, the solution of $2\\cdot(1/3)^s=1$.', 'カントール集合は $\\tfrac13$ に縮小した自分自身の $2$ 個のコピーからなります。$2\\cdot(1/3)^s=1$ の解である相似次元 $s$ を求めてください。'],
+          a: { type: 'num', v, show: '\\log_32' },
+          hint: ['Take logarithms: $\\ln2=s\\ln3$.', '対数をとります：$\\ln2=s\\ln3$。'],
+          sol: [['$3^s=2$, so $s=\\ln2/\\ln3$.', '$3^s=2$ なので $s=\\ln2/\\ln3$ です。'], [`$s=\\log_32\\approx${n(v)}$: between $0$ and $1$, which is how a set can be uncountable yet have length $0$. It is also the Hausdorff dimension.`, `$s=\\log_32\\approx${n(v)}$ で、$0$ と $1$ の間です。集合が非可算なのに長さが $0$ でありうるのはこのためです。これはハウスドルフ次元でもあります。`]],
+          set: { level: 6, x: 0.25, guess: 0.05 },
+        };
+      }
+      const base = r.pick([[0.25, 1 / 3, '\\tfrac14', '\\tfrac13'], [0.75, 2 / 3, '\\tfrac34', '\\tfrac23']]), right = r.chance(0.5);
+      const x = right ? 2 / 3 + base[0] / 3 : base[0] / 3, v = right ? 0.5 + base[1] / 2 : base[1] / 2;
+      return {
+        q: [`Given $c(${base[2]})=${base[3]}$ for the Cantor function, find $c\\big(${right ? `\\tfrac23+\\tfrac13\\cdot${base[2]}` : `\\tfrac13\\cdot${base[2]}`}\\big)$.`, `カントール関数で $c(${base[2]})=${base[3]}$ のとき、$c\\big(${right ? `\\tfrac23+\\tfrac13\\cdot${base[2]}` : `\\tfrac13\\cdot${base[2]}`}\\big)$ を求めてください。`],
+        a: { type: 'num', v, tol: 1e-9 },
+        hint: ['Self-similarity: $c(x/3)=c(x)/2$ and $c(\\tfrac23+x/3)=\\tfrac12+c(x)/2$.', '自己相似性：$c(x/3)=c(x)/2$、$c(\\tfrac23+x/3)=\\tfrac12+c(x)/2$。'],
+        sol: [[right ? 'Prepending the ternary digit $2$ prepends the binary digit $1$: $c(\\tfrac23+x/3)=\\tfrac12+\\tfrac12c(x)$.' : 'Prepending the ternary digit $0$ prepends the binary digit $0$: $c(x/3)=\\tfrac12c(x)$.', right ? '3進数字 $2$ を先頭に付けると2進数字 $1$ が先頭に付くので、$c(\\tfrac23+x/3)=\\tfrac12+\\tfrac12c(x)$ です。' : '3進数字 $0$ を先頭に付けると2進数字 $0$ が先頭に付くので、$c(x/3)=\\tfrac12c(x)$ です。'], [`So the value is $${n(v)}$ (the point is $${n(x)}$).`, `したがって値は $${n(v)}$ です（点は $${n(x)}$ です）。`]],
+        set: { level: 6, x: Math.round(x * 1000) / 1000, guess: 0.05 },
+      };
+    },
+  ];
+
+  /* ---------- 5. monotone and dominated convergence ---------- */
+  Q['mt-limits'] = [
+    (r) => {
+      const form = r.int(0, 1), N = r.int(1, 40);
+      if (form === 0) return {
+        q: [`Compute $\\int_0^1\\min(${N},x^{-1/2})\\,dx$.`, `$\\int_0^1\\min(${N},x^{-1/2})\\,dx$ を計算してください。`],
+        a: { type: 'num', v: 2 - 1 / N, show: frac(2 * N - 1, N) },
+        hint: [`$x^{-1/2}>${N}$ exactly when $x<1/${N * N}$.`, `$x^{-1/2}>${N}$ となるのはちょうど $x<1/${N * N}$ のときです。`],
+        sol: [[`On $(0,\\tfrac1{${N * N}})$ the function is $${N}$, area $${N}\\cdot\\tfrac1{${N * N}}=\\tfrac1{${N}}$; on $[\\tfrac1{${N * N}},1]$ it is $x^{-1/2}$, area $2-\\tfrac2{${N}}$.`, `$(0,\\tfrac1{${N * N}})$ では関数は $${N}$ で面積は $${N}\\cdot\\tfrac1{${N * N}}=\\tfrac1{${N}}$、$[\\tfrac1{${N * N}},1]$ では $x^{-1/2}$ で面積は $2-\\tfrac2{${N}}$ です。`], [`Total $2-\\tfrac1{${N}}=${n(2 - 1 / N)}$, increasing to $\\int_0^1x^{-1/2}\\,dx=2$ as the monotone convergence theorem says.`, `合計は $2-\\tfrac1{${N}}=${n(2 - 1 / N)}$ で、単調収束定理のとおり $\\int_0^1x^{-1/2}\\,dx=2$ へ増加します。`]],
+        set: { seq: 0, n: N },
+      };
+      return {
+        q: [`For $f_n=\\min(n,x^{-1/2})$ on $(0,1]$, at which $x$ does $f_{${N}}$ switch from the constant $${N}$ to $x^{-1/2}$?`, `$(0,1]$ 上の $f_n=\\min(n,x^{-1/2})$ について、$f_{${N}}$ が定数 $${N}$ から $x^{-1/2}$ に切り替わる $x$ はどこですか。`],
+        a: { type: 'num', v: 1 / (N * N), show: `\\tfrac1{${N * N}}` },
+        hint: ['Solve $x^{-1/2}=n$.', '$x^{-1/2}=n$ を解きます。'],
+        sol: [[`$x^{-1/2}=${N}$ gives $x=${N}^{-2}$.`, `$x^{-1/2}=${N}$ から $x=${N}^{-2}$ です。`], [`$x=\\tfrac1{${N * N}}$: the cap moves toward $0$, so each $f_n$ is bounded while the limit is not, and $f_n\\le f_{n+1}$ everywhere.`, `$x=\\tfrac1{${N * N}}$ です。上限の位置は $0$ に近づくので、各 $f_n$ は有界ですが極限は有界でなく、いたるところで $f_n\\le f_{n+1}$ です。`]],
+        set: { seq: 0, n: N },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const N = r.int(1, 40), v = N * N / (N * N + 1);
+        return {
+          q: [`Compute $\\int_0^\\infty e^{-x}\\cos(x/${N})\\,dx$.`, `$\\int_0^\\infty e^{-x}\\cos(x/${N})\\,dx$ を計算してください。`],
+          a: { type: 'num', v, show: frac(N * N, N * N + 1) },
+          hint: ['$\\int_0^\\infty e^{-x}\\cos(bx)\\,dx=\\frac1{1+b^2}$ (take the real part of $\\int e^{-(1-ib)x}dx$).', '$\\int_0^\\infty e^{-x}\\cos(bx)\\,dx=\\frac1{1+b^2}$ です（$\\int e^{-(1-ib)x}dx$ の実部をとります）。'],
+          sol: [[`With $b=1/${N}$: $\\frac1{1+1/${N * N}}=\\frac{${N * N}}{${N * N + 1}}$.`, `$b=1/${N}$ では $\\frac1{1+1/${N * N}}=\\frac{${N * N}}{${N * N + 1}}$ です。`], [`$\\approx${n(v)}$. As $n\\to\\infty$ this tends to $1=\\int e^{-x}$, as dominated convergence with $g=e^{-x}$ guarantees.`, `$\\approx${n(v)}$ です。$n\\to\\infty$ で $1=\\int e^{-x}$ に近づき、これは $g=e^{-x}$ による優収束定理が保証するとおりです。`]],
+          set: { seq: 2, n: N },
+        };
+      }
+      const P2 = r.pick([[1, 2], [1, 3], [2, 3], [3, 4]]), p = P2[0] / P2[1], v = 1 / (1 - p);
+      return {
+        q: [`Let $f_n=\\min(n,x^{-${P2[0]}/${P2[1]}})$ on $(0,1]$. Find $\\lim_{n\\to\\infty}\\int_0^1f_n\\,dx$.`, `$(0,1]$ 上で $f_n=\\min(n,x^{-${P2[0]}/${P2[1]}})$ とします。$\\lim_{n\\to\\infty}\\int_0^1f_n\\,dx$ を求めてください。`],
+        a: { type: 'num', v, show: frac(P2[1], P2[1] - P2[0]) },
+        hint: ['The $f_n$ increase pointwise to $x^{-p}$; apply the monotone convergence theorem.', '$f_n$ は各点で $x^{-p}$ へ増加します。単調収束定理を使います。'],
+        sol: [[`$0\\le f_n\\uparrow x^{-${P2[0]}/${P2[1]}}$, so $\\lim\\int f_n=\\int_0^1x^{-${P2[0]}/${P2[1]}}\\,dx$.`, `$0\\le f_n\\uparrow x^{-${P2[0]}/${P2[1]}}$ なので $\\lim\\int f_n=\\int_0^1x^{-${P2[0]}/${P2[1]}}\\,dx$ です。`], [`$=\\frac1{1-${frac(P2[0], P2[1])}}=${frac(P2[1], P2[1] - P2[0])}$: finite because the exponent is below $1$; for $x^{-1}$ the same argument gives $\\infty$.`, `$=\\frac1{1-${frac(P2[0], P2[1])}}=${frac(P2[1], P2[1] - P2[0])}$ です。指数が $1$ 未満なので有限です。$x^{-1}$ なら同じ議論で $\\infty$ になります。`]],
+        set: { seq: 0, n: 10 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const si = r.int(0, 3);
+        const prompt = [['$f_n=\\min(n,x^{-1/2})$ on $(0,1]$', '$(0,1]$ 上の $f_n=\\min(n,x^{-1/2})$'], ['$f_n=\\mathbf 1_{[n,\\infty)}$ on $[0,\\infty)$', '$[0,\\infty)$ 上の $f_n=\\mathbf 1_{[n,\\infty)}$'], ['$f_n=e^{-x}\\cos(x/n)$ on $[0,\\infty)$', '$[0,\\infty)$ 上の $f_n=e^{-x}\\cos(x/n)$'], ['$f_n=\\mathbf 1_{[n,n+1]}$ on $[0,\\infty)$', '$[0,\\infty)$ 上の $f_n=\\mathbf 1_{[n,n+1]}$']][si];
+        const opts = [['Monotone convergence applies: $0\\le f_n\\uparrow f$', '単調収束定理が使える：$0\\le f_n\\uparrow f$'], ['Neither: the sequence decreases, but $\\int f_1=\\infty$', 'どちらも使えない：列は減少するが $\\int f_1=\\infty$'], ['Dominated convergence applies: $|f_n|\\le g$ with $\\int g<\\infty$', '優収束定理が使える：$|f_n|\\le g$、$\\int g<\\infty$'], ['Neither: no integrable $g$ dominates every $f_n$', 'どちらも使えない：すべての $f_n$ を支配する可積分な $g$ がない']];
+        const why = [['$f_n$ increases to $x^{-1/2}$, so $\\int f_n=2-\\frac1n\\to2$.', '$f_n$ は $x^{-1/2}$ へ増加するので $\\int f_n=2-\\frac1n\\to2$ です。'], ['$f_n\\downarrow0$ but every $\\int f_n=\\infty$, so $\\lim\\int f_n=\\infty\\ne0$.', '$f_n\\downarrow0$ ですがどの $\\int f_n$ も $\\infty$ なので、$\\lim\\int f_n=\\infty\\ne0$ です。'], ['$|f_n|\\le e^{-x}$, integrable, so $\\int f_n=\\frac{n^2}{n^2+1}\\to1$.', '$|f_n|\\le e^{-x}$ は可積分なので $\\int f_n=\\frac{n^2}{n^2+1}\\to1$ です。'], ['Any such $g$ is $\\ge1$ on $[1,\\infty)$; indeed $\\int f_n=1$ while $\\int\\lim f_n=0$.', 'そのような $g$ は $[1,\\infty)$ で $1$ 以上です。実際 $\\int f_n=1$ ですが $\\int\\lim f_n=0$ です。']][si];
+        return {
+          q: [`For ${prompt[0]}, which statement about exchanging $\\lim$ and $\\int$ is correct?`, `${prompt[1]}について、$\\lim$ と $\\int$ の交換に関して正しいものはどれですか。`],
+          a: { type: 'choice', opts, v: si, fixed: true },
+          hint: ['Check monotonicity and sign first, then look for an integrable function above every $|f_n|$.', 'まず単調性と符号を確かめ、次にすべての $|f_n|$ の上にある可積分な関数を探します。'],
+          sol: [why, ['The theorems are sufficient conditions; when their hypotheses fail, the exchange can fail, as the counterexamples show.', '定理は十分条件です。仮定が成り立たないと、反例が示すように交換は成り立たないことがあります。']],
+          set: { seq: si, n: 8 },
+        };
+      }
+      const c = r.int(1, 6), fam = r.int(0, 1);
+      return {
+        q: [fam ? `Let $f_n(x)=${c}n\\,e^{-nx}$ on $[0,\\infty)$. Find $\\lim_n\\int f_n-\\int\\lim_nf_n$.` : `Let $f_n(x)=${c}n\\,x^{n-1}$ on $[0,1]$. Find $\\lim_n\\int_0^1 f_n-\\int_0^1\\lim_nf_n$.`, fam ? `$[0,\\infty)$ 上で $f_n(x)=${c}n\\,e^{-nx}$ とします。$\\lim_n\\int f_n-\\int\\lim_nf_n$ を求めてください。` : `$[0,1]$ 上で $f_n(x)=${c}n\\,x^{n-1}$ とします。$\\lim_n\\int_0^1 f_n-\\int_0^1\\lim_nf_n$ を求めてください。`],
+        a: { type: 'num', v: c, tol: 1e-9 },
+        hint: ['Compute each $\\int f_n$ exactly, then find the pointwise limit away from one exceptional point.', '各 $\\int f_n$ を正確に計算し、1つの例外点を除いて各点極限を求めます。'],
+        sol: [[fam ? `$\\int_0^\\infty${c}ne^{-nx}\\,dx=${c}$ for every $n$, and $f_n(x)\\to0$ for every $x>0$.` : `$\\int_0^1${c}nx^{n-1}\\,dx=${c}$ for every $n$, and $f_n(x)\\to0$ for every $x<1$.`, fam ? `どの $n$ でも $\\int_0^\\infty${c}ne^{-nx}\\,dx=${c}$ で、すべての $x>0$ で $f_n(x)\\to0$ です。` : `どの $n$ でも $\\int_0^1${c}nx^{n-1}\\,dx=${c}$ で、すべての $x<1$ で $f_n(x)\\to0$ です。`], [`So the gap is $${c}-0=${c}$: the mass concentrates at ${fam ? '$x=0$' : '$x=1$'}, Fatou's inequality is strict, and no integrable $g$ dominates the sequence.`, `したがって差は $${c}-0=${c}$ です。質量が ${fam ? '$x=0$' : '$x=1$'} に集中し、ファトゥの不等式は真の不等号になり、列を支配する可積分な $g$ はありません。`]],
+      };
+    },
+  ];
+
+  /* ---------- 6. Fubini and Tonelli ---------- */
+  Q['mt-fubini'] = [
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const a = r.int(0, 5), b = r.int(0, 5);
+        return {
+          q: [`Compute $\\int_0^1\\!\\int_0^1x^{${a}}y^{${b}}\\,dx\\,dy$.`, `$\\int_0^1\\!\\int_0^1x^{${a}}y^{${b}}\\,dx\\,dy$ を計算してください。`],
+          a: { type: 'num', v: 1 / ((a + 1) * (b + 1)), show: frac(1, (a + 1) * (b + 1)) },
+          hint: ['A product $g(x)h(y)$ integrates to $\\int g\\cdot\\int h$.', '積 $g(x)h(y)$ の積分は $\\int g\\cdot\\int h$ です。'],
+          sol: [[`$\\int_0^1x^{${a}}dx=\\tfrac1{${a + 1}}$ and $\\int_0^1y^{${b}}dy=\\tfrac1{${b + 1}}$.`, `$\\int_0^1x^{${a}}dx=\\tfrac1{${a + 1}}$、$\\int_0^1y^{${b}}dy=\\tfrac1{${b + 1}}$ です。`], [`The double integral is $${frac(1, (a + 1) * (b + 1))}$; the integrand is nonnegative, so Tonelli allows either order.`, `2重積分は $${frac(1, (a + 1) * (b + 1))}$ です。被積分関数は負でないので、トネリの定理によりどちらの順序でもかまいません。`]],
+        };
+      }
+      const x0 = r.step(0.1, 1, 0.05), v = 1 - Math.exp(-x0);
+      return {
+        q: [`For $f(x,y)=xe^{-xy}$, compute the slice integral $\\int_0^1f(${n(x0)},y)\\,dy$.`, `$f(x,y)=xe^{-xy}$ について、切り口の積分 $\\int_0^1f(${n(x0)},y)\\,dy$ を計算してください。`],
+        a: { type: 'num', v, tol: 5e-4 },
+        hint: ['For fixed $x$, $\\frac{\\partial}{\\partial y}(-e^{-xy})=xe^{-xy}$.', '$x$ を固定すると $\\frac{\\partial}{\\partial y}(-e^{-xy})=xe^{-xy}$ です。'],
+        sol: [[`$\\int_0^1xe^{-xy}\\,dy=\\big[-e^{-xy}\\big]_0^1=1-e^{-x}$.`, `$\\int_0^1xe^{-xy}\\,dy=\\big[-e^{-xy}\\big]_0^1=1-e^{-x}$ です。`], [`At $x=${n(x0)}$: $1-e^{-${n(x0)}}\\approx${n(v)}$, the area of the orange curtain in the figure.`, `$x=${n(x0)}$ では $1-e^{-${n(x0)}}\\approx${n(v)}$ で、図の橙の幕の面積です。`]],
+        set: { fn: 0, x0, y0: 0.5 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const p = r.int(1, 4), q = r.int(1, 4), c = r.nz(-3, 3);
+        const v = c * 1 / ((p + 1) * (q + 1)) + 1 / 3 + 1 / 3;
+        return {
+          q: [`Compute $\\iint_{[0,1]^2}\\big(x^2+y^2${c < 0 ? '' : '+'}${c}x^{${p}}y^{${q}}\\big)\\,dA$.`, `$\\iint_{[0,1]^2}\\big(x^2+y^2${c < 0 ? '' : '+'}${c}x^{${p}}y^{${q}}\\big)\\,dA$ を計算してください。`],
+          a: { type: 'num', v, tol: 1e-6 },
+          hint: ['The integrand is bounded on the square, so Fubini applies: integrate term by term as iterated integrals.', '被積分関数は正方形上で有界なので、フビニの定理が使えます。項ごとに累次積分します。'],
+          sol: [[`$\\iint x^2=\\iint y^2=\\tfrac13$, and $\\iint x^{${p}}y^{${q}}=\\tfrac1{${p + 1}}\\cdot\\tfrac1{${q + 1}}$.`, `$\\iint x^2=\\iint y^2=\\tfrac13$、$\\iint x^{${p}}y^{${q}}=\\tfrac1{${p + 1}}\\cdot\\tfrac1{${q + 1}}$ です。`], [`Total $\\tfrac23${c < 0 ? '-' : '+'}${frac(Math.abs(c), (p + 1) * (q + 1))}=${n(v)}$.`, `合計は $\\tfrac23${c < 0 ? '-' : '+'}${frac(Math.abs(c), (p + 1) * (q + 1))}=${n(v)}$ です。`]],
+        };
+      }
+      const y0 = r.step(0.1, 1, 0.05), v = -1 / (1 + y0 * y0);
+      return {
+        q: [`For $f(x,y)=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$, compute $\\int_0^1f(x,${n(y0)})\\,dx$.`, `$f(x,y)=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$ について $\\int_0^1f(x,${n(y0)})\\,dx$ を計算してください。`],
+        a: { type: 'num', v, tol: 5e-4 },
+        hint: ['$\\frac{\\partial}{\\partial x}\\frac{x}{x^2+y^2}=\\frac{y^2-x^2}{(x^2+y^2)^2}=-f$.', '$\\frac{\\partial}{\\partial x}\\frac{x}{x^2+y^2}=\\frac{y^2-x^2}{(x^2+y^2)^2}=-f$ です。'],
+        sol: [[`$\\int_0^1f\\,dx=-\\Big[\\frac{x}{x^2+y^2}\\Big]_0^1=-\\frac1{1+y^2}$.`, `$\\int_0^1f\\,dx=-\\Big[\\frac{x}{x^2+y^2}\\Big]_0^1=-\\frac1{1+y^2}$ です。`], [`At $y=${n(y0)}$ this is $${n(v)}$. Every slice is a perfectly good integral; the trouble only appears when the slices are assembled.`, `$y=${n(y0)}$ では $${n(v)}$ です。どの切り口も申し分のない積分で、問題は切り口を組み立てたときに初めて現れます。`]],
+        set: { fn: 1, x0: 0.5, y0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const a = r.pick([0.5, 2, 3, 5]), xf = r.chance(0.5), v = xf ? -Math.PI / 4 : Math.PI / 4;
+        return {
+          q: [`For $f=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$ on $(0,${n(a)}]^2$, compute $\\int_0^{${n(a)}}\\!\\Big(\\int_0^{${n(a)}}f\\,${xf ? 'dx' : 'dy'}\\Big)${xf ? 'dy' : 'dx'}$.`, `$(0,${n(a)}]^2$ 上の $f=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$ について $\\int_0^{${n(a)}}\\!\\Big(\\int_0^{${n(a)}}f\\,${xf ? 'dx' : 'dy'}\\Big)${xf ? 'dy' : 'dx'}$ を計算してください。`],
+          a: { type: 'num', v, tol: 1e-3, show: xf ? '-\\frac\\pi4' : '\\frac\\pi4' },
+          hint: ['Substitute $x=au$, $y=av$: $f$ is homogeneous of degree $-2$ and $dx\\,dy=a^2\\,du\\,dv$.', '$x=au$、$y=av$ と置換します。$f$ は $-2$ 次の同次関数で、$dx\\,dy=a^2\\,du\\,dv$ です。'],
+          sol: [[`The factors $a^{-2}$ and $a^2$ cancel, so the answer is the same as on $(0,1]^2$.`, `因子 $a^{-2}$ と $a^2$ が打ち消し合うので、答えは $(0,1]^2$ の場合と同じです。`], [`${xf ? 'Integrating in $x$ first gives $\\int_0^1-\\frac{dy}{1+y^2}=-\\frac\\pi4$' : 'Integrating in $y$ first gives $\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4$'}; the other order gives the opposite sign, because $\\iint|f|=\\infty$ and Fubini does not apply.`, `${xf ? '先に $x$ で積分すると $\\int_0^1-\\frac{dy}{1+y^2}=-\\frac\\pi4$' : '先に $y$ で積分すると $\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4$'} です。もう一方の順序では符号が逆になります。$\\iint|f|=\\infty$ なのでフビニの定理が使えないのです。`]],
+          set: { fn: 1, x0: 0.5, y0: 0.5 },
+        };
+      }
+      const which = r.int(0, 2);
+      const fx = [['$f(x,y)=xe^{-xy}$ on $(0,1]^2$', '$(0,1]^2$ 上の $f(x,y)=xe^{-xy}$'], ['$f(x,y)=\\sin(x)\\cos(y)$ on $[0,1]^2$', '$[0,1]^2$ 上の $f(x,y)=\\sin(x)\\cos(y)$'], ['$f(x,y)=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$ on $(0,1]^2$', '$(0,1]^2$ 上の $f(x,y)=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$']][which];
+      const opts = [['Yes, by Tonelli: $f\\ge0$', 'はい、トネリの定理による：$f\\ge0$'], ['Yes, by Fubini: $f$ changes sign but $\\iint|f|<\\infty$', 'はい、フビニの定理による：$f$ は符号を変えるが $\\iint|f|<\\infty$'], ['No: $\\iint|f|=\\infty$, and the two orders differ', 'いいえ：$\\iint|f|=\\infty$ で、2つの順序の値が異なる']];
+      const why = [['$xe^{-xy}\\ge0$, and both orders give $1/e$.', '$xe^{-xy}\\ge0$ で、どちらの順序でも $1/e$ です。'], ['$|f|\\le1$ on a square of area $1$, so $\\iint|f|\\le1$; both orders give $(1-\\cos1)\\sin1$.', '面積 $1$ の正方形上で $|f|\\le1$ なので $\\iint|f|\\le1$ で、どちらの順序でも $(1-\\cos1)\\sin1$ です。'], ['In polar coordinates $|f|=|\\cos2\\theta|/r^2$, so $\\iint|f|$ contains $\\int_0dr/r=\\infty$; the orders give $\\mp\\pi/4$.', '極座標では $|f|=|\\cos2\\theta|/r^2$ なので、$\\iint|f|$ は $\\int_0dr/r=\\infty$ を含み、順序によって $\\mp\\pi/4$ になります。']][which];
+      return {
+        q: [`For ${fx[0]}, may the order of integration be swapped?`, `${fx[1]}について、積分の順序を入れ替えてよいですか。`],
+        a: { type: 'choice', opts, v: which, fixed: true },
+        hint: ['Tonelli needs $f\\ge0$; Fubini needs $\\iint|f|<\\infty$.', 'トネリの定理には $f\\ge0$、フビニの定理には $\\iint|f|<\\infty$ が必要です。'],
+        sol: [why, ['Checking $\\iint|f|$ first, by Tonelli applied to $|f|$, is the standard way to license a swap.', 'まず $|f|$ にトネリの定理を適用して $\\iint|f|$ を確かめるのが、入れ替えを正当化する標準的な方法です。']],
+        set: { fn: which === 2 ? 1 : 0, x0: 0.5, y0: 0.5 },
+      };
+    },
+  ];
 })();
