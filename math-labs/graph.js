@@ -104,6 +104,12 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'hydrogen-atom': ['atomic-physics'],
+    'ship-stability': ['vibration-resonance', 'multiple-integrals'],
+    'variational-wkb': ['calculus-of-variations', 'nuclear-physics'],
+    'linear-programming': ['graph-theory', 'game-theory'],
+    'time-dependent-perturbation': ['laser-physics', 'atomic-physics'],
+    'automata-languages': ['computational-complexity', 'cellular-automata'],
     'group-theory': ['group-actions', 'symmetry-tilings', 'simple-groups', 'representation-theory', 'galois-theory', 'combinatorics', 'free-groups'],
     'polarization-coherence': ['optics', 'quantum-information'],
     'kinetic-theory': ['viscous-flow', 'heat-transfer'],
@@ -325,6 +331,12 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'hydrogen-atom': ['quantum-mechanics-ii', 'angular-momentum-spin', 'special-functions'],
+    'ship-stability': ['fluid-dynamics', 'rigid-body-dynamics'],
+    'variational-wkb': ['quantum-mechanics-ii', 'asymptotic-methods'],
+    'linear-programming': ['optimization', 'linear-algebra'],
+    'time-dependent-perturbation': ['quantum-mechanics-ii', 'quantum-mechanics'],
+    'automata-languages': ['logic-computability'],
     'measure-theory': ['sequences-series', 'calculus', 'ordinals-cardinals'],
     'group-theory': ['number-theory'],
     'polarization-coherence': ['em-waves-in-media', 'linear-algebra'],

@@ -57196,5 +57196,1292 @@
         "url": "https://online.stat.psu.edu/stat501/"
       }
     ]
+  },
+  {
+    "slug": "hydrogen-atom",
+    "title": [
+      "The hydrogen atom: the Schrödinger equation in three dimensions",
+      "水素原子：三次元のシュレーディンガー方程式"
+    ],
+    "description": [
+      "Hydrogen is the one real atom whose Schrödinger equation can be solved exactly, and almost everything in chemistry is read against its answer. One electron moves in the Coulomb field of one proton, \\(V=-e^2/4\\pi\\varepsilon_0r\\). Because the force is central, the wavefunction separates into a radial part and a spherical harmonic, \\(\\psi_{nlm}=R_{nl}(r)Y_l^m(\\theta,\\varphi)\\), and the whole three-dimensional problem collapses to a one-dimensional equation for \\(u=rR\\) in an effective potential that adds the centrifugal barrier \\(\\hbar^2l(l+1)/2m_er^2\\) to the Coulomb well. Demanding that \\(u\\) vanish at the nucleus and decay at infinity allows only the energies \\(E_n=-13.606\\ \\mathrm{eV}/n^2\\), exactly Bohr's levels, and here the surprise appears: the energy depends on \\(n\\) alone, so the \\(n^2\\) states with \\(l=0,\\dots,n-1\\) are degenerate, a coincidence peculiar to the \\(1/r\\) potential and tied to the closed elliptical orbits of classical Kepler motion. These experiments integrate the radial equation until the allowed energies announce themselves, break the degeneracy with a small extra force and watch the orbits begin to precess, and build the electron cloud one simulated measurement at a time, counting its nodes.",
+      "水素は、シュレーディンガー方程式を厳密に解ける唯一の実在の原子であり、化学のほとんどすべてはその答えを基準に読み解かれます。1 個の電子が 1 個の陽子のクーロン場 \\(V=-e^2/4\\pi\\varepsilon_0r\\) の中を運動します。力が中心力なので、波動関数は動径部分と球面調和関数に分離し、\\(\\psi_{nlm}=R_{nl}(r)Y_l^m(\\theta,\\varphi)\\) となります。三次元の問題全体が、クーロンの井戸に遠心力の障壁 \\(\\hbar^2l(l+1)/2m_er^2\\) を加えた有効ポテンシャルの中での、\\(u=rR\\) についての一次元の方程式に帰着します。\\(u\\) が原子核で 0 になり、無限遠で減衰することを要求すると、許されるエネルギーは \\(E_n=-13.606\\ \\mathrm{eV}/n^2\\) だけになり、ボーアの準位とぴったり一致します。ここで驚くべきことが起こります。エネルギーは \\(n\\) だけで決まるので、\\(l=0,\\dots,n-1\\) の \\(n^2\\) 個の状態が縮退するのです。これは \\(1/r\\) のポテンシャルに特有の偶然で、古典的なケプラー運動の楕円軌道が閉じることと結びついています。ここでの実験では、許されるエネルギーが自ら姿を現すまで動径方程式を積分し、小さな余分の力で縮退を破って軌道が歳差運動を始めるのを観察し、測定を 1 回ずつ模擬して電子の雲を組み上げ、その節を数えます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Quantum mechanics in one dimension, angular momentum and spherical harmonics, separation of variables",
+      "一次元の量子力学、角運動量と球面調和関数、変数分離"
+    ],
+    "source": "B. Zwiebach · Quantum Physics I (MIT OpenCourseWare 8.04, Spring 2016)",
+    "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+    "labs": [
+      {
+        "id": "hatom-radial",
+        "title": [
+          "1. The radial equation: shooting for the allowed energies",
+          "1. 動径方程式：許されるエネルギーを撃ち当てる"
+        ],
+        "body": [
+          "Write \\(\\psi=\\dfrac{u(r)}{r}Y_l^m(\\theta,\\varphi)\\) and the angular part of the Laplacian turns into the number \\(-l(l+1)\\), leaving one ordinary differential equation for \\(u\\) with an effective potential: the Coulomb attraction plus a centrifugal term that keeps an electron with angular momentum away from the nucleus. In atomic units, lengths in Bohr radii \\(a_0=0.0529\\) nm and energies in hartrees (27.211 eV), it reads \\(u''=\\bigl[l(l+1)/r^2-2/r-2E\\bigr]u\\). Near the nucleus the regular solution starts like \\(r^{l+1}\\). For any trial energy one can integrate outward from there, and that is what the orange curve shows as you drag the gold point. Between the turning points, where \\(E>V_{\\rm eff}\\), the solution oscillates; beyond the outer one it is a mixture of a decaying and a growing exponential, and almost always the growing one wins and the curve shoots off to plus or minus infinity. Only at special energies does the growing part vanish exactly. Those are the bound states. Raise the energy slowly and you see the mechanism of quantization: the tail flips from one side to the other each time the energy passes an allowed value, and at the same moment one more node squeezes in. The state with \\(k\\) radial nodes is the \\(k\\)-th such flip, and its principal quantum number is \\(n=k+l+1\\). The panel beside it shows the probability density in \\(r\\) for the exact state, with its turning points and mean radius.",
+          "\\(\\psi=\\dfrac{u(r)}{r}Y_l^m(\\theta,\\varphi)\\) と書くと、ラプラシアンの角度部分は数 \\(-l(l+1)\\) に変わり、有効ポテンシャルをもつ \\(u\\) についての常微分方程式が 1 つ残ります。有効ポテンシャルは、クーロン引力に、角運動量をもつ電子を原子核から遠ざける遠心力の項を加えたものです。長さをボーア半径 \\(a_0=0.0529\\) nm、エネルギーをハートリー（27.211 eV）で測る原子単位では、方程式は \\(u''=\\bigl[l(l+1)/r^2-2/r-2E\\bigr]u\\) です。原子核の近くでは、正則な解は \\(r^{l+1}\\) のように始まります。どんな試しのエネルギーに対しても、そこから外へ積分できます。金色の点をドラッグすると、オレンジの曲線がその結果を示します。\\(E>V_{\\rm eff}\\) となる折り返し点の間では、解は振動します。外側の折り返し点の先では、解は減衰する指数関数と増大する指数関数の混合で、ほとんどの場合は増大する方が勝ち、曲線はプラスかマイナスの無限大へ飛んでいきます。増大する部分がちょうど消えるのは、特別なエネルギーのときだけです。それが束縛状態です。エネルギーをゆっくり上げると、量子化の仕組みが見えます。エネルギーが許される値を通過するたびに尾が反対側へ反転し、同時に節が 1 つ入り込みます。動径方向の節を \\(k\\) 個もつ状態は \\(k\\) 番目の反転で現れ、その主量子数は \\(n=k+l+1\\) です。横の図は、厳密な状態の \\(r\\) についての確率密度を、折り返し点と平均半径とともに示しています。"
+        ],
+        "formula": "u''(r)=\\Bigl[\\frac{l(l+1)}{r^2}-\\frac{2}{r}-2E\\Bigr]u(r),\\qquad u\\sim r^{l+1}\\ (r\\to0),\\qquad E_n=-\\frac{1}{2n^2}\\,E_h=-\\frac{13.606\\ \\mathrm{eV}}{n^2},\\qquad \\langle r\\rangle_{nl}=\\frac{3n^2-l(l+1)}{2}\\,a_0",
+        "example": [
+          "Take \\(l=1\\). The effective potential \\(-1/r+1/r^2\\) is lowest at \\(r=2a_0\\), where it equals \\(-\\tfrac14\\) hartree, \\(-6.80\\) eV, so no \\(p\\) state can lie below that. At the trial energy \\(-3.60\\) eV the solution has no node and its tail runs off upward; at \\(-3.00\\) eV a node has appeared and the tail runs off downward; in between, at \\(-3.40\\) eV, it decays, the \\(2p\\) state with \\(n=0+1+1=2\\). Its classical turning points solve \\(-1/r+1/r^2=-1/8\\), giving \\(r=4\\mp2\\sqrt2\\), that is \\(1.17\\) and \\(6.83\\ a_0\\), and its mean radius is \\((12-2)/2=5\\ a_0=0.265\\) nm. Its radial density \\(r^2R_{21}^2=r^4e^{-r}/24\\) peaks at \\(r=4a_0\\), the radius of Bohr's second orbit.",
+          "\\(l=1\\) をとります。有効ポテンシャル \\(-1/r+1/r^2\\) は \\(r=2a_0\\) で最小となり、その値は \\(-\\tfrac14\\) ハートリー、つまり \\(-6.80\\) eV なので、\\(p\\) 状態はそれより下にはありえません。試しのエネルギー \\(-3.60\\) eV では解に節はなく、尾は上へ飛んでいきます。\\(-3.00\\) eV では節が 1 つ現れ、尾は下へ飛んでいきます。その間の \\(-3.40\\) eV では減衰し、\\(n=0+1+1=2\\) の \\(2p\\) 状態になります。古典的な折り返し点は \\(-1/r+1/r^2=-1/8\\) の解で、\\(r=4\\mp2\\sqrt2\\)、つまり \\(1.17\\) と \\(6.83\\ a_0\\) です。平均半径は \\((12-2)/2=5\\ a_0=0.265\\) nm です。動径密度 \\(r^2R_{21}^2=r^4e^{-r}/24\\) は \\(r=4a_0\\) で最大となり、これはボーアの第 2 軌道の半径です。"
+        ],
+        "caution": [
+          "The nucleus is treated as infinitely heavy and point-like, and spin and relativity are left out; with the reduced mass the levels shrink by the factor \\(m_p/(m_p+m_e)\\), 0.054 percent. The outward integration uses Numerov's method on a finite grid, so a trial energy within a few millielectronvolts of a level still shows a small growing tail at the far edge; the slider snaps to the exact level when it lands on it.",
+          "原子核は無限に重い点として扱い、スピンと相対論は省いています。換算質量を使うと、準位は因子 \\(m_p/(m_p+m_e)\\) だけ、つまり 0.054 パーセント縮みます。外向きの積分は有限の格子の上でヌメロフ法を使っているので、準位から数ミリ電子ボルト以内の試しのエネルギーでも、右端で増大する尾が少し見えます。スライダーが準位の上にくると、厳密な準位に合わせます。"
+        ],
+        "question": [
+          "Why does the solution blow up at most energies?",
+          "ほとんどのエネルギーで解が発散するのはなぜですか？"
+        ],
+        "answer": [
+          "Beyond the outer turning point the equation has one decaying and one growing exponential solution, and a solution chosen to be regular at the nucleus generally contains some of the growing one. Only at the allowed energies is that amount exactly zero.",
+          "外側の折り返し点の先では、方程式には減衰する指数関数解と増大する指数関数解が 1 つずつあり、原子核で正則になるように選んだ解は、一般に増大する解を少し含みます。その量がちょうど 0 になるのは、許されるエネルギーのときだけです。"
+        ],
+        "params": [
+          [
+            "n",
+            "Principal quantum number \\(n\\)",
+            "主量子数 \\(n\\)",
+            1,
+            5,
+            1,
+            2
+          ],
+          [
+            "l",
+            "Orbital quantum number \\(l\\)",
+            "方位量子数 \\(l\\)",
+            0,
+            4,
+            1,
+            1
+          ],
+          [
+            "E",
+            "Trial energy \\(E\\) (eV)",
+            "試しのエネルギー \\(E\\)（eV）",
+            -15,
+            -0.3,
+            0.01,
+            -3
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics I (MIT OpenCourseWare 8.04, Spring 2016)",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+      },
+      {
+        "id": "hatom-degeneracy",
+        "title": [
+          "2. Accidental degeneracy and how a perturbation lifts it",
+          "2. 偶然縮退と、摂動によるその解け方"
+        ],
+        "body": [
+          "Rotational symmetry alone guarantees that the \\(2l+1\\) states with different \\(m\\) share an energy. Hydrogen does much more: \\(2s\\) and \\(2p\\) are degenerate, and so are \\(3s\\), \\(3p\\) and \\(3d\\), so a level \\(n\\) holds \\(n^2\\) states, \\(2n^2\\) with spin. Nothing about rotations explains that. The reason is a second conserved vector special to the \\(1/r\\) force, the Runge–Lenz vector \\(\\mathbf A=\\mathbf p\\times\\mathbf L-m_ee^2\\hat{\\mathbf r}/4\\pi\\varepsilon_0\\), which points at the perihelion of a classical Kepler ellipse and is constant because that ellipse never turns. Together \\(\\mathbf L\\) and \\(\\mathbf A\\) generate rotations in four dimensions, and Pauli used exactly this to derive the hydrogen spectrum in 1926, before the Schrödinger equation had been solved for it. The degeneracy is therefore fragile: any change to the potential that spoils the \\(1/r\\) law spoils \\(\\mathbf A\\), the orbits stop closing, and the levels of one \\(n\\) separate. The figure adds a term \\(\\beta/r^2\\) (in atomic units), which keeps the problem exactly solvable: the centrifugal term becomes \\(l'(l'+1)/2r^2\\) with \\(l'(l'+1)=l(l+1)+2\\beta\\), every level moves to \\(E=-1/2(n-\\delta_l)^2\\), and the shift \\(\\delta_l\\), the quantum defect, is largest for small \\(l\\). In alkali atoms the inner electrons create just such an extra short-range attraction for a valence electron that penetrates them, which is why sodium's \\(3s\\) lies far below its \\(3p\\) and why the alkali spectra follow the Rydberg formula with \\(n\\) replaced by \\(n-\\delta_l\\). On the right the same \\(\\beta\\) acting on the classical orbit makes the perihelion advance by \\(2\\pi\\bigl(\\tfrac{l+1/2}{l'+1/2}-1\\bigr)\\) on each radial oscillation. Drag the gold level to choose \\(n\\) and \\(l\\), and press Play to follow the electron round its orbit.",
+          "回転対称性だけでも、\\(m\\) の異なる \\(2l+1\\) 個の状態が同じエネルギーをもつことは保証されます。水素ではそれ以上のことが起こります。\\(2s\\) と \\(2p\\) が縮退し、\\(3s\\)、\\(3p\\)、\\(3d\\) も縮退していて、準位 \\(n\\) には \\(n^2\\) 個、スピンを含めると \\(2n^2\\) 個の状態があります。これは回転では説明できません。理由は \\(1/r\\) の力に特有の 2 つ目の保存ベクトル、ルンゲ・レンツベクトル \\(\\mathbf A=\\mathbf p\\times\\mathbf L-m_ee^2\\hat{\\mathbf r}/4\\pi\\varepsilon_0\\) にあります。これは古典的なケプラー楕円の近日点を指し、その楕円が決して回らないので一定です。\\(\\mathbf L\\) と \\(\\mathbf A\\) を合わせると四次元の回転を生成し、パウリは 1926 年、水素についてシュレーディンガー方程式が解かれる前に、まさにこれを使って水素のスペクトルを導きました。したがって、この縮退はもろいものです。\\(1/r\\) の法則を損なうポテンシャルの変化はどれも \\(\\mathbf A\\) を損ない、軌道は閉じなくなり、同じ \\(n\\) の準位は分かれます。図では、問題を厳密に解けるまま保つ項 \\(\\beta/r^2\\)（原子単位）を加えています。遠心力の項は \\(l'(l'+1)=l(l+1)+2\\beta\\) として \\(l'(l'+1)/2r^2\\) となり、すべての準位は \\(E=-1/2(n-\\delta_l)^2\\) へ移ります。そのずれ \\(\\delta_l\\) が量子欠損で、\\(l\\) が小さいほど大きくなります。アルカリ原子では、内殻電子が、その内側まで入り込む価電子に対して、まさにこのような近距離の余分な引力を生みます。ナトリウムの \\(3s\\) が \\(3p\\) よりずっと低い理由、そしてアルカリのスペクトルが \\(n\\) を \\(n-\\delta_l\\) に置き換えたリュードベリの公式に従う理由はここにあります。右の図では、同じ \\(\\beta\\) が古典軌道に働き、動径方向の振動 1 回ごとに近日点を \\(2\\pi\\bigl(\\tfrac{l+1/2}{l'+1/2}-1\\bigr)\\) だけ進めます。金色の準位をドラッグして \\(n\\) と \\(l\\) を選び、再生を押して電子が軌道を回る様子を追ってください。"
+        ],
+        "formula": "V(r)=-\\frac{1}{r}+\\frac{\\beta}{r^2},\\qquad l'(l'+1)=l(l+1)+2\\beta,\\qquad E_{nl}=-\\frac{1}{2\\,(n-\\delta_l)^2},\\qquad \\delta_l=l+\\tfrac12-\\sqrt{(l+\\tfrac12)^2+2\\beta},\\qquad \\Delta\\varphi=2\\pi\\Bigl(\\frac{l+\\frac12}{l'+\\frac12}-1\\Bigr)",
+        "example": [
+          "With \\(\\beta=-0.05\\) the quantum defects are \\(\\delta_s=0.5-\\sqrt{0.15}=0.1127\\), \\(\\delta_p=1.5-\\sqrt{2.15}=0.0337\\) and \\(\\delta_d=2.5-\\sqrt{6.15}=0.0201\\). The \\(n=3\\) level of hydrogen, \\(-1.512\\) eV, splits into \\(3s\\) at \\(-13.606/2.8873^2=-1.632\\) eV, \\(3p\\) at \\(-1.546\\) eV and \\(3d\\) at \\(-1.532\\) eV: the \\(s\\) state, whose orbit is the most eccentric and dives closest to the nucleus, moves by 120 meV and the \\(d\\) state by only 20. The classical \\(3s\\) orbit (eccentricity 0.991) now turns its perihelion by \\(2\\pi(0.5/0.3873-1)\\), that is \\(104.8^\\circ\\), on every pass, and the \\(3p\\) orbit by \\(8.3^\\circ\\).",
+          "\\(\\beta=-0.05\\) のとき、量子欠損は \\(\\delta_s=0.5-\\sqrt{0.15}=0.1127\\)、\\(\\delta_p=1.5-\\sqrt{2.15}=0.0337\\)、\\(\\delta_d=2.5-\\sqrt{6.15}=0.0201\\) です。水素の \\(n=3\\) の準位 \\(-1.512\\) eV は、\\(-13.606/2.8873^2=-1.632\\) eV の \\(3s\\)、\\(-1.546\\) eV の \\(3p\\)、\\(-1.532\\) eV の \\(3d\\) に分かれます。軌道の離心率が最も大きく、原子核に最も近づく \\(s\\) 状態は 120 meV ずれ、\\(d\\) 状態は 20 meV しかずれません。古典的な \\(3s\\) 軌道（離心率 0.991）は、1 周ごとに近日点を \\(2\\pi(0.5/0.3873-1)\\)、つまり \\(104.8^\\circ\\) 回し、\\(3p\\) 軌道は \\(8.3^\\circ\\) 回します。"
+        ],
+        "caution": [
+          "The \\(\\beta/r^2\\) term is a model of core penetration chosen because it can be solved exactly, not a fit to any atom; real quantum defects come from the detailed field inside the core. The classical orbits use the semiclassical angular momentum \\((l+\\tfrac12)\\hbar\\) and are drawn in atomic units; they illustrate the correspondence and are not paths the electron follows. Hydrogen's own small splittings (fine structure, the Lamb shift) are not shown.",
+          "\\(\\beta/r^2\\) の項は、厳密に解けるという理由で選んだ内殻への侵入のモデルで、特定の原子に合わせたものではありません。実際の量子欠損は、内殻の内側の詳しい場から生じます。古典軌道には半古典的な角運動量 \\((l+\\tfrac12)\\hbar\\) を使い、原子単位で描いています。対応関係を示すためのもので、電子がたどる経路ではありません。水素自身の小さな分裂（微細構造、ラムシフト）は示していません。"
+        ],
+        "question": [
+          "How many states share the energy of the hydrogen level n = 4, counting spin?",
+          "スピンを含めると、水素の n = 4 の準位と同じエネルギーをもつ状態はいくつありますか？"
+        ],
+        "answer": [
+          "\\(2n^2=32\\): the orbital states \\(l=0,1,2,3\\) contribute \\(1+3+5+7=16\\), and each has two spin states.",
+          "\\(2n^2=32\\) 個です。軌道の状態 \\(l=0,1,2,3\\) が \\(1+3+5+7=16\\) 個あり、それぞれにスピンの状態が 2 つあります。"
+        ],
+        "params": [
+          [
+            "n",
+            "Principal quantum number \\(n\\)",
+            "主量子数 \\(n\\)",
+            1,
+            6,
+            1,
+            3
+          ],
+          [
+            "l",
+            "Orbital quantum number \\(l\\)",
+            "方位量子数 \\(l\\)",
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            "beta",
+            "Extra term \\(\\beta\\) (atomic units)",
+            "追加の項 \\(\\beta\\)（原子単位）",
+            -0.12,
+            0.3,
+            0.005,
+            -0.05
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics I (MIT OpenCourseWare 8.04, Spring 2016)",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+      },
+      {
+        "id": "hatom-cloud",
+        "title": [
+          "3. The electron cloud, one measurement at a time",
+          "3. 1 回ずつの測定で組み上げる電子の雲"
+        ],
+        "body": [
+          "The wavefunction does not say where the electron is; it says how often each place turns up if the same state is prepared and measured again and again. This experiment does that. Each dot is one simulated position measurement, drawn at random with probability density \\(|\\psi_{nlm}|^2\\): the distance from the radial distribution \\(P(r)=r^2R_{nl}^2\\), the direction from the square of the real spherical harmonic. With a few hundred dots the cloud is ragged; with a few thousand its shape is unmistakable, and the regions where no dot ever lands are the nodes. There are two kinds. The radial factor \\(R_{nl}\\) vanishes on \\(n-l-1\\) spheres; the angular factor vanishes on \\(l\\) surfaces through the nucleus, planes for the factors \\(\\cos m\\varphi\\) and \\(\\sin m\\varphi\\) and cones for the zeros of the associated Legendre function. Together there are always \\(n-1\\), the three-dimensional version of the rule that the \\(k\\)-th state of a string has \\(k-1\\) nodes. The colours show the sign of \\(\\psi\\), which flips across each node and is what bonding and selection rules care about, although no single measurement can see it. The gold sphere is a question you can ask of the data: what fraction of the measurements fell within radius \\(R\\)? Its exact answer is the shaded area under \\(P(r)\\), \\(\\int_0^RP(r)\\,dr\\), and the measured fraction scatters about it with standard deviation \\(\\sqrt{P(1-P)/N}\\). Increase \\(N\\) and watch the histogram settle onto the curve.",
+          "波動関数は電子がどこにいるかを語るのではなく、同じ状態を何度も準備して測定したとき、それぞれの場所がどれくらいの頻度で現れるかを語ります。この実験はそれを行います。各点は模擬した 1 回の位置の測定で、確率密度 \\(|\\psi_{nlm}|^2\\) に従って無作為に選ばれます。距離は動径分布 \\(P(r)=r^2R_{nl}^2\\) から、方向は実の球面調和関数の 2 乗から選びます。数百個の点では雲はまだ粗く、数千個になると形ははっきりします。点が決して落ちない領域が節です。節には二種類あります。動径因子 \\(R_{nl}\\) は \\(n-l-1\\) 個の球面で 0 になり、角度因子は原子核を通る \\(l\\) 個の面で 0 になります。因子 \\(\\cos m\\varphi\\) と \\(\\sin m\\varphi\\) からは平面が、ルジャンドル陪関数の零点からは円錐が生じます。合わせると常に \\(n-1\\) 個で、弦の \\(k\\) 番目の状態が \\(k-1\\) 個の節をもつという規則の三次元版です。色は \\(\\psi\\) の符号を表します。符号は節を越えるたびに反転し、化学結合や選択則に効いてくるのはこの符号ですが、1 回の測定でそれを見ることはできません。金色の球は、データに対して投げかけられる問いです。測定のうち、半径 \\(R\\) の内側に落ちたのはどれだけの割合でしょうか。厳密な答えは \\(P(r)\\) の下の塗った面積 \\(\\int_0^RP(r)\\,dr\\) で、測定された割合は標準偏差 \\(\\sqrt{P(1-P)/N}\\) でそのまわりにばらつきます。\\(N\\) を増やし、ヒストグラムが曲線に落ち着く様子を見てください。"
+        ],
+        "formula": "dP=|\\psi_{nlm}|^2\\,d^3r=\\underbrace{r^2R_{nl}(r)^2\\,dr}_{P(r)\\,dr}\\;\\underbrace{|Y_{lm}(\\theta,\\varphi)|^2\\,d\\Omega}_{\\text{direction}},\\qquad P(r<R)=\\int_0^R r^2R_{nl}^2\\,dr,\\qquad \\#\\text{nodes}=\\underbrace{(n-l-1)}_{\\text{spheres}}+\\underbrace{l}_{\\text{planes, cones}}=n-1",
+        "example": [
+          "For \\(1s\\), \\(P(r)=4r^2e^{-2r}\\) and \\(P(r<R)=1-e^{-2R}(1+2R+2R^2)\\), so the electron is found inside one Bohr radius only \\(1-5e^{-2}=32.3\\) percent of the time. For \\(2p\\), \\(P(r)=r^4e^{-r}/24\\) and \\(P(r<5a_0)=1-e^{-5}(1+5+\\tfrac{25}{2}+\\tfrac{125}{6}+\\tfrac{625}{24})=0.5595\\); with \\(N=2000\\) dots the measured fraction should fall within about \\(\\sqrt{0.56\\times0.44/2000}=0.011\\) of that. The \\(3p_z\\) state has one radial node, at \\(r=6a_0\\) where \\(L_1^3(2r/3)=4-2r/3\\) vanishes, and one angular node, the plane \\(z=0\\).",
+          "\\(1s\\) では \\(P(r)=4r^2e^{-2r}\\)、\\(P(r<R)=1-e^{-2R}(1+2R+2R^2)\\) なので、電子がボーア半径 1 つの内側に見つかるのは、\\(1-5e^{-2}=32.3\\) パーセントにすぎません。\\(2p\\) では \\(P(r)=r^4e^{-r}/24\\) で、\\(P(r<5a_0)=1-e^{-5}(1+5+\\tfrac{25}{2}+\\tfrac{125}{6}+\\tfrac{625}{24})=0.5595\\) です。\\(N=2000\\) 個の点では、測定された割合はこの値からおよそ \\(\\sqrt{0.56\\times0.44/2000}=0.011\\) 以内に入るはずです。\\(3p_z\\) 状態には、\\(L_1^3(2r/3)=4-2r/3\\) が 0 になる \\(r=6a_0\\) に動径方向の節が 1 つ、平面 \\(z=0\\) に角度方向の節が 1 つあります。"
+        ],
+        "caution": [
+          "The states shown are the real combinations of \\(m\\) and \\(-m\\) used in chemistry (\\(p_x\\), \\(p_y\\), \\(d_{xy}\\) and so on), not the complex eigenstates of \\(L_z\\), whose densities are symmetric about the \\(z\\) axis. The cloud is scaled so that about 98.5 percent of the probability fits in the frame, so different states are drawn at different scales; the readout gives distances in Bohr radii. The dots are pseudo-random with a fixed seed, so a state always shows the same sample.",
+          "示している状態は、化学で使う \\(m\\) と \\(-m\\) の実の組み合わせ（\\(p_x\\)、\\(p_y\\)、\\(d_{xy}\\) など）で、密度が \\(z\\) 軸のまわりに対称な \\(L_z\\) の複素固有状態ではありません。雲は、確率の約 98.5 パーセントが枠に収まるように縮尺を変えているので、状態ごとに縮尺が異なります。距離は読み取り欄にボーア半径で示しています。点は固定した種による擬似乱数なので、同じ状態では常に同じ標本が表示されます。"
+        ],
+        "question": [
+          "How many nodal surfaces does the 4d state have, and of which kinds?",
+          "4d 状態には、どんな種類の節面がいくつありますか？"
+        ],
+        "answer": [
+          "Three in all, \\(n-1=3\\): one radial sphere (\\(n-l-1=1\\)) and two angular surfaces (\\(l=2\\)), which are planes or cones depending on \\(m\\).",
+          "合わせて \\(n-1=3\\) 個です。動径方向の球面が 1 個（\\(n-l-1=1\\)）、角度方向の面が 2 個（\\(l=2\\)）で、後者は \\(m\\) によって平面か円錐になります。"
+        ],
+        "params": [
+          [
+            "n",
+            "Principal quantum number \\(n\\)",
+            "主量子数 \\(n\\)",
+            1,
+            4,
+            1,
+            2
+          ],
+          [
+            "l",
+            "Orbital quantum number \\(l\\)",
+            "方位量子数 \\(l\\)",
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            "m",
+            "Real orbital index \\(m\\)",
+            "実の軌道の添字 \\(m\\)",
+            -3,
+            3,
+            1,
+            0
+          ],
+          [
+            "N",
+            "Measurements",
+            "測定の回数",
+            200,
+            3000,
+            100,
+            2000
+          ],
+          [
+            "R",
+            "Sphere radius \\(R\\) (\\(a_0\\))",
+            "球の半径 \\(R\\)（\\(a_0\\)）",
+            0.5,
+            40,
+            0.5,
+            5
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics I (MIT OpenCourseWare 8.04, Spring 2016)",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+      }
+    ]
+  },
+  {
+    "slug": "ship-stability",
+    "title": [
+      "Ships: buoyancy, the metacentre and why they come back upright",
+      "船：浮力、メタセンター、復原力"
+    ],
+    "description": [
+      "A ship floats because it pushes aside its own weight of water, and it stays upright for a subtler reason. Its weight acts down through the centre of gravity G, which stays put in the hull. The buoyancy acts up through the centre of buoyancy B, the centroid of the underwater volume, and that point moves: heel the ship and one side's wedge of hull goes under while the other side's comes out, so B slides towards the low side. If it slides far enough to get outboard of G, weight and buoyancy form a couple that rolls the ship back. For small angles the vertical through B always passes through one point on the centreline, the metacentre M, and the ship is stable when G lies below it; the height \\(GM\\) measures how stiffly. For large angles the whole story is told by the righting arm \\(GZ(\\varphi)\\), the horizontal distance between the two forces, and the area under its curve is the energy a wind gust or a wave has to supply to capsize the ship. Everything here is computed from the actual underwater shape of an 80 m coaster, section by section. The experiments heel the ship with a deck load and a slack ballast tank, draw its \\(GZ\\) curve against the international stability criteria, and roll it in a beam sea to find the resonance that bilge keels are there to tame.",
+      "船が浮かぶのは、自身の重さと同じだけの水を押しのけるからですが、直立していられる理由はもう少し微妙です。重さは船体の中で動かない重心 G を通って下向きにはたらきます。浮力は水中部分の体積の図心である浮心 B を通って上向きにはたらき、この点は動きます。船を傾けると、片側の船体のくさび形の部分が水に入り、反対側のくさびが水から出るので、B は低い側へ滑っていきます。G より外側まで十分に滑れば、重さと浮力は偶力をつくり、船を元へ戻します。小さな角度では、B を通る鉛直線は常に中心線上の一点、メタセンター M を通り、G がその下にあれば船は安定です。高さ \\(GM\\) が、その硬さを表します。大きな角度では、2 つの力の水平距離である復原てこ \\(GZ(\\varphi)\\) がすべてを語り、その曲線の下の面積が、突風や波が船を転覆させるのに与えなければならないエネルギーです。ここでの計算はすべて、全長 80 m のコースターの実際の水中形状から、断面ごとに求めています。実験では、甲板の荷と液面が自由なバラストタンクで船を傾け、\\(GZ\\) 曲線を国際的な復原性基準と比べ、横波の中で横揺れさせて、ビルジキールが抑えるための共振を見つけます。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Archimedes' principle, centres of mass and centroids, moments and couples, the damped driven oscillator",
+      "アルキメデスの原理、重心と図心、モーメントと偶力、減衰のある強制振動"
+    ],
+    "source": "MIT OpenCourseWare · 2.700 Principles of Naval Architecture (Fall 2014)",
+    "url": "https://ocw.mit.edu/courses/2-700-principles-of-naval-architecture-fall-2014/",
+    "labs": [
+      {
+        "id": "ship-heel",
+        "title": [
+          "1. Heel the ship: B moves, G stays",
+          "1. 船を傾ける：B は動き、G は動かない"
+        ],
+        "body": [
+          "The ship floats at a draft of 5 m, displacing 4451 t of sea water. Its centre of gravity G is 4.60 m above the keel. Its centre of buoyancy B, the centroid of the 4343 m³ of hull under water, is 2.57 m above the keel, below G, and yet the ship is stable, because B is not fixed. Move the stack of containers across the hatch and the combined G shifts a little towards it. The ship heels, the hull on the low side pushes into the water and the high side lifts out, and the immersed shape changes: its centroid B runs across towards the low side. Equilibrium returns when B is again directly below G, that is, when the righting arm \\(GZ\\) of the ship with the load on its centreline equals the heeling arm \\(w\\,y_L\\cos\\varphi/\\Delta\\) of the offset load. For small angles the vertical through B passes through a fixed point, the metacentre M, at height \\(KM=KB+BM\\) with \\(BM=I/\\nabla\\), the second moment of the waterplane about the centreline divided by the displaced volume; the righting arm is then \\(GM\\sin\\varphi\\). Now switch on the slack tank. The double bottom holds a half-full ballast tank 12 m wide, and its liquid surface stays level as the ship heels, so the liquid runs to the low side and adds a heeling moment of its own. The effect is the same as raising G by \\(\\rho\\,i/\\nabla\\), where \\(i=l\\,b^3/12\\) is the second moment of the tank's free surface: a wide tank, even a shallow one, is worth a great deal of metacentric height. Many capsizes of ferries and fishing boats began with water sloshing across a deck.",
+          "船は喫水 5 m で浮かび、4451 t の海水を押しのけています。重心 G はキールから 4.60 m の高さにあります。水中にある 4343 m³ の船体の図心である浮心 B はキールから 2.57 m で、G より下にありますが、それでも船は安定です。B が固定されていないからです。コンテナの山をハッチの上で横へ動かすと、全体の G がわずかにそちらへ移ります。船は傾き、低い側の船体が水に押し込まれ、高い側が水から持ち上がり、水中部分の形が変わります。その図心 B は低い側へ移動します。B が再び G の真下にくると、つり合いが戻ります。つまり、荷を中心線上に置いた船の復原てこ \\(GZ\\) が、横にずらした荷による傾斜てこ \\(w\\,y_L\\cos\\varphi/\\Delta\\) に等しくなるときです。小さな角度では、B を通る鉛直線は定点メタセンター M を通ります。その高さは \\(KM=KB+BM\\) で、\\(BM=I/\\nabla\\) は水線面の中心線まわりの断面二次モーメントを排水容積で割ったものです。このとき復原てこは \\(GM\\sin\\varphi\\) です。次に、液面が自由なタンクを有効にしてください。二重底には幅 12 m の半分まで満たしたバラストタンクがあり、船が傾いてもその液面は水平に保たれるので、液体は低い側へ流れ込み、自らの傾斜モーメントを加えます。この効果は、G を \\(\\rho\\,i/\\nabla\\) だけ上げたのと同じです。ここで \\(i=l\\,b^3/12\\) はタンクの自由表面の断面二次モーメントです。幅の広いタンクは、浅くても多くのメタセンター高さを奪います。フェリーや漁船の転覆の多くは、甲板の上を横へ流れる水から始まりました。"
+        ],
+        "formula": "GZ(\\varphi)=KN(\\varphi)-KG\\sin\\varphi,\\qquad GM=KB+\\frac{I_T}{\\nabla}-KG,\\qquad GZ\\approx GM\\sin\\varphi,\\qquad GZ_{\\rm sym}(\\varphi)=\\frac{w\\,y_L\\cos\\varphi}{\\Delta},\\qquad GG'_{\\rm fs}=\\frac{\\rho_l\\,l\\,b^3/12}{\\rho\\,\\nabla}",
+        "example": [
+          "Two loaded 40 ft containers, 60 t in all, stand 4 m off the centreline on the hatch. The displacement rises to 4511 t and KG to 4.685 m, so with KM = 5.389 m the metacentric height is 0.704 m. The small-angle estimate is \\(\\tan\\varphi=60\\times4/(4511\\times0.704)=0.0756\\), \\(4.3^\\circ\\), and the full calculation with the ballast held still gives \\(4.27^\\circ\\). The slack tank (12 m by 12 m, half full of sea water) has \\(i=12\\times12^3/12=1728\\ \\mathrm{m}^4\\), so it costs \\(1728/4401=0.393\\) m: the effective GM falls to 0.311 m and the ship settles at \\(7.97^\\circ\\), nearly twice the heel.",
+          "積んだ 40 フィートコンテナ 2 個、合計 60 t が、ハッチの上で中心線から 4 m 離れて置かれています。排水量は 4511 t、KG は 4.685 m に上がり、KM = 5.389 m なので、メタセンター高さは 0.704 m です。小角度の見積もりは \\(\\tan\\varphi=60\\times4/(4511\\times0.704)=0.0756\\)、つまり \\(4.3^\\circ\\) で、バラストを固定した完全な計算では \\(4.27^\\circ\\) です。液面が自由なタンク（12 m × 12 m、海水で半分）は \\(i=12\\times12^3/12=1728\\ \\mathrm{m}^4\\) なので、\\(1728/4401=0.393\\) m を失わせます。実効 GM は 0.311 m に下がり、船は \\(7.97^\\circ\\) で落ち着きます。傾斜はほぼ 2 倍です。"
+        ],
+        "caution": [
+          "The hull is a generic coaster form (80 m between perpendiculars, 13.6 m beam, 7.2 m depth, block coefficient 0.80), not a particular ship, and its hydrostatics are computed exactly for its polygonal sections at 33 stations. Trim is held at zero, so the longitudinal position of the load does not matter here, and the hatch cover, deckhouse and bulwarks are not counted as buoyant. The forward half of the hull is drawn translucent to show the inside; nothing is exaggerated in scale.",
+          "船体は一般的なコースターの形（垂線間長 80 m、幅 13.6 m、深さ 7.2 m、方形係数 0.80）で、特定の船ではありません。流体静力学は、33 断面の多角形の断面について厳密に計算しています。トリムは 0 に固定しているので、ここでは荷の前後方向の位置は効きません。ハッチカバー、甲板室、ブルワークは浮力に数えていません。船体の前半分は、内部が見えるように半透明で描いています。縮尺の誇張はありません。"
+        ],
+        "question": [
+          "Why does a slack tank reduce stability even though the liquid does not change the ship’s weight?",
+          "液面が自由なタンクは船の重さを変えないのに、なぜ復原性を下げるのですか？"
+        ],
+        "answer": [
+          "When the ship heels, the liquid runs to the low side and its centroid moves outboard, in the same direction as the heel. Its weight then adds a heeling moment, exactly as if G had been raised by \\(\\rho_l\\,i/(\\rho\\nabla)\\).",
+          "船が傾くと液体は低い側へ流れ、その図心は傾きと同じ向きに外側へ移ります。すると液体の重さが傾斜モーメントを加え、G を \\(\\rho_l\\,i/(\\rho\\nabla)\\) だけ上げたのとまったく同じになります。"
+        ],
+        "params": [
+          [
+            "w",
+            "Deck load \\(w\\) (t)",
+            "甲板の荷 \\(w\\)（t）",
+            0,
+            120,
+            5,
+            60
+          ],
+          [
+            "yL",
+            "Load offset \\(y_L\\) (m)",
+            "荷のずれ \\(y_L\\)（m）",
+            -5.5,
+            5.5,
+            0.1,
+            -4
+          ],
+          [
+            "tank",
+            "Ballast tank",
+            "バラストタンク",
+            0,
+            1,
+            1,
+            1,
+            [
+              [
+                "held still",
+                "固定"
+              ],
+              [
+                "free to move",
+                "自由に動く"
+              ]
+            ]
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.700 Principles of Naval Architecture (Fall 2014)",
+        "url": "https://ocw.mit.edu/courses/2-700-principles-of-naval-architecture-fall-2014/"
+      },
+      {
+        "id": "ship-gz-curve",
+        "title": [
+          "2. The GZ curve and the stability criteria",
+          "2. GZ 曲線と復原性基準"
+        ],
+        "body": [
+          "The metacentre answers only one question, whether the upright ship is stable. To know how much it can take, follow the righting arm to large angles. For each heel the waterline is moved until the displaced volume is unchanged, the new centre of buoyancy is found, and \\(GZ=KN(\\varphi)-KG\\sin\\varphi\\), where the cross curve \\(KN\\) depends only on the hull and the displacement and \\(KG\\) only on the loading. At first \\(GZ\\) rises along the tangent \\(GM\\,\\varphi\\). While the sides are vertical, the wedges that go in and out are triangles and the wall-sided formula \\(GZ=\\sin\\varphi\\,(GM+\\tfrac12BM\\tan^2\\varphi)\\) holds (exactly for a prismatic hull, very nearly for this one), and it curves upward, a ship gets stiffer as it heels. Then the deck edge goes under, the waterplane narrows, and \\(GZ\\) reaches a maximum and falls, crossing zero at the angle of vanishing stability: beyond it the ship capsizes by itself. The area under the curve, \\(\\int GZ\\,d\\varphi\\) in metre radians, times the displacement, is the work needed to heel the ship that far, its dynamic stability. Because ships are lost to energy rather than to static forces, the International Maritime Organization's Intact Stability Code (2008) sets its general criteria on this curve: at least 0.055 m rad of area up to \\(30^\\circ\\), 0.090 up to \\(40^\\circ\\) and 0.030 between them, a righting arm of at least 0.20 m at \\(30^\\circ\\) or more, a maximum at no less than \\(25^\\circ\\), and an initial \\(GM\\) of at least 0.15 m. Raise G with the handle and watch the whole curve sink by \\(\\Delta KG\\sin\\varphi\\); change the draft and watch the deck edge angle and the shape of the curve change with it.",
+          "メタセンターが答えるのは、直立した船が安定かどうかという一つの問いだけです。どこまで耐えられるかを知るには、復原てこを大きな角度まで追います。各傾斜角で、排水容積が変わらないように水線を動かし、新しい浮心を求めると、\\(GZ=KN(\\varphi)-KG\\sin\\varphi\\) となります。ここで復原力交差曲線 \\(KN\\) は船体と排水量だけで、\\(KG\\) は積み方だけで決まります。最初、\\(GZ\\) は接線 \\(GM\\,\\varphi\\) に沿って増えます。舷側が垂直な間は、出入りするくさびは三角形で、公式 \\(GZ=\\sin\\varphi\\,(GM+\\tfrac12BM\\tan^2\\varphi)\\) が成り立ち（角柱形の船体では厳密に、この船ではほぼ正確に）、曲線は上へ反ります。船は傾くほど硬くなるのです。やがて甲板の縁が水に入り、水線面が狭くなり、\\(GZ\\) は最大に達して減少し、復原力消失角で 0 を横切ります。その先では、船はひとりでに転覆します。曲線の下の面積 \\(\\int GZ\\,d\\varphi\\)（メートル・ラジアン）に排水量を掛けたものが、船をそこまで傾けるのに必要な仕事、すなわち動的復原性です。船は静的な力ではなくエネルギーによって失われるので、国際海事機関の非損傷時復原性コード（2008 年）は、一般基準をこの曲線の上に定めています。\\(30^\\circ\\) までの面積が 0.055 m rad 以上、\\(40^\\circ\\) までが 0.090 以上、その間が 0.030 以上、\\(30^\\circ\\) 以上で復原てこが 0.20 m 以上、最大値の角度が \\(25^\\circ\\) 以上、そして初期の \\(GM\\) が 0.15 m 以上です。ハンドルで G を上げると、曲線全体が \\(\\Delta KG\\sin\\varphi\\) だけ沈む様子が見えます。喫水を変えると、甲板の縁の角度と曲線の形がそれに伴って変わります。"
+        ],
+        "formula": "GZ(\\varphi)=KN(\\varphi)-KG\\sin\\varphi,\\qquad GZ_{\\rm wall}=\\sin\\varphi\\Bigl(GM+\\tfrac12BM\\tan^2\\varphi\\Bigr)\\ \\ (\\varphi<\\varphi_{\\rm deck}),\\qquad e(\\varphi)=\\int_0^{\\varphi}GZ\\,d\\theta,\\qquad \\tan\\varphi_{\\rm deck}=\\frac{D-T}{B/2}",
+        "example": [
+          "At the design draft of 5 m (4451 t), KB = 2.569 m and BM = 2.820 m, so KM = 5.389 m; with KG = 4.60 m, GM = 0.789 m. At \\(15^\\circ\\) the wall-sided formula gives \\(\\sin15^\\circ(0.789+1.410\\tan^215^\\circ)=0.230\\) m against the exact 0.232 m. The deck edge goes under at \\(\\arctan(2.2/6.8)=17.9^\\circ\\); after that the formula overshoots (0.629 m at \\(30^\\circ\\) against 0.395 m). \\(GZ\\) peaks at 0.395 m near \\(29^\\circ\\) and vanishes at \\(56.9^\\circ\\); the areas are 0.119, 0.183 and 0.065 m rad, all criteria pass. Raise G to 5.20 m and GM is still 0.189 m, above the 0.15 m minimum, yet the maximum \\(GZ\\) drops to 0.134 m at \\(23^\\circ\\), the area to \\(30^\\circ\\) to 0.039 m rad and the vanishing angle to \\(36.8^\\circ\\): five of the six criteria fail.",
+          "設計喫水 5 m（4451 t）では KB = 2.569 m、BM = 2.820 m なので KM = 5.389 m です。KG = 4.60 m なら GM = 0.789 m です。\\(15^\\circ\\) では、舷側が垂直な場合の公式は \\(\\sin15^\\circ(0.789+1.410\\tan^215^\\circ)=0.230\\) m を与え、厳密な値は 0.232 m です。甲板の縁は \\(\\arctan(2.2/6.8)=17.9^\\circ\\) で水に入り、その後は公式が大きすぎる値を与えます（\\(30^\\circ\\) で 0.629 m、厳密には 0.395 m）。\\(GZ\\) は \\(29^\\circ\\) 付近で 0.395 m の最大となり、\\(56.9^\\circ\\) で消失します。面積は 0.119、0.183、0.065 m rad で、すべての基準を満たします。G を 5.20 m に上げると、GM はまだ 0.189 m で最小値 0.15 m を上回りますが、\\(GZ\\) の最大値は \\(23^\\circ\\) で 0.134 m に、\\(30^\\circ\\) までの面積は 0.039 m rad に、消失角は \\(36.8^\\circ\\) に下がり、6 つの基準のうち 5 つを満たさなくなります。"
+        ],
+        "caution": [
+          "The curve is for the intact hull with the ship free to sink but not to trim, in calm water, with no liquids moving and no openings flooding; real stability booklets also check the angle at which a vent or door first goes under, the weather criterion for wind and rolling, and damaged conditions. The superstructure is not counted as buoyant, which is conservative. Areas are in metre radians, as the code states them.",
+          "この曲線は、船が沈下はできてもトリムはしない非損傷の船体について、静水中で、液体が動かず、開口部から浸水しない場合のものです。実際の復原性資料では、通風筒や扉が最初に水に入る角度、風と横揺れについての気象基準、損傷時の状態も確かめます。上部構造は浮力に数えていないので、安全側の評価です。面積は、コードの記述どおりメートル・ラジアンで表しています。"
+        ],
+        "question": [
+          "Why can a ship with a positive GM still fail the stability criteria?",
+          "GM が正の船でも復原性基準を満たさないことがあるのはなぜですか？"
+        ],
+        "answer": [
+          "GM describes only the slope of the GZ curve at zero heel. With G high, the curve rises slowly, peaks early and low, and vanishes at a modest angle, so the area under it, the energy needed to capsize the ship, can be far too small.",
+          "GM は、傾斜 0 での GZ 曲線の傾きしか表しません。G が高いと、曲線はゆっくり上がり、早く低いところで最大となり、それほど大きくない角度で消えるので、その下の面積、つまり船を転覆させるのに必要なエネルギーが小さすぎることがあります。"
+        ],
+        "params": [
+          [
+            "T",
+            "Draft \\(T\\) (m)",
+            "喫水 \\(T\\)（m）",
+            3,
+            6.2,
+            0.1,
+            5
+          ],
+          [
+            "KG",
+            "Centre of gravity \\(KG\\) (m)",
+            "重心の高さ \\(KG\\)（m）",
+            3.5,
+            7,
+            0.05,
+            4.6
+          ],
+          [
+            "phi",
+            "Heel \\(\\varphi\\) (°)",
+            "横傾斜 \\(\\varphi\\)（°）",
+            0,
+            80,
+            1,
+            30
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.700 Principles of Naval Architecture (Fall 2014)",
+        "url": "https://ocw.mit.edu/courses/2-700-principles-of-naval-architecture-fall-2014/"
+      },
+      {
+        "id": "ship-roll",
+        "title": [
+          "3. Rolling in a beam sea",
+          "3. 横波の中の横揺れ"
+        ],
+        "body": [
+          "A ship disturbed from upright rolls like a pendulum. Its restoring moment is \\(\\Delta\\,GZ\\approx\\Delta\\,GM\\,\\varphi\\) and its inertia about the roll axis is \\(\\Delta k^2/g\\), with the gyradius \\(k\\) typically 0.35 to 0.40 of the beam, so the natural period is \\(T_n=2\\pi k/\\sqrt{g\\,GM}\\). Masters use the formula backwards: timing the roll in harbour gives GM. A stiff ship with a large GM rolls fast and hard enough to break cargo loose and injure crew; a tender one rolls slowly, which is comfortable but leaves less margin. In a beam sea the water surface tilts back and forth with slope \\(\\alpha(t)=\\alpha_0\\sin\\omega t\\), and a ship small compared with the waves tries to stay perpendicular to it, so the righting moment acts on \\(\\varphi-\\alpha\\). That is a driven oscillator. Far from resonance the ship follows the waves meekly or barely notices them; when the wave period is close to \\(T_n\\) each wave pushes in step and the amplitude builds until damping balances the input, to about \\(\\alpha_0/2\\zeta\\). Roll damping of a bare hull is small, a damping ratio \\(\\zeta\\) of only a few percent, because a smooth hull rolling sheds little energy into waves and friction. Bilge keels, long fins at the turn of the bilge, shed vortices and multiply it. The simulation integrates the full nonlinear equation with the ship's own \\(GZ\\) curve, so a large roll softens as GZ flattens, and a big enough one runs past the angle of vanishing stability.",
+          "直立から乱された船は、振り子のように横揺れします。復原モーメントは \\(\\Delta\\,GZ\\approx\\Delta\\,GM\\,\\varphi\\)、横揺れ軸まわりの慣性は \\(\\Delta k^2/g\\) で、回転半径 \\(k\\) は典型的に船幅の 0.35 から 0.40 倍なので、固有周期は \\(T_n=2\\pi k/\\sqrt{g\\,GM}\\) です。船長はこの公式を逆向きに使います。港で横揺れの周期を測れば GM がわかるのです。GM の大きい硬い船は、貨物を緩ませ乗組員をけがさせるほど速く激しく揺れます。柔らかい船はゆっくり揺れて快適ですが、余裕は小さくなります。横波の中では水面の傾斜が \\(\\alpha(t)=\\alpha_0\\sin\\omega t\\) で前後に揺れ、波に比べて小さい船は水面に垂直であろうとするので、復原モーメントは \\(\\varphi-\\alpha\\) に対してはたらきます。これは強制振動子です。共振から遠ければ、船はおとなしく波に従うか、ほとんど気づきません。波の周期が \\(T_n\\) に近いと、どの波も歩調を合わせて押し、減衰が入力とつり合うまで、およそ \\(\\alpha_0/2\\zeta\\) まで振幅が大きくなります。滑らかな船体の横揺れは、波や摩擦にほとんどエネルギーを失わないので、裸殻の減衰は小さく、減衰比 \\(\\zeta\\) は数パーセントにすぎません。ビルジの湾曲部につける細長いひれ、ビルジキールは渦を放ち、減衰を何倍にもします。シミュレーションでは船自身の \\(GZ\\) 曲線を使って非線形の方程式をそのまま積分するので、大きな横揺れは GZ が平らになるにつれて柔らかくなり、十分に大きければ復原力消失角を越えてしまいます。"
+        ],
+        "formula": "\\frac{\\Delta k^2}{g}\\,\\ddot\\varphi+2\\zeta\\omega_n\\frac{\\Delta k^2}{g}\\,\\dot\\varphi+\\Delta\\,GZ(\\varphi-\\alpha)=0,\\qquad T_n=\\frac{2\\pi k}{\\sqrt{g\\,GM}},\\qquad \\frac{\\varphi_a}{\\alpha_0}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}},\\quad r=\\frac{T_n}{T_w}",
+        "example": [
+          "With KG = 4.60 m, GM = 0.789 m and \\(k=0.38\\times13.6=5.17\\) m, so \\(T_n=2\\pi\\times5.17/\\sqrt{9.81\\times0.789}=11.67\\) s. Waves of period 12 s are 225 m long; with a maximum slope of \\(2^\\circ\\) the linear theory predicts a steady roll of \\(23.0^\\circ\\) on the bare hull (\\(\\zeta=0.035\\)) and \\(10.9^\\circ\\) with bilge keels (\\(\\zeta=0.09\\)). The nonlinear simulation gives \\(15.3^\\circ\\) and \\(10.5^\\circ\\): at large angles the GZ curve bends over, the ship's period lengthens and it detunes itself from the waves. In 7 s waves the same slope produces only about \\(1.2^\\circ\\).",
+          "KG = 4.60 m のとき GM = 0.789 m、\\(k=0.38\\times13.6=5.17\\) m なので、\\(T_n=2\\pi\\times5.17/\\sqrt{9.81\\times0.789}=11.67\\) s です。周期 12 s の波の波長は 225 m で、最大傾斜が \\(2^\\circ\\) なら、線形理論は裸殻（\\(\\zeta=0.035\\)）で \\(23.0^\\circ\\)、ビルジキールつき（\\(\\zeta=0.09\\)）で \\(10.9^\\circ\\) の定常な横揺れを予測します。非線形のシミュレーションでは \\(15.3^\\circ\\) と \\(10.5^\\circ\\) です。大きな角度では GZ 曲線が曲がり、船の周期が長くなり、船は自ら波との同調を外します。周期 7 s の波では、同じ傾斜でも約 \\(1.2^\\circ\\) しか揺れません。"
+        ],
+        "caution": [
+          "This is the classic one-degree-of-freedom roll model: the ship is small compared with the wavelength, the waves act only through the slope of the surface, added inertia is folded into \\(k\\), and damping is a constant linear ratio, whereas real roll damping grows with amplitude and forward speed. The ship in the picture rides the surface and is drawn with the waves to scale; its sway and heave are not modelled. Parametric rolling in head seas is a different mechanism and is not shown.",
+          "これは古典的な 1 自由度の横揺れモデルです。船は波長に比べて小さく、波は水面の傾斜を通してのみはたらき、付加慣性は \\(k\\) に含め、減衰は一定の線形の比としています。実際の横揺れの減衰は、振幅や前進速度とともに大きくなります。図の船は水面に乗っていて、波と同じ縮尺で描いていますが、左右揺れと上下揺れはモデルに含めていません。向かい波でのパラメトリック横揺れは別の機構で、ここでは示していません。"
+        ],
+        "question": [
+          "How can a master estimate GM without any calculation?",
+          "船長は計算なしに GM をどのように見積もれますか？"
+        ],
+        "answer": [
+          "By timing the roll period in calm water and using \\(GM=(2\\pi k/T_n)^2/g\\) with \\(k\\approx0.38B\\): a short period means a large GM, a long one a small GM.",
+          "静かな水面で横揺れの周期を測り、\\(k\\approx0.38B\\) として \\(GM=(2\\pi k/T_n)^2/g\\) を使います。周期が短ければ GM は大きく、長ければ小さいということです。"
+        ],
+        "params": [
+          [
+            "KG",
+            "Centre of gravity \\(KG\\) (m)",
+            "重心の高さ \\(KG\\)（m）",
+            3.8,
+            5.3,
+            0.05,
+            4.6
+          ],
+          [
+            "Tw",
+            "Wave period \\(T_w\\) (s)",
+            "波の周期 \\(T_w\\)（s）",
+            4,
+            24,
+            0.5,
+            12
+          ],
+          [
+            "a0",
+            "Wave slope \\(\\alpha_0\\) (°)",
+            "波の傾斜 \\(\\alpha_0\\)（°）",
+            0.5,
+            6,
+            0.5,
+            2
+          ],
+          [
+            "keels",
+            "Bilge keels",
+            "ビルジキール",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "none",
+                "なし"
+              ],
+              [
+                "fitted",
+                "あり"
+              ]
+            ]
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.700 Principles of Naval Architecture (Fall 2014)",
+        "url": "https://ocw.mit.edu/courses/2-700-principles-of-naval-architecture-fall-2014/"
+      }
+    ]
+  },
+  {
+    "slug": "variational-wkb",
+    "title": [
+      "Approximation methods: the variational principle and WKB",
+      "近似法：変分原理とWKB"
+    ],
+    "description": [
+      "Almost no Schrödinger equation can be solved exactly, so quantum mechanics lives on approximations, and two of the oldest are still the most useful because each comes with a guarantee of its own. The variational principle says that the energy of any trial state, \\(\\langle\\psi|H|\\psi\\rangle/\\langle\\psi|\\psi\\rangle\\), is at least the true ground-state energy. Guess a family of wavefunctions, minimise over its parameters, and you have an upper bound that can only improve as the family grows; this is how the ground states of helium, of molecules and of solids are computed, from Hylleraas in 1929 to the quantum chemistry of today. The WKB method, after Wentzel, Kramers and Brillouin in 1926, works from the other end: where the potential changes slowly over a wavelength, the wave is a plane wave whose local momentum \\(p(x)=\\sqrt{2m(E-V)}\\) follows the classical one. Quantization becomes the old Bohr–Sommerfeld rule, \\(\\oint p\\,dx=2\\pi\\hbar(n+\\tfrac12)\\), now with its correction derived, and in a forbidden region the same reasoning gives the exponential \\(e^{-\\int|p|\\,dx/\\hbar}\\) behind every tunnelling rate. These experiments explore the energy landscape of a two-parameter trial function above its floor, compare Bohr–Sommerfeld levels with exact ones in a family of wells, and time a particle tunnelling back and forth through the barrier of a double well.",
+      "厳密に解けるシュレーディンガー方程式はほとんどないので、量子力学は近似の上に成り立っています。その中で最も古い 2 つの方法が今も最も役に立つのは、それぞれが独自の保証を備えているからです。変分原理によれば、どんな試行状態のエネルギー \\(\\langle\\psi|H|\\psi\\rangle/\\langle\\psi|\\psi\\rangle\\) も、真の基底エネルギー以上です。波動関数の族を推測し、そのパラメーターについて最小化すれば上界が得られ、族を大きくすればそれは良くなる一方です。1929 年のヒレラースから現代の量子化学まで、ヘリウム、分子、固体の基底状態はこうして計算されています。1926 年のヴェンツェル、クラマース、ブリルアンにちなむ WKB 法は反対側から攻めます。ポテンシャルが 1 波長の間にゆっくりとしか変わらないところでは、波は平面波で、その局所的な運動量 \\(p(x)=\\sqrt{2m(E-V)}\\) は古典的な運動量に従います。量子化は昔のボーア・ゾンマーフェルトの規則 \\(\\oint p\\,dx=2\\pi\\hbar(n+\\tfrac12)\\) になり、今度はその補正まで導かれます。そして禁止された領域では、同じ推論から、あらゆるトンネル率の背後にある指数関数 \\(e^{-\\int|p|\\,dx/\\hbar}\\) が得られます。ここでの実験では、2 パラメーターの試行関数のエネルギー地形を床の上で探り、ある族の井戸でボーア・ゾンマーフェルトの準位を厳密な準位と比べ、二重井戸の障壁を行き来してトンネルする粒子の時間を測ります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "The Schrödinger equation in one dimension, the harmonic oscillator, expectation values, tunnelling through a barrier",
+      "一次元のシュレーディンガー方程式、調和振動子、期待値、障壁のトンネル効果"
+    ],
+    "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+    "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/",
+    "labs": [
+      {
+        "id": "vwkb-variational",
+        "title": [
+          "1. The variational principle: a landscape above a floor",
+          "1. 変分原理：床の上の地形"
+        ],
+        "body": [
+          "Expand any normalized trial state in the eigenstates of the Hamiltonian, \\(\\psi=\\sum c_n\\psi_n\\). Its energy is \\(\\sum|c_n|^2E_n\\), an average of the eigenvalues with weights that add up to one, and an average can never lie below the smallest value it averages. So \\(E[\\psi]\\ge E_0\\), with equality only for the ground state itself. That is the whole principle, and its power is that it turns a differential equation into a minimisation. Here the Hamiltonian is \\(H=\\tfrac12p^2+V(x)\\) in units \\(\\hbar=m=\\omega=1\\), with three potentials: the anharmonic oscillator \\(\\tfrac12x^2+\\lambda x^4\\), the pure quartic well \\(x^4\\) and the V-shaped well \\(|x|\\), none of which has an elementary exact solution. The trial function \\(\\psi=e^{-ax^2/2-bx^4/4}\\) has two knobs: \\(a\\) sets the width, \\(b\\) lets the tails fall faster than a Gaussian, as they must in a quartic well. The figure computes \\(E(a,b)\\) at every point of the parameter plane and draws it as a surface over a floor at the exact \\(E_0\\), found independently by diagonalising the Hamiltonian on a fine grid. Drag the gold point over the surface: wherever you go, the surface stays above the floor, touching it only in the limit of a perfect guess. Along the edge \\(b=0\\), the Gaussian family, the minimum is already within one or two percent; switching on the quartic term brings it within a few parts in \\(10^5\\). The panel beside it shows why the energy converges so fast: the trial density can be visibly wrong while its energy is nearly right, because an error of order \\(\\varepsilon\\) in the wavefunction makes an error of order \\(\\varepsilon^2\\) in the energy.",
+          "規格化したどんな試行状態も、ハミルトニアンの固有状態で \\(\\psi=\\sum c_n\\psi_n\\) と展開できます。そのエネルギーは \\(\\sum|c_n|^2E_n\\) で、重みの和が 1 の固有値の平均です。平均は、平均される値の最小値より下にはなりえません。したがって \\(E[\\psi]\\ge E_0\\) で、等号は基底状態そのもののときだけです。原理はこれだけで、その力は、微分方程式を最小化の問題に変えることにあります。ここではハミルトニアンを \\(\\hbar=m=\\omega=1\\) の単位で \\(H=\\tfrac12p^2+V(x)\\) とし、3 つのポテンシャルを使います。非調和振動子 \\(\\tfrac12x^2+\\lambda x^4\\)、純粋な 4 次の井戸 \\(x^4\\)、V 字形の井戸 \\(|x|\\) で、どれも初等的な厳密解をもちません。試行関数 \\(\\psi=e^{-ax^2/2-bx^4/4}\\) には 2 つのつまみがあります。\\(a\\) は幅を決め、\\(b\\) は、4 次の井戸でそうあるべきように、裾をガウス関数より速く落とします。図は、パラメーター平面のすべての点で \\(E(a,b)\\) を計算し、細かい格子の上でハミルトニアンを対角化して別に求めた厳密な \\(E_0\\) の床の上に曲面として描いています。金色の点を曲面の上でドラッグしてください。どこへ行っても曲面は床より上にあり、完璧な推測の極限でのみ床に接します。ガウス関数の族である縁 \\(b=0\\) に沿っても、最小値はすでに 1、2% 以内にあります。4 次の項を加えると、\\(10^5\\) 分の数以内まで近づきます。横の図は、エネルギーがこれほど速く収束する理由を示しています。波動関数の \\(\\varepsilon\\) 程度の誤差は、エネルギーには \\(\\varepsilon^2\\) 程度の誤差しか生まないので、試行密度が目に見えて違っていても、そのエネルギーはほぼ正しいのです。"
+        ],
+        "formula": "E[\\psi]=\\frac{\\langle\\psi|H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}=\\sum_n|c_n|^2E_n\\ \\ge\\ E_0,\\qquad \\psi_{a,b}=e^{-ax^2/2-bx^4/4},\\qquad E_{\\rm Gauss}(a)=\\frac a4+\\frac1{4a}+\\frac{3\\lambda}{4a^2}",
+        "example": [
+          "For \\(V=\\tfrac12x^2+x^4\\) (\\(\\lambda=1\\)) the Gaussian energy is \\(a/4+1/4a+3/4a^2\\). Setting its derivative to zero gives \\(\\tfrac14-\\tfrac1{4a^2}-\\tfrac3{2a^3}=0\\), solved by \\(a=2\\) exactly, and \\(E=0.5+0.125+0.1875=0.8125\\). The exact ground-state energy is \\(0.80377\\), so the bound is \\(1.1\\%\\) high. Letting \\(b\\) vary as well, the minimum moves to \\(a=1.637\\), \\(b=0.434\\) with \\(E=0.80380\\), within \\(0.004\\%\\). For the pure quartic \\(x^4\\), the best Gaussian has \\(a^3=6\\) and \\(E=3a/8=0.6814\\), \\(2.0\\%\\) above the exact \\(0.66799\\).",
+          "\\(V=\\tfrac12x^2+x^4\\)（\\(\\lambda=1\\)）では、ガウス関数のエネルギーは \\(a/4+1/4a+3/4a^2\\) です。導関数を 0 とおくと \\(\\tfrac14-\\tfrac1{4a^2}-\\tfrac3{2a^3}=0\\) となり、ちょうど \\(a=2\\) が解で、\\(E=0.5+0.125+0.1875=0.8125\\) です。厳密な基底エネルギーは \\(0.80377\\) なので、この上界は \\(1.1\\%\\) 高くなっています。\\(b\\) も動かすと、最小は \\(a=1.637\\)、\\(b=0.434\\) に移り、\\(E=0.80380\\) で、\\(0.004\\%\\) 以内です。純粋な 4 次の井戸 \\(x^4\\) では、最良のガウス関数は \\(a^3=6\\)、\\(E=3a/8=0.6814\\) で、厳密な \\(0.66799\\) より \\(2.0\\%\\) 上です。"
+        ],
+        "caution": [
+          "The exact energies come from a three-point finite-difference Hamiltonian on 1600 grid points, whose error (a few parts in a million) is far below anything the trial function resolves. The surface is computed by numerical quadrature at each grid point of the \\((a,b)\\) plane, and its height is clipped at \\(1.6E_0\\) so that the bowl around the minimum can be seen. The variational principle bounds only the lowest state of each symmetry; excited levels need trial functions orthogonal to those below.",
+          "厳密なエネルギーは、1600 個の格子点の上の 3 点差分のハミルトニアンから求めていて、その誤差（100 万分の数）は試行関数が区別できるどんな差よりもずっと小さくなっています。曲面は \\((a,b)\\) 平面の各格子点で数値積分により計算し、最小値のまわりのくぼみが見えるように、高さを \\(1.6E_0\\) で切っています。変分原理が上界を与えるのは各対称性の最低の状態だけで、励起準位には、下の状態と直交する試行関数が必要です。"
+        ],
+        "question": [
+          "Why is the variational energy more accurate than the variational wavefunction?",
+          "変分エネルギーが変分波動関数より正確なのはなぜですか？"
+        ],
+        "answer": [
+          "The energy is stationary at the true eigenstate: writing \\(\\psi=\\psi_0+\\varepsilon\\chi\\), the first-order change in \\(E\\) vanishes, so an error \\(\\varepsilon\\) in the wavefunction shifts the energy only by order \\(\\varepsilon^2\\).",
+          "エネルギーは真の固有状態で停留します。\\(\\psi=\\psi_0+\\varepsilon\\chi\\) と書くと \\(E\\) の 1 次の変化は 0 になるので、波動関数の誤差 \\(\\varepsilon\\) は、エネルギーを \\(\\varepsilon^2\\) の程度しかずらしません。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Potential",
+            "ポテンシャル",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "anharmonic",
+                "非調和"
+              ],
+              [
+                "pure quartic",
+                "純粋な 4 次"
+              ],
+              [
+                "V-shaped",
+                "V 字形"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "Anharmonicity \\(\\lambda\\)",
+            "非調和性 \\(\\lambda\\)",
+            0,
+            2,
+            0.05,
+            1
+          ],
+          [
+            "a",
+            "Width parameter \\(a\\)",
+            "幅のパラメーター \\(a\\)",
+            0.3,
+            4,
+            0.01,
+            1
+          ],
+          [
+            "b",
+            "Quartic parameter \\(b\\)",
+            "4 次のパラメーター \\(b\\)",
+            0,
+            2,
+            0.01,
+            1
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      },
+      {
+        "id": "vwkb-quantization",
+        "title": [
+          "2. WKB quantization: Bohr–Sommerfeld levels against exact ones",
+          "2. WKB の量子化：ボーア・ゾンマーフェルトの準位と厳密な準位"
+        ],
+        "body": [
+          "Write the wavefunction as \\(\\psi=e^{iS(x)/\\hbar}\\) and expand in powers of \\(\\hbar\\). At leading order \\(S'=\\pm p(x)\\) with \\(p=\\sqrt{2m(E-V)}\\), the classical momentum, and at the next the amplitude goes as \\(1/\\sqrt{p}\\), which is just the classical statement that a particle is found where it moves slowly. Between the turning points the solution oscillates like \\(\\cos\\bigl(\\int p\\,dx/\\hbar+\\text{phase}\\bigr)\\); outside it decays. The approximation fails at the turning points themselves, where \\(p=0\\) and the local wavelength is infinite, and the cure is to solve the equation exactly there, where any smooth potential is a straight line and the solution an Airy function. Matching the Airy function onto the WKB waves on either side fixes the phase: each smooth turning point costs a phase of \\(\\pi/4\\). Requiring the waves from the two ends to agree in the middle gives \\(\\oint p\\,dx=2\\pi\\hbar(n+\\tfrac12)\\): an orbit is allowed when the area it encloses in phase space is a half-odd multiple of Planck's constant. The figure applies this to the family \\(V=|x|^\\nu\\), for which the area is a Beta function and the WKB energies have the closed form below, and compares them with the exact eigenvalues. For \\(\\nu=2\\) the rule is exact at every level. For other wells it is worst for the ground state, where the wavefunction is barely a wave, and improves like \\(1/n^2\\), so by \\(n=9\\) the error is a few parts in ten thousand. The right panel shows the WKB wave itself against the exact eigenfunction: they agree closely between the turning points and part company only near them.",
+          "波動関数を \\(\\psi=e^{iS(x)/\\hbar}\\) と書き、\\(\\hbar\\) のべきで展開します。最低次では \\(S'=\\pm p(x)\\) で、\\(p=\\sqrt{2m(E-V)}\\) は古典的な運動量です。次の次数では振幅が \\(1/\\sqrt{p}\\) のようにふるまいます。これは、粒子はゆっくり動くところで見つかりやすいという古典的な事実そのものです。折り返し点の間では解は \\(\\cos\\bigl(\\int p\\,dx/\\hbar+\\text{位相}\\bigr)\\) のように振動し、その外側では減衰します。近似は折り返し点そのものでは破綻します。そこでは \\(p=0\\) で、局所的な波長が無限大になるからです。治療法は、そこで方程式を厳密に解くことです。なめらかなポテンシャルはそこでは直線とみなせ、解はエアリー関数になります。エアリー関数を両側の WKB 波につなぐと位相が決まり、なめらかな折り返し点のそれぞれが \\(\\pi/2\\) の半分、つまり \\(\\pi/4\\) を差し引きます。両端からの波が中央で一致することを要求すると、\\(\\oint p\\,dx=2\\pi\\hbar(n+\\tfrac12)\\) が得られます。位相空間で囲む面積がプランク定数の半奇数倍のとき、その軌道が許されるのです。図はこれを \\(V=|x|^\\nu\\) の族に適用しています。この族では面積がベータ関数で表され、WKB のエネルギーは下の閉じた形になります。それを厳密な固有値と比べています。\\(\\nu=2\\) では、規則はすべての準位で厳密です。ほかの井戸では、波動関数がほとんど波になっていない基底状態で最も悪く、\\(1/n^2\\) のように良くなっていくので、\\(n=9\\) では誤差は 1 万分の数になります。右の図は、WKB 波そのものを厳密な固有関数と比べています。両者は折り返し点の間でよく一致し、その近くでだけ離れます。"
+        ],
+        "formula": "\\oint p\\,dx=2\\pi\\hbar\\Bigl(n+\\tfrac12\\Bigr),\\qquad \\psi_{\\rm WKB}=\\frac{C}{\\sqrt{p(x)}}\\cos\\Bigl(\\frac1\\hbar\\int_{-x_t}^{x}p\\,dx'-\\frac\\pi4\\Bigr),\\qquad E_n^{\\rm WKB}=\\Bigl[\\frac{\\pi(n+\\frac12)}{2\\sqrt2\\,I_\\nu}\\Bigr]^{2\\nu/(\\nu+2)},\\quad I_\\nu=\\int_0^1\\!\\sqrt{1-u^\\nu}\\,du=\\frac{B(\\frac1\\nu,\\frac32)}{\\nu}",
+        "example": [
+          "For \\(\\nu=2\\), \\(I_2=\\pi/4\\) and the formula gives \\(E_n=\\sqrt2\\,(n+\\tfrac12)\\), exactly the levels of \\(H=\\tfrac12p^2+x^2\\), whose frequency is \\(\\sqrt2\\). For the quartic well \\(\\nu=4\\), \\(I_4=0.87402\\) and \\(E_n^{\\rm WKB}=\\bigl[\\pi(n+\\tfrac12)/(2\\sqrt2\\times0.87402)\\bigr]^{4/3}\\): \\(0.5463\\), \\(2.3636\\), \\(4.6705\\) for \\(n=0,1,2\\), against the exact \\(0.6680\\), \\(2.3936\\), \\(4.6967\\). The errors are \\(-18\\%\\), \\(-1.3\\%\\), \\(-0.56\\%\\), and by \\(n=9\\) only \\(-0.034\\%\\). For the V-shaped well \\(\\nu=1\\) the ground state comes out \\(9.5\\%\\) too high.",
+          "\\(\\nu=2\\) では \\(I_2=\\pi/4\\) で、公式は \\(E_n=\\sqrt2\\,(n+\\tfrac12)\\) を与えます。これは振動数が \\(\\sqrt2\\) の \\(H=\\tfrac12p^2+x^2\\) の準位そのものです。4 次の井戸 \\(\\nu=4\\) では \\(I_4=0.87402\\) で、\\(E_n^{\\rm WKB}=\\bigl[\\pi(n+\\tfrac12)/(2\\sqrt2\\times0.87402)\\bigr]^{4/3}\\) は \\(n=0,1,2\\) で \\(0.5463\\)、\\(2.3636\\)、\\(4.6705\\) となり、厳密な値は \\(0.6680\\)、\\(2.3936\\)、\\(4.6967\\) です。誤差は \\(-18\\%\\)、\\(-1.3\\%\\)、\\(-0.56\\%\\) で、\\(n=9\\) では \\(-0.034\\%\\) にすぎません。V 字形の井戸 \\(\\nu=1\\) では、基底状態は \\(9.5\\%\\) 高く出ます。"
+        ],
+        "caution": [
+          "The quarter-cycle phase at each turning point assumes the potential is smooth there on the scale of a wavelength; at \\(x=0\\) the well \\(|x|^\\nu\\) with \\(\\nu<2\\) has a kink, but no turning point lies there, so the rule still applies. The WKB wave is normalized with the classical half-period, \\(C=2/\\sqrt{T_{\\rm cl}}\\), and drawn only between the turning points. Exact levels come from a finite-difference Hamiltonian on 2400 grid points.",
+          "各折り返し点での 4 分の 1 周期の位相は、そこでポテンシャルが波長の尺度でなめらかであることを仮定しています。\\(\\nu<2\\) の井戸 \\(|x|^\\nu\\) は \\(x=0\\) に折れ目をもちますが、そこには折り返し点がないので、規則はそのまま使えます。WKB 波は古典的な半周期で規格化し（\\(C=2/\\sqrt{T_{\\rm cl}}\\)）、折り返し点の間だけに描いています。厳密な準位は、2400 個の格子点の上の差分ハミルトニアンから求めています。"
+        ],
+        "question": [
+          "Why is the WKB energy least accurate for the ground state?",
+          "WKB のエネルギーが基底状態で最も不正確なのはなぜですか？"
+        ],
+        "answer": [
+          "WKB assumes the potential changes little over a wavelength. The ground state fits only half a wavelength into the well, so the whole wavefunction lies in the turning-point regions where the approximation breaks down; higher states have many wavelengths and the corrections fall like \\(1/n^2\\).",
+          "WKB は、1 波長の間にポテンシャルがあまり変わらないことを仮定しています。基底状態は井戸に半波長しか入らないので、波動関数全体が近似の破綻する折り返し点の領域にあります。高い状態には多くの波長が入り、補正は \\(1/n^2\\) のように小さくなります。"
+        ],
+        "params": [
+          [
+            "nu",
+            "Exponent \\(\\nu\\) of \\(|x|^\\nu\\)",
+            "\\(|x|^\\nu\\) の指数 \\(\\nu\\)",
+            1,
+            8,
+            0.5,
+            4
+          ],
+          [
+            "n",
+            "Level \\(n\\)",
+            "準位 \\(n\\)",
+            0,
+            9,
+            1,
+            2
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      },
+      {
+        "id": "vwkb-double-well",
+        "title": [
+          "3. Tunnelling in a double well",
+          "3. 二重井戸のトンネル効果"
+        ],
+        "body": [
+          "Put two identical wells side by side, separated by a barrier higher than the ground-state energy. Classically a particle in the left well stays there forever. Quantum mechanically the stationary states must respect the mirror symmetry, so they come in pairs: an even combination of the two single-well ground states and an odd one. Where the wavefunction has to vanish in the middle, the odd state pays a little more kinetic energy, and the pair is split by \\(\\Delta E\\). A particle placed in the left well is the sum of the two, and since they evolve with slightly different phases, \\(e^{-iE_0t/\\hbar}\\) and \\(e^{-iE_1t/\\hbar}\\), the sum turns into their difference, the particle in the right well, after a time \\(\\pi\\hbar/\\Delta E\\), and comes back after \\(2\\pi\\hbar/\\Delta E\\). The WKB treatment of the barrier gives the size of the splitting: the wave decays through the forbidden region as \\(e^{-\\int|p|\\,dx/\\hbar}\\), and matching across it gives \\(\\Delta E\\approx(\\hbar\\omega/\\pi)e^{-S}\\) with \\(S=\\int|p|\\,dx/\\hbar\\) between the inner turning points. Because \\(S\\) grows with the barrier, the splitting shrinks exponentially: raise the barrier from 0.85 to 2.2 (in units of \\(\\hbar\\omega\\)) and the tunnelling time grows by a factor of about 700. Press Play to watch the density drain through the barrier; the carpet beside it shows a whole period at once. The same mathematics describes the inversion of the ammonia molecule, whose nitrogen atom tunnels through the plane of the three hydrogens, and the energy splittings of coupled quantum dots and Josephson qubits.",
+          "同じ井戸を 2 つ並べ、基底エネルギーより高い障壁で隔てます。古典的には、左の井戸の粒子は永遠にそこにとどまります。量子力学では、定常状態は鏡映対称性を満たさなければならないので、対になって現れます。2 つの井戸それぞれの基底状態の偶の組み合わせと、奇の組み合わせです。波動関数が中央で 0 にならなければならない奇の状態は、運動エネルギーを少し多く払い、この対は \\(\\Delta E\\) だけ分裂します。左の井戸に置いた粒子は両者の和で、両者はわずかに異なる位相 \\(e^{-iE_0t/\\hbar}\\) と \\(e^{-iE_1t/\\hbar}\\) で時間発展するので、和は時間 \\(\\pi\\hbar/\\Delta E\\) の後に差、つまり右の井戸にある粒子に変わり、\\(2\\pi\\hbar/\\Delta E\\) の後に戻ってきます。障壁を WKB で扱うと分裂の大きさがわかります。波は禁止された領域を通って \\(e^{-\\int|p|\\,dx/\\hbar}\\) のように減衰し、それをまたいでつなぐと、内側の折り返し点の間で \\(S=\\int|p|\\,dx/\\hbar\\) として \\(\\Delta E\\approx(\\hbar\\omega/\\pi)e^{-S}\\) となります。\\(S\\) は障壁とともに大きくなるので、分裂は指数関数的に小さくなります。障壁を（\\(\\hbar\\omega\\) の単位で）0.85 から 2.2 に上げると、トンネルの時間はおよそ 700 倍になります。再生を押すと、密度が障壁を通って流れ出す様子が見られます。横の図は、1 周期全体を一度に示しています。同じ数学が、窒素原子が 3 つの水素の平面をトンネルして通り抜けるアンモニア分子の反転や、結合した量子ドットやジョセフソン量子ビットのエネルギー分裂を記述します。"
+        ],
+        "formula": "V(x)=\\frac{(x^2-a^2)^2}{8a^2},\\qquad \\psi(x,t)=\\frac{1}{\\sqrt2}\\Bigl(\\psi_0e^{-iE_0t/\\hbar}+\\psi_1e^{-iE_1t/\\hbar}\\Bigr),\\qquad |\\psi|^2=\\tfrac12\\bigl(\\psi_0^2+\\psi_1^2+2\\psi_0\\psi_1\\cos\\tfrac{\\Delta E\\,t}{\\hbar}\\bigr),\\qquad \\Delta E\\approx\\frac{\\hbar\\omega}{\\pi}\\,e^{-\\int|p|\\,dx/\\hbar}",
+        "example": [
+          "With \\(a=3\\) the barrier is \\(V_0=9/8=1.125\\). The two lowest levels are \\(E_0=0.46038\\) and \\(E_1=0.47393\\), so \\(\\Delta E=0.013546\\), and the particle crosses in \\(\\pi/\\Delta E=232\\) and returns after \\(464\\) units of \\(1/\\omega\\), about 74 oscillations inside one well. Between the turning points at the mean energy the barrier action is \\(S=3.134\\), and the WKB estimate \\(e^{-3.134}/\\pi=0.013865\\) is \\(2.4\\%\\) above the exact splitting.",
+          "\\(a=3\\) のとき、障壁は \\(V_0=9/8=1.125\\) です。最も低い 2 つの準位は \\(E_0=0.46038\\)、\\(E_1=0.47393\\) なので \\(\\Delta E=0.013546\\) で、粒子は \\(\\pi/\\Delta E=232\\) で渡り、\\(1/\\omega\\) を単位として \\(464\\) の後に戻ります。これは一方の井戸の中での約 74 回の振動にあたります。平均エネルギーでの折り返し点の間の障壁の作用は \\(S=3.134\\) で、WKB の見積もり \\(e^{-3.134}/\\pi=0.013865\\) は厳密な分裂より \\(2.4\\%\\) 大きくなっています。"
+        ],
+        "caution": [
+          "Units are \\(\\hbar=m=\\omega=1\\), with \\(\\omega\\) the small-oscillation frequency at the bottom of each well. The WKB formula shown is the textbook one (Landau and Lifshitz, Quantum Mechanics, section 50), evaluated at the mean of the two levels; over this range it agrees with the exact splitting to within about ten percent, and more careful matching at the bottom of the wells changes its prefactor slightly. The density is drawn above the line \\(E_0\\) for clarity; it is not an energy.",
+          "単位は \\(\\hbar=m=\\omega=1\\) で、\\(\\omega\\) は各井戸の底での微小振動の角振動数です。示している WKB の公式は教科書的なもの（ランダウ・リフシッツ『量子力学』第 50 節）で、2 つの準位の平均で評価しています。この範囲では厳密な分裂と約 10% 以内で一致し、井戸の底でより注意深くつなぐと、前因子がわずかに変わります。密度は見やすさのために線 \\(E_0\\) の上に描いていて、エネルギーではありません。"
+        ],
+        "question": [
+          "Why does the odd state of a double well lie slightly above the even one?",
+          "二重井戸の奇の状態が偶の状態より少し上にあるのはなぜですか？"
+        ],
+        "answer": [
+          "The odd state must change sign and so pass through zero inside the barrier, which bends the wavefunction more and costs kinetic energy; the even state can stay positive. The difference is set by how much the wavefunction overlaps the barrier, which is exponentially small.",
+          "奇の状態は符号を変えなければならず、障壁の中で 0 を通ります。そのため波動関数がより大きく曲がり、運動エネルギーがかかります。偶の状態は正のままでいられます。差は波動関数が障壁にどれだけかかるかで決まり、それは指数関数的に小さくなります。"
+        ],
+        "params": [
+          [
+            "a",
+            "Well separation \\(a\\)",
+            "井戸の間隔 \\(a\\)",
+            2.6,
+            4.2,
+            0.05,
+            3
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      }
+    ]
+  },
+  {
+    "slug": "linear-programming",
+    "title": [
+      "Linear programming and network flows: simplex, duality and max-flow min-cut",
+      "線形計画法とネットワークフロー：単体法、双対性、最大流最小カット"
+    ],
+    "description": [
+      "A linear program asks for the largest value of a linear function \\(c^{\\mathsf T}x\\) over the points that satisfy finitely many linear inequalities \\(Ax\\le b\\), \\(x\\ge0\\). The feasible set is a convex polyhedron, an intersection of half-spaces, and the level sets of the objective are parallel hyperplanes, so the optimum, when there is one, is attained at a vertex: slide the hyperplane in the direction \\(c\\) until it is about to leave the polyhedron. Dantzig's simplex method of 1947 turns that picture into an algorithm. It moves from vertex to adjacent vertex along edges, each step raising the objective, and stops at a vertex with no uphill edge, which convexity makes a global optimum. Algebraically a vertex is a basic feasible solution, the edges are pivots that swap one basic variable for another, and the test for optimality is the sign of the reduced costs. Every linear program has a dual, obtained by pricing the constraints: the dual of \\(\\max\\{c^{\\mathsf T}x: Ax\\le b,\\ x\\ge0\\}\\) is \\(\\min\\{b^{\\mathsf T}y: A^{\\mathsf T}y\\ge c,\\ y\\ge0\\}\\). Any feasible \\(y\\) bounds every feasible \\(x\\), \\(c^{\\mathsf T}x\\le b^{\\mathsf T}y\\) (weak duality), the two optima are equal (strong duality, von Neumann and Gale, Kuhn and Tucker), and at the optimum a constraint with slack has price zero (complementary slackness). The optimal dual variables are shadow prices: the rate at which the optimum grows per unit of each resource. Network flows are linear programs with a special structure. The maximum flow from a source to a sink in a capacitated network equals the minimum capacity of a cut separating them (Ford and Fulkerson, 1956), which is strong duality for that program, and because the constraint matrix is totally unimodular, integer capacities give an integer optimal flow. Matching theorems follow at once: Hall's marriage theorem, König's theorem and Menger's theorem are all max-flow min-cut in disguise. The simplex method is fast in practice but can take exponentially many steps, as the Klee–Minty cube shows; Khachiyan's ellipsoid method (1979) and Karmarkar's interior-point method (1984) proved that linear programming can be solved in polynomial time. The experiments walk the simplex method round a polytope in space, set a production problem beside its dual, and push flow along augmenting paths until a saturated cut appears.",
+      "線形計画問題とは、有限個の線形不等式 \\(Ax\\le b\\)、\\(x\\ge0\\) を満たす点のうちで、線形関数 \\(c^{\\mathsf T}x\\) の最大値を求める問題です。実行可能集合は半空間の共通部分である凸多面体で、目的関数の等高面は平行な超平面なので、最適値が存在するなら頂点で達成されます。超平面を \\(c\\) の向きに、多面体から離れる直前まで滑らせればよいのです。1947 年のダンツィクの単体法は、この描像をアルゴリズムにしたものです。辺に沿って頂点から隣の頂点へ、一歩ごとに目的関数を増やしながら進み、上り坂の辺がない頂点で止まります。凸性により、そこが大域的な最適点です。代数的には、頂点は基底実行可能解であり、辺はある基底変数を別の変数と入れ替えるピボットであり、最適性の判定は簡約費用の符号です。どの線形計画問題にも、制約に価格をつけて得られる双対問題があります。\\(\\max\\{c^{\\mathsf T}x: Ax\\le b,\\ x\\ge0\\}\\) の双対は \\(\\min\\{b^{\\mathsf T}y: A^{\\mathsf T}y\\ge c,\\ y\\ge0\\}\\) です。実行可能な \\(y\\) はどれも実行可能な \\(x\\) すべてを上から抑え、\\(c^{\\mathsf T}x\\le b^{\\mathsf T}y\\) となり（弱双対性）、二つの最適値は等しく（強双対性、フォン・ノイマン、ゲール、クーン、タッカー）、最適点では余りのある制約の価格は 0 です（相補性）。最適な双対変数は潜在価格で、資源を 1 単位増やしたときに最適値が増える割合です。ネットワークフローは特別な構造をもつ線形計画問題です。容量つきネットワークで源点から終点への最大流は、両者を分けるカットの最小容量に等しく（フォードとファルカーソン、1956 年）、これはこの問題の強双対性です。制約行列が完全単模なので、容量が整数なら整数の最適な流れがあります。マッチングの定理がすぐに従います。ホールの結婚定理、ケーニヒの定理、メンガーの定理は、どれも姿を変えた最大流最小カット定理です。単体法は実際には速いのですが、クレー・ミンティの立方体が示すように指数回のステップがかかることがあります。カチヤンの楕円体法（1979 年）とカーマーカーの内点法（1984 年）は、線形計画問題が多項式時間で解けることを示しました。ここでの実験では、空間の多面体の上で単体法を歩ませ、生産計画の問題をその双対と並べ、飽和したカットが現れるまで増加道に沿って流れを押し込みます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Linear algebra: matrices, linear systems and row reduction; convex sets and half-spaces; graphs, paths and directed networks; inequalities and the idea of an optimum",
+      "線形代数（行列、連立一次方程式、行基本変形）、凸集合と半空間、グラフ・道・有向ネットワーク、不等式と最適値の考え方"
+    ],
+    "source": "D. Bertsimas · Introduction to Mathematical Programming (MIT OpenCourseWare 6.251J)",
+    "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/",
+    "labs": [
+      {
+        "id": "lp-simplex",
+        "title": [
+          "1. The simplex method: a walk on a polytope",
+          "1. 単体法：多面体の上の歩み"
+        ],
+        "body": [
+          "Each inequality \\(a_i^{\\mathsf T}x\\le b_i\\) cuts space in half, and the feasible set \\(P=\\{x: Ax\\le b,\\ x\\ge0\\}\\) is what survives all the cuts: a convex polytope whose faces lie on the constraint planes. The objective \\(c^{\\mathsf T}x\\) is constant on planes perpendicular to \\(c\\), so maximizing it means pushing such a plane as far along \\(c\\) as it can go while still touching \\(P\\). The last contact is a vertex, or a whole edge or face when \\(c\\) is perpendicular to one, so it is enough to search the vertices. In \\(n\\) variables a vertex is where \\(n\\) independent constraints hold with equality. Adding a slack \\(s_i=b_i-a_i^{\\mathsf T}x\\ge0\\) to each inequality turns the system into \\(Ax+s=b\\) with \\(m\\) equations in \\(n+m\\) unknowns; a vertex is a basic feasible solution, in which \\(n\\) of the unknowns (the nonbasic ones) are zero and the other \\(m\\) are determined. The origin, with every slack basic, is the starting vertex. The objective row of the tableau holds the reduced costs \\(\\bar c_j\\), the rate at which \\(z\\) changes as nonbasic variable \\(j\\) is raised from zero along its edge. If some \\(\\bar c_j\\) is favorable, that variable enters the basis; the ratio test \\(\\min_i b_i/a_{ij}\\) over rows with \\(a_{ij}>0\\) finds how far the edge can be followed before another variable hits zero and leaves. One such exchange is a pivot, and geometrically it is one step along an edge to a neighboring vertex. When no reduced cost is favorable the current vertex is optimal, and the same row then contains the dual solution. Which favorable variable to choose is the pivot rule. Dantzig's rule takes the steepest rate; Bland's takes the smallest index and is guaranteed never to cycle at degenerate vertices. Both can be slow: on the Klee–Minty cube, a squashed \\(n\\)-cube, Dantzig's rule visits all \\(2^n\\) vertices. In practice the number of pivots is usually a small multiple of the number of constraints, which is why the method has solved industrial problems for seventy years. Drag the tip of \\(c\\) to turn the objective, and press Play to watch the walk.",
+          "不等式 \\(a_i^{\\mathsf T}x\\le b_i\\) はそれぞれ空間を半分に切り、実行可能集合 \\(P=\\{x: Ax\\le b,\\ x\\ge0\\}\\) はすべての切断のあとに残る部分です。面が制約平面の上にある凸多面体です。目的関数 \\(c^{\\mathsf T}x\\) は \\(c\\) に垂直な平面の上で一定なので、最大化とは、そのような平面を \\(P\\) に触れたまま \\(c\\) の向きにできるだけ押し出すことです。最後に触れるのは頂点で、\\(c\\) が辺や面に垂直なときは辺全体や面全体です。ですから頂点を探せば十分です。\\(n\\) 変数では、頂点は独立な \\(n\\) 個の制約が等号で成り立つ点です。各不等式にスラック変数 \\(s_i=b_i-a_i^{\\mathsf T}x\\ge0\\) を加えると、系は \\(n+m\\) 個の未知数についての \\(m\\) 本の方程式 \\(Ax+s=b\\) になります。頂点は基底実行可能解で、未知数のうち \\(n\\) 個（非基底変数）が 0 で、残りの \\(m\\) 個が決まります。スラック変数がすべて基底である原点が出発の頂点です。タブローの目的関数の行には簡約費用 \\(\\bar c_j\\) が並びます。非基底変数 \\(j\\) を 0 からその辺に沿って増やしたときに \\(z\\) が変わる割合です。有利な \\(\\bar c_j\\) があれば、その変数が基底に入ります。\\(a_{ij}>0\\) の行についての比の判定 \\(\\min_i b_i/a_{ij}\\) で、ほかの変数が 0 になって基底から出るまで辺をどこまでたどれるかがわかります。この一回の交換がピボットで、幾何的には辺に沿って隣の頂点へ一歩進むことです。有利な簡約費用がなくなれば現在の頂点が最適で、そのとき同じ行に双対解が並んでいます。有利な変数のどれを選ぶかがピボット規則です。ダンツィクの規則は最も急な割合を選び、ブランドの規則は最小の添字を選び、退化した頂点でも巡回しないことが保証されています。どちらも遅いことがあります。つぶれた \\(n\\) 次元立方体であるクレー・ミンティの立方体では、ダンツィクの規則は \\(2^n\\) 個の頂点をすべて訪れます。実際にはピボットの回数はふつう制約の数の数倍で、そのためこの方法は 70 年にわたって産業の問題を解いてきました。\\(c\\) の先端をドラッグして目的関数の向きを変え、再生を押して歩みを見てください。"
+        ],
+        "formula": "\\max\\ c^{\\mathsf T}x\\ \\text{ s.t. }\\ Ax+s=b,\\ x,s\\ge0,\\qquad \\bar c_j=c_j-c_B^{\\mathsf T}B^{-1}A_j,\\qquad t^*=\\min_{i:\\,\\hat a_{ij}>0}\\frac{\\hat b_i}{\\hat a_{ij}},\\qquad \\bar c\\le0\\ \\Rightarrow\\ \\text{optimal}",
+        "example": [
+          "With \\(c=(3,2,4)\\) on the product-mix polytope, the steepest rate is \\(4\\), so \\(x_3\\) enters first. The ratio test over \\(x_1+x_2+x_3\\le8\\), \\(x_2+2x_3\\le10\\) and \\(x_1+x_3\\le6\\) gives \\(\\min(8,5,6)=5\\), so the walk moves to \\((0,0,5)\\) with \\(z=20\\). Two more pivots reach \\((1,0,5)\\) with \\(z=23\\) and \\((2,2,4)\\) with \\(z=26\\), where every reduced cost is unfavorable. The final objective row gives the dual \\(y=(1.5,0,0.5,1.5)\\), and indeed \\(b^{\\mathsf T}y=12+0+5+9=26\\).",
+          "生産計画の多面体で \\(c=(3,2,4)\\) とすると、最も急な割合は \\(4\\) なので、まず \\(x_3\\) が入ります。\\(x_1+x_2+x_3\\le8\\)、\\(x_2+2x_3\\le10\\)、\\(x_1+x_3\\le6\\) についての比の判定は \\(\\min(8,5,6)=5\\) を与え、歩みは \\(z=20\\) の \\((0,0,5)\\) へ進みます。さらに 2 回のピボットで \\(z=23\\) の \\((1,0,5)\\)、\\(z=26\\) の \\((2,2,4)\\) に着き、そこではどの簡約費用も有利ではありません。最後の目的関数の行から双対解 \\(y=(1.5,0,0.5,1.5)\\) が得られ、確かに \\(b^{\\mathsf T}y=12+0+5+9=26\\) です。"
+        ],
+        "caution": [
+          "The method shown starts at the origin, which is feasible because \\(b\\ge0\\); otherwise a first phase must find a starting vertex. A vertex where more than \\(n\\) constraints are tight is degenerate, and a pivot there can change the basis without moving, which is why an anti-cycling rule such as Bland's matters. The Klee–Minty picture uses different scales on the three axes so that the cube fits.",
+          "ここで示す方法は原点から出発します。\\(b\\ge0\\) なので原点は実行可能ですが、そうでなければ最初の段階で出発の頂点を見つけなければなりません。\\(n\\) 個より多い制約が等号で成り立つ頂点は退化していて、そこではピボットが動かずに基底だけを変えることがあります。ブランドの規則のような巡回を防ぐ規則が大切なのはそのためです。クレー・ミンティの図は、立方体が収まるように三つの軸で縮尺を変えています。"
+        ],
+        "question": [
+          "Why is a vertex with no improving edge a global maximum, not just a local one?",
+          "改善する辺がない頂点が、局所的なだけでなく大域的な最大点でもあるのはなぜですか？"
+        ],
+        "answer": [
+          "The polytope is convex and the objective linear. If some feasible point \\(x'\\) did better than the vertex \\(v\\), every point of the segment from \\(v\\) to \\(x'\\) would be feasible and the objective would increase along it, so some direction out of \\(v\\) into the polytope would be improving. Every such direction is a nonnegative combination of the edge directions at \\(v\\), so at least one edge would be improving.",
+          "多面体は凸で、目的関数は線形です。もしある実行可能な点 \\(x'\\) が頂点 \\(v\\) より良ければ、\\(v\\) から \\(x'\\) への線分上の点はすべて実行可能で、その上で目的関数は増えるので、\\(v\\) から多面体に入るある向きが改善の向きになります。そのような向きはどれも \\(v\\) での辺の向きの非負結合なので、少なくとも一本の辺が改善の向きになります。"
+        ],
+        "params": [
+          [
+            "poly",
+            "Polytope",
+            "多面体",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Product mix",
+                "生産計画"
+              ],
+              [
+                "Klee–Minty cube",
+                "クレー・ミンティの立方体"
+              ]
+            ]
+          ],
+          [
+            "rule",
+            "Pivot rule",
+            "ピボット規則",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Largest coefficient (Dantzig)",
+                "最大係数（ダンツィク）"
+              ],
+              [
+                "Smallest index (Bland)",
+                "最小添字（ブランド）"
+              ]
+            ]
+          ],
+          [
+            "cx",
+            "Objective weight \\(c_1\\)",
+            "目的関数の係数 \\(c_1\\)",
+            -4,
+            4,
+            0.1,
+            3
+          ],
+          [
+            "cy",
+            "Objective weight \\(c_2\\)",
+            "目的関数の係数 \\(c_2\\)",
+            -4,
+            4,
+            0.1,
+            2
+          ],
+          [
+            "cz",
+            "Objective weight \\(c_3\\)",
+            "目的関数の係数 \\(c_3\\)",
+            -4,
+            4,
+            0.1,
+            4
+          ]
+        ],
+        "source": "D. Bertsimas · Introduction to Mathematical Programming (MIT OpenCourseWare 6.251J)",
+        "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/"
+      },
+      {
+        "id": "lp-duality",
+        "title": [
+          "2. Duality: the problem and its prices",
+          "2. 双対性：問題とその価格"
+        ],
+        "body": [
+          "A workshop makes tables and chairs. A table earns \\(c_1\\) and uses 3 board feet of wood and 1 hour of labor; a chair earns 3 and uses 2 board feet and 2 hours; there are \\(b_1\\) board feet and \\(b_2\\) hours. The best plan solves the primal \\(\\max\\{c^{\\mathsf T}x: Ax\\le b,\\ x\\ge0\\}\\). Now imagine a buyer who wants to acquire the whole stock of wood and labor and must offer prices \\(y_1,y_2\\ge0\\) attractive enough that the workshop would rather sell than produce: the inputs of a table must be worth at least its profit, \\(3y_1+y_2\\ge c_1\\), and likewise for a chair, \\(2y_1+2y_2\\ge3\\). The buyer minimizes the payment \\(b^{\\mathsf T}y\\). That is the dual, \\(\\min\\{b^{\\mathsf T}y: A^{\\mathsf T}y\\ge c,\\ y\\ge0\\}\\). Weak duality is one line: for any feasible pair, \\(c^{\\mathsf T}x\\le(A^{\\mathsf T}y)^{\\mathsf T}x=y^{\\mathsf T}Ax\\le y^{\\mathsf T}b\\). So every feasible price vector certifies an upper bound on every plan, and if the two values ever meet, both are optimal. Strong duality says they always meet when either problem has an optimum, which can be proved from Farkas' lemma, the separating hyperplane theorem for polyhedral cones, or read off the final simplex tableau. Equality in the two inequalities of the one-line proof gives complementary slackness: \\(y_i^*(b_i-a_i^{\\mathsf T}x^*)=0\\) for each resource and \\(x_j^*\\big((A^{\\mathsf T}y^*)_j-c_j\\big)=0\\) for each product. A resource left over is free; a product worth less than its inputs is not made. The optimal \\(y^*\\) are the shadow prices: as long as the same constraints stay tight, raising \\(b_i\\) by \\(\\delta\\) raises the optimum by \\(y_i^*\\delta\\), which is what a manager should be willing to pay for one more unit. The same pair of problems is the minimax theorem for zero-sum games, the max-flow min-cut theorem, and the Lagrangian duality of convex optimization. Drag the gold plan and the gold prices: the gap \\(b^{\\mathsf T}y-c^{\\mathsf T}x\\) never goes negative, and it closes exactly at the two optima.",
+          "工房がテーブルと椅子を作ります。テーブルは利益 \\(c_1\\) で、木材 3 ボードフィートと労働 1 時間を使います。椅子は利益 3 で、2 ボードフィートと 2 時間を使います。木材は \\(b_1\\) ボードフィート、労働は \\(b_2\\) 時間あります。最良の計画は主問題 \\(\\max\\{c^{\\mathsf T}x: Ax\\le b,\\ x\\ge0\\}\\) の解です。ここで、木材と労働の在庫をすべて手に入れたい買い手を考えます。買い手は、工房が生産するより売るほうを選ぶほど魅力的な価格 \\(y_1,y_2\\ge0\\) を提示しなければなりません。テーブルの材料の価値はその利益以上 \\(3y_1+y_2\\ge c_1\\) で、椅子も同様に \\(2y_1+2y_2\\ge3\\) です。買い手は支払い \\(b^{\\mathsf T}y\\) を最小にします。これが双対問題 \\(\\min\\{b^{\\mathsf T}y: A^{\\mathsf T}y\\ge c,\\ y\\ge0\\}\\) です。弱双対性は一行で示せます。実行可能な組ならどれでも \\(c^{\\mathsf T}x\\le(A^{\\mathsf T}y)^{\\mathsf T}x=y^{\\mathsf T}Ax\\le y^{\\mathsf T}b\\) です。ですから実行可能な価格ベクトルはどれも、すべての計画の上界を保証し、二つの値が一致すれば両方とも最適です。強双対性は、どちらかの問題に最適解があれば値は必ず一致するという主張で、ファルカスの補題（多面錐についての分離超平面定理）から証明でき、単体法の最後のタブローからも読み取れます。一行の証明の二つの不等式で等号が成り立つことが相補性です。各資源について \\(y_i^*(b_i-a_i^{\\mathsf T}x^*)=0\\)、各製品について \\(x_j^*\\big((A^{\\mathsf T}y^*)_j-c_j\\big)=0\\) です。余った資源の価格は 0 で、材料より価値の低い製品は作られません。最適な \\(y^*\\) は潜在価格です。同じ制約が等号のままである限り、\\(b_i\\) を \\(\\delta\\) 増やすと最適値は \\(y_i^*\\delta\\) 増えます。これが、もう 1 単位に経営者が払ってよい額です。同じ一対の問題は、ゼロ和ゲームのミニマックス定理、最大流最小カット定理、凸最適化のラグランジュ双対性でもあります。金色の計画と金色の価格をドラッグしてください。すき間 \\(b^{\\mathsf T}y-c^{\\mathsf T}x\\) は決して負にならず、二つの最適点でちょうど 0 になります。"
+        ],
+        "formula": "\\max\\{c^{\\mathsf T}x: Ax\\le b,\\ x\\ge0\\}=\\min\\{b^{\\mathsf T}y: A^{\\mathsf T}y\\ge c,\\ y\\ge0\\},\\qquad y_i^*\\,(b-Ax^*)_i=0,\\quad x_j^*\\,(A^{\\mathsf T}y^*-c)_j=0,\\qquad \\frac{\\partial z^*}{\\partial b_i}=y_i^*",
+        "example": [
+          "With \\(b=(18,10)\\) and \\(c=(4,3)\\) both constraints are tight at the optimum: \\(3x_1+2x_2=18\\) and \\(x_1+2x_2=10\\) give \\(x^*=(4,3)\\) and \\(z^*=25\\). Complementary slackness makes both dual constraints tight too: \\(3y_1+y_2=4\\) and \\(2y_1+2y_2=3\\) give \\(y^*=(1.25,0.25)\\), and \\(b^{\\mathsf T}y^*=22.5+2.5=25\\). One more board foot of wood, \\(b_1=19\\), moves the optimum to \\((4.5,2.75)\\) with profit \\(26.25\\), exactly \\(y_1^*=1.25\\) more.",
+          "\\(b=(18,10)\\)、\\(c=(4,3)\\) では最適点で両方の制約が等号です。\\(3x_1+2x_2=18\\) と \\(x_1+2x_2=10\\) から \\(x^*=(4,3)\\)、\\(z^*=25\\) です。相補性により双対の制約も両方とも等号になり、\\(3y_1+y_2=4\\) と \\(2y_1+2y_2=3\\) から \\(y^*=(1.25,0.25)\\)、\\(b^{\\mathsf T}y^*=22.5+2.5=25\\) です。木材をもう 1 ボードフィート増やして \\(b_1=19\\) にすると、最適点は \\((4.5,2.75)\\) に移り、利益は \\(26.25\\)、ちょうど \\(y_1^*=1.25\\) だけ増えます。"
+        ],
+        "caution": [
+          "Shadow prices are marginal values, valid only while the same constraints stay tight; past a breakpoint the optimal vertex changes and so do the prices. When the optimum is degenerate the dual solution need not be unique, and the left and right derivatives of \\(z^*\\) in \\(b_i\\) differ. The pictures are two-dimensional because the example has two products and two resources; the theorems hold in any dimension.",
+          "潜在価格は限界的な値で、同じ制約が等号のままのあいだだけ有効です。折れ点を越えると最適な頂点が変わり、価格も変わります。最適解が退化しているときは双対解は一意とは限らず、\\(z^*\\) の \\(b_i\\) についての左右の微分は異なります。図が 2 次元なのは例の製品と資源が二つずつだからで、定理はどの次元でも成り立ちます。"
+        ],
+        "question": [
+          "Labor hours are plentiful (\\(b_2=24\\)) while wood is \\(b_1=18\\). What is the shadow price of labor, and why?",
+          "労働時間が十分にあり（\\(b_2=24\\)）、木材が \\(b_1=18\\) のとき、労働の潜在価格はいくらで、それはなぜですか？"
+        ],
+        "answer": [
+          "Zero. With \\(c=(4,3)\\) the best plan is to spend all the wood on tables or chairs, whichever earns more per board foot: \\(4/3\\) per foot for tables against \\(3/2\\) for chairs, so \\(x^*=(0,9)\\) using only 18 of 24 hours. Labor has slack, so by complementary slackness \\(y_2^*=0\\): an extra hour would change nothing.",
+          "0 です。\\(c=(4,3)\\) では、最良の計画は木材をすべて、ボードフィートあたりの利益が大きい方に使うことです。テーブルは 1 フィートあたり \\(4/3\\)、椅子は \\(3/2\\) なので \\(x^*=(0,9)\\) で、24 時間のうち 18 時間しか使いません。労働に余りがあるので、相補性により \\(y_2^*=0\\) です。もう 1 時間あっても何も変わりません。"
+        ],
+        "params": [
+          [
+            "b1",
+            "Wood \\(b_1\\) (board feet)",
+            "木材 \\(b_1\\)（ボードフィート）",
+            6,
+            30,
+            1,
+            18
+          ],
+          [
+            "b2",
+            "Labor \\(b_2\\) (hours)",
+            "労働 \\(b_2\\)（時間）",
+            4,
+            24,
+            1,
+            10
+          ],
+          [
+            "c1",
+            "Profit per table \\(c_1\\)",
+            "テーブル 1 台の利益 \\(c_1\\)",
+            1,
+            8,
+            0.5,
+            4
+          ]
+        ],
+        "source": "D. Bertsimas · Introduction to Mathematical Programming (MIT OpenCourseWare 6.251J)",
+        "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/"
+      },
+      {
+        "id": "lp-maxflow",
+        "title": [
+          "3. Max-flow min-cut: augmenting paths and Hall’s theorem",
+          "3. 最大流最小カット：増加道とホールの定理"
+        ],
+        "body": [
+          "A network is a directed graph with a source \\(s\\), a sink \\(t\\) and a capacity \\(c(u,v)\\ge0\\) on each edge. A flow assigns \\(0\\le f(u,v)\\le c(u,v)\\) to each edge so that at every node other than \\(s\\) and \\(t\\) as much enters as leaves; its value \\(|f|\\) is the net amount leaving \\(s\\). A cut is a partition of the nodes into a set \\(S\\) containing \\(s\\) and its complement containing \\(t\\), and its capacity is the total capacity of the edges from \\(S\\) to the complement. Every unit of flow must cross every cut, so \\(|f|\\le c(S,\\bar S)\\) for every flow and every cut: this is weak duality. Ford and Fulkerson's method finds a flow that meets the bound. Given a flow, the residual network has an edge \\(u\\to v\\) wherever more can be sent forward, \\(f(u,v)<c(u,v)\\), or flow can be cancelled, \\(f(v,u)>0\\). An augmenting path is an \\(s\\)-to-\\(t\\) path in the residual network, and pushing its bottleneck along it raises \\(|f|\\). When no augmenting path is left, let \\(S\\) be the nodes still reachable from \\(s\\). Every edge leaving \\(S\\) is saturated and every edge entering it is empty, otherwise its far end would be reachable, so \\(|f|=c(S,\\bar S)\\): the flow is maximum and the cut is minimum. Choosing a shortest augmenting path by breadth-first search (Edmonds and Karp, 1972) bounds the work by \\(O(VE^2)\\) whatever the capacities. With integer capacities every augmentation adds an integer, so there is an integer maximum flow, and that turns the theorem into combinatorics. Put workers on one side and jobs on the other, join a worker to the jobs they can do, and give every edge capacity 1: an integer flow is a matching. If a set \\(X\\) of workers can do only \\(|N(X)|<|X|\\) jobs between them, no matching covers \\(X\\); Hall's theorem says this obstruction is the only one, and the minimum cut finds it. König's theorem, that the largest matching in a bipartite graph equals the smallest vertex cover, and Menger's theorem on disjoint paths are the same argument. Press Play to watch the augmentations, and change the capacity of \\(c\\to t\\) to move the bottleneck.",
+          "ネットワークとは、源点 \\(s\\)、終点 \\(t\\)、各辺の容量 \\(c(u,v)\\ge0\\) をもつ有向グラフです。流れとは、各辺に \\(0\\le f(u,v)\\le c(u,v)\\) を割り当て、\\(s\\) と \\(t\\) 以外のどの頂点でも入る量と出る量が等しくなるようにしたものです。その値 \\(|f|\\) は \\(s\\) から出る正味の量です。カットとは、頂点を \\(s\\) を含む集合 \\(S\\) と \\(t\\) を含むその補集合に分けることで、その容量は \\(S\\) から補集合へ向かう辺の容量の合計です。流れのどの 1 単位もどのカットも横切らなければならないので、すべての流れとすべてのカットについて \\(|f|\\le c(S,\\bar S)\\) です。これが弱双対性です。フォードとファルカーソンの方法は、この上界に達する流れを見つけます。流れが与えられたとき、残余ネットワークは、さらに前へ送れるところ \\(f(u,v)<c(u,v)\\)、または流れを打ち消せるところ \\(f(v,u)>0\\) に辺 \\(u\\to v\\) をもちます。増加道とは残余ネットワークの \\(s\\) から \\(t\\) への道で、そのボトルネックの量を流すと \\(|f|\\) が増えます。増加道がなくなったら、\\(s\\) からまだ到達できる頂点の集合を \\(S\\) とします。\\(S\\) から出る辺はすべて飽和し、\\(S\\) に入る辺はすべて空です。そうでなければ反対側の端に到達できるからです。よって \\(|f|=c(S,\\bar S)\\) で、流れは最大、カットは最小です。最短の増加道を幅優先探索で選ぶと（エドモンズとカープ、1972 年）、容量によらず手間は \\(O(VE^2)\\) で抑えられます。容量が整数なら一回の増加で整数が加わるので、整数の最大流があり、これが定理を組合せ論に変えます。作業者を一方に、仕事を他方に置き、作業者をこなせる仕事と結び、どの辺も容量 1 にすると、整数の流れはマッチングです。作業者の集合 \\(X\\) が合わせて \\(|N(X)|<|X|\\) 個の仕事しかこなせなければ、\\(X\\) 全員を割り当てるマッチングはありません。ホールの定理は、障害はこれだけであると述べ、最小カットがそれを見つけます。二部グラフの最大マッチングが最小頂点被覆に等しいというケーニヒの定理も、互いに素な道についてのメンガーの定理も、同じ議論です。再生を押して増加の様子を見て、\\(c\\to t\\) の容量を変えてボトルネックを動かしてください。"
+        ],
+        "formula": "|f|\\le c(S,\\bar S)\\ \\text{for every flow and cut},\\qquad \\max_f|f|=\\min_{S\\ni s,\\ t\\notin S}\\ \\sum_{u\\in S,\\,v\\notin S}c(u,v),\\qquad \\text{Hall: }\\ |N(X)|\\ge|X|\\ \\ \\forall X",
+        "example": [
+          "With \\(c(c,t)=9\\), Edmonds–Karp finds four augmenting paths: \\(s\\,a\\,c\\,t\\) carrying 6, \\(s\\,b\\,d\\,t\\) carrying 7, \\(s\\,a\\,e\\,c\\,t\\) carrying 3 and \\(s\\,a\\,e\\,d\\,t\\) carrying 1, a total of 17. The nodes then reachable from \\(s\\) are \\(S=\\{s,a,b,e,d\\}\\), and the cut edges \\(a\\to c\\), \\(e\\to c\\), \\(d\\to t\\) have capacities \\(6+3+8=17\\). The cut \\(\\{c\\to t,\\ d\\to t\\}\\) also has capacity \\(9+8=17\\), so there are two minimum cuts. Lowering \\(c(c,t)\\) to 5 makes that second cut the only bottleneck, and the maximum flow drops to 13.",
+          "\\(c(c,t)=9\\) のとき、エドモンズ・カープ法は四本の増加道を見つけます。6 を運ぶ \\(s\\,a\\,c\\,t\\)、7 を運ぶ \\(s\\,b\\,d\\,t\\)、3 を運ぶ \\(s\\,a\\,e\\,c\\,t\\)、1 を運ぶ \\(s\\,a\\,e\\,d\\,t\\) で、合計 17 です。そのとき \\(s\\) から到達できる頂点は \\(S=\\{s,a,b,e,d\\}\\) で、カットの辺 \\(a\\to c\\)、\\(e\\to c\\)、\\(d\\to t\\) の容量は \\(6+3+8=17\\) です。カット \\(\\{c\\to t,\\ d\\to t\\}\\) の容量も \\(9+8=17\\) なので、最小カットは二つあります。\\(c(c,t)\\) を 5 に下げると二つ目のカットだけがボトルネックになり、最大流は 13 に下がります。"
+        ],
+        "caution": [
+          "With irrational capacities Ford and Fulkerson's method, if it chooses paths badly, can run forever and converge to the wrong value; shortest paths avoid this. The minimum cut need not be unique, and the one found is the one closest to the source. The matching networks are drawn with unit capacities on every edge, so their labels are left off.",
+          "容量が無理数のとき、フォード・ファルカーソンの方法は道の選び方が悪いと終わらず、誤った値に収束することがあります。最短の道を選べばこれは起こりません。最小カットは一意とは限らず、見つかるのは源点に最も近いものです。マッチングのネットワークはどの辺も容量 1 なので、ラベルを省いています。"
+        ],
+        "question": [
+          "Why can a flow never exceed the capacity of any cut?",
+          "流れがどのカットの容量も超えられないのはなぜですか？"
+        ],
+        "answer": [
+          "Sum the conservation law over the nodes of \\(S\\): the net flow out of \\(S\\) equals the flow out of \\(s\\), which is \\(|f|\\). That net flow is the flow on edges leaving \\(S\\) minus the flow on edges entering it, at most the capacity of the edges leaving \\(S\\), which is \\(c(S,\\bar S)\\).",
+          "保存則を \\(S\\) の頂点について足し合わせると、\\(S\\) から出る正味の流れは \\(s\\) から出る流れ \\(|f|\\) に等しくなります。その正味の流れは \\(S\\) から出る辺の流れから \\(S\\) に入る辺の流れを引いたもので、\\(S\\) から出る辺の容量、つまり \\(c(S,\\bar S)\\) 以下です。"
+        ],
+        "params": [
+          [
+            "net",
+            "Network",
+            "ネットワーク",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Pipes",
+                "管のネットワーク"
+              ],
+              [
+                "Matching: Hall holds",
+                "マッチング：ホールの条件が成立"
+              ],
+              [
+                "Matching: Hall fails",
+                "マッチング：ホールの条件が不成立"
+              ]
+            ]
+          ],
+          [
+            "cap",
+            "Capacity of \\(c\\to t\\) (pipes)",
+            "\\(c\\to t\\) の容量（管）",
+            1,
+            14,
+            1,
+            9
+          ]
+        ],
+        "source": "D. Bertsimas · Introduction to Mathematical Programming (MIT OpenCourseWare 6.251J)",
+        "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/"
+      }
+    ]
+  },
+  {
+    "slug": "time-dependent-perturbation",
+    "title": [
+      "Time-dependent perturbations: Rabi oscillations and Fermi’s golden rule",
+      "時間依存摂動：ラビ振動とフェルミの黄金律"
+    ],
+    "description": [
+      "An atom sitting in a stationary state stays there forever; it changes only when something pushes it, and the push is almost always time dependent: a light wave, a radio-frequency pulse, a passing charge. Time-dependent perturbation theory writes the Hamiltonian as \\(H=H_0+V(t)\\), expands the state in the eigenstates of \\(H_0\\), \\(|\\psi(t)\\rangle=\\sum_nc_n(t)e^{-iE_nt/\\hbar}|n\\rangle\\), and solves the exact equations \\(i\\hbar\\dot c_f=\\sum_n\\langle f|V(t)|n\\rangle e^{i\\omega_{fn}t}c_n\\) order by order in \\(V\\). To first order, starting from \\(|i\\rangle\\), the amplitude to be found in \\(|f\\rangle\\) is \\(c_f^{(1)}(t)=\\frac{1}{i\\hbar}\\int_0^t\\langle f|V(t')|i\\rangle e^{i\\omega_{fi}t'}dt'\\): a Fourier component of the perturbation at the transition frequency. For a harmonic perturbation \\(V\\cos\\omega t\\) this gives the resonance factor \\(\\sin^2(\\Delta t/2)/(\\Delta/2)^2\\) in the detuning \\(\\Delta=\\omega-\\omega_{fi}\\), whose height grows as \\(t^2\\) and whose width shrinks as \\(1/t\\). Two regimes follow. When there is a single final state, first order holds only for short times; solving the two-level problem exactly in the rotating-wave approximation gives Rabi oscillations, the population swinging between the two states at the generalized Rabi frequency \\(\\sqrt{\\Omega^2+\\Delta^2}\\), which is how every atomic clock, NMR spectrometer and superconducting qubit is driven. When the final states form a continuum, the resonance factor sweeps over many of them, its area \\(2\\pi t\\) makes the total probability grow linearly, and the transition becomes a rate, Fermi's golden rule \\(\\Gamma=\\frac{2\\pi}{\\hbar}|V_{fi}|^2\\rho(E_f)\\), named by Fermi in 1950 though derived by Dirac in 1927. That is how excited atoms decay, how nuclei beta decay and how semiconductors absorb light. Which rates vanish is decided by symmetry: for electric-dipole radiation the matrix element \\(\\langle f|\\mathbf r|i\\rangle\\) is zero unless the orbital angular momentum changes by one and the parity flips, the selection rules that organize every atomic spectrum. The experiments drive a two-level atom on the Bloch sphere, watch a decay probability turn from quadratic growth into a constant rate and then into an exponential, and compute the dipole rates and lifetimes of hydrogen.",
+      "定常状態にある原子はいつまでもそこにとどまります。変化するのは何かに押されたときだけで、その押し方はほとんどの場合、光の波、ラジオ波のパルス、通り過ぎる電荷のように時間に依存します。時間依存摂動論では、ハミルトニアンを \\(H=H_0+V(t)\\) と書き、状態を \\(H_0\\) の固有状態で \\(|\\psi(t)\\rangle=\\sum_nc_n(t)e^{-iE_nt/\\hbar}|n\\rangle\\) と展開し、厳密な方程式 \\(i\\hbar\\dot c_f=\\sum_n\\langle f|V(t)|n\\rangle e^{i\\omega_{fn}t}c_n\\) を \\(V\\) について一次ずつ解きます。\\(|i\\rangle\\) から出発すると、一次の近似で \\(|f\\rangle\\) に見いだされる振幅は \\(c_f^{(1)}(t)=\\frac{1}{i\\hbar}\\int_0^t\\langle f|V(t')|i\\rangle e^{i\\omega_{fi}t'}dt'\\) で、遷移の振動数での摂動のフーリエ成分です。調和的な摂動 \\(V\\cos\\omega t\\) では、離調 \\(\\Delta=\\omega-\\omega_{fi}\\) についての共鳴因子 \\(\\sin^2(\\Delta t/2)/(\\Delta/2)^2\\) が得られ、その高さは \\(t^2\\) で増え、幅は \\(1/t\\) で縮みます。ここから二つの場合が分かれます。終状態が一つだけのときは、一次の近似は短い時間でしか成り立ちません。回転波近似で二準位の問題を厳密に解くとラビ振動が得られ、占有数は一般化ラビ振動数 \\(\\sqrt{\\Omega^2+\\Delta^2}\\) で二つの状態のあいだを行き来します。原子時計、NMR 分光器、超伝導量子ビットはどれもこのように駆動されます。終状態が連続体をなすときは、共鳴因子がその多くを覆い、その面積 \\(2\\pi t\\) によって確率の合計は時間に比例して増え、遷移は率になります。これがフェルミの黄金律 \\(\\Gamma=\\frac{2\\pi}{\\hbar}|V_{fi}|^2\\rho(E_f)\\) で、1927 年にディラックが導き、1950 年にフェルミが名づけました。励起した原子の崩壊も、原子核のベータ崩壊も、半導体による光の吸収もこれで決まります。どの遷移率が 0 になるかは対称性が決めます。電気双極子放射では、行列要素 \\(\\langle f|\\mathbf r|i\\rangle\\) は、軌道角運動量が 1 だけ変わりパリティが反転するときでなければ 0 になります。これが選択則で、あらゆる原子スペクトルを整理しています。ここでの実験では、ブロッホ球の上で二準位原子を駆動し、遷移の確率が 2 次の増加から一定の率へ、さらに指数関数へと変わる様子を見て、水素の双極子遷移率と寿命を計算します。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Quantum mechanics: states, operators and the Schrödinger equation; the two-level system and spin one half; the hydrogen atom and its quantum numbers; Fourier transforms; time-independent perturbation theory",
+      "量子力学（状態、演算子、シュレーディンガー方程式）、二準位系とスピン 1/2、水素原子とその量子数、フーリエ変換、時間に依存しない摂動論"
+    ],
+    "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+    "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/",
+    "labs": [
+      {
+        "id": "tdp-rabi",
+        "title": [
+          "1. Rabi oscillations of a two-level atom",
+          "1. 二準位原子のラビ振動"
+        ],
+        "body": [
+          "Drive a two-level atom, ground state \\(|g\\rangle\\) and excited state \\(|e\\rangle\\) separated by \\(\\hbar\\omega_0\\), with light of frequency \\(\\omega\\) close to \\(\\omega_0\\). The coupling is \\(-\\mathbf d\\cdot\\mathbf E\\cos\\omega t\\), and its strength is measured by the Rabi frequency \\(\\Omega=|\\langle e|\\mathbf d\\cdot\\mathbf E|g\\rangle|/\\hbar\\). In a frame rotating with the light, the part of the coupling that oscillates at \\(\\omega+\\omega_0\\) averages away (the rotating-wave approximation, accurate when \\(\\Omega\\ll\\omega_0\\)), and what remains is a time-independent Hamiltonian \\(H=\\tfrac\\hbar2(\\Omega\\sigma_x-\\Delta\\sigma_z)\\) with detuning \\(\\Delta=\\omega-\\omega_0\\). Any state of a two-level system is a point on the Bloch sphere, with \\(|e\\rangle\\) at the north pole and \\(|g\\rangle\\) at the south, and a Hamiltonian \\(\\tfrac\\hbar2\\vec\\Omega\\cdot\\vec\\sigma\\) makes the Bloch vector precess about \\(\\vec\\Omega=(\\Omega,0,-\\Delta)\\) at the rate \\(|\\vec\\Omega|=\\sqrt{\\Omega^2+\\Delta^2}\\), exactly as a spin precesses in a magnetic field. Starting at the south pole the vector sweeps a cone about this axis, and the height it reaches gives the excited-state probability \\(P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\!\\big(\\tfrac12\\sqrt{\\Omega^2+\\Delta^2}\\,t\\big)\\). On resonance the axis lies in the equator and the atom is carried all the way to \\(|e\\rangle\\) and back: a pulse of length \\(\\pi/\\Omega\\) (a \\(\\pi\\)-pulse) inverts it, and one of length \\(\\pi/2\\Omega\\) leaves it in an equal superposition, the starting point of Ramsey's method and of atomic clocks. Off resonance the axis tilts toward the pole, the oscillation is faster and never complete, and the maximum \\(\\Omega^2/(\\Omega^2+\\Delta^2)\\) traces a Lorentzian of half-width \\(\\Omega\\) in the detuning: power broadening. For \\(\\Omega t\\ll1\\) the exact formula reduces to first-order perturbation theory, \\(P_e\\approx(\\Omega/2)^2\\sin^2(\\Delta t/2)/(\\Delta/2)^2\\), and the comparison shows exactly where first order fails: it predicts probabilities larger than one. The same mathematics drives nuclear spins in MRI, trapped ions and superconducting qubits. Drag the orange tip of the drive vector to change the detuning, and drag the gold point to set the pulse length.",
+          "基底状態 \\(|g\\rangle\\) と励起状態 \\(|e\\rangle\\) が \\(\\hbar\\omega_0\\) だけ離れた二準位原子を、\\(\\omega_0\\) に近い振動数 \\(\\omega\\) の光で駆動します。結合は \\(-\\mathbf d\\cdot\\mathbf E\\cos\\omega t\\) で、その強さはラビ振動数 \\(\\Omega=|\\langle e|\\mathbf d\\cdot\\mathbf E|g\\rangle|/\\hbar\\) で測ります。光とともに回転する座標系では、結合のうち \\(\\omega+\\omega_0\\) で振動する部分は平均されて消え（回転波近似で、\\(\\Omega\\ll\\omega_0\\) のとき正確です）、離調 \\(\\Delta=\\omega-\\omega_0\\) をもつ時間によらないハミルトニアン \\(H=\\tfrac\\hbar2(\\Omega\\sigma_x-\\Delta\\sigma_z)\\) が残ります。二準位系のどの状態もブロッホ球上の点で表され、\\(|e\\rangle\\) が北極、\\(|g\\rangle\\) が南極です。ハミルトニアン \\(\\tfrac\\hbar2\\vec\\Omega\\cdot\\vec\\sigma\\) はブロッホベクトルを \\(\\vec\\Omega=(\\Omega,0,-\\Delta)\\) のまわりに角速度 \\(|\\vec\\Omega|=\\sqrt{\\Omega^2+\\Delta^2}\\) で歳差運動させます。磁場の中のスピンの歳差運動とまったく同じです。南極から出発したベクトルはこの軸のまわりに円錐を描き、到達する高さが励起状態の確率 \\(P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\!\\big(\\tfrac12\\sqrt{\\Omega^2+\\Delta^2}\\,t\\big)\\) を与えます。共鳴では軸は赤道面にあり、原子は \\(|e\\rangle\\) まで運ばれて戻ってきます。長さ \\(\\pi/\\Omega\\) のパルス（\\(\\pi\\) パルス）は原子を反転させ、長さ \\(\\pi/2\\Omega\\) のパルスは等しい重ね合わせを作ります。これがラムゼー法と原子時計の出発点です。共鳴から外れると軸は極の方へ傾き、振動は速くなって完全にはならず、最大値 \\(\\Omega^2/(\\Omega^2+\\Delta^2)\\) は離調について半値半幅 \\(\\Omega\\) のローレンツ型を描きます。これがパワー広がりです。\\(\\Omega t\\ll1\\) では厳密な式は一次の摂動論 \\(P_e\\approx(\\Omega/2)^2\\sin^2(\\Delta t/2)/(\\Delta/2)^2\\) に帰着し、比べると一次の近似がどこで破れるかがはっきりわかります。一次の近似は 1 より大きい確率を予言してしまうのです。同じ数学が MRI の核スピン、イオントラップ、超伝導量子ビットを動かしています。駆動ベクトルの橙の先端をドラッグして離調を変え、金色の点をドラッグしてパルスの長さを決めてください。"
+        ],
+        "formula": "H=\\frac\\hbar2\\big(\\Omega\\sigma_x-\\Delta\\sigma_z\\big),\\qquad \\dot{\\vec r}=\\vec\\Omega\\times\\vec r,\\ \\ \\vec\\Omega=(\\Omega,0,-\\Delta),\\qquad P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\!\\Big(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}\\,t\\Big)",
+        "example": [
+          "With \\(\\Omega/2\\pi=1\\) MHz on resonance, a \\(\\pi\\)-pulse lasts \\(\\pi/\\Omega=0.5\\ \\mu\\)s. Detuned by \\(\\Delta/2\\pi=0.5\\) MHz, the generalized Rabi frequency is \\(\\sqrt{1^2+0.5^2}=1.118\\) MHz, the population peaks at \\(1/1.25=0.8\\) after \\(0.447\\ \\mu\\)s, and a \\(0.35\\ \\mu\\)s pulse leaves \\(P_e=0.8\\sin^2(\\pi\\cdot1.118\\cdot0.35)=0.710\\).",
+          "共鳴で \\(\\Omega/2\\pi=1\\) MHz のとき、\\(\\pi\\) パルスの長さは \\(\\pi/\\Omega=0.5\\ \\mu\\)s です。\\(\\Delta/2\\pi=0.5\\) MHz だけ離調すると、一般化ラビ振動数は \\(\\sqrt{1^2+0.5^2}=1.118\\) MHz で、占有数は \\(0.447\\ \\mu\\)s 後に最大 \\(1/1.25=0.8\\) に達し、\\(0.35\\ \\mu\\)s のパルスのあとでは \\(P_e=0.8\\sin^2(\\pi\\cdot1.118\\cdot0.35)=0.710\\) です。"
+        ],
+        "caution": [
+          "Spontaneous emission and dephasing are left out, so the oscillation never decays; in a real atom it damps on the excited-state lifetime, and the Bloch vector shrinks into the sphere. The frequencies are those of a typical trapped-ion or neutral-atom experiment, not of the optical transition itself, which oscillates far too fast to draw.",
+          "自然放出と位相緩和は含めていないので、振動は減衰しません。実際の原子では励起状態の寿命で減衰し、ブロッホベクトルは球の内側へ縮みます。振動数はイオントラップや中性原子の典型的な実験のもので、光の遷移そのもののものではありません。光の遷移は速すぎて描けません。"
+        ],
+        "question": [
+          "Why does a detuned drive never fully invert the atom, however long the pulse?",
+          "離調した駆動では、パルスをどれだけ長くしても原子が完全に反転しないのはなぜですか？"
+        ],
+        "answer": [
+          "The Bloch vector precesses on a cone about \\(\\vec\\Omega=(\\Omega,0,-\\Delta)\\). Starting at the south pole, it reaches the north pole only if the axis is perpendicular to the polar axis, that is \\(\\Delta=0\\). Otherwise the highest point of the cone has \\(P_e=\\Omega^2/(\\Omega^2+\\Delta^2)<1\\).",
+          "ブロッホベクトルは \\(\\vec\\Omega=(\\Omega,0,-\\Delta)\\) のまわりの円錐上を歳差運動します。南極から出発したベクトルが北極に届くのは、軸が極軸に垂直なとき、つまり \\(\\Delta=0\\) のときだけです。それ以外では円錐の最高点は \\(P_e=\\Omega^2/(\\Omega^2+\\Delta^2)<1\\) です。"
+        ],
+        "params": [
+          [
+            "om",
+            "Rabi frequency \\(\\Omega/2\\pi\\) (MHz)",
+            "ラビ振動数 \\(\\Omega/2\\pi\\)（MHz）",
+            0.2,
+            2,
+            0.05,
+            1
+          ],
+          [
+            "det",
+            "Detuning \\(\\Delta/2\\pi\\) (MHz)",
+            "離調 \\(\\Delta/2\\pi\\)（MHz）",
+            -3,
+            3,
+            0.05,
+            0.5
+          ],
+          [
+            "t",
+            "Pulse length \\(t\\) (\\(\\mu\\)s)",
+            "パルスの長さ \\(t\\)（\\(\\mu\\)s）",
+            0,
+            4,
+            0.01,
+            0.35
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      },
+      {
+        "id": "tdp-golden-rule",
+        "title": [
+          "2. From oscillation to a rate: Fermi’s golden rule",
+          "2. 振動から遷移率へ：フェルミの黄金律"
+        ],
+        "body": [
+          "Couple a state \\(|0\\rangle\\) with a constant matrix element \\(V\\) to a ladder of final states \\(|n\\rangle\\) spaced \\(\\delta\\) apart in energy, a density of states \\(\\rho=1/\\delta\\). This is the standard model of a discrete level embedded in a continuum: an excited atom and the modes of the radiation field, an electron in a quantum dot and the states of a lead. First-order perturbation theory gives each final state the probability \\(|c_n^{(1)}(t)|^2=|V|^2\\,\\frac{\\sin^2(\\omega_nt/2)}{(\\hbar\\omega_n/2)^2}\\), with \\(\\hbar\\omega_n\\) its energy relative to \\(|0\\rangle\\). As a function of \\(\\omega\\) this is a peak of height \\(|V|^2t^2/\\hbar^2\\) and width about \\(4\\pi/t\\), and its integral over \\(\\omega\\) is \\(2\\pi|V|^2t/\\hbar^2\\). Summing over levels that are close together turns the sum into that integral times \\(\\rho\\), so the total probability of having left \\(|0\\rangle\\) grows linearly, \\(P(t)=\\Gamma t\\) with \\(\\Gamma=\\frac{2\\pi}{\\hbar}|V|^2\\rho\\): a constant transition rate. The quadratic growth of every single level has become linear growth of the total because the peak narrows as it rises. Three conditions are needed and the experiment shows each failing. At very short times, \\(t\\lesssim\\hbar/W\\) for a band of width \\(W\\), the peak is wider than the band and the growth is still quadratic. At long times, when the width \\(4\\pi/t\\) shrinks to the spacing \\(\\delta\\), the peak resolves individual levels, and at the Heisenberg time \\(t_H=2\\pi\\hbar\\rho\\) the discrete spectrum makes the amplitude partly return. And first order itself needs \\(\\Gamma t\\ll1\\). The exact solution, found here by diagonalizing the full Hamiltonian (its eigenvalues solve \\(E=\\sum_nV^2/(E-\\varepsilon_n)\\)), shows what replaces the linear law: exponential decay \\(1-e^{-\\Gamma t}\\) with the same \\(\\Gamma\\), the Wigner–Weisskopf result, valid while \\(\\Gamma\\gg\\delta\\) and \\(t<t_H\\). That is why unstable states have lifetimes \\(\\tau=1/\\Gamma\\) and lines have Lorentzian widths \\(\\hbar\\Gamma\\). Press Play to let time run, or drag the gold point.",
+          "状態 \\(|0\\rangle\\) を、一定の行列要素 \\(V\\) で、エネルギー間隔 \\(\\delta\\)、つまり状態密度 \\(\\rho=1/\\delta\\) で並ぶ終状態 \\(|n\\rangle\\) のはしごと結合させます。これは連続体に埋め込まれた離散準位の標準的なモデルで、励起した原子と放射場のモード、量子ドットの電子と導線の状態などがこれにあたります。一次の摂動論は、各終状態に確率 \\(|c_n^{(1)}(t)|^2=|V|^2\\,\\frac{\\sin^2(\\omega_nt/2)}{(\\hbar\\omega_n/2)^2}\\) を与えます。\\(\\hbar\\omega_n\\) は \\(|0\\rangle\\) から測ったそのエネルギーです。\\(\\omega\\) の関数としてこれは高さ \\(|V|^2t^2/\\hbar^2\\)、幅およそ \\(4\\pi/t\\) の山で、\\(\\omega\\) についての積分は \\(2\\pi|V|^2t/\\hbar^2\\) です。密に並んだ準位について和をとると、和はこの積分に \\(\\rho\\) を掛けたものになり、\\(|0\\rangle\\) を離れた確率の合計は \\(P(t)=\\Gamma t\\)、\\(\\Gamma=\\frac{2\\pi}{\\hbar}|V|^2\\rho\\) と時間に比例して増えます。一定の遷移率です。山が高くなりながら狭くなるので、個々の準位の 2 次の増加が、合計では 1 次の増加になったのです。三つの条件が必要で、実験ではそれぞれが破れる様子が見えます。幅 \\(W\\) のバンドに対して \\(t\\lesssim\\hbar/W\\) のごく短い時間では、山はバンドより広く、増加はまだ 2 次です。長い時間では、幅 \\(4\\pi/t\\) が間隔 \\(\\delta\\) まで縮むと山が個々の準位を分解し、ハイゼンベルク時間 \\(t_H=2\\pi\\hbar\\rho\\) では離散的なスペクトルのために振幅の一部が戻ってきます。そして一次の近似そのものに \\(\\Gamma t\\ll1\\) が必要です。ここでは全ハミルトニアンを対角化して厳密解を求めます（固有値は \\(E=\\sum_nV^2/(E-\\varepsilon_n)\\) を満たします）。厳密解は 1 次の法則の代わりに何が来るかを示します。同じ \\(\\Gamma\\) をもつ指数関数的な減衰 \\(1-e^{-\\Gamma t}\\) で、ウィグナー・ワイスコップの結果です。\\(\\Gamma\\gg\\delta\\) かつ \\(t<t_H\\) のあいだ成り立ちます。不安定な状態が寿命 \\(\\tau=1/\\Gamma\\) をもち、スペクトル線がローレンツ型の幅 \\(\\hbar\\Gamma\\) をもつのはこのためです。再生を押して時間を進めるか、金色の点をドラッグしてください。"
+        ],
+        "formula": "|c_n^{(1)}(t)|^2=|V|^2\\frac{\\sin^2(\\omega_nt/2)}{(\\hbar\\omega_n/2)^2},\\qquad \\int_{-\\infty}^{\\infty}\\frac{\\sin^2(\\omega t/2)}{(\\omega/2)^2}\\,d\\omega=2\\pi t,\\qquad \\Gamma=\\frac{2\\pi}{\\hbar}|V|^2\\rho,\\qquad t_H=2\\pi\\hbar\\rho",
+        "example": [
+          "In units with \\(\\hbar=1\\) and energies in \\(E_0\\), take \\(V=0.03\\) and spacing \\(\\delta=0.1\\): \\(\\Gamma=2\\pi(0.03)^2/0.1=0.0565\\) and \\(t_H=2\\pi/0.1=62.8\\). At \\(t=10\\), \\(\\Gamma t=0.565\\), the first-order sum gives \\(0.556\\), and the exact decay probability is \\(0.428\\), within one percent of \\(1-e^{-\\Gamma t}=0.432\\). Twelve levels lie under the central peak, enough for the continuum picture.",
+          "\\(\\hbar=1\\)、エネルギーを \\(E_0\\) 単位とする単位系で、\\(V=0.03\\)、間隔 \\(\\delta=0.1\\) とします。\\(\\Gamma=2\\pi(0.03)^2/0.1=0.0565\\)、\\(t_H=2\\pi/0.1=62.8\\) です。\\(t=10\\) では \\(\\Gamma t=0.565\\)、一次の和は \\(0.556\\) で、厳密な崩壊確率は \\(0.428\\) となり、\\(1-e^{-\\Gamma t}=0.432\\) と 1% 以内で一致します。中央の山の下には 12 個の準位があり、連続体とみなすのに十分です。"
+        ],
+        "caution": [
+          "The model has a flat band of half-width 4 and a coupling independent of energy, so the golden rule applies without corrections from a varying density of states; at very long times real systems also show slow power-law tails, absent here because the band is finite and discrete. The time axis is in units of \\(\\hbar/E_0\\), and the first-order curve is drawn only while it stays below 1.1.",
+          "このモデルは半幅 4 の平らなバンドとエネルギーによらない結合をもつので、状態密度の変化による補正なしに黄金律が当てはまります。実際の系ではごく長い時間にゆっくりしたべき乗則の裾も現れますが、ここではバンドが有限で離散的なので現れません。時間軸の単位は \\(\\hbar/E_0\\) で、一次の曲線は 1.1 を下回るあいだだけ描いています。"
+        ],
+        "question": [
+          "Each final level grows as \\(t^2\\) at first. Why does the total grow only as \\(t\\)?",
+          "どの終状態の準位もはじめは \\(t^2\\) で増えます。合計が \\(t\\) にしか比例して増えないのはなぜですか？"
+        ],
+        "answer": [
+          "The peak \\(\\sin^2(\\omega t/2)/(\\omega/2)^2\\) has height \\(t^2\\) but width of order \\(1/t\\), so the number of levels under it falls as \\(1/t\\). Height times number gives \\(t^2\\cdot(1/t)=t\\); exactly, the area of the peak is \\(2\\pi t\\).",
+          "山 \\(\\sin^2(\\omega t/2)/(\\omega/2)^2\\) は高さ \\(t^2\\) ですが、幅は \\(1/t\\) 程度なので、その下にある準位の数は \\(1/t\\) で減ります。高さと数を掛けると \\(t^2\\cdot(1/t)=t\\) になります。正確には、山の面積は \\(2\\pi t\\) です。"
+        ],
+        "params": [
+          [
+            "V",
+            "Coupling \\(|V|\\) (units \\(E_0\\))",
+            "結合 \\(|V|\\)（単位 \\(E_0\\)）",
+            0.01,
+            0.1,
+            0.005,
+            0.03
+          ],
+          [
+            "delta",
+            "Level spacing \\(\\delta=1/\\rho\\)",
+            "準位間隔 \\(\\delta=1/\\rho\\)",
+            0.05,
+            0.4,
+            0.01,
+            0.1
+          ],
+          [
+            "tt",
+            "Time \\(t/t_H\\)",
+            "時間 \\(t/t_H\\)",
+            0.01,
+            1.2,
+            0.01,
+            0.16
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      },
+      {
+        "id": "tdp-selection",
+        "title": [
+          "3. Selection rules: which hydrogen transitions are allowed",
+          "3. 選択則：水素のどの遷移が許されるか"
+        ],
+        "body": [
+          "An excited atom decays by emitting a photon, and the golden rule applied to the coupling with the radiation field gives the spontaneous emission rate \\(A=\\frac{\\omega^3}{3\\pi\\varepsilon_0\\hbar c^3}\\,|\\langle f|e\\mathbf r|i\\rangle|^2\\) in the electric-dipole approximation, valid because the atom is about a thousand times smaller than the wavelength. The matrix element factorizes in the hydrogen states \\(|n\\ell m\\rangle=R_{n\\ell}(r)Y_{\\ell m}(\\theta,\\varphi)\\). Its angular part \\(\\int Y^*_{\\ell'm'}\\,\\hat r\\,Y_{\\ell m}\\,d\\Omega\\) is an integral of three spherical harmonics, because each component of \\(\\hat r\\) is a combination of \\(Y_{1q}\\), and it vanishes unless the angular momenta can combine: \\(\\ell'=\\ell\\pm1\\) and \\(m'=m+q\\) with \\(q\\in\\{-1,0,1\\}\\). The case \\(\\ell'=\\ell\\) is excluded by parity, since \\(\\mathbf r\\) is odd and \\(Y_{\\ell m}\\) has parity \\((-1)^\\ell\\). These are the dipole selection rules, \\(\\Delta\\ell=\\pm1\\), \\(\\Delta m=0,\\pm1\\), and physically they say that the photon carries away one unit of angular momentum. The principal quantum number may change by any amount, and the size of the rate then depends on the radial integral \\(\\int_0^\\infty R_{n'\\ell'}R_{n\\ell}\\,r^3\\,dr\\), shown here with its sign, and on \\(\\omega^3\\). Summing over final \\(m'\\) and averaging over initial \\(m\\) gives \\(A=\\frac{4\\alpha\\omega^3}{3c^2}\\,\\frac{\\ell_>}{2\\ell+1}\\,\\big|\\langle R_{n'\\ell'}|r|R_{n\\ell}\\rangle\\big|^2\\) with \\(\\ell_>=\\max(\\ell,\\ell')\\), and the lifetime of a level is the reciprocal of the sum of its rates. The diagram draws every allowed decay of the chosen upper state, thicker for faster ones. The selection rules explain why \\(2s\\), with no state below it of \\(\\ell=1\\), cannot decay by one dipole photon and lives about a tenth of a second instead of a nanosecond, why the Balmer line \\(H\\alpha\\) is a blend of \\(3s\\to2p\\), \\(3p\\to2s\\) and \\(3d\\to2p\\) with very different rates, and why fine structure, the Zeeman effect and laser cooling schemes all follow the same bookkeeping. Drag the gold upper state and the teal lower state; a forbidden pair is drawn dashed.",
+          "励起した原子は光子を放出して崩壊します。放射場との結合に黄金律を当てはめると、電気双極子近似で自然放出の遷移率 \\(A=\\frac{\\omega^3}{3\\pi\\varepsilon_0\\hbar c^3}\\,|\\langle f|e\\mathbf r|i\\rangle|^2\\) が得られます。原子は波長よりおよそ千倍小さいので、この近似は正確です。行列要素は水素の状態 \\(|n\\ell m\\rangle=R_{n\\ell}(r)Y_{\\ell m}(\\theta,\\varphi)\\) で分解できます。角度の部分 \\(\\int Y^*_{\\ell'm'}\\,\\hat r\\,Y_{\\ell m}\\,d\\Omega\\) は、\\(\\hat r\\) の各成分が \\(Y_{1q}\\) の組み合わせなので、三つの球面調和関数の積分であり、角運動量が合成できないとき、つまり \\(\\ell'=\\ell\\pm1\\) かつ \\(q\\in\\{-1,0,1\\}\\) として \\(m'=m+q\\) でないときには 0 になります。\\(\\ell'=\\ell\\) の場合はパリティで除かれます。\\(\\mathbf r\\) は奇で、\\(Y_{\\ell m}\\) のパリティは \\((-1)^\\ell\\) だからです。これが双極子の選択則 \\(\\Delta\\ell=\\pm1\\)、\\(\\Delta m=0,\\pm1\\) で、物理的には光子が角運動量を 1 単位持ち去ることを表しています。主量子数はいくらでも変わってよく、遷移率の大きさは、ここでは符号つきで示している動径積分 \\(\\int_0^\\infty R_{n'\\ell'}R_{n\\ell}\\,r^3\\,dr\\) と \\(\\omega^3\\) で決まります。終状態の \\(m'\\) について和をとり、始状態の \\(m\\) について平均すると \\(A=\\frac{4\\alpha\\omega^3}{3c^2}\\,\\frac{\\ell_>}{2\\ell+1}\\,\\big|\\langle R_{n'\\ell'}|r|R_{n\\ell}\\rangle\\big|^2\\)（\\(\\ell_>=\\max(\\ell,\\ell')\\)）となり、準位の寿命はその遷移率の和の逆数です。図には選んだ上の状態の許されるすべての崩壊を、速いものほど太く描いています。選択則は次のことを説明します。下に \\(\\ell=1\\) の状態がない \\(2s\\) は双極子光子一つでは崩壊できず、ナノ秒ではなく約 0.1 秒生きること。バルマー線 \\(H\\alpha\\) が \\(3s\\to2p\\)、\\(3p\\to2s\\)、\\(3d\\to2p\\) という遷移率の大きく異なる成分の重なりであること。微細構造、ゼーマン効果、レーザー冷却の方式がどれも同じ規則に従うこと。金色の上の状態と青緑の下の状態をドラッグしてください。禁制の組は破線で描きます。"
+        ],
+        "formula": "A_{i\\to f}=\\frac{4\\alpha\\,\\omega^3}{3c^2}\\,\\frac{\\ell_>}{2\\ell+1}\\,\\Big|\\int_0^\\infty R_{n'\\ell'}R_{n\\ell}\\,r^3dr\\Big|^2,\\qquad \\Delta\\ell=\\pm1,\\ \\ \\Delta m=0,\\pm1,\\qquad \\tau_i=\\Big(\\sum_fA_{i\\to f}\\Big)^{-1}",
+        "example": [
+          "For \\(2p\\to1s\\) the radial integral is \\(\\frac{128\\sqrt6}{243}a_0=1.290\\,a_0\\) and the Lyman-\\(\\alpha\\) photon has \\(\\lambda=121.57\\) nm; the formula gives \\(A=6.265\\times10^8\\ \\mathrm{s^{-1}}\\), so \\(2p\\) lives \\(1.596\\) ns, the measured value. The default \\(3p\\) state decays to \\(1s\\) at \\(1.673\\times10^8\\ \\mathrm{s^{-1}}\\) and to \\(2s\\) at \\(2.245\\times10^7\\ \\mathrm{s^{-1}}\\): \\(11.8\\%\\) of its decays emit the red \\(656.47\\) nm Balmer photon, and its lifetime is \\(5.27\\) ns.",
+          "\\(2p\\to1s\\) では動径積分は \\(\\frac{128\\sqrt6}{243}a_0=1.290\\,a_0\\) で、ライマン \\(\\alpha\\) 光子の波長は \\(\\lambda=121.57\\) nm です。式から \\(A=6.265\\times10^8\\ \\mathrm{s^{-1}}\\) が得られ、\\(2p\\) の寿命は測定値どおり \\(1.596\\) ns です。初期設定の \\(3p\\) 状態は \\(1s\\) へ \\(1.673\\times10^8\\ \\mathrm{s^{-1}}\\)、\\(2s\\) へ \\(2.245\\times10^7\\ \\mathrm{s^{-1}}\\) で崩壊します。崩壊の \\(11.8\\%\\) が波長 \\(656.47\\) nm の赤いバルマー光子を出し、寿命は \\(5.27\\) ns です。"
+        ],
+        "caution": [
+          "Spin and fine structure are ignored, so each \\((n,\\ell)\\) is one level; the rates are those of the spin-averaged levels and match measured lifetimes to better than one percent. Rates use the reduced mass. Transitions with \\(\\Delta\\ell\\neq\\pm1\\) are not strictly forbidden: they proceed by electric-quadrupole, magnetic-dipole or two-photon emission, typically a million or more times more slowly.",
+          "スピンと微細構造は無視しているので、各 \\((n,\\ell)\\) は一つの準位です。遷移率はスピンについて平均した準位のもので、測定された寿命と 1% より良く一致します。遷移率には換算質量を使っています。\\(\\Delta\\ell\\neq\\pm1\\) の遷移は厳密に禁止されているわけではなく、電気四重極、磁気双極子、二光子の放出によって、ふつう百万倍以上ゆっくり起こります。"
+        ],
+        "question": [
+          "Why is the 2s state of hydrogen metastable?",
+          "水素の 2s 状態が準安定なのはなぜですか？"
+        ],
+        "answer": [
+          "The only lower state is \\(1s\\), and \\(2s\\to1s\\) has \\(\\Delta\\ell=0\\), which the dipole selection rule forbids: both states are even, and \\(\\mathbf r\\) is odd. It must decay by emitting two photons, with a lifetime of about \\(0.12\\) s, nearly a hundred million times longer than \\(2p\\).",
+          "下にある状態は \\(1s\\) だけで、\\(2s\\to1s\\) は \\(\\Delta\\ell=0\\) なので双極子の選択則で禁止されます。どちらの状態も偶で、\\(\\mathbf r\\) は奇だからです。二つの光子を放出して崩壊しなければならず、寿命は約 \\(0.12\\) 秒で、\\(2p\\) の 1 億倍近く長くなります。"
+        ],
+        "params": [
+          [
+            "nu",
+            "Upper level \\(n\\)",
+            "上の準位の \\(n\\)",
+            2,
+            5,
+            1,
+            3
+          ],
+          [
+            "lu",
+            "Upper level \\(\\ell\\)",
+            "上の準位の \\(\\ell\\)",
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            "nl",
+            "Lower level \\(n'\\)",
+            "下の準位の \\(n'\\)",
+            1,
+            4,
+            1,
+            2
+          ],
+          [
+            "ll",
+            "Lower level \\(\\ell'\\)",
+            "下の準位の \\(\\ell'\\)",
+            0,
+            3,
+            1,
+            0
+          ]
+        ],
+        "source": "B. Zwiebach · Quantum Physics III (MIT OpenCourseWare 8.06, Spring 2018)",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+      }
+    ]
+  },
+  {
+    "slug": "automata-languages",
+    "title": [
+      "Automata and formal languages: regular, context-free and the pumping lemma",
+      "オートマトンと形式言語：正規言語、文脈自由言語、反復補題"
+    ],
+    "description": [
+      "A formal language is a set of strings over a finite alphabet, and the theory of computation begins by asking which machines can recognize which languages. The simplest machine is a finite automaton: a finite set of states, a start state, some accepting states and a transition for each state and symbol. It reads the input once, left to right, with no memory beyond its current state, and accepts if it ends in an accepting state. The languages it recognizes are the regular languages, and they have three equivalent descriptions, a robustness that marks a natural class: deterministic automata, nondeterministic ones, which may have several moves or none and accept if any run accepts (Rabin and Scott, 1959), and regular expressions built from letters by union, concatenation and star (Kleene, 1956). The subset construction turns an NFA with \\(n\\) states into a DFA whose states are sets of NFA states, at most \\(2^n\\) of them, and the bound is attained. The Myhill–Nerode theorem characterizes regularity without any machine: call two strings equivalent when no continuation distinguishes them; the language is regular exactly when there are finitely many classes, and their number is the size of the smallest DFA, which is unique and can be computed by merging indistinguishable states. Finite memory has limits. The pumping lemma says that every long enough word of a regular language contains a short piece near its start that can be repeated or deleted without leaving the language, because a run longer than the number of states must revisit a state; it shows at once that \\(\\{a^nb^n\\}\\) is not regular. Context-free grammars, rewriting rules such as \\(S\\to aSb\\mid\\varepsilon\\), go one step further: they generate nested structure, are recognized by automata with a stack, and describe the syntax of programming languages, but they too pump, now in two places at once, and so cannot generate \\(\\{a^nb^nc^n\\}\\). This hierarchy, from regular through context-free to the languages of Turing machines, is Chomsky's (1956). The experiments run and minimize a DFA for divisibility, convert an NFA by the subset construction and count the blow-up, and play the pumping lemma as a game beside a parse tree.",
+      "形式言語とは有限のアルファベット上の文字列の集合で、計算の理論は、どの機械がどの言語を認識できるかを問うところから始まります。最も単純な機械は有限オートマトンです。有限個の状態、開始状態、いくつかの受理状態、そして各状態と各記号に対する遷移からなります。入力を左から右へ一度だけ読み、現在の状態のほかに記憶はなく、受理状態で読み終えれば受理します。認識できる言語が正規言語で、互いに同値な三つの記述をもちます。このような頑健さは自然なクラスのしるしです。決定性オートマトン、非決定性オートマトン（いくつかの動きがあってもなくてもよく、どれかの動きが受理すれば受理する。ラビンとスコット、1959 年）、そして文字から和、連接、スターで作る正規表現（クリーネ、1956 年）です。部分集合構成法は、\\(n\\) 状態の NFA を、NFA の状態の集合を状態とする DFA に変換します。状態数は高々 \\(2^n\\) で、この上界は達成されます。マイヒル・ネローデの定理は、機械を使わずに正規性を特徴づけます。どんな続きでも区別できない二つの文字列を同値とよぶと、言語が正規であるのは同値類が有限個のときちょうどで、その個数が最小の DFA の大きさです。最小の DFA は一意で、区別できない状態をまとめて計算できます。有限の記憶には限界があります。反復補題によれば、正規言語の十分長い語はどれも、その始まり近くに、繰り返しても取り除いても言語から出ない短い部分を含みます。状態数より長い動きは同じ状態を二度訪れるからです。これから直ちに \\(\\{a^nb^n\\}\\) が正規でないことがわかります。\\(S\\to aSb\\mid\\varepsilon\\) のような書き換え規則である文脈自由文法はもう一歩進みます。入れ子の構造を生成し、スタックをもつオートマトンで認識され、プログラミング言語の構文を記述します。しかしこれも反復でき、今度は二か所で同時に反復するので、\\(\\{a^nb^nc^n\\}\\) は生成できません。正規から文脈自由を経てチューリング機械の言語へと至るこの階層は、チョムスキー（1956 年）によるものです。ここでの実験では、割り切れることを判定する DFA を動かして最小化し、NFA を部分集合構成法で変換して状態の増え方を数え、反復補題をゲームとして構文木と並べて遊びます。"
+    ],
+    "group": "foundations",
+    "prerequisite": [
+      "Sets, functions and relations; equivalence relations and their classes; proof by induction and by contradiction; strings and binary numbers; directed graphs",
+      "集合、関数、関係、同値関係とその同値類、帰納法と背理法による証明、文字列と二進数、有向グラフ"
+    ],
+    "source": "M. Sipser · Theory of Computation (MIT OpenCourseWare 18.404J, Fall 2020)",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+    "labs": [
+      {
+        "id": "dfa-minimize",
+        "title": [
+          "1. A DFA for divisibility, and its minimization",
+          "1. 割り切れることを判定する DFA とその最小化"
+        ],
+        "body": [
+          "Which binary numbers are multiples of \\(k\\)? A finite automaton can decide this while reading the bits once, most significant first, keeping only the remainder. If the bits read so far represent \\(v\\), appending a bit \\(b\\) gives \\(2v+b\\), so the remainder moves from \\(r\\) to \\(2r+b \\bmod k\\). The automaton has the \\(k\\) residues as states, starts at \\(0\\) (the empty prefix has value \\(0\\)), and accepts in state \\(0\\). Formally a DFA is a quintuple \\((Q,\\Sigma,\\delta,q_0,F)\\) with a transition function \\(\\delta:Q\\times\\Sigma\\to Q\\), and it accepts \\(w\\) when \\(\\hat\\delta(q_0,w)\\in F\\). But are \\(k\\) states needed? Two states \\(p,q\\) are equivalent when every continuation \\(u\\) leads both to acceptance or both to rejection, and equivalent states can be merged. Moore's algorithm finds them by refinement: start from the partition {accepting, non-accepting}, and repeatedly split any block whose states move, on some symbol, into different blocks; when nothing splits, the blocks are the states of the minimal DFA. The Myhill–Nerode theorem says this minimal automaton is unique up to renaming, its states being the classes of strings that no continuation can tell apart. For divisibility the answer is arithmetic. If \\(k\\) is odd, multiplication by \\(2\\) is invertible modulo \\(k\\), so from distinct residues the same continuation always leads to distinct residues, one of them eventually \\(0\\) and the other not: all \\(k\\) states are needed. If \\(k=2^ab\\) with \\(b\\) odd, the part of the remainder modulo \\(2^a\\) only matters through the last \\(a\\) bits, and the minimal DFA has \\(b+a\\) states. For \\(k=6\\) the states \\(1\\) and \\(4\\) merge, as do \\(2\\) and \\(5\\): after one more bit each pair lands in the same place. Drag the read head along the tape, or press Play, and watch the remainder move on both automata at once.",
+          "どの二進数が \\(k\\) の倍数でしょうか。有限オートマトンは、ビットを最上位から一度だけ読み、余りだけを覚えておくことでこれを判定できます。ここまでに読んだビットが \\(v\\) を表すなら、ビット \\(b\\) を付け加えると \\(2v+b\\) になるので、余りは \\(r\\) から \\(2r+b \\bmod k\\) に移ります。オートマトンは \\(k\\) 個の剰余を状態とし、\\(0\\) から出発し（空の接頭辞の値は \\(0\\)）、状態 \\(0\\) で受理します。形式的には DFA は遷移関数 \\(\\delta:Q\\times\\Sigma\\to Q\\) をもつ五つ組 \\((Q,\\Sigma,\\delta,q_0,F)\\) で、\\(\\hat\\delta(q_0,w)\\in F\\) のとき \\(w\\) を受理します。では \\(k\\) 個の状態が必要でしょうか。二つの状態 \\(p,q\\) は、どんな続き \\(u\\) も両方を受理に導くか両方を拒否に導くとき同値であり、同値な状態はまとめられます。ムーアのアルゴリズムは細分によってそれを見つけます。分割 {受理, 非受理} から始め、ある記号で異なるブロックへ移る状態を含むブロックを繰り返し分けます。もう分けられなくなったら、ブロックが最小 DFA の状態です。マイヒル・ネローデの定理によれば、この最小オートマトンは名前の付け替えを除いて一意で、その状態はどんな続きでも区別できない文字列の類です。割り切れる場合の答えは算術的です。\\(k\\) が奇数なら 2 を掛けることは \\(k\\) を法として可逆なので、異なる剰余から同じ続きを読むと常に異なる剰余に着き、やがて一方は \\(0\\) に、他方はそうでない状態になります。\\(k\\) 個の状態がすべて必要です。\\(k=2^ab\\)（\\(b\\) は奇数）なら、余りのうち \\(2^a\\) を法とする部分は最後の \\(a\\) ビットを通してしか効かず、最小 DFA の状態は \\(b+a\\) 個です。\\(k=6\\) では状態 \\(1\\) と \\(4\\) がまとまり、\\(2\\) と \\(5\\) もまとまります。あと 1 ビット読むと、どちらの組も同じ所に着きます。テープに沿って読み取りヘッドをドラッグするか再生を押して、二つのオートマトンの上で余りが同時に動く様子を見てください。"
+        ],
+        "formula": "\\delta(r,b)=2r+b\\bmod k,\\qquad \\hat\\delta(0,w)=\\mathrm{val}_2(w)\\bmod k,\\qquad p\\equiv q\\iff\\forall u:\\ \\hat\\delta(p,u)\\in F\\Leftrightarrow\\hat\\delta(q,u)\\in F,\\qquad |Q_{\\min}|=b+a\\ \\ (k=2^ab)",
+        "example": [
+          "With \\(k=6\\) and \\(N=42=101010_2\\) the remainders are \\(0\\to1\\to2\\to5\\to4\\to3\\to0\\): accepted, since \\(42=7\\cdot6\\). Moore's refinement starts from \\(\\{0\\}\\) and \\(\\{1,2,3,4,5\\}\\); state \\(3\\) reads \\(0\\) into \\(0\\), so it splits off; then \\(1,4\\) (which read \\(1\\) into \\(3\\)) separate from \\(2,5\\). The result has the four classes \\(\\{0\\},\\{3\\},\\{1,4\\},\\{2,5\\}\\), matching \\(b+a=3+1\\).",
+          "\\(k=6\\)、\\(N=42=101010_2\\) では余りは \\(0\\to1\\to2\\to5\\to4\\to3\\to0\\) と動き、\\(42=7\\cdot6\\) なので受理されます。ムーアの細分は \\(\\{0\\}\\) と \\(\\{1,2,3,4,5\\}\\) から始まります。状態 \\(3\\) は \\(0\\) を読むと \\(0\\) に移るので分かれ、次に \\(1\\) を読むと \\(3\\) に移る \\(1,4\\) が \\(2,5\\) から分かれます。結果は四つの類 \\(\\{0\\},\\{3\\},\\{1,4\\},\\{2,5\\}\\) で、\\(b+a=3+1\\) と一致します。"
+        ],
+        "caution": [
+          "The input is shown without leading zeros, and the automaton accepts the empty string because its value is \\(0\\). The diagram draws the states on a circle for clarity; merging is shown by shading and dashes rather than by moving states. Reading the bits least significant first needs a different automaton, though for odd \\(k\\) also one with \\(k\\) states.",
+          "入力は先頭の 0 を除いて示しています。空の文字列の値は \\(0\\) なので、オートマトンはそれを受理します。図では見やすさのために状態を円周上に並べ、まとめられる状態は動かさずに網掛けと破線で示しています。ビットを最下位から読むには別のオートマトンが必要ですが、\\(k\\) が奇数ならそれも \\(k\\) 状態です。"
+        ],
+        "question": [
+          "Why does the DFA for multiples of 8 need only 4 states?",
+          "8 の倍数の DFA が 4 状態で足りるのはなぜですか？"
+        ],
+        "answer": [
+          "A binary number is a multiple of 8 exactly when its last three bits are 000. The automaton only has to count the trailing zeros seen so far, 0, 1, 2 or at least 3, and that count is all a continuation can ever detect. So the residues fall into four classes: \\(\\{1,3,5,7\\}\\), \\(\\{2,6\\}\\), \\(\\{4\\}\\) and \\(\\{0\\}\\).",
+          "二進数が 8 の倍数であるのは、最後の 3 ビットが 000 のときちょうどです。オートマトンはそれまでに見た末尾の 0 の個数、0、1、2、3 以上を数えるだけでよく、続きの文字列が見分けられるのはその個数だけです。ですから剰余は四つの類 \\(\\{1,3,5,7\\}\\)、\\(\\{2,6\\}\\)、\\(\\{4\\}\\)、\\(\\{0\\}\\) に分かれます。"
+        ],
+        "params": [
+          [
+            "k",
+            "Divisor \\(k\\)",
+            "除数 \\(k\\)",
+            2,
+            12,
+            1,
+            6
+          ],
+          [
+            "N",
+            "Input number \\(N\\)",
+            "入力の数 \\(N\\)",
+            0,
+            1023,
+            1,
+            42
+          ],
+          [
+            "pos",
+            "Bits read",
+            "読んだビット数",
+            0,
+            10,
+            1,
+            10
+          ]
+        ],
+        "source": "M. Sipser · Theory of Computation (MIT OpenCourseWare 18.404J, Fall 2020)",
+        "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+      },
+      {
+        "id": "nfa-subset",
+        "title": [
+          "2. From NFA to DFA: the subset construction and its blow-up",
+          "2. NFA から DFA へ：部分集合構成法と状態の爆発"
+        ],
+        "body": [
+          "A nondeterministic finite automaton may have several transitions, or none, for the same state and symbol, and it accepts a word if at least one of its possible runs ends in an accepting state. Nondeterminism looks like extra power, a machine that guesses correctly, but for finite automata it adds none: Rabin and Scott showed in 1959 that every NFA has an equivalent DFA. The proof is the subset construction. While reading a word, keep track of the set \\(S\\subseteq Q\\) of all states the NFA could be in; that set is the state of the DFA. It starts at \\(\\{q_0\\}\\), moves on symbol \\(c\\) to \\(\\delta(S,c)=\\bigcup_{q\\in S}\\delta(q,c)\\), and accepts when \\(S\\) contains an accepting state. Only the subsets reachable from \\(\\{q_0\\}\\) need to be built, which the experiment does breadth first, one transition at a time. The price can be exponential, and the language “the \\(k\\)-th symbol from the end is \\(a\\)” shows that it must be paid. An NFA needs only \\(k+1\\) states: it waits in state \\(0\\), guesses on some \\(a\\) that this is the one, and counts \\(k-1\\) further symbols. The subset construction produces exactly \\(2^k\\) states, one for each pattern of \\(a\\)'s among the last \\(k\\) symbols, because the state set records precisely where the guessed \\(a\\)'s were. No smaller DFA exists. Take two different words of length \\(k\\); at some position one has \\(a\\) and the other \\(b\\), and appending enough letters to move that position to \\(k\\)-th from the end makes one word accepted and the other not. So all \\(2^k\\) words lie in different Myhill–Nerode classes. Not every language behaves this way: for “contains \\(abb\\)” the subset construction builds six states, and minimization reduces them to four, one for each prefix of the pattern matched so far, the same idea as the Knuth–Morris–Pratt string search. The gap between NFAs and DFAs matters in practice, in regular-expression engines that compile to automata and in model checking. Press Play to build the DFA step by step.",
+          "非決定性有限オートマトンは、同じ状態と記号に対して遷移がいくつあっても、一つもなくてもかまいません。可能な動きのうち少なくとも一つが受理状態で終われば、その語を受理します。非決定性は、正しく推測する機械という余分な力のように見えますが、有限オートマトンでは力は増えません。ラビンとスコットは 1959 年に、どの NFA にも同値な DFA があることを示しました。証明が部分集合構成法です。語を読みながら、NFA がいる可能性のあるすべての状態の集合 \\(S\\subseteq Q\\) を追跡し、その集合を DFA の状態とします。\\(\\{q_0\\}\\) から出発し、記号 \\(c\\) で \\(\\delta(S,c)=\\bigcup_{q\\in S}\\delta(q,c)\\) に移り、\\(S\\) が受理状態を含むとき受理します。作る必要があるのは \\(\\{q_0\\}\\) から到達できる部分集合だけで、実験では幅優先で遷移を一本ずつ作ります。代償は指数的になることがあり、言語「末尾から \\(k\\) 番目の記号が \\(a\\)」は、それを払わなければならないことを示しています。NFA なら \\(k+1\\) 状態で足ります。状態 \\(0\\) で待ち、ある \\(a\\) で「これがそうだ」と推測し、さらに \\(k-1\\) 個の記号を数えます。部分集合構成法はちょうど \\(2^k\\) 個の状態を作ります。状態の集合は推測した \\(a\\) がどこにあったかを正確に記録するので、最後の \\(k\\) 個の記号の中の \\(a\\) の並び方ごとに一つの状態があるのです。これより小さい DFA はありません。長さ \\(k\\) の異なる二つの語をとると、ある位置で一方は \\(a\\)、他方は \\(b\\) です。その位置が末尾から \\(k\\) 番目になるまで文字を付け加えると、一方は受理され他方は受理されません。ですから \\(2^k\\) 個の語はすべて異なるマイヒル・ネローデ類にあります。すべての言語がこうなるわけではありません。「\\(abb\\) を含む」では部分集合構成法は 6 個の状態を作り、最小化すると 4 個になります。これまでに一致したパターンの接頭辞ごとに一つで、クヌース・モリス・プラットの文字列探索と同じ考え方です。NFA と DFA の差は、オートマトンにコンパイルする正規表現エンジンやモデル検査で実際に問題になります。再生を押して DFA を一歩ずつ作ってください。"
+        ],
+        "formula": "\\delta_D(S,c)=\\bigcup_{q\\in S}\\delta_N(q,c),\\qquad S_0=\\{q_0\\},\\qquad F_D=\\{S: S\\cap F_N\\ne\\varnothing\\},\\qquad |Q_D|\\le2^{|Q_N|},\\qquad L_k:\\ |Q_N|=k+1,\\ |Q_{D,\\min}|=2^k",
+        "example": [
+          "For \\(k=3\\) the NFA has states \\(0,1,2,3\\). From \\(\\{0\\}\\), reading \\(a\\) gives \\(\\{0,1\\}\\) and reading \\(b\\) stays at \\(\\{0\\}\\); from \\(\\{0,1\\}\\), \\(a\\) gives \\(\\{0,1,2\\}\\) and \\(b\\) gives \\(\\{0,2\\}\\). Continuing, every subset of \\(\\{1,2,3\\}\\) together with \\(0\\) appears, \\(8\\) states in all, and the four containing \\(3\\) are accepting. The word \\(abb\\) leads to \\(\\{0,3\\}\\), accepted, while \\(bab\\) leads to \\(\\{0,2\\}\\), rejected.",
+          "\\(k=3\\) では NFA の状態は \\(0,1,2,3\\) です。\\(\\{0\\}\\) から \\(a\\) を読むと \\(\\{0,1\\}\\)、\\(b\\) を読むと \\(\\{0\\}\\) のままです。\\(\\{0,1\\}\\) から \\(a\\) で \\(\\{0,1,2\\}\\)、\\(b\\) で \\(\\{0,2\\}\\) になります。続けると、\\(\\{1,2,3\\}\\) のすべての部分集合に \\(0\\) を加えたものが現れ、全部で \\(8\\) 状態で、\\(3\\) を含む四つが受理状態です。語 \\(abb\\) は \\(\\{0,3\\}\\) に導かれて受理され、\\(bab\\) は \\(\\{0,2\\}\\) に導かれて拒否されます。"
+        ],
+        "caution": [
+          "The NFAs here have no \\(\\varepsilon\\)-moves; with them the construction first closes each set under \\(\\varepsilon\\)-transitions. For \\(k\\ge4\\) the DFA states are named by the last \\(k\\) letters they remember (oldest first) instead of by their subsets, which would not fit. The construction never builds the unreachable subsets, which is why the count can stay far below \\(2^{k+1}\\).",
+          "ここでの NFA には \\(\\varepsilon\\) 遷移がありません。あれば、構成ではまず各集合を \\(\\varepsilon\\) 遷移について閉じます。\\(k\\ge4\\) では、DFA の状態に部分集合の名前は収まらないので、覚えている最後の \\(k\\) 文字（古いものから順に）で名前をつけています。構成は到達できない部分集合を作らないので、状態数は \\(2^{k+1}\\) よりずっと少なくてすみます。"
+        ],
+        "question": [
+          "Why is state \\(0\\) in every subset built for the language of words whose \\(k\\)-th symbol from the end is \\(a\\)?",
+          "末尾から \\(k\\) 番目の記号が \\(a\\) である語の言語で作られるどの部分集合にも状態 \\(0\\) が含まれるのはなぜですか？"
+        ],
+        "answer": [
+          "State \\(0\\) loops on both letters, so whatever has been read, the NFA may still be waiting there for the \\(a\\) it will guess later. Hence every reachable set contains \\(0\\), and the reachable sets are exactly \\(\\{0\\}\\cup T\\) for the \\(2^k\\) subsets \\(T\\subseteq\\{1,\\dots,k\\}\\).",
+          "状態 \\(0\\) は両方の文字でループするので、何を読んでいても NFA はあとで推測する \\(a\\) をまだそこで待っている可能性があります。ですから到達可能なすべての集合は \\(0\\) を含み、到達可能な集合はちょうど、\\(2^k\\) 個の部分集合 \\(T\\subseteq\\{1,\\dots,k\\}\\) についての \\(\\{0\\}\\cup T\\) です。"
+        ],
+        "params": [
+          [
+            "lang",
+            "Language",
+            "言語",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "\\(k\\)-th symbol from the end is \\(a\\)",
+                "末尾から \\(k\\) 番目の記号が \\(a\\)"
+              ],
+              [
+                "contains \\(abb\\)",
+                "\\(abb\\) を含む"
+              ]
+            ]
+          ],
+          [
+            "k",
+            "\\(k\\)",
+            "\\(k\\)",
+            1,
+            5,
+            1,
+            3
+          ]
+        ],
+        "source": "M. Sipser · Theory of Computation (MIT OpenCourseWare 18.404J, Fall 2020)",
+        "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+      },
+      {
+        "id": "pumping-game",
+        "title": [
+          "3. The pumping lemma as a game, and a grammar that beats it",
+          "3. ゲームとしての反復補題と、それを破る文法"
+        ],
+        "body": [
+          "If a DFA with \\(p\\) states accepts a word \\(w\\) of length at least \\(p\\), then while reading the first \\(p\\) letters it visits \\(p+1\\) states, so some state repeats. The letters read between the two visits form a piece \\(y\\) that takes the automaton round a loop, and the loop can be traversed any number of times. That is the pumping lemma: if \\(L\\) is regular there is a \\(p\\) such that every \\(w\\in L\\) with \\(|w|\\ge p\\) splits as \\(w=xyz\\) with \\(|xy|\\le p\\), \\(|y|\\ge1\\) and \\(xy^iz\\in L\\) for every \\(i\\ge0\\). Its quantifiers alternate, so a proof that a language is not regular reads best as a game. The opponent, defending regularity, names \\(p\\). You choose a word \\(w\\in L\\) with \\(|w|\\ge p\\). The opponent splits it, respecting \\(|xy|\\le p\\) and \\(|y|\\ge1\\). You choose \\(i\\). If \\(xy^iz\\notin L\\) you win, and if you can always win, \\(L\\) is not regular. Against \\(L=\\{a^nb^n\\}\\) the winning move is \\(w=a^pb^p\\): the condition \\(|xy|\\le p\\) forces \\(y\\) into the block of \\(a\\)'s, so \\(y=a^j\\) with \\(j\\ge1\\), and pumping with \\(i=0\\) or \\(i=2\\) changes the number of \\(a\\)'s but not of \\(b\\)'s. Intuitively a finite automaton cannot count to an unbounded \\(n\\). A context-free grammar can: \\(S\\to aSb\\mid\\varepsilon\\) generates exactly \\(\\{a^nb^n\\}\\), each application adding one \\(a\\) on the left and one \\(b\\) on the right. Its parse trees have a long spine of \\(S\\)'s, and the context-free pumping lemma comes from the same pigeonhole argument applied to that spine: a nonterminal repeats on a long path, and the subtree between the repeats can be copied or removed, pumping two pieces \\(v\\) and \\(x\\) at once, \\(uv^iwx^iy\\in L\\). Here \\(v=a\\) and \\(x=b\\), so pumping keeps the balance. Applied to \\(\\{a^nb^nc^n\\}\\), where two pumped pieces cannot keep three counts equal, the same game shows that some languages are not even context free. Drag the two gold bars to choose the split and set \\(i\\) to pump.",
+          "\\(p\\) 状態の DFA が長さ \\(p\\) 以上の語 \\(w\\) を受理するなら、最初の \\(p\\) 文字を読むあいだに \\(p+1\\) 個の状態を訪れるので、ある状態が繰り返されます。二度の訪問のあいだに読んだ文字は、オートマトンをループに沿って一周させる部分 \\(y\\) をなし、そのループは何周してもかまいません。これが反復補題です。\\(L\\) が正規なら、ある \\(p\\) があって、\\(|w|\\ge p\\) のどの \\(w\\in L\\) も、\\(|xy|\\le p\\)、\\(|y|\\ge1\\) で、すべての \\(i\\ge0\\) について \\(xy^iz\\in L\\) となるように \\(w=xyz\\) と分けられます。量化子が交互に並ぶので、言語が正規でないことの証明はゲームとして読むとわかりやすくなります。正規性を守る相手が \\(p\\) を指定します。あなたは \\(|w|\\ge p\\) となる語 \\(w\\in L\\) を選びます。相手は \\(|xy|\\le p\\) と \\(|y|\\ge1\\) を守ってそれを分けます。あなたが \\(i\\) を選びます。\\(xy^iz\\notin L\\) ならあなたの勝ちで、いつでも勝てるなら \\(L\\) は正規ではありません。\\(L=\\{a^nb^n\\}\\) に対する勝ち手は \\(w=a^pb^p\\) です。条件 \\(|xy|\\le p\\) により \\(y\\) は \\(a\\) の並びの中に入るので、\\(j\\ge1\\) として \\(y=a^j\\) となり、\\(i=0\\) や \\(i=2\\) で反復すると \\(a\\) の個数は変わりますが \\(b\\) の個数は変わりません。直観的には、有限オートマトンは際限のない \\(n\\) まで数えられないのです。文脈自由文法は数えられます。\\(S\\to aSb\\mid\\varepsilon\\) はちょうど \\(\\{a^nb^n\\}\\) を生成し、規則を一回使うたびに左に \\(a\\) を一つ、右に \\(b\\) を一つ加えます。その構文木には \\(S\\) の長い背骨があり、文脈自由言語の反復補題は同じ鳩の巣論法をその背骨に当てはめて得られます。長い道の上で非終端記号が繰り返され、繰り返しのあいだの部分木は複製することも取り除くこともでき、二つの部分 \\(v\\) と \\(x\\) が同時に反復されて \\(uv^iwx^iy\\in L\\) となります。ここでは \\(v=a\\)、\\(x=b\\) なので、反復しても釣り合いは保たれます。\\(\\{a^nb^nc^n\\}\\) に当てはめると、反復する二つの部分では三つの個数を等しく保てないので、同じゲームから、文脈自由ですらない言語があることがわかります。金色の二本の棒をドラッグして分け方を選び、\\(i\\) を決めて反復してください。"
+        ],
+        "formula": "L\\ \\text{regular}\\Rightarrow\\exists p\\ \\forall w\\in L,\\ |w|\\ge p\\ \\exists\\, w=xyz:\\ |xy|\\le p,\\ |y|\\ge1,\\ \\forall i\\ge0:\\ xy^iz\\in L,\\qquad S\\to aSb\\mid\\varepsilon",
+        "example": [
+          "With \\(p=4\\), \\(w=aaaabbbb\\). If the opponent splits \\(x=a\\), \\(y=aa\\), \\(z=abbbb\\), then \\(i=2\\) gives \\(xy^2z=a^6b^4\\notin L\\) and \\(i=0\\) gives \\(a^2b^4\\notin L\\). Whatever the split, \\(y=a^j\\) with \\(1\\le j\\le4\\), and \\(xy^iz=a^{4+(i-1)j}b^4\\) is in \\(L\\) only for \\(i=1\\). In the grammar, pumping the repeated \\(S\\) with \\(i=2\\) turns the tree for \\(a^4b^4\\) into one for \\(a^5b^5\\).",
+          "\\(p=4\\) では \\(w=aaaabbbb\\) です。相手が \\(x=a\\)、\\(y=aa\\)、\\(z=abbbb\\) と分けるなら、\\(i=2\\) で \\(xy^2z=a^6b^4\\notin L\\)、\\(i=0\\) で \\(a^2b^4\\notin L\\) です。どう分けても \\(1\\le j\\le4\\) として \\(y=a^j\\) で、\\(xy^iz=a^{4+(i-1)j}b^4\\) が \\(L\\) に入るのは \\(i=1\\) のときだけです。文法では、繰り返す \\(S\\) を \\(i=2\\) で反復すると、\\(a^4b^4\\) の構文木が \\(a^5b^5\\) の構文木になります。"
+        ],
+        "caution": [
+          "The pumping lemma is a necessary condition only: some non-regular languages satisfy it, and Myhill–Nerode is then the sharper tool. The game must be won for every split the opponent can make, not just one. The tree is drawn with each \\(a\\) and \\(b\\) at the depth where it is generated and dotted lines down to the word it yields; the gold band marks the copies added by pumping, and with \\(i=0\\) one layer is removed.",
+          "反復補題は必要条件にすぎず、正規でないのにこれを満たす言語もあります。そのときはマイヒル・ネローデの定理がより鋭い道具です。ゲームには、相手が選べるどの分け方に対しても勝たなければならず、一つだけでは足りません。構文木では各 \\(a\\) と \\(b\\) を生成される深さに描き、生成される語まで点線で下ろしています。金色の帯は反復で加わった複製を示し、\\(i=0\\) では層が一つ取り除かれます。"
+        ],
+        "question": [
+          "Why must \\(y\\) consist of \\(a\\)’s only when \\(w=a^pb^p\\)?",
+          "\\(w=a^pb^p\\) のとき、\\(y\\) が \\(a\\) だけからなるのはなぜですか？"
+        ],
+        "answer": [
+          "The split must satisfy \\(|xy|\\le p\\), and the first \\(p\\) letters of \\(a^pb^p\\) are all \\(a\\). So \\(x\\) and \\(y\\) lie in that block, \\(y=a^j\\) with \\(j\\ge1\\), and pumping changes the count of \\(a\\)'s while leaving the \\(b\\)'s alone.",
+          "分け方は \\(|xy|\\le p\\) を満たさなければならず、\\(a^pb^p\\) の最初の \\(p\\) 文字はすべて \\(a\\) です。ですから \\(x\\) と \\(y\\) はその並びの中にあり、\\(j\\ge1\\) として \\(y=a^j\\) で、反復すると \\(a\\) の個数は変わりますが \\(b\\) はそのままです。"
+        ],
+        "params": [
+          [
+            "p",
+            "Pumping length \\(p\\)",
+            "反復長 \\(p\\)",
+            2,
+            8,
+            1,
+            4
+          ],
+          [
+            "x",
+            "\\(|x|\\)",
+            "\\(|x|\\)",
+            0,
+            7,
+            1,
+            1
+          ],
+          [
+            "y",
+            "\\(|y|\\)",
+            "\\(|y|\\)",
+            1,
+            8,
+            1,
+            2
+          ],
+          [
+            "i",
+            "Pump count \\(i\\)",
+            "反復回数 \\(i\\)",
+            0,
+            4,
+            1,
+            2
+          ]
+        ],
+        "source": "M. Sipser · Theory of Computation (MIT OpenCourseWare 18.404J, Fall 2020)",
+        "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+      }
+    ]
   }
 ]
