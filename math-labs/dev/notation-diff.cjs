@@ -11,7 +11,8 @@ const pages = rest.length ? rest : ['/group-theory/', '/riemannian-geometry/', '
   '/ja/group-theory/', '/ja/riemannian-geometry/', '/ja/sheets/', '/ja/', '/weekly-putnam/', '/about.html', '/cold-water-mind/', '/microprocessors/'];
 async function texOf(browser, url) {
   const page = await browser.newPage();
-  const r = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => null);
+  const r = await page.goto(url, { waitUntil: 'load', timeout: 90000 }).catch(() => null);
+  if (r) await page.waitForTimeout(4000);
   if (!r || r.status() !== 200) { await page.close(); return null; }
   await page.waitForFunction(() => document.documentElement.dataset.mathNotation === 'ready', null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(400);

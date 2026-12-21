@@ -303,4 +303,172 @@
       };
     },
   ];
+
+  /* ---------- helpers for experiments 4 to 6 ---------- */
+  const flp = (x, p) => { const e = Math.floor(Math.log2(Math.abs(x))), q = 2 ** (e - p + 1), m = Math.abs(x) / q, fm = Math.floor(m), d = m - fm; const r = d > 0.5 ? fm + 1 : d < 0.5 ? fm : (fm % 2 ? fm + 1 : fm); return Math.sign(x) * r * q; };
+  const spacing = (x, p) => 2 ** (Math.floor(Math.log2(Math.abs(x))) - p + 1);
+
+  // 4. floating point and backward error
+  Q['na-float'] = [
+    (r) => {
+      const p = r.int(2, 24);
+      if (r.int(0, 1) === 0) return {
+        q: [`A binary format has $p=${p}$ significand bits. What is its unit roundoff $u$?`, `仮数が $p=${p}$ ビットの2進形式の単位丸め誤差 $u$ はいくつですか。`],
+        a: { type: 'num', v: 2 ** -p, show: `2^{-${p}}` },
+        hint: ['Rounding to nearest moves a number by at most half a spacing, and the spacing is $2^{1-p}$ relative to the binade.', '最近接への丸めで数が動くのは高々間隔の半分で、間隔は区間に対して相対的に $2^{1-p}$ です。'],
+        sol: [[`Between $2^e$ and $2^{e+1}$ the spacing is $2^{e+1-p}$, so the rounding error is at most $2^{e-p}$, relative to $|x|\\ge2^e$ at most $2^{-p}$.`, `$2^e$ と $2^{e+1}$ の間の間隔は $2^{e+1-p}$ なので、丸め誤差は高々 $2^{e-p}$ で、$|x|\\ge2^e$ に対する相対誤差は高々 $2^{-p}$ です。`], [`So $u=2^{-${p}}\\approx${n(2 ** -p, 4)}$.`, `したがって $u=2^{-${p}}\\approx${n(2 ** -p, 4)}$ です。`]],
+        set: p <= 6 ? { p } : undefined,
+      };
+      return {
+        q: [`How many numbers with $p=${p}$ significand bits lie in $[1,2)$?`, `仮数 $p=${p}$ ビットの数は $[1,2)$ にいくつありますか。`],
+        a: { type: 'int', v: 2 ** (p - 1) },
+        hint: ['The significand is an integer $m$ with $2^{p-1}\\le m<2^p$.', '仮数は $2^{p-1}\\le m<2^p$ を満たす整数 $m$ です。'],
+        sol: [[`Each number in $[1,2)$ is $m\\cdot2^{1-p}$ with $2^{p-1}\\le m<2^p$.`, `$[1,2)$ の数はどれも $2^{p-1}\\le m<2^p$ の $m$ を使って $m\\cdot2^{1-p}$ と書けます。`], [`That is $2^p-2^{p-1}=2^{${p - 1}}=${2 ** (p - 1)}$ numbers, evenly spaced by $2^{${1 - p}}$; every binade holds the same count.`, `その個数は $2^p-2^{p-1}=2^{${p - 1}}=${2 ** (p - 1)}$ で、間隔 $2^{${1 - p}}$ で等間隔に並びます。どの2のべきの区間にも同じ個数があります。`]],
+        set: p <= 6 ? { p } : undefined,
+      };
+    },
+    (r) => {
+      const p = r.int(2, 6); let x; do { x = r.int(26, 799) / 100; } while (Math.abs(flp(x, p) - x) < 1e-12);
+      const fx = flp(x, p), sp = spacing(x, p), e = Math.floor(Math.log2(x));
+      return {
+        q: [`With $p=${p}$ significand bits and rounding to nearest, what is $\\operatorname{fl}(${n(x)})$?`, `仮数 $p=${p}$ ビット、最近接への丸めで $\\operatorname{fl}(${n(x)})$ はいくつですか。`],
+        a: { type: 'num', v: fx, tol: 1e-9 },
+        hint: ['Find the power of two below $x$; the spacing there is $2^{e+1-p}$.', '$x$ の下の2のべきを見つけます。そこでの間隔は $2^{e+1-p}$ です。'],
+        sol: [[`$2^{${e}}\\le ${n(x)}<2^{${e + 1}}$, so the spacing is $2^{${e}+1-${p}}=${n(sp)}$.`, `$2^{${e}}\\le ${n(x)}<2^{${e + 1}}$ なので、間隔は $2^{${e}+1-${p}}=${n(sp)}$ です。`], [`The neighbors are $${n(Math.floor(x / sp) * sp)}$ and $${n(Math.floor(x / sp) * sp + sp)}$, and the nearer is $${n(fx)}$.`, `両隣は $${n(Math.floor(x / sp) * sp)}$ と $${n(Math.floor(x / sp) * sp + sp)}$ で、近い方は $${n(fx)}$ です。`], [`The relative error is $${n(Math.abs(fx - x) / x, 4)}\\le u=${n(2 ** -p)}$, as the model promises.`, `相対誤差は $${n(Math.abs(fx - x) / x, 4)}\\le u=${n(2 ** -p)}$ で、モデルのとおりです。`]],
+        set: { p, x },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(1, 30), x = r.pick([1, 3, 5, 7]) * 2 ** k / r.pick([1, 2]), e = Math.floor(Math.log2(x));
+        return {
+          q: [`What is the spacing between consecutive binary64 numbers ($p=53$) near $x=${n(x)}$?`, `$x=${n(x)}$ 付近での倍精度数（$p=53$）の間隔はいくつですか。`],
+          a: { type: 'num', v: 2 ** (e - 52), show: `2^{${e - 52}}` },
+          hint: ['Find $e$ with $2^e\\le x<2^{e+1}$.', '$2^e\\le x<2^{e+1}$ となる $e$ を求めます。'],
+          sol: [[`$2^{${e}}\\le ${n(x)}<2^{${e + 1}}$, so $e=${e}$.`, `$2^{${e}}\\le ${n(x)}<2^{${e + 1}}$ なので $e=${e}$ です。`], [`The spacing is $2^{e+1-p}=2^{${e}-52}=2^{${e - 52}}\\approx${sig(2 ** (e - 52), 3)}$: the absolute gaps grow with $x$, while the relative gap stays near $2^{-52}$.`, `間隔は $2^{e+1-p}=2^{${e}-52}=2^{${e - 52}}\\approx${sig(2 ** (e - 52), 3)}$ です。絶対的な間隔は $x$ とともに広がりますが、相対的な間隔は $2^{-52}$ 程度のままです。`]],
+        };
+      }
+      const p = r.int(3, 5); let a, b, s, fs; do { a = r.int(4, 15) / 4; b = r.int(1, 15) / 8; s = a + b; fs = flp(s, p); } while (fs === s || flp(a, p) !== a || flp(b, p) !== b || s >= 8);
+      const d = fs / s - 1;
+      return {
+        q: [`In a format with $p=${p}$ bits, $a=${n(a)}$ and $b=${n(b)}$ are representable. The computed sum is $\\operatorname{fl}(a+b)=a(1+\\delta)+b(1+\\delta)$. Find $\\delta$ to four decimals.`, `$p=${p}$ ビットの形式で $a=${n(a)}$ と $b=${n(b)}$ は表せます。計算した和は $\\operatorname{fl}(a+b)=a(1+\\delta)+b(1+\\delta)$ です。$\\delta$ を小数第4位まで求めてください。`],
+        a: { type: 'num', v: d, tol: 6e-5 },
+        hint: ['Round the exact sum, then divide by it.', '正確な和を丸め、それで割ります。'],
+        sol: [[`The exact sum is $${n(s)}$, and with spacing $${n(spacing(s, p))}$ there it rounds to $${n(fs)}$.`, `正確な和は $${n(s)}$ で、そこでの間隔は $${n(spacing(s, p))}$ なので $${n(fs)}$ に丸められます。`], [`$\\delta=${n(fs)}/${n(s)}-1=${n(d, 4)}$, and $|\\delta|\\le u=${n(2 ** -p)}$.`, `$\\delta=${n(fs)}/${n(s)}-1=${n(d, 4)}$ で、$|\\delta|\\le u=${n(2 ** -p)}$ です。`], ['So the computed sum is the exact sum of data each perturbed by less than $u$: addition is backward stable.', 'したがって計算した和は、それぞれ $u$ 未満だけ摂動したデータの正確な和です。加算は後退安定です。']],
+        set: { p, x: Math.min(7.99, Math.max(0.26, Math.round(s * 100) / 100)) },
+      };
+    },
+  ];
+
+  // 5. root finding
+  Q['na-roots'] = [
+    (r) => {
+      const L0 = r.pick([1, 2, 4, 0.5]), d = r.int(3, 12); const k = Math.ceil(Math.log2(L0 * 10 ** d) - 1);
+      return {
+        q: [`Bisection starts on an interval of length $${n(L0)}$ and reports the midpoint. After how many steps is the error guaranteed to be at most $10^{-${d}}$?`, `二分法を長さ $${n(L0)}$ の区間から始め、中点を答えとします。誤差が $10^{-${d}}$ 以下になることが保証されるのは何ステップ後ですか。`],
+        a: { type: 'int', v: k },
+        hint: ['After $k$ halvings the midpoint is within $(b-a)/2^{k+1}$ of the root.', '$k$ 回半分にした後、中点と根の距離は $(b-a)/2^{k+1}$ 以内です。'],
+        sol: [[`We need $${n(L0)}/2^{k+1}\\le10^{-${d}}$, that is $k+1\\ge\\log_2(${n(L0)}\\cdot10^{${d}})\\approx${n(Math.log2(L0 * 10 ** d), 2)}$.`, `$${n(L0)}/2^{k+1}\\le10^{-${d}}$、つまり $k+1\\ge\\log_2(${n(L0)}\\cdot10^{${d}})\\approx${n(Math.log2(L0 * 10 ** d), 2)}$ が必要です。`], [`The least such $k$ is $${k}$: bisection gains about $3.3$ steps per decimal digit, slowly but surely.`, `そのような最小の $k$ は $${k}$ です。二分法は10進1桁につき約 $3.3$ ステップで、遅いものの確実です。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const x0 = r.pick([1.5, 2, 2.5, 3, 3.5]), f = x0 ** 3 - 2 * x0 - 5, df = 3 * x0 * x0 - 2, x1 = x0 - f / df;
+        return {
+          q: [`Take one Newton step for $f(x)=x^3-2x-5$ from $x_0=${n(x0)}$. Give $x_1$ to four decimals.`, `$f(x)=x^3-2x-5$ に対し、$x_0=${n(x0)}$ からニュートン法を1ステップ進めてください。$x_1$ を小数第4位まで求めてください。`],
+          a: { type: 'num', v: x1, tol: 6e-5 },
+          hint: ['$x_1=x_0-f(x_0)/f\'(x_0)$ with $f\'(x)=3x^2-2$.', '$f\'(x)=3x^2-2$ として $x_1=x_0-f(x_0)/f\'(x_0)$ です。'],
+          sol: [[`$f(${n(x0)})=${n(f, 4)}$ and $f'(${n(x0)})=${n(df, 4)}$.`, `$f(${n(x0)})=${n(f, 4)}$、$f'(${n(x0)})=${n(df, 4)}$ です。`], [`$x_1=${n(x0)}-${n(f, 4)}/${n(df, 4)}=${n(x1, 4)}$, ${Math.abs(x1 - 2.0945514815) < Math.abs(x0 - 2.0945514815) ? 'closer to the root' : 'not yet closer to the root'} $r\\approx2.0946$.`, `$x_1=${n(x0)}-${n(f, 4)}/${n(df, 4)}=${n(x1, 4)}$ で、根 $r\\approx2.0946$ に${Math.abs(x1 - 2.0945514815) < Math.abs(x0 - 2.0945514815) ? '近づいています' : 'まだ近づいていません'}。`]],
+          set: { fn: 0, x0 },
+        };
+      }
+      const c = r.pick([2, 3, 5, 6, 7, 10, 11]), x0 = r.pick([1, 2, 3, 4]), x1 = (x0 + c / x0) / 2;
+      return {
+        q: [`Newton's method for $x^2-${c}=0$ from $x_0=${x0}$: find $x_1$ to five decimals.`, `$x^2-${c}=0$ にニュートン法を $x_0=${x0}$ から使います。$x_1$ を小数第5位まで求めてください。`],
+        a: { type: 'num', v: x1, tol: 6e-6 },
+        hint: ['For $f(x)=x^2-c$, Newton\'s step is $x_{k+1}=\\tfrac12(x_k+c/x_k)$.', '$f(x)=x^2-c$ では、ニュートン法の1ステップは $x_{k+1}=\\tfrac12(x_k+c/x_k)$ です。'],
+        sol: [[`$x_1=x_0-\\frac{x_0^2-${c}}{2x_0}=\\tfrac12\\left(${x0}+\\frac{${c}}{${x0}}\\right)=${n(x1, 5)}$.`, `$x_1=x_0-\\frac{x_0^2-${c}}{2x_0}=\\tfrac12\\left(${x0}+\\frac{${c}}{${x0}}\\right)=${n(x1, 5)}$ です。`], [`This is the Babylonian square root; $\\sqrt{${c}}\\approx${n(Math.sqrt(c), 5)}$, and each further step roughly doubles the correct digits.`, `これはバビロニアの開平法で、$\\sqrt{${c}}\\approx${n(Math.sqrt(c), 5)}$ です。この先は1ステップごとに正しい桁数がほぼ倍になります。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const p = r.pick([1, 1.618, 2, 3]), C = p === 1 ? r.pick([0.5, 0.8]) : r.pick([0.5, 0.8, 1.2]), q3 = (x) => Number(x.toPrecision(3)), e1 = q3(r.pick([0.1, 0.05, 0.2]) * r.pick([1, 1.3, 1.7])), e2 = q3(C * e1 ** p), e3 = q3(C * e2 ** p), est = Math.log(e3 / e2) / Math.log(e2 / e1);
+        const fx = (x) => sig(x, 3);
+        return {
+          q: [`Three successive errors of an iteration are $${fx(e1)}$, $${fx(e2)}$, $${fx(e3)}$. Estimate the order of convergence $p$ to two decimals.`, `ある反復の連続する3つの誤差は $${fx(e1)}$、$${fx(e2)}$、$${fx(e3)}$ です。収束の次数 $p$ を小数第2位まで推定してください。`],
+          a: { type: 'num', v: est, tol: 0.03 },
+          hint: ['If $e_{k+1}\\approx Ce_k^p$, then $p\\approx\\ln(e_3/e_2)/\\ln(e_2/e_1)$.', '$e_{k+1}\\approx Ce_k^p$ なら $p\\approx\\ln(e_3/e_2)/\\ln(e_2/e_1)$ です。'],
+          sol: [[`$\\ln(e_3/e_2)=${n(Math.log(e3 / e2), 4)}$ and $\\ln(e_2/e_1)=${n(Math.log(e2 / e1), 4)}$.`, `$\\ln(e_3/e_2)=${n(Math.log(e3 / e2), 4)}$、$\\ln(e_2/e_1)=${n(Math.log(e2 / e1), 4)}$ です。`], [`$p\\approx${n(est, 3)}$: ${p === 1 ? 'linear, like bisection' : p === 2 ? "quadratic, like Newton's method" : p === 3 ? 'cubic, like Halley\'s method' : 'the golden ratio, like the secant method'}.`, `$p\\approx${n(est, 3)}$ で、${p === 1 ? '二分法のような1次収束' : p === 2 ? 'ニュートン法のような2次収束' : p === 3 ? 'ハレー法のような3次収束' : 'セカント法のような黄金比の次数'}です。`]],
+        };
+      }
+      const m = r.int(2, 5), a = r.pick([1, 2, -1, 0.5]);
+      return {
+        q: [`Newton's method is applied to $f(x)=(x${a < 0 ? '+' + n(-a) : '-' + n(a)})^{${m}}$. By what factor does each step multiply the error?`, `ニュートン法を $f(x)=(x${a < 0 ? '+' + n(-a) : '-' + n(a)})^{${m}}$ に使います。1ステップごとに誤差は何倍になりますか。`],
+        a: { type: 'num', v: 1 - 1 / m, show: `\\tfrac{${m - 1}}{${m}}` },
+        hint: ['Compute $x-f(x)/f\'(x)$ exactly for this $f$.', 'この $f$ に対して $x-f(x)/f\'(x)$ を正確に計算します。'],
+        sol: [[`$f/f'=\\frac{(x-a)^{${m}}}{${m}(x-a)^{${m - 1}}}=\\frac{x-a}{${m}}$.`, `$f/f'=\\frac{(x-a)^{${m}}}{${m}(x-a)^{${m - 1}}}=\\frac{x-a}{${m}}$ です。`], [`So $x_{k+1}-a=(x_k-a)(1-\\tfrac1{${m}})$: the error shrinks by $\\tfrac{${m - 1}}{${m}}$ per step, linear convergence instead of quadratic.`, `よって $x_{k+1}-a=(x_k-a)(1-\\tfrac1{${m}})$ で、誤差は1ステップごとに $\\tfrac{${m - 1}}{${m}}$ 倍になり、2次ではなく1次収束です。`]],
+        set: m === 3 && a === 1 ? { fn: 2 } : undefined,
+      };
+    },
+  ];
+
+  // 6. Gaussian quadrature
+  Q['na-gauss'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(1, 10);
+        return {
+          q: [`Up to what degree is the $${k}$-point Gauss–Legendre rule exact for every polynomial?`, `$${k}$ 点ガウス・ルジャンドル則は、何次までのすべての多項式に対して正確ですか。`],
+          a: { type: 'int', v: 2 * k - 1 },
+          hint: ['$n$ nodes and $n$ weights give $2n$ free parameters.', '$n$ 個の節点と $n$ 個の重みで $2n$ 個の自由なパラメータがあります。'],
+          sol: [[`With nodes at the roots of $P_{${k}}$, the rule is exact through degree $2n-1=${2 * k - 1}$.`, `節点を $P_{${k}}$ の根に置くと、公式は $2n-1=${2 * k - 1}$ 次まで正確です。`], [`It fails for $\\prod_i(x-x_i)^2$, of degree $${2 * k}$: twice what equally spaced nodes achieve.`, `$${2 * k}$ 次の $\\prod_i(x-x_i)^2$ では失敗します。等間隔の節点の2倍の次数です。`]],
+          set: k <= 10 ? { n: k } : undefined,
+        };
+      }
+      const d = r.int(1, 25), k = Math.ceil((d + 1) / 2);
+      return {
+        q: [`How many Gauss–Legendre nodes are needed to integrate every polynomial of degree $${d}$ exactly?`, `$${d}$ 次のすべての多項式を正確に積分するには、ガウス・ルジャンドルの節点がいくつ必要ですか。`],
+        a: { type: 'int', v: k },
+        hint: ['$n$ nodes are exact through degree $2n-1$.', '$n$ 個の節点は $2n-1$ 次まで正確です。'],
+        sol: [[`We need $2n-1\\ge${d}$, so $n\\ge${n((d + 1) / 2)}$.`, `$2n-1\\ge${d}$ が必要なので $n\\ge${n((d + 1) / 2)}$ です。`], [`The least is $n=${k}$, about half the nodes an equally spaced rule needs.`, `最小は $n=${k}$ で、等間隔の公式が必要とする節点のおよそ半分です。`]],
+        set: k <= 10 ? { n: k } : undefined,
+      };
+    },
+    (r) => {
+      const c4 = r.int(1, 5), c2 = r.int(-3, 3), c0 = r.int(-2, 4), t = 1 / 3;
+      const est = 2 * (c4 * t * t + c2 * t + c0), ex = 2 * c4 / 5 + 2 * c2 / 3 + 2 * c0;
+      const poly = [[c4, 'x^4'], [c2, 'x^2'], [c0, '']].filter(([c]) => c !== 0).map(([c, m], i) => `${c < 0 ? '-' : i ? '+' : ''}${Math.abs(c) === 1 && m ? '' : Math.abs(c)}${m}`).join('');
+      return {
+        q: [`Apply the 2-point Gauss rule (nodes $\\pm1/\\sqrt3$, weights $1$) to $\\int_{-1}^{1}(${poly})\\,dx$.`, `2点ガウス則（節点 $\\pm1/\\sqrt3$、重み $1$）を $\\int_{-1}^{1}(${poly})\\,dx$ に使ってください。`],
+        a: { type: 'num', v: est, show: frac(Math.round(est * 9), 9) },
+        hint: ['At $x=\\pm1/\\sqrt3$, $x^2=1/3$ and $x^4=1/9$.', '$x=\\pm1/\\sqrt3$ では $x^2=1/3$、$x^4=1/9$ です。'],
+        sol: [[`Both nodes give the same value, $${c4}\\cdot\\tfrac19${c2 < 0 ? '-' : '+'}${Math.abs(c2)}\\cdot\\tfrac13${c0 < 0 ? '-' : '+'}${Math.abs(c0)}=${frac(Math.round(est * 9 / 2), 9)}$.`, `どちらの節点でも値は $${c4}\\cdot\\tfrac19${c2 < 0 ? '-' : '+'}${Math.abs(c2)}\\cdot\\tfrac13${c0 < 0 ? '-' : '+'}${Math.abs(c0)}=${frac(Math.round(est * 9 / 2), 9)}$ です。`], [`The rule gives twice that, $${frac(Math.round(est * 9), 9)}$; the exact integral is $${frac(Math.round(ex * 45), 45)}$, and the difference $${frac(Math.round((ex - est) * 45), 45)}$ comes from $x^4$ alone, the first degree beyond $2n-1=3$.`, `公式の値はその2倍の $${frac(Math.round(est * 9), 9)}$ です。厳密な積分は $${frac(Math.round(ex * 45), 45)}$ で、差 $${frac(Math.round((ex - est) * 45), 45)}$ は $2n-1=3$ を超える最初の次数である $x^4$ だけから来ます。`]],
+        set: { n: 2 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(-3, 2), h = r.pick([1, 2, 3, 4]), b = a + h, c = r.int(1, 3);
+        // the 2-point rule on [a, b] for x^3 * c is exact: the answer is the exact integral
+        const ex = c * (b ** 4 - a ** 4) / 4;
+        const m = (a + b) / 2, s = h / 2, x1 = m - s / Math.sqrt(3), x2 = m + s / Math.sqrt(3);
+        return {
+          q: [`The 2-point Gauss rule is mapped to $[${a},${b}]$ by $x=${n(m)}+${n(s)}t$. What does it give for $\\int_{${a}}^{${b}}${c === 1 ? '' : c}x^3\\,dx$?`, `2点ガウス則を $x=${n(m)}+${n(s)}t$ で $[${a},${b}]$ に移します。$\\int_{${a}}^{${b}}${c === 1 ? '' : c}x^3\\,dx$ に対する値はいくつですか。`],
+          a: { type: 'num', v: ex },
+          hint: ['Is the rule exact for cubics?', 'この公式は3次式に対して正確ですか。'],
+          sol: [[`The nodes are $x=${n(m)}\\pm${n(s)}/\\sqrt3$, about $${n(x1, 4)}$ and $${n(x2, 4)}$, each with weight $${n(s)}$.`, `節点は $x=${n(m)}\\pm${n(s)}/\\sqrt3$、約 $${n(x1, 4)}$ と $${n(x2, 4)}$ で、重みはどちらも $${n(s)}$ です。`], [`A linear change of variables keeps the degree, and the 2-point rule is exact through degree $3$, so it returns the exact value $${c === 1 ? '' : c}\\frac{${b}^4-(${a})^4}{4}=${n(ex)}$.`, `1次の変数変換で次数は変わらず、2点則は3次まで正確なので、厳密値 $${c === 1 ? '' : c}\\frac{${b}^4-(${a})^4}{4}=${n(ex)}$ を返します。`]],
+          set: { n: 2 },
+        };
+      }
+      const k = r.int(1, 3), G = [[[0], [2]], [[-1 / Math.sqrt(3), 1 / Math.sqrt(3)], [1, 1]], [[-Math.sqrt(0.6), 0, Math.sqrt(0.6)], [5 / 9, 8 / 9, 5 / 9]]][k - 1];
+      const est = G[0].reduce((s, x, i) => s + G[1][i] * x ** (2 * k), 0), ex = 2 / (2 * k + 1), err = ex - est;
+      return {
+        q: [`The $${k}$-point Gauss rule is applied to $\\int_{-1}^1x^{${2 * k}}\\,dx$. What is the error, exact value minus the rule? Give four decimals.`, `$${k}$ 点ガウス則を $\\int_{-1}^1x^{${2 * k}}\\,dx$ に使います。誤差（厳密値から公式の値を引いたもの）を小数第4位まで求めてください。`],
+        a: { type: 'num', v: err, tol: 6e-5 },
+        hint: [`$x^{${2 * k}}$ is the first degree the rule misses.`, `$x^{${2 * k}}$ はこの公式が正確に積分できない最初の次数です。`],
+        sol: [[`The exact value is $\\frac{2}{${2 * k + 1}}=${n(ex, 4)}$.`, `厳密値は $\\frac{2}{${2 * k + 1}}=${n(ex, 4)}$ です。`], [`The rule gives $${n(est, 4)}$ (${k === 1 ? 'the single node $0$ sees nothing' : k === 2 ? '$2\\cdot(1/3)^2=2/9$' : '$2\\cdot\\tfrac59\\cdot0.6^3=0.24$'}), so the error is $${n(err, 4)}>0$.`, `公式の値は $${n(est, 4)}$（${k === 1 ? '節点 $0$ だけでは何も拾えません' : k === 2 ? '$2\\cdot(1/3)^2=2/9$' : '$2\\cdot\\tfrac59\\cdot0.6^3=0.24$'}）なので、誤差は $${n(err, 4)}>0$ です。`], ['The error is positive because $x^{2n}$ and the node polynomial squared differ by a lower-degree polynomial the rule integrates exactly.', '誤差が正なのは、$x^{2n}$ と節点多項式の2乗の差が、公式が正確に積分できる低次の多項式だからです。']],
+        set: k === 3 ? { n: 3, fn: 1 } : { n: k },
+      };
+    },
+  ];
 })();

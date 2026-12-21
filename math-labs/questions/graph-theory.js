@@ -434,4 +434,160 @@
       };
     },
   ];
+
+
+  /* ---------- helpers for experiments 4 to 6 ---------- */
+  const rndConn = (r, nv, extra) => { // a random connected simple graph: a random tree plus extra edges
+    const E = [], has = new Set(), add = (a, b) => { const k = Math.min(a, b) + '-' + Math.max(a, b); if (a === b || has.has(k)) return false; has.add(k); E.push([a, b]); return true; };
+    for (let v = 1; v < nv; v++) add(v, r.int(0, v - 1));
+    let tries = 0; while (extra > 0 && tries++ < 200) if (add(r.int(0, nv - 1), r.int(0, nv - 1))) extra--;
+    return E;
+  };
+  const degs = (nv, E) => { const d = new Array(nv).fill(0); E.forEach(([a, b]) => { d[a]++; d[b]++; }); return d; };
+  const fact = (k) => (k <= 1 ? 1 : k * fact(k - 1));
+  const kuhn = (adj, nr) => { const mR = new Array(nr).fill(-1); let size = 0; adj.forEach((_, u) => { const seen = new Array(nr).fill(false); const dfs = (x) => { for (const y of adj[x]) { if (seen[y]) continue; seen[y] = true; if (mR[y] < 0 || dfs(mR[y])) { mR[y] = x; return true; } } return false; }; if (dfs(u)) size++; }); return size; };
+  const adjTeX = (adj) => adj.map((js, i) => `W_${i + 1}\\!:\\{${js.map((j) => 'J_' + (j + 1)).join(',')}\\}`).join(',\\ ');
+
+  // 4. Euler trails and Hamiltonian cycles
+  Q['gt-euler-hamilton'] = [
+    (r) => {
+      const nv = r.int(5, 7), E = rndConn(r, nv, r.int(1, 5)), d = degs(nv, E), odd = d.filter((x) => x % 2).length;
+      const v = odd === 0 ? 0 : odd === 2 ? 1 : 2;
+      return {
+        q: [`A connected graph has vertex degrees $${d.join(',')}$. Does it have an Euler circuit, only an Euler trail, or neither?`, `連結グラフの頂点の次数が $${d.join(',')}$ です。オイラー回路をもちますか、オイラー路だけをもちますか、どちらももちませんか。`],
+        a: { type: 'choice', opts: [['An Euler circuit', 'オイラー回路'], ['An Euler trail but no circuit', 'オイラー路のみ（回路はない）'], ['Neither', 'どちらもない']], v, fixed: true },
+        hint: ['Count the vertices of odd degree.', '奇数次の頂点を数えます。'],
+        sol: [[`The odd degrees are $${d.filter((x) => x % 2).join(',') || '\\text{none}'}$, so there ${odd === 1 ? 'is' : 'are'} $${odd}$ odd vertices.`, `奇数の次数は $${d.filter((x) => x % 2).join(',') || '\\text{なし}'}$ なので、奇頂点は $${odd}$ 個です。`], [v === 0 ? 'All degrees are even and the graph is connected, so an Euler circuit exists.' : v === 1 ? 'Exactly two odd vertices: an Euler trail runs from one to the other, but no closed circuit exists.' : 'More than two odd vertices: every vertex except the two ends of a trail would need even degree, so no trail exists.', v === 0 ? 'すべての次数が偶数で連結なので、オイラー回路が存在します。' : v === 1 ? '奇頂点がちょうど2個なので、一方から他方へのオイラー路はありますが、閉じた回路はありません。' : '奇頂点が3個以上です。道の両端以外はすべて偶数次でなければならないので、道は存在しません。']],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const nv = r.int(6, 9), E = rndConn(r, nv, r.int(3, 8)), d = degs(nv, E), odd = d.filter((x) => x % 2).length;
+        return {
+          q: [`A connected graph has degrees $${d.join(',')}$. What is the least number of new edges (parallel edges allowed) that gives it an Euler circuit?`, `連結グラフの次数が $${d.join(',')}$ です。オイラー回路をもつようにするには、最少で何本の辺を加えればよいですか（多重辺も可）。`],
+          a: { type: 'int', v: odd / 2 },
+          hint: ['Each new edge changes the parity of exactly two degrees.', '新しい辺1本はちょうど2つの次数の偶奇を変えます。'],
+          sol: [[`There are $${odd}$ vertices of odd degree.`, `奇数次の頂点は $${odd}$ 個です。`], [`An edge fixes at most two of them, so at least $${odd}/2=${odd / 2}$ edges are needed, and pairing up the odd vertices achieves it.`, `1本の辺で直せるのは高々2個なので、少なくとも $${odd}/2=${odd / 2}$ 本が必要で、奇頂点を2個ずつ結べば実現できます。`]],
+        };
+      }
+      const nv = r.int(6, 10), E = rndConn(r, nv, r.int(2, 9)), d = degs(nv, E);
+      return {
+        q: [`A graph has degrees $${d.join(',')}$. How many edges must an Euler trail through it use?`, `グラフの次数が $${d.join(',')}$ です。それを通るオイラー路は何本の辺を使いますか。`],
+        a: { type: 'int', v: E.length },
+        hint: ['An Euler trail uses every edge once; count the edges by the handshake lemma.', 'オイラー路はすべての辺を1回ずつ使います。握手補題で辺を数えます。'],
+        sol: [[`The degrees add up to $${d.reduce((a, b) => a + b, 0)}$, and each edge contributes $2$, so $|E|=${d.reduce((a, b) => a + b, 0)}/2=${E.length}$.`, `次数の和は $${d.reduce((a, b) => a + b, 0)}$ で、各辺が $2$ ずつ寄与するので $|E|=${d.reduce((a, b) => a + b, 0)}/2=${E.length}$ です。`], [`An Euler trail, if there is one, uses each of these $${E.length}$ edges exactly once.`, `オイラー路があれば、この $${E.length}$ 本の辺をちょうど1回ずつ使います。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(4, 8), v = fact(k - 1) / 2;
+        return {
+          q: [`How many different Hamiltonian cycles does the complete graph $K_{${k}}$ have? (A cycle and its reverse count once.)`, `完全グラフ $K_{${k}}$ には異なるハミルトン閉路がいくつありますか（閉路とその逆向きは同じとみなします）。`],
+          a: { type: 'int', v },
+          hint: ['Fix the starting vertex, order the rest, and divide by the two directions.', '出発点を固定して残りを並べ、2つの向きで割ります。'],
+          sol: [[`Fix one vertex as the start; the other $${k - 1}$ can follow in $${k - 1}!=${fact(k - 1)}$ orders.`, `1つの頂点を出発点に固定すると、残りの $${k - 1}$ 個の並べ方は $${k - 1}!=${fact(k - 1)}$ 通りです。`], [`Each cycle is counted twice, once in each direction, so there are $${fact(k - 1)}/2=${v}$.`, `どの閉路も向きごとに2回数えられるので、$${fact(k - 1)}/2=${v}$ 個です。`], ['The count grows factorially, which is why searching for Hamiltonian cycles is expensive.', '個数は階乗的に増えるので、ハミルトン閉路の探索は高くつきます。']],
+        };
+      }
+      const a = r.int(1, 5), b = r.int(1, 5), eu = a % 2 === 0 && b % 2 === 0, ha = a === b && a >= 2;
+      const v = (eu ? 2 : 0) + (ha ? 1 : 0);
+      return {
+        q: [`Which does the complete bipartite graph $K_{${a},${b}}$ have?`, `完全2部グラフ $K_{${a},${b}}$ がもつのはどれですか。`],
+        a: { type: 'choice', opts: [['Neither an Euler circuit nor a Hamiltonian cycle', 'オイラー回路もハミルトン閉路もない'], ['A Hamiltonian cycle only', 'ハミルトン閉路のみ'], ['An Euler circuit only', 'オイラー回路のみ'], ['Both', '両方']], v, fixed: true },
+        hint: ['The degrees are $b$ on one side and $a$ on the other; a cycle in a bipartite graph alternates sides.', '次数は片側で $b$、もう片側で $a$ です。2部グラフの閉路は左右を交互に通ります。'],
+        sol: [[`Vertices on the first side have degree $${b}$ and on the second $${a}$, so an Euler circuit exists exactly when both are even: ${eu ? 'yes' : 'no'}.`, `第1の側の頂点の次数は $${b}$、第2の側は $${a}$ なので、オイラー回路が存在するのは両方が偶数のときに限ります。${eu ? 'あります' : 'ありません'}。`], [`A Hamiltonian cycle alternates sides, so it needs $a=b\\ge2$: ${ha ? 'yes' : 'no'} here.`, `ハミルトン閉路は左右を交互に通るので $a=b\\ge2$ が必要です。ここでは${ha ? 'あります' : 'ありません'}。`]],
+      };
+    },
+  ];
+
+  // 5. matchings and Hall's theorem
+  Q['gt-matching-hall'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(2, 9), b = r.int(2, 9);
+        return {
+          q: [`What is the size of a maximum matching in $K_{${a},${b}}$?`, `$K_{${a},${b}}$ の最大マッチングの大きさはいくつですか。`],
+          a: { type: 'int', v: Math.min(a, b) },
+          hint: ['Each matching edge uses one vertex on each side.', 'マッチングの辺は各側の頂点を1つずつ使います。'],
+          sol: [[`Each edge of a matching uses a different vertex of the smaller side, so at most $\\min(${a},${b})=${Math.min(a, b)}$ edges.`, `マッチングの辺はどれも小さい側の異なる頂点を使うので、高々 $\\min(${a},${b})=${Math.min(a, b)}$ 本です。`], ['Every vertex is joined to every vertex on the other side, so pairing them off in any order reaches that bound.', 'どの頂点も反対側のすべての頂点と結ばれているので、任意の順に組にすればその上限に達します。']],
+        };
+      }
+      const k = r.int(4, 15);
+      return {
+        q: [`What is the size of a maximum matching in the path with $${k}$ vertices?`, `頂点が $${k}$ 個の道の最大マッチングの大きさはいくつですか。`],
+        a: { type: 'int', v: Math.floor(k / 2) },
+        hint: ['Take every other edge, starting with the first.', '最初の辺から1本おきに取ります。'],
+        sol: [[`A matching covers two vertices per edge, so it has at most $\\lfloor ${k}/2\\rfloor=${Math.floor(k / 2)}$ edges.`, `マッチングは辺1本につき2頂点を覆うので、高々 $\\lfloor ${k}/2\\rfloor=${Math.floor(k / 2)}$ 本です。`], ['Edges $1,3,5,\\dots$ of the path achieve this.', '道の $1,3,5,\\dots$ 番目の辺でこれを達成できます。']],
+      };
+    },
+    (r) => {
+      const nl = r.int(4, 5), nr = nl;
+      const A = []; for (let i = 0; i < nl; i++) { const s = new Set(); const k = r.int(1, 2); while (s.size < k) s.add(r.int(0, nr - 1)); A.push([...s].sort((x, y) => x - y)); }
+      const v = kuhn(A, nr);
+      return {
+        q: [`Workers can do these jobs: $${adjTeX(A)}$. How many workers can be assigned different jobs at most?`, `作業者ができる仕事は $${adjTeX(A)}$ です。最大で何人の作業者に異なる仕事を割り当てられますか。`],
+        a: { type: 'int', v },
+        hint: ['Assign greedily, then look for augmenting paths that reassign one worker to free a job.', '貪欲に割り当て、1人の割り当てを変えて仕事を空ける増加道を探します。'],
+        sol: [[`Augmenting paths from each worker in turn give a matching of size $${v}$.`, `各作業者から順に増加道を探すと、大きさ $${v}$ のマッチングが得られます。`], [v === nl ? 'Every worker is matched, so this is the maximum.' : `No augmenting path remains, so by Berge's theorem $${v}$ is the maximum; ${nl - v} worker${nl - v > 1 ? 's' : ''} must go without a job.`, v === nl ? '全員がマッチングされたので、これが最大です。' : `増加道はもう残っていないので、ベルジュの定理により $${v}$ が最大で、$${nl - v}$ 人は仕事がありません。`]],
+      };
+    },
+    (r) => {
+      const nl = 5, nr = 5, A = [];
+      const k = r.int(2, 3), small = r.sample([0, 1, 2, 3, 4], k - 1);
+      for (let i = 0; i < nl; i++) { const s = new Set(); if (i < k) { s.add(r.pick(small)); if (r.chance(0.6)) s.add(r.pick(small)); } else { const m = r.int(1, 3); while (s.size < m) s.add(r.int(0, nr - 1)); } A.push([...s].sort((x, y) => x - y)); }
+      const perm = r.shuffle([0, 1, 2, 3, 4]); const B = perm.map((i) => A[i]);
+      let def = 0, bestS = 0; for (let m = 1; m < 32; m++) { const N = new Set(); let c = 0; for (let i = 0; i < nl; i++) if (m >> i & 1) { c++; B[i].forEach((j) => N.add(j)); } if (c - N.size > def) { def = c - N.size; bestS = m; } }
+      const v = kuhn(B, nr), S = []; for (let i = 0; i < nl; i++) if (bestS >> i & 1) S.push('W_' + (i + 1));
+      return {
+        q: [`Workers can do these jobs: $${adjTeX(B)}$. Find a maximum matching size, using Hall's condition to prove it cannot be larger.`, `作業者ができる仕事は $${adjTeX(B)}$ です。最大マッチングの大きさを求め、それより大きくできないことをホールの条件で示してください。`],
+        a: { type: 'int', v },
+        hint: ['Look for a set of workers whose jobs, taken together, are fewer than the workers.', '合わせてできる仕事の数が人数より少ない作業者の集合を探します。'],
+        sol: [[`The deficiency $\\max_S(|S|-|N(S)|)$ is $${def}$${def ? `, attained by $S=\\{${S.join(',')}\\}$` : ''}.`, `不足数 $\\max_S(|S|-|N(S)|)$ は $${def}$ です${def ? `。$S=\\{${S.join(',')}\\}$ で達成されます` : ''}。`], [`By the defect form of Hall's theorem the maximum matching has $${nl}-${def}=${nl - def}$ edges${def ? ', since at least that many workers in $S$ are left over' : ''}.`, `ホールの定理の不足数版により、最大マッチングは $${nl}-${def}=${nl - def}$ 本です${def ? '。$S$ の作業者のうち少なくともその人数は余るからです' : ''}。`], [`Augmenting paths indeed reach a matching of size $${v}$.`, `実際に増加道で大きさ $${v}$ のマッチングに到達します。`]],
+      };
+    },
+  ];
+
+  // 6. planar graphs and polyhedra
+  const POLY = [
+    ['tetrahedron', '正四面体', 4, 6, 4, 0], ['cube', '立方体', 8, 12, 6, 1], ['octahedron', '正八面体', 6, 12, 8, 2], ['dodecahedron', '正十二面体', 20, 30, 12, 3], ['icosahedron', '正二十面体', 12, 30, 20, 4],
+    ['truncated icosahedron (a football)', '切頂二十面体（サッカーボール）', 60, 90, 32, -1], ['cuboctahedron', '立方八面体', 12, 24, 14, -1], ['pentagonal prism', '五角柱', 10, 15, 7, -1], ['hexagonal antiprism', '六角反角柱', 12, 24, 14, -1], ['square pyramid', '四角錐', 5, 8, 5, -1],
+  ];
+  Q['gt-planar-polyhedra'] = [
+    (r) => {
+      const [en, ja, V, E, F, si] = r.pick(POLY), form = r.int(0, 1);
+      return {
+        q: form ? [`The ${en} has $${V}$ vertices and $${F}$ faces. How many edges does it have?`, `${ja}は頂点が $${V}$ 個、面が $${F}$ 個です。辺は何本ありますか。`] : [`The ${en} has $${V}$ vertices and $${E}$ edges. How many faces does it have?`, `${ja}は頂点が $${V}$ 個、辺が $${E}$ 本です。面はいくつありますか。`],
+        a: { type: 'int', v: form ? E : F },
+        hint: ['Euler\'s formula: $V-E+F=2$.', 'オイラーの公式 $V-E+F=2$ を使います。'],
+        sol: [[form ? `$E=V+F-2=${V}+${F}-2=${E}$.` : `$F=2-V+E=2-${V}+${E}=${F}$.`, form ? `$E=V+F-2=${V}+${F}-2=${E}$ です。` : `$F=2-V+E=2-${V}+${E}=${F}$ です。`], ['Euler\'s formula holds for every convex polyhedron, because its graph is planar and connected.', 'オイラーの公式はどの凸多面体でも成り立ちます。そのグラフが平面的で連結だからです。']],
+        set: si >= 0 ? { solid: si } : undefined,
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) { const V = r.int(5, 40); return { q: [`A convex polyhedron with $${V}$ vertices has only triangular faces. How many edges does it have?`, `頂点が $${V}$ 個の凸多面体の面はすべて三角形です。辺は何本ありますか。`], a: { type: 'int', v: 3 * V - 6 }, hint: ['Count edge-face incidences: $3F=2E$.', '辺と面の接触を数えます：$3F=2E$。'], sol: [['Each face has three edges and each edge lies on two faces, so $3F=2E$ and $F=2E/3$.', 'どの面も辺を3本もち、どの辺も2つの面にのるので $3F=2E$、$F=2E/3$ です。'], [`Euler: $${V}-E+2E/3=2$, so $E=3(${V}-2)=${3 * V - 6}$, the largest number of edges a planar graph on $${V}$ vertices can have.`, `オイラーの公式から $${V}-E+2E/3=2$ なので $E=3(${V}-2)=${3 * V - 6}$ です。これは $${V}$ 頂点の平面グラフがもてる最大の辺数です。`]] }; }
+      if (form === 1) { const F = 2 * r.int(4, 20); return { q: [`A convex polyhedron has $${F}$ faces, all triangles. How many vertices does it have?`, `凸多面体の面は $${F}$ 個で、すべて三角形です。頂点は何個ありますか。`], a: { type: 'int', v: (F + 4) / 2 }, hint: ['$3F=2E$, then Euler\'s formula.', '$3F=2E$ を使ってからオイラーの公式を使います。'], sol: [[`$E=3F/2=${3 * F / 2}$.`, `$E=3F/2=${3 * F / 2}$ です。`], [`$V=2+E-F=2+${3 * F / 2}-${F}=${(F + 4) / 2}$.`, `$V=2+E-F=2+${3 * F / 2}-${F}=${(F + 4) / 2}$ です。`]], set: F === 4 ? { solid: 0 } : F === 8 ? { solid: 2 } : F === 20 ? { solid: 4 } : undefined }; }
+      let h; do { h = r.int(0, 30); } while (h === 1);
+      return { q: [`A polyhedron has three edges at every vertex and only pentagonal and hexagonal faces, $${h}$ of them hexagons. How many pentagons does it have?`, `どの頂点にも辺が3本集まり、面が五角形と六角形だけの多面体があり、六角形は $${h}$ 個です。五角形はいくつありますか。`], a: { type: 'int', v: 12 }, hint: ['Write $V$ and $E$ in terms of the numbers of pentagons $p$ and hexagons $h$.', '五角形の数 $p$ と六角形の数 $h$ で $V$ と $E$ を表します。'], sol: [['$2E=5p+6h$ (edges on faces) and $3V=2E$ (three edges per vertex), so $E=(5p+6h)/2$ and $V=(5p+6h)/3$.', '面上の辺を数えると $2E=5p+6h$、各頂点に3本なので $3V=2E$ です。よって $E=(5p+6h)/2$、$V=(5p+6h)/3$ です。'], ['Euler: $V-E+F=\\frac{5p+6h}{3}-\\frac{5p+6h}{2}+p+h$, which simplifies to $\\frac{p}{6}=2$, so $p=12$ whatever $h$ is.', 'オイラーの公式から $V-E+F=\\frac{5p+6h}{3}-\\frac{5p+6h}{2}+p+h$ で、これは $\\frac{p}{6}=2$ と整理されます。よって $h$ によらず $p=12$ です。'], [`The answer does not depend on $h$: the dodecahedron has $h=0$, the football $h=20$, and the carbon molecule $\\mathrm{C}_{60}$ has the same shape.`, `答えは $h$ によりません。正十二面体は $h=0$、サッカーボールは $h=20$ で、炭素分子 $\\mathrm{C}_{60}$ も同じ形です。`]] };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const k = r.int(3, 12), chi = k % 2 ? 4 : 3;
+        return {
+          q: [`The wheel $W_{${k}}$ is a cycle of $${k}$ vertices plus a hub joined to all of them. What is its chromatic number?`, `車輪グラフ $W_{${k}}$ は $${k}$ 頂点の閉路と、そのすべてに結ばれた中心からなります。彩色数はいくつですか。`],
+          a: { type: 'int', v: chi },
+          hint: ['The hub needs a color of its own; how many does the rim need?', '中心には専用の色が必要です。外周には何色必要ですか。'],
+          sol: [[`The rim is a cycle of length $${k}$, which needs ${k % 2 ? '$3$ colors because it is odd' : '$2$ colors because it is even'}.`, `外周は長さ $${k}$ の閉路で、${k % 2 ? '奇数長なので $3$ 色' : '偶数長なので $2$ 色'}が必要です。`], [`The hub is adjacent to every rim vertex, so it needs one more: $\\chi=${chi}$.${k % 2 ? ' This planar graph needs all four colors of the four color theorem.' : ''}`, `中心は外周のすべての頂点と隣接するので、もう1色必要で $\\chi=${chi}$ です。${k % 2 ? 'この平面グラフは四色定理の4色をすべて必要とします。' : ''}`]],
+          set: k === 3 ? { solid: 0 } : undefined,
+        };
+      }
+      const V = r.int(5, 30);
+      return {
+        q: [`What is the largest number of edges in a planar graph on $${V}$ vertices with no triangles?`, `三角形を含まない $${V}$ 頂点の平面グラフの辺の最大数はいくつですか。`],
+        a: { type: 'int', v: 2 * V - 4 },
+        hint: ['Without triangles every face has at least four edges.', '三角形がなければ、どの面も4本以上の辺をもちます。'],
+        sol: [['Every face has at least four edges and every edge borders at most two faces, so $4F\\le2E$.', 'どの面も4本以上の辺をもち、どの辺も高々2つの面に接するので $4F\\le2E$ です。'], [`With $F=2-V+E$: $4(2-${V}+E)\\le2E$, so $E\\le2\\cdot${V}-4=${2 * V - 4}$.`, `$F=2-V+E$ を代入すると $4(2-${V}+E)\\le2E$ なので $E\\le2\\cdot${V}-4=${2 * V - 4}$ です。`], ['Grids and the cube reach this bound; it is why $K_{3,3}$, with $9>2\\cdot6-4$ edges, is not planar.', '格子や立方体がこの上限に達します。$K_{3,3}$ が辺 $9>2\\cdot6-4$ 本で平面的でないのはこのためです。']],
+        set: V === 8 ? { solid: 1 } : undefined,
+      };
+    },
+  ];
 })();

@@ -355,4 +355,162 @@
       };
     },
   ];
+
+  /* ---------- helpers for experiments 4 to 6 ---------- */
+  const egcd = (a, b) => { let r0 = a, r1 = b, s0 = 1, s1 = 0, t0 = 0, t1 = 1; const rows = []; while (r1 !== 0) { const q = Math.floor(r0 / r1); rows.push([r0, q, r1, r0 - q * r1]); [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; [t0, t1] = [t1, t0 - q * t1]; } return { g: r0, x: s0, y: t0, rows }; };
+  const unitsOf = (m) => { const u = []; for (let k = 1; k < m; k++) if (gcd(k, m) === 1) u.push(k); return u; };
+  const phiOf = (m) => unitsOf(m).length;
+  const ordOf = (a, m) => { if (gcd(a, m) !== 1) return 0; let x = mod(a, m), k = 1; while (x !== 1) { x = (x * a) % m; k++; } return k; };
+  const rowsTeX = (E) => E.rows.map(([a, q, b, r]) => `${a}=${q}\\cdot${b}+${r}`).join(',\\ ');
+  const sgnTerm = (c, x) => (c < 0 ? `-${-c}\\cdot${x}` : `+${c}\\cdot${x}`);
+
+  // 4. Euclid, Bezout and the Chinese remainder theorem
+  Q['nt-euclid-crt'] = [
+    (r) => {
+      const g = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 12]);
+      let x, y; do { x = r.int(2, 15); y = r.int(2, 15); } while (x === y || gcd(x, y) !== 1);
+      const a = g * Math.max(x, y), b = g * Math.min(x, y), E = egcd(a, b);
+      return {
+        q: [`Use Euclid's algorithm to find $\\gcd(${a},${b})$.`, `ユークリッドの互除法で $\\gcd(${a},${b})$ を求めてください。`],
+        a: { type: 'int', v: g },
+        hint: ['Divide, keep the remainder, and repeat with the divisor and the remainder.', '割って余りを残し、除数と余りで繰り返します。'],
+        sol: [[`The divisions are $${rowsTeX(E)}$.`, `割り算は $${rowsTeX(E)}$ です。`], [`The last nonzero remainder is $${g}$, so $\\gcd(${a},${b})=${g}$: the two numbers are $${g}$ times the coprime numbers $${a / g}$ and $${b / g}$.`, `最後の0でない余りは $${g}$ なので $\\gcd(${a},${b})=${g}$ です。2数は互いに素な $${a / g}$ と $${b / g}$ の $${g}$ 倍です。`]],
+      };
+    },
+    (r) => {
+      let m, n; do { m = r.int(3, 12); n = r.int(3, 12); } while (m === n || gcd(m, n) !== 1);
+      const rr = r.int(0, m - 1), s = r.int(0, n - 1), E = egcd(m, n), x = mod(rr * E.y * n + s * E.x * m, m * n);
+      return {
+        q: [`Find the smallest $x\\ge0$ with $x\\equiv${rr}\\pmod{${m}}$ and $x\\equiv${s}\\pmod{${n}}$.`, `$x\\equiv${rr}\\pmod{${m}}$ かつ $x\\equiv${s}\\pmod{${n}}$ を満たす最小の $x\\ge0$ を求めてください。`],
+        a: { type: 'int', v: x },
+        hint: ['Write $um+vn=1$; then $vn$ is $1$ modulo $m$ and $0$ modulo $n$.', '$um+vn=1$ と書くと、$vn$ は $m$ を法として $1$、$n$ を法として $0$ です。'],
+        sol: [[`Bézout: $${E.x}\\cdot${m}${sgnTerm(E.y, n)}=1$, so $u=${E.x}$, $v=${E.y}$.`, `ベズーの等式は $${E.x}\\cdot${m}${sgnTerm(E.y, n)}=1$ なので $u=${E.x}$、$v=${E.y}$ です。`],
+          [`$x\\equiv ${rr}\\cdot(${E.y * n})+${s}\\cdot(${E.x * m})=${rr * E.y * n + s * E.x * m}\\equiv ${x}\\pmod{${m * n}}$.`, `$x\\equiv ${rr}\\cdot(${E.y * n})+${s}\\cdot(${E.x * m})=${rr * E.y * n + s * E.x * m}\\equiv ${x}\\pmod{${m * n}}$ です。`],
+          [`Check: $${x}\\bmod ${m}=${mod(x, m)}$ and $${x}\\bmod ${n}=${mod(x, n)}$. By the Chinese remainder theorem this is the only solution in $0,\\dots,${m * n - 1}$.`, `確認すると $${x}\\bmod ${m}=${mod(x, m)}$、$${x}\\bmod ${n}=${mod(x, n)}$ です。中国剰余定理により、$0,\\dots,${m * n - 1}$ の中の解はこれだけです。`]],
+        set: { m, n, r: rr, s },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const m = r.pick([7, 11, 13, 17, 19, 23, 26, 31, 35, 37]);
+        let a; do { a = r.int(2, m - 1); } while (gcd(a, m) !== 1);
+        const E = egcd(a, m), inv = mod(E.x, m);
+        return {
+          q: [`Find the inverse of $${a}$ modulo $${m}$, as a number in $1,\\dots,${m - 1}$.`, `$${m}$ を法とする $${a}$ の逆元を、$1,\\dots,${m - 1}$ の数で求めてください。`],
+          a: { type: 'int', v: inv },
+          hint: ['Run Euclid on the two numbers and solve back for $1$.', '2数に互除法を使い、逆にたどって $1$ を表します。'],
+          sol: [[`Euclid on $${a}$ and $${m}$ gives $1=${E.x}\\cdot${a}${sgnTerm(E.y, m)}$.`, `$${a}$ と $${m}$ の互除法から $1=${E.x}\\cdot${a}${sgnTerm(E.y, m)}$ です。`], [`Reducing modulo $${m}$: $${E.x}\\cdot${a}\\equiv1$, so the inverse is $${E.x}\\equiv${inv}$. Check: $${a}\\cdot${inv}=${a * inv}=${Math.floor(a * inv / m)}\\cdot${m}+1$.`, `$${m}$ を法とすると $${E.x}\\cdot${a}\\equiv1$ なので、逆元は $${E.x}\\equiv${inv}$ です。確認すると $${a}\\cdot${inv}=${a * inv}=${Math.floor(a * inv / m)}\\cdot${m}+1$ です。`]],
+        };
+      }
+      let m, n; do { m = r.int(4, 18); n = r.int(4, 18); } while (m === n || gcd(m, n) === 1);
+      const g = gcd(m, n), l = m / g * n, rr = r.int(0, m - 1), s = r.chance(0.6) ? mod(rr + g * r.int(0, 3), n) : r.int(0, n - 1), ok = mod(rr - s, g) === 0, cnt = ok ? m * n / l : 0;
+      return {
+        q: [`How many $x$ in $0,1,\\dots,${m * n - 1}$ satisfy $x\\equiv${rr}\\pmod{${m}}$ and $x\\equiv${s}\\pmod{${n}}$?`, `$0,1,\\dots,${m * n - 1}$ のうち、$x\\equiv${rr}\\pmod{${m}}$ かつ $x\\equiv${s}\\pmod{${n}}$ を満たす $x$ はいくつありますか。`],
+        a: { type: 'int', v: cnt },
+        hint: ['The moduli are not coprime: compare the residues modulo their gcd.', '法は互いに素ではありません。最大公約数を法として剰余を比べます。'],
+        sol: [[`$\\gcd(${m},${n})=${g}$ and $\\operatorname{lcm}(${m},${n})=${l}$.`, `$\\gcd(${m},${n})=${g}$、$\\operatorname{lcm}(${m},${n})=${l}$ です。`],
+          ok ? [`$${rr}\\equiv${s}\\pmod{${g}}$, so there is exactly one solution modulo $${l}$, and the range of length $${m * n}$ holds $${m * n}/${l}=${cnt}$ of them.`, `$${rr}\\equiv${s}\\pmod{${g}}$ なので解は $${l}$ を法としてちょうど1つで、長さ $${m * n}$ の範囲には $${m * n}/${l}=${cnt}$ 個あります。`]
+            : [`$${rr}\\bmod ${g}=${mod(rr, g)}$ but $${s}\\bmod ${g}=${mod(s, g)}$: any solution would be congruent to both modulo $${g}$, so there is none.`, `$${rr}\\bmod ${g}=${mod(rr, g)}$ ですが $${s}\\bmod ${g}=${mod(s, g)}$ です。解があれば $${g}$ を法として両方に合同になるので、解はありません。`]],
+        set: m <= 20 && n <= 20 && rr <= 19 && s <= 19 ? { m, n, r: rr, s } : undefined,
+      };
+    },
+  ];
+
+  // 5. Fermat-Euler
+  Q['nt-fermat-euler'] = [
+    (r) => {
+      const m = r.pick([9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 25, 27, 28, 30, 36, 11, 13, 17]);
+      const U = unitsOf(m);
+      return {
+        q: [`Compute Euler's totient $\\varphi(${m})$.`, `オイラーのトーシェント関数 $\\varphi(${m})$ を求めてください。`],
+        a: { type: 'int', v: U.length },
+        hint: ['Count the numbers from $1$ to $n$ that share no factor with $n$, or use $\\varphi(n)=n\\prod(1-1/p)$.', '$1$ から $n$ のうち $n$ と共通因数をもたない数を数えるか、$\\varphi(n)=n\\prod(1-1/p)$ を使います。'],
+        sol: [[`The units modulo $${m}$ are $${U.join(',')}$.`, `$${m}$ を法とする単数は $${U.join(',')}$ です。`], [`There are $${U.length}$ of them, so $\\varphi(${m})=${U.length}$: the multiplicative group modulo $${m}$ has $${U.length}$ elements.`, `$${U.length}$ 個なので $\\varphi(${m})=${U.length}$ です。$${m}$ を法とする乗法群の元の個数です。`]],
+        set: { n: m, a: 1 },
+      };
+    },
+    (r) => {
+      const m = r.pick([7, 9, 10, 11, 13, 14, 15, 16, 17, 20]);
+      let a; do { a = r.int(2, Math.min(m - 1, 12)); } while (gcd(a, m) !== 1);
+      const f = phiOf(m), k = r.int(40, 400), k0 = k % f, v = powmod(a, k, m), big = a ** k0 > 1e9, pk = big ? `${a}^{${k0}}` : `${a ** k0}`;
+      return {
+        q: [`Find $${a}^{${k}}\\bmod ${m}$.`, `$${a}^{${k}}\\bmod ${m}$ を求めてください。`],
+        a: { type: 'int', v },
+        hint: ['Reduce the exponent modulo $\\varphi(n)$ first.', 'まず指数を $\\varphi(n)$ を法として小さくします。'],
+        sol: [[`$\\gcd(${a},${m})=1$ and $\\varphi(${m})=${f}$, so $${a}^{${f}}\\equiv1$ by the Fermat–Euler theorem.`, `$\\gcd(${a},${m})=1$、$\\varphi(${m})=${f}$ なので、フェルマー・オイラーの定理により $${a}^{${f}}\\equiv1$ です。`], [`$${k}=${Math.floor(k / f)}\\cdot${f}+${k0}$, so $${a}^{${k}}\\equiv${a}^{${k0}}$.`, `$${k}=${Math.floor(k / f)}\\cdot${f}+${k0}$ なので $${a}^{${k}}\\equiv${a}^{${k0}}$ です。`], [`$${a}^{${k0}}${big ? '' : '=' + pk}\\equiv${v}\\pmod{${m}}$: a huge power reduces to a small one.`, `$${a}^{${k0}}${big ? '' : '=' + pk}\\equiv${v}\\pmod{${m}}$ です。巨大なべきが小さなべきに帰着します。`]],
+        set: { n: m, a },
+      };
+    },
+    (r) => {
+      const m = r.pick([9, 13, 14, 15, 16, 17, 19, 20, 21, 24, 26, 28, 35]);
+      const U = unitsOf(m).filter((u) => u > 1); const a = r.pick(U), o = ordOf(a, m), f = phiOf(m);
+      const pw = []; for (let k = 1; k <= o; k++) pw.push(powmod(a, k, m));
+      if (r.int(0, 1) === 0) {
+        return {
+          q: [`Find the order of $${a}$ modulo $${m}$, the least $k\\ge1$ with $${a}^k\\equiv1$.`, `$${m}$ を法とする $${a}$ の位数、つまり $${a}^k\\equiv1$ となる最小の $k\\ge1$ を求めてください。`],
+          a: { type: 'int', v: o },
+          hint: [`The order divides $\\varphi(${m})=${f}$, so only its divisors need checking.`, `位数は $\\varphi(${m})=${f}$ を割り切るので、その約数だけを調べれば十分です。`],
+          sol: [[`The powers of $${a}$ are $${pw.join(',')}$.`, `$${a}$ のべきは $${pw.join(',')}$ です。`], [`The first $1$ appears at $k=${o}$, so $\\operatorname{ord}(${a})=${o}$, which divides $\\varphi(${m})=${f}$ as Lagrange's theorem requires.`, `最初に $1$ が現れるのは $k=${o}$ なので $\\operatorname{ord}(${a})=${o}$ で、ラグランジュの定理のとおり $\\varphi(${m})=${f}$ を割り切ります。`]],
+          set: { n: m, a },
+        };
+      }
+      return {
+        q: [`Into how many cycles does $x\\mapsto ${a}x\\bmod ${m}$ split the units modulo $${m}$?`, `$x\\mapsto ${a}x\\bmod ${m}$ は $${m}$ を法とする単数をいくつの巡回に分けますか。`],
+        a: { type: 'int', v: f / o },
+        hint: ['Every cycle has the same length, the order of $a$.', 'どの巡回も同じ長さ、つまり $a$ の位数をもちます。'],
+        sol: [[`$\\varphi(${m})=${f}$, and the powers $${pw.join(',')}$ show $\\operatorname{ord}(${a})=${o}$.`, `$\\varphi(${m})=${f}$ で、べき $${pw.join(',')}$ から $\\operatorname{ord}(${a})=${o}$ です。`], [`The cycle through $u$ is the coset $u\\langle${a}\\rangle$ with $${o}$ elements, so there are $${f}/${o}=${f / o}$ cycles.`, `$u$ を通る巡回は剰余類 $u\\langle${a}\\rangle$ で、元は $${o}$ 個なので、巡回は $${f}/${o}=${f / o}$ 個です。`]],
+        set: { n: m, a },
+      };
+    },
+  ];
+
+  // 6. primitive roots and discrete logarithms
+  Q['nt-primitive-roots'] = [
+    (r) => {
+      const p = r.pick([7, 11, 13, 17, 19, 23]), g = r.int(2, p - 2), o = ordOf(g, p), yes = o === p - 1;
+      const pw = []; for (let k = 1; k <= o; k++) pw.push(powmod(g, k, p));
+      return {
+        q: [`Is $${g}$ a primitive root modulo $${p}$?`, `$${g}$ は $${p}$ を法とする原始根ですか。`],
+        a: { type: 'choice', opts: [['Yes', 'はい'], ['No', 'いいえ']], v: yes ? 0 : 1, fixed: true },
+        hint: [`A primitive root has order $p-1=${p - 1}$.`, `原始根の位数は $p-1=${p - 1}$ です。`],
+        sol: [[`The powers of $${g}$ are $${pw.join(',')}$, so $\\operatorname{ord}(${g})=${o}$.`, `$${g}$ のべきは $${pw.join(',')}$ なので $\\operatorname{ord}(${g})=${o}$ です。`], [yes ? `This is $p-1=${p - 1}$: the powers reach every unit, so $${g}$ is a primitive root.` : `This is less than $p-1=${p - 1}$: the powers miss some units, so $${g}$ is not a primitive root.`, yes ? `これは $p-1=${p - 1}$ に等しく、べきがすべての単数に届くので、$${g}$ は原始根です。` : `これは $p-1=${p - 1}$ より小さく、べきが届かない単数があるので、$${g}$ は原始根ではありません。`]],
+        set: { n: p, g },
+      };
+    },
+    (r) => {
+      const [p, g] = r.pick([[7, 3], [11, 2], [13, 2], [17, 3], [19, 2], [23, 5], [13, 6], [11, 7]]);
+      const k = r.int(2, p - 2), x = powmod(g, k, p);
+      const pw = []; for (let j = 0; j <= k; j++) pw.push(powmod(g, j, p));
+      return {
+        q: [`$${g}$ is a primitive root modulo $${p}$. Find the discrete logarithm $k\\in\\{0,\\dots,${p - 2}\\}$ with $${g}^k\\equiv${x}\\pmod{${p}}$.`, `$${g}$ は $${p}$ を法とする原始根です。$${g}^k\\equiv${x}\\pmod{${p}}$ となる離散対数 $k\\in\\{0,\\dots,${p - 2}\\}$ を求めてください。`],
+        a: { type: 'int', v: k },
+        hint: ['List the powers, multiplying by $g$ each time and reducing.', '毎回 $g$ を掛けて余りをとり、べきを並べます。'],
+        sol: [[`The powers $${g}^0,${g}^1,\\dots$ modulo $${p}$ are $${pw.join(',')}$.`, `$${p}$ を法とするべき $${g}^0,${g}^1,\\dots$ は $${pw.join(',')}$ です。`], [`$${x}$ first appears at exponent $${k}$, so $\\log_{${g}}${x}=${k}$; it is unique modulo $${p - 1}$ because $${g}$ has order $${p - 1}$.`, `$${x}$ が最初に現れるのは指数 $${k}$ なので $\\log_{${g}}${x}=${k}$ です。$${g}$ の位数は $${p - 1}$ なので、これは $${p - 1}$ を法として一意です。`]],
+        set: { n: p, g },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const m = r.pick([9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 25, 27, 29, 31, 37, 41, 43, 49, 50]);
+        const f = phiOf(m), U = unitsOf(m), cnt = U.filter((u) => ordOf(u, m) === f).length, has = cnt > 0;
+        return {
+          q: [`How many primitive roots are there modulo $${m}$?`, `$${m}$ を法とする原始根はいくつありますか。`],
+          a: { type: 'int', v: cnt },
+          hint: ['Primitive roots exist only for $1,2,4,p^k,2p^k$; when they exist there are $\\varphi(\\varphi(n))$.', '原始根が存在するのは $1,2,4,p^k,2p^k$ のときだけで、そのとき $\\varphi(\\varphi(n))$ 個あります。'],
+          sol: has ? [[`$${m}$ has the form $1,2,4,p^k$ or $2p^k$, so primitive roots exist, and $\\varphi(${m})=${f}$.`, `$${m}$ は $1,2,4,p^k,2p^k$ のいずれかの形なので原始根が存在し、$\\varphi(${m})=${f}$ です。`], [`If $g$ is one, $g^j$ is another exactly when $\\gcd(j,${f})=1$, so there are $\\varphi(${f})=${cnt}$.`, `$g$ が原始根なら、$g^j$ が原始根になるのは $\\gcd(j,${f})=1$ のときに限るので、$\\varphi(${f})=${cnt}$ 個です。`]]
+            : [[`$${m}$ is not of the form $1,2,4,p^k,2p^k$.`, `$${m}$ は $1,2,4,p^k,2p^k$ のどの形でもありません。`], [`So no unit has order $\\varphi(${m})=${f}$: the largest order is $${Math.max(...U.map((u) => ordOf(u, m)))}$, and the count is $0$.`, `したがって位数 $\\varphi(${m})=${f}$ の単数はなく、最大の位数は $${Math.max(...U.map((u) => ordOf(u, m)))}$ で、個数は $0$ です。`]],
+          set: { n: m, g: 2 },
+        };
+      }
+      const [p, g] = r.pick([[13, 2], [17, 3], [19, 2], [23, 5], [29, 2], [31, 3], [37, 2], [41, 6]]);
+      const j = r.int(2, p - 2), o = (p - 1) / gcd(j, p - 1), h = powmod(g, j, p);
+      return {
+        q: [`$${g}$ is a primitive root modulo $${p}$. What is the order of $${g}^{${j}}\\equiv${h}$?`, `$${g}$ は $${p}$ を法とする原始根です。$${g}^{${j}}\\equiv${h}$ の位数はいくつですか。`],
+        a: { type: 'int', v: o },
+        hint: ['$(g^j)^k\\equiv1$ exactly when $p-1$ divides $jk$.', '$(g^j)^k\\equiv1$ となるのは $p-1$ が $jk$ を割り切るときに限ります。'],
+        sol: [[`$(${g}^{${j}})^k\\equiv1$ exactly when $${p - 1}\\mid ${j}k$, that is when $${(p - 1) / gcd(j, p - 1)}\\mid k$, since $\\gcd(${j},${p - 1})=${gcd(j, p - 1)}$.`, `$(${g}^{${j}})^k\\equiv1$ となるのは $${p - 1}\\mid ${j}k$ のとき、つまり $\\gcd(${j},${p - 1})=${gcd(j, p - 1)}$ なので $${(p - 1) / gcd(j, p - 1)}\\mid k$ のときです。`], [`So the order is $${p - 1}/${gcd(j, p - 1)}=${o}$${o === p - 1 ? ', and $' + h + '$ is itself a primitive root' : ''}.`, `したがって位数は $${p - 1}/${gcd(j, p - 1)}=${o}$ です${o === p - 1 ? '。$' + h + '$ 自身も原始根です' : ''}。`]],
+        set: { n: p, g: h },
+      };
+    },
+  ];
 })();

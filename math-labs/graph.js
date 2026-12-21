@@ -104,6 +104,18 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'numerical-analysis': ['numerical-linear-algebra', 'numerical-pdes', 'ordinary-differential-equations', 'approximation-theory'],
+    'graph-theory': ['spectral-graph-theory', 'linear-programming', 'combinatorics', 'ramsey-theory', 'computational-complexity', 'algorithms', 'surfaces'],
+    'soft-matter': ['phase-transitions', 'viscous-flow'],
+    'statistical-learning': ['approximation-theory', 'information-theory'],
+    'quark-model': ['root-systems', 'group-theory'],
+    'neutrino-oscillations': ['linear-algebra', 'stellar-astrophysics'],
+    'feynman-diagrams': ['particle-physics', 'scattering-theory', 'relativistic-electrodynamics'],
+    'black-holes': ['astrodynamics', 'gravitational-waves'],
+    'astrophysical-fluids': ['stellar-astrophysics', 'plasma-physics'],
+    'monte-carlo-methods': ['statistical-mechanics', 'numerical-analysis', 'critical-phenomena'],
+    'molecular-dynamics': ['kinetic-theory', 'statistical-mechanics'],
+    'landmark-experiments': ['quantum-mechanics', 'scattering-theory'],
     'topological-matter': ['differential-geometry', 'quantum-mechanics'],
     'difference-engine': ['numerical-analysis', 'logic-computability'],
     'relativistic-kinematics': ['particle-physics', 'scattering-theory'],
@@ -169,7 +181,7 @@
     'rocket-engines': ['astrodynamics', 'jet-engines'],
     'asymptotic-methods': ['special-functions'],
     'hydraulic-excavators': ['linkages', 'structural-mechanics'],
-    'number-theory': ['information-theory', 'graph-theory'],
+    'number-theory': ['information-theory', 'graph-theory', 'cryptography', 'ring-theory', 'group-theory', 'continued-fractions', 'algebraic-number-theory', 'quadratic-reciprocity', 'primes-in-progressions', 'p-adic-numbers'],
     'partial-differential-equations': ['classical-mechanics', 'thermodynamics', 'fourier-analysis', 'special-functions', 'harmonic-functions', 'green-functions', 'linear-waves', 'heat-transfer', 'numerical-pdes', 'vibration-resonance'],
     'linear-algebra': ['quantum-mechanics', 'calculus-of-variations'],
     'fourier-analysis': ['optics', 'information-theory', 'fourier-transform', 'wavelets', 'distributions', 'approximation-theory', 'uniform-convergence', 'hilbert-spaces'],
@@ -354,6 +366,16 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'soft-matter': ['statistical-mechanics', 'fluctuations-brownian-motion'],
+    'statistical-learning': ['linear-models', 'optimization'],
+    'quark-model': ['particle-physics', 'lie-groups', 'representation-theory'],
+    'neutrino-oscillations': ['quantum-mechanics', 'particle-physics'],
+    'feynman-diagrams': ['dirac-equation', 'second-quantization'],
+    'black-holes': ['general-relativity', 'riemannian-geometry'],
+    'astrophysical-fluids': ['fluid-dynamics', 'nonlinear-waves'],
+    'monte-carlo-methods': ['markov-chains', 'magnetism-ising'],
+    'molecular-dynamics': ['numerical-analysis', 'hamiltonian-mechanics'],
+    'landmark-experiments': ['measurement-uncertainty', 'atomic-physics', 'nuclear-physics'],
     'topological-matter': ['solid-state-physics', 'fibre-bundles'],
     'difference-engine': ['combinatorics', 'gears-mechanisms'],
     'relativistic-kinematics': ['special-relativity'],

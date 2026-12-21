@@ -215,8 +215,8 @@
     "title_ja": "数論：整数のパターン",
     "route": "/number-theory/",
     "route_ja": "/ja/number-theory/",
-    "description": "Congruences, primes, and public-key ideas.",
-    "description_ja": "合同式・素数・公開鍵の考え方。",
+    "description": "Modular clocks, the sieve and RSA, Euclid's algorithm and the Chinese remainder theorem, the Fermat–Euler theorem as a permutation of units, and primitive roots.",
+    "description_ja": "合同式の時計、篩と RSA、ユークリッドの互除法と中国剰余定理、単数の置換として見るフェルマー＝オイラーの定理、原始根。",
     "group": "foundations",
     "added": "2026-09-20T09:58:39"
   },
@@ -355,8 +355,8 @@
     "title_ja": "グラフ理論：経路・木・ネットワーク",
     "route": "/graph-theory/",
     "route_ja": "/ja/graph-theory/",
-    "description": "Shortest paths, spanning trees, and centrality.",
-    "description_ja": "最短経路・全域木・中心性。",
+    "description": "Shortest paths, spanning trees and centrality, Euler and Hamiltonian circuits, matchings with Hall's and Kőnig's theorems, and planar polyhedra with Euler's formula and coloring.",
+    "description_ja": "最短経路・全域木・中心性、オイラー路とハミルトン閉路、ホールとケーニヒの定理によるマッチング、オイラーの公式と彩色で見る平面的な多面体。",
     "group": "foundations",
     "added": "2026-09-20T09:58:39"
   },
@@ -1147,8 +1147,8 @@
     "title_ja": "数値解析：計算が誤解を招くとき",
     "route": "/numerical-analysis/",
     "route_ja": "/ja/numerical-analysis/",
-    "description": "Time stepping, cancellation, and interpolation error.",
-    "description_ja": "時間刻み・桁落ち・補間誤差を調べます。",
+    "description": "Stability and stiffness, cancellation, Runge's phenomenon, floating point and backward error, root finders and their orders, and Gaussian quadrature.",
+    "description_ja": "安定性と硬さ、桁落ち、ルンゲ現象、浮動小数点数と後退誤差、求根法とその次数、ガウス求積。",
     "group": "applications",
     "added": "2026-09-19T10:59:22"
   },
@@ -2824,5 +2824,114 @@
     "description_ja": "ギフト包装法とグラハムの走査による凸包、放物面に持ち上げたボロノイ図とドロネー三角形分割、最近傍への歩みと最大の空の円。",
     "group": "geometry",
     "added": "2026-12-21T17:15:12"
+  },
+  {
+    "title": "Soft condensed matter: polymers, colloids and liquid crystals",
+    "title_ja": "ソフトマター：高分子・コロイド・液晶",
+    "route": "/soft-matter/",
+    "route_ja": "/ja/soft-matter/",
+    "description": "A polymer chain under force with rubber elasticity, the DLVO interaction of charged colloids with the critical coagulation concentration, and a Monte Carlo nematic of a thousand rods against Maier–Saupe mean field.",
+    "description_ja": "力を受ける高分子鎖とゴム弾性、臨界凝集濃度を決める帯電コロイドの DLVO 相互作用、マイヤー＝ザウペ平均場と比べる 1000 本の棒のモンテカルロ・ネマチック。",
+    "group": "physics",
+    "part": "condensed",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Statistical learning: bias, variance, regularization and kernels",
+    "title_ja": "統計的学習：バイアス、分散、正則化、カーネル",
+    "route": "/statistical-learning/",
+    "route_ja": "/ja/statistical-learning/",
+    "description": "Bias, variance and double descent in polynomial fits, ridge and lasso as shrinkage under a budget with their coefficient paths, and support vector machines that separate data lifted by a kernel.",
+    "description_ja": "多項式の当てはめでのバイアス・分散・二重降下、予算のもとでの縮小としてのリッジとラッソとその係数経路、カーネルで持ち上げたデータを分けるサポートベクトルマシン。",
+    "group": "applications",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "The quark model: isospin, SU(3) and the eightfold way",
+    "title_ja": "クォーク模型：アイソスピン、SU(3)、八道説",
+    "route": "/quark-model/",
+    "route_ja": "/ja/quark-model/",
+    "description": "SU(3) multiplets from products of quark triplets, isospin and the Δ(1232) in pion–nucleon scattering, and CP violation in neutral kaons.",
+    "description_ja": "クォークの三重項の積から生まれる SU(3) 多重項、パイ中間子と核子の散乱でのアイソスピンと Δ(1232)、中性 K 中間子での CP の破れ。",
+    "group": "physics",
+    "part": "particles",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Neutrino oscillations: mixing and mass",
+    "title_ja": "ニュートリノ振動：混合と質量",
+    "route": "/neutrino-oscillations/",
+    "route_ja": "/ja/neutrino-oscillations/",
+    "description": "Two-flavor oscillation on the flavor sphere, three-flavor mixing for reactor and accelerator experiments with the CP phase, and the MSW resonance in the Sun.",
+    "description_ja": "フレーバー球の上の 2 フレーバー振動、CP 位相を含む原子炉と加速器の実験のための 3 フレーバー混合、太陽の中の MSW 共鳴。",
+    "group": "physics",
+    "part": "particles",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Feynman diagrams: QED cross sections at tree level",
+    "title_ja": "ファインマン図：ツリーレベルのQED断面積",
+    "route": "/feynman-diagrams/",
+    "route_ja": "/ja/feynman-diagrams/",
+    "description": "Electron–positron annihilation into muon pairs through photon and Z exchange, Rutherford and Mott scattering from one-photon exchange, and Compton scattering with the Klein–Nishina formula.",
+    "description_ja": "光子と Z の交換による電子・陽電子の対消滅とミューオン対生成、1 光子交換によるラザフォード散乱とモット散乱、クライン＝仁科の公式によるコンプトン散乱。",
+    "group": "physics",
+    "part": "particles",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Black holes: Schwarzschild orbits, horizons and Hawking radiation",
+    "title_ja": "ブラックホール：シュワルツシルト軌道・地平線・ホーキング放射",
+    "route": "/black-holes/",
+    "route_ja": "/ja/black-holes/",
+    "description": "Schwarzschild orbits with precession and the innermost stable orbit, the photon sphere and the ray-traced shadow of a black hole, and Hawking temperature and evaporation time across thirty-five orders of magnitude in mass.",
+    "description_ja": "歳差と最内安定円軌道をもつシュワルツシルト軌道、光子球と光線追跡で描くブラックホールの影、質量 35 桁にわたるホーキング温度と蒸発時間。",
+    "group": "physics",
+    "part": "cosmos",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Astrophysical fluids: Jeans instability, accretion disks and shocks",
+    "title_ja": "天体流体：ジーンズ不安定・降着円盤・衝撃波",
+    "route": "/astrophysical-fluids/",
+    "route_ja": "/ja/astrophysical-fluids/",
+    "description": "Jeans collapse of molecular clouds, the temperature profile and spectrum of thin accretion disks, and the self-similar Sedov–Taylor blast wave of a supernova.",
+    "description_ja": "分子雲のジーンズ収縮、薄い降着円盤の温度分布とスペクトル、超新星のセドフ＝テイラー自己相似爆風。",
+    "group": "physics",
+    "part": "cosmos",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Monte Carlo methods: Metropolis sampling and importance sampling",
+    "title_ja": "モンテカルロ法：メトロポリス法と重点サンプリング",
+    "route": "/monte-carlo-methods/",
+    "route_ja": "/ja/monte-carlo-methods/",
+    "description": "Estimating π with an error falling as one over root N, Metropolis and Wolff sampling of the Ising model with autocorrelation and critical slowing, and importance sampling of a rare Gaussian tail.",
+    "description_ja": "誤差が N の平方根に反比例する円周率の推定、自己相関と臨界緩和を伴うイジング模型のメトロポリス法とウォルフ法、まれなガウス分布の裾の重点サンプリング。",
+    "group": "physics",
+    "part": "methods",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Molecular dynamics and N-body simulation",
+    "title_ja": "分子動力学とN体シミュレーション",
+    "route": "/molecular-dynamics/",
+    "route_ja": "/ja/molecular-dynamics/",
+    "description": "A Lennard-Jones fluid with velocity Verlet, energy drift and the pair correlation function, a gravitational N-body cluster relaxing toward virial balance, and a spectral solver against finite differences.",
+    "description_ja": "速度ベルレ法・エネルギーのずれ・対相関関数で見るレナード＝ジョーンズ流体、ビリアル平衡へ緩和する重力 N 体星団、差分法と比べるスペクトル法。",
+    "group": "physics",
+    "part": "methods",
+    "added": "2026-12-21T17:46:08"
+  },
+  {
+    "title": "Landmark experiments: the junior lab",
+    "title_ja": "歴史的実験：物理学実験室",
+    "route": "/landmark-experiments/",
+    "route_ja": "/ja/landmark-experiments/",
+    "description": "Millikan's photoelectric line and Planck's constant, the Franck–Hertz 4.9 eV steps in mercury vapor, and Compton's X-ray shift on his own apparatus.",
+    "description_ja": "ミリカンの光電効果の直線とプランク定数、水銀蒸気でのフランク＝ヘルツの 4.9 eV の段差、コンプトン自身の装置で見る X 線の波長のずれ。",
+    "group": "physics",
+    "part": "methods",
+    "added": "2026-12-21T17:46:08"
   }
 ]

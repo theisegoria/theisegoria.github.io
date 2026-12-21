@@ -68,6 +68,8 @@ function runs(s){
  for(const m of s.matchAll(re)){if(m[1]!==undefined||m[2]!==undefined||m[3]!==undefined){finish();list.push({start:m.index,end:m.index+m[0].length,raw:m[1]??m[2]??m[3],authored:true,display:m[1]!==undefined||m[3]!==undefined});continue;}
   const token=m[0],isWord=/^[A-Za-z]+$/.test(token),valid=!isWord||token.length===1||words.has(token)||/^[A-Z]{1,3}$/.test(token)||['dx','dy','dt','df','px','az','bc','cz','ad','dxdy','bh','aq','Pq','na','xy','xz','yz','xyy','Py','Pμ','Qx','Qy'].includes(token);
   if(!valid){finish();continue;}
+  if(token==='Å'||token==='Å'){finish();continue;}
+  if(token.length===1&&/^[A-Za-zα-ωΑ-Ω]$/.test(token)&&/^(?:-rays?\b|\s?線)/.test(s.slice(m.index+1))){finish();continue;}
   if(isWord&&token.length===1){const prev=s[m.index-1]||'';if(prev==='’'||prev==="'"||/[µμ]/.test(prev)){finish();continue;}
    const after=s.slice(m.index+1).match(/^\s+([a-z][a-z]+|[0-9])/),article=after&&!MATH_VERBS.has(after[1]);
    if(token==='a'&&article){finish();continue;}
