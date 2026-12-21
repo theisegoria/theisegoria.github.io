@@ -104,6 +104,15 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'numerical-linear-algebra': ['linear-operators', 'optimization'],
+    'dirac-equation': ['particle-physics', 'lie-groups', 'hydrogen-atom', 'classical-field-theory'],
+    'numerical-pdes': ['fourier-analysis', 'linear-algebra', 'numerical-linear-algebra'],
+    'molecular-physics': ['statistical-mechanics', 'solid-state-physics'],
+    'hydro-turbines': ['jet-engines', 'electric-motors'],
+    'density-matrix-decoherence': ['quantum-mechanics', 'stochastic-processes'],
+    'second-quantization': ['laser-physics', 'quantum-information'],
+    'power-transformers': ['electric-motors', 'switching-converters', 'fields-in-matter'],
+    'path-integrals': ['calculus-of-variations', 'stochastic-processes'],
     'hydrogen-atom': ['atomic-physics'],
     'ship-stability': ['vibration-resonance', 'multiple-integrals'],
     'variational-wkb': ['calculus-of-variations', 'nuclear-physics'],
@@ -331,6 +340,15 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'numerical-linear-algebra': ['linear-algebra', 'numerical-analysis'],
+    'dirac-equation': ['special-relativity', 'angular-momentum-spin', 'representation-theory'],
+    'numerical-pdes': ['partial-differential-equations', 'numerical-analysis'],
+    'molecular-physics': ['atomic-physics', 'quantum-mechanics-ii'],
+    'hydro-turbines': ['fluid-dynamics', 'wind-turbines'],
+    'density-matrix-decoherence': ['quantum-information', 'statistical-mechanics'],
+    'second-quantization': ['quantum-many-body', 'classical-field-theory'],
+    'power-transformers': ['electromagnetism', 'circuits'],
+    'path-integrals': ['hamiltonian-mechanics', 'quantum-mechanics-ii'],
     'hydrogen-atom': ['quantum-mechanics-ii', 'angular-momentum-spin', 'special-functions'],
     'ship-stability': ['fluid-dynamics', 'rigid-body-dynamics'],
     'variational-wkb': ['quantum-mechanics-ii', 'asymptotic-methods'],

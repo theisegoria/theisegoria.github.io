@@ -58483,5 +58483,1993 @@
         "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
       }
     ]
+  },
+  {
+    "slug": "molecular-physics",
+    "title": [
+      "Molecular physics: bonding, rotation and vibration",
+      "分子物理：結合・回転・振動"
+    ],
+    "description": [
+      "A molecule holds together because electrons shared between nuclei lower the energy, and once it exists it vibrates in an anharmonic well and rotates as a quantized dumbbell, so that one infrared band records the bond length, the stiffness of the bond and the temperature of the gas.",
+      "分子がまとまっているのは、原子核の間で共有された電子がエネルギーを下げるからです。そしてひとたびできた分子は、非調和な井戸の中で振動し、量子化された亜鈴として回転するので、赤外線の吸収帯 1 本に、結合距離と結合の硬さと気体の温度が記録されます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Atomic orbitals of hydrogen, the harmonic oscillator and the rigid rotor in quantum mechanics, the Boltzmann distribution",
+      "水素の原子軌道、量子力学の調和振動子と剛体回転子、ボルツマン分布"
+    ],
+    "source": "R. W. Field · Physical Chemistry (MIT OpenCourseWare 5.61, Fall 2017)",
+    "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/",
+    "labs": [
+      {
+        "id": "mol-h2plus",
+        "title": [
+          "1. One electron, two protons: the hydrogen molecular ion",
+          "1. 電子 1 個と陽子 2 個：水素分子イオン"
+        ],
+        "body": [
+          "The simplest molecule is one electron shared by two protons. Near either proton the electron should look like a hydrogen 1s electron, so the natural guess is a combination of the two atomic orbitals, \\(\\psi_\\pm=(\\phi_A\\pm\\phi_B)/\\sqrt{2(1\\pm S)}\\). The sum piles amplitude up between the nuclei, where the electron is attracted by both at once; the difference has a node half-way and pushes the electron to the outside. Three integrals decide the energies, and for 1s orbitals all three have closed forms: the overlap \\(S\\), the Coulomb integral \\(J\\), which is the attraction of one proton for the electron cloud of the other atom, and the resonance integral \\(K\\), which exists only because the electron can be on both atoms at once. Adding the repulsion \\(1/R\\) of the two protons gives one curve with a minimum, the bonding orbital, and one that rises at every separation, the antibonding orbital. Drag a proton and watch the cloud, its sign and the two energies follow.",
+          "最も単純な分子は、2 つの陽子に共有された 1 個の電子です。どちらかの陽子の近くでは、電子は水素の 1s 電子のように見えるはずなので、自然な推測は 2 つの原子軌道の組み合わせ \\(\\psi_\\pm=(\\phi_A\\pm\\phi_B)/\\sqrt{2(1\\pm S)}\\) です。和をとると、電子が両方の原子核に同時に引かれる核間の領域で振幅が積み上がります。差をとると中間に節ができ、電子は外側へ押し出されます。エネルギーを決めるのは 3 つの積分で、1s 軌道ではどれも閉じた形で書けます。重なり積分 \\(S\\)、一方の陽子がもう一方の原子の電子雲を引きつけるクーロン積分 \\(J\\)、そして電子が同時に両方の原子にいられるからこそ現れる共鳴積分 \\(K\\) です。2 つの陽子の反発 \\(1/R\\) を加えると、最小点をもつ曲線（結合性軌道）と、どの距離でも上がっていく曲線（反結合性軌道）が得られます。陽子をドラッグして、電子雲とその符号、2 つのエネルギーがついてくる様子を見てください。"
+        ],
+        "formula": "E_\\pm-E_{1s}=\\frac1R-\\frac{J\\pm K}{1\\pm S},\\qquad S=e^{-R}\\Bigl(1+R+\\frac{R^2}3\\Bigr),\\quad J=\\frac1R\\bigl[1-(1+R)e^{-2R}\\bigr],\\quad K=(1+R)e^{-R}\\qquad(\\text{atomic units})",
+        "example": [
+          "At \\(R=2.5\\,a_0\\) the integrals are \\(S=0.458\\), \\(J=0.391\\) and \\(K=0.287\\,E_h\\). The bonding energy is \\(0.4-0.678/1.458=-0.0649\\,E_h=-1.76\\) eV below a hydrogen atom and a free proton; the antibonding energy is \\(0.4-0.103/0.542=+0.209\\,E_h=+5.70\\) eV. The bonding curve bottoms out at \\(R=2.49\\,a_0=1.32\\) Å with \\(D_e=1.76\\) eV. The exact answer for \\(\\mathrm{H_2^+}\\) is \\(2.00\\,a_0\\) and 2.79 eV: the two-orbital guess gets the bond, but too long and about two thirds as strong.",
+          "\\(R=2.5\\,a_0\\) では、積分は \\(S=0.458\\)、\\(J=0.391\\)、\\(K=0.287\\,E_h\\) です。結合性のエネルギーは \\(0.4-0.678/1.458=-0.0649\\,E_h=-1.76\\) eV で、水素原子と自由な陽子の状態より低くなります。反結合性のエネルギーは \\(0.4-0.103/0.542=+0.209\\,E_h=+5.70\\) eV です。結合性の曲線は \\(R=2.49\\,a_0=1.32\\) Å で底になり、\\(D_e=1.76\\) eV です。\\(\\mathrm{H_2^+}\\) の厳密な答えは \\(2.00\\,a_0\\) と 2.79 eV です。2 つの軌道による推測で結合は得られますが、長すぎ、強さは約 3 分の 2 です。"
+        ],
+        "caution": [
+          "The orbitals keep the exponent of the free hydrogen atom; letting the 1s orbitals shrink as the protons approach (a variational exponent near 1.24) brings the minimum to \\(2.00\\,a_0\\) and 2.35 eV. The nuclei are held fixed (the Born–Oppenheimer approximation), and the cloud is a random sample of positions, not a picture of a moving electron.",
+          "軌道の指数は自由な水素原子のままにしています。陽子が近づくにつれて 1s 軌道が縮むようにすると（変分で決めた指数は約 1.24）、最小点は \\(2.00\\,a_0\\)、2.35 eV になります。原子核は固定しています（ボルン＝オッペンハイマー近似）。電子雲は位置を無作為に抜き出した標本で、動いている電子の絵ではありません。"
+        ],
+        "question": [
+          "Why does the antibonding orbital raise the energy more than the bonding orbital lowers it?",
+          "反結合性軌道がエネルギーを上げる量が、結合性軌道が下げる量より大きいのはなぜですか？"
+        ],
+        "answer": [
+          "The normalization divides by \\(1+S\\) for the bonding orbital and by \\(1-S\\) for the antibonding one. With overlap, the antibonding combination has a smaller denominator, so its destabilization is larger. This is why two helium atoms, with both orbitals filled, do not bond.",
+          "規格化で、結合性軌道は \\(1+S\\) で、反結合性軌道は \\(1-S\\) で割ります。重なりがあると、反結合性の組み合わせの方が分母が小さいので、不安定化の方が大きくなります。両方の軌道が埋まる 2 つのヘリウム原子が結合しないのはこのためです。"
+        ],
+        "params": [
+          [
+            "R",
+            "Separation \\(R\\) (\\(a_0\\))",
+            "核間距離 \\(R\\)（\\(a_0\\)）",
+            0.6,
+            7,
+            0.05,
+            2.5
+          ],
+          [
+            "orb",
+            "Orbital",
+            "軌道",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Bonding",
+                "結合性"
+              ],
+              [
+                "Antibonding",
+                "反結合性"
+              ]
+            ]
+          ]
+        ],
+        "source": "R. W. Field · Physical Chemistry (MIT OpenCourseWare 5.61, Fall 2017)",
+        "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/"
+      },
+      {
+        "id": "mol-morse",
+        "title": [
+          "2. The Morse oscillator: anharmonic vibration",
+          "2. モース振動子：非調和な振動"
+        ],
+        "body": [
+          "A chemical bond is a spring only near the bottom of its well. Stretch it far enough and the force fades and the atoms come apart; squeeze it and the repulsion climbs steeply. Morse captured both with one function, \\(V(r)=D_e\\bigl(1-e^{-a(r-r_e)}\\bigr)^2\\), whose Schrödinger equation can be solved exactly. Its levels are the harmonic ladder with one correction: the spacing shrinks steadily by \\(2\\omega_ex_e\\) per step, so there are only finitely many bound levels, and the last one sits just under the dissociation limit. The two constants \\(\\omega_e\\) and \\(\\omega_ex_e\\) are what an infrared spectrometer measures, from the fundamental and its overtones; from them alone the Morse function predicts the depth of the well and the range \\(a\\). The same function also has an exact classical motion, which shows why anharmonicity matters: at higher energy the atoms spend longer at the stretched end and the period lengthens, the classical face of the shrinking level spacing. Compare four real molecules, from the stiff, light hydrogen molecule to the soft, heavy iodine.",
+          "化学結合がばねなのは、井戸の底の近くだけです。十分に引き伸ばすと力は弱まり、原子は離れていきます。押し縮めると反発が急に強くなります。モースはこの両方を 1 つの関数 \\(V(r)=D_e\\bigl(1-e^{-a(r-r_e)}\\bigr)^2\\) でとらえ、そのシュレーディンガー方程式は厳密に解けます。準位は調和振動子のはしごに 1 つ補正を加えたもので、間隔が 1 段ごとに \\(2\\omega_ex_e\\) ずつ一定の割合で縮みます。そのため束縛準位は有限個しかなく、最後の準位は解離の限界のすぐ下にあります。2 つの定数 \\(\\omega_e\\) と \\(\\omega_ex_e\\) は、赤外分光計が基音と倍音から測る量で、モース関数はこれだけから井戸の深さと範囲 \\(a\\) を予言します。同じ関数には厳密な古典的運動もあり、非調和性がなぜ重要かがわかります。エネルギーが高いほど原子は伸びた側に長くとどまり、周期が長くなります。これが、準位の間隔が縮むことの古典的な姿です。硬くて軽い水素分子から、柔らかくて重いヨウ素まで、4 つの実在の分子を比べてください。"
+        ],
+        "formula": "V(r)=D_e\\bigl(1-e^{-a(r-r_e)}\\bigr)^2,\\qquad G(v)=\\omega_e\\bigl(v+\\tfrac12\\bigr)-\\omega_ex_e\\bigl(v+\\tfrac12\\bigr)^2,\\qquad D_e=\\frac{\\omega_e^2}{4\\omega_ex_e},\\qquad a=2\\pi c\\,\\omega_e\\sqrt{\\frac{\\mu}{2D_e}},\\qquad r(t)=r_e+\\frac1a\\ln\\frac{1-\\sqrt{\\lambda}\\cos\\bigl(\\omega\\sqrt{1-\\lambda}\\,t\\bigr)}{1-\\lambda},\\ \\lambda=\\frac{E}{D_e}",
+        "example": [
+          "For \\(\\mathrm{H^{35}Cl}\\), \\(\\omega_e=2990.9\\) and \\(\\omega_ex_e=52.82\\ \\mathrm{cm^{-1}}\\). The Morse depth is \\(2990.9^2/(4\\times52.82)=42\\,340\\ \\mathrm{cm^{-1}}=5.25\\) eV and the range \\(a=1.75\\ \\mathrm{\\mathring A}^{-1}\\). The fundamental lies at \\(G(1)-G(0)=2885.3\\ \\mathrm{cm^{-1}}\\) and the first overtone at \\(5665.0\\), less than twice as much. There are 28 bound levels, \\(v=0\\) to 27. At \\(v=3\\) the atoms swing between 1.050 and 1.650 Å, and a vibration takes 12.7 fs, against 11.4 fs at \\(v=0\\).",
+          "\\(\\mathrm{H^{35}Cl}\\) では \\(\\omega_e=2990.9\\)、\\(\\omega_ex_e=52.82\\ \\mathrm{cm^{-1}}\\) です。モースの深さは \\(2990.9^2/(4\\times52.82)=42\\,340\\ \\mathrm{cm^{-1}}=5.25\\) eV、範囲は \\(a=1.75\\ \\mathrm{\\mathring A}^{-1}\\) です。基音は \\(G(1)-G(0)=2885.3\\ \\mathrm{cm^{-1}}\\)、第 1 倍音は \\(5665.0\\) で、2 倍より小さくなります。束縛準位は \\(v=0\\) から 27 までの 28 個です。\\(v=3\\) では原子は 1.050 Å と 1.650 Å の間を往復し、1 回の振動に 12.7 fs かかります。\\(v=0\\) では 11.4 fs です。"
+        ],
+        "caution": [
+          "Real potentials are not exactly Morse curves. Fitted to the two lowest constants, the Morse well is about 14% too deep for hydrogen chloride and half again too deep for iodine; spectroscopists add terms \\(\\omega_ey_e\\) and beyond to follow the levels near the top. Rotation is ignored here (\\(J=0\\)).",
+          "実際のポテンシャルは、正確にはモース曲線ではありません。最も低い 2 つの定数に合わせると、モースの井戸は塩化水素では約 14%、ヨウ素では 1.5 倍ほど深すぎます。分光学者は、頂上付近の準位を追うために \\(\\omega_ey_e\\) 以降の項を加えます。ここでは回転は無視しています（\\(J=0\\)）。"
+        ],
+        "question": [
+          "Why does the first overtone of a molecule fall a little below twice its fundamental frequency?",
+          "分子の第 1 倍音が、基音の振動数のちょうど 2 倍より少し低くなるのはなぜですか？"
+        ],
+        "answer": [
+          "Because the levels close up: \\(G(2)-G(0)=2\\omega_e-6\\omega_ex_e\\), while twice the fundamental is \\(2\\omega_e-4\\omega_ex_e\\). The difference, \\(2\\omega_ex_e\\), is a direct measure of anharmonicity.",
+          "準位の間隔が詰まっていくからです。\\(G(2)-G(0)=2\\omega_e-6\\omega_ex_e\\) ですが、基音の 2 倍は \\(2\\omega_e-4\\omega_ex_e\\) です。その差 \\(2\\omega_ex_e\\) が、非調和性を直接測る量になります。"
+        ],
+        "params": [
+          [
+            "mol",
+            "Molecule",
+            "分子",
+            0,
+            3,
+            1,
+            1,
+            [
+              [
+                "Hydrogen",
+                "水素"
+              ],
+              [
+                "Hydrogen chloride",
+                "塩化水素"
+              ],
+              [
+                "Carbon monoxide",
+                "一酸化炭素"
+              ],
+              [
+                "Iodine",
+                "ヨウ素"
+              ]
+            ]
+          ],
+          [
+            "v",
+            "Vibrational level \\(v\\)",
+            "振動準位 \\(v\\)",
+            0,
+            80,
+            1,
+            3
+          ]
+        ],
+        "source": "R. W. Field · Physical Chemistry (MIT OpenCourseWare 5.61, Fall 2017)",
+        "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/"
+      },
+      {
+        "id": "mol-rovib",
+        "title": [
+          "3. A vibration-rotation band: P and R branches",
+          "3. 振動回転バンド：P 枝と R 枝"
+        ],
+        "body": [
+          "A heteronuclear molecule absorbs infrared light when its vibrational quantum number goes up by one, and the same photon must change the rotation too: the selection rule is \\(\\Delta J=\\pm1\\). Lines with \\(\\Delta J=+1\\) form the R branch above the band origin, lines with \\(\\Delta J=-1\\) the P branch below it, and where \\(\\Delta J=0\\) would be there is a conspicuous gap of about \\(4B\\). The rotational constant \\(B=h/8\\pi^2c\\mu r^2\\) is a ruler: the spacing of the lines gives the bond length. Because the vibrating bond is a little longer on average in \\(v=1\\), \\(B_1<B_0\\), and the lines converge in R and spread out in P. The heights follow the populations of the starting rotational levels, a Boltzmann factor times the degeneracy \\(2J+1\\), so the envelope is a thermometer. In hydrogen chloride the two chlorine isotopes split every line into a doublet two wavenumbers apart. Change the molecule and the temperature, or drag the peak of the population.",
+          "異核二原子分子は、振動の量子数が 1 増えるときに赤外線を吸収します。同じ光子が回転も変えなければならず、選択則は \\(\\Delta J=\\pm1\\) です。\\(\\Delta J=+1\\) の線はバンド原点より上で R 枝を、\\(\\Delta J=-1\\) の線はその下で P 枝を作り、\\(\\Delta J=0\\) にあたる所には、約 \\(4B\\) の目立つ隙間があります。回転定数 \\(B=h/8\\pi^2c\\mu r^2\\) は物差しで、線の間隔から結合距離がわかります。振動する結合は \\(v=1\\) では平均して少し長いので \\(B_1<B_0\\) となり、線は R 枝で集まり、P 枝で広がります。線の高さは出発する回転準位の占有数、つまりボルツマン因子と縮退度 \\(2J+1\\) の積に従うので、包絡線は温度計になります。塩化水素では、2 つの塩素同位体のために、どの線も 2 波数ほど離れた二重線に分かれます。分子と温度を変えるか、占有数のピークをドラッグしてください。"
+        ],
+        "formula": "\\tilde\\nu_R(J)=\\nu_0+F_1(J+1)-F_0(J),\\quad \\tilde\\nu_P(J)=\\nu_0+F_1(J-1)-F_0(J),\\qquad F_v(J)=B_vJ(J+1)-\\bar DJ^2(J+1)^2,\\quad B_v=B_e-\\alpha_e\\bigl(v+\\tfrac12\\bigr),\\qquad I\\propto\\{J+1,\\,J\\}\\,e^{-hcF_0(J)/kT}",
+        "example": [
+          "For \\(\\mathrm{H^{35}Cl}\\), \\(B_0=10.440\\) and \\(B_1=10.133\\ \\mathrm{cm^{-1}}\\) and the band origin is \\(2885.3\\ \\mathrm{cm^{-1}}\\). The first R line is at \\(2885.3+2B_1=2905.6\\) and the first P line at \\(2885.3-2B_0=2864.4\\), a gap of \\(41.1\\approx4B\\). At 300 K the most populated level is \\(J\\approx\\sqrt{kT/2hcB_0}-\\tfrac12=2.7\\), so R(2) at \\(2944.2\\) is the strongest line. The bond lengths are \\(r_0=1.284\\) Å and \\(r_1=1.303\\) Å, and \\(\\mathrm{H^{37}Cl}\\) has its band origin 2.1 \\(\\mathrm{cm^{-1}}\\) lower.",
+          "\\(\\mathrm{H^{35}Cl}\\) では \\(B_0=10.440\\)、\\(B_1=10.133\\ \\mathrm{cm^{-1}}\\)、バンド原点は \\(2885.3\\ \\mathrm{cm^{-1}}\\) です。最初の R 線は \\(2885.3+2B_1=2905.6\\)、最初の P 線は \\(2885.3-2B_0=2864.4\\) にあり、隙間は \\(41.1\\approx4B\\) です。300 K では最も占有数の多い準位は \\(J\\approx\\sqrt{kT/2hcB_0}-\\tfrac12=2.7\\) なので、\\(2944.2\\) の R(2) が最も強い線です。結合距離は \\(r_0=1.284\\) Å、\\(r_1=1.303\\) Å で、\\(\\mathrm{H^{37}Cl}\\) のバンド原点は 2.1 \\(\\mathrm{cm^{-1}}\\) 低くなります。"
+        ],
+        "caution": [
+          "The band origin uses only \\(\\omega_e\\) and \\(\\omega_ex_e\\), so the computed lines sit within about \\(1\\ \\mathrm{cm^{-1}}\\) of the measured ones. Intensities use the rigid-rotor Hönl–London factors and leave out the small dependence of the transition dipole on \\(J\\) (the Herman–Wallis effect). Lines are drawn as sticks; a real gas broadens each by collisions and the Doppler effect.",
+          "バンド原点には \\(\\omega_e\\) と \\(\\omega_ex_e\\) だけを使っているので、計算した線は実測値から約 \\(1\\ \\mathrm{cm^{-1}}\\) 以内にあります。強度には剛体回転子のヘンル＝ロンドン因子を使い、遷移双極子が \\(J\\) にわずかに依存すること（ハーマン＝ワリス効果）は省いています。線は棒で描いています。実際の気体では、衝突とドップラー効果で各線が広がります。"
+        ],
+        "question": [
+          "Why does the infrared spectrum of hydrogen chloride have no line at its band origin?",
+          "塩化水素の赤外スペクトルで、バンド原点に線がないのはなぜですか？"
+        ],
+        "answer": [
+          "A photon carries one unit of angular momentum, so a diatomic molecule with no electronic angular momentum must change \\(J\\) by exactly one when it absorbs. The transition with \\(\\Delta J=0\\), which would fall at the origin, is forbidden.",
+          "光子は角運動量を 1 単位運ぶので、電子の角運動量をもたない二原子分子は、吸収するときに \\(J\\) をちょうど 1 だけ変えなければなりません。原点にくるはずの \\(\\Delta J=0\\) の遷移は禁制です。"
+        ],
+        "params": [
+          [
+            "mol",
+            "Molecule",
+            "分子",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Hydrogen chloride",
+                "塩化水素"
+              ],
+              [
+                "Carbon monoxide",
+                "一酸化炭素"
+              ]
+            ]
+          ],
+          [
+            "T",
+            "Temperature \\(T\\) (K)",
+            "温度 \\(T\\)（K）",
+            20,
+            1500,
+            10,
+            300
+          ]
+        ],
+        "source": "R. W. Field · Physical Chemistry (MIT OpenCourseWare 5.61, Fall 2017)",
+        "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/"
+      }
+    ]
+  },
+  {
+    "slug": "hydro-turbines",
+    "title": [
+      "Hydroelectric power: dams, penstocks and turbines",
+      "水力発電：ダム、水圧管路、水車"
+    ],
+    "description": [
+      "A hydroelectric plant turns the weight of water held behind a dam into electricity: the water falls through a steel penstock, leaves a nozzle or a ring of guide vanes as a fast stream, and gives up its momentum to a turbine runner whose shape, a Pelton wheel, a Francis runner or a Kaplan propeller, is fixed by one number, the specific speed.",
+      "水力発電所は、ダムにせき止められた水の重さを電気に変えます。水は鋼の水圧管路を落ち、ノズルや案内羽根の輪から速い流れとなって出て、水車のランナーに運動量を渡します。そのランナーの形、つまりペルトン水車か、フランシス水車か、カプランのプロペラかは、比速度というただ 1 つの数で決まります。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Bernoulli’s equation, momentum and force, hydrostatic pressure, the speed of sound in a fluid",
+      "ベルヌーイの式、運動量と力、静水圧、流体中の音速"
+    ],
+    "source": "U.S. Department of Energy · Types of Hydropower Turbines (Water Power Technologies Office)",
+    "url": "https://www.energy.gov/eere/water/types-hydropower-turbines",
+    "labs": [
+      {
+        "id": "hydro-pelton",
+        "title": [
+          "1. The Pelton wheel: a jet and split buckets",
+          "1. ペルトン水車：ジェットと二重バケット"
+        ],
+        "body": [
+          "Where the head is hundreds of meters, the simplest machine is the best. All of the pressure is turned into speed in a nozzle, \\(V_1=C_v\\sqrt{2gH}\\), and the free jet strikes a ring of buckets in the open air. Each bucket is two cups side by side: a sharp central ridge splits the jet, and each cup turns its half through about \\(165^\\circ\\), almost straight back. Seen from the moving bucket the water arrives at \\(V_1-u\\) and leaves at nearly the same speed in the opposite direction, so the momentum it hands over per second is \\(\\rho Q(V_1-u)(1+k\\cos\\beta_2)\\), and the power is that force times \\(u\\). Too slow, and the water is flung back still carrying energy; too fast, and the buckets run away from the jet. In between, at \\(u=V_1/2\\), the water leaves the bucket with almost no speed at all, and nearly all its kinetic energy has gone into the shaft. The power is set by the spear valve, a needle that slides in the nozzle to change the jet’s diameter without changing its speed. Drag the spear and the runner speed, and watch the water leaving the buckets.",
+          "落差が数百 m に及ぶ所では、最も単純な機械が最良です。ノズルで圧力のすべてを速さ \\(V_1=C_v\\sqrt{2gH}\\) に変え、自由なジェットを、大気中で回るバケットの輪に当てます。各バケットは 2 つのカップを並べたもので、中央の鋭い稜がジェットを分け、それぞれのカップが半分の流れを約 \\(165^\\circ\\)、ほぼ真後ろへ向け直します。動くバケットから見ると、水は \\(V_1-u\\) で入ってきて、ほぼ同じ速さで逆向きに出ていくので、毎秒渡す運動量は \\(\\rho Q(V_1-u)(1+k\\cos\\beta_2)\\) で、出力はこの力に \\(u\\) を掛けたものです。遅すぎると、水はエネルギーを残したまま投げ返されます。速すぎると、バケットはジェットから逃げてしまいます。その間の \\(u=V_1/2\\) で、水はほとんど速さをもたずにバケットを離れ、運動エネルギーのほぼすべてが軸に渡ります。出力はニードル弁で決まります。ノズルの中を滑る針が、ジェットの速さを変えずに直径を変えるのです。ニードル弁とランナーの速さを動かして、バケットから出ていく水を見てください。"
+        ],
+        "formula": "V_1=C_v\\sqrt{2gH},\\qquad Q=\\tfrac{\\pi}{4}d_j^2V_1,\\qquad F=\\rho Q(V_1-u)(1+k\\cos\\beta_2),\\qquad P=Fu,\\qquad \\eta_h=\\frac{P}{\\rho gQH}=2C_v^2\\,\\phi(1-\\phi)(1+k\\cos\\beta_2),\\ \\ \\phi=\\frac{u}{V_1}",
+        "example": [
+          "Under a net head of 400 m with \\(C_v=0.98\\), the jet leaves at \\(0.98\\sqrt{2\\times9.81\\times400}=86.8\\) m/s. With the spear 70% open the jet is 138 mm across and carries 1.300 \\(\\mathrm{m^3/s}\\). At \\(\\phi=0.47\\) the buckets move at 40.8 m/s, which on a 1.30 m pitch circle is 599 rpm, close to the 600 rpm of a ten-pole-pair generator on a 50 Hz grid. The force on the buckets is \\(1000\\times1.300\\times46.0\\times(1+0.9\\cos15^\\circ)=111.8\\) kN, the power 4.56 MW, the torque 72.7 kN m and the efficiency 0.894. The water leaves at 0.8 m/s forward and 10.7 m/s sideways.",
+          "有効落差 400 m、\\(C_v=0.98\\) のとき、ジェットは \\(0.98\\sqrt{2\\times9.81\\times400}=86.8\\) m/s で出ます。ニードル弁が 70% 開いていると、ジェットの直径は 138 mm、流量は 1.300 \\(\\mathrm{m^3/s}\\) です。\\(\\phi=0.47\\) ではバケットは 40.8 m/s で動き、直径 1.30 m のピッチ円ではこれは 599 rpm で、50 Hz の系統につながる 10 極対の発電機の 600 rpm に近くなります。バケットにかかる力は \\(1000\\times1.300\\times46.0\\times(1+0.9\\cos15^\\circ)=111.8\\) kN、出力は 4.56 MW、トルクは 72.7 kN m、効率は 0.894 です。水は前向きに 0.8 m/s、横向きに 10.7 m/s で出ていきます。"
+        ],
+        "caution": [
+          "The model keeps a fixed fraction \\(k=0.9\\) of the relative speed through the bucket and a fixed outlet angle \\(\\beta_2=15^\\circ\\); real losses also come from windage, the jet striking buckets at an angle as they enter and leave, and the bearings. The spear’s flow area uses the conical-gap formula for a needle of half-angle \\(25^\\circ\\) in a 200 mm mouth. Proportions follow a medium-size single-jet machine, not a particular plant.",
+          "このモデルでは、バケットを通る相対速度の一定の割合 \\(k=0.9\\) が残り、出口の角度は \\(\\beta_2=15^\\circ\\) で一定としています。実際の損失には、風損、バケットが出入りするときにジェットが斜めに当たること、軸受けによるものもあります。ニードル弁の流路面積は、直径 200 mm の口に半頂角 \\(25^\\circ\\) の針が入るときの円錐状の隙間の式で求めています。比率は中規模の単ノズル機のもので、特定の発電所のものではありません。"
+        ],
+        "question": [
+          "Why does a Pelton wheel give the most power when its buckets move at half the jet speed?",
+          "ペルトン水車の出力が、バケットがジェットの半分の速さで動くときに最大になるのはなぜですか？"
+        ],
+        "answer": [
+          "Power is force times bucket speed, and the force is proportional to the jet’s speed relative to the bucket, so \\(P\\propto u(V_1-u)\\), which peaks at \\(u=V_1/2\\). There the water, turned back at \\(V_1/2\\) relative to a bucket moving forward at \\(V_1/2\\), leaves with almost no speed.",
+          "出力は力とバケットの速さの積で、力はバケットに対するジェットの速さに比例するので、\\(P\\propto u(V_1-u)\\) となり、\\(u=V_1/2\\) で最大になります。そのとき水は、前へ \\(V_1/2\\) で動くバケットに対して \\(V_1/2\\) で後ろへ向け直されるので、ほとんど速さをもたずに出ていきます。"
+        ],
+        "params": [
+          [
+            "H",
+            "Net head \\(H\\) (m)",
+            "有効落差 \\(H\\)（m）",
+            50,
+            1000,
+            10,
+            400
+          ],
+          [
+            "phi",
+            "Speed ratio \\(\\phi=u/V_1\\)",
+            "速度比 \\(\\phi=u/V_1\\)",
+            0.05,
+            0.95,
+            0.01,
+            0.47
+          ],
+          [
+            "s",
+            "Spear valve opening",
+            "ニードル弁の開度",
+            0.1,
+            1,
+            0.01,
+            0.7
+          ]
+        ],
+        "source": "U.S. Department of Energy · Types of Hydropower Turbines (Water Power Technologies Office)",
+        "url": "https://www.energy.gov/eere/water/types-hydropower-turbines"
+      },
+      {
+        "id": "hydro-runner-choice",
+        "title": [
+          "2. Choosing the runner: specific speed",
+          "2. ランナーを選ぶ：比速度"
+        ],
+        "body": [
+          "A site is described by its head \\(H\\) and its flow \\(Q\\), and the generator must turn at a synchronous speed, \\(n=3000/p\\) rpm on a 50 Hz grid with \\(p\\) pole pairs. These three numbers combine into the specific speed \\(N_s=n\\sqrt{P}/H^{5/4}\\) (P in kW), the speed at which a geometrically similar machine would turn if scaled to give 1 kW under 1 m of head. Because it is the same for every member of a family of similar machines, it says which shape of runner can do the job. Below about 35 a Pelton wheel with one jet; up to about 70, a Pelton with several jets; from there to about 350 a Francis runner, in which water enters from a spiral casing through wicket gates and turns through the runner from radial to axial; above that, a Kaplan runner, a propeller with adjustable blades for low heads and huge flows. Each family also has a range of heads it can stand, set by cavitation and by the strength of the runner. On logarithmic axes the lines of constant specific speed are straight, and the familiar chart of turbine types appears.",
+          "地点は落差 \\(H\\) と流量 \\(Q\\) で表され、発電機は同期速度で回らなければなりません。50 Hz の系統で極対数が \\(p\\) なら \\(n=3000/p\\) rpm です。この 3 つの数をまとめたものが比速度 \\(N_s=n\\sqrt{P}/H^{5/4}\\)（P は kW）で、幾何学的に相似な機械を、落差 1 m で 1 kW を出すように縮尺したときの回転数です。相似な機械の系統のどれについても同じ値になるので、どの形のランナーがその仕事をこなせるかを教えてくれます。およそ 35 未満なら単ノズルのペルトン水車、70 程度までなら多ノズルのペルトン、そこから 350 程度まではフランシス水車です。フランシス水車では、水は渦巻きケーシングから案内羽根を通って入り、ランナーの中で半径方向から軸方向へ向きを変えます。それより上はカプラン水車で、低落差で非常に大きな流量のための、翼の角度を変えられるプロペラです。それぞれの系統には、キャビテーションとランナーの強度で決まる、耐えられる落差の範囲もあります。対数目盛りでは比速度が一定の線は直線になり、おなじみの水車の種類の図が現れます。"
+        ],
+        "formula": "P=\\eta\\rho gQH,\\qquad n=\\frac{60f}{p},\\qquad N_s=\\frac{n\\sqrt{P_{\\rm kW}}}{H^{5/4}},\\qquad \\Omega_s=\\frac{\\omega\\sqrt{P/\\rho}}{(gH)^{5/4}},\\qquad D=\\frac{60K_u\\sqrt{2gH}}{\\pi n}",
+        "example": [
+          "A site with 100 m of head and 50 \\(\\mathrm{m^3/s}\\) gives \\(0.9\\times1000\\times9.81\\times50\\times100=44.1\\) MW. With 14 pole pairs the generator turns at \\(3000/14=214.3\\) rpm, so \\(N_s=214.3\\sqrt{44\\,145}/100^{5/4}=142\\) (\\(\\Omega_s=0.86\\)): a Francis runner. Its peripheral-speed coefficient \\(K_u=0.31+0.0025N_s=0.664\\) gives a diameter of \\(60\\times0.664\\times44.3/(\\pi\\times214.3)=2.62\\) m. Under 400 m with 3 \\(\\mathrm{m^3/s}\\) and 600 rpm the same rule gives \\(N_s=34.5\\): a single-jet Pelton wheel 1.30 m across.",
+          "落差 100 m、流量 50 \\(\\mathrm{m^3/s}\\) の地点では、\\(0.9\\times1000\\times9.81\\times50\\times100=44.1\\) MW になります。極対数 14 なら発電機は \\(3000/14=214.3\\) rpm で回るので、\\(N_s=214.3\\sqrt{44\\,145}/100^{5/4}=142\\)（\\(\\Omega_s=0.86\\)）で、フランシス水車です。周速係数 \\(K_u=0.31+0.0025N_s=0.664\\) から、直径は \\(60\\times0.664\\times44.3/(\\pi\\times214.3)=2.62\\) m になります。落差 400 m、流量 3 \\(\\mathrm{m^3/s}\\)、600 rpm では、同じ規則で \\(N_s=34.5\\) となり、直径 1.30 m の単ノズルのペルトン水車です。"
+        ],
+        "caution": [
+          "The boundaries between types are not sharp; manufacturers’ ranges overlap, and the limits used here (35, 70, 350 and 1000, with head limits of 50 m for Pelton, 700 m for Francis and 70 m for Kaplan) are typical values. The efficiency is taken as 0.9 throughout. The diameter correlations are statistical fits to built machines (de Siervo and de Leva for Francis, de Siervo and Lugaresi for Kaplan). The runner pictures are schematic.",
+          "種類の境目ははっきりしたものではなく、メーカーごとの範囲は重なっています。ここで使った境界（35、70、350、1000、そして落差の限界としてペルトンは 50 m 以上、フランシスは 700 m 以下、カプランは 70 m 以下）は典型的な値です。効率はどこでも 0.9 としています。直径の相関式は、実際に造られた機械への統計的な当てはめです（フランシスはデ・シエルボとデ・レバ、カプランはデ・シエルボとルガレージ）。ランナーの絵は模式図です。"
+        ],
+        "question": [
+          "Why can the same river not be served by a Pelton wheel just by spinning the generator slowly enough?",
+          "同じ川に、発電機をゆっくり回すだけでペルトン水車を使えないのはなぜですか？"
+        ],
+        "answer": [
+          "At low head and high flow a Pelton wheel would need a jet so thick, and a wheel so large and slow, that one machine becomes absurd: the jet area grows as \\(Q/\\sqrt{H}\\). Lowering \\(n\\) does lower \\(N_s\\), but the runner diameter \\(D\\propto\\sqrt{H}/n\\) grows in proportion, and the generator needs ever more poles.",
+          "低落差で大流量なら、ペルトン水車にはあまりに太いジェットと、あまりに大きくて遅い車輪が必要になり、1 台の機械としては不合理になります。ジェットの断面積は \\(Q/\\sqrt{H}\\) に比例して増えます。\\(n\\) を下げれば確かに \\(N_s\\) は下がりますが、ランナーの直径 \\(D\\propto\\sqrt{H}/n\\) もそれに比例して大きくなり、発電機にはさらに多くの極が必要になります。"
+        ],
+        "params": [
+          [
+            "H",
+            "Head \\(H\\) (m)",
+            "落差 \\(H\\)（m）",
+            2,
+            1800,
+            1,
+            100
+          ],
+          [
+            "Q",
+            "Flow \\(Q\\) (\\(\\mathrm{m^3/s}\\))",
+            "流量 \\(Q\\)（\\(\\mathrm{m^3/s}\\)）",
+            0.1,
+            1000,
+            0.1,
+            50
+          ],
+          [
+            "p",
+            "Generator pole pairs",
+            "発電機の極対数",
+            1,
+            60,
+            1,
+            14
+          ]
+        ],
+        "source": "U.S. Department of Energy · Types of Hydropower Turbines (Water Power Technologies Office)",
+        "url": "https://www.energy.gov/eere/water/types-hydropower-turbines"
+      },
+      {
+        "id": "hydro-dam-hammer",
+        "title": [
+          "3. The dam and the penstock: thrust and water hammer",
+          "3. ダムと水圧管路：推力と水撃"
+        ],
+        "body": [
+          "Two forces govern the civil works. The first is static: water pressure rises linearly with depth, \\(p=\\rho gz\\), so the load on a dam face is a triangle, its resultant per meter of length is \\(\\rho gh^2/2\\), and it acts a third of the way up. Double the depth and the thrust quadruples while its overturning moment grows eightfold; a gravity dam resists by its own weight, which is why its section is a broad triangle. The second force is dynamic. The penstock holds a long column of moving water, and if the valve at its foot shuts, the water cannot stop everywhere at once: a pressure wave runs back up the pipe at the speed of sound in water made softer by the stretch of the steel wall, \\(a=\\sqrt{(K/\\rho)/(1+KD/Ee)}\\). Stopping a velocity \\(v_0\\) at the wave front raises the head by \\(av_0/g\\), the Joukowsky rise, hundreds of meters for a few meters per second. The wave reflects at the reservoir as a pressure drop and returns after \\(2L/a\\); a valve that closes more slowly than that lets the returning reflections cancel most of the rise. Drag the water level and change the flow and the closing time.",
+          "土木構造を支配する力は 2 つあります。1 つ目は静的な力です。水圧は深さに比例して \\(p=\\rho gz\\) で増えるので、ダムの面にかかる荷重は三角形になり、長さ 1 m あたりの合力は \\(\\rho gh^2/2\\) で、高さの 3 分の 1 の所に作用します。水深を 2 倍にすると、推力は 4 倍、転倒モーメントは 8 倍になります。重力式ダムは自重で抵抗するので、断面が幅の広い三角形になっています。2 つ目は動的な力です。水圧管路には動いている長い水柱が入っていて、下端の弁が閉じても、水はどこでも一度に止まることはできません。圧力波が管を上っていきます。その速さは、鋼の管壁が伸びるために柔らかくなった水の中の音速 \\(a=\\sqrt{(K/\\rho)/(1+KD/Ee)}\\) です。波面で速さ \\(v_0\\) を止めると、水頭はジュコーフスキーの上昇 \\(av_0/g\\) だけ上がり、毎秒数 m の流れで数百 m になります。波は貯水池で圧力の低下として反射し、\\(2L/a\\) 後に戻ってきます。それよりゆっくり閉じる弁なら、戻ってくる反射波が上昇の大部分を打ち消します。水位をドラッグし、流量と閉じる時間を変えてください。"
+        ],
+        "formula": "F=\\tfrac12\\rho gh^2\\ \\text{at}\\ \\tfrac h3,\\qquad a=\\sqrt{\\frac{K/\\rho}{1+KD/(Ee)}},\\qquad \\Delta H=\\frac{a\\,v_0}{g}\\ \\ (t_c<2L/a),\\qquad \\Delta H\\approx\\frac{2Lv_0}{g\\,t_c}\\ \\ (t_c\\gg2L/a),\\qquad \\sigma=\\frac{pD}{2e}",
+        "example": [
+          "At 100 m depth the thrust is \\(\\tfrac12\\times1000\\times9.81\\times100^2=49.1\\) MN per meter of dam, acting 33.3 m above the base, an overturning moment of 1635 MN m per meter. The steel penstock is 500 m long, 3 m across, with 30 mm walls, so \\(a=\\sqrt{2.2\\times10^6/(1+2.2\\times3/(200\\times0.03))}=1024\\) m/s and \\(2L/a=0.98\\) s. With water at 4 m/s, the Joukowsky rise is \\(1024\\times4/9.81=417\\) m. Closing in 0.5 s brings the head at the valve to 517 m, a pressure of 5.07 MPa and a hoop stress of \\(5.07\\times3/(2\\times0.03)=254\\) MPa in the wall. The reflected wave then pulls the head down to the vapor pressure, the column separates from the valve, and when the cavity collapses about 5.0 s after the start the head spikes to 621 m. Closing in 5 s keeps the rise to 52 m and the water never cavitates.",
+          "水深 100 m では、推力はダム 1 m あたり \\(\\tfrac12\\times1000\\times9.81\\times100^2=49.1\\) MN で、底から 33.3 m の高さに作用し、転倒モーメントは 1 m あたり 1635 MN m です。鋼の水圧管路は長さ 500 m、直径 3 m、管厚 30 mm なので、\\(a=\\sqrt{2.2\\times10^6/(1+2.2\\times3/(200\\times0.03))}=1024\\) m/s、\\(2L/a=0.98\\) s です。流速が 4 m/s のとき、ジュコーフスキーの上昇は \\(1024\\times4/9.81=417\\) m です。0.5 s で閉じると弁での水頭は 517 m になり、圧力は 5.07 MPa、管壁の円周応力は \\(5.07\\times3/(2\\times0.03)=254\\) MPa です。続いて反射波が水頭を蒸気圧まで引き下げ、水柱が弁から離れます。開始から約 5.0 s 後に空洞がつぶれると、水頭は 621 m まで跳ね上がります。5 s かけて閉じれば、上昇は 52 m に収まり、水がキャビテーションを起こすこともありません。"
+        ],
+        "caution": [
+          "The simulation solves the frictional water-hammer equations by the method of characteristics on 20 reaches, with a reservoir at constant level upstream and a valve whose opening falls linearly in time, discharging as an orifice. Where the head would fall below the vapor pressure (taken as 10.1 m below atmospheric) a discrete vapor cavity forms at that node; the size of the spikes when cavities collapse depends on the grid and is indicative only. The static head at the valve is taken equal to the water depth; uplift under the dam, silt and earthquake loads are left out. The approximation \\(2Lv_0/gt_c\\) is an upper estimate for slow closure.",
+          "シミュレーションでは、摩擦のある水撃の方程式を、20 区間に分けた特性曲線法で解いています。上流は水位一定の貯水池、下流は開度が時間に比例して減り、オリフィスとして流す弁です。水頭が蒸気圧（大気圧より 10.1 m 低いとします）を下回りそうな節点には、離散的な蒸気空洞ができるとしています。空洞がつぶれるときのスパイクの大きさは格子に依存するので、目安にとどまります。弁での静水頭は水深に等しいとしています。ダムの下の揚圧力、堆砂、地震の荷重は省いています。近似 \\(2Lv_0/gt_c\\) は、ゆっくり閉じる場合の上限の見積もりです。"
+        ],
+        "question": [
+          "Why does closing a valve in 0.5 s produce the same pressure rise as closing it instantly, in a 500 m penstock?",
+          "長さ 500 m の水圧管路で、弁を 0.5 s で閉じても瞬時に閉じても、同じ圧力上昇になるのはなぜですか？"
+        ],
+        "answer": [
+          "The first reflection from the reservoir takes \\(2L/a\\approx1\\) s to come back. Any closure shorter than that is over before the relieving wave arrives, so the water next to the valve is stopped against the full column behind it, and the rise is \\(av_0/g\\) either way.",
+          "貯水池からの最初の反射波が戻るには \\(2L/a\\approx1\\) s かかります。それより短い閉鎖は、圧力を和らげる波が届く前に終わってしまうので、弁の隣の水は後ろの水柱全体に押されたまま止められ、どちらでも上昇は \\(av_0/g\\) になります。"
+        ],
+        "params": [
+          [
+            "h",
+            "Water depth \\(h\\) (m)",
+            "水深 \\(h\\)（m）",
+            10,
+            150,
+            1,
+            100
+          ],
+          [
+            "v0",
+            "Flow speed in the penstock \\(v_0\\) (m/s)",
+            "水圧管路の流速 \\(v_0\\)（m/s）",
+            1,
+            8,
+            0.1,
+            4
+          ],
+          [
+            "tc",
+            "Valve closing time \\(t_c\\) (s)",
+            "弁を閉じる時間 \\(t_c\\)（s）",
+            0.1,
+            10,
+            0.1,
+            0.5
+          ]
+        ],
+        "source": "U.S. Department of Energy · Types of Hydropower Turbines (Water Power Technologies Office)",
+        "url": "https://www.energy.gov/eere/water/types-hydropower-turbines"
+      }
+    ]
+  },
+  {
+    "slug": "density-matrix-decoherence",
+    "title": [
+      "Density matrices and decoherence: open quantum systems",
+      "密度行列とデコヒーレンス：開放量子系"
+    ],
+    "description": [
+      "A quantum system that is not alone is described by a density matrix rather than a state vector, a point inside the Bloch ball rather than on its surface, and its quantum coherence drains away as its surroundings, by relaxation, dephasing or simply by becoming entangled with it, keep a record of what it is doing.",
+      "孤立していない量子系は、状態ベクトルではなく密度行列で表されます。ブロッホ球の表面ではなく内部の点です。そしてその量子コヒーレンスは、周囲が、エネルギー緩和や位相緩和によって、あるいは単に系ともつれることによって、系のしていることを記録していくにつれて失われていきます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Qubits and the Bloch sphere, tensor products and entanglement, the Schrödinger equation for two-level systems, exponential decay",
+      "量子ビットとブロッホ球、テンソル積ともつれ、2 準位系のシュレーディンガー方程式、指数関数的減衰"
+    ],
+    "source": "W. H. Zurek · Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75 (2003) 715",
+    "url": "https://arxiv.org/abs/quant-ph/0105127",
+    "labs": [
+      {
+        "id": "dmd-bloch-ball",
+        "title": [
+          "1. The Bloch ball: pure states outside, mixed states inside",
+          "1. ブロッホ球：表面の純粋状態と内部の混合状態"
+        ],
+        "body": [
+          "A qubit prepared in \\(|0\\rangle\\) half of the time and in \\(|1\\rangle\\) the other half is not in any superposition: no state vector describes it. The density matrix \\(\\rho=\\sum_ip_i|\\psi_i\\rangle\\langle\\psi_i|\\) does, and for a qubit every density matrix can be written \\(\\rho=\\tfrac12(I+\\mathbf r\\cdot\\boldsymbol\\sigma)\\) with a real Bloch vector \\(|\\mathbf r|\\le1\\). Pure states sit on the surface; mixtures fill the interior, and the center, \\(\\rho=I/2\\), is complete ignorance. The diagonal of \\(\\rho\\) holds populations, the off-diagonal entry \\(\\rho_{01}=(x-iy)/2\\) holds the coherence, and the length of \\(\\mathbf r\\) alone fixes the eigenvalues \\((1\\pm|\\mathbf r|)/2\\), the purity \\(\\mathrm{Tr}\\,\\rho^2\\) and the entropy. One fact here is deeply surprising: any chord of the ball through \\(\\mathbf r\\) splits \\(\\rho\\) into a mixture of the two pure states at its ends, with weights given by the lever rule, and these different recipes are physically indistinguishable. Drag the Bloch vector and turn the chord.",
+          "半分の確率で \\(|0\\rangle\\)、残りの半分で \\(|1\\rangle\\) に用意された量子ビットは、どんな重ね合わせの状態にもありません。それを表す状態ベクトルはないのです。表せるのは密度行列 \\(\\rho=\\sum_ip_i|\\psi_i\\rangle\\langle\\psi_i|\\) で、量子ビットでは、どの密度行列も実数のブロッホベクトル \\(|\\mathbf r|\\le1\\) を使って \\(\\rho=\\tfrac12(I+\\mathbf r\\cdot\\boldsymbol\\sigma)\\) と書けます。純粋状態は表面にあり、混合状態は内部を満たし、中心 \\(\\rho=I/2\\) は完全な無知を表します。\\(\\rho\\) の対角成分は占有数、非対角成分 \\(\\rho_{01}=(x-iy)/2\\) はコヒーレンスを表し、\\(\\mathbf r\\) の長さだけで固有値 \\((1\\pm|\\mathbf r|)/2\\)、純度 \\(\\mathrm{Tr}\\,\\rho^2\\)、エントロピーが決まります。ここには非常に意外な事実が 1 つあります。\\(\\mathbf r\\) を通る球のどの弦も、\\(\\rho\\) を両端の 2 つの純粋状態の混合に分け、その重みはてこの規則で決まるのですが、こうした異なる作り方は物理的に区別できないのです。ブロッホベクトルをドラッグし、弦を回してください。"
+        ],
+        "formula": "\\rho=\\tfrac12\\begin{pmatrix}1+z&x-iy\\\\x+iy&1-z\\end{pmatrix},\\qquad \\lambda_\\pm=\\frac{1\\pm|\\mathbf r|}2,\\qquad \\mathrm{Tr}\\,\\rho^2=\\frac{1+|\\mathbf r|^2}2,\\qquad S=-\\sum_\\pm\\lambda_\\pm\\log_2\\lambda_\\pm,\\qquad \\mathbf r=w_1\\mathbf n_1+w_2\\mathbf n_2",
+        "example": [
+          "For \\(\\mathbf r=(0.50,0.20,0.55)\\), \\(|\\mathbf r|=0.770\\). The populations are \\(\\rho_{00}=0.775\\) and \\(\\rho_{11}=0.225\\), the coherence is \\(\\rho_{01}=0.25-0.10i\\), the eigenvalues are 0.885 and 0.115, the purity is \\((1+0.593)/2=0.796\\) and the entropy 0.515 bit. The chord along \\(\\mathbf r\\) gives the eigen-decomposition, 0.885 of one pure state and 0.115 of the opposite one. Turned by \\(40^\\circ\\), the chord gives instead 0.839 of the pure state \\((0.520,0.208,0.829)\\) and 0.161 of \\((0.396,0.158,-0.904)\\): check that \\(0.839\\times0.829-0.161\\times0.904=0.55\\).",
+          "\\(\\mathbf r=(0.50,0.20,0.55)\\) では \\(|\\mathbf r|=0.770\\) です。占有数は \\(\\rho_{00}=0.775\\)、\\(\\rho_{11}=0.225\\)、コヒーレンスは \\(\\rho_{01}=0.25-0.10i\\)、固有値は 0.885 と 0.115、純度は \\((1+0.593)/2=0.796\\)、エントロピーは 0.515 ビットです。\\(\\mathbf r\\) に沿った弦は固有値分解を与え、ある純粋状態が 0.885、その反対の状態が 0.115 です。弦を \\(40^\\circ\\) 回すと、代わりに純粋状態 \\((0.520,0.208,0.829)\\) が 0.839、\\((0.396,0.158,-0.904)\\) が 0.161 になります。\\(0.839\\times0.829-0.161\\times0.904=0.55\\) となることを確かめてください。"
+        ],
+        "caution": [
+          "The Bloch ball describes a single qubit. For larger systems the set of density matrices is still convex, with pure states on its boundary, but it is no longer a ball and most of its boundary points are mixed. The chord is turned in the plane containing \\(\\mathbf r\\) and the \\(z\\) axis (or the \\(x\\) axis when \\(\\mathbf r\\) is near \\(z\\)); chords in other planes give still more decompositions.",
+          "ブロッホ球は 1 個の量子ビットを表します。もっと大きな系でも密度行列の集合は凸で、純粋状態はその境界にありますが、もはや球ではなく、境界の点の多くは混合状態です。弦は、\\(\\mathbf r\\) と \\(z\\) 軸を含む平面の中で回しています（\\(\\mathbf r\\) が \\(z\\) に近いときは \\(x\\) 軸）。ほかの平面の弦からも、さらに別の分解が得られます。"
+        ],
+        "question": [
+          "Can a measurement tell an equal mixture of \\(|0\\rangle\\) and \\(|1\\rangle\\) from an equal mixture of \\(|{+}\\rangle\\) and \\(|{-}\\rangle\\)?",
+          "\\(|0\\rangle\\) と \\(|1\\rangle\\) の等しい混合と、\\(|{+}\\rangle\\) と \\(|{-}\\rangle\\) の等しい混合を、測定で区別できますか？"
+        ],
+        "answer": [
+          "No. Both have \\(\\mathbf r=0\\), so both are \\(\\rho=I/2\\), and every measurement statistic is \\(\\mathrm{Tr}(\\rho A)\\). Two preparations with the same density matrix are the same state.",
+          "できません。どちらも \\(\\mathbf r=0\\) なので、どちらも \\(\\rho=I/2\\) であり、測定の統計はすべて \\(\\mathrm{Tr}(\\rho A)\\) で決まります。密度行列が同じ 2 つの用意の仕方は、同じ状態です。"
+        ],
+        "params": [
+          [
+            "x",
+            "\\(x\\)",
+            "\\(x\\)",
+            -1,
+            1,
+            0.01,
+            0.5
+          ],
+          [
+            "y",
+            "\\(y\\)",
+            "\\(y\\)",
+            -1,
+            1,
+            0.01,
+            0.2
+          ],
+          [
+            "z",
+            "\\(z\\)",
+            "\\(z\\)",
+            -1,
+            1,
+            0.01,
+            0.55
+          ],
+          [
+            "chi",
+            "Chord angle \\(\\chi\\) (°)",
+            "弦の角度 \\(\\chi\\)（°）",
+            0,
+            180,
+            1,
+            40
+          ]
+        ],
+        "source": "W. H. Zurek · Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75 (2003) 715",
+        "url": "https://arxiv.org/abs/quant-ph/0105127"
+      },
+      {
+        "id": "dmd-t1-t2",
+        "title": [
+          "2. Relaxation and dephasing",
+          "2. エネルギー緩和と位相緩和"
+        ],
+        "body": [
+          "A real qubit, a superconducting circuit or a nuclear spin, loses its quantum character in two distinct ways. Energy relaxation lets the excited state \\(|1\\rangle\\) decay to the ground state \\(|0\\rangle\\), pulling the Bloch vector’s \\(z\\) component up with time constant \\(T_1\\). Dephasing scrambles the relative phase between \\(|0\\rangle\\) and \\(|1\\rangle\\) without any exchange of energy, usually through slow random fluctuations of the qubit’s frequency, and it shrinks the transverse part of the vector with time constant \\(T_2\\). Energy relaxation dephases too, since a qubit that has jumped to \\(|0\\rangle\\) has no phase left, so \\(1/T_2=1/2T_1+1/T_\\phi\\), where \\(T_\\phi\\) is the pure dephasing time and \\(T_2\\) can never exceed \\(2T_1\\). Seen in the rotating frame, a qubit that starts on the equator spirals inward and upward at once: the off-diagonal elements of \\(\\rho\\) decay while the populations settle. Change the two times and the detuning, and drag the starting state.",
+          "実際の量子ビット、たとえば超伝導回路や核スピンは、2 つの異なる仕方で量子的な性質を失います。エネルギー緩和では、励起状態 \\(|1\\rangle\\) が基底状態 \\(|0\\rangle\\) へ減衰し、ブロッホベクトルの \\(z\\) 成分が時定数 \\(T_1\\) で引き上げられます。位相緩和は、エネルギーのやりとりなしに \\(|0\\rangle\\) と \\(|1\\rangle\\) の間の相対位相をかき乱すもので、ふつうは量子ビットの周波数のゆっくりした不規則なゆらぎによって起こり、ベクトルの横の成分を時定数 \\(T_2\\) で縮めます。エネルギー緩和も位相を乱します。\\(|0\\rangle\\) に跳んでしまった量子ビットには位相が残らないからです。そのため \\(1/T_2=1/2T_1+1/T_\\phi\\) となり、\\(T_\\phi\\) は純粋な位相緩和の時間で、\\(T_2\\) は決して \\(2T_1\\) を超えません。回転座標系で見ると、赤道から出発した量子ビットは、内側へ、そして同時に上へらせんを描きます。\\(\\rho\\) の非対角要素が減衰し、占有数が落ち着いていくのです。2 つの時間と離調を変え、出発する状態をドラッグしてください。"
+        ],
+        "formula": "\\dot x=-\\Delta y-\\frac{x}{T_2},\\quad \\dot y=\\Delta x-\\frac{y}{T_2},\\quad \\dot z=\\frac{1-z}{T_1},\\qquad \\frac1{T_2}=\\frac1{2T_1}+\\frac1{T_\\phi},\\qquad |\\rho_{01}(t)|=|\\rho_{01}(0)|\\,e^{-t/T_2}",
+        "example": [
+          "With \\(T_1=60\\ \\mu\\mathrm s\\) and \\(T_\\phi=40\\ \\mu\\mathrm s\\), \\(1/T_2=1/120+1/40\\), so \\(T_2=30\\ \\mu\\mathrm s\\). Starting from \\(|{+}\\rangle\\) on the equator with a 50 kHz detuning, after \\(2T_2=60\\ \\mu\\mathrm s\\) the coherence \\(\\sqrt{x^2+y^2}\\) is \\(e^{-2}=0.135\\), the vector has turned \\(3\\times360^\\circ\\), and \\(z=1-e^{-1}=0.632\\), so the qubit is in \\(|1\\rangle\\) with probability 0.184 and the purity is 0.709. Removing the pure dephasing would give \\(T_2=120\\ \\mu\\mathrm s\\), its largest possible value.",
+          "\\(T_1=60\\ \\mu\\mathrm s\\)、\\(T_\\phi=40\\ \\mu\\mathrm s\\) なら \\(1/T_2=1/120+1/40\\) なので、\\(T_2=30\\ \\mu\\mathrm s\\) です。赤道上の \\(|{+}\\rangle\\) から離調 50 kHz で出発すると、\\(2T_2=60\\ \\mu\\mathrm s\\) 後にはコヒーレンス \\(\\sqrt{x^2+y^2}\\) は \\(e^{-2}=0.135\\)、ベクトルは \\(3\\times360^\\circ\\) 回転し、\\(z=1-e^{-1}=0.632\\) なので、量子ビットが \\(|1\\rangle\\) にある確率は 0.184、純度は 0.709 です。純粋な位相緩和をなくすと \\(T_2=120\\ \\mu\\mathrm s\\) となり、これがとりうる最大の値です。"
+        ],
+        "caution": [
+          "The qubit is assumed cold enough that it relaxes all the way to \\(|0\\rangle\\) (a 5 GHz qubit at 20 mK is in its ground state with probability above 0.9999). Exponential dephasing assumes fast, Markovian noise; slow noise gives Gaussian decay and can be partly undone by a spin echo, which this model leaves out.",
+          "量子ビットは十分に冷たく、\\(|0\\rangle\\) まで完全に緩和するとしています（20 mK の 5 GHz の量子ビットは、0.9999 を超える確率で基底状態にあります）。指数関数的な位相緩和は、速いマルコフ的な雑音を仮定しています。ゆっくりした雑音ではガウス型の減衰になり、スピンエコーで部分的に打ち消せますが、このモデルではそれを省いています。"
+        ],
+        "question": [
+          "Why can \\(T_2\\) never be longer than \\(2T_1\\)?",
+          "\\(T_2\\) が \\(2T_1\\) より長くなれないのはなぜですか？"
+        ],
+        "answer": [
+          "The coherence \\(\\rho_{01}\\) is the amplitude of \\(|0\\rangle\\) times that of \\(|1\\rangle\\). If the population of \\(|1\\rangle\\) decays as \\(e^{-t/T_1}\\), its amplitude decays as \\(e^{-t/2T_1}\\), and so does \\(\\rho_{01}\\) even with no other disturbance. Any extra dephasing only makes it faster.",
+          "コヒーレンス \\(\\rho_{01}\\) は、\\(|0\\rangle\\) の振幅と \\(|1\\rangle\\) の振幅の積です。\\(|1\\rangle\\) の占有数が \\(e^{-t/T_1}\\) で減衰すれば、その振幅は \\(e^{-t/2T_1}\\) で減衰し、ほかに乱れがなくても \\(\\rho_{01}\\) も同じように減衰します。それ以上の位相緩和は、減衰を速めるだけです。"
+        ],
+        "params": [
+          [
+            "T1",
+            "Relaxation time \\(T_1\\) (\\(\\mu\\mathrm s\\))",
+            "エネルギー緩和時間 \\(T_1\\)（\\(\\mu\\mathrm s\\)）",
+            1,
+            200,
+            1,
+            60
+          ],
+          [
+            "Tphi",
+            "Pure dephasing time \\(T_\\phi\\) (\\(\\mu\\mathrm s\\); 1000 means none)",
+            "純粋な位相緩和時間 \\(T_\\phi\\)（\\(\\mu\\mathrm s\\)、1000 はなし）",
+            1,
+            1000,
+            1,
+            40
+          ],
+          [
+            "det",
+            "Detuning \\(\\Delta/2\\pi\\) (MHz)",
+            "離調 \\(\\Delta/2\\pi\\)（MHz）",
+            0,
+            0.5,
+            0.005,
+            0.05
+          ],
+          [
+            "th0",
+            "Starting polar angle \\(\\theta_0\\) (°)",
+            "出発点の極角 \\(\\theta_0\\)（°）",
+            0,
+            180,
+            1,
+            90
+          ]
+        ],
+        "source": "W. H. Zurek · Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75 (2003) 715",
+        "url": "https://arxiv.org/abs/quant-ph/0105127"
+      },
+      {
+        "id": "dmd-environment",
+        "title": [
+          "3. Entangling with the environment: why coherence disappears",
+          "3. 環境とのもつれ：コヒーレンスが消える理由"
+        ],
+        "body": [
+          "Where do relaxation and dephasing come from? The cleanest answer is a model in which nothing happens to the qubit at all. Let it interact with \\(N\\) environment spins through \\(H=\\sigma_z\\otimes\\sum_kg_k\\sigma_z^{(k)}\\). Its populations never change, because \\(\\sigma_z\\) is conserved; but each environment spin now turns one way if the qubit is \\(|0\\rangle\\) and the other way if it is \\(|1\\rangle\\). The whole system stays in a pure state, \\(a|0\\rangle|E_0(t)\\rangle+b|1\\rangle|E_1(t)\\rangle\\), yet the qubit’s own density matrix, found by tracing out the environment, has coherence \\(ab^*\\langle E_1|E_0\\rangle\\), and that overlap is a product of one factor \\(\\cos2g_kt\\) per spin. Each factor dips only a little, but the product of many falls like a Gaussian, \\(e^{-(t/\\tau_D)^2}\\), and faster the larger the environment. The qubit has not been disturbed: it has been recorded. With a few spins the record fades and coherence comes back; with many, the revivals move out of reach, which is decoherence. Change the number of spins and their polarization, and drag the time.",
+          "エネルギー緩和と位相緩和はどこから来るのでしょうか。最もすっきりした答えは、量子ビットにはまったく何も起きないモデルです。量子ビットを \\(N\\) 個の環境のスピンと \\(H=\\sigma_z\\otimes\\sum_kg_k\\sigma_z^{(k)}\\) で相互作用させます。\\(\\sigma_z\\) が保存されるので、占有数は決して変わりません。しかし環境の各スピンは、量子ビットが \\(|0\\rangle\\) なら一方へ、\\(|1\\rangle\\) なら逆へ回るようになります。全体の系は純粋状態 \\(a|0\\rangle|E_0(t)\\rangle+b|1\\rangle|E_1(t)\\rangle\\) のままですが、環境についてトレースをとって得られる量子ビット自身の密度行列のコヒーレンスは \\(ab^*\\langle E_1|E_0\\rangle\\) で、その重なりはスピン 1 個につき 1 つの因子 \\(\\cos2g_kt\\) の積になります。各因子は少し下がるだけですが、多数の積はガウス型 \\(e^{-(t/\\tau_D)^2}\\) で下がり、環境が大きいほど速くなります。量子ビットは乱されたのではなく、記録されたのです。スピンが少ないと記録は薄れ、コヒーレンスが戻ってきます。多いと回復は手の届かない先へ移り、これがデコヒーレンスです。スピンの数とその偏極を変え、時刻をドラッグしてください。"
+        ],
+        "formula": "|\\Psi(t)\\rangle=a|0\\rangle|E_0(t)\\rangle+b|1\\rangle|E_1(t)\\rangle,\\qquad \\rho_{01}(t)=ab^*\\langle E_1(t)|E_0(t)\\rangle=ab^*\\prod_{k=1}^N\\bigl(\\cos2g_kt+ip\\sin2g_kt\\bigr),\\qquad |r(t)|\\approx e^{-(t/\\tau_D)^2},\\ \\ \\tau_D=\\Bigl(2(1-p^2)\\sum_kg_k^2\\Bigr)^{-1/2}",
+        "example": [
+          "With six unpolarized spins whose couplings are 0.609, 0.624, 0.686, 0.672, 0.881 and 0.630 (in units of \\(g\\)), \\(\\sum g_k^2=2.857\\) and \\(\\tau_D=1/\\sqrt{5.713}=0.418/g\\). At \\(gt=0.6\\) the exact product gives \\(|r|=0.092\\) against the Gaussian estimate 0.128, and the qubit’s entropy is 0.994 bit: it is almost maximally entangled with the six spins. Because these couplings are similar, the record partly fades again, and at \\(gt=5.0\\) the coherence revives to 0.60. A single spin with \\(g_1=0.609\\) gives \\(|r|=|\\cos1.218\\,gt|\\), which returns to 1 at \\(gt=2.58\\).",
+          "結合定数が 0.609、0.624、0.686、0.672、0.881、0.630（\\(g\\) 単位）の、偏極していない 6 個のスピンでは、\\(\\sum g_k^2=2.857\\)、\\(\\tau_D=1/\\sqrt{5.713}=0.418/g\\) です。\\(gt=0.6\\) で、厳密な積は \\(|r|=0.092\\) を与え、ガウス型の見積もりは 0.128 です。量子ビットのエントロピーは 0.994 ビットで、6 個のスピンとほぼ最大限にもつれています。これらの結合定数は似ているので、記録はまた部分的に薄れ、\\(gt=5.0\\) でコヒーレンスは 0.60 まで回復します。\\(g_1=0.609\\) のスピン 1 個だけなら \\(|r|=|\\cos1.218\\,gt|\\) で、\\(gt=2.58\\) で 1 に戻ります。"
+        ],
+        "caution": [
+          "The couplings are drawn once from a uniform distribution between 0.2 and 1 and kept fixed, so the same spin count always gives the same curve. The environment spins do not interact with one another and have no dynamics of their own. Real environments, phonons, photons, nuclear spins or two-level defects, have continuous spectra, which turn the revivals into permanent decay and, at finite temperature, also drive energy relaxation.",
+          "結合定数は 0.2 から 1 の一様分布から 1 度だけ抜き出して固定しているので、同じスピンの数ならいつも同じ曲線になります。環境のスピンどうしは相互作用せず、それ自身の運動ももちません。実際の環境（フォノン、光子、核スピン、2 準位の欠陥）は連続的なスペクトルをもち、回復を永久的な減衰に変え、有限温度ではエネルギー緩和も引き起こします。"
+        ],
+        "question": [
+          "If an environment spin starts in an eigenstate of its coupling, does it decohere the qubit?",
+          "環境のスピンが結合の固有状態から出発するとき、量子ビットのデコヒーレンスを起こしますか？"
+        ],
+        "answer": [
+          "No. With \\(p=1\\) the spin only acquires a phase that depends on the qubit, so \\(|E_0\\rangle\\) and \\(|E_1\\rangle\\) differ by a phase and their overlap has modulus one. The qubit precesses but keeps its coherence: an environment decoheres only to the extent that it records.",
+          "起こしません。\\(p=1\\) では、スピンは量子ビットに依存する位相を受け取るだけなので、\\(|E_0\\rangle\\) と \\(|E_1\\rangle\\) は位相だけが違い、重なりの絶対値は 1 です。量子ビットは歳差運動しますが、コヒーレンスは保たれます。環境は、記録する分だけデコヒーレンスを起こすのです。"
+        ],
+        "params": [
+          [
+            "N",
+            "Environment spins \\(N\\)",
+            "環境のスピンの数 \\(N\\)",
+            1,
+            60,
+            1,
+            6
+          ],
+          [
+            "pol",
+            "Environment polarization \\(p\\)",
+            "環境の偏極 \\(p\\)",
+            0,
+            1,
+            0.01,
+            0
+          ],
+          [
+            "t",
+            "Time \\(g\\,t\\)",
+            "時刻 \\(g\\,t\\)",
+            0,
+            6,
+            0.01,
+            0.6
+          ]
+        ],
+        "source": "W. H. Zurek · Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75 (2003) 715",
+        "url": "https://arxiv.org/abs/quant-ph/0105127"
+      }
+    ]
+  },
+  {
+    "slug": "numerical-linear-algebra",
+    "title": [
+      "Numerical linear algebra: LU, QR, conditioning and Krylov methods",
+      "数値線形代数：LU分解、QR分解、条件数、クリロフ部分空間法"
+    ],
+    "description": [
+      "Numerical linear algebra is the study of how to solve \\(Ax=b\\), least squares and eigenvalue problems on a computer, where every number carries a relative rounding error of about \\(u\\approx1.1\\times10^{-16}\\) and the matrices may have millions of rows. Two separate questions decide whether an answer can be trusted. The first is about the problem: its condition number \\(\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|=\\sigma_{\\max}/\\sigma_{\\min}\\) bounds how far a relative change in the data can move the solution, \\(\\|\\delta x\\|/\\|x\\|\\le\\kappa(A)\\,\\|\\delta b\\|/\\|b\\|\\), so about \\(\\log_{10}\\kappa\\) digits are at risk whatever method is used. The second is about the algorithm: a backward stable method returns the exact solution of a nearby problem, \\((A+\\delta A)\\hat x=b\\) with \\(\\|\\delta A\\|/\\|A\\|\\) a modest multiple of \\(u\\), and then the forward error is at most about \\(\\kappa(A)\\,u\\). Gaussian elimination factors \\(PA=LU\\) in \\(\\tfrac23n^3\\) operations. Without row exchanges it can fail on a perfectly well conditioned matrix; with partial pivoting it is backward stable in practice, and its error is controlled by the growth of the entries of \\(U\\). Householder reflections or Givens rotations give \\(A=QR\\) with an orthogonal \\(Q\\) that cannot amplify errors, the standard route to least squares. For large sparse matrices, where a factorization would fill in, Krylov methods work only with products \\(Av\\) and look for the best approximation in \\(\\mathcal K_k=\\operatorname{span}\\{r_0,Ar_0,\\dots,A^{k-1}r_0\\}\\). For a symmetric positive definite \\(A\\) the conjugate gradient method finds it with a few vectors of memory, minimizing the error in the energy norm at a rate set by \\(\\sqrt\\kappa\\). The experiments solve a \\(2\\times2\\) system in short decimal arithmetic with and without pivoting and by a rotation, perturb the right-hand side of a matrix whose condition number you choose, and race conjugate gradients against steepest descent inside a level surface of a quadratic in three dimensions.",
+      "数値線形代数は、\\(Ax=b\\)、最小二乗問題、固有値問題を計算機で解く方法を調べる分野です。計算機ではすべての数が約 \\(u\\approx1.1\\times10^{-16}\\) の相対的な丸め誤差をもち、行列は数百万行に及ぶこともあります。答えを信頼できるかどうかは、別々の 2 つの問いで決まります。1 つ目は問題についての問いです。条件数 \\(\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|=\\sigma_{\\max}/\\sigma_{\\min}\\) は、データの相対的な変化が解をどこまで動かしうるかを \\(\\|\\delta x\\|/\\|x\\|\\le\\kappa(A)\\,\\|\\delta b\\|/\\|b\\|\\) と抑えます。したがって、どんな方法を使っても約 \\(\\log_{10}\\kappa\\) 桁が危うくなります。2 つ目はアルゴリズムについての問いです。後退安定な方法は、近くの問題 \\((A+\\delta A)\\hat x=b\\) の厳密解を返します。ここで \\(\\|\\delta A\\|/\\|A\\|\\) は \\(u\\) のほどよい倍数で、このとき前進誤差は高々およそ \\(\\kappa(A)\\,u\\) です。ガウスの消去法は \\(\\tfrac23n^3\\) 回の演算で \\(PA=LU\\) と分解します。行の交換をしないと、条件のまったく良い行列でも失敗することがあります。部分ピボット選択を行えば実用上は後退安定で、その誤差は \\(U\\) の成分の増大で決まります。ハウスホルダー鏡映やギブンス回転は、誤差を増幅しえない直交行列 \\(Q\\) による \\(A=QR\\) を与え、最小二乗法の標準的な道具です。分解するとフィルインが起こる大きな疎行列では、クリロフ部分空間法は積 \\(Av\\) だけを使い、\\(\\mathcal K_k=\\operatorname{span}\\{r_0,Ar_0,\\dots,A^{k-1}r_0\\}\\) の中で最良の近似を探します。対称正定値な \\(A\\) に対しては、共役勾配法がわずかなベクトルの記憶だけでそれを見つけ、\\(\\sqrt\\kappa\\) で決まる速さでエネルギーノルムの誤差を最小化します。ここでの実験では、\\(2\\times2\\) の連立方程式を短い 10 進演算で、ピボット選択なし・ありと回転の 3 通りで解き、条件数を選べる行列の右辺を摂動し、3 次元の 2 次関数の等位面の中で共役勾配法と最急降下法を競わせます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Matrices, determinants and inverses; eigenvalues and eigenvectors of symmetric matrices; the singular value decomposition; floating-point numbers and rounding",
+      "行列・行列式・逆行列、対称行列の固有値と固有ベクトル、特異値分解、浮動小数点数と丸め"
+    ],
+    "source": "MIT OpenCourseWare · 18.335J Introduction to Numerical Methods (Spring 2019)",
+    "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/",
+    "labs": [
+      {
+        "id": "nla-pivot",
+        "title": [
+          "1. Pivoting: the growth factor and the error it causes",
+          "1. ピボット選択：成長因子とそれが生む誤差"
+        ],
+        "body": [
+          "Elimination solves \\(Ax=b\\) by subtracting multiples of one row from the others until the matrix is upper triangular, which is the same as factoring \\(A=LU\\). Take the system \\(\\varepsilon x_1+x_2=1\\), \\(x_1+x_2=2\\) with a tiny \\(\\varepsilon\\). Its solution is \\(x_1=1/(1-\\varepsilon)\\), \\(x_2=(1-2\\varepsilon)/(1-\\varepsilon)\\), both very close to \\(1\\), and the matrix is perfectly well conditioned, \\(\\kappa_\\infty(A)\\approx4\\). Eliminate with the tiny entry as the pivot and the multiplier is \\(\\ell_{21}=1/\\varepsilon\\). The new corner entry \\(u_{22}=1-1/\\varepsilon\\) and the new right side \\(2-1/\\varepsilon\\) are huge, and in arithmetic that keeps \\(t\\) significant digits the \\(1\\) and the \\(2\\) are rounded away once \\(1/\\varepsilon\\) exceeds \\(10^t\\). Back substitution still finds \\(x_2\\approx1\\), but then \\(x_1=(1-x_2)/\\varepsilon\\) divides the leftover rounding error by \\(\\varepsilon\\), and the computed \\(x_1\\) can come out as \\(0\\). Nothing about the problem caused this: the algorithm created entries of size \\(1/\\varepsilon\\), and the information in the small entries was lost beside them. Swapping the two rows first, partial pivoting, makes the pivot the largest entry in its column, so every multiplier has \\(|\\ell_{ij}|\\le1\\), the entries of \\(U\\) stay the size of those of \\(A\\), and the error falls to the level of the unit roundoff \\(u=\\tfrac12\\cdot10^{1-t}\\). The growth factor \\(\\rho=\\max|u_{ij}|/\\max|a_{ij}|\\) measures the danger: Wilkinson's analysis bounds the backward error of elimination by a modest multiple of \\(\\rho\\,u\\). With partial pivoting \\(\\rho\\le2^{n-1}\\), a bound reached only by contrived matrices. The orthogonal route, a rotation that zeros \\(a_{21}\\) to give \\(A=QR\\), keeps \\(\\rho\\le\\sqrt2\\) here with no pivoting at all, at about twice the cost. Drag the gold point along the \\(\\varepsilon\\) axis on the right and change the number of digits: the error without pivoting follows the line \\(u/\\varepsilon\\) until it saturates at \\(100\\%\\).",
+          "消去法は、ある行の定数倍を他の行から引いていき、行列を上三角にすることで \\(Ax=b\\) を解きます。これは \\(A=LU\\) と分解するのと同じことです。\\(\\varepsilon\\) をごく小さくして連立方程式 \\(\\varepsilon x_1+x_2=1\\)、\\(x_1+x_2=2\\) を考えます。解は \\(x_1=1/(1-\\varepsilon)\\)、\\(x_2=(1-2\\varepsilon)/(1-\\varepsilon)\\) で、どちらも \\(1\\) にごく近く、行列の条件はまったく良好で \\(\\kappa_\\infty(A)\\approx4\\) です。小さな成分をピボットにして消去すると、乗数は \\(\\ell_{21}=1/\\varepsilon\\) になります。新しい右下の成分 \\(u_{22}=1-1/\\varepsilon\\) と新しい右辺 \\(2-1/\\varepsilon\\) は巨大で、有効数字 \\(t\\) 桁を保つ演算では、\\(1/\\varepsilon\\) が \\(10^t\\) を超えたとたんに \\(1\\) と \\(2\\) が丸めで消えます。後退代入でも \\(x_2\\approx1\\) は求まりますが、そのあと \\(x_1=(1-x_2)/\\varepsilon\\) は残った丸め誤差を \\(\\varepsilon\\) で割るので、計算した \\(x_1\\) は \\(0\\) になることさえあります。原因は問題のほうにはありません。アルゴリズムが大きさ \\(1/\\varepsilon\\) の成分を作り出し、その横で小さな成分の情報が失われたのです。先に 2 つの行を入れ替える部分ピボット選択を行うと、ピボットはその列で最大の成分になるので、乗数はすべて \\(|\\ell_{ij}|\\le1\\) を満たし、\\(U\\) の成分は \\(A\\) の成分と同じ程度の大きさにとどまり、誤差は単位丸め誤差 \\(u=\\tfrac12\\cdot10^{1-t}\\) の程度まで下がります。危険の度合いを測るのが成長因子 \\(\\rho=\\max|u_{ij}|/\\max|a_{ij}|\\) で、ウィルキンソンの解析は消去法の後退誤差を \\(\\rho\\,u\\) のほどよい倍数で抑えます。部分ピボット選択では \\(\\rho\\le2^{n-1}\\) で、この上界に達するのはわざと作った行列だけです。直交変換による方法、つまり \\(a_{21}\\) を消す回転で \\(A=QR\\) とする方法では、ピボット選択なしでもここでは \\(\\rho\\le\\sqrt2\\) に保たれ、費用は約 2 倍です。右の図の金色の点を \\(\\varepsilon\\) 軸に沿ってドラッグし、桁数を変えてみてください。ピボット選択なしの誤差は、\\(100\\%\\) で頭打ちになるまで直線 \\(u/\\varepsilon\\) に沿って増えます。"
+        ],
+        "formula": "\\ell_{21}=\\frac{a_{21}}{a_{11}},\\qquad u_{22}=a_{22}-\\ell_{21}a_{12},\\qquad \\rho=\\frac{\\max|u_{ij}|}{\\max|a_{ij}|},\\qquad \\frac{\\|\\hat x-x\\|}{\\|x\\|}\\lesssim\\kappa(A)\\,\\rho\\,u",
+        "example": [
+          "With \\(t=4\\) digits and \\(\\varepsilon=10^{-5}\\), elimination without pivoting has \\(\\ell_{21}=10^5\\) and \\(u_{22}=\\mathrm{fl}(1-10^5)=-1.000\\times10^5\\), so \\(x_2=1\\) and \\(x_1=(1-1)/10^{-5}=0\\): an error of \\(100\\%\\). With the rows swapped, \\(\\ell_{21}=10^{-5}\\) and \\(u_{22}=\\mathrm{fl}(1-10^{-5})=1.000\\), and the computed \\(x=(1,1)\\) is correct to all four digits.",
+          "\\(t=4\\) 桁、\\(\\varepsilon=10^{-5}\\) では、ピボット選択なしの消去で \\(\\ell_{21}=10^5\\)、\\(u_{22}=\\mathrm{fl}(1-10^5)=-1.000\\times10^5\\) となるので、\\(x_2=1\\)、\\(x_1=(1-1)/10^{-5}=0\\) で、誤差は \\(100\\%\\) です。行を入れ替えると \\(\\ell_{21}=10^{-5}\\)、\\(u_{22}=\\mathrm{fl}(1-10^{-5})=1.000\\) で、計算した \\(x=(1,1)\\) は 4 桁すべて正しくなります。"
+        ],
+        "caution": [
+          "The arithmetic here keeps \\(t\\) significant decimal digits and rounds after every operation, a model of floating point; IEEE double precision has \\(t\\approx16\\), where the same mechanism costs \\(\\log_{10}(1/\\varepsilon)\\) digits. Pivoting cures instability, not ill conditioning: on a nearly singular matrix every method loses about \\(\\log_{10}\\kappa\\) digits.",
+          "ここでの演算は有効数字 \\(t\\) 桁の 10 進数で、演算ごとに丸める浮動小数点の模型です。IEEE 倍精度は \\(t\\approx16\\) で、同じしくみで \\(\\log_{10}(1/\\varepsilon)\\) 桁が失われます。ピボット選択が治すのは不安定性で、悪条件ではありません。ほとんど特異な行列では、どの方法でも約 \\(\\log_{10}\\kappa\\) 桁が失われます。"
+        ],
+        "question": [
+          "Why is the computed \\(x_2\\) accurate without pivoting while \\(x_1\\) is wrong?",
+          "ピボット選択なしでも \\(x_2\\) は正確なのに、\\(x_1\\) が誤っているのはなぜですか？"
+        ],
+        "answer": [
+          "\\(x_2\\) is the ratio of two huge numbers, each rounded with relative error about \\(u\\), so it is right to about \\(u\\). Then \\(x_1=(1-x_2)/\\varepsilon\\) cancels the leading digits and divides the remaining absolute error by the tiny pivot, giving an error of about \\(u/\\varepsilon\\).",
+          "\\(x_2\\) は、それぞれ相対誤差約 \\(u\\) で丸められた 2 つの巨大な数の比なので、およそ \\(u\\) の精度で正しくなります。そのあと \\(x_1=(1-x_2)/\\varepsilon\\) は上位の桁を打ち消し合い、残った絶対誤差を小さなピボットで割るので、誤差は約 \\(u/\\varepsilon\\) になります。"
+        ],
+        "params": [
+          [
+            "le",
+            "Small entry \\(\\log_{10}\\varepsilon\\)",
+            "小さな成分 \\(\\log_{10}\\varepsilon\\)",
+            -12,
+            -0.5,
+            0.1,
+            -5
+          ],
+          [
+            "t",
+            "Significant digits \\(t\\)",
+            "有効数字 \\(t\\)",
+            3,
+            12,
+            1,
+            4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.335J Introduction to Numerical Methods (Spring 2019)",
+        "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
+      },
+      {
+        "id": "nla-condition",
+        "title": [
+          "2. The condition number: how far an answer can move",
+          "2. 条件数：答えがどこまで動きうるか"
+        ],
+        "body": [
+          "For a square invertible \\(A\\), the singular value decomposition \\(A=U\\Sigma V^{\\mathsf T}\\) says that \\(A\\) turns the unit circle into an ellipse with semi-axes \\(\\sigma_1\\mathbf u_1\\) and \\(\\sigma_2\\mathbf u_2\\), drawn on the left. Solving \\(Ax=b\\) runs the map backwards, and \\(A^{-1}\\) stretches by \\(1/\\sigma_2\\) along \\(\\mathbf u_2\\), the short axis of that ellipse, but only by \\(1/\\sigma_1\\) along \\(\\mathbf u_1\\). Now perturb the data: \\(b\\) becomes \\(b+\\delta b\\) with \\(\\|\\delta b\\|=r\\|b\\|\\), anywhere on the small orange circle around \\(b\\). The solutions fill an ellipse around \\(x=A^{-1}b\\) with semi-axes \\(r\\|b\\|/\\sigma_1\\) along \\(\\mathbf v_1\\) and \\(r\\|b\\|/\\sigma_2\\) along \\(\\mathbf v_2\\). The relative change in the answer divided by the relative change in the data is the amplification factor, and it lies between \\(1/\\kappa\\) and \\(\\kappa=\\sigma_1/\\sigma_2\\). The worst case needs two things at once: \\(b\\) along \\(\\mathbf u_1\\), so that \\(x\\) is as small as it can be for its \\(\\|b\\|\\), and \\(\\delta b\\) along \\(\\mathbf u_2\\), so that its preimage is as large as it can be. Drag \\(b\\) and \\(\\delta b\\) to find it: the readout's ratio reaches \\(\\kappa\\) exactly there. This is the meaning of \\(\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|\\), a statement about the problem made before any algorithm is chosen. In floating point \\(b\\) is already uncertain in its last digit, \\(r\\approx u\\), so a solution can lose up to \\(\\log_{10}\\kappa\\) decimal digits however it is computed, and a backward stable method loses no more than that. The same bound holds to first order for perturbations of \\(A\\) itself, \\(\\|\\delta x\\|/\\|x\\|\\lesssim\\kappa\\,\\|\\delta A\\|/\\|A\\|\\). Turn \\(\\kappa\\) up to \\(1000\\) and the ellipse of possible answers becomes a long needle along \\(\\mathbf v_2\\): the data pin down the component of \\(x\\) along \\(\\mathbf v_1\\) well and the component along \\(\\mathbf v_2\\) badly, which is what an ill conditioned problem looks like.",
+          "正方で正則な \\(A\\) について、特異値分解 \\(A=U\\Sigma V^{\\mathsf T}\\) は、\\(A\\) が単位円を半軸 \\(\\sigma_1\\mathbf u_1\\) と \\(\\sigma_2\\mathbf u_2\\) の楕円に変えることを示しています（左の図）。\\(Ax=b\\) を解くのはこの写像を逆にたどることで、\\(A^{-1}\\) はその楕円の短軸 \\(\\mathbf u_2\\) の方向には \\(1/\\sigma_2\\) 倍に伸ばしますが、\\(\\mathbf u_1\\) の方向には \\(1/\\sigma_1\\) 倍しか伸ばしません。ここでデータを摂動します。\\(b\\) が \\(\\|\\delta b\\|=r\\|b\\|\\) の \\(b+\\delta b\\) になり、\\(\\delta b\\) は \\(b\\) のまわりの小さなオレンジの円の上のどこでもよいとします。解は \\(x=A^{-1}b\\) のまわりの楕円を埋め、その半軸は \\(\\mathbf v_1\\) 方向に \\(r\\|b\\|/\\sigma_1\\)、\\(\\mathbf v_2\\) 方向に \\(r\\|b\\|/\\sigma_2\\) です。答えの相対的な変化をデータの相対的な変化で割ったものが増幅率で、\\(1/\\kappa\\) と \\(\\kappa=\\sigma_1/\\sigma_2\\) の間にあります。最悪の場合には 2 つの条件が同時に必要です。\\(b\\) が \\(\\mathbf u_1\\) の方向にあって、\\(\\|b\\|\\) に対して \\(x\\) ができるだけ小さくなること、そして \\(\\delta b\\) が \\(\\mathbf u_2\\) の方向にあって、その逆像ができるだけ大きくなることです。\\(b\\) と \\(\\delta b\\) をドラッグして探してみてください。読み取り欄の比はちょうどそこで \\(\\kappa\\) に達します。これが \\(\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|\\) の意味で、アルゴリズムを選ぶ前の、問題についての主張です。浮動小数点では \\(b\\) はすでに最後の桁が不確かで \\(r\\approx u\\) なので、どう計算しても解は最大 \\(\\log_{10}\\kappa\\) 桁を失いえて、後退安定な方法が失うのはそれ以下です。\\(A\\) 自体の摂動についても 1 次の近似で同じ評価 \\(\\|\\delta x\\|/\\|x\\|\\lesssim\\kappa\\,\\|\\delta A\\|/\\|A\\|\\) が成り立ちます。\\(\\kappa\\) を \\(1000\\) まで上げると、ありうる答えの楕円は \\(\\mathbf v_2\\) 方向の細長い針になります。データは \\(x\\) の \\(\\mathbf v_1\\) 方向の成分をよく決めますが、\\(\\mathbf v_2\\) 方向の成分はほとんど決めません。これが悪条件の問題の姿です。"
+        ],
+        "formula": "A=U\\Sigma V^{\\mathsf T},\\qquad \\kappa(A)=\\|A\\|_2\\,\\|A^{-1}\\|_2=\\frac{\\sigma_1}{\\sigma_2},\\qquad \\frac{\\|\\delta x\\|}{\\|x\\|}\\le\\kappa(A)\\,\\frac{\\|\\delta b\\|}{\\|b\\|}",
+        "example": [
+          "The matrix with rows \\((1,1)\\) and \\((1,1.001)\\) has \\(\\sigma_1\\approx2.0005\\) and \\(\\sigma_2\\approx5.0\\times10^{-4}\\), so \\(\\kappa\\approx4002\\). With \\(b=(2,2.001)\\) the solution is \\(x=(1,1)\\). Changing \\(b_2\\) to \\(2.002\\), a relative change of \\(3.5\\times10^{-4}\\), gives \\(x=(0,2)\\), a relative change of \\(1\\): an amplification of about \\(2829\\).",
+          "行が \\((1,1)\\) と \\((1,1.001)\\) の行列は \\(\\sigma_1\\approx2.0005\\)、\\(\\sigma_2\\approx5.0\\times10^{-4}\\) なので \\(\\kappa\\approx4002\\) です。\\(b=(2,2.001)\\) なら解は \\(x=(1,1)\\) です。\\(b_2\\) を \\(2.002\\) に変える相対変化 \\(3.5\\times10^{-4}\\) で解は \\(x=(0,2)\\) になり、相対変化は \\(1\\) です。増幅率は約 \\(2829\\) です。"
+        ],
+        "caution": [
+          "The bound is about the worst direction; for a particular \\(b\\) and \\(\\delta b\\) the actual amplification can be far smaller. Conditioning is not a small determinant: \\(10^{-3}I\\) has determinant \\(10^{-6}\\) in two dimensions yet \\(\\kappa=1\\). The \\(x\\) panel is rescaled to fit, so its scale changes with \\(\\kappa\\).",
+          "この評価は最悪の方向についてのもので、特定の \\(b\\) と \\(\\delta b\\) では実際の増幅率はずっと小さいこともあります。悪条件は行列式が小さいことではありません。2 次元の \\(10^{-3}I\\) の行列式は \\(10^{-6}\\) ですが、\\(\\kappa=1\\) です。\\(x\\) の図は収まるように縮尺を変えるので、\\(\\kappa\\) によって縮尺が変わります。"
+        ],
+        "question": [
+          "For a fixed \\(b\\), which direction of \\(\\delta b\\) does the least damage?",
+          "\\(b\\) を固定したとき、どの方向の \\(\\delta b\\) が最も害が少ないですか？"
+        ],
+        "answer": [
+          "Along \\(\\mathbf u_1\\): its preimage \\(\\delta x=(\\|\\delta b\\|/\\sigma_1)\\,\\mathbf v_1\\) is as short as possible, \\(\\|\\delta x\\|=\\|\\delta b\\|/\\sigma_1\\).",
+          "\\(\\mathbf u_1\\) の方向です。その逆像 \\(\\delta x=(\\|\\delta b\\|/\\sigma_1)\\,\\mathbf v_1\\) は可能な限り短く、\\(\\|\\delta x\\|=\\|\\delta b\\|/\\sigma_1\\) です。"
+        ],
+        "params": [
+          [
+            "lk",
+            "Condition number \\(\\log_{10}\\kappa\\)",
+            "条件数 \\(\\log_{10}\\kappa\\)",
+            0,
+            3,
+            0.05,
+            1.3
+          ],
+          [
+            "th",
+            "Output axis angle \\(\\theta\\) of \\(\\mathbf u_1\\) (°)",
+            "\\(\\mathbf u_1\\) の向き \\(\\theta\\)（°）",
+            0,
+            180,
+            1,
+            25
+          ],
+          [
+            "bang",
+            "Direction of \\(b\\) (°)",
+            "\\(b\\) の向き（°）",
+            0,
+            360,
+            1,
+            30
+          ],
+          [
+            "dang",
+            "Direction of \\(\\delta b\\) (°)",
+            "\\(\\delta b\\) の向き（°）",
+            0,
+            360,
+            1,
+            125
+          ],
+          [
+            "r",
+            "Relative size \\(r=\\|\\delta b\\|/\\|b\\|\\)",
+            "相対的な大きさ \\(r=\\|\\delta b\\|/\\|b\\|\\)",
+            0.02,
+            0.3,
+            0.01,
+            0.12
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.335J Introduction to Numerical Methods (Spring 2019)",
+        "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
+      },
+      {
+        "id": "nla-cg",
+        "title": [
+          "3. Conjugate gradients against steepest descent",
+          "3. 共役勾配法と最急降下法"
+        ],
+        "body": [
+          "For a symmetric positive definite \\(A\\), solving \\(Ax=b\\) is the same as minimizing the quadratic \\(f(x)=\\tfrac12x^{\\mathsf T}Ax-b^{\\mathsf T}x\\), whose gradient is the residual with a minus sign, \\(\\nabla f=Ax-b=-r\\). Its level sets are ellipsoids with axes along the eigenvectors of \\(A\\) and semi-axes proportional to \\(1/\\sqrt{\\lambda_i}\\); the scene shows one of them in three dimensions, with the solution at its center. Steepest descent moves along \\(r_k\\) to the lowest point on that line, \\(\\alpha_k=r_k^{\\mathsf T}r_k/r_k^{\\mathsf T}Ar_k\\). Each new gradient is orthogonal to the last, so in a long thin ellipsoid the path zigzags across the valley, and the error in the energy norm \\(\\|e\\|_A=\\sqrt{e^{\\mathsf T}Ae}\\) shrinks per step by at most \\((\\kappa-1)/(\\kappa+1)\\), with \\(\\kappa=\\lambda_{\\max}/\\lambda_{\\min}\\). Conjugate gradients, published by Hestenes and Stiefel in 1952, keeps one more vector. Each search direction is made \\(A\\)-conjugate to all the previous ones, \\(p_i^{\\mathsf T}Ap_j=0\\), by adding to the residual a multiple \\(\\beta_k=r_{k+1}^{\\mathsf T}r_{k+1}/r_k^{\\mathsf T}r_k\\) of the old direction. Conjugacy means that a minimization along \\(p_k\\) never spoils the earlier ones, so \\(x_k\\) minimizes \\(\\|e\\|_A\\) over the whole Krylov space \\(x_0+\\operatorname{span}\\{r_0,Ar_0,\\dots,A^{k-1}r_0\\}\\). In exact arithmetic it therefore finishes in at most \\(n\\) steps, three in the scene, and with many unknowns it reaches a useful accuracy far sooner. The error is \\(\\min_p\\|p(A)e_0\\|_A\\) over polynomials of degree \\(k\\) with \\(p(0)=1\\), and a scaled Chebyshev polynomial on \\([\\lambda_{\\min},\\lambda_{\\max}]\\) gives \\(\\|e_k\\|_A\\le2\\bigl(\\tfrac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\bigr)^k\\|e_0\\|_A\\). The number of steps for a fixed accuracy grows like \\(\\sqrt\\kappa\\) instead of \\(\\kappa\\): for \\(\\kappa=10^4\\), about a hundred times fewer. The right panel runs both methods on a \\(200\\times200\\) diagonal matrix with eigenvalues spread evenly over \\([1,\\kappa]\\) and compares them with the two bounds. Drag the gold starting point over the outer level surface, and press Play to run the iterations.",
+          "対称正定値な \\(A\\) について、\\(Ax=b\\) を解くことは 2 次関数 \\(f(x)=\\tfrac12x^{\\mathsf T}Ax-b^{\\mathsf T}x\\) を最小化することと同じで、その勾配は残差の符号を変えたもの \\(\\nabla f=Ax-b=-r\\) です。等位集合は、\\(A\\) の固有ベクトルの方向に軸をもち、半軸が \\(1/\\sqrt{\\lambda_i}\\) に比例する楕円体です。3D の図はその 1 つを 3 次元で示していて、解はその中心にあります。最急降下法は \\(r_k\\) の方向に進み、その直線上の最も低い点 \\(\\alpha_k=r_k^{\\mathsf T}r_k/r_k^{\\mathsf T}Ar_k\\) で止まります。新しい勾配はいつも直前の勾配と直交するので、細長い楕円体の中では道筋は谷を横切ってジグザグに進み、エネルギーノルム \\(\\|e\\|_A=\\sqrt{e^{\\mathsf T}Ae}\\) の誤差は 1 ステップで高々 \\((\\kappa-1)/(\\kappa+1)\\) 倍にしか縮みません。ここで \\(\\kappa=\\lambda_{\\max}/\\lambda_{\\min}\\) です。1952 年にヘステネスとスティーフェルが発表した共役勾配法は、ベクトルをもう 1 つ覚えておきます。残差に古い方向の \\(\\beta_k=r_{k+1}^{\\mathsf T}r_{k+1}/r_k^{\\mathsf T}r_k\\) 倍を加えることで、各探索方向をそれまでのすべての方向と \\(A\\) 共役 \\(p_i^{\\mathsf T}Ap_j=0\\) にします。共役であるため、\\(p_k\\) に沿った最小化がそれまでの最小化を台無しにすることはなく、\\(x_k\\) はクリロフ空間 \\(x_0+\\operatorname{span}\\{r_0,Ar_0,\\dots,A^{k-1}r_0\\}\\) 全体で \\(\\|e\\|_A\\) を最小化します。したがって厳密な演算では高々 \\(n\\) ステップで終わり（図では 3 ステップ）、未知数が多いときにはずっと早く実用的な精度に達します。誤差は \\(p(0)=1\\) を満たす \\(k\\) 次の多項式についての \\(\\min_p\\|p(A)e_0\\|_A\\) で、\\([\\lambda_{\\min},\\lambda_{\\max}]\\) に合わせて縮尺したチェビシェフ多項式から \\(\\|e_k\\|_A\\le2\\bigl(\\tfrac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\bigr)^k\\|e_0\\|_A\\) が得られます。一定の精度に必要なステップ数は \\(\\kappa\\) ではなく \\(\\sqrt\\kappa\\) のように増え、\\(\\kappa=10^4\\) ならおよそ 100 分の 1 です。右の図は、固有値が \\([1,\\kappa]\\) に等間隔に並ぶ \\(200\\times200\\) の対角行列で両方の方法を走らせ、2 つの上界と比べています。金色の出発点を外側の等位面の上でドラッグし、再生を押すと反復が進みます。"
+        ],
+        "formula": "x_{k+1}=x_k+\\alpha_kp_k,\\quad \\alpha_k=\\frac{r_k^{\\mathsf T}r_k}{p_k^{\\mathsf T}Ap_k},\\quad p_{k+1}=r_{k+1}+\\beta_kp_k,\\quad \\|e_k\\|_A\\le2\\Bigl(\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\Bigr)^k\\|e_0\\|_A",
+        "example": [
+          "With \\(\\kappa=100\\), steepest descent's factor is \\(99/101\\approx0.980\\), so reducing the error by \\(10^{-6}\\) can take \\(\\ln10^6/\\ln(101/99)\\approx691\\) steps. The conjugate gradient factor is \\(9/11\\approx0.818\\), and \\(\\ln(2\\cdot10^6)/\\ln(11/9)\\approx73\\) steps suffice.",
+          "\\(\\kappa=100\\) では最急降下法の係数は \\(99/101\\approx0.980\\) なので、誤差を \\(10^{-6}\\) 倍にするには \\(\\ln10^6/\\ln(101/99)\\approx691\\) ステップかかることがあります。共役勾配法の係数は \\(9/11\\approx0.818\\) で、\\(\\ln(2\\cdot10^6)/\\ln(11/9)\\approx73\\) ステップで足ります。"
+        ],
+        "caution": [
+          "In floating point the directions slowly lose conjugacy, so conjugate gradients does not stop exactly at step \\(n\\), but it still converges, and on large problems \\(n\\) steps are never wanted. The bound depends only on \\(\\kappa\\); clustered eigenvalues make the method much faster than the bound, which is what preconditioning aims for when it replaces \\(A\\) by \\(M^{-1}A\\).",
+          "浮動小数点では方向が少しずつ共役性を失うので、共役勾配法はちょうど \\(n\\) ステップでは止まりませんが、それでも収束します。大きな問題で \\(n\\) ステップも回すことはありません。上界は \\(\\kappa\\) だけで決まります。固有値が集まっているとこの方法は上界よりずっと速くなり、\\(A\\) を \\(M^{-1}A\\) に置き換える前処理が狙うのはそれです。"
+        ],
+        "question": [
+          "Why does conjugate gradients solve the \\(3\\times3\\) problem in three steps from any starting point?",
+          "共役勾配法が \\(3\\times3\\) の問題を、どの出発点からでも 3 ステップで解くのはなぜですか？"
+        ],
+        "answer": [
+          "The three directions are \\(A\\)-conjugate, hence linearly independent and a basis of \\(\\mathbb R^3\\). Writing \\(e_0\\) in that basis, each exact line minimization removes exactly one component, so after three steps the error is zero.",
+          "3 つの方向は \\(A\\) 共役なので一次独立で、\\(\\mathbb R^3\\) の基底になります。\\(e_0\\) をその基底で書くと、各ステップの厳密な直線上の最小化がちょうど 1 つの成分を取り除くので、3 ステップで誤差は 0 になります。"
+        ],
+        "params": [
+          [
+            "lk",
+            "Condition number \\(\\log_{10}\\kappa\\)",
+            "条件数 \\(\\log_{10}\\kappa\\)",
+            0.3,
+            3,
+            0.05,
+            1.4
+          ],
+          [
+            "az",
+            "Starting point: longitude (°)",
+            "出発点：経度（°）",
+            -180,
+            180,
+            1,
+            35
+          ],
+          [
+            "el",
+            "Starting point: latitude (°)",
+            "出発点：緯度（°）",
+            -80,
+            80,
+            1,
+            25
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.335J Introduction to Numerical Methods (Spring 2019)",
+        "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
+      }
+    ]
+  },
+  {
+    "slug": "dirac-equation",
+    "title": [
+      "Relativistic quantum mechanics: the Klein–Gordon and Dirac equations",
+      "相対論的量子力学：クライン＝ゴルドン方程式とディラック方程式"
+    ],
+    "description": [
+      "Relativistic quantum mechanics asks for a wave equation that respects \\(E^2=p^2c^2+m^2c^4\\), and finds that any such equation brings negative energies, spin and antimatter with it. Replacing \\(E\\) by \\(i\\hbar\\partial_t\\) and \\(\\mathbf p\\) by \\(-i\\hbar\\nabla\\) in that relation gives the Klein–Gordon equation \\(\\bigl(\\tfrac1{c^2}\\partial_t^2-\\nabla^2+\\tfrac{m^2c^2}{\\hbar^2}\\bigr)\\phi=0\\), written down in 1926 by Klein, Gordon, Fock and Schrödinger. It is Lorentz invariant, but it is second order in time, every momentum has a solution of negative energy as well as positive, and its conserved density is not positive, so \\(|\\phi|^2\\) cannot be read as a probability. In 1928 Dirac looked for an equation first order in time, \\(i\\hbar\\gamma^\\mu\\partial_\\mu\\psi=mc\\psi\\), whose square is the Klein–Gordon equation. That requires coefficients with \\(\\gamma^\\mu\\gamma^\\nu+\\gamma^\\nu\\gamma^\\mu=2\\eta^{\\mu\\nu}\\), which no numbers satisfy; the smallest solutions are \\(4\\times4\\) matrices, so the wavefunction has four components. Under rotations those components turn by half the angle, and the equation describes a particle of spin \\(\\tfrac12\\) with magnetic moment \\(g=2\\), a result Pauli had to put in by hand. Its conserved density \\(\\psi^\\dagger\\psi\\) is positive, but the negative energies remain, and their interpretation led Dirac to predict the positron, found by Anderson in 1932. Solved with the Coulomb potential, the equation gives the hydrogen levels exactly to order \\(\\alpha^4\\): the fine structure, in which levels depend on \\(n\\) and the total angular momentum \\(j\\), and \\(2s_{1/2}\\) and \\(2p_{1/2}\\) coincide until quantum electrodynamics separates them. The consistent framework is quantum field theory, in which these equations describe fields and the negative-energy solutions become antiparticles. The experiments turn the mass shell in energy and momentum and boost a point along it, check the Clifford algebra of the Dirac matrices and rotate a spinor through \\(4\\pi\\), and follow the fine structure of hydrogen-like ions from hydrogen to \\(Z=137\\).",
+      "相対論的量子力学は \\(E^2=p^2c^2+m^2c^4\\) を満たす波動方程式を求め、そのような方程式がどれも負のエネルギー、スピン、反物質を伴うことを見いだします。この関係で \\(E\\) を \\(i\\hbar\\partial_t\\)、\\(\\mathbf p\\) を \\(-i\\hbar\\nabla\\) に置き換えると、クライン＝ゴルドン方程式 \\(\\bigl(\\tfrac1{c^2}\\partial_t^2-\\nabla^2+\\tfrac{m^2c^2}{\\hbar^2}\\bigr)\\phi=0\\) が得られます。1926 年にクライン、ゴルドン、フォック、シュレーディンガーが書き下したものです。ローレンツ不変ですが、時間について 2 階で、どの運動量にも正のエネルギーの解とともに負のエネルギーの解があり、保存される密度が正ではないため、\\(|\\phi|^2\\) を確率と読むことができません。1928 年にディラックは、2 乗するとクライン＝ゴルドン方程式になる、時間について 1 階の方程式 \\(i\\hbar\\gamma^\\mu\\partial_\\mu\\psi=mc\\psi\\) を探しました。そのためには係数が \\(\\gamma^\\mu\\gamma^\\nu+\\gamma^\\nu\\gamma^\\mu=2\\eta^{\\mu\\nu}\\) を満たす必要があり、これを満たす数はありません。最小の解は \\(4\\times4\\) 行列なので、波動関数は 4 成分をもちます。回転のもとでこれらの成分は角度の半分だけ回り、方程式は磁気モーメント \\(g=2\\) をもつスピン \\(\\tfrac12\\) の粒子を記述します。パウリが手で入れなければならなかった結果です。保存される密度 \\(\\psi^\\dagger\\psi\\) は正ですが、負のエネルギーは残り、その解釈からディラックは陽電子を予言しました。1932 年にアンダーソンが発見しています。クーロンポテンシャルのもとで解くと、方程式は水素の準位を \\(\\alpha^4\\) の次数まで正確に与えます。これが微細構造で、準位は \\(n\\) と全角運動量 \\(j\\) で決まり、量子電磁力学が引き離すまで \\(2s_{1/2}\\) と \\(2p_{1/2}\\) は一致します。矛盾のない枠組みは場の量子論で、そこではこれらの方程式は場を記述し、負のエネルギーの解は反粒子になります。ここでの実験では、エネルギーと運動量の質量殻を回してその上の点をブーストし、ディラック行列のクリフォード代数を確かめてスピノルを \\(4\\pi\\) 回し、水素から \\(Z=137\\) まで水素様イオンの微細構造をたどります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Special relativity and four-vectors; the Schrödinger equation and the hydrogen atom; spin one half and the Pauli matrices; matrix algebra",
+      "特殊相対論と 4 元ベクトル、シュレーディンガー方程式と水素原子、スピン 1/2 とパウリ行列、行列の代数"
+    ],
+    "source": "D. Tong · Quantum Field Theory, University of Cambridge lecture notes (chapter 4, the Dirac equation)",
+    "url": "https://davidtong.org/teaching/quantum-field-theory/",
+    "labs": [
+      {
+        "id": "dirac-mass-shell",
+        "title": [
+          "1. The mass shell: positive and negative energy",
+          "1. 質量殻：正のエネルギーと負のエネルギー"
+        ],
+        "body": [
+          "Special relativity ties energy and momentum together by \\(E^2=p^2c^2+m^2c^4\\). The substitutions \\(E\\to i\\hbar\\partial_t\\) and \\(\\mathbf p\\to-i\\hbar\\nabla\\) turn this into the Klein–Gordon equation \\(\\bigl(\\tfrac1{c^2}\\partial_t^2-\\nabla^2+\\tfrac{m^2c^2}{\\hbar^2}\\bigr)\\phi=0\\). A plane wave \\(e^{i(\\mathbf p\\cdot\\mathbf x-Et)/\\hbar}\\) solves it exactly when \\((\\mathbf pc,E)\\) lies on the mass shell, the two-sheeted hyperboloid in the scene, and both sheets come with it: for every momentum there is a solution with \\(E=+\\sqrt{p^2c^2+m^2c^4}\\) and one with \\(E=-\\sqrt{p^2c^2+m^2c^4}\\). The sheets are separated by a gap of \\(2mc^2\\), \\(1.022\\ \\mathrm{MeV}\\) for an electron, and approach the light cone \\(E=\\pm|\\mathbf p|c\\) far from the axis. A Lorentz boost with rapidity \\(\\eta\\) along \\(x\\) sends \\(E\\) to \\(E\\cosh\\eta-p_xc\\sinh\\eta\\) and \\(p_xc\\) to \\(p_xc\\cosh\\eta-E\\sinh\\eta\\). It moves the point along a hyperbola on its own sheet but never across the gap: the sign of the energy of a timelike four-momentum is invariant, so the negative branch cannot be removed by changing frame. Because the equation is second order in time, its conserved density is \\(\\rho=\\tfrac{i\\hbar}{2mc^2}\\bigl(\\phi^*\\partial_t\\phi-\\phi\\,\\partial_t\\phi^*\\bigr)\\), which for a plane wave is \\((E/mc^2)|\\phi|^2\\): positive on the upper sheet and negative on the lower, so \\(\\rho\\) cannot be a probability density. This is what sent Dirac looking for an equation first order in time. The negative energies survived anyway, and were read in the end as antiparticles: \\(\\rho\\) becomes a charge density, and a negative-energy solution describes a positive-energy antiparticle with the opposite momentum and charge. The graph beside the scene is the slice at the current \\(p_y\\). Its slope \\(dE/dp_x=p_xc^2/E\\) is the group velocity, always below \\(c\\), while the phase velocity \\(E/p\\) is always above it, and their product is \\(c^2\\). Drag the gold point over the sheet, and change the boost to slide its image along the orbit.",
+          "特殊相対論はエネルギーと運動量を \\(E^2=p^2c^2+m^2c^4\\) で結びつけます。\\(E\\to i\\hbar\\partial_t\\)、\\(\\mathbf p\\to-i\\hbar\\nabla\\) と置き換えると、これはクライン＝ゴルドン方程式 \\(\\bigl(\\tfrac1{c^2}\\partial_t^2-\\nabla^2+\\tfrac{m^2c^2}{\\hbar^2}\\bigr)\\phi=0\\) になります。平面波 \\(e^{i(\\mathbf p\\cdot\\mathbf x-Et)/\\hbar}\\) がこれを満たすのは、\\((\\mathbf pc,E)\\) が質量殻、つまり図の 2 葉双曲面の上にあるときちょうどで、2 枚の葉はどちらもついてきます。どの運動量にも \\(E=+\\sqrt{p^2c^2+m^2c^4}\\) の解と \\(E=-\\sqrt{p^2c^2+m^2c^4}\\) の解があります。2 枚の葉は \\(2mc^2\\)（電子では \\(1.022\\ \\mathrm{MeV}\\)）の隙間で隔てられ、軸から遠いところでは光円錐 \\(E=\\pm|\\mathbf p|c\\) に近づきます。\\(x\\) 方向のラピディティ \\(\\eta\\) のローレンツブーストは、\\(E\\) を \\(E\\cosh\\eta-p_xc\\sinh\\eta\\) に、\\(p_xc\\) を \\(p_xc\\cosh\\eta-E\\sinh\\eta\\) に移します。点は自分の葉の上の双曲線に沿って動きますが、隙間を越えることはありません。時間的な 4 元運動量のエネルギーの符号は不変なので、座標系を変えても負の分枝を取り除けないのです。方程式は時間について 2 階なので、保存される密度は \\(\\rho=\\tfrac{i\\hbar}{2mc^2}\\bigl(\\phi^*\\partial_t\\phi-\\phi\\,\\partial_t\\phi^*\\bigr)\\) で、平面波では \\((E/mc^2)|\\phi|^2\\) となります。上の葉では正、下の葉では負なので、\\(\\rho\\) は確率密度にはなりえません。これがディラックに時間について 1 階の方程式を探させた理由です。それでも負のエネルギーは生き残り、最終的には反粒子として読まれました。\\(\\rho\\) は電荷密度になり、負のエネルギーの解は、運動量と電荷が逆の、正のエネルギーの反粒子を記述します。図の横のグラフは現在の \\(p_y\\) での切り口です。その傾き \\(dE/dp_x=p_xc^2/E\\) は群速度でいつも \\(c\\) より小さく、位相速度 \\(E/p\\) はいつも \\(c\\) より大きく、両者の積は \\(c^2\\) です。金色の点を葉の上でドラッグし、ブーストを変えて、その像を軌道に沿って滑らせてみてください。"
+        ],
+        "formula": "E^2=p^2c^2+m^2c^4,\\qquad \\Bigl(\\frac1{c^2}\\partial_t^2-\\nabla^2+\\frac{m^2c^2}{\\hbar^2}\\Bigr)\\phi=0,\\qquad \\rho=\\frac{E}{mc^2}\\,|\\phi|^2",
+        "example": [
+          "An electron with \\(pc=1\\ \\mathrm{MeV}\\) has \\(E=\\sqrt{1+0.511^2}=1.123\\ \\mathrm{MeV}\\), group velocity \\(pc^2/E=0.890c\\) and phase velocity \\(E/p=1.123c\\). A boost with \\(\\eta=\\operatorname{artanh}0.890=1.42\\) along its momentum brings it to rest, \\(E'=mc^2=0.511\\ \\mathrm{MeV}\\).",
+          "\\(pc=1\\ \\mathrm{MeV}\\) の電子は \\(E=\\sqrt{1+0.511^2}=1.123\\ \\mathrm{MeV}\\) で、群速度は \\(pc^2/E=0.890c\\)、位相速度は \\(E/p=1.123c\\) です。運動量の方向に \\(\\eta=\\operatorname{artanh}0.890=1.42\\) のブーストをすると静止し、\\(E'=mc^2=0.511\\ \\mathrm{MeV}\\) になります。"
+        ],
+        "caution": [
+          "The scene uses MeV and the electron mass, and shows two of the three momentum components; with all three the shell is a three-dimensional hyperboloid in four dimensions. The boost acts on \\(p_x\\) and \\(E\\) only. Reading negative energies as antiparticles needs quantum field theory; within one-particle quantum mechanics they remain a defect.",
+          "図は MeV 単位と電子の質量を使い、運動量の 3 成分のうち 2 成分を示しています。3 成分すべてでは、質量殻は 4 次元の中の 3 次元の双曲面です。ブーストが作用するのは \\(p_x\\) と \\(E\\) だけです。負のエネルギーを反粒子と読むには場の量子論が必要で、1 粒子の量子力学の中では欠陥のままです。"
+        ],
+        "question": [
+          "Why can no boost turn a positive-energy solution into a negative-energy one?",
+          "どんなブーストでも、正のエネルギーの解を負のエネルギーの解に変えられないのはなぜですか？"
+        ],
+        "answer": [
+          "A boost preserves \\(E^2-p^2c^2=m^2c^4>0\\) and depends continuously on \\(\\eta\\). The energy could change sign only by passing through \\(E=0\\), where \\(E^2-p^2c^2\\le0\\), which is impossible. The two sheets are separate orbits of the Lorentz group.",
+          "ブーストは \\(E^2-p^2c^2=m^2c^4>0\\) を保ち、\\(\\eta\\) について連続です。エネルギーが符号を変えるには \\(E=0\\) を通らなければなりませんが、そこでは \\(E^2-p^2c^2\\le0\\) なので不可能です。2 枚の葉はローレンツ群の別々の軌道です。"
+        ],
+        "params": [
+          [
+            "px",
+            "Momentum \\(p_xc\\) (MeV)",
+            "運動量 \\(p_xc\\)（MeV）",
+            -2.5,
+            2.5,
+            0.01,
+            1
+          ],
+          [
+            "py",
+            "Momentum \\(p_yc\\) (MeV)",
+            "運動量 \\(p_yc\\)（MeV）",
+            -2.5,
+            2.5,
+            0.01,
+            0.5
+          ],
+          [
+            "eta",
+            "Boost rapidity \\(\\eta\\) along \\(x\\)",
+            "\\(x\\) 方向のブーストのラピディティ \\(\\eta\\)",
+            -2,
+            2,
+            0.05,
+            0.8
+          ],
+          [
+            "sgn",
+            "Branch",
+            "分枝",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Positive energy",
+                "正のエネルギー"
+              ],
+              [
+                "Negative energy",
+                "負のエネルギー"
+              ]
+            ]
+          ]
+        ],
+        "source": "D. Tong · Quantum Field Theory, University of Cambridge lecture notes (chapter 4, the Dirac equation)",
+        "url": "https://davidtong.org/teaching/quantum-field-theory/"
+      },
+      {
+        "id": "dirac-clifford",
+        "title": [
+          "2. Dirac matrices: the Clifford algebra and spin one half",
+          "2. ディラック行列：クリフォード代数とスピン 1/2"
+        ],
+        "body": [
+          "Dirac wanted an equation first order in \\(\\partial_t\\), like Schrödinger's, whose solutions still satisfy \\(E^2=p^2c^2+m^2c^4\\). Write it as \\(i\\hbar\\gamma^\\mu\\partial_\\mu\\psi=mc\\psi\\) and apply the operator twice: the cross terms cancel and each component obeys the Klein–Gordon equation exactly when \\(\\gamma^\\mu\\gamma^\\nu+\\gamma^\\nu\\gamma^\\mu=2\\eta^{\\mu\\nu}I\\) with \\(\\eta=\\operatorname{diag}(1,-1,-1,-1)\\), that is \\((\\gamma^0)^2=I\\), \\((\\gamma^k)^2=-I\\), and different \\(\\gamma\\)'s anticommute. No numbers do this, and no \\(2\\times2\\) matrices either: the Pauli matrices are the most that anticommute in two dimensions, and there are only three. The smallest solution is \\(4\\times4\\), so \\(\\psi\\) has four components. The grids show the Dirac representation, \\(\\gamma^0=\\operatorname{diag}(I,-I)\\) and \\(\\gamma^k=\\bigl(\\begin{smallmatrix}0&\\sigma_k\\\\-\\sigma_k&0\\end{smallmatrix}\\bigr)\\), or the Weyl representation, in which \\(\\gamma^0\\) is off-diagonal and the upper and lower pairs are the left- and right-handed parts. The two differ by a change of basis, and every representation gives the same anticommutators. Choose \\(\\mu\\) and \\(\\nu\\), and the third grid computes \\(\\{\\gamma^\\mu,\\gamma^\\nu\\}\\): \\(\\pm2I\\) when \\(\\mu=\\nu\\), zero otherwise. Lorentz transformations act on \\(\\psi\\) through the six generators \\(\\tfrac14[\\gamma^\\mu,\\gamma^\\nu]\\). For a rotation by \\(\\theta\\) about \\(z\\) this gives \\(S(\\theta)=\\exp(\\tfrac\\theta2\\gamma^1\\gamma^2)=\\cos\\tfrac\\theta2\\,I-i\\sin\\tfrac\\theta2\\,\\Sigma_3\\), with \\(\\Sigma_3=\\operatorname{diag}(\\sigma_3,\\sigma_3)\\). The angle appears halved: the components pick up phases \\(e^{\\mp i\\theta/2}\\), the spin along \\(z\\) is \\(\\pm\\hbar/2\\), and a full turn \\(\\theta=2\\pi\\) gives \\(S=-I\\). Only after \\(4\\pi\\) does a spinor return to itself, while every observable, being quadratic in \\(\\psi\\), has already come back at \\(2\\pi\\). Neutron interferometry measured this sign in 1975 by turning the spins in one arm of an interferometer and watching the fringes. Drag the gold point along the angle axis, or press Play to turn through two full rotations.",
+          "ディラックは、シュレーディンガー方程式のように \\(\\partial_t\\) について 1 階で、しかも解が \\(E^2=p^2c^2+m^2c^4\\) を満たす方程式を求めました。それを \\(i\\hbar\\gamma^\\mu\\partial_\\mu\\psi=mc\\psi\\) と書いて演算子を 2 回作用させると、交差項が消えて各成分がクライン＝ゴルドン方程式を満たすのは、\\(\\eta=\\operatorname{diag}(1,-1,-1,-1)\\) として \\(\\gamma^\\mu\\gamma^\\nu+\\gamma^\\nu\\gamma^\\mu=2\\eta^{\\mu\\nu}I\\) のとき、つまり \\((\\gamma^0)^2=I\\)、\\((\\gamma^k)^2=-I\\) で、異なる \\(\\gamma\\) どうしが反可換のときちょうどです。これを満たす数はなく、\\(2\\times2\\) 行列もありません。2 次元で反可換になれるのはパウリ行列が最大で、3 つしかないからです。最小の解は \\(4\\times4\\) なので、\\(\\psi\\) は 4 成分をもちます。図の格子はディラック表示 \\(\\gamma^0=\\operatorname{diag}(I,-I)\\)、\\(\\gamma^k=\\bigl(\\begin{smallmatrix}0&\\sigma_k\\\\-\\sigma_k&0\\end{smallmatrix}\\bigr)\\) か、ワイル表示を示します。ワイル表示では \\(\\gamma^0\\) は非対角で、上下の 2 成分ずつが左巻きと右巻きの部分です。2 つは基底の取り替えで移りあい、どの表示でも反交換子は同じです。\\(\\mu\\) と \\(\\nu\\) を選ぶと、3 つ目の格子が \\(\\{\\gamma^\\mu,\\gamma^\\nu\\}\\) を計算します。\\(\\mu=\\nu\\) なら \\(\\pm2I\\)、それ以外では 0 です。ローレンツ変換は 6 つの生成子 \\(\\tfrac14[\\gamma^\\mu,\\gamma^\\nu]\\) を通じて \\(\\psi\\) に作用します。\\(z\\) 軸のまわりの角 \\(\\theta\\) の回転では \\(S(\\theta)=\\exp(\\tfrac\\theta2\\gamma^1\\gamma^2)=\\cos\\tfrac\\theta2\\,I-i\\sin\\tfrac\\theta2\\,\\Sigma_3\\) となります。ここで \\(\\Sigma_3=\\operatorname{diag}(\\sigma_3,\\sigma_3)\\) です。角度が半分になって現れます。成分は位相 \\(e^{\\mp i\\theta/2}\\) を受け取り、\\(z\\) 方向のスピンは \\(\\pm\\hbar/2\\) で、1 回転 \\(\\theta=2\\pi\\) で \\(S=-I\\) になります。スピノルが元に戻るのは \\(4\\pi\\) 回してからで、\\(\\psi\\) について 2 次であるすべての観測量は \\(2\\pi\\) ですでに戻っています。1975 年に中性子干渉計の一方の経路でスピンを回して干渉縞を観察し、この符号が測定されました。金色の点を角度の軸に沿ってドラッグするか、再生を押して 2 回転させてください。"
+        ],
+        "formula": "\\{\\gamma^\\mu,\\gamma^\\nu\\}=2\\eta^{\\mu\\nu}I,\\qquad (i\\hbar\\gamma^\\mu\\partial_\\mu-mc)\\psi=0,\\qquad S(\\theta)=e^{\\frac\\theta2\\gamma^1\\gamma^2}=\\cos\\tfrac\\theta2\\,I-i\\sin\\tfrac\\theta2\\,\\Sigma_3",
+        "example": [
+          "In the Dirac representation \\(\\gamma^1\\gamma^2=\\operatorname{diag}(-i\\sigma_3,-i\\sigma_3)=-i\\Sigma_3\\), whose square is \\(-I\\), so \\(\\exp(\\tfrac\\theta2\\gamma^1\\gamma^2)\\) sums like \\(e^{i\\theta/2}\\). At \\(\\theta=\\pi\\) it equals \\(-i\\Sigma_3\\), and at \\(\\theta=2\\pi\\) it is \\(-I\\).",
+          "ディラック表示では \\(\\gamma^1\\gamma^2=\\operatorname{diag}(-i\\sigma_3,-i\\sigma_3)=-i\\Sigma_3\\) で、その 2 乗は \\(-I\\) なので、\\(\\exp(\\tfrac\\theta2\\gamma^1\\gamma^2)\\) は \\(e^{i\\theta/2}\\) と同じように和をとれます。\\(\\theta=\\pi\\) では \\(-i\\Sigma_3\\)、\\(\\theta=2\\pi\\) では \\(-I\\) に等しくなります。"
+        ],
+        "caution": [
+          "The matrices depend on the representation and on sign conventions: some books use \\(\\eta=\\operatorname{diag}(-1,1,1,1)\\), which flips the sign of every anticommutator. The algebra they satisfy does not. The \\(-I\\) at \\(2\\pi\\) cannot be seen in one state on its own, only by interfering a rotated beam with an unrotated one.",
+          "行列そのものは表示と符号の規約によって変わります。\\(\\eta=\\operatorname{diag}(-1,1,1,1)\\) を使う本もあり、そのときはすべての反交換子の符号が反転します。行列が満たす代数は変わりません。\\(2\\pi\\) での \\(-I\\) は 1 つの状態だけでは見えず、回した線と回していない線を干渉させて初めて見えます。"
+        ],
+        "question": [
+          "Why can the \\(\\gamma\\) matrices not be \\(2\\times2\\)?",
+          "\\(\\gamma\\) 行列が \\(2\\times2\\) になりえないのはなぜですか？"
+        ],
+        "answer": [
+          "Four mutually anticommuting matrices with nonzero squares are needed. Every \\(2\\times2\\) matrix is a combination of \\(I,\\sigma_1,\\sigma_2,\\sigma_3\\); the identity commutes with everything, and at most three combinations can anticommute in pairs. Four first appear in \\(4\\times4\\) matrices.",
+          "2 乗が 0 でない、互いに反可換な 4 つの行列が必要です。どの \\(2\\times2\\) 行列も \\(I,\\sigma_1,\\sigma_2,\\sigma_3\\) の組み合わせで、単位行列はすべてと可換であり、互いに反可換になれる組み合わせは高々 3 つです。4 つが初めて現れるのは \\(4\\times4\\) 行列です。"
+        ],
+        "params": [
+          [
+            "mu",
+            "Index \\(\\mu\\)",
+            "添字 \\(\\mu\\)",
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            "nu",
+            "Index \\(\\nu\\)",
+            "添字 \\(\\nu\\)",
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            "rep",
+            "Representation",
+            "表示",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Dirac",
+                "ディラック"
+              ],
+              [
+                "Weyl",
+                "ワイル"
+              ]
+            ]
+          ],
+          [
+            "th",
+            "Rotation angle \\(\\theta\\) about \\(z\\) (°)",
+            "\\(z\\) 軸のまわりの回転角 \\(\\theta\\)（°）",
+            0,
+            720,
+            1,
+            360
+          ]
+        ],
+        "source": "D. Tong · Quantum Field Theory, University of Cambridge lecture notes (chapter 4, the Dirac equation)",
+        "url": "https://davidtong.org/teaching/quantum-field-theory/"
+      },
+      {
+        "id": "dirac-fine-structure",
+        "title": [
+          "3. The fine structure of hydrogen",
+          "3. 水素の微細構造"
+        ],
+        "body": [
+          "The Dirac equation with the Coulomb potential \\(V=-Ze^2/4\\pi\\varepsilon_0r\\) can be solved exactly, and the bound-state energies depend on \\(n\\) and on the total angular momentum \\(j\\) only: \\(E_{nj}=mc^2\\bigl[1+\\bigl(\\tfrac{Z\\alpha}{n-\\delta_j}\\bigr)^2\\bigr]^{-1/2}\\) with \\(\\delta_j=j+\\tfrac12-\\sqrt{(j+\\tfrac12)^2-Z^2\\alpha^2}\\), where \\(\\alpha=e^2/4\\pi\\varepsilon_0\\hbar c\\approx1/137.036\\). Expanding in \\(Z\\alpha\\) gives the rest energy, then Bohr's levels \\(-\\tfrac12mc^2(Z\\alpha)^2/n^2\\), then the fine structure \\(-\\tfrac{mc^2(Z\\alpha)^4}{2n^4}\\bigl(\\tfrac{n}{j+1/2}-\\tfrac34\\bigr)\\). In the Schrödinger and Pauli picture that last term is the sum of three corrections, each needing its own argument: the relativistic increase of mass with speed, the spin-orbit coupling of the electron's magnetic moment to the magnetic field it sees in its rest frame, and the Darwin term, a smearing of the electron over its Compton wavelength that only \\(s\\) states feel. The Dirac equation produces all three at once, with the right \\(g=2\\) and the right factor in the spin-orbit term. The level diagram shows each level's shift from its Bohr value in units of \\((Z\\alpha)^4mc^2\\), with the leading-order formula as dashed ticks. States with the same \\(n\\) and \\(j\\), such as \\(2s_{1/2}\\) and \\(2p_{1/2}\\), stay exactly degenerate. In hydrogen the \\(n=2\\) splitting \\(2p_{3/2}-2p_{1/2}\\) is \\(4.53\\times10^{-5}\\ \\mathrm{eV}\\), a frequency of \\(10.95\\ \\mathrm{GHz}\\). It grows like \\(Z^4\\), and in heavy ions it reaches kiloelectronvolts, where the leading-order formula fails and the exact one is needed: for hydrogen-like uranium, \\(Z=92\\), the exact \\(1s\\) binding energy is \\(132\\ \\mathrm{keV}\\), against \\(115\\ \\mathrm{keV}\\) from Bohr's formula. As \\(Z\\alpha\\to1\\) the square root in \\(\\delta_{1/2}\\) vanishes, and for a point nucleus the \\(j=\\tfrac12\\) solutions cease to exist beyond \\(Z=137\\); real nuclei have a finite size, which moves the limit to about \\(Z\\approx170\\). Drag the gold point along the \\(Z\\) axis.",
+          "クーロンポテンシャル \\(V=-Ze^2/4\\pi\\varepsilon_0r\\) のもとでのディラック方程式は厳密に解け、束縛状態のエネルギーは \\(n\\) と全角運動量 \\(j\\) だけで決まります。\\(\\alpha=e^2/4\\pi\\varepsilon_0\\hbar c\\approx1/137.036\\) として、\\(E_{nj}=mc^2\\bigl[1+\\bigl(\\tfrac{Z\\alpha}{n-\\delta_j}\\bigr)^2\\bigr]^{-1/2}\\)、\\(\\delta_j=j+\\tfrac12-\\sqrt{(j+\\tfrac12)^2-Z^2\\alpha^2}\\) です。\\(Z\\alpha\\) で展開すると、静止エネルギー、次にボーアの準位 \\(-\\tfrac12mc^2(Z\\alpha)^2/n^2\\)、その次に微細構造 \\(-\\tfrac{mc^2(Z\\alpha)^4}{2n^4}\\bigl(\\tfrac{n}{j+1/2}-\\tfrac34\\bigr)\\) が現れます。シュレーディンガーとパウリの描像では、この最後の項はそれぞれ別の議論を要する 3 つの補正の和です。速さとともに質量が増える相対論的補正、電子の磁気モーメントと電子の静止系で見える磁場とのスピン軌道相互作用、そしてダーウィン項です。ダーウィン項は電子がコンプトン波長の程度にぼやけることによるもので、\\(s\\) 状態だけが感じます。ディラック方程式は、正しい \\(g=2\\) とスピン軌道項の正しい係数をつけて、3 つすべてを一度に生み出します。準位図は、各準位のボーアの値からのずれを \\((Z\\alpha)^4mc^2\\) を単位として示し、最低次の公式を破線の目盛りで示しています。\\(2s_{1/2}\\) と \\(2p_{1/2}\\) のように \\(n\\) と \\(j\\) が同じ状態は、厳密に縮退したままです。水素の \\(n=2\\) の分裂 \\(2p_{3/2}-2p_{1/2}\\) は \\(4.53\\times10^{-5}\\ \\mathrm{eV}\\)、周波数にして \\(10.95\\ \\mathrm{GHz}\\) です。これは \\(Z^4\\) のように増え、重いイオンではキロ電子ボルトに達し、そこでは最低次の公式は破綻して厳密な公式が必要になります。水素様ウラン \\(Z=92\\) では、\\(1s\\) の厳密な束縛エネルギーは \\(132\\ \\mathrm{keV}\\) で、ボーアの公式の \\(115\\ \\mathrm{keV}\\) と大きく違います。\\(Z\\alpha\\to1\\) で \\(\\delta_{1/2}\\) の平方根が 0 になり、点状の原子核では \\(Z=137\\) を超えると \\(j=\\tfrac12\\) の解が存在しなくなります。実際の原子核は大きさをもつので、この限界はおよそ \\(Z\\approx170\\) に移ります。金色の点を \\(Z\\) 軸に沿ってドラッグしてください。"
+        ],
+        "formula": "E_{nj}=mc^2\\Bigl[1+\\Bigl(\\frac{Z\\alpha}{n-j-\\frac12+\\sqrt{(j+\\frac12)^2-Z^2\\alpha^2}}\\Bigr)^2\\Bigr]^{-1/2}\\approx mc^2\\Bigl[1-\\frac{(Z\\alpha)^2}{2n^2}-\\frac{(Z\\alpha)^4}{2n^4}\\Bigl(\\frac{n}{j+\\frac12}-\\frac34\\Bigr)\\Bigr]",
+        "example": [
+          "For hydrogen, \\(n=2\\): \\(j=\\tfrac12\\) lies \\(5.660\\times10^{-5}\\ \\mathrm{eV}\\) below the Bohr level and \\(j=\\tfrac32\\) lies \\(1.132\\times10^{-5}\\ \\mathrm{eV}\\) below it. The splitting is \\(4.528\\times10^{-5}\\ \\mathrm{eV}\\), and dividing by Planck's constant gives \\(10.95\\ \\mathrm{GHz}\\).",
+          "水素の \\(n=2\\) では、\\(j=\\tfrac12\\) はボーアの準位より \\(5.660\\times10^{-5}\\ \\mathrm{eV}\\) 下に、\\(j=\\tfrac32\\) は \\(1.132\\times10^{-5}\\ \\mathrm{eV}\\) 下にあります。分裂は \\(4.528\\times10^{-5}\\ \\mathrm{eV}\\) で、プランク定数で割ると \\(10.95\\ \\mathrm{GHz}\\) です。"
+        ],
+        "caution": [
+          "The nucleus is a point of infinite mass. The reduced-mass correction, the finite nuclear size, hyperfine structure and the Lamb shift of quantum electrodynamics, which lifts \\(2s_{1/2}\\) above \\(2p_{1/2}\\) by \\(1057.8\\ \\mathrm{MHz}\\) in hydrogen, are not included.",
+          "原子核は質量が無限大の点としています。換算質量の補正、原子核の大きさ、超微細構造、そして水素で \\(2s_{1/2}\\) を \\(2p_{1/2}\\) より \\(1057.8\\ \\mathrm{MHz}\\) 持ち上げる量子電磁力学のラムシフトは含めていません。"
+        ],
+        "question": [
+          "Why are \\(2s_{1/2}\\) and \\(2p_{1/2}\\) degenerate in the Dirac theory?",
+          "ディラックの理論で \\(2s_{1/2}\\) と \\(2p_{1/2}\\) が縮退しているのはなぜですか？"
+        ],
+        "answer": [
+          "The Dirac energy depends on \\(n\\) and \\(j\\) only. Both states have \\(n=2\\) and \\(j=\\tfrac12\\); they differ in \\(l\\) and in parity. The degeneracy is a remnant of the hidden symmetry of the Coulomb problem, and only the Lamb shift of quantum electrodynamics breaks it.",
+          "ディラックのエネルギーは \\(n\\) と \\(j\\) だけで決まります。どちらの状態も \\(n=2\\)、\\(j=\\tfrac12\\) で、違うのは \\(l\\) とパリティです。この縮退はクーロン問題の隠れた対称性の名残で、それを破るのは量子電磁力学のラムシフトだけです。"
+        ],
+        "params": [
+          [
+            "Z",
+            "Nuclear charge \\(Z\\)",
+            "原子核の電荷 \\(Z\\)",
+            1,
+            137,
+            1,
+            1
+          ]
+        ],
+        "source": "D. Tong · Quantum Field Theory, University of Cambridge lecture notes (chapter 4, the Dirac equation)",
+        "url": "https://davidtong.org/teaching/quantum-field-theory/"
+      }
+    ]
+  },
+  {
+    "slug": "numerical-pdes",
+    "title": [
+      "Numerical PDEs: finite differences, stability and finite elements",
+      "偏微分方程式の数値解法：差分法、安定性、有限要素法"
+    ],
+    "description": [
+      "Numerical methods for partial differential equations replace a continuous field by finitely many numbers and the equation by algebra, and the central question is when the algebra still describes the field. Finite differences put the unknowns at grid points and replace derivatives by difference quotients, \\(u_{xx}\\approx(u_{j+1}-2u_j+u_{j-1})/\\Delta x^2\\). A scheme is consistent if its truncation error vanishes as the grid is refined, and stable if it does not amplify errors without bound. The Lax equivalence theorem says that for a well-posed linear problem a consistent scheme converges exactly when it is stable, so stability is the whole game. Von Neumann's test checks it one Fourier mode at a time: the scheme multiplies \\(e^{ij\\theta}\\) by an amplification factor \\(G(\\theta)\\) each step, and stability needs \\(|G|\\le1+O(\\Delta t)\\). For the heat equation the explicit scheme needs \\(\\Delta t\\le\\Delta x^2/2\\), while implicit schemes are stable for any step at the cost of solving a linear system. For hyperbolic equations the Courant–Friedrichs–Lewy condition says that the numerical domain of dependence must contain the true one, \\(|a|\\Delta t\\le\\Delta x\\), and the leading error terms show up as numerical diffusion or dispersion. Finite elements start instead from the weak form of the equation, look for the solution among piecewise polynomials on a mesh of triangles, and produce a sparse symmetric linear system whose solution is the best approximation in the energy norm. They handle curved boundaries, varying materials and local refinement naturally, which is why structural, thermal and electromagnetic engineering software is built on them. The experiments run explicit and implicit schemes on the heat equation against their amplification factors, move a pulse with three advection schemes at a Courant number you choose, and solve Poisson's equation for a loaded membrane with hat functions on a triangulated square, shown as a surface in 3D.",
+      "偏微分方程式の数値解法は、連続な場を有限個の数に、方程式を代数に置き換えます。中心となる問いは、その代数がいつ場をなお正しく記述するかです。差分法は未知数を格子点に置き、微分を差分商 \\(u_{xx}\\approx(u_{j+1}-2u_j+u_{j-1})/\\Delta x^2\\) に置き換えます。格子を細かくすると打ち切り誤差が 0 に近づくスキームは適合的、誤差を際限なく増幅しないスキームは安定であるといいます。ラックスの同等定理によれば、適切に設定された線形問題では、適合的なスキームが収束するのは安定なときちょうどなので、安定性がすべてを決めます。フォン・ノイマンの方法はそれをフーリエモードごとに調べます。スキームは 1 ステップごとに \\(e^{ij\\theta}\\) に増幅因子 \\(G(\\theta)\\) を掛け、安定であるには \\(|G|\\le1+O(\\Delta t)\\) が必要です。熱方程式では陽解法に \\(\\Delta t\\le\\Delta x^2/2\\) が必要で、陰解法は連立一次方程式を解く代わりにどんな時間刻みでも安定です。双曲型方程式では、クーラン・フリードリッヒス・レヴィの条件が、数値的な依存領域は真の依存領域を含まなければならないこと、つまり \\(|a|\\Delta t\\le\\Delta x\\) を求め、主要な誤差項は数値拡散や数値分散として現れます。有限要素法はそれに対して方程式の弱形式から出発し、三角形のメッシュ上の区分的な多項式の中で解を探し、疎で対称な連立一次方程式を作ります。その解はエネルギーノルムで最良の近似です。曲がった境界、場所によって変わる材料、局所的な細分を自然に扱えるので、構造、熱、電磁気の工学ソフトウェアはその上に作られています。ここでの実験では、熱方程式に陽解法と陰解法を適用して増幅因子と比べ、選んだクーラン数で 3 つの移流スキームによりパルスを運び、荷重を受けた膜のポアソン方程式を三角形分割した正方形上のハット関数で解いて 3D の曲面として示します。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Partial differential equations: the heat, wave and Laplace equations; Fourier series; numerical analysis: Taylor series errors and stability of ODE solvers; linear systems",
+      "偏微分方程式（熱方程式・波動方程式・ラプラス方程式）、フーリエ級数、数値解析（テイラー展開による誤差、常微分方程式の解法の安定性）、連立一次方程式"
+    ],
+    "source": "MIT OpenCourseWare · 18.336 Numerical Methods for Partial Differential Equations (Spring 2009)",
+    "url": "https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/",
+    "labs": [
+      {
+        "id": "npde-heat",
+        "title": [
+          "1. The heat equation: explicit and implicit schemes and their stability",
+          "1. 熱方程式：陽解法と陰解法、その安定性"
+        ],
+        "body": [
+          "Replace the heat equation \\(u_t=u_{xx}\\) on \\([0,1]\\), with the ends held at zero, by values \\(u_j^n\\approx u(j\\Delta x,n\\Delta t)\\) on a grid of 20 intervals. The simplest scheme, forward in time and centered in space, is explicit: \\(u_j^{n+1}=u_j^n+r\\,(u_{j+1}^n-2u_j^n+u_{j-1}^n)\\) with \\(r=\\Delta t/\\Delta x^2\\). It is consistent, with truncation error \\(O(\\Delta t+\\Delta x^2)\\), but consistency is not enough. Von Neumann's test feeds the scheme a single Fourier mode \\(u_j^n=G^ne^{ij\\theta}\\), \\(\\theta=k\\Delta x\\), and finds the amplification factor per step \\(G(\\theta)=1-4r\\sin^2(\\theta/2)\\). The exact solution damps the same mode by \\(e^{-r\\theta^2}\\) per step, always between 0 and 1. The scheme agrees for smooth modes, small \\(\\theta\\), but the sawtooth \\(\\theta=\\pi\\), the shortest wave the grid can carry, gets \\(G=1-4r\\), which falls below \\(-1\\) as soon as \\(r>\\tfrac12\\). The corners of the initial data contain that mode, and so does every rounding error; once \\(|1-4r|>1\\) it is multiplied by that factor at every step, and the solution explodes into a growing zigzag however fine the grid, as long as the ratio \\(\\Delta t/\\Delta x^2\\) is wrong. By the Lax equivalence theorem a consistent linear scheme converges exactly when it is stable, so \\(r\\le\\tfrac12\\) is the price of the explicit method: halving \\(\\Delta x\\) costs four times as many steps. Implicit schemes pay instead by solving a tridiagonal system at each step. Backward Euler has \\(G=1/(1+4r\\sin^2\\tfrac\\theta2)\\), always in \\((0,1]\\), so any \\(r\\) is stable. Crank–Nicolson, the average of the two, has \\(G=(1-2r\\sin^2\\tfrac\\theta2)/(1+2r\\sin^2\\tfrac\\theta2)\\) and second-order accuracy in time, but at large \\(r\\) its \\(G(\\pi)\\) approaches \\(-1\\), so sharp features decay slowly and flicker from step to step. Choose a scheme, drag the gold point on the curve of \\(G\\) at \\(\\theta=\\pi\\) to set \\(r\\), and press Play to run the steps.",
+          "両端を 0 に保った \\([0,1]\\) 上の熱方程式 \\(u_t=u_{xx}\\) を、20 区間の格子上の値 \\(u_j^n\\approx u(j\\Delta x,n\\Delta t)\\) に置き換えます。時間に前進、空間に中心差分をとる最も簡単なスキームは陽解法で、\\(r=\\Delta t/\\Delta x^2\\) として \\(u_j^{n+1}=u_j^n+r\\,(u_{j+1}^n-2u_j^n+u_{j-1}^n)\\) です。打ち切り誤差は \\(O(\\Delta t+\\Delta x^2)\\) で適合的ですが、適合性だけでは足りません。フォン・ノイマンの方法では、スキームにフーリエモード 1 つ \\(u_j^n=G^ne^{ij\\theta}\\)（\\(\\theta=k\\Delta x\\)）を入れ、1 ステップあたりの増幅因子 \\(G(\\theta)=1-4r\\sin^2(\\theta/2)\\) を求めます。厳密解は同じモードを 1 ステップあたり \\(e^{-r\\theta^2}\\) 倍に減衰させ、この値はいつも 0 と 1 の間です。滑らかなモード、つまり小さな \\(\\theta\\) ではスキームは厳密解と合いますが、格子が運べる最も短い波であるのこぎり波 \\(\\theta=\\pi\\) には \\(G=1-4r\\) が掛かり、これは \\(r>\\tfrac12\\) になったとたんに \\(-1\\) を下回ります。初期データの角にはこのモードが含まれ、丸め誤差にも必ず含まれます。\\(|1-4r|>1\\) になるとそれが毎ステップこの倍率で掛けられ、比 \\(\\Delta t/\\Delta x^2\\) が誤っている限り、格子をどれだけ細かくしても解は増大するジグザグとなって爆発します。ラックスの同等定理により、適合的な線形スキームが収束するのは安定なときちょうどなので、\\(r\\le\\tfrac12\\) が陽解法の代価です。\\(\\Delta x\\) を半分にすると 4 倍のステップが必要になります。陰解法は代わりに、毎ステップ三重対角の連立方程式を解くことで支払います。後退オイラー法は \\(G=1/(1+4r\\sin^2\\tfrac\\theta2)\\) でいつも \\((0,1]\\) にあるので、どんな \\(r\\) でも安定です。両者の平均であるクランク・ニコルソン法は \\(G=(1-2r\\sin^2\\tfrac\\theta2)/(1+2r\\sin^2\\tfrac\\theta2)\\) で時間について 2 次の精度をもちますが、\\(r\\) が大きいと \\(G(\\pi)\\) が \\(-1\\) に近づくので、鋭い特徴はゆっくりとしか減衰せず、ステップごとにちらつきます。スキームを選び、\\(\\theta=\\pi\\) での \\(G\\) の曲線上の金色の点をドラッグして \\(r\\) を決め、再生を押してステップを進めてください。"
+        ],
+        "formula": "u_j^{n+1}=u_j^n+r\\,(u_{j+1}^n-2u_j^n+u_{j-1}^n),\\quad r=\\frac{\\Delta t}{\\Delta x^2},\\quad G(\\theta)=1-4r\\sin^2\\frac\\theta2,\\quad |G|\\le1\\iff r\\le\\frac12",
+        "example": [
+          "With \\(\\Delta x=0.05\\) the explicit scheme needs \\(\\Delta t\\le0.00125\\), so 80 steps to reach \\(t=0.1\\). At \\(r=0.6\\), \\(\\Delta t=0.0015\\) and the sawtooth has \\(G=-1.4\\); in the 67 steps to \\(t=0.1\\) it grows by \\(1.4^{67}\\approx6\\times10^9\\). Backward Euler with \\(r=5\\) gets there in 8 steps.",
+          "\\(\\Delta x=0.05\\) では陽解法に \\(\\Delta t\\le0.00125\\) が必要なので、\\(t=0.1\\) までに 80 ステップかかります。\\(r=0.6\\) では \\(\\Delta t=0.0015\\) で、のこぎり波は \\(G=-1.4\\) となり、\\(t=0.1\\) までの 67 ステップで \\(1.4^{67}\\approx6\\times10^9\\) 倍に増えます。\\(r=5\\) の後退オイラー法なら 8 ステップで届きます。"
+        ],
+        "caution": [
+          "Stability is necessary but not sufficient for accuracy: backward Euler at large \\(r\\) is stable but only first-order accurate in time, and its smooth modes decay at the wrong rate. The reference curve is the exact solution of the continuous problem, computed from its Fourier series.",
+          "安定性は精度の必要条件ですが十分条件ではありません。\\(r\\) の大きな後退オイラー法は安定ですが時間について 1 次の精度しかなく、滑らかなモードも誤った速さで減衰します。比較の曲線は連続な問題の厳密解で、フーリエ級数から計算しています。"
+        ],
+        "question": [
+          "Why does the sawtooth mode, not a smooth one, decide the stability of the explicit scheme?",
+          "陽解法の安定性を決めるのが、滑らかなモードではなくのこぎり波のモードなのはなぜですか？"
+        ],
+        "answer": [
+          "\\(G(\\theta)=1-4r\\sin^2(\\theta/2)\\) is smallest at \\(\\theta=\\pi\\), where it equals \\(1-4r\\). Smooth modes have \\(G\\) close to 1 for any \\(r\\); only the shortest wave can reach \\(G<-1\\), and it does so first, exactly when \\(r>\\tfrac12\\).",
+          "\\(G(\\theta)=1-4r\\sin^2(\\theta/2)\\) は \\(\\theta=\\pi\\) で最小になり、そこで \\(1-4r\\) に等しくなります。滑らかなモードはどんな \\(r\\) でも \\(G\\) が 1 に近く、\\(G<-1\\) に達しうるのは最も短い波だけで、それは \\(r>\\tfrac12\\) のときちょうど最初に起こります。"
+        ],
+        "params": [
+          [
+            "scheme",
+            "Scheme",
+            "スキーム",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Explicit",
+                "陽解法"
+              ],
+              [
+                "Backward Euler",
+                "後退オイラー"
+              ],
+              [
+                "Crank–Nicolson",
+                "クランク・ニコルソン"
+              ]
+            ]
+          ],
+          [
+            "r",
+            "\\(r=\\Delta t/\\Delta x^2\\)",
+            "\\(r=\\Delta t/\\Delta x^2\\)",
+            0.1,
+            3,
+            0.01,
+            0.55
+          ],
+          [
+            "T",
+            "Final time \\(t\\)",
+            "終了時刻 \\(t\\)",
+            0.005,
+            0.1,
+            0.005,
+            0.03
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.336 Numerical Methods for Partial Differential Equations (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/"
+      },
+      {
+        "id": "npde-cfl",
+        "title": [
+          "2. Advection and the CFL condition: diffusion and dispersion",
+          "2. 移流と CFL 条件：数値拡散と数値分散"
+        ],
+        "body": [
+          "The advection equation \\(u_t+au_x=0\\) carries any profile at speed \\(a\\) without changing its shape. On a grid the information must travel the same way: the exact value at \\(x_j\\) after one step comes from the point \\(x_j-a\\Delta t\\), and a scheme that combines \\(u_{j-1},u_j,u_{j+1}\\) can only reach it if \\(a\\Delta t\\le\\Delta x\\). This is the Courant–Friedrichs–Lewy condition on the Courant number, \\(\\nu=a\\Delta t/\\Delta x\\le1\\): the numerical domain of dependence must contain the true one, or no refinement can converge. The three schemes here all respect it and fail in different ways. Upwind, \\(u_j^{n+1}=u_j^n-\\nu(u_j^n-u_{j-1}^n)\\), takes its difference from the side the wave comes from. Its modified equation \\(u_t+au_x=\\tfrac12a\\Delta x(1-\\nu)u_{xx}\\) shows that it really solves an advection and diffusion problem, so the pulse spreads and its peak drops: numerical diffusion. Lax–Friedrichs replaces \\(u_j^n\\) by the average of its two neighbors, which is stable but more diffusive still, with coefficient \\(\\tfrac{\\Delta x^2}{2\\Delta t}(1-\\nu^2)\\). Lax–Wendroff adds the next term of the Taylor series, \\(u_j^{n+1}=u_j^n-\\tfrac\\nu2(u_{j+1}^n-u_{j-1}^n)+\\tfrac{\\nu^2}2(u_{j+1}^n-2u_j^n+u_{j-1}^n)\\), and is second-order accurate. Its leading error is dispersive, \\(-\\tfrac16a\\Delta x^2(1-\\nu^2)u_{xxx}\\): short waves travel too slowly and trail behind a steep front as wiggles. The right panel shows, for each Fourier mode \\(\\theta=k\\Delta x\\), the amplitude kept per step \\(|G|\\) and the ratio of the numerical to the true phase speed. At \\(\\nu=1\\) all three become exact, each value copied one cell along. Above \\(\\nu=1\\), \\(|G|>1\\) for some modes and the solution blows up. Choose a scheme and a shape, set \\(\\nu\\), and press Play to send the pulse once around the periodic domain.",
+          "移流方程式 \\(u_t+au_x=0\\) は、どんな形も変えずに速さ \\(a\\) で運びます。格子の上でも情報は同じように伝わらなければなりません。1 ステップ後の \\(x_j\\) での厳密な値は点 \\(x_j-a\\Delta t\\) から来るので、\\(u_{j-1},u_j,u_{j+1}\\) を組み合わせるスキームがそこに届くのは \\(a\\Delta t\\le\\Delta x\\) のときだけです。これがクーラン数 \\(\\nu=a\\Delta t/\\Delta x\\le1\\) に対するクーラン・フリードリッヒス・レヴィの条件です。数値的な依存領域が真の依存領域を含まなければ、格子をどう細かくしても収束しません。ここでの 3 つのスキームはどれもこれを守ったうえで、別々の形で失敗します。風上差分 \\(u_j^{n+1}=u_j^n-\\nu(u_j^n-u_{j-1}^n)\\) は、波がやって来る側から差分をとります。その修正方程式 \\(u_t+au_x=\\tfrac12a\\Delta x(1-\\nu)u_{xx}\\) は、実際には移流と拡散の問題を解いていることを示していて、パルスは広がり、ピークは下がります。これが数値拡散です。ラックス・フリードリッヒス法は \\(u_j^n\\) を 2 つの隣の平均に置き換えます。安定ですが拡散はさらに強く、係数は \\(\\tfrac{\\Delta x^2}{2\\Delta t}(1-\\nu^2)\\) です。ラックス・ヴェンドロフ法はテイラー級数の次の項を加えて \\(u_j^{n+1}=u_j^n-\\tfrac\\nu2(u_{j+1}^n-u_{j-1}^n)+\\tfrac{\\nu^2}2(u_{j+1}^n-2u_j^n+u_{j-1}^n)\\) とし、2 次の精度をもちます。主要な誤差は分散的で \\(-\\tfrac16a\\Delta x^2(1-\\nu^2)u_{xxx}\\) です。短い波は遅すぎる速さで進み、急な波面の後ろに振動として取り残されます。右の図は、各フーリエモード \\(\\theta=k\\Delta x\\) について、1 ステップで残る振幅 \\(|G|\\) と、数値的な位相速度と真の位相速度の比を示しています。\\(\\nu=1\\) では 3 つとも厳密になり、各値が 1 セルずつ写されます。\\(\\nu\\) が 1 を超えると一部のモードで \\(|G|>1\\) となり、解は爆発します。スキームと形を選び、\\(\\nu\\) を決め、再生を押して周期的な領域をパルスに一周させてください。"
+        ],
+        "formula": "\\nu=\\frac{a\\Delta t}{\\Delta x}\\le1,\\qquad G_{\\rm up}=1-\\nu\\bigl(1-e^{-i\\theta}\\bigr),\\qquad G_{\\rm LW}=1-i\\nu\\sin\\theta-\\nu^2(1-\\cos\\theta)",
+        "example": [
+          "A smooth wave with 20 points per wavelength, \\(\\theta=2\\pi/20\\), at \\(\\nu=0.5\\): upwind keeps \\(|G|=0.9877\\) per step, so after one period of 40 steps only \\(0.609\\) of the amplitude is left. Lax–Wendroff keeps \\(|G|=0.99978\\) per step, \\(0.991\\) after the same 40 steps.",
+          "1 波長に 20 点ある滑らかな波（\\(\\theta=2\\pi/20\\)）を \\(\\nu=0.5\\) で運ぶと、風上差分は 1 ステップで \\(|G|=0.9877\\) を残すので、40 ステップの 1 周期の後には振幅は \\(0.609\\) しか残りません。ラックス・ヴェンドロフ法は 1 ステップで \\(|G|=0.99978\\) を残し、同じ 40 ステップの後で \\(0.991\\) です。"
+        ],
+        "caution": [
+          "The CFL condition is necessary for convergence, not sufficient: the centered scheme \\(u_j^{n+1}=u_j^n-\\tfrac\\nu2(u_{j+1}^n-u_{j-1}^n)\\) satisfies it and is unstable for every \\(\\nu>0\\). The domain is periodic with 80 cells, and the exact solution is the initial shape moved a distance \\(at\\).",
+          "CFL 条件は収束の必要条件ですが、十分条件ではありません。中心差分のスキーム \\(u_j^{n+1}=u_j^n-\\tfrac\\nu2(u_{j+1}^n-u_{j-1}^n)\\) はこれを満たしますが、どんな \\(\\nu>0\\) でも不安定です。領域は 80 セルの周期的なもので、厳密解は初期の形を距離 \\(at\\) だけ動かしたものです。"
+        ],
+        "question": [
+          "Why are all three schemes exact at \\(\\nu=1\\)?",
+          "\\(\\nu=1\\) で 3 つのスキームがすべて厳密になるのはなぜですか？"
+        ],
+        "answer": [
+          "At \\(\\nu=1\\) the foot of the characteristic, \\(x_j-a\\Delta t\\), lands exactly on the grid point \\(x_{j-1}\\). Upwind and Lax–Wendroff reduce to \\(u_j^{n+1}=u_{j-1}^n\\), and Lax–Friedrichs also gives \\(u_{j-1}^n\\), so the profile is copied one cell per step with no error.",
+          "\\(\\nu=1\\) では特性曲線の足 \\(x_j-a\\Delta t\\) がちょうど格子点 \\(x_{j-1}\\) に乗ります。風上差分とラックス・ヴェンドロフ法は \\(u_j^{n+1}=u_{j-1}^n\\) となり、ラックス・フリードリッヒス法も \\(u_{j-1}^n\\) を与えるので、形は 1 ステップに 1 セルずつ誤差なく写されます。"
+        ],
+        "params": [
+          [
+            "scheme",
+            "Scheme",
+            "スキーム",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Upwind",
+                "風上差分"
+              ],
+              [
+                "Lax–Friedrichs",
+                "ラックス・フリードリッヒス"
+              ],
+              [
+                "Lax–Wendroff",
+                "ラックス・ヴェンドロフ"
+              ]
+            ]
+          ],
+          [
+            "shape",
+            "Initial shape",
+            "初期の形",
+            0,
+            1,
+            1,
+            1,
+            [
+              [
+                "Gaussian",
+                "ガウス形"
+              ],
+              [
+                "Square",
+                "矩形"
+              ]
+            ]
+          ],
+          [
+            "nu",
+            "Courant number \\(\\nu=a\\Delta t/\\Delta x\\)",
+            "クーラン数 \\(\\nu=a\\Delta t/\\Delta x\\)",
+            0.1,
+            1.2,
+            0.01,
+            0.6
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.336 Numerical Methods for Partial Differential Equations (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/"
+      },
+      {
+        "id": "npde-fem",
+        "title": [
+          "3. Finite elements: hat functions and a loaded membrane",
+          "3. 有限要素法：ハット関数と荷重を受けた膜"
+        ],
+        "body": [
+          "The finite element method starts from the weak form. Instead of asking for \\(-\\Delta u=f\\) at every point, ask that \\(\\int\\nabla u\\cdot\\nabla v\\,dA=\\int fv\\,dA\\) for every test function \\(v\\) that vanishes on the boundary, which is what one gets by multiplying by \\(v\\) and integrating by parts. For a membrane stretched with tension \\(T\\) over a square frame and loaded by a pressure \\(Tf\\), \\(u\\) is the deflection, and the left side is the work done by the tension. Now triangulate the square and look for \\(u_h=\\sum_iU_i\\varphi_i\\) among the continuous functions that are linear on every triangle. The natural basis is the hat functions: \\(\\varphi_i\\) is 1 at node \\(i\\) and 0 at every other node, a tent over the six triangles around it, drawn in gold over the node nearest the load. Taking \\(v=\\varphi_j\\) gives a linear system \\(KU=F\\) with stiffness matrix \\(K_{ij}=\\int\\nabla\\varphi_i\\cdot\\nabla\\varphi_j\\,dA\\) and load vector \\(F_j=\\int f\\varphi_j\\,dA\\). Each triangle contributes a \\(3\\times3\\) block \\(\\tfrac1{4A}(b_ib_j+c_ic_j)\\) built from its edge vectors. Because a hat overlaps only its neighbors, \\(K\\) is sparse: on this mesh every interior row has \\(4\\) on the diagonal and \\(-1\\) for the four nodes joined to it along the grid, the same five-point stencil as finite differences, while the diagonal edges contribute zero because the angles facing them are right angles. \\(K\\) is symmetric positive definite, so conjugate gradients solves the system using only products with \\(K\\). The finite element solution is the best approximation to \\(u\\) from the space of hat functions in the energy norm (Céa's lemma), and for a smooth solution the error at the nodes falls like \\(h^2\\). For a uniform load on the unit square the exact center deflection is \\(0.0736714\\,f\\), from a double Fourier series, and the graph shows the finite element value approaching it at slope 2 on logarithmic axes. Drag the gold load over the membrane, switch to a uniform pressure, and refine the mesh.",
+          "有限要素法は弱形式から出発します。各点で \\(-\\Delta u=f\\) を求める代わりに、境界で 0 になるすべての試験関数 \\(v\\) に対して \\(\\int\\nabla u\\cdot\\nabla v\\,dA=\\int fv\\,dA\\) を求めます。\\(v\\) を掛けて部分積分すると得られる式です。張力 \\(T\\) で正方形の枠に張られ、圧力 \\(Tf\\) を受ける膜では、\\(u\\) はたわみで、左辺は張力のする仕事です。次に正方形を三角形に分割し、各三角形上で 1 次式になる連続関数の中から \\(u_h=\\sum_iU_i\\varphi_i\\) を探します。自然な基底がハット関数です。\\(\\varphi_i\\) は節点 \\(i\\) で 1、他のすべての節点で 0 になる、まわりの 6 つの三角形の上に張ったテントで、荷重に最も近い節点の上に金色で描いています。\\(v=\\varphi_j\\) とすると、剛性行列 \\(K_{ij}=\\int\\nabla\\varphi_i\\cdot\\nabla\\varphi_j\\,dA\\) と荷重ベクトル \\(F_j=\\int f\\varphi_j\\,dA\\) による連立一次方程式 \\(KU=F\\) が得られます。各三角形は、辺のベクトルから作った \\(3\\times3\\) のブロック \\(\\tfrac1{4A}(b_ib_j+c_ic_j)\\) を寄与します。ハット関数は隣どうしとしか重ならないので \\(K\\) は疎です。このメッシュでは内部の各行の対角成分は \\(4\\) で、格子に沿って結ばれた 4 つの節点に \\(-1\\) が並び、差分法と同じ 5 点ステンシルになります。斜めの辺の寄与は、それに向かい合う角が直角なので 0 です。\\(K\\) は対称正定値なので、共役勾配法が \\(K\\) との積だけを使って解きます。有限要素解はハット関数の空間の中でエネルギーノルムについて \\(u\\) の最良近似であり（セアの補題）、解が滑らかなら節点での誤差は \\(h^2\\) のように減ります。単位正方形に一様な荷重をかけたときの中心の厳密なたわみは、2 重フーリエ級数から \\(0.0736714\\,f\\) で、グラフは有限要素の値が両対数で傾き 2 でそれに近づく様子を示しています。金色の荷重を膜の上でドラッグし、一様な圧力に切り替え、メッシュを細かくしてみてください。"
+        ],
+        "formula": "\\int_\\Omega\\nabla u_h\\cdot\\nabla\\varphi_j\\,dA=\\int_\\Omega f\\varphi_j\\,dA,\\qquad K_{ij}=\\int_\\Omega\\nabla\\varphi_i\\cdot\\nabla\\varphi_j\\,dA,\\qquad KU=F,\\qquad u-u_h=O(h^2)",
+        "example": [
+          "With a uniform load \\(f=1\\) on the unit square, the \\(4\\times4\\) mesh (9 interior nodes) gives a center deflection of \\(0.07031\\), the \\(8\\times8\\) mesh \\(0.07278\\) and the \\(16\\times16\\) mesh \\(0.07345\\), against the exact \\(0.07367\\). The errors \\(0.00336\\), \\(0.00089\\) and \\(0.00023\\) fall by about 4 each time \\(h\\) is halved.",
+          "単位正方形に一様な荷重 \\(f=1\\) をかけると、\\(4\\times4\\) のメッシュ（内部の節点 9 個）では中心のたわみは \\(0.07031\\)、\\(8\\times8\\) では \\(0.07278\\)、\\(16\\times16\\) では \\(0.07345\\) で、厳密な値は \\(0.07367\\) です。誤差 \\(0.00336\\)、\\(0.00089\\)、\\(0.00023\\) は、\\(h\\) を半分にするごとに約 4 分の 1 になります。"
+        ],
+        "caution": [
+          "A real plate resists bending and obeys the fourth-order biharmonic equation; the stretched membrane modeled here is the second-order case. Deflections are drawn exaggerated and scaled to a fixed height. A load concentrated at a single point would give a logarithmic singularity that no mesh resolves, so the load is spread over a small Gaussian patch.",
+          "実際の板は曲げに抵抗し、4 階の重調和方程式に従います。ここで扱う張られた膜はその 2 階の場合です。たわみは誇張し、一定の高さに縮尺して描いています。1 点に集中した荷重は、どんなメッシュでも分解できない対数的な特異性を生むので、荷重は小さなガウス形の範囲に広げています。"
+        ],
+        "question": [
+          "Why is the stiffness matrix sparse?",
+          "剛性行列が疎なのはなぜですか？"
+        ],
+        "answer": [
+          "\\(K_{ij}\\) integrates \\(\\nabla\\varphi_i\\cdot\\nabla\\varphi_j\\), which is zero unless the two hats overlap, that is, unless nodes \\(i\\) and \\(j\\) share a triangle. Each node has at most six neighbors on this mesh, so each row has at most seven nonzeros however fine the mesh.",
+          "\\(K_{ij}\\) は \\(\\nabla\\varphi_i\\cdot\\nabla\\varphi_j\\) を積分したもので、2 つのハット関数が重ならない限り、つまり節点 \\(i\\) と \\(j\\) が三角形を共有しない限り 0 です。このメッシュでは各節点の隣は高々 6 個なので、メッシュをどれだけ細かくしても、各行の 0 でない成分は高々 7 個です。"
+        ],
+        "params": [
+          [
+            "load",
+            "Load",
+            "荷重",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Gaussian patch",
+                "ガウス形の局所荷重"
+              ],
+              [
+                "Uniform pressure",
+                "一様な圧力"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Mesh: intervals per side \\(n\\)",
+            "メッシュ：1 辺の分割数 \\(n\\)",
+            2,
+            24,
+            2,
+            8
+          ],
+          [
+            "lx",
+            "Load position \\(x\\)",
+            "荷重の位置 \\(x\\)",
+            0.1,
+            0.9,
+            0.01,
+            0.36
+          ],
+          [
+            "ly",
+            "Load position \\(y\\)",
+            "荷重の位置 \\(y\\)",
+            0.1,
+            0.9,
+            0.01,
+            0.6
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 18.336 Numerical Methods for Partial Differential Equations (Spring 2009)",
+        "url": "https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/"
+      }
+    ]
+  },
+  {
+    "slug": "second-quantization",
+    "title": [
+      "Second quantization: Fock space and the quantized field",
+      "第二量子化：フォック空間と量子化された場"
+    ],
+    "description": [
+      "Identical particles cannot be labeled, so it makes no sense to say which electron is where; what a state can say is how many particles occupy each single-particle state. Second quantization writes every many-body state in that language, as a list of occupation numbers, and builds all of them from the vacuum with two operators per mode: a creation operator that adds one quantum and an annihilation operator that removes one. Their algebra carries the statistics. For bosons the factors \\(\\sqrt{n}\\) and \\(\\sqrt{n+1}\\) make crowded modes attract more quanta; for fermions an anticommutator forbids double occupation and a sign keeps track of the order of the particles. The electromagnetic field is the most important example: each mode of a cavity is a harmonic oscillator, its quanta are photons, and even the empty cavity keeps half a quantum of energy in every mode. These experiments build occupation-number states by hand, compare the photon statistics of number, coherent and thermal light in phase space, and add up the zero-point energies between two mirrors to find the Casimir pressure.",
+      "同種粒子には名札が付けられないので、どの電子がどこにあるかを問うことに意味はありません。状態が言えるのは、各 1 粒子状態に粒子がいくつ入っているかです。第二量子化は、あらゆる多体状態をこの言葉、つまり占有数の並びで書き、各モードに 2 つの演算子を用いて、すべての状態を真空から組み立てます。量子を 1 つ加える生成演算子と、1 つ取り去る消滅演算子です。統計性はその代数が担います。ボース粒子では \\(\\sqrt{n}\\) と \\(\\sqrt{n+1}\\) の因子によって、混み合ったモードほど量子を引き寄せます。フェルミ粒子では反交換関係が二重占有を禁じ、符号が粒子の並び順を記録します。最も重要な例は電磁場です。共振器の各モードは調和振動子で、その量子が光子です。空の共振器でさえ、すべてのモードに量子の半分のエネルギーが残ります。ここでの実験では、占有数状態を手で組み立て、数状態・コヒーレント状態・熱的な光の光子統計を位相空間で比べ、2 枚の鏡の間の零点エネルギーを足し合わせてカシミール圧を求めます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Quantum harmonic oscillator, Dirac notation, identical particles, Fourier modes of a field",
+      "量子調和振動子、ディラックの記法、同種粒子、場のフーリエモード"
+    ],
+    "source": "David Tong · Lectures on Quantum Field Theory (University of Cambridge)",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html",
+    "labs": [
+      {
+        "id": "sq-fock-ladder",
+        "title": [
+          "1. Creation and annihilation on occupation-number states",
+          "1. 占有数状態への生成と消滅"
+        ],
+        "body": [
+          "Take four single-particle states, the modes \\(k=1,\\dots,4\\), and describe a many-particle state only by the occupations \\(|n_1,n_2,n_3,n_4\\rangle\\). The annihilation operator \\(a_k\\) lowers \\(n_k\\) by one and multiplies by \\(\\sqrt{n_k}\\); the creation operator \\(a_k^\\dagger\\) raises it and multiplies by \\(\\sqrt{n_k+1}\\). These factors are not decoration. They are what makes \\(a_k^\\dagger a_k\\) count, \\(a_k^\\dagger a_k|n_k\\rangle=n_k|n_k\\rangle\\), and what makes \\([a_k,a_k^\\dagger]=1\\), the same algebra as the ladder operators of one harmonic oscillator. The \\(\\sqrt{n+1}\\) is also physics: the amplitude to add a boson to a mode that already holds \\(n\\) grows with \\(n\\), so the rate grows as \\(n+1\\), which is stimulated emission. Fermions follow anticommutators instead, \\(\\{c_k,c_l^\\dagger\\}=\\delta_{kl}\\) and \\(c_k^{\\dagger2}=0\\), so no mode holds two, and moving an operator past each occupied mode before it costs a factor \\(-1\\). Drag the top of a stack to change an occupation, choose the mode the operators act on, and switch the statistics.",
+          "4 つの 1 粒子状態、つまりモード \\(k=1,\\dots,4\\) を考え、多粒子状態を占有数 \\(|n_1,n_2,n_3,n_4\\rangle\\) だけで表します。消滅演算子 \\(a_k\\) は \\(n_k\\) を 1 つ下げて \\(\\sqrt{n_k}\\) を掛け、生成演算子 \\(a_k^\\dagger\\) は 1 つ上げて \\(\\sqrt{n_k+1}\\) を掛けます。この因子は飾りではありません。これがあるから \\(a_k^\\dagger a_k\\) が個数を数え、\\(a_k^\\dagger a_k|n_k\\rangle=n_k|n_k\\rangle\\) となり、また \\([a_k,a_k^\\dagger]=1\\) となります。これは 1 つの調和振動子の昇降演算子と同じ代数です。\\(\\sqrt{n+1}\\) は物理でもあります。すでに \\(n\\) 個を含むモードにボース粒子を加える振幅は \\(n\\) とともに増えるので、その割合は \\(n+1\\) に比例して増えます。これが誘導放出です。フェルミ粒子は代わりに反交換関係 \\(\\{c_k,c_l^\\dagger\\}=\\delta_{kl}\\) と \\(c_k^{\\dagger2}=0\\) に従うので、どのモードにも 2 つは入れず、演算子を手前の占有されたモードの前に動かすごとに因子 \\(-1\\) がかかります。積み重ねの頂上をドラッグして占有数を変え、演算子が作用するモードを選び、統計を切り替えてください。"
+        ],
+        "formula": "a_k|\\dots n_k\\dots\\rangle=\\sqrt{n_k}\\,|\\dots n_k-1\\dots\\rangle,\\qquad a_k^\\dagger|\\dots n_k\\dots\\rangle=\\sqrt{n_k+1}\\,|\\dots n_k+1\\dots\\rangle,\\qquad [a_k,a_l^\\dagger]=\\delta_{kl},\\qquad c_k^\\dagger|\\dots n_k\\dots\\rangle=(-1)^{\\sum_{i<k}n_i}(1-n_k)\\,|\\dots n_k+1\\dots\\rangle,\\qquad \\{c_k,c_l^\\dagger\\}=\\delta_{kl}",
+        "example": [
+          "For bosons in \\(|2,0,1,3\\rangle\\) acting on mode 1: \\(a_1^\\dagger|2,0,1,3\\rangle=\\sqrt3\\,|3,0,1,3\\rangle\\) and \\(a_1|2,0,1,3\\rangle=\\sqrt2\\,|1,0,1,3\\rangle\\). Then \\(a_1a_1^\\dagger\\) gives \\(3\\) times the state and \\(a_1^\\dagger a_1\\) gives \\(2\\) times it, so the commutator gives exactly \\(1\\). The total number is \\(N=6\\). For fermions in \\(|1,0,1,1\\rangle\\) acting on mode 3: \\(c_3^\\dagger\\) gives zero, because the mode is full, and \\(c_3|1,0,1,1\\rangle=(-1)^{1+0}|1,0,0,1\\rangle=-|1,0,0,1\\rangle\\), one sign for the occupied mode 1 standing in front.",
+          "ボース粒子の \\(|2,0,1,3\\rangle\\) にモード 1 で作用させると、\\(a_1^\\dagger|2,0,1,3\\rangle=\\sqrt3\\,|3,0,1,3\\rangle\\)、\\(a_1|2,0,1,3\\rangle=\\sqrt2\\,|1,0,1,3\\rangle\\) です。すると \\(a_1a_1^\\dagger\\) は状態の \\(3\\) 倍、\\(a_1^\\dagger a_1\\) は \\(2\\) 倍を与えるので、交換子はちょうど \\(1\\) です。全粒子数は \\(N=6\\) です。フェルミ粒子の \\(|1,0,1,1\\rangle\\) にモード 3 で作用させると、モードが埋まっているので \\(c_3^\\dagger\\) は 0 を与え、\\(c_3|1,0,1,1\\rangle=(-1)^{1+0}|1,0,0,1\\rangle=-|1,0,0,1\\rangle\\) です。手前にある占有されたモード 1 の分だけ符号が 1 つ付きます。"
+        ],
+        "caution": [
+          "The sign convention for fermions depends on the order chosen for the modes; a different order changes the signs of some basis states but no physical prediction. Occupations are limited to 6 here only to keep the picture readable. The truncated bosonic matrices obey \\([a,a^\\dagger]=1\\) on every state except the highest one kept, an artifact of cutting off an infinite space.",
+          "フェルミ粒子の符号の取り決めは、モードに選んだ順序によります。順序を変えると一部の基底状態の符号が変わりますが、物理的な予言は変わりません。ここで占有数を 6 までにしているのは、図を読みやすくするためだけです。切り詰めたボース粒子の行列は、残した最も高い状態を除くすべての状態で \\([a,a^\\dagger]=1\\) を満たします。これは無限次元の空間を切り落としたことによる見かけのずれです。"
+        ],
+        "question": [
+          "Why can no two fermions occupy the same mode?",
+          "2 つのフェルミ粒子が同じモードに入れないのはなぜですか？"
+        ],
+        "answer": [
+          "Because the creation operators anticommute: \\(\\{c_k^\\dagger,c_k^\\dagger\\}=0\\) means \\(c_k^{\\dagger2}=0\\), so trying to add a second fermion to the same mode gives the zero vector.",
+          "生成演算子が反交換するからです。\\(\\{c_k^\\dagger,c_k^\\dagger\\}=0\\) は \\(c_k^{\\dagger2}=0\\) を意味するので、同じモードに 2 つ目のフェルミ粒子を加えようとすると零ベクトルになります。"
+        ],
+        "params": [
+          [
+            "n1",
+            "Occupation \\(n_1\\)",
+            "占有数 \\(n_1\\)",
+            0,
+            6,
+            1,
+            2
+          ],
+          [
+            "n2",
+            "Occupation \\(n_2\\)",
+            "占有数 \\(n_2\\)",
+            0,
+            6,
+            1,
+            0
+          ],
+          [
+            "n3",
+            "Occupation \\(n_3\\)",
+            "占有数 \\(n_3\\)",
+            0,
+            6,
+            1,
+            1
+          ],
+          [
+            "n4",
+            "Occupation \\(n_4\\)",
+            "占有数 \\(n_4\\)",
+            0,
+            6,
+            1,
+            3
+          ],
+          [
+            "j",
+            "Mode acted on \\(k\\)",
+            "作用させるモード \\(k\\)",
+            1,
+            4,
+            1,
+            1
+          ],
+          [
+            "stat",
+            "Statistics",
+            "統計",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Bosons",
+                "ボース粒子"
+              ],
+              [
+                "Fermions",
+                "フェルミ粒子"
+              ]
+            ]
+          ]
+        ],
+        "source": "David Tong · Lectures on Quantum Field Theory (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html"
+      },
+      {
+        "id": "sq-photon-statistics",
+        "title": [
+          "2. Number states, coherent states and thermal light",
+          "2. 数状態、コヒーレント状態、熱的な光"
+        ],
+        "body": [
+          "Quantize one mode of the electromagnetic field and it becomes a harmonic oscillator, \\(H=\\hbar\\omega(a^\\dagger a+\\tfrac12)\\), whose two quadratures \\(x=(a+a^\\dagger)/\\sqrt2\\) and \\(p=(a-a^\\dagger)/i\\sqrt2\\) play the roles of the electric field and its quarter-period partner. Three kinds of light with the same mean photon number \\(\\bar n\\) then look completely different. A number state \\(|n\\rangle\\) has exactly \\(n\\) photons and a field whose average is zero at every instant: in phase space it is a ring, and its Wigner function dips below zero, which no classical probability can do. A coherent state \\(|\\alpha\\rangle\\), the eigenstate of \\(a\\) and the light of a laser far above threshold, is a minimum-uncertainty blob that circles the origin like a classical oscillating field, and its photon counts are Poissonian. Thermal light, from a lamp or a star, is a broad Gaussian centered on the origin with a geometric photon distribution, so its counts are bunched. Press Play to let the field oscillate, drag the gold point to set the coherent amplitude, and compare the distributions.",
+          "電磁場の 1 つのモードを量子化すると、調和振動子 \\(H=\\hbar\\omega(a^\\dagger a+\\tfrac12)\\) になります。その 2 つの直交成分 \\(x=(a+a^\\dagger)/\\sqrt2\\) と \\(p=(a-a^\\dagger)/i\\sqrt2\\) は、電場と、それと 4 分の 1 周期ずれた相棒の役を担います。すると、平均光子数 \\(\\bar n\\) が同じ 3 種類の光が、まったく違って見えます。数状態 \\(|n\\rangle\\) はちょうど \\(n\\) 個の光子をもち、場の平均はどの瞬間にも 0 です。位相空間では輪になり、そのウィグナー関数は負の値をとります。これは古典的な確率には決してできないことです。コヒーレント状態 \\(|\\alpha\\rangle\\) は \\(a\\) の固有状態で、しきい値よりはるかに上で動作するレーザーの光です。最小不確定性の塊が、古典的に振動する場のように原点の周りを回り、光子の計数はポアソン分布に従います。電球や恒星からの熱的な光は、原点を中心とする幅の広いガウス分布で、光子の分布は幾何分布なので、計数は集群します。Play を押して場を振動させ、金色の点をドラッグしてコヒーレント状態の振幅を決め、分布を比べてください。"
+        ],
+        "formula": "|\\alpha\\rangle=e^{-|\\alpha|^2/2}\\sum_n\\frac{\\alpha^n}{\\sqrt{n!}}|n\\rangle,\\qquad P_{\\rm coh}(n)=e^{-\\bar n}\\frac{\\bar n^n}{n!},\\qquad P_{\\rm th}(n)=\\frac{\\bar n^n}{(\\bar n+1)^{n+1}},\\qquad g^{(2)}(0)=\\frac{\\langle a^{\\dagger2}a^2\\rangle}{\\langle a^\\dagger a\\rangle^2}=1-\\tfrac1n,\\ 1,\\ 2,\\qquad W_n(x,p)=\\frac{(-1)^n}{\\pi}e^{-r^2}L_n(2r^2)",
+        "example": [
+          "With \\(\\bar n=4\\): the number state \\(|4\\rangle\\) has variance \\(0\\), Mandel \\(Q=-1\\) and \\(g^{(2)}(0)=1-\\tfrac14=0.75\\); its Wigner function at the origin is \\(+1/\\pi\\), and \\(|3\\rangle\\) would give \\(-1/\\pi\\). The coherent state with \\(|\\alpha|=2\\) has \\(P(4)=e^{-4}4^4/4!=0.195\\), variance \\(4\\), \\(Q=0\\) and \\(g^{(2)}(0)=1\\), and its mean field swings with amplitude \\(\\sqrt2\\,|\\alpha|=2.83\\) in units of the vacuum spread. Thermal light has \\(P(0)=1/5=0.200\\), the most likely single count, \\(P(4)=4^4/5^5=0.082\\), variance \\(\\bar n+\\bar n^2=20\\), \\(Q=4\\) and \\(g^{(2)}(0)=2\\): photons arrive in bunches.",
+          "\\(\\bar n=4\\) のとき、数状態 \\(|4\\rangle\\) の分散は \\(0\\)、マンデルの \\(Q=-1\\)、\\(g^{(2)}(0)=1-\\tfrac14=0.75\\) です。原点でのウィグナー関数は \\(+1/\\pi\\) で、\\(|3\\rangle\\) なら \\(-1/\\pi\\) になります。\\(|\\alpha|=2\\) のコヒーレント状態では \\(P(4)=e^{-4}4^4/4!=0.195\\)、分散は \\(4\\)、\\(Q=0\\)、\\(g^{(2)}(0)=1\\) で、場の平均は真空の広がりを単位として振幅 \\(\\sqrt2\\,|\\alpha|=2.83\\) で振れます。熱的な光では、最も起こりやすい計数である \\(P(0)=1/5=0.200\\)、\\(P(4)=4^4/5^5=0.082\\)、分散は \\(\\bar n+\\bar n^2=20\\)、\\(Q=4\\)、\\(g^{(2)}(0)=2\\) で、光子は群れをなして到着します。"
+        ],
+        "caution": [
+          "The number state shown is \\(|n\\rangle\\) with \\(n\\) the nearest integer to \\(\\bar n\\). Phase space uses the dimensionless quadratures above, in which the vacuum is a Gaussian of variance \\(\\tfrac12\\) in each direction; the field is drawn as one quadrature, without the factor \\(\\sqrt{\\hbar\\omega/2\\varepsilon_0V}\\) that converts it to volts per meter.",
+          "表示する数状態は、\\(\\bar n\\) に最も近い整数 \\(n\\) の \\(|n\\rangle\\) です。位相空間には上の無次元の直交成分を使い、真空は各方向に分散 \\(\\tfrac12\\) のガウス分布です。場は 1 つの直交成分として描いていて、ボルト毎メートルに直す因子 \\(\\sqrt{\\hbar\\omega/2\\varepsilon_0V}\\) は省いています。"
+        ],
+        "question": [
+          "Why is the average electric field of a number state zero even though it contains photons?",
+          "数状態は光子を含んでいるのに、電場の平均が 0 なのはなぜですか？"
+        ],
+        "answer": [
+          "The field operator is a sum of \\(a\\) and \\(a^\\dagger\\), and each changes the photon number by one, so \\(\\langle n|a|n\\rangle=\\langle n|a^\\dagger|n\\rangle=0\\). A state with a definite number of photons has a completely undefined phase.",
+          "場の演算子は \\(a\\) と \\(a^\\dagger\\) の和で、どちらも光子数を 1 だけ変えるので、\\(\\langle n|a|n\\rangle=\\langle n|a^\\dagger|n\\rangle=0\\) です。光子数が確定した状態では、位相はまったく定まりません。"
+        ],
+        "params": [
+          [
+            "nbar",
+            "Mean photon number \\(\\bar n\\)",
+            "平均光子数 \\(\\bar n\\)",
+            0,
+            12,
+            0.5,
+            4
+          ],
+          [
+            "phase",
+            "Coherent phase \\(\\arg\\alpha\\) (°)",
+            "コヒーレント状態の位相 \\(\\arg\\alpha\\)（°）",
+            0,
+            360,
+            5,
+            45
+          ],
+          [
+            "kind",
+            "Light",
+            "光",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "Number state",
+                "数状態"
+              ],
+              [
+                "Coherent",
+                "コヒーレント"
+              ],
+              [
+                "Thermal",
+                "熱的"
+              ]
+            ]
+          ]
+        ],
+        "source": "David Tong · Lectures on Quantum Field Theory (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html"
+      },
+      {
+        "id": "sq-casimir",
+        "title": [
+          "3. The Casimir effect: modes between two plates",
+          "3. カシミール効果：2 枚の板の間のモード"
+        ],
+        "body": [
+          "Every mode of the quantized field keeps a zero-point energy \\(\\tfrac12\\hbar\\omega\\) even with no photons in it, and there are infinitely many modes, so the vacuum energy of any region is infinite. Differences can still be finite. Put two parallel, perfectly conducting plates a distance \\(a\\) apart. Between them the field must vanish on both plates, so the component of the wave vector across the gap is restricted to \\(k_z=n\\pi/a\\); outside, every \\(k_z\\) is allowed. Count the zero-point energy of the allowed modes inside, subtract what the same volume of empty space would hold, and the divergences cancel, leaving an energy per unit area \\(-\\pi^2\\hbar c/720a^3\\). It falls as the plates approach, so they attract, with a pressure \\(\\pi^2\\hbar c/240a^4\\) that depends only on \\(\\hbar\\), \\(c\\) and the gap. The one-dimensional sum shows how the cancellation works: \\(\\sum n\\,e^{-\\varepsilon n}\\) diverges as \\(1/\\varepsilon^2\\) as the cutoff is removed, but the divergent piece is the continuum, the same for every gap, and what remains is the finite \\(-\\tfrac1{12}\\). Drag the gold handle on the top plate to change the gap.",
+          "量子化された場の各モードは、光子が 1 つもなくても零点エネルギー \\(\\tfrac12\\hbar\\omega\\) をもち、モードは無限にあるので、どの領域の真空エネルギーも無限大です。それでも差は有限になり得ます。完全導体の 2 枚の平行な板を間隔 \\(a\\) で置きます。板の間では場が両方の板の上で 0 にならなければならないので、すき間を横切る方向の波数ベクトル成分は \\(k_z=n\\pi/a\\) に限られます。外側ではどの \\(k_z\\) も許されます。内側の許されるモードの零点エネルギーを数え、同じ体積の何もない空間がもつ分を引くと、発散は打ち消し合い、単位面積あたりのエネルギー \\(-\\pi^2\\hbar c/720a^3\\) が残ります。これは板が近づくほど下がるので、板は引き合い、その圧力 \\(\\pi^2\\hbar c/240a^4\\) は \\(\\hbar\\)、\\(c\\)、すき間だけで決まります。1 次元の和を見ると、打ち消し合いの仕組みがわかります。\\(\\sum n\\,e^{-\\varepsilon n}\\) は切断を外すと \\(1/\\varepsilon^2\\) のように発散しますが、発散する部分は連続体の寄与で、どのすき間でも同じです。残るのは有限の \\(-\\tfrac1{12}\\) です。上の板の金色のハンドルをドラッグして、すき間を変えてください。"
+        ],
+        "formula": "k_z=\\frac{n\\pi}{a},\\qquad \\frac{E}{A}=\\frac{\\hbar}{2}\\sum_{n}\\int\\frac{d^2k_\\parallel}{(2\\pi)^2}\\,c\\sqrt{k_\\parallel^2+\\Bigl(\\frac{n\\pi}{a}\\Bigr)^2}-(\\text{free space})=-\\frac{\\pi^2\\hbar c}{720\\,a^3},\\qquad P=-\\frac{\\partial(E/A)}{\\partial a}=-\\frac{\\pi^2\\hbar c}{240\\,a^4},\\qquad \\sum_{n\\ge1}n\\,e^{-\\varepsilon n}=\\frac1{\\varepsilon^2}-\\frac1{12}+O(\\varepsilon^2)",
+        "example": [
+          "With \\(\\hbar c=3.1615\\times10^{-26}\\) J m, the constant is \\(\\pi^2\\hbar c/240=1.300\\times10^{-27}\\) J m. At \\(a=1\\ \\mu\\)m the pressure is \\(1.300\\times10^{-27}/10^{-24}=1.30\\times10^{-3}\\) Pa, and on plates 10 mm square, \\(10^{-4}\\) m\\(^2\\), the force is \\(1.30\\times10^{-7}\\) N, about the weight of a grain of fine sand. Halve the gap and the force grows sixteenfold. At \\(a=100\\) nm it is \\(13.0\\) Pa, and near \\(a=10.6\\) nm it would reach one atmosphere. The energy per area at \\(1\\ \\mu\\)m is \\(-\\pi^2\\hbar c/720a^3=-4.33\\times10^{-10}\\) J/m\\(^2\\).",
+          "\\(\\hbar c=3.1615\\times10^{-26}\\) J m とすると、定数は \\(\\pi^2\\hbar c/240=1.300\\times10^{-27}\\) J m です。\\(a=1\\ \\mu\\)m では圧力は \\(1.300\\times10^{-27}/10^{-24}=1.30\\times10^{-3}\\) Pa で、10 mm 角、つまり \\(10^{-4}\\) m\\(^2\\) の板にはたらく力は \\(1.30\\times10^{-7}\\) N で、細かい砂粒 1 つの重さほどです。すき間を半分にすると力は 16 倍になります。\\(a=100\\) nm では \\(13.0\\) Pa で、\\(a=10.6\\) nm 付近では 1 気圧に達します。\\(1\\ \\mu\\)m での単位面積あたりのエネルギーは \\(-\\pi^2\\hbar c/720a^3=-4.33\\times10^{-10}\\) J/m\\(^2\\) です。"
+        ],
+        "caution": [
+          "The formula is for ideal conductors at zero temperature with plates much wider than the gap. Real metals become transparent above their plasma frequency, which weakens the force by tens of percent below about \\(1\\ \\mu\\)m, and finite temperature adds to it at gaps of several micrometers. In the 3D view the gap is drawn hugely enlarged relative to the plates, and only the first few standing waves are shown.",
+          "この式は、温度 0 の理想導体で、板がすき間よりずっと広い場合のものです。実際の金属はプラズマ振動数より上では透明になるので、約 \\(1\\ \\mu\\)m より狭いすき間では力が数十パーセント弱まり、数マイクロメートルのすき間では有限温度の効果が力を強めます。3D の図では、すき間を板に比べて非常に大きく描き、はじめのいくつかの定在波だけを示しています。"
+        ],
+        "question": [
+          "Why does an infinite zero-point energy give a finite force?",
+          "無限大の零点エネルギーから有限の力が出るのはなぜですか？"
+        ],
+        "answer": [
+          "The force depends only on how the energy changes with the gap. The divergent part of the mode sum grows in proportion to the volume, exactly as it would in empty space, so it is cancelled by the field outside the plates; only the finite remainder depends on \\(a\\) in a nontrivial way.",
+          "力は、すき間に応じてエネルギーがどう変わるかだけで決まります。モードの和の発散する部分は、何もない空間とまったく同じく体積に比例して増えるので、板の外側の場によって打ち消されます。\\(a\\) に自明でない形でよるのは有限の残りだけです。"
+        ],
+        "params": [
+          [
+            "a",
+            "Gap \\(a\\) (\\(\\mu\\)m)",
+            "すき間 \\(a\\)（\\(\\mu\\)m）",
+            0.1,
+            2,
+            0.01,
+            1
+          ],
+          [
+            "side",
+            "Plate side (mm)",
+            "板の一辺（mm）",
+            1,
+            20,
+            1,
+            10
+          ]
+        ],
+        "source": "David Tong · Lectures on Quantum Field Theory (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html"
+      }
+    ]
+  },
+  {
+    "slug": "power-transformers",
+    "title": [
+      "Transformers and the three-phase grid",
+      "変圧器と三相送電網"
+    ],
+    "description": [
+      "A transformer changes the voltage of an alternating current with no moving parts. Two coils share one iron core; the alternating flux in the core induces the same voltage in every turn it passes through, so the ratio of the turns is the ratio of the voltages, and because power in equals power out, the currents go the other way. That simple fact shapes the whole electricity grid. The power lost in a wire goes as the square of the current, so electricity is generated at tens of kilovolts, raised to hundreds for the long journey, and brought down in stages to the 230 V at a wall socket. The grid is three-phase, and that makes the transformer cheaper still: three windings on three limbs of one core carry fluxes a third of a cycle apart, which add to zero, so no return path is needed. These experiments operate a three-limb distribution transformer, send power down a long line at different voltages, and look inside the core steel at the current that magnetizes it and the losses that warm it.",
+      "変圧器は、動く部品なしに交流の電圧を変えます。2 つのコイルが 1 つの鉄心を共有し、鉄心の中の交番磁束が、それが通り抜けるどの巻線の 1 回にも同じ電圧を誘導します。したがって巻数の比が電圧の比になり、入る電力と出る電力が等しいので、電流は逆の比になります。この単純な事実が送電網全体の形を決めています。電線で失われる電力は電流の 2 乗に比例するので、電気は数十キロボルトで発電され、長い旅のために数百キロボルトに上げられ、段階的に下げられて、コンセントの 230 V になります。送電網は三相で、そのおかげで変圧器はさらに安くなります。1 つの鉄心の 3 本の脚にある 3 つの巻線が、互いに 3 分の 1 周期ずれた磁束を通し、それらの和は 0 になるので、帰り道が要らないのです。ここでの実験では、3 脚の配電用変圧器を動かし、さまざまな電圧で長い送電線に電力を流し、鉄心の鋼の中で、それを磁化する電流と、それを温める損失を見ます。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Faraday’s law of induction, alternating current and phasors, resistance and power, magnetic fields in iron",
+      "ファラデーの電磁誘導の法則、交流とフェーザー、抵抗と電力、鉄の中の磁場"
+    ],
+    "source": "MIT OpenCourseWare · 6.061 Introduction to Electric Power Systems (J. L. Kirtley)",
+    "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/",
+    "labs": [
+      {
+        "id": "pt-three-limb",
+        "title": [
+          "1. A three-phase transformer, three limbs and one core",
+          "1. 三相変圧器：3 本の脚と 1 つの鉄心"
+        ],
+        "body": [
+          "This is a 1 MVA distribution transformer of the kind that stands on a pole or a pad at the end of a street, lifted out of its tank: a core of thin grain-oriented steel laminations stacked into three vertical limbs joined by two yokes, and on each limb a low-voltage winding of copper foil inside a high-voltage winding of many disc coils. Each limb carries one phase. The supply forces a sinusoidal voltage across each high-voltage winding, and Faraday’s law turns that into a flux \\(\\Phi_k(t)=\\Phi_m\\cos(\\omega t-120^\\circ k)\\) through its limb, with \\(V_{\\rm rms}=4.44fN\\Phi_m\\). The three fluxes are a third of a cycle apart, so at every instant they add to zero: whatever flux rises up one limb returns down the other two through the yokes, and no fourth limb is needed. Every turn on a limb sees the same flux, so the voltage per turn is the same for both windings and the voltages stand in the ratio of the turns. Under load, the secondary current sets up ampere-turns that the primary must cancel, \\(N_1I_1=N_2I_2\\), which is how power crosses an air gap with no wire. Turn the phase wheel, by dragging the gold point in either view, and change the tap.",
+          "これは、通りの端の電柱や台座の上に立っているような 1 MVA の配電用変圧器を、タンクから持ち上げたものです。薄い方向性電磁鋼板を積み重ねた鉄心が、2 本の継鉄でつながった 3 本の縦の脚をなし、各脚には銅箔の低圧巻線があり、その外側を多数の円板コイルからなる高圧巻線が囲んでいます。各脚が 1 つの相を受け持ちます。電源は各高圧巻線に正弦波の電圧をかけ、ファラデーの法則がそれを脚の中の磁束 \\(\\Phi_k(t)=\\Phi_m\\cos(\\omega t-120^\\circ k)\\) に変えます。\\(V_{\\rm rms}=4.44fN\\Phi_m\\) です。3 つの磁束は互いに 3 分の 1 周期ずれているので、どの瞬間にも和は 0 です。ある脚を上る磁束は、継鉄を通って残り 2 本の脚を下って戻るので、4 本目の脚は要りません。1 本の脚のどの巻線も同じ磁束を受けるので、1 回あたりの電圧は両方の巻線で同じで、電圧は巻数の比になります。負荷をつなぐと、2 次電流がアンペア回数を生み、1 次側がそれを打ち消さなければならず、\\(N_1I_1=N_2I_2\\) となります。こうして電力は、電線なしにすき間を越えて伝わります。どちらかの図の金色の点をドラッグして位相の輪を回し、タップを変えてください。"
+        ],
+        "formula": "\\Phi_k(t)=\\Phi_m\\cos\\bigl(\\omega t-\\tfrac{2\\pi k}{3}\\bigr),\\qquad \\sum_{k=0}^{2}\\Phi_k(t)=0,\\qquad V_{\\rm rms}=4.44\\,fN\\Phi_m,\\qquad \\frac{V_1}{V_2}=\\frac{N_1}{N_2},\\qquad N_1I_1=N_2I_2,\\qquad S=\\sqrt3\\,V_LI_L",
+        "example": [
+          "The high-voltage side is connected in delta, so each of its windings, 780 turns, carries the full 11 kV: \\(11000/780=14.10\\) V per turn, which needs \\(\\Phi_m=14.10\\sqrt2/(2\\pi\\cdot50)=0.0635\\) Wb, a peak flux density of \\(0.0635/0.040=1.59\\) T in a limb of 0.040 m\\(^2\\). At \\(\\omega t=30^\\circ\\) the three limbs carry \\(0.0550\\), \\(0\\) and \\(-0.0550\\) Wb. The 17-turn star-connected low-voltage windings then give \\(17\\times14.10=239.7\\) V per phase and \\(\\sqrt3\\times239.7=415.2\\) V between lines. At full load the high-voltage lines carry \\(10^6/(\\sqrt3\\times11000)=52.5\\) A, each delta winding \\(30.3\\) A, and each low-voltage winding \\(30.3\\times780/17=1390\\) A: \\(23\\,636\\) ampere-turns on both sides. Raising the tap by two steps adds 5 percent to the high-voltage turns and lowers the output to 395.5 V.",
+          "高圧側はデルタ結線なので、780 回の各巻線には 11 kV 全体がかかります。1 回あたり \\(11000/780=14.10\\) V で、そのためには \\(\\Phi_m=14.10\\sqrt2/(2\\pi\\cdot50)=0.0635\\) Wb が必要です。断面積 0.040 m\\(^2\\) の脚では、最大磁束密度は \\(0.0635/0.040=1.59\\) T です。\\(\\omega t=30^\\circ\\) では、3 本の脚の磁束は \\(0.0550\\)、\\(0\\)、\\(-0.0550\\) Wb です。スター結線の 17 回の低圧巻線は、1 相あたり \\(17\\times14.10=239.7\\) V、線間で \\(\\sqrt3\\times239.7=415.2\\) V を与えます。全負荷では高圧線に \\(10^6/(\\sqrt3\\times11000)=52.5\\) A、デルタの各巻線に \\(30.3\\) A、低圧の各巻線に \\(30.3\\times780/17=1390\\) A が流れ、両側とも \\(23\\,636\\) アンペア回数です。タップを 2 段上げると高圧巻線の巻数が 5 パーセント増え、出力は 395.5 V に下がります。"
+        ],
+        "caution": [
+          "The transformer is a generic design with realistic proportions, not a particular product, and the winding and coil counts are reduced for drawing. The calculation is for an ideal transformer: it leaves out the magnetizing current (well under 1 percent of rated current here), the resistance and leakage reactance of the windings, which lower the output by a few percent at full load, and the 30 degree phase shift between the two sides that the delta-star connection introduces.",
+          "変圧器は現実的な比率をもつ一般的な設計で、特定の製品ではありません。巻線やコイルの数は描くために減らしています。計算は理想変圧器のもので、励磁電流（ここでは定格電流の 1 パーセントを十分下回ります）、全負荷で出力を数パーセント下げる巻線の抵抗と漏れリアクタンス、デルタ・スター結線が両側の間に生む 30 度の位相のずれは省いています。"
+        ],
+        "question": [
+          "Why does a three-phase transformer not need a return limb for the flux?",
+          "三相変圧器に磁束の帰り道となる脚が要らないのはなぜですか？"
+        ],
+        "answer": [
+          "The three limb fluxes are equal sinusoids a third of a cycle apart, and such a set sums to zero at every instant, so the flux leaving the top of one limb is exactly what the other two need to return.",
+          "3 本の脚の磁束は、互いに 3 分の 1 周期ずれた等しい正弦波で、そのような組はどの瞬間にも和が 0 になるので、1 本の脚の上端から出る磁束が、ちょうど残りの 2 本が戻すのに必要な量になるからです。"
+        ],
+        "params": [
+          [
+            "theta",
+            "Phase angle \\(\\omega t\\) (°)",
+            "位相角 \\(\\omega t\\)（°）",
+            0,
+            360,
+            1,
+            30
+          ],
+          [
+            "tap",
+            "Tap position (2.5 % per step)",
+            "タップ位置（1 段 2.5 %）",
+            -2,
+            2,
+            1,
+            0
+          ],
+          [
+            "load",
+            "Load (fraction of 1 MVA)",
+            "負荷（1 MVA に対する割合）",
+            0,
+            1.25,
+            0.05,
+            1
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.061 Introduction to Electric Power Systems (J. L. Kirtley)",
+        "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+      },
+      {
+        "id": "pt-transmission",
+        "title": [
+          "2. Why transmit at high voltage",
+          "2. なぜ高電圧で送電するのか"
+        ],
+        "body": [
+          "A power station must deliver \\(P\\) to a town \\(d\\) kilometers away along a three-phase line. The current in each conductor is fixed by the power and the voltage, \\(I=P/\\sqrt3\\,V_L\\cos\\varphi\\), and each conductor of resistance \\(R=r\\,d\\) turns \\(I^2R\\) into heat. The loss is therefore \\(P^2R/V_L^2\\cos^2\\varphi\\): for the same power and the same wire, doubling the voltage cuts the loss to a quarter. That inverse square is the reason for every transformer between the generator and the socket. Generators work best at 15 to 25 kV, a step-up transformer at the station raises this to a transmission voltage of hundreds of kilovolts, and step-down transformers bring it to distribution levels near the load. The voltage cannot rise without limit: higher voltages need taller towers, longer insulator strings and wider spacing, and above about 500 kV the air around the conductors begins to ionize. Drag the town across the map, choose the transmission voltage and watch the current, the heat and the delivered power.",
+          "発電所は、\\(d\\) キロメートル離れた町に三相の送電線で電力 \\(P\\) を届けなければなりません。各導体の電流は電力と電圧で決まり、\\(I=P/\\sqrt3\\,V_L\\cos\\varphi\\) です。抵抗 \\(R=r\\,d\\) の各導体は \\(I^2R\\) を熱に変えます。したがって損失は \\(P^2R/V_L^2\\cos^2\\varphi\\) で、同じ電力と同じ電線なら、電圧を 2 倍にすると損失は 4 分の 1 になります。この逆 2 乗こそが、発電機からコンセントまでの間にあるすべての変圧器の理由です。発電機は 15 から 25 kV で最もよく働き、発電所の昇圧変圧器がそれを数百キロボルトの送電電圧に上げ、負荷の近くの降圧変圧器が配電の電圧まで下げます。電圧は限りなく上げられるわけではありません。高い電圧には、より高い鉄塔、より長いがいし連、より広い間隔が必要で、約 500 kV を超えると導体の周りの空気が電離し始めます。町を地図の上でドラッグし、送電電圧を選んで、電流、熱、届く電力を見てください。"
+        ],
+        "formula": "I=\\frac{P}{\\sqrt3\\,V_L\\cos\\varphi},\\qquad P_{\\rm loss}=3I^2R=\\frac{P^2R}{V_L^2\\cos^2\\varphi},\\qquad R=r\\,d,\\qquad \\frac{P_{\\rm loss}}{P}=\\frac{P\\,r\\,d}{V_L^2\\cos^2\\varphi}\\propto V_L^{-2}",
+        "example": [
+          "Send 500 MW 200 km on a line with \\(r=0.035\\ \\Omega\\)/km per phase, so \\(R=7\\ \\Omega\\), at power factor 0.95. At 330 kV the current is \\(5\\times10^8/(\\sqrt3\\times330\\,000\\times0.95)=921\\) A and the loss \\(3\\times921^2\\times7=17.8\\) MW, 3.6 percent. At 500 kV it is 608 A and 7.8 MW, 1.6 percent. At 132 kV the same line would need 2302 A, beyond its thermal rating of 1800 A, and would lose 111 MW, 22 percent. At 11 kV the current would be 27.6 kA and the calculated loss thirty times the power sent: such a line could not work at all.",
+          "\\(r=0.035\\ \\Omega\\)/km（1 相あたり）の送電線で、つまり \\(R=7\\ \\Omega\\) で、力率 0.95 で 500 MW を 200 km 送ります。330 kV では電流は \\(5\\times10^8/(\\sqrt3\\times330\\,000\\times0.95)=921\\) A、損失は \\(3\\times921^2\\times7=17.8\\) MW で 3.6 パーセントです。500 kV では 608 A、7.8 MW で 1.6 パーセントです。132 kV では同じ送電線に 2302 A が必要で、熱的な定格 1800 A を超え、111 MW、22 パーセントを失います。11 kV では電流は 27.6 kA、計算上の損失は送る電力の 30 倍になります。このような送電線はまったく成り立ちません。"
+        ],
+        "caution": [
+          "The same conductor is used at every voltage to isolate the effect of voltage; real lower-voltage lines use smaller conductors and carry less power over shorter distances. The model counts only resistive loss: it leaves out the voltage drop and reactive power of the line inductance, corona loss and the losses in the transformers themselves (each well under 1 percent). The map is schematic.",
+          "電圧の効果だけを取り出すため、どの電圧でも同じ導体を使っています。実際の低い電圧の送電線は、より細い導体で、より少ない電力を、より短い距離に送ります。モデルは抵抗による損失だけを数えていて、線路のインダクタンスによる電圧降下と無効電力、コロナ損、変圧器自身の損失（それぞれ 1 パーセントを十分下回ります）は省いています。地図は模式的なものです。"
+        ],
+        "question": [
+          "If the transmission voltage is doubled, what happens to the resistive loss for the same power and the same line?",
+          "同じ電力、同じ送電線で送電電圧を 2 倍にすると、抵抗による損失はどうなりますか？"
+        ],
+        "answer": [
+          "It falls to a quarter: the current halves for the same power, and the loss goes as the square of the current.",
+          "4 分の 1 になります。同じ電力なら電流が半分になり、損失は電流の 2 乗に比例するからです。"
+        ],
+        "params": [
+          [
+            "P",
+            "Power sent (MW)",
+            "送る電力（MW）",
+            50,
+            2000,
+            50,
+            500
+          ],
+          [
+            "kv",
+            "Line voltage (kV)",
+            "線間電圧（kV）",
+            0,
+            6,
+            1,
+            5,
+            [
+              [
+                "11",
+                "11"
+              ],
+              [
+                "33",
+                "33"
+              ],
+              [
+                "66",
+                "66"
+              ],
+              [
+                "132",
+                "132"
+              ],
+              [
+                "220",
+                "220"
+              ],
+              [
+                "330",
+                "330"
+              ],
+              [
+                "500",
+                "500"
+              ]
+            ]
+          ],
+          [
+            "d",
+            "Distance (km)",
+            "距離（km）",
+            20,
+            600,
+            10,
+            200
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.061 Introduction to Electric Power Systems (J. L. Kirtley)",
+        "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+      },
+      {
+        "id": "pt-magnetizing",
+        "title": [
+          "3. Magnetizing current, the B–H loop and core loss",
+          "3. 励磁電流、B–H ループ、鉄損"
+        ],
+        "body": [
+          "With no load at all, a transformer still draws a small current from the supply. The voltage fixes the flux, so the core’s flux density is forced to follow a sine wave, \\(B=B_p\\sin\\omega t\\), and the steel answers with whatever field \\(H\\) its magnetization curve demands; by Ampère’s law the current is \\(i=Hl/N\\). Below about 1.5 T grain-oriented steel needs only a few tens of amperes per meter, and the current is small and nearly sinusoidal. As \\(B_p\\) approaches saturation the curve bends over, the steel needs much more field at the peaks of each cycle, and the current grows into sharp spikes rich in the third harmonic. The steel is also lossy. Walking round the hysteresis loop costs the area of the loop in every cycle, an energy per cycle that grows about as \\(B_p^{1.6}\\), and the changing flux drives eddy currents round each lamination, which cost power as \\(f^2d^2\\). That is why cores are built from sheets a few tenths of a millimeter thick with silicon added to raise their resistivity. Press Play to walk round the loop.",
+          "まったく負荷がなくても、変圧器は電源から小さな電流を引きます。電圧が磁束を決めるので、鉄心の磁束密度は正弦波 \\(B=B_p\\sin\\omega t\\) に従わされ、鋼は磁化曲線が要求するだけの磁界 \\(H\\) で応えます。アンペールの法則により電流は \\(i=Hl/N\\) です。約 1.5 T より下では、方向性電磁鋼板には数十アンペア毎メートルしか要らず、電流は小さく、ほぼ正弦波です。\\(B_p\\) が飽和に近づくと曲線は寝てしまい、鋼は各周期の頂点でずっと大きな磁界を必要とし、電流は第 3 高調波を多く含む鋭いスパイクに育ちます。鋼には損失もあります。ヒステリシスループを 1 周すると、周期ごとにループの面積だけのエネルギーがかかり、これはおよそ \\(B_p^{1.6}\\) に比例して増えます。また変化する磁束は各積層板の中に渦電流を流し、その損失は \\(f^2d^2\\) に比例します。鉄心が厚さ十分の数ミリメートルの板で作られ、抵抗率を上げるためにケイ素が加えられているのは、このためです。Play を押してループを 1 周してください。"
+        ],
+        "formula": "B=B_p\\sin\\omega t,\\qquad H=H_{\\rm an}(B)+\\Bigl(H_c+\\frac{\\sigma d^2}{12}B_p\\omega\\Bigr)\\cos\\omega t,\\qquad i=\\frac{Hl}{N},\\qquad p_h=\\frac{f}{\\rho_m}\\oint H\\,dB\\propto fB_p^{1.6},\\qquad p_e=\\frac{\\pi^2\\sigma d^2f^2B_p^2}{6\\rho_m}",
+        "example": [
+          "At the transformer’s working flux density of 1.6 T, 50 Hz and 0.27 mm laminations, the model steel needs 25 A/m at the peak of its magnetization curve and a quadrature field of amplitude 21.9 A/m to drive it round the loop; the total field peaks at 32.5 A/m. Over a 2.4 m flux path and the 780-turn winding, the no-load current peaks at \\(32.5\\times2.4/780=0.10\\) A, 0.071 A rms, about 0.23 percent of the rated winding current, with a third harmonic under 1 percent. The losses are 0.51 W/kg of hysteresis and 0.21 W/kg of eddy current, 0.72 W/kg in all. Push the flux to 1.8 T and the peak current nearly quadruples to 0.38 A with a third harmonic of 39 percent. At 400 Hz with the same sheets, the eddy loss rises to 13.4 W/kg, which is why aircraft transformers use thinner laminations.",
+          "変圧器の動作磁束密度 1.6 T、50 Hz、厚さ 0.27 mm の積層板では、モデルの鋼は、磁化曲線の頂点で 25 A/m の磁界と、ループを回るための振幅 21.9 A/m の直交する磁界を必要とし、全体の磁界の最大値は 32.5 A/m です。2.4 m の磁路と 780 回の巻線で、無負荷電流の最大値は \\(32.5\\times2.4/780=0.10\\) A、実効値 0.071 A で、巻線の定格電流の約 0.23 パーセントです。第 3 高調波は 1 パーセント未満です。損失はヒステリシスが 0.51 W/kg、渦電流が 0.21 W/kg で、合計 0.72 W/kg です。磁束密度を 1.8 T まで上げると、電流の最大値はほぼ 4 倍の 0.38 A になり、第 3 高調波は 39 パーセントになります。同じ板で 400 Hz にすると、渦電流損は 13.4 W/kg に上がります。航空機の変圧器が、より薄い積層板を使うのはこのためです。"
+        ],
+        "caution": [
+          "The magnetization curve is a smooth fit to typical grain-oriented steel, and the hysteresis is represented by an elliptical loop with the same area as the real one; real loops are squarer and their currents somewhat more distorted. The eddy loss is the classical value for a uniform sheet; real steels add an excess loss from domain-wall motion of comparable size, and the joints in a real core raise the magnetizing current.",
+          "磁化曲線は典型的な方向性電磁鋼板への滑らかな当てはめで、ヒステリシスは実際のものと同じ面積をもつ楕円形のループで表しています。実際のループはもっと角ばっていて、電流はいくらか大きくひずみます。渦電流損は一様な板に対する古典的な値です。実際の鋼では磁壁の運動による同程度の大きさの異常損が加わり、実際の鉄心の継ぎ目は励磁電流を増やします。"
+        ],
+        "question": [
+          "Why does the no-load current become peaky when the core is driven harder?",
+          "鉄心を強く励磁すると、無負荷電流がとがるのはなぜですか？"
+        ],
+        "answer": [
+          "The flux density is forced to stay sinusoidal by the supply voltage, but near saturation each extra bit of flux density needs a great deal more field, so the field, and the current that makes it, shoots up at the peaks of each cycle.",
+          "磁束密度は電源電圧によって正弦波に保たれますが、飽和の近くでは磁束密度をわずかに増やすのにずっと大きな磁界が必要になるので、磁界と、それを生む電流が、各周期の頂点で急に大きくなるからです。"
+        ],
+        "params": [
+          [
+            "Bp",
+            "Peak flux density \\(B_p\\) (T)",
+            "最大磁束密度 \\(B_p\\)（T）",
+            0.6,
+            1.95,
+            0.01,
+            1.6
+          ],
+          [
+            "f",
+            "Frequency \\(f\\) (Hz)",
+            "周波数 \\(f\\)（Hz）",
+            10,
+            400,
+            5,
+            50
+          ],
+          [
+            "t",
+            "Lamination thickness \\(d\\) (mm)",
+            "積層板の厚さ \\(d\\)（mm）",
+            0.18,
+            0.5,
+            0.01,
+            0.27
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 6.061 Introduction to Electric Power Systems (J. L. Kirtley)",
+        "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+      }
+    ]
+  },
+  {
+    "slug": "path-integrals",
+    "title": [
+      "Path integrals: Feynman’s sum over histories",
+      "経路積分：ファインマンの経路和"
+    ],
+    "description": [
+      "Classical mechanics says a particle going from one place to another follows the path of stationary action. Feynman’s reformulation of quantum mechanics says it follows all of them at once. Every path from the start to the end contributes a complex number of the same size, \\(e^{iS/\\hbar}\\), whose phase is the classical action along that path measured in units of Planck’s constant, and the amplitude to arrive is the sum of all these contributions. Paths far from the classical one have actions that change quickly as the path is varied, so their phases spin round and their contributions cancel; near the classical path the action is stationary, the phases agree, and the contributions add. When the action is enormous compared with \\(\\hbar\\), as it is for anything we can see, only an imperceptibly thin bundle around the classical path survives, and Newton’s mechanics emerges. These experiments add up the arrows for a free particle, build the harmonic oscillator’s propagator from short time steps and compare it with the exact result, and watch the bundle of contributing paths shrink as \\(\\hbar\\) is made smaller.",
+      "古典力学によれば、ある場所から別の場所へ行く粒子は、作用が停留する経路をたどります。ファインマンによる量子力学の定式化では、粒子はそのすべての経路を同時にたどります。始点から終点へのどの経路も、同じ大きさの複素数 \\(e^{iS/\\hbar}\\) を寄与します。その位相は、その経路に沿った古典的な作用をプランク定数を単位として測ったもので、到着する振幅は、これらの寄与すべての和です。古典的な経路から遠い経路では、経路を変えると作用が速く変わるので、位相はくるくる回り、寄与は打ち消し合います。古典的な経路の近くでは作用が停留しているので、位相がそろい、寄与は足し合わされます。目に見えるものすべてがそうであるように、作用が \\(\\hbar\\) に比べてとてつもなく大きいと、古典的な経路の周りのごく細い束だけが残り、ニュートン力学が現れます。ここでの実験では、自由粒子について矢印を足し合わせ、短い時間の刻みから調和振動子の伝播関数を組み立てて厳密な結果と比べ、\\(\\hbar\\) を小さくするにつれて寄与する経路の束が細くなる様子を見ます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Lagrangian mechanics and the action, complex exponentials, Gaussian integrals, the Schrödinger equation",
+      "ラグランジュ力学と作用、複素指数関数、ガウス積分、シュレーディンガー方程式"
+    ],
+    "source": "R. MacKenzie · Path Integral Methods and Applications (lecture notes, arXiv quant-ph/0004090)",
+    "url": "https://arxiv.org/abs/quant-ph/0004090",
+    "labs": [
+      {
+        "id": "pi-free-sum",
+        "title": [
+          "1. Summing over paths for a free particle",
+          "1. 自由粒子の経路について和をとる"
+        ],
+        "body": [
+          "Send a free particle of unit mass from \\(x=0\\) at \\(t=0\\) to \\(x_b\\) at \\(t=1\\), and consider every path made of two straight legs that meet at height \\(y\\) at the halfway time. The action of such a path is \\(S(y)=y^2+(x_b-y)^2\\) in units where \\(m=1\\), smallest for the straight line \\(y=x_b/2\\), the classical path. Each path contributes an arrow of unit length pointing at angle \\(S/\\hbar\\). Laid head to tail in order of \\(y\\), the arrows draw a Cornu spiral. Far out on either side the action grows quadratically, the angle turns faster and faster, and the arrows curl up into tight coils that go nowhere. Only the stretch near the classical path, where the angle is stationary, makes real progress, and the line joining the two ends of the spiral is the whole sum. Its length is \\(\\sqrt{\\pi\\hbar/2}\\) and its phase \\(\\pi/4\\) beyond \\(S_{\\rm cl}/\\hbar\\), exactly what the Gaussian integral gives. Drag the gold point to pick a path, and shrink \\(\\hbar\\) to see the useful stretch narrow.",
+          "質量 1 の自由粒子を、\\(t=0\\) に \\(x=0\\) から \\(t=1\\) に \\(x_b\\) へ送り、中間の時刻に高さ \\(y\\) で折れる、2 本の直線からなるすべての経路を考えます。そのような経路の作用は、\\(m=1\\) の単位で \\(S(y)=y^2+(x_b-y)^2\\) で、直線 \\(y=x_b/2\\)、つまり古典的な経路で最小になります。各経路は、長さ 1 で角度 \\(S/\\hbar\\) を向いた矢印を寄与します。矢印を \\(y\\) の順に頭と尾をつないで並べると、コルニュらせんが描かれます。両側の遠くでは作用が 2 次関数的に増え、角度はますます速く回り、矢印はどこにも進まない固い渦に巻き込まれます。実際に前に進むのは、角度が停留する古典的な経路の近くの部分だけで、らせんの両端を結ぶ線分が和の全体です。その長さは \\(\\sqrt{\\pi\\hbar/2}\\)、位相は \\(S_{\\rm cl}/\\hbar\\) より \\(\\pi/4\\) 先で、ガウス積分が与えるとおりです。金色の点をドラッグして経路を選び、\\(\\hbar\\) を小さくして、役に立つ部分が狭まる様子を見てください。"
+        ],
+        "formula": "K=\\int e^{iS[x]/\\hbar}\\,\\mathcal Dx,\\qquad S(y)=\\frac m2\\Bigl[\\frac{y^2}{t_1}+\\frac{(x_b-y)^2}{t_2}\\Bigr]=y^2+(x_b-y)^2,\\qquad S-S_{\\rm cl}=2\\Bigl(y-\\frac{x_b}2\\Bigr)^2,\\qquad \\int_{-\\infty}^{\\infty}e^{iS(y)/\\hbar}\\,dy=\\sqrt{\\frac{\\pi\\hbar}{2}}\\;e^{i\\pi/4}\\,e^{iS_{\\rm cl}/\\hbar}",
+        "example": [
+          "With \\(\\hbar=0.2\\) and \\(x_b=1\\): the classical path has \\(y=0.5\\) and \\(S_{\\rm cl}=0.5\\). The path through \\(y=1.2\\) has \\(S=1.44+0.04=1.48\\), so its arrow is turned \\(0.98/0.2=4.9\\) radians, more than three quarters of a turn, from the classical one. Arrows within \\(|y-0.5|<\\sqrt{\\pi\\hbar/4}=0.40\\) are turned by less than a right angle and add up; beyond that they mostly cancel. The whole sum has length \\(\\sqrt{0.1\\pi}=0.561\\) at a phase of \\(\\pi/4\\); the paths drawn, which stop at \\(y=0.5\\pm3.2\\), give \\(0.588\\), the difference being the unfinished last turns of the coils.",
+          "\\(\\hbar=0.2\\)、\\(x_b=1\\) のとき、古典的な経路は \\(y=0.5\\) で、\\(S_{\\rm cl}=0.5\\) です。\\(y=1.2\\) を通る経路は \\(S=1.44+0.04=1.48\\) なので、その矢印は古典的な経路の矢印から \\(0.98/0.2=4.9\\) ラジアン、つまり 4 分の 3 回転以上回っています。\\(|y-0.5|<\\sqrt{\\pi\\hbar/4}=0.40\\) の範囲の矢印は直角より小さくしか回らず、足し合わされます。それより外では、ほとんどが打ち消し合います。和の全体は、長さ \\(\\sqrt{0.1\\pi}=0.561\\)、位相 \\(\\pi/4\\) です。描いた経路は \\(y=0.5\\pm3.2\\) で止まっていて、その和は \\(0.588\\) です。差は、渦の最後の巻き終わらない部分によるものです。"
+        ],
+        "caution": [
+          "A true path integral runs over all continuous paths, not one family with a single kink, and needs a normalizing factor for each time slice; the single integral over \\(y\\) shows the mechanism exactly, because for a free particle the integral over each intermediate point is a Gaussian of this form. Units are \\(m=1\\) with \\(\\hbar\\) treated as adjustable.",
+          "本当の経路積分は、折れ目が 1 つの経路の族ではなく、すべての連続な経路についてとり、時間の刻みごとに規格化因子が必要です。それでも \\(y\\) についての 1 つの積分は仕組みを正確に示しています。自由粒子では、各中間点についての積分がこの形のガウス積分になるからです。単位は \\(m=1\\) で、\\(\\hbar\\) は変えられるものとして扱っています。"
+        ],
+        "question": [
+          "Why do paths far from the classical one contribute almost nothing?",
+          "古典的な経路から遠い経路が、ほとんど寄与しないのはなぜですか？"
+        ],
+        "answer": [
+          "Near them the action changes rapidly from one path to the next, so neighboring arrows point in quickly rotating directions and cancel in pairs; only where the action is stationary do neighboring arrows line up.",
+          "その近くでは作用が経路ごとに急に変わるので、隣り合う矢印は速く回転する向きを指し、対になって打ち消し合います。隣り合う矢印がそろうのは、作用が停留するところだけです。"
+        ],
+        "params": [
+          [
+            "h",
+            "Planck constant \\(\\hbar\\)",
+            "プランク定数 \\(\\hbar\\)",
+            0.05,
+            1,
+            0.01,
+            0.2
+          ],
+          [
+            "y",
+            "Kink height \\(y\\)",
+            "折れ目の高さ \\(y\\)",
+            -3,
+            3,
+            0.01,
+            1.2
+          ],
+          [
+            "xb",
+            "End point \\(x_b\\)",
+            "終点 \\(x_b\\)",
+            -2,
+            2,
+            0.1,
+            1
+          ]
+        ],
+        "source": "R. MacKenzie · Path Integral Methods and Applications (lecture notes, arXiv quant-ph/0004090)",
+        "url": "https://arxiv.org/abs/quant-ph/0004090"
+      },
+      {
+        "id": "pi-oscillator",
+        "title": [
+          "2. The oscillator built from short time steps",
+          "2. 短い時間の刻みから組み立てた振動子"
+        ],
+        "body": [
+          "To make the sum over paths precise, chop the time \\(T\\) into \\(N\\) slices of length \\(\\varepsilon=T/N\\). Over one slice the particle may be taken to move in a straight line, so the amplitude to hop from \\(x\\) to \\(x'\\) is the short-time kernel \\(K_\\varepsilon(x',x)\\propto\\exp\\{\\tfrac i\\hbar[m(x'-x)^2/2\\varepsilon-\\varepsilon\\,\\tfrac12(V(x)+V(x'))]\\}\\). The amplitude for the whole journey is the product of \\(N\\) such kernels integrated over the \\(N-1\\) intermediate positions: a sum over all zigzag paths with corners at the slice times. For the harmonic oscillator every factor is the exponential of a quadratic, so every intermediate integral is a Gaussian that can be done exactly, and the result after \\(N\\) slices is again a Gaussian kernel with three coefficients and a prefactor. As \\(N\\) grows they converge to Mehler’s propagator, the exact solution of the Schrödinger equation, with an error that falls as \\(1/N^2\\). The phase of the prefactor stays at \\(-\\pi/4\\) until \\(T\\) passes half a period, where the classical paths refocus. Drag the end points, and add slices.",
+          "経路についての和を正確にするために、時間 \\(T\\) を長さ \\(\\varepsilon=T/N\\) の \\(N\\) 個の刻みに分けます。1 つの刻みの間、粒子は直線上を動くとしてよいので、\\(x\\) から \\(x'\\) へ跳ぶ振幅は短時間核 \\(K_\\varepsilon(x',x)\\propto\\exp\\{\\tfrac i\\hbar[m(x'-x)^2/2\\varepsilon-\\varepsilon\\,\\tfrac12(V(x)+V(x'))]\\}\\) です。全体の振幅は、そのような核の \\(N\\) 個の積を、\\(N-1\\) 個の中間の位置について積分したもので、刻みの時刻に角をもつすべてのジグザグ経路についての和です。調和振動子では、どの因子も 2 次式の指数関数なので、中間のどの積分も厳密に計算できるガウス積分で、\\(N\\) 個の刻みのあとの結果もまた、3 つの係数と前因子をもつガウス型の核です。\\(N\\) を大きくすると、これらはシュレーディンガー方程式の厳密解であるメーラーの伝播関数に収束し、誤差は \\(1/N^2\\) のように小さくなります。前因子の位相は、古典的な経路が再び焦点を結ぶ半周期を \\(T\\) が過ぎるまで \\(-\\pi/4\\) のままです。端点をドラッグし、刻みを増やしてください。"
+        ],
+        "formula": "K_N(x_b,x_a)=\\int\\prod_{j=1}^{N-1}dx_j\\;\\prod_{j=0}^{N-1}K_\\varepsilon(x_{j+1},x_j),\\qquad K(x_b,T;x_a,0)=\\sqrt{\\frac{m\\omega}{2\\pi i\\hbar\\sin\\omega T}}\\exp\\Bigl\\{\\frac{im\\omega}{2\\hbar\\sin\\omega T}\\bigl[(x_a^2+x_b^2)\\cos\\omega T-2x_ax_b\\bigr]\\Bigr\\},\\qquad \\int e^{i(ay^2+by)}dy=\\sqrt{\\frac{\\pi}{|a|}}\\,e^{i\\,\\mathrm{sgn}(a)\\pi/4}\\,e^{-ib^2/4a}",
+        "example": [
+          "In units \\(m=\\hbar=\\omega=1\\), take \\(T=1.2\\), \\(x_a=0.5\\), \\(x_b=1\\). The exact propagator has \\(|K|=(2\\pi\\sin1.2)^{-1/2}=0.413\\) and the value \\(K=0.195-0.364i\\). With \\(N=4\\) slices the composed kernel gives \\(0.194-0.362i\\). Measured as the largest difference over \\(-3\\le x_b\\le3\\) relative to \\(|K|\\), the error is \\(6.5\\) percent for \\(N=4\\), \\(0.41\\) percent for \\(N=16\\) and \\(0.026\\) percent for \\(N=64\\): each fourfold increase in \\(N\\) cuts it sixteenfold.",
+          "\\(m=\\hbar=\\omega=1\\) の単位で、\\(T=1.2\\)、\\(x_a=0.5\\)、\\(x_b=1\\) とします。厳密な伝播関数は \\(|K|=(2\\pi\\sin1.2)^{-1/2}=0.413\\) で、値は \\(K=0.195-0.364i\\) です。\\(N=4\\) 個の刻みで組み立てた核は \\(0.194-0.362i\\) を与えます。\\(-3\\le x_b\\le3\\) での最大の差を \\(|K|\\) との比で測ると、誤差は \\(N=4\\) で \\(6.5\\) パーセント、\\(N=16\\) で \\(0.41\\) パーセント、\\(N=64\\) で \\(0.026\\) パーセントです。\\(N\\) を 4 倍にするごとに、誤差は 16 分の 1 になります。"
+        ],
+        "caution": [
+          "The slices use the trapezoid rule for the potential, \\(\\tfrac12[V(x_j)+V(x_{j+1})]\\), which is accurate to second order; the midpoint or one-sided rules converge at different rates. The kernel is shown for times shorter than half a period, \\(T<\\pi\\), where the prefactor’s phase is \\(-\\pi/4\\); beyond it the Maslov phase changes.",
+          "刻みでは、ポテンシャルに台形則 \\(\\tfrac12[V(x_j)+V(x_{j+1})]\\) を使っていて、これは 2 次の精度です。中点則や片側の規則では収束の速さが異なります。核は半周期より短い時間 \\(T<\\pi\\) について示していて、そこでは前因子の位相は \\(-\\pi/4\\) です。それを超えるとマスロフ位相が変わります。"
+        ],
+        "question": [
+          "Why can the oscillator’s path integral be computed exactly, slice by slice?",
+          "振動子の経路積分を、刻みごとに厳密に計算できるのはなぜですか？"
+        ],
+        "answer": [
+          "The action is quadratic in the positions, so each integral over an intermediate position is a Gaussian integral of an exponential of a quadratic, and its result is again the exponential of a quadratic in the remaining variables.",
+          "作用が位置について 2 次式なので、中間の位置についての各積分は 2 次式の指数関数のガウス積分になり、その結果もまた、残りの変数の 2 次式の指数関数になるからです。"
+        ],
+        "params": [
+          [
+            "T",
+            "Time \\(T\\) (units of \\(1/\\omega\\))",
+            "時間 \\(T\\)（\\(1/\\omega\\) を単位として）",
+            0.2,
+            3,
+            0.05,
+            1.2
+          ],
+          [
+            "N",
+            "Time slices \\(N\\)",
+            "時間の刻み \\(N\\)",
+            1,
+            64,
+            1,
+            4
+          ],
+          [
+            "xa",
+            "Start \\(x_a\\)",
+            "始点 \\(x_a\\)",
+            -2,
+            2,
+            0.1,
+            0.5
+          ],
+          [
+            "xb",
+            "End \\(x_b\\)",
+            "終点 \\(x_b\\)",
+            -3,
+            3,
+            0.1,
+            1
+          ]
+        ],
+        "source": "R. MacKenzie · Path Integral Methods and Applications (lecture notes, arXiv quant-ph/0004090)",
+        "url": "https://arxiv.org/abs/quant-ph/0004090"
+      },
+      {
+        "id": "pi-classical-limit",
+        "title": [
+          "3. The classical limit as Planck’s constant shrinks",
+          "3. プランク定数を小さくしたときの古典極限"
+        ],
+        "body": [
+          "Give the paths from \\(x=0\\) at \\(t=0\\) to \\(x=1\\) at \\(t=1\\) two free corners, at heights \\(y_1\\) and \\(y_2\\) at \\(t=\\tfrac13\\) and \\(t=\\tfrac23\\). Every such path is a point of the \\((y_1,y_2)\\) plane, and its action \\(S(y_1,y_2)\\) is a surface over that plane: a bowl whose lowest point is the classical path. Color the surface by \\(\\cos(S/\\hbar)\\), the real part of each path’s contribution. Where the bowl is steep the colors alternate in narrow bands, and the contributions of neighboring paths cancel; at the bottom, where the bowl is flat, there is one wide band and the contributions agree. The width of that central patch is about \\(\\sqrt{\\hbar}\\) times the bowl’s curvature to the minus one half, so as \\(\\hbar\\) shrinks the bands crowd inward and only paths ever closer to the classical one survive. With gravity switched on the bowl moves, and its bottom sits exactly on the parabola that Newton’s second law gives. Drag the gold point over the surface to pick a path, and compare its weight with the classical one.",
+          "\\(t=0\\) に \\(x=0\\) から \\(t=1\\) に \\(x=1\\) へ行く経路に、\\(t=\\tfrac13\\) と \\(t=\\tfrac23\\) で高さ \\(y_1\\) と \\(y_2\\) の 2 つの自由な角を与えます。そのような経路はどれも \\((y_1,y_2)\\) 平面の点で、その作用 \\(S(y_1,y_2)\\) はその平面の上の曲面になります。最も低い点が古典的な経路であるお椀です。曲面を、各経路の寄与の実部 \\(\\cos(S/\\hbar)\\) で色付けします。お椀が急なところでは色が細い帯となって入れ替わり、隣り合う経路の寄与は打ち消し合います。お椀が平らな底では幅の広い帯が 1 つあり、寄与はそろいます。その中央の領域の幅は、およそ \\(\\sqrt{\\hbar}\\) にお椀の曲率の \\(-\\tfrac12\\) 乗を掛けたものなので、\\(\\hbar\\) を小さくすると帯は内側に詰まり、古典的な経路にますます近い経路だけが生き残ります。重力を入れるとお椀が動き、その底はニュートンの第 2 法則が与える放物線のちょうど上にきます。金色の点を曲面の上でドラッグして経路を選び、その重みを古典的な経路のものと比べてください。"
+        ],
+        "formula": "S(y_1,y_2)=\\sum_{j=0}^{2}\\Bigl[\\frac{(x_{j+1}-x_j)^2}{2\\varepsilon}-\\varepsilon g\\,\\frac{x_j+x_{j+1}}2\\Bigr],\\quad \\varepsilon=\\tfrac13,\\qquad \\frac{\\partial S}{\\partial y_j}=0\\iff \\frac{x_{j+1}-2x_j+x_{j-1}}{\\varepsilon^2}=-g,\\qquad w=\\Bigl|\\frac1{A}\\int_{\\rm patch}e^{iS/\\hbar}\\,dy_1dy_2\\Bigr|",
+        "example": [
+          "For the free particle the bowl is \\(S=\\tfrac12+3(\\delta_1^2-\\delta_1\\delta_2+\\delta_2^2)\\) with \\(\\delta_j\\) the offsets from the classical corners \\((\\tfrac13,\\tfrac23)\\). The path with corners at \\((1.3,0.2)\\) has \\(S=1.5(1.69+1.21+0.64)=5.31\\), an extra action of \\(4.81\\). Averaging \\(e^{iS/\\hbar}\\) over a patch of side 0.25 around it gives a weight of \\(0.38\\) when \\(\\hbar=0.5\\) but only \\(0.007\\) when \\(\\hbar=0.1\\), while a patch on the classical path keeps a weight of \\(0.999\\). With gravity \\(g=6\\) the bottom of the bowl moves to \\((1,\\tfrac43)\\), exactly the heights of the parabola \\(x=t+3t(1-t)\\), and the classical action falls to \\(-3.83\\).",
+          "自由粒子では、お椀は \\(S=\\tfrac12+3(\\delta_1^2-\\delta_1\\delta_2+\\delta_2^2)\\) で、\\(\\delta_j\\) は古典的な角 \\((\\tfrac13,\\tfrac23)\\) からのずれです。角が \\((1.3,0.2)\\) にある経路は \\(S=1.5(1.69+1.21+0.64)=5.31\\) で、余分な作用は \\(4.81\\) です。その周りの一辺 0.25 の領域で \\(e^{iS/\\hbar}\\) を平均すると、\\(\\hbar=0.5\\) では重みは \\(0.38\\) ですが、\\(\\hbar=0.1\\) ではわずか \\(0.007\\) です。一方、古典的な経路の上の領域では重みは \\(0.999\\) のままです。重力 \\(g=6\\) を入れると、お椀の底は \\((1,\\tfrac43)\\) に移ります。これは放物線 \\(x=t+3t(1-t)\\) の高さとちょうど一致し、古典的な作用は \\(-3.83\\) に下がります。"
+        ],
+        "caution": [
+          "Two corners stand in for the infinitely many of a true path integral; with a quadratic action the corners of the stationary path land exactly on the classical trajectory, as the example shows. The surface height is the action itself, drawn to scale. Units are \\(m=1\\), with \\(\\hbar\\) adjustable so that the limit can be seen.",
+          "本当の経路積分の無限に多くの角を、2 つの角で代表させています。作用が 2 次式なら、例が示すとおり、停留する経路の角は古典的な軌道の上にちょうどのります。曲面の高さは作用そのものを縮尺どおりに描いたものです。単位は \\(m=1\\) で、極限が見えるように \\(\\hbar\\) を変えられるようにしています。"
+        ],
+        "question": [
+          "Why does classical mechanics emerge when the action is much larger than \\(\\hbar\\)?",
+          "作用が \\(\\hbar\\) よりずっと大きいとき、古典力学が現れるのはなぜですか？"
+        ],
+        "answer": [
+          "The phase \\(S/\\hbar\\) then changes by many turns between nearby paths everywhere except where \\(S\\) is stationary, so all contributions cancel except those from an ever thinner bundle around the path of stationary action, which is the classical path.",
+          "そのとき位相 \\(S/\\hbar\\) は、\\(S\\) が停留するところを除くどこでも、近い経路の間で何回転も変わるので、停留作用の経路、つまり古典的な経路の周りのますます細い束からの寄与を除いて、すべての寄与が打ち消し合うからです。"
+        ],
+        "params": [
+          [
+            "h",
+            "Planck constant \\(\\hbar\\)",
+            "プランク定数 \\(\\hbar\\)",
+            0.1,
+            2,
+            0.01,
+            0.5
+          ],
+          [
+            "grav",
+            "Force",
+            "力",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Free particle",
+                "自由粒子"
+              ],
+              [
+                "Uniform gravity",
+                "一様な重力"
+              ]
+            ]
+          ],
+          [
+            "p1",
+            "First corner \\(y_1\\)",
+            "1 つ目の角 \\(y_1\\)",
+            -1,
+            2.6,
+            0.01,
+            1.3
+          ],
+          [
+            "p2",
+            "Second corner \\(y_2\\)",
+            "2 つ目の角 \\(y_2\\)",
+            -1,
+            2.6,
+            0.01,
+            0.2
+          ]
+        ],
+        "source": "R. MacKenzie · Path Integral Methods and Applications (lecture notes, arXiv quant-ph/0004090)",
+        "url": "https://arxiv.org/abs/quant-ph/0004090"
+      }
+    ]
   }
 ]
