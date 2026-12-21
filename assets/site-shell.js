@@ -131,6 +131,14 @@
       a.href=viewer+'?f='+encodeURIComponent(u.pathname)+(t?'&t='+encodeURIComponent(t):'')+(u.hash||'');
     }
   }
-  function start(){ready();try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  // A hairline under the header once the page has scrolled; a fading edge on jump menus only when they overflow.
+  function chrome(){
+    const root=document.documentElement,mark=()=>root.classList.toggle('ig-scrolled',scrollY>4);
+    mark();addEventListener('scroll',mark,{passive:true});
+    const navs=[...document.querySelectorAll('nav.ig-page-nav')];if(!navs.length)return;
+    const fit=()=>navs.forEach(n=>n.toggleAttribute('data-overflow',n.scrollWidth>n.clientWidth+1&&n.scrollLeft+n.clientWidth<n.scrollWidth-4));
+    fit();addEventListener('resize',fit);navs.forEach(n=>n.addEventListener('scroll',fit,{passive:true}));
+  }
+  function start(){ready();try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

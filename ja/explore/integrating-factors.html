@@ -1,6 +1,11 @@
-<!doctype html><html lang="ja" class="no-js ig-document ig-editorial"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>積分因子、二つの見方 - インタラクティブ ODE 図解 | Benjamin Michael Haire</title><meta name="description" content="積分因子が線形 ODE で積の微分を、微分形式でポテンシャル関数を作る様子を可視化します。"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Noto+Serif+JP:wght@300;400;500&family=Inter:wght@400;500&display=swap">
+<!doctype html><html lang="ja" class="no-js ig-document ig-editorial"><head><meta charset="utf-8">
+<!-- ISEGORIA:TOKENS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/tokens.css?v=7e122bc475">
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>積分因子、二つの見方 - インタラクティブ ODE 図解 | Benjamin Michael Haire</title><meta name="description" content="積分因子が線形 ODE で積の微分を、微分形式でポテンシャル関数を作る様子を可視化します。"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/interactive.css?v=20260917-fix">
   <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/ja/explore/integrating-factors.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/integrating-factors.html">
@@ -11,8 +16,8 @@
 <script defer src="/math-labs/questions/standalone/explore-integrating-factors.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=18bcdfc672">
-<script src="/assets/site-shell.js?v=18bcdfc672" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=f47bc9a82c">
+<script src="/assets/site-shell.js?v=f47bc9a82c" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head><body class=" ig-site" data-site-kind="editorial" data-site-route="/ja/explore/integrating-factors.html">
@@ -20,8 +25,8 @@
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">
 <a class="ig-brand" href="/ja/" aria-label="Isegoria, ホーム"><strong>ISEGORIA</strong><span>Benjamin Haire</span></a>
-<div class="ig-header-actions"><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="数学百科事典をKo-fiで応援する" aria-label="数学百科事典をKo-fiで応援する"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>応援する</span></a><a class="ig-language" href="/explore/integrating-factors.html" hreflang="en" lang="en"><span class="ig-long">English</span><span class="ig-short" aria-hidden="true">EN</span></a><button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span class="ig-long">メニュー</span></button></div>
-<nav id="ig-primary" aria-label="メインナビゲーション"><a href="/ja/">ホーム</a><a href="/ja/math-encyclopedia/" aria-current="location">数学百科事典</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/ja/sheets/">参考シート</a><a class="ig-language" href="/explore/integrating-factors.html" hreflang="en" lang="en">English</a><button class="ig-theme" type="button" hidden>表示切替</button><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="数学百科事典をKo-fiで応援する" aria-label="数学百科事典をKo-fiで応援する"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>応援する</span></a></nav>
+<div class="ig-header-actions"><button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span class="ig-long">メニュー</span></button></div>
+<nav id="ig-primary" aria-label="メインナビゲーション"><a href="/ja/math-encyclopedia/" aria-current="location">百科事典</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/ja/sheets/">参考シート</a><span class="ig-utility"><button class="ig-theme" type="button" hidden>表示切替</button><a class="ig-language" href="/explore/integrating-factors.html" hreflang="en" lang="en">English</a></span></nav>
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/math-encyclopedia/">数学百科事典</a><span aria-hidden="true">/</span><span aria-current="page">積分因子、二つの見方 - インタラクティブ ODE 図解</span></nav>
 <span id="ig-content" tabindex="-1"></span>

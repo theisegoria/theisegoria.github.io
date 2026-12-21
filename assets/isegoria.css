@@ -1,28 +1,9 @@
 /* Isegoria — editorial system. One stylesheet for the whole site. */
 
-/* ---------- tokens ---------- */
-:root {
-  color-scheme: light dark;
-
-  /* ground & ink */
-  --paper:      light-dark(#faf8f4, #12100e);
-  --paper-sunk: light-dark(#f3f0e9, #191714);
-  --ink:        light-dark(#1b1917, #ece7df);
-  --ink-soft:   light-dark(#5d574f, #a49c91);
-  --ink-faint:  light-dark(#736c62, #918879);
-  --rule:       light-dark(#e0dad0, #2b2724);
-  --rule-firm:  light-dark(#c9c1b4, #3d3833);
-  --accent:     light-dark(#8a4b26, #d99a68);
-
-  /* type */
-  --serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
-  --sans:  "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --jp:    "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-
-  /* measure */
-  --page: 68rem;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-}
+/* ---------- tokens ----------
+   Colors, fonts, sizes and widths live in assets/tokens.css; the names used below
+   (--paper, --ink, --ink-soft, --rule, --accent, --serif, --sans, --page, --gutter) are its aliases. */
+:root { color-scheme: light dark; }
 
 :lang(ja) { --serif: var(--jp); line-break: strict; word-break: normal; overflow-wrap: normal; }
 
@@ -320,16 +301,10 @@ p { margin: 0; }
 .error h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.035em; }
 .error p { color: var(--ink-soft); }
 
-/* ---------- footer ---------- */
-.site-footer {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 1rem 2rem; flex-wrap: wrap;
-  padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--rule-firm);
-  font-family: var(--sans); font-size: .78125rem; color: var(--ink-faint);
-}
-.site-footer a { color: var(--ink-soft); text-decoration: none; }
-.site-footer a:hover { color: var(--ink); }
-.site-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+
+
+
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
@@ -364,7 +339,7 @@ p { margin: 0; }
 
 @media print {
   body { background: #fff; color: #000; }
-  .site-nav, .controls, .site-footer nav { display: none; }
+  .site-nav,.controls { display: none; }
 }
 
 /* ---------- latest updates ---------- */

@@ -1,36 +1,5 @@
-:root {
-  color-scheme: light;
-  --paper: #f4efe5;
-  --paper-deep: #e8decd;
-  --card: #fbf8f1;
-  --ink: #14243a;
-  --ink-soft: #526174;
-  --line: rgba(20, 36, 58, 0.17);
-  --teal: #0b8da0;
-  --teal-deep: #076b79;
-  --gold: #c58a24;
-  --coral: #df6a45;
-  --navy: #17243f;
-  --shadow: 0 24px 70px rgba(31, 39, 50, 0.12);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #101827;
-  --paper-deep: #0a111d;
-  --card: #172235;
-  --ink: #f3eee4;
-  --ink-soft: #adb8c6;
-  --line: rgba(230, 237, 244, 0.16);
-  --teal: #39bdd0;
-  --teal-deep: #62d4e3;
-  --gold: #ecb64b;
-  --coral: #f07e59;
-  --navy: #08101f;
-  --shadow: 0 26px 80px rgba(0, 0, 0, 0.32);
-}
+/* Guides and articles. Colors and faces come from assets/tokens.css and assets/article-theme.css. */
+:root { color-scheme: light dark; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -269,7 +238,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .note-curve { right: 13%; bottom: 19%; }
 .figure-equation { position: absolute; left: 0; right: 0; bottom: 4%; margin: 0; color: #84dae6; font-family: var(--serif); font-size: 1.2rem; text-align: center; }
 
-.featured, .essay-feature, .library, .project-preview, .principle, .about-main, .projects-main, .site-footer {
+.featured,.essay-feature,.library,.project-preview,.principle,.about-main,.projects-main {
   width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }
@@ -405,13 +374,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .principle-mark { color: var(--coral); font-family: var(--serif); font-size: 5rem; }
 .principle h2 { max-width: 850px; font-size: clamp(2.3rem, 4.4vw, 4rem); }
 
-.site-footer { display: grid; grid-template-columns: 1fr auto auto; gap: 3rem; align-items: end; padding: 3.5rem 0 2rem; border-top: 1px solid var(--line); }
+
 .footer-wordmark { font-size: 1.25rem; }
-.site-footer p { margin: 0.75rem 0 0; color: var(--ink-soft); font-size: 0.8rem; }
+
 .footer-links { display: flex; gap: 1.2rem; }
 .footer-links a { color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; text-decoration: none; }
 .footer-links a:hover { color: var(--teal-deep); }
-.site-footer .copyright { margin: 0; }
+
 
 .about-main { padding: 6.5rem 0 7rem; }
 .about-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); gap: 4rem; align-items: end; padding-bottom: 6rem; }
@@ -483,8 +452,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .project-preview-grid, .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .principle { grid-template-columns: auto 1fr; }
   .principle > a { grid-column: 2; }
-  .site-footer { grid-template-columns: 1fr auto; }
-  .site-footer .copyright { grid-column: 1 / -1; }
+  
+  
 }
 
 @media (max-width: 680px) {
@@ -494,7 +463,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .language-switch a { min-width: 1.9rem; padding-inline: 0.38rem; }
   .theme-label { display: none; }
   .theme-toggle { width: 2.4rem; padding: 0; justify-content: center; }
-  .hero, .featured, .essay-feature, .library, .project-preview, .principle, .about-main, .projects-main, .site-footer { width: min(100% - 28px, 1180px); }
+  .hero,.featured,.essay-feature,.library,.project-preview,.principle,.about-main,.projects-main { width: min(100% - 28px, 1180px); }
   .hero { padding: 4rem 0 5rem; gap: 3.5rem; }
   .hero h1, .about-hero h1 { font-size: clamp(3.35rem, 17vw, 5rem); }
   html[lang="en"] .hero h1 { font-size: clamp(3rem, 14.5vw, 4.7rem); }
@@ -526,9 +495,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .principle { grid-template-columns: 1fr; padding-inline: 0; }
   .principle > a { grid-column: auto; }
   .principle-mark { line-height: 0.8; }
-  .site-footer { grid-template-columns: 1fr; align-items: start; }
+  
   .footer-links { flex-wrap: wrap; }
-  .site-footer .copyright { grid-column: auto; }
+  
   .about-main { padding-top: 4rem; }
   .about-hero { gap: 2rem; padding-bottom: 4rem; }
   .about-hero .eyebrow { grid-column: auto; }

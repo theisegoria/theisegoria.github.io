@@ -9,49 +9,21 @@
    aloud. They stay three distinguishable hues; only their tuning changes. */
 
 :root {
-  --paper:      #faf8f4;
-  --paper-deep: #f3f0e9;
-  --card:       #f6f3ed;
-  --ink:        #1b1917;
-  --ink-soft:   #5d574f;
-  --ink-faint:  #736c62;
-  --line:       #e0dad0;
-  --line-firm:  #c9c1b4;
-  --accent:     #8a4b26;
-
-  --teal:       #1d6f7a;
-  --teal-deep:  #175a63;
-  --coral:      #b4553a;
-  --gold:       #8a6a1f;
-  --navy:       #1b1917;
+  /* Paper, ink, rules, accent and the two faces come from assets/tokens.css (--paper, --ink,
+     --ink-soft, --ink-faint, --accent, --serif, --sans). These names are this file's own. */
+  --paper-deep: var(--c-surface);
+  --card:       var(--c-surface);
+  --line:       var(--c-rule);
+  --line-firm:  var(--c-rule-strong);
+  /* data colours, read by interactive*.js */
+  --teal:       light-dark(#1d6f7a, #5fb9c6);
+  --teal-deep:  light-dark(#175a63, #7fcdd8);
+  --coral:      light-dark(#b4553a, #e08a6a);
+  --gold:       light-dark(#8a6a1f, #d2a94e);
+  --navy:       light-dark(#1b1917, #0d0c0a);
   --shadow:     none;
-
-  --serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
-  --sans:  "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-:root:lang(ja), html[lang="ja"] {
-  --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 html[lang="ja"] { line-break: strict; word-break: normal; }
-
-/* dark: both the explicit toggle (site.js sets data-theme) and the system default */
-html[data-theme="dark"] {
-  --paper:#12100e; --paper-deep:#0d0c0a; --card:#191714;
-  --ink:#ece7df; --ink-soft:#a49c91; --ink-faint:#918879;
-  --line:#2b2724; --line-firm:#3d3833; --accent:#d99a68;
-  --teal:#5fb9c6; --teal-deep:#7fcdd8; --coral:#e08a6a; --gold:#d2a94e;
-  --navy:#0d0c0a; --shadow:none;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper:#12100e; --paper-deep:#0d0c0a; --card:#191714;
-    --ink:#ece7df; --ink-soft:#a49c91; --ink-faint:#918879;
-    --line:#2b2724; --line-firm:#3d3833; --accent:#d99a68;
-    --teal:#5fb9c6; --teal-deep:#7fcdd8; --coral:#e08a6a; --gold:#d2a94e;
-    --navy:#0d0c0a; --shadow:none;
-  }
-}
 
 /* ---------- page ground ---------- */
 body {
@@ -152,8 +124,7 @@ html[data-theme="dark"] ::selection { background: #3a322a; }
 .lesson-workbench, .workbench-stage { border-radius: 0; }
 .lesson-canvas { border-radius: 0; border-color: var(--line); }
 
-/* ---------- site footer on article pages ---------- */
-.site-footer { border-top: 1px solid var(--line-firm); }
+
 .footer-wordmark .wordmark-mark { display: none; }
 
 @media (max-width: 700px) {
