@@ -80,7 +80,11 @@ def thumb(e, ja=False):
     letter, so the grid stays even."""
     slug = e['route'].strip('/').replace('/', '-')
     if (THUMBS / f'{slug}.webp').exists():
-        return f'<span class="th"><img src="/assets/thumbs/{slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span>'
+        # A dark-theme shot of the same figure, when there is one, shows in the dark theme (see .th-dark in isegoria.css).
+        dark = (f'<img class="th-dark" src="/assets/thumbs/{slug}-dark.webp" alt="" width="640" height="400" loading="lazy" decoding="async">'
+                if (THUMBS / f'{slug}-dark.webp').exists() else '')
+        return (f'<span class="th"><img class="th-light" src="/assets/thumbs/{slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">'
+                f'{dark}</span>')
     return f'<span class="th is-blank" aria-hidden="true">{html.escape((e["title_ja"] if ja else e["title"])[:1])}</span>'
 
 
@@ -115,13 +119,15 @@ def physics_sections(items, en, j, ja):
     links = ' · '.join(f'<a href="#physics-{k}">{esc(pj if ja else pe)}</a>' for (k, pe, pj), _ in parts)
     label = f'{len(items)}件・{n}部' if ja else f'{len(items)} entries in {WORDS[n] if n < len(WORDS) else n} parts'
     note = f'順に読むことも、各部へ直接進むこともできます：{links}' if ja else f'Read in order, or go straight to a part: {links}'
-    out = [f'<section class="section" id="physics"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
-           f'<p class="label">{label}</p><p class="section-note">{note}</p></div></section>']
+    # One Physics section; each part is an h3 subsection with its own small jump link.
+    out = [f'<section class="section is-rows" id="physics"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
+           f'<p class="label">{label}</p><p class="section-note">{note}</p></div>']
     for (k, pe, pj), es in parts:
-        out.append(f'<section class="section" id="physics-{k}"><div class="section-head"><h2>{esc(pj if ja else pe)}</h2>'
-                   f'<p class="label">{"物理・" + str(len(es)) + "件" if ja else "Physics · " + str(len(es)) + " entries"}</p></div><div class="index">')
+        out.append(f'<section class="subsection" id="physics-{k}"><div class="section-head"><h3>{esc(pj if ja else pe)}</h3>'
+                   f'<p class="label">{str(len(es)) + "件" if ja else str(len(es)) + " entries"}</p></div><div class="index">')
         out += [card(e, ja) for e in es]
         out.append('</div></section>')
+    out.append('</section>')
     return out
 
 
@@ -129,14 +135,15 @@ def main_html(ja):
     esc = html.escape
     count = len(DATA)
     graph = '/ja/math-encyclopedia/graph.html' if ja else '/math-encyclopedia/graph.html'
-    out = ['<main id="main"><section class="hero encyclopedia-intro"><p class="label">ISEGORIA / MATHEMATICS</p>',
+    # Page head: h1, lede, then a real search field and the graph link on one line. Ko-fi lives in the panel at the bottom.
+    search_label = '百科事典を検索' if ja else 'Search the encyclopedia'
+    out = ['<main id="main"><section class="hero encyclopedia-intro">',
            f'<h1>{"数学百科事典" if ja else "Math encyclopedia"}</h1>',
-           '<p class="deck">' + (f'集合から関数空間、そして物理と工学まで。{count}件の解説と実験を分野別に探せます。' if ja else
+           '<p class="lede">' + (f'集合から関数空間、そして物理と工学まで。{count}件の解説と実験を分野別に探せます。' if ja else
                                  f'From sets to spaces of functions, and on into physics and engineering. {count} explainers and experiments, by subject.') + '</p>',
-           '<div class="hero-actions">'
-           f'<a class="btn" href="{graph}">{"つながった知識グラフを開く" if ja else "Open the connected knowledge graph"}</a>'
-           f'<a class="btn btn-support" href="{KOFI}" rel="noopener">{HEART}<span>{"Ko-fiで応援する" if ja else "Support on Ko-fi"}</span></a></div>'
-           '<p class="support-link">' + ('この百科事典は無料で、広告もありません。' if ja else 'The encyclopedia is free to use, with no ads.') + '</p></section>',
+           '<div class="hub-tools"><label class="hub-search"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg>'
+           f'<input type="search" data-open-search placeholder="{search_label}" aria-label="{search_label}" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>'
+           f'<a class="hub-graph" href="{graph}">{"知識グラフ" if ja else "Knowledge graph"} &rarr;</a></div></section>',
            f'<nav class="ig-page-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
     groups = [g for g in GROUPS if any(e['group'] == g[0] for e in DATA)]
     out += [f'<a href="#{g}">{esc(j if ja else en)}</a>' for g, en, j in groups]
@@ -146,7 +153,7 @@ def main_html(ja):
         if g == 'physics':
             out += physics_sections(items, en, j, ja)
             continue
-        out.append(f'<section class="section" id="{g}"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
+        out.append(f'<section class="section is-rows" id="{g}"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
                    f'<p class="label">{len(items)}{"件" if ja else " entries"}</p></div><div class="index">')
         out += [card(e, ja) for e in items]
         out.append('</div>')
@@ -156,7 +163,7 @@ def main_html(ja):
             out.append(f'<p>{"解析学アトラスの各レッスン：" if ja else "Jump to an Analysis Atlas lesson: "}{links}</p>')
         out.append('</section>')
     title = 'PDF、新しいタブで開く' if ja else 'PDF, opens in a new tab'
-    out.append(f'<section class="section"><div class="section-head"><h2>{"関連する PDF" if ja else "Companion PDFs"}</h2></div>'
+    out.append(f'<section class="section is-rows"><div class="section-head"><h2>{"関連する PDF" if ja else "Companion PDFs"}</h2></div>'
                f'<p>{"以下の PDF は英語版です。" if ja else "English-language companions to the interactive guides."}</p><div class="index">')
     out += [f'<a href="{u}" target="_blank" rel="noopener" title="{title}"><span class="t">{t}</span><span class="d">PDF · English</span></a>' for u, t in PDFS]
     out.append('</div></section>' + support_band(ja) + '</main>')
@@ -164,8 +171,8 @@ def main_html(ja):
 
 
 def home_section(page, ja):
-    """The home page's Math encyclopedia section: one card per subject, linking
-    into the hub, so it stays current without listing every entry twice."""
+    """The home page's Math encyclopedia section: one line with the count, then one
+    tile per subject (figure, title, one line), linking into the hub."""
     esc = html.escape
     prefix = '/ja' if ja else ''
     cards = []
@@ -173,33 +180,19 @@ def home_section(page, ja):
     for g, en, j in groups:
         items = [e for e in DATA if e['group'] == g]
         names = [re.split('[:：]', e['title_ja' if ja else 'title'])[0].strip() for e in items]
-        shown = names[:5]
-        if ja:
-            d = '・'.join(shown) + (f'ほか{len(names) - len(shown)}件' if len(names) > len(shown) else '')
-            d = f'{len(items)}件：' + d
-        else:
-            rest = len(names) - len(shown)
-            d = f'{len(items)} entries: ' + ', '.join(shown) + (f', and {rest} more' if rest else '')
+        d = ('・'.join(names[:3]) + 'ほか') if ja else (', '.join(names[:3]) + ', and more')
         face = next((e for e in items if e['route'].strip('/') == FACE.get(g)), None) or next((e for e in items if (THUMBS / (e['route'].strip('/').replace('/', '-') + '.webp')).exists()), items[0])
         cards.append(f'<a href="{prefix}/math-encyclopedia/#{g}">{thumb(face, ja)}<span class="t">{esc(j if ja else en)}</span><span class="d">{esc(d)}</span></a>')
-    words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
-    label = f'{len(groups)}分野・{len(DATA)}件' if ja else f'{words[len(groups)]} subjects · {len(DATA)} entries'
-    m = re.search(r'(<section class="section" id="math-encyclopedia">.*?<p class="label">)[^<]*(</p>.*?<div class="index">).*?(\n    </div></section>)', page, re.S)
+    n = len(groups)
+    note = (f'{len(DATA)}の項目を{n}つの分野で公開しています。どの項目も、自分で操作できる実験を中心に組み立てています。' if ja else
+            f'{len(DATA)} entries in {WORDS[n] if n < len(WORDS) else n} subjects, each built around experiments you can operate.')
+    hub = f'{prefix}/math-encyclopedia/'
+    block = (f'<section class="section is-tiles" id="math-encyclopedia"><div class="section-head"><h2><a href="{hub}">{"数学百科事典" if ja else "Math encyclopedia"}</a></h2>'
+             f'<p class="section-note">{note}</p></div><div class="index">' + ''.join(cards) + '\n    </div></section>')
+    m = re.search(r'<section class="section[^"]*" id="math-encyclopedia">.*?\n    </div></section>', page, re.S)
     if not m:
         sys.exit('home page Math encyclopedia section not found')
-    try:
-        labs = sum(len(t['labs']) for t in json.loads((ROOT / 'math-labs/content.json').read_text()))
-    except (OSError, ValueError, KeyError):
-        labs = 0
-    stats = (f'<span><b>{len(DATA)}</b>項目</span><span><b>{len(groups)}</b>分野</span>' + (f'<span><b>{labs}</b>の実験</span>' if labs else '') + '<span>答え合わせできる練習問題</span><span>日本語・English</span>') if ja else \
-            (f'<span><b>{len(DATA)}</b> entries</span><span><b>{len(groups)}</b> subjects</span>' + (f'<span><b>{labs}</b> experiments</span>' if labs else '') + '<span>practice questions you can check</span><span>English and 日本語</span>')
-    note = (('数学・物理・工学の項目を、手で動かせる実験と、三つの難易度の練習問題つきで公開しています。' if ja else
-             'Mathematics, physics and engineering, each entry built around experiments you can operate and practice questions at three levels.')
-            + f'</p><p class="enc-stats">{stats}</p><p class="enc-actions">'
-            + (f'<a class="btn btn-primary" href="/ja/math-encyclopedia/">分野別に見る</a><button class="btn enc-search" type="button" data-open-search><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg><span>項目を検索</span><kbd>/</kbd></button><a class="btn" href="/ja/math-encyclopedia/graph.html">知識グラフ</a><a class="btn" href="/ja/sheets/">参考シート</a>' if ja else
-               f'<a class="btn btn-primary" href="/math-encyclopedia/">Browse by subject</a><button class="btn enc-search" type="button" data-open-search><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg><span>Search the entries</span><kbd>/</kbd></button><a class="btn" href="/math-encyclopedia/graph.html">Knowledge graph</a><a class="btn" href="/sheets/">Reference sheets</a>'))
-    head = re.sub(r'<p class="section-note">.*?</p>(?:<p class="enc-stats">.*?</p><p class="enc-actions">.*?</p>)?', lambda _: '<p class="section-note">' + note + '</p>', m.group(2), count=1, flags=re.S)
-    return page[:m.start()] + m.group(1) + label + head + ''.join(cards) + m.group(3) + page[m.end():]
+    return page[:m.start()] + block + page[m.end():]
 
 
 LATEST_N = 6
@@ -221,18 +214,17 @@ def latest_section(page, ja):
         href = e['route_ja'] if ja else e.get('href', e['route'])
         cards.append(f'<a href="{esc(href)}">{thumb(e, ja)}<span class="t">{esc(e["title_ja" if ja else "title"])}</span>'
                      f'<span class="d">{esc(e["description_ja" if ja else "description"])}</span>'
-                     f'<span class="tail"><span>{esc(names.get(e["group"], ""))}</span><span>{date}</span></span></a>')
+                     f'<span class="m">{esc(names.get(e["group"], ""))} · {date}</span></a>')
     hub = '/ja/math-encyclopedia/' if ja else '/math-encyclopedia/'
-    head = ('<div class="section-head"><h2>' + ('数学百科事典の新着' if ja else 'Latest encyclopedia entries') + '</h2>'
-            + '<p class="label">' + ('新しい順' if ja else 'Newest first') + '</p>'
-            + '<p class="section-note">' + (f'百科事典に最近加わった項目です。すべての項目は<a href="{hub}">分野別の一覧</a>にもあります。' if ja else
-                                            f'The most recent additions to the encyclopedia. Every entry is also filed by subject in the <a href="{hub}">full list</a>.') + '</p></div>')
-    block = ('<!-- ENC-LATEST:START --><section class="section" id="encyclopedia-latest">' + head
-             + '<div class="index">' + ''.join(cards) + '\n    </div></section><!-- ENC-LATEST:END -->')
+    # Part of the encyclopedia block on the home page: six list rows, then one link to the hub.
+    head = '<div class="section-head"><h3>' + ('新着の項目' if ja else 'Newest entries') + '</h3></div>'
+    more = f'<p class="more"><a href="{hub}">' + ('百科事典のすべての項目' if ja else 'All encyclopedia entries') + ' &rarr;</a></p>'
+    block = ('<!-- ENC-LATEST:START --><section class="section is-rows section-follow" id="encyclopedia-latest">' + head
+             + '<div class="index">' + ''.join(cards) + '\n    </div>' + more + '</section><!-- ENC-LATEST:END -->')
     m = re.search(r'<!-- ENC-LATEST:START -->.*?<!-- ENC-LATEST:END -->', page, re.S)
     if m:
         return page[:m.start()] + block + page[m.end():]
-    m = re.search(r'<section class="section" id="math-encyclopedia">.*?\n    </div></section>', page, re.S)
+    m = re.search(r'<section class="section[^"]*" id="math-encyclopedia">.*?\n    </div></section>', page, re.S)
     if not m:
         sys.exit('home page Math encyclopedia section not found')
     return page[:m.end()] + '\n  ' + block + page[m.end():]

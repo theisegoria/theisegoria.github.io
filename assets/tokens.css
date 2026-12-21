@@ -1,0 +1,77 @@
+/* Isegoria design tokens: the one place colors, fonts, sizes, spacing and widths are defined.
+   Loaded first on every page by tools/site-shell.py. Every other stylesheet reads these;
+   the older names below (--paper, --ig-*, --ink-soft ...) are aliases kept so nothing breaks. */
+:root {
+  color-scheme: light dark;
+
+  /* color (light / dark), contrast measured on --paper */
+  --c-paper:   light-dark(#faf8f4, #121110);
+  --c-surface: light-dark(#f2efe8, #1a1816);
+  --c-ink:     light-dark(#1b1917, #ece7df);   /* 16.5:1 / 15.3:1 */
+  --c-muted:   light-dark(#5f5850, #ada498);   /* 6.6:1 / 7.7:1 */
+  --c-faint:   light-dark(#746c62, #958c80);   /* 4.9:1 / 5.7:1, meta and labels only */
+  --c-rule:    light-dark(#e4ded4, #2c2825);
+  --c-rule-strong: light-dark(#cfc7ba, #3e3934);
+  --c-accent:  light-dark(#8a4b26, #d99a68);   /* 6.4:1 / 7.9:1 */
+
+  /* type */
+  --f-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+  --f-sans:  "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-jp:    "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-jp-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --f-mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --t-meta:  0.8125rem;
+  --t-ui:    0.875rem;
+  --t-label: 0.71875rem;
+  --t-small: 0.9375rem;
+  --t-body:  1.125rem;
+  --t-lede:  1.375rem;
+  --t-h3:    1.375rem;
+  --t-h2:    clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
+  --t-h1:    clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --lh-body: 1.65;
+
+  /* space, 4 px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --s-section: var(--s-9);
+
+  /* widths and the one grid */
+  --w-page: 72rem;
+  --w-text: 40rem;
+  --w-wide: 60rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --grid: min(var(--w-page), 100% - var(--gutter) * 2);
+  --header-h: 64px;
+  --r-tile: 10px;
+
+  /* aliases: isegoria.css */
+  --paper: var(--c-paper); --paper-sunk: var(--c-surface); --ink: var(--c-ink);
+  --ink-soft: var(--c-muted); --ink-faint: var(--c-faint); --rule: var(--c-rule);
+  --rule-firm: var(--c-rule-strong); --accent: var(--c-accent);
+  --serif: var(--f-serif); --sans: var(--f-sans); --jp: var(--f-jp); --page: var(--w-page);
+  /* aliases: site-shell.css */
+  --ig-paper: var(--c-paper); --ig-panel: var(--c-surface); --ig-ink: var(--c-ink);
+  --ig-muted: var(--c-muted); --ig-rule: var(--c-rule); --ig-accent: var(--c-accent);
+  --ig-serif: var(--f-serif); --ig-sans: var(--f-sans);
+  --ig-width: var(--w-page); --ig-gutter: var(--gutter); --ig-nav-height: var(--header-h);
+}
+:root:lang(ja), :lang(ja) { --f-serif: var(--f-jp); --lh-body: 1.9; --t-h1: clamp(1.9rem, 1.4rem + 2.2vw, 2.75rem); }
+@media (max-width: 760px) { :root { --s-section: var(--s-8); } }
+
+/* Pages whose own stylesheets predate the tokens read them through these names.
+   The doubled class outweighs a page's own :root and :root[data-theme] palette, so research
+   articles share the site's ink, rules and single accent in both themes. Data colors
+   (--warm, --c1 ... and chart palettes) are left to each page. */
+html.ig-document.ig-editorial {
+  --ink: var(--c-ink); --muted: var(--c-muted); --rule: var(--c-rule); --accent: var(--c-accent);
+  --accent-soft: color-mix(in srgb, var(--c-accent) 9%, transparent);
+  --ink-soft: var(--c-muted); --ink-faint: var(--c-faint); --paper: var(--c-paper);
+}
+html.ig-document.ig-editorial {
+  --paper-deep: var(--c-surface); --ground: var(--c-paper); --bg: var(--c-paper);
+  --surface: var(--c-surface); --surface-2: var(--c-surface); --surface2: var(--c-surface);
+  --text: var(--c-ink); --muted: var(--c-muted); --line: var(--c-rule); --line-firm: var(--c-rule-strong);
+  --link: var(--c-ink); --f-display: var(--f-serif); --f-body: var(--f-sans);
+}

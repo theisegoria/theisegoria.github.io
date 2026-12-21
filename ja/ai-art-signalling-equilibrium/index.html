@@ -2,7 +2,13 @@
 <html lang="ja" class=" ig-document ig-editorial">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ISEGORIA:TOKENS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/tokens.css?v=a56bd3cf11">
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="絵を見ることは、それを作った心についての推論である。生成画像が退けられるのは質のためではない。作り手についての事後分布が潰れ、制作の費用が技能に対して単調でなくなることで、芸術家を読み取り可能にしていたシグナリング均衡そのものが、そこにいる全員にとって劣化するからである。">
   <meta name="theme-color" content="#f7f7f5">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -34,7 +40,7 @@
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased; }
   a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(760px, calc(100% - 40px)); margin-inline:auto; }
+  .wrap { width:min(760px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
   .hero { padding:72px 0 44px; }
   .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; }
   h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(1.8rem, 4.4vw, 2.7rem); line-height:1.3; margin:.3em 0 .35em; }
@@ -79,8 +85,8 @@
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/ai-art-signalling-equilibrium/">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/"><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=18bcdfc672">
-<script src="/assets/site-shell.js?v=18bcdfc672" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=5cebfa764e">
+<script src="/assets/site-shell.js?v=5cebfa764e" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -89,8 +95,8 @@
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">
 <a class="ig-brand" href="/ja/" aria-label="Isegoria, ホーム"><strong>ISEGORIA</strong><span>Benjamin Haire</span></a>
-<div class="ig-header-actions"><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="数学百科事典をKo-fiで応援する" aria-label="数学百科事典をKo-fiで応援する"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>応援する</span></a><a class="ig-language" href="/ai-art-signalling-equilibrium/" hreflang="en" lang="en"><span class="ig-long">English</span><span class="ig-short" aria-hidden="true">EN</span></a><button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span class="ig-long">メニュー</span></button></div>
-<nav id="ig-primary" aria-label="メインナビゲーション"><a href="/ja/">ホーム</a><a href="/ja/math-encyclopedia/">数学百科事典</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/" aria-current="location">研究</a><a href="/ja/sheets/">参考シート</a><a class="ig-language" href="/ai-art-signalling-equilibrium/" hreflang="en" lang="en">English</a><button class="ig-theme" type="button" hidden>表示切替</button><a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="数学百科事典をKo-fiで応援する" aria-label="数学百科事典をKo-fiで応援する"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg><span>応援する</span></a></nav>
+<div class="ig-header-actions"><button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span class="ig-long">メニュー</span></button></div>
+<nav id="ig-primary" aria-label="メインナビゲーション"><a href="/ja/math-encyclopedia/">百科事典</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/" aria-current="location">研究</a><a href="/ja/sheets/">参考シート</a><span class="ig-utility"><button class="ig-theme" type="button" hidden>表示切替</button><a class="ig-language" href="/ai-art-signalling-equilibrium/" hreflang="en" lang="en">English</a></span></nav>
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">AI アートへの嫌悪は美的なものではない</span></nav>
 <span id="ig-content" tabindex="-1"></span>

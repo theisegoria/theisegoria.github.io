@@ -13,7 +13,31 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 ANALYTICS_ORIGIN='https://isegoria-analytics.isegoria-analytics.workers.dev'
 VERSION=hashlib.sha256((ROOT/'assets/site-shell.css').read_bytes()+(ROOT/'assets/site-shell.js').read_bytes()).hexdigest()[:10]
+TOKENS_VERSION=hashlib.sha256((ROOT/'assets/tokens.css').read_bytes()).hexdigest()[:10]
 HEAD_START='<!-- ISEGORIA:HEAD -->'; HEAD_END='<!-- /ISEGORIA:HEAD -->'
+TOKENS_START='<!-- ISEGORIA:TOKENS -->'; TOKENS_END='<!-- /ISEGORIA:TOKENS -->'
+# The site's two web fonts, loaded once, with the axes actually used.
+FONTS='https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap'
+TOKENS=f'''{TOKENS_START}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="/assets/tokens.css?v={TOKENS_VERSION}">
+{TOKENS_END}'''
+
+def strip_page_fonts(s):
+    """Drop per-page Newsreader and Inter loads (the shell loads them once); keep any other family."""
+    def link(m):
+        tag=m[0]
+        if 'fonts.googleapis.com/css' not in tag:return tag
+        fams=re.findall(r'family=([^&"\']+)',tag)
+        keep=[f for f in fams if not re.match(r'(Newsreader|Inter)(:|$)',f)]
+        if not keep:return ''
+        return re.sub(r'(href=["\'][^"\']*?\?)[^"\']*',lambda h:h[1]+'&'.join('family='+f for f in keep)+'&display=swap',tag)
+    s=re.sub(r'[ \t]*<link\b[^>]*fonts\.googleapis\.com/css[^>]*>[ \t]*\n?',link,s,flags=re.I)
+    s=re.sub(r'[ \t]*<link\b[^>]*rel=["\']preconnect["\'][^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>[ \t]*\n?','',s,flags=re.I)
+    s=re.sub(r'[ \t]*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com["\'][^>]*rel=["\']preconnect["\'][^>]*>[ \t]*\n?','',s,flags=re.I)
+    return s
 NAV_START='<!-- ISEGORIA:NAV -->'; NAV_END='<!-- /ISEGORIA:NAV -->'
 FOOT_START='<!-- ISEGORIA:FOOT -->'; FOOT_END='<!-- /ISEGORIA:FOOT -->'
 
@@ -64,9 +88,10 @@ def is_research(route):
 def category(route,ja=False):
     r=route.removeprefix('/ja')
     if r in ['/math-encyclopedia/','/','/index.html','/about.html','/projects.html','/library.html','/404.html','/software/','/research/'] or r.startswith('/pdf/'):return None
+    # Reference sheets is its own section, checked before the encyclopedia so only one nav item is current.
+    if r.startswith('/sheets/'):return ('参考シート' if ja else 'Reference sheets',('/ja' if ja else '')+'/sheets/')
     if is_math(route):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
     if r.startswith('/math-encyclopedia/'):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
-    if r.startswith('/sheets/'):return ('参考シート' if ja else 'Sheets',('/ja' if ja else '')+'/sheets/')
     if r.startswith(('/stem-genius/','/material-lab/','/world-model-mcp/')):return ('ソフトウェア' if ja else 'Software',('/ja' if ja else '')+'/software/')
     if r.startswith('/algebraic-varieties-introduction/') or r.startswith('/lebesgue-integration/') or r.startswith('/lebesgue-vs-riemann/') or r.startswith('/gamma-beta/') or (r.startswith('/explore/') and not any(x in r for x in ['automatic-watch','apple-silicon'])):
         return ('学習ガイド' if ja else 'Guides',('/ja' if ja else '')+'/#guides')
@@ -75,29 +100,28 @@ def category(route,ja=False):
 
 def shell(route,title,ja,alternate=None,parent=None):
     home='/ja/' if ja else '/'; cat=category(route,ja)
-    labels=['ホーム','数学百科事典','ソフトウェア','研究','参考シート'] if ja else ['Home','Math encyclopedia','Software','Research','Reference sheets']
-    urls=[home,home+'math-encyclopedia/',home+'software/',home+'research/',home+'sheets/']
+    # Header labels are short; titles and breadcrumbs keep the full names.
+    labels=['百科事典','ソフトウェア','研究','参考シート'] if ja else ['Encyclopedia','Software','Research','Sheets']
+    urls=[home+'math-encyclopedia/',home+'software/',home+'research/',home+'sheets/']
+    # Exactly one current item: the page itself, else the deepest section that contains it.
+    owner=next((u for u in urls if route==u),None) or (cat[1] if cat and cat[1] in urls else None)
     links=[]
     for label,url in zip(labels,urls):
-        current='page' if route==url else 'location' if cat and cat[1]==url else None
+        current=('page' if route==url else 'location') if url==owner else None
         links.append(f'<a href="{url}"'+(f' aria-current="{current}"' if current else '')+f'>{label}</a>')
     other='en' if ja else 'ja'; other_url=(alternate or ('/' if ja else '/ja/')).replace('https://theisegoria.github.io','')
     language=f'<a class="ig-language" href="{escape(other_url,quote=True)}" hreflang="{other}" lang="{other}">'+('English' if ja else '日本語')+'</a>'
-    links.append(language)
-    links.append('<button class="ig-theme" type="button" hidden>'+('表示切替' if ja else 'Theme')+'</button>')
-    heart='<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M8 14.2 1.9 8.4A3.6 3.6 0 0 1 8 3.6a3.6 3.6 0 0 1 6.1 4.8Z" fill="currentColor"/></svg>'
-    support_title='数学百科事典をKo-fiで応援する' if ja else 'Support the math encyclopedia on Ko-fi'
-    support=f'<a class="ig-support" href="https://ko-fi.com/bmhaire" rel="noopener" title="{support_title}" aria-label="{support_title}">{heart}<span>'+('応援する' if ja else 'Support')+'</span></a>'
-    links.append(support)
+    theme='<button class="ig-theme" type="button" hidden>'+('表示切替' if ja else 'Theme')+'</button>'
+    links.append(f'<span class="ig-utility">{theme}{language}</span>')
     nav=f'''{NAV_START}
 <a class="ig-skip" href="#ig-content">{'本文へ移動' if ja else 'Skip to content'}</a>
 <header id="ig-header"><div class="ig-nav-inner">
 <a class="ig-brand" href="{home}" aria-label="Isegoria, {'ホーム' if ja else 'home'}"><strong>ISEGORIA</strong><span>Benjamin Haire</span></a>
-<div class="ig-header-actions">{support}{language.replace('>English<','><span class="ig-long">English</span><span class="ig-short" aria-hidden="true">EN</span><')}<button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="{'メニュー' if ja else 'Menu'}"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span class="ig-long">{'メニュー' if ja else 'Menu'}</span></button></div>
+<div class="ig-header-actions"><button class="ig-menu" type="button" aria-expanded="false" aria-controls="ig-primary" aria-label="{'メニュー' if ja else 'Menu'}"><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span class="ig-long">{'メニュー' if ja else 'Menu'}</span></button></div>
 <nav id="ig-primary" aria-label="{'メインナビゲーション' if ja else 'Primary navigation'}">{''.join(links)}</nav>
 </div></header>'''
     if route not in ['/', '/ja/']:
-        crumbs=[f'<a href="{home}">{labels[0]}</a>']
+        crumbs=[f'<a href="{home}">'+('ホーム' if ja else 'Home')+'</a>']
         if cat and cat[1]!=route and cat[1]!=home:crumbs.append(f'<a href="{cat[1]}">{cat[0]}</a>')
         if parent and parent[1]!=route and not (cat and cat[1]==parent[1]):crumbs.append(f'<a href="{parent[1]}">{escape(parent[0])}</a>')
         crumbs.append(f'<span aria-current="page">{escape(title)}</span>')
@@ -122,7 +146,11 @@ def local_links(block):
 def apply(path,route,known):
     s=path.read_text();ja=japanese(s);title=title_of(s)
     if re.search(r'http-equiv=["\']refresh',s,re.I):return False
-    for a,b in [(HEAD_START,HEAD_END),(NAV_START,NAV_END),(FOOT_START,FOOT_END)]:s=re.sub(r'\s*'+re.escape(a)+r'.*?'+re.escape(b)+r'\s*', '',s,flags=re.S)
+    for a,b in [(TOKENS_START,TOKENS_END),(HEAD_START,HEAD_END),(NAV_START,NAV_END),(FOOT_START,FOOT_END)]:s=re.sub(r'\s*'+re.escape(a)+r'.*?'+re.escape(b)+r'\s*', '\n' if a==TOKENS_START else '',s,flags=re.S)
+    s=strip_page_fonts(s)
+    # Tokens and fonts go first in <head>, after the charset, so every page stylesheet can read them.
+    m=re.search(r'<head\b[^>]*>(\s*<meta\b[^>]*charset[^>]*>)?',s,re.I)
+    if m:s=s[:m.end()]+'\n'+TOKENS+s[m.end():]
     s=re.sub(r'<a\b[^>]*class=["\']skip["\'][^>]*>.*?</a>','',s,flags=re.S)
     # Replace previous site-only bars, retaining local chapter/PDF actions.
     def old_header(m):
