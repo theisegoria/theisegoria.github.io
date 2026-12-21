@@ -104,7 +104,7 @@ def shell(route,title,ja,alternate=None,parent=None):
         nav+='\n<nav id="ig-breadcrumb" aria-label="'+('パンくずリスト' if ja else 'Breadcrumb')+'">'+('<span aria-hidden="true">/</span>'.join(crumbs))+'</nav>'
     nav+='\n<span id="ig-content" tabindex="-1"></span>\n'+NAV_END
     foot=f'''{FOOT_START}
-<footer id="ig-footer"><div><a href="{home}">Isegoria · Benjamin Haire</a><nav aria-label="{'サイト内リンク' if ja else 'Site links'}"><a href="{home}">{'ホームに戻る' if ja else 'Back to home'}</a><a href="{home}library.html">{'全コンテンツ' if ja else 'Browse the library'}</a><a href="#ig-content">{'ページ上部へ' if ja else 'Back to top'}</a><a href="https://ko-fi.com/bmhaire" rel="noopener">{'Ko-fiで応援' if ja else 'Support on Ko-fi'}</a></nav></div></footer>
+<footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="{'フッター' if ja else 'Footer'}"><a href="{home}library.html">{'ライブラリ' if ja else 'Library'}</a><a href="{home}software/">{'ソフトウェア' if ja else 'Software'}</a><a href="{home}research/">{'研究' if ja else 'Research'}</a><a href="{escape(other_url,quote=True)}" hreflang="{other}" lang="{other}">{'English' if ja else '日本語'}</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">{'ソース' if ja else 'Source'}</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 {FOOT_END}'''
     return nav,foot
 
