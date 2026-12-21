@@ -1,5 +1,5 @@
 {
- "_readme": "Scheduled encyclopedia queue. Each run takes the FIRST entry with status 'queued' from each list, builds it, and sets status to 'done' with date and commit. Reorder freely; add entries in the same shape. 'labs' are starting ideas, not specs: improve them if a better mechanism exists. 'prereq' and 'cross' are existing slugs used for graph.js PREREQ and CROSS. The 'engineering' list holds subjects chosen to show off 3D mechanisms; take from it when an engineering topic is asked for.",
+ "_readme": "Scheduled encyclopedia queue. Each run takes the FIRST entry with status 'queued' from each list, builds it, and sets status to 'done' with date and commit. Reorder freely; add entries in the same shape. 'labs' are starting ideas, not specs: improve them if a better mechanism exists. 'prereq' and 'cross' are existing slugs used for graph.js PREREQ and CROSS. The 'engineering' list holds subjects chosen to show off 3D mechanisms; take from it when an engineering topic is asked for. 'upgrades' lists existing topics to bring up to the current standard; each run may take the first queued one.",
  "math": [
   {
    "slug": "hyperbolic-geometry",
@@ -1836,7 +1836,7 @@
     "Heat kernel and Poisson kernel: point sources in 2D, with the method of images"
    ],
    "status": "queued",
-   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+   "note": "undergraduate physics curriculum (queued 2026-12-20); distributions already has a membrane Green's function lab; keep this topic on ODE Green's functions, causality, the heat and Poisson kernels and images, and cross-link distributions"
   },
   {
    "slug": "sturm-liouville",
@@ -1858,8 +1858,8 @@
     "Legendre, Hermite and Laguerre polynomials from Gram–Schmidt with their weights",
     "Eigenfunction expansion of a plucked string, with the coefficients and convergence"
    ],
-   "status": "queued",
-   "note": "undergraduate physics curriculum (queued 2026-12-20)"
+   "status": "skipped",
+   "note": "covered by special-functions; its expansion lab moves to the special-functions upgrade"
   },
   {
    "slug": "asymptotic-methods",
@@ -1883,6 +1883,443 @@
    ],
    "status": "queued",
    "note": "undergraduate physics curriculum (queued 2026-12-20)"
+  },
+  {
+   "slug": "homology",
+   "title": [
+    "Homology: chain complexes, exact sequences and Mayer–Vietoris",
+    "ホモロジー：鎖複体、完全系列、マイヤー–ヴィートリス完全系列"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "algebraic-topology",
+    "modules"
+   ],
+   "cross": [
+    "fundamental-group",
+    "surfaces"
+   ],
+   "labs": [
+    "Simplicial homology over Z: build a complex and read Betti numbers and torsion off the Smith normal form of the boundary matrices (torus, Klein bottle, RP2)",
+    "The long exact sequence of a pair as a diagram chase: drag a relative cycle and see where the connecting map sends it",
+    "Mayer–Vietoris in 3D: cut a torus or a genus-2 surface into two pieces, compute the pieces and their overlap, and assemble H_*"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "banach-spaces",
+   "title": [
+    "Banach spaces: Baire category and the three big theorems",
+    "バナッハ空間：ベールのカテゴリー定理と三大定理"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "metric-spaces",
+    "functional-analysis"
+   ],
+   "cross": [
+    "uniform-convergence",
+    "fourier-analysis"
+   ],
+   "labs": [
+    "Baire category: nowhere-dense sets, and Weierstrass's continuous nowhere-differentiable function built term by term",
+    "Uniform boundedness: Lebesgue constants of Fourier partial sums growing like (4/π²) log n, and a continuous function whose Fourier series diverges at a point",
+    "Hahn–Banach as a separating hyperplane: drag a convex set and a point, see the functional and its norm; open mapping and closed graph stated with the counterexamples that need completeness"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "hilbert-spaces",
+   "title": [
+    "Hilbert spaces and compact operators: the spectral theorem in infinite dimensions",
+    "ヒルベルト空間とコンパクト作用素：無限次元のスペクトル定理"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "functional-analysis",
+    "linear-operators"
+   ],
+   "cross": [
+    "special-functions",
+    "quantum-mechanics"
+   ],
+   "labs": [
+    "Orthonormal bases, Bessel and Parseval: project a function onto growing Fourier, Legendre and Haar bases with the residual norm",
+    "A compact integral operator: discretize a symmetric kernel and watch eigenvalues accumulate only at 0 while eigenfunctions converge",
+    "Weak against strong convergence: sin(nx) tends weakly to 0 but keeps norm 1; Riesz representation of a bounded functional"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "fourier-transform",
+   "title": [
+    "The Fourier transform: Plancherel, uncertainty and Poisson summation",
+    "フーリエ変換：プランシュレルの定理、不確定性原理、ポアソン和公式"
+   ],
+   "group": "analysis",
+   "prereq": [
+    "fourier-analysis",
+    "multiple-integrals"
+   ],
+   "cross": [
+    "quantum-mechanics",
+    "distributions"
+   ],
+   "labs": [
+    "Transform pairs: squeeze a Gaussian, box or chirp and watch the transform spread, with the product of widths against the uncertainty bound",
+    "Poisson summation: a periodized Gaussian and its dual sum, giving the theta-function identity numerically to machine precision",
+    "2D transform as a 3D surface: an aperture and |F|² computed by FFT on a grid, with Plancherel's equality of energies read out"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "limit-theorems",
+   "title": [
+    "Limit theorems: the laws of large numbers and the central limit theorem",
+    "極限定理：大数の法則と中心極限定理"
+   ],
+   "group": "applications",
+   "prereq": [
+    "probability-inference",
+    "measure-theory"
+   ],
+   "cross": [
+    "statistics-inference",
+    "random-matrices"
+   ],
+   "labs": [
+    "Modes of convergence: almost surely, in probability, in L^p and in distribution, with the sliding 'typewriter' counterexample on [0,1]",
+    "Characteristic functions: multiply the transforms of n summands and watch log φ approach -t²/2; Berry–Esseen bound against the exact binomial error",
+    "Borel–Cantelli and the strong law: many running-average paths and the shrinking band they must end inside"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "martingales",
+   "title": [
+    "Martingales: fair games, optional stopping and convergence",
+    "マルチンゲール：公平なゲーム、任意停止定理、収束定理"
+   ],
+   "group": "applications",
+   "prereq": [
+    "probability-inference",
+    "markov-chains"
+   ],
+   "cross": [
+    "stochastic-processes",
+    "game-theory"
+   ],
+   "labs": [
+    "Gambler's ruin by optional stopping: hitting probability and expected duration from two martingales, against simulation",
+    "When optional stopping fails: the doubling strategy and the integrability condition it breaks",
+    "Pólya's urn: the red fraction is a martingale that converges, and its limit is Beta distributed"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "poisson-processes",
+   "title": [
+    "Poisson processes and queues",
+    "ポアソン過程と待ち行列"
+   ],
+   "group": "applications",
+   "prereq": [
+    "probability-inference",
+    "markov-chains"
+   ],
+   "cross": [
+    "stochastic-processes",
+    "complex-systems"
+   ],
+   "labs": [
+    "Arrivals on a line: exponential gaps, thinning and superposition, and the inspection paradox",
+    "M/M/1 and M/M/c queues: utilisation, mean wait and Little's law, with a live queue",
+    "Continuous-time birth–death chains: the generator matrix, detailed balance and the M/M/∞ queue"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "statistical-estimation",
+   "title": [
+    "Estimation and testing: likelihood, Cramér–Rao and Neyman–Pearson",
+    "推定と検定：尤度、クラメール–ラオの不等式、ネイマン–ピアソンの補題"
+   ],
+   "group": "applications",
+   "prereq": [
+    "statistics-inference",
+    "probability-inference"
+   ],
+   "cross": [
+    "information-theory",
+    "optimization"
+   ],
+   "labs": [
+    "Likelihood surfaces: drag the data and watch the MLE, the curvature (Fisher information) and the Wald and likelihood-ratio intervals",
+    "Cramér–Rao: the variance of several unbiased estimators against 1/(n I(θ)), and an efficient one that attains it",
+    "Neyman–Pearson: two densities, the likelihood-ratio threshold, size and power, and the ROC curve"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "linear-models",
+   "title": [
+    "Linear models: regression, ANOVA and the F-test",
+    "線形モデル：回帰、分散分析、F検定"
+   ],
+   "group": "applications",
+   "prereq": [
+    "statistics-inference",
+    "linear-algebra"
+   ],
+   "cross": [
+    "optimization",
+    "linear-operators"
+   ],
+   "labs": [
+    "Least squares in 3D: the data vector projected onto the column space, the residual at right angles, and the hat matrix",
+    "Gauss–Markov and the t-test for a slope: the sampling distribution of the estimate over repeated experiments",
+    "One-way ANOVA: between and within sums of squares as orthogonal pieces, the F statistic and its distribution"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "linear-programming",
+   "title": [
+    "Linear programming and network flows: simplex, duality and max-flow min-cut",
+    "線形計画法とネットワークフロー：単体法、双対性、最大流最小カット"
+   ],
+   "group": "applications",
+   "prereq": [
+    "optimization",
+    "linear-algebra"
+   ],
+   "cross": [
+    "graph-theory",
+    "game-theory"
+   ],
+   "labs": [
+    "Simplex in 3D: a polytope of constraints, the objective plane, and the pivot path from vertex to vertex",
+    "Duality: primal and dual side by side, complementary slackness and shadow prices",
+    "Max-flow min-cut: augmenting paths on a network until a saturated cut appears, with Hall's marriage theorem as a corollary"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "automata-languages",
+   "title": [
+    "Automata and formal languages: regular, context-free and the pumping lemma",
+    "オートマトンと形式言語：正規言語、文脈自由言語、反復補題"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "logic-computability",
+    "discrete-math"
+   ],
+   "cross": [
+    "computational-complexity",
+    "cellular-automata"
+   ],
+   "labs": [
+    "Build a DFA: draw states and transitions, run strings through it, and minimise it by merging equivalent states (Myhill–Nerode)",
+    "NFA to DFA by the subset construction, with the state blow-up counted",
+    "The pumping lemma as a game against {a^n b^n}, and a parse tree for the context-free grammar that does generate it"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "numerical-linear-algebra",
+   "title": [
+    "Numerical linear algebra: LU, QR, conditioning and Krylov methods",
+    "数値線形代数：LU分解、QR分解、条件数、クリロフ部分空間法"
+   ],
+   "group": "applications",
+   "prereq": [
+    "linear-algebra",
+    "numerical-analysis"
+   ],
+   "cross": [
+    "linear-operators",
+    "optimization"
+   ],
+   "labs": [
+    "Gaussian elimination with and without pivoting: the growth factor and the error it causes on a near-singular matrix",
+    "Condition number as the ellipse of A: perturb b and see the relative error amplified by up to κ(A)",
+    "Conjugate gradients against steepest descent on a quadratic bowl in 3D, with the error per step and the √κ rate"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "numerical-pdes",
+   "title": [
+    "Numerical PDEs: finite differences, stability and finite elements",
+    "偏微分方程式の数値解法：差分法、安定性、有限要素法"
+   ],
+   "group": "applications",
+   "prereq": [
+    "partial-differential-equations",
+    "numerical-analysis"
+   ],
+   "cross": [
+    "fourier-analysis",
+    "linear-algebra"
+   ],
+   "labs": [
+    "Heat equation by explicit and implicit schemes: the Δt/Δx² ≤ 1/2 limit and von Neumann amplification factors",
+    "Advection and the CFL condition: upwind, Lax–Friedrichs and Lax–Wendroff on a moving pulse, with numerical diffusion and dispersion",
+    "Finite elements on a triangulated plate: hat functions, the stiffness matrix, and Poisson's equation solved as a 3D surface"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "mathematical-biology",
+   "title": [
+    "Mathematical biology: populations, epidemics and Turing patterns",
+    "数理生物学：個体群、感染症、チューリングパターン"
+   ],
+   "group": "applications",
+   "prereq": [
+    "ordinary-differential-equations",
+    "dynamical-systems"
+   ],
+   "cross": [
+    "partial-differential-equations",
+    "complex-systems"
+   ],
+   "labs": [
+    "Predator and prey: Lotka–Volterra cycles with their conserved quantity, and logistic prey that turn the centre into a spiral",
+    "SIR epidemics: R0, the final-size equation and the herd-immunity threshold, with vaccination",
+    "Turing patterns: reaction–diffusion on a grid, with the band of unstable wavenumbers that sets the spot spacing"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21)"
+  },
+  {
+   "slug": "cryptography",
+   "title": [
+    "Cryptography: discrete logarithms, Diffie–Hellman and lattices",
+    "暗号理論：離散対数、ディフィー–ヘルマン鍵共有、格子"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "number-theory",
+    "elliptic-curves"
+   ],
+   "cross": [
+    "coding-theory",
+    "geometry-of-numbers"
+   ],
+   "labs": [
+    "Diffie–Hellman in a small prime field: the shared key, and baby-step giant-step breaking it in about √p steps",
+    "Primality and factoring: Miller–Rabin witnesses and Pollard's rho cycle",
+    "Lattices and LLL: short vectors in 2D and 3D, and why lattice reduction breaks knapsack ciphers"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21), elective"
+  },
+  {
+   "slug": "stochastic-calculus",
+   "title": [
+    "Stochastic calculus: Itô's lemma and Black–Scholes",
+    "確率解析：伊藤の補題とブラック–ショールズ方程式"
+   ],
+   "group": "applications",
+   "prereq": [
+    "stochastic-processes",
+    "martingales"
+   ],
+   "cross": [
+    "partial-differential-equations",
+    "numerical-analysis"
+   ],
+   "labs": [
+    "Itô against ordinary calculus: the integral of W dW by left and midpoint sums, and the extra -t/2",
+    "Geometric Brownian motion and its log-normal law; Euler–Maruyama and its convergence order",
+    "Black–Scholes: the price surface in 3D over spot and time, and delta hedging a simulated path with its hedge error"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21), elective"
+  },
+  {
+   "slug": "statistical-learning",
+   "title": [
+    "Statistical learning: bias, variance, regularization and kernels",
+    "統計的学習：バイアス、分散、正則化、カーネル"
+   ],
+   "group": "applications",
+   "prereq": [
+    "linear-models",
+    "optimization"
+   ],
+   "cross": [
+    "approximation-theory",
+    "information-theory"
+   ],
+   "labs": [
+    "Bias and variance: polynomials of growing degree on noisy data, training against test error, and double descent",
+    "Ridge and lasso: constraint balls meeting the loss ellipses, and the coefficient paths",
+    "Kernels and support vector machines: a curved boundary in 2D lifted to a separating plane in 3D"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21), elective"
+  },
+  {
+   "slug": "algorithms",
+   "title": [
+    "Algorithms: recurrences, divide and conquer and dynamic programming",
+    "アルゴリズム：漸化式、分割統治法、動的計画法"
+   ],
+   "group": "foundations",
+   "prereq": [
+    "discrete-math",
+    "computational-complexity"
+   ],
+   "cross": [
+    "graph-theory",
+    "combinatorics"
+   ],
+   "labs": [
+    "The master theorem as a recursion tree: work per level for merge sort, Karatsuba and Strassen",
+    "Dynamic programming tables: edit distance and knapsack filled cell by cell, with the traceback",
+    "Randomised quicksort: expected comparisons 2n ln n against the worst case"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21), elective"
+  },
+  {
+   "slug": "computational-geometry",
+   "title": [
+    "Computational geometry: convex hulls, Voronoi diagrams and Delaunay triangulations",
+    "計算幾何学：凸包、ボロノイ図、ドロネー三角形分割"
+   ],
+   "group": "geometry",
+   "prereq": [
+    "convex-geometry",
+    "graph-theory"
+   ],
+   "cross": [
+    "algorithms",
+    "numerical-pdes"
+   ],
+   "labs": [
+    "Convex hulls: gift wrapping and Graham scan step by step, with the n log n lower bound",
+    "Voronoi and Delaunay as duals: drag sites, see the empty-circle property, and Delaunay as the lower hull of points lifted onto a paraboloid in 3D",
+    "Nearest neighbours and point location from the Voronoi diagram"
+   ],
+   "status": "queued",
+   "note": "undergraduate math audit (queued 2026-12-21), elective"
   }
  ],
  "physics": [
@@ -3587,6 +4024,493 @@
    "status": "done",
    "date": "2026-11-12",
    "note": "added by hand; five experiments"
+  },
+  {
+   "slug": "rocket-engines",
+   "title": [
+    "Rocket engines: the nozzle and the rocket equation",
+    "ロケットエンジン：ノズルとロケット方程式"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "thermodynamics",
+    "fluid-dynamics"
+   ],
+   "cross": [
+    "astrodynamics",
+    "jet-engines"
+   ],
+   "labs": [
+    "3D bell nozzle cut open: chamber, throat and exit with the Mach number along the axis from the area–Mach relation; change expansion ratio and back pressure to see over- and underexpansion and the exhaust plume",
+    "Tsiolkovsky and staging: delta-v against mass ratio, and why two stages beat one for given structural fractions",
+    "Turbopump cycles: gas generator, staged combustion and expander, chamber pressure against specific impulse"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "hydraulic-excavators",
+   "title": [
+    "Hydraulic excavators: Pascal's law in a digging arm",
+    "油圧ショベル：パスカルの原理で掘る腕"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "robot-kinematics",
+    "fluid-dynamics"
+   ],
+   "cross": [
+    "linkages",
+    "structural-mechanics"
+   ],
+   "labs": [
+    "3D excavator: boom, stick and bucket each driven by a cylinder; drag the bucket tip and the cylinders extend by inverse kinematics, with each cylinder's length, pressure and force F = pA",
+    "Digging force: bucket and stick breakout forces from cylinder pressure and lever arms across the working range, drawn on the reach envelope",
+    "Pump, valve and cylinder: flow sets speed, pressure sets force, power = pQ; a relief valve and a load-sensing pump compared"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "railway-wheelsets",
+   "title": [
+    "Railway wheelsets: how a train steers itself",
+    "鉄道の輪軸：列車はどうやって自ら曲がるのか"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "rigid-body-dynamics",
+    "friction"
+   ],
+   "cross": [
+    "vibration-resonance",
+    "dynamical-systems"
+   ],
+   "labs": [
+    "3D wheelset on rails: coned wheels shift sideways so one rolls on a larger radius; drag the lateral offset and watch the wheelset steer back to the centre",
+    "Hunting: the kinematic oscillation of a free wheelset with Klingel's wavelength 2π√(r₀b/λ), and the critical speed where creep forces make it unstable",
+    "Curves and cant: superelevation, cant deficiency and the lateral acceleration a passenger feels"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "tower-cranes",
+   "title": [
+    "Tower cranes: counterweights, load charts and a swinging hook",
+    "タワークレーン：カウンターウェイト、定格荷重表、揺れるフック"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "classical-mechanics",
+    "structural-mechanics"
+   ],
+   "cross": [
+    "vibration-resonance",
+    "control-theory"
+   ],
+   "labs": [
+    "3D tower crane: slew, trolley and hoist; run the load out along the jib and compare the overturning moment with the counterweight's, against the load chart",
+    "The hook as a pendulum: a trolley move sets it swinging; zero-vibration input shaping (two timed impulses) cancels the swing, compared with a naive move",
+    "Why the mast stands: compression and bending in the lattice mast, and the wind moment on jib and load"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "masonry-arches",
+   "title": [
+    "Arches, vaults and domes: thrust lines in stone",
+    "アーチ、ヴォールト、ドーム：石の中の推力線"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "structural-mechanics",
+    "calculus-of-variations"
+   ],
+   "cross": [
+    "suspension-bridges",
+    "convex-geometry"
+   ],
+   "labs": [
+    "Hooke's hanging chain inverted: load a chain, flip it into an arch, and keep the thrust line inside the middle third of the stone",
+    "3D dome: a hemisphere sliced into meridians and hoops, hoop tension below 51.8° from the crown and why domes crack, with an oculus and a tension ring",
+    "Rib vault and flying buttress: the vault's thrust carried out to a buttress; drag the pinnacle weight and the thrust line moves"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "ship-stability",
+   "title": [
+    "Ships: buoyancy, the metacentre and why they come back upright",
+    "船：浮力、メタセンター、復原力"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "fluid-dynamics",
+    "rigid-body-dynamics"
+   ],
+   "cross": [
+    "vibration-resonance",
+    "multiple-integrals"
+   ],
+   "labs": [
+    "3D hull heeling: the centre of buoyancy moves as the waterline shifts, giving the metacentric height GM and righting arm GZ; a slack tank's free surface reduces it",
+    "The GZ curve: righting arm against heel for different loadings, the angle of vanishing stability and the area under the curve",
+    "Rolling: period T ≈ 2πk/√(g·GM), resonance with waves, and bilge keels that add damping"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "hydro-turbines",
+   "title": [
+    "Hydroelectric power: dams, penstocks and turbines",
+    "水力発電：ダム、水圧管路、水車"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "fluid-dynamics",
+    "wind-turbines"
+   ],
+   "cross": [
+    "jet-engines",
+    "electric-motors"
+   ],
+   "labs": [
+    "3D Pelton wheel: a jet striking split buckets, the velocity triangles, and peak efficiency when bucket speed is half the jet speed",
+    "Choosing the runner: head against flow and specific speed separating Pelton, Francis and Kaplan, each shown turning",
+    "Dam and penstock: hydrostatic thrust on the dam face and its line of action, and water hammer when a valve shuts (the Joukowsky pressure rise)"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "power-transformers",
+   "title": [
+    "Transformers and the three-phase grid",
+    "変圧器と三相送電網"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "electromagnetism",
+    "circuits"
+   ],
+   "cross": [
+    "electric-motors",
+    "switching-converters"
+   ],
+   "labs": [
+    "3D three-phase transformer: a three-limb core with its windings, the flux in each limb from phasors that sum to zero, and the turns ratio",
+    "Why transmit at high voltage: I²R loss against line voltage for fixed power, along a line drawn on a map",
+    "Magnetising current and the B–H loop: saturation, hysteresis and eddy losses against frequency and lamination thickness"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "nuclear-reactors",
+   "title": [
+    "Nuclear reactors: a chain reaction held at one",
+    "原子炉：連鎖反応を1に保つ"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "nuclear-physics",
+    "heat-transfer"
+   ],
+   "cross": [
+    "statistical-mechanics",
+    "control-theory"
+   ],
+   "labs": [
+    "3D pressurised-water reactor core: fuel assemblies, control rods and coolant; insert rods and watch k_eff and the neutron flux shape change",
+    "Point kinetics: prompt and delayed neutrons, the reactor period after a reactivity step, and why delayed neutrons make control possible",
+    "Moderation and feedback: neutrons slowing by collisions with hydrogen, the six-factor formula, and the negative temperature coefficient that keeps a PWR stable"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  },
+  {
+   "slug": "difference-engine",
+   "title": [
+    "Babbage's difference engine: polynomials by repeated addition",
+    "バベッジの階差機関：足し算だけで多項式を作る"
+   ],
+   "group": "engineering",
+   "prereq": [
+    "combinatorics",
+    "gears-mechanisms"
+   ],
+   "cross": [
+    "numerical-analysis",
+    "logic-computability"
+   ],
+   "labs": [
+    "3D difference engine: columns of figure wheels; turn the crank and each column adds into the next, tabulating x² + x + 41",
+    "Finite differences: why a degree-n polynomial has constant n-th differences, and tabulating other functions by Newton's forward differences with the error that builds up",
+    "The carry: Babbage's anticipating carriage, ripple carry against look-ahead, counted in crank cycles"
+   ],
+   "status": "queued",
+   "note": "engineering 3D visualizer set (queued 2026-12-21)"
+  }
+ ],
+ "upgrades": [
+  {
+   "slug": "dynamical-systems",
+   "add": [
+    "Linearization and Hartman–Grobman with the eigenvalue classification of fixed points",
+    "Lyapunov functions, limit cycles (van der Pol) and the Poincaré–Bendixson theorem",
+    "Hopf bifurcation and the Lorenz attractor as a 3D lab; check the Feigenbaum constant from the logistic map"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "markov-chains",
+   "add": [
+    "Classification of states: communicating classes, period, recurrence and transience",
+    "Pólya's theorem: simple random walk returns in 1D and 2D but not 3D, with a 3D lattice walk lab",
+    "Ergodic theorem, mixing time and PageRank as a worked example"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "complex-analysis",
+   "add": [
+    "Cauchy's theorem and integral formula with proof sketch; Liouville and the fundamental theorem of algebra",
+    "Laurent series, classification of singularities, argument principle and Rouché",
+    "Contour integrals for real integrals as worked examples; a 3D modulus-surface lab |f(z)| over the plane"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "fourier-analysis",
+   "add": [
+    "Dirichlet kernel and the pointwise convergence theorem, Fejér summation",
+    "Gibbs phenomenon quantified (about 9% overshoot) and Parseval's identity",
+    "Discrete Fourier transform and the FFT as a fourth lab"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "group-theory",
+   "add": [
+    "Lagrange's theorem with the coset proof; normal subgroups and quotient groups",
+    "Homomorphisms and the first isomorphism theorem with worked examples",
+    "3D lab: the rotation group of a cube or tetrahedron acting on its faces"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "measure-theory",
+   "add": [
+    "Carathéodory extension, the Cantor set and a Vitali non-measurable set",
+    "Monotone and dominated convergence with proofs and the counterexamples their hypotheses rule out",
+    "Fubini–Tonelli; consolidate the Lebesgue pages (/lebesgue-integration/, its lab, /lebesgue-vs-riemann/) into this topic with links or redirects"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "probability-inference",
+   "add": [
+    "Axioms, independence, expectation and variance algebra",
+    "Probability generating functions and branching processes with the extinction probability",
+    "The common distributions and how they arise from each other"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "partial-differential-equations",
+   "add": [
+    "Classification of second-order PDEs and characteristics for the transport equation",
+    "Separation of variables with Fourier series, d'Alembert's formula, the maximum principle and energy uniqueness",
+    "3D lab: a vibrating circular drum with Bessel modes"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "differential-geometry",
+   "add": [
+    "Frenet–Serret frame on a space curve as a 3D lab",
+    "First and second fundamental forms, principal curvatures",
+    "Theorema Egregium and the global Gauss–Bonnet theorem with a worked example"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "number-theory",
+   "add": [
+    "Euclid's algorithm and Bézout, the Chinese remainder theorem",
+    "Fermat–Euler theorem with proof; primitive roots",
+    "A full worked RSA example with real numbers"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "graph-theory",
+   "add": [
+    "Euler and Hamiltonian circuits; planarity, Euler's formula and Kuratowski's theorem",
+    "Colourings: greedy bound, Brooks, the four-colour theorem stated",
+    "Matchings and Hall's theorem; 3D lab: polyhedra as planar graphs"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "numerical-analysis",
+   "add": [
+    "Floating-point model and backward error",
+    "Root finding: bisection, Newton and secant with convergence orders checked",
+    "Gaussian quadrature and stiff ODEs"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "statistics-inference",
+   "add": [
+    "Sampling distributions: t, chi-squared and F",
+    "The bootstrap",
+    "Point to statistical-estimation and linear-models once they exist"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "functional-analysis",
+   "add": [
+    "Arzelà–Ascoli; Riesz representation",
+    "Recast as the overview that links banach-spaces and hilbert-spaces once they exist"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "algebraic-topology",
+   "add": [
+    "Simplicial homology ranks over Z with torsion (Klein bottle)",
+    "Persistence diagram for the holes-across-scales lab",
+    "Point to homology once it exists"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "calculus-of-variations",
+   "add": [
+    "Brachistochrone and the cycloid",
+    "Isoperimetric problem with a constraint multiplier; second variation and the Legendre condition",
+    "3D lab: the catenoid soap film between two rings and where it snaps"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "optimization",
+   "add": [
+    "Convexity and the KKT conditions",
+    "Newton's method and its quadratic convergence",
+    "Point to linear-programming once it exists"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "logic-computability",
+   "add": [
+    "Rice's theorem and many-one reductions",
+    "Gödel's incompleteness theorems via the diagonal lemma, stated carefully",
+    "Add a checks file"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "information-theory",
+   "add": [
+    "Kraft inequality and Huffman coding with the source-coding theorem",
+    "Mutual information and the capacity of the binary symmetric channel",
+    "Add a checks file"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "stochastic-processes",
+   "add": [
+    "Reflection principle for Brownian motion",
+    "Ornstein–Uhlenbeck process",
+    "Point to martingales and stochastic-calculus once they exist"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "differential-forms",
+   "add": [
+    "Exterior derivative with d² = 0",
+    "Closed against exact: the winding form on the punctured plane",
+    "General Stokes; 3D lab of flux through a surface"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "lie-groups",
+   "add": [
+    "SU(2) and SO(3) shown in 3D",
+    "Matrix exponential and the BCH formula; one-parameter subgroups",
+    "The adjoint representation and sl(2) representations"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "control-theory",
+   "add": [
+    "State space, controllability and observability",
+    "LQR",
+    "3D lab: an inverted pendulum on a cart"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "hyperbolic-geometry",
+   "add": [
+    "Upper half-plane model and PSL(2,R) isometries",
+    "Hyperboloid model as a 3D lab",
+    "Area formula and horocycles"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "elliptic-curves",
+   "add": [
+    "Group law with an associativity sketch; Mordell–Weil stated",
+    "Torsion points and Nagell–Lutz",
+    "Hasse bound as a check; elliptic-curve Diffie–Hellman"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "quaternions",
+   "add": [
+    "Quaternions as a division algebra and Frobenius's theorem",
+    "The SU(2) double cover of SO(3), linked to lie-groups"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "linear-algebra",
+   "add": [
+    "Rank–nullity with proof, change of basis, Cayley–Hamilton",
+    "3D lab: a 3×3 matrix acting on a cube, determinant as signed volume and eigen-directions",
+    "Add a checks file"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "special-functions",
+   "add": [
+    "Absorb the queued sturm-liouville topic: add its eigenfunction-expansion lab (plucked string, coefficients, convergence) here instead of a new page"
+   ],
+   "status": "queued"
+  },
+  {
+   "slug": "category-theory",
+   "add": [
+    "Rebuild the old standalone page as a kit topic at the same route: natural transformations, limits and colimits, adjunctions and the Yoneda lemma, with practice generators and checks"
+   ],
+   "status": "queued"
   }
  ]
 }
