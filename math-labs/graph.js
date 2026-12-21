@@ -104,6 +104,14 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'probability-inference': ['statistics-inference', 'markov-chains', 'poisson-processes', 'limit-theorems', 'stochastic-processes', 'measure-theory', 'information-theory'],
+    'mathematical-biology': ['partial-differential-equations', 'complex-systems'],
+    'crystal-diffraction': ['solid-state-physics', 'interference-diffraction'],
+    'cryptography': ['coding-theory', 'geometry-of-numbers'],
+    'phonons-heat-capacity': ['statistical-mechanics', 'heat-transfer'],
+    'nuclear-reactors': ['statistical-mechanics', 'control-theory'],
+    'electrons-in-metals': ['semiconductor-physics', 'superconductivity'],
+    'stochastic-calculus': ['partial-differential-equations', 'numerical-analysis'],
     'numerical-linear-algebra': ['linear-operators', 'optimization'],
     'dirac-equation': ['particle-physics', 'lie-groups', 'hydrogen-atom', 'classical-field-theory'],
     'numerical-pdes': ['fourier-analysis', 'linear-algebra', 'numerical-linear-algebra'],
@@ -123,7 +131,7 @@
     'polarization-coherence': ['optics', 'quantum-information'],
     'kinetic-theory': ['viscous-flow', 'heat-transfer'],
     'masonry-arches': ['suspension-bridges', 'convex-geometry'],
-    'interference-diffraction': ['acoustics'],
+    'interference-diffraction': ['acoustics', 'crystal-diffraction'],
     'fourier-optics': ['camera-lenses', 'microprocessors'],
     'fluctuations-brownian-motion': ['markov-chains', 'neuron-biophysics'],
     'critical-phenomena': ['fractal-geometry', 'quantum-many-body'],
@@ -156,11 +164,11 @@
     'asymptotic-methods': ['special-functions'],
     'hydraulic-excavators': ['linkages', 'structural-mechanics'],
     'number-theory': ['information-theory', 'graph-theory'],
-    'partial-differential-equations': ['classical-mechanics', 'thermodynamics'],
+    'partial-differential-equations': ['classical-mechanics', 'thermodynamics', 'fourier-analysis', 'special-functions', 'harmonic-functions', 'green-functions', 'linear-waves', 'heat-transfer', 'numerical-pdes', 'vibration-resonance'],
     'linear-algebra': ['quantum-mechanics', 'calculus-of-variations'],
     'fourier-analysis': ['optics', 'information-theory', 'fourier-transform', 'wavelets', 'distributions', 'approximation-theory', 'uniform-convergence', 'hilbert-spaces'],
     'dynamical-systems': ['classical-mechanics', 'nonlinear-oscillators-chaos', 'geophysical-fluids'],
-    'differential-geometry': ['calculus-of-variations', 'algebraic-topology'],
+    'differential-geometry': ['calculus-of-variations', 'algebraic-topology', 'riemannian-geometry', 'surfaces', 'differential-forms', 'tensor-calculus', 'general-relativity', 'spherical-geometry'],
     'statistical-mechanics': ['thermodynamics', 'probability-inference', 'quantum-mechanics'],
     'measure-theory': ['probability-inference', 'numerical-analysis', 'partial-differential-equations', 'fractal-geometry', 'ergodic-theory', 'martingales', 'limit-theorems', 'multiple-integrals', 'functional-analysis', 'hilbert-spaces'],
     'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory', 'stochastic-processes', 'spectral-graph-theory'],
@@ -340,6 +348,15 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'differential-geometry': ['multivariable-differentiation', 'vector-calculus'],
+    'probability-inference': ['combinatorics'],
+    'mathematical-biology': ['ordinary-differential-equations', 'dynamical-systems'],
+    'crystal-diffraction': ['group-theory', 'symmetry-tilings', 'fourier-analysis'],
+    'cryptography': ['number-theory', 'elliptic-curves'],
+    'phonons-heat-capacity': ['solid-state-physics', 'quantum-many-body'],
+    'nuclear-reactors': ['nuclear-physics', 'heat-transfer'],
+    'electrons-in-metals': ['quantum-many-body', 'solid-state-physics'],
+    'stochastic-calculus': ['stochastic-processes', 'martingales'],
     'numerical-linear-algebra': ['linear-algebra', 'numerical-analysis'],
     'dirac-equation': ['special-relativity', 'angular-momentum-spin', 'representation-theory'],
     'numerical-pdes': ['partial-differential-equations', 'numerical-analysis'],
@@ -532,7 +549,7 @@
     'electrostatics': ['electromagnetism', 'vector-calculus', 'partial-differential-equations'], // Fields and charges, Gauss's theorem, Laplace's equation
     'numerical-analysis': ['calculus'],                    // Derivatives and integrals
     'dynamical-systems': ['calculus', 'ordinary-differential-equations', 'linear-algebra'],                    // Derivatives and integrals
-    'partial-differential-equations': ['calculus'],                    // Derivatives and integrals
+    'partial-differential-equations': ['calculus', 'multivariable-differentiation', 'ordinary-differential-equations'],                    // Derivatives and integrals
     'fourier-analysis': ['calculus', 'sequences-series'],                    // Derivatives and integrals
     // Undergraduate pure math core, batch 1 (December 2026)
     'proofs': ['set-theory'],

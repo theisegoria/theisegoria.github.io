@@ -335,4 +335,249 @@
       };
     },
   ];
+
+  /* ---------- 4. expectation and variance of a sum of two dependent dice ---------- */
+  const V1 = 35 / 12;
+  const sgn = (b) => (b < 0 ? `-${n(-b)}` : `+${n(b)}`);
+  const pXeqY = (w) => (1 - Math.abs(w)) / 6 + (w > 0 ? w : 0);
+  const depText = (w) => (w > 0 ? [`the second die copies the first with probability $${n(w)}$ and is otherwise independent`, `2つ目のサイコロは確率 $${n(w)}$ で1つ目と同じ目を写し、それ以外は独立です`] : w < 0 ? [`the second die shows $7-X$ with probability $${n(-w)}$ and is otherwise independent`, `2つ目のサイコロは確率 $${n(-w)}$ で $7-X$ を出し、それ以外は独立です`] : ['the dice are independent', '2つのサイコロは独立です']);
+  Q['pi-moments'] = [
+    (r) => {
+      const form = r.int(0, 1), w = r.step(-1, 1, 0.05), b = r.pick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), dt = depText(w);
+      if (form === 0) return {
+        q: [`Two fair dice $X$ and $Y$ are dependent: ${dt[0]}. Find $E[X${sgn(b)}Y]$.`, `公平な2つのサイコロ $X$、$Y$ は従属しています。${dt[1]}。$E[X${sgn(b)}Y]$ を求めてください。`],
+        a: { type: 'num', v: 3.5 * (1 + b) },
+        hint: ['Expectation is linear whether or not the variables are independent.', '期待値は、変数が独立かどうかにかかわらず線形です。'],
+        sol: [[`Each die is still fair, so $E[X]=E[Y]=\\tfrac72$.`, `各サイコロは公平なままなので $E[X]=E[Y]=\\tfrac72$ です。`], [`$E[X${sgn(b)}Y]=\\tfrac72${sgn(b)}\\cdot\\tfrac72=${n(3.5 * (1 + b))}$; the dependence plays no part.`, `$E[X${sgn(b)}Y]=\\tfrac72${sgn(b)}\\cdot\\tfrac72=${n(3.5 * (1 + b))}$ で、依存の仕方は関係しません。`]],
+        set: { w, b },
+      };
+      const a = r.int(1, 3), c = r.int(1, 3), v = V1 * (a * a + c * c);
+      return {
+        q: [`$X$ and $Y$ are independent fair dice. Find $\\operatorname{Var}(${a === 1 ? '' : a}X+${c === 1 ? '' : c}Y)$.`, `$X$、$Y$ は独立な公平なサイコロです。$\\operatorname{Var}(${a === 1 ? '' : a}X+${c === 1 ? '' : c}Y)$ を求めてください。`],
+        a: { type: 'num', v, show: frac(35 * (a * a + c * c), 12) },
+        hint: ['$\\operatorname{Var}(aX)=a^2\\operatorname{Var}X$, and variances of independent variables add. One die has variance $\\tfrac{35}{12}$.', '$\\operatorname{Var}(aX)=a^2\\operatorname{Var}X$ で、独立な変数の分散は足し算になります。サイコロ1つの分散は $\\tfrac{35}{12}$ です。'],
+        sol: [['$\\operatorname{Var}X=E[X^2]-E[X]^2=\\tfrac{91}{6}-\\tfrac{49}{4}=\\tfrac{35}{12}$.', '$\\operatorname{Var}X=E[X^2]-E[X]^2=\\tfrac{91}{6}-\\tfrac{49}{4}=\\tfrac{35}{12}$ です。'], [`So the variance is $(${a * a}+${c * c})\\cdot\\tfrac{35}{12}=${frac(35 * (a * a + c * c), 12)}\\approx${n(v)}$: scaling a variable multiplies its variance by the square of the factor.`, `したがって分散は $(${a * a}+${c * c})\\cdot\\tfrac{35}{12}=${frac(35 * (a * a + c * c), 12)}\\approx${n(v)}$ です。変数を何倍かすると、分散はその2乗倍になります。`]],
+        set: a === 1 && c <= 2 ? { w: 0, b: c } : undefined,
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), w = r.step(-0.95, 0.95, 0.05) || 0.5, b = r.pick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), dt = depText(w);
+      if (form === 0) {
+        const v = V1 * (1 + b * b + 2 * b * w);
+        return {
+          q: [`Two fair dice: ${dt[0]}, which gives $\\operatorname{Cov}(X,Y)=\\tfrac{35}{12}\\cdot(${n(w)})$. Find $\\operatorname{Var}(X${sgn(b)}Y)$.`, `公平な2つのサイコロで、${dt[1]}。このとき $\\operatorname{Cov}(X,Y)=\\tfrac{35}{12}\\cdot(${n(w)})$ です。$\\operatorname{Var}(X${sgn(b)}Y)$ を求めてください。`],
+          a: { type: 'num', v },
+          hint: ['$\\operatorname{Var}(X+bY)=\\operatorname{Var}X+b^2\\operatorname{Var}Y+2b\\operatorname{Cov}(X,Y)$.', '$\\operatorname{Var}(X+bY)=\\operatorname{Var}X+b^2\\operatorname{Var}Y+2b\\operatorname{Cov}(X,Y)$ です。'],
+          sol: [[`$\\operatorname{Var}X=\\operatorname{Var}Y=\\tfrac{35}{12}$ and $2b\\operatorname{Cov}=2\\cdot(${n(b)})\\cdot\\tfrac{35}{12}\\cdot(${n(w)})=${n(2 * b * w * V1)}$.`, `$\\operatorname{Var}X=\\operatorname{Var}Y=\\tfrac{35}{12}$、$2b\\operatorname{Cov}=2\\cdot(${n(b)})\\cdot\\tfrac{35}{12}\\cdot(${n(w)})=${n(2 * b * w * V1)}$ です。`], [`$\\operatorname{Var}=\\tfrac{35}{12}(1+${n(b * b)})+${n(2 * b * w * V1)}=${n(v)}$. Without the covariance it would be $${n(V1 * (1 + b * b))}$.`, `$\\operatorname{Var}=\\tfrac{35}{12}(1+${n(b * b)})+${n(2 * b * w * V1)}=${n(v)}$ です。共分散がなければ $${n(V1 * (1 + b * b))}$ になります。`]],
+          set: { w, b },
+        };
+      }
+      return {
+        q: [`Two fair dice: ${dt[0]}. Find $P(X=Y)$.`, `公平な2つのサイコロで、${dt[1]}。$P(X=Y)$ を求めてください。`],
+        a: { type: 'num', v: pXeqY(w) },
+        hint: ['Split on whether the coupling happens; add the probabilities of the diagonal cells.', '結びつきが起こるかどうかで場合分けし、対角線のマスの確率を足します。'],
+        sol: [[`With probability $1-|w|=${n(1 - Math.abs(w))}$ the dice are independent and match with probability $\\tfrac16$.`, `確率 $1-|w|=${n(1 - Math.abs(w))}$ で2つは独立で、一致する確率は $\\tfrac16$ です。`], [w > 0 ? `With probability $${n(w)}$ they are copies, so $P(X=Y)=\\tfrac{${n(1 - w)}}6+${n(w)}=${n(pXeqY(w))}$.` : `The face $7-X$ never equals $X$, because $7$ is odd, so $P(X=Y)=\\tfrac{${n(1 - Math.abs(w))}}6=${n(pXeqY(w))}$.`, w > 0 ? `確率 $${n(w)}$ で同じ目なので、$P(X=Y)=\\tfrac{${n(1 - w)}}6+${n(w)}=${n(pXeqY(w))}$ です。` : `$7$ は奇数なので $7-X$ が $X$ に等しくなることはなく、$P(X=Y)=\\tfrac{${n(1 - Math.abs(w))}}6=${n(pXeqY(w))}$ です。`]],
+        set: { w, b: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2), w = r.step(-0.9, 0.9, 0.1) || 0.4;
+      if (form === 0) return {
+        q: [`Fair dice $X,Y$ have correlation $\\rho=${n(w)}$. Which coefficient $b$ makes $\\operatorname{Var}(X+bY)$ as small as possible?`, `公平なサイコロ $X,Y$ の相関係数は $\\rho=${n(w)}$ です。$\\operatorname{Var}(X+bY)$ を最小にする係数 $b$ はいくつですか。`],
+        a: { type: 'num', v: -w, tol: 1e-6 },
+        hint: ['The variance is a quadratic in $b$; set its derivative to zero.', '分散は $b$ の2次式です。導関数を $0$ とおきます。'],
+        sol: [[`$\\operatorname{Var}(X+bY)=\\tfrac{35}{12}(1+b^2+2b\\rho)$, whose derivative in $b$ is $\\tfrac{35}{12}(2b+2\\rho)$.`, `$\\operatorname{Var}(X+bY)=\\tfrac{35}{12}(1+b^2+2b\\rho)$ で、$b$ についての導関数は $\\tfrac{35}{12}(2b+2\\rho)$ です。`], [`It vanishes at $b=-\\rho=${n(-w)}$, where the variance is $\\tfrac{35}{12}(1-\\rho^2)=${n(V1 * (1 - w * w))}$: hedging one die with the other removes the shared part.`, `これは $b=-\\rho=${n(-w)}$ で $0$ になり、そのときの分散は $\\tfrac{35}{12}(1-\\rho^2)=${n(V1 * (1 - w * w))}$ です。一方のサイコロで他方を打ち消すと、共通部分が取り除かれます。`]],
+        set: Math.abs(w * 2 - Math.round(w * 2)) < 1e-9 ? { w, b: -w } : { w, b: 1 },
+      };
+      if (form === 1) {
+        const V = V1 * (2 + 2 * w);
+        return {
+          q: [`Two fair dice have $\\operatorname{Var}(X+Y)=${n(V)}$. Find their correlation $\\rho$.`, `公平な2つのサイコロで $\\operatorname{Var}(X+Y)=${n(V)}$ です。相関係数 $\\rho$ を求めてください。`],
+          a: { type: 'num', v: w, tol: 0.003 },
+          hint: ['$\\operatorname{Var}(X+Y)=2\\cdot\\tfrac{35}{12}+2\\operatorname{Cov}(X,Y)$ and $\\rho=\\operatorname{Cov}/\\tfrac{35}{12}$.', '$\\operatorname{Var}(X+Y)=2\\cdot\\tfrac{35}{12}+2\\operatorname{Cov}(X,Y)$、$\\rho=\\operatorname{Cov}/\\tfrac{35}{12}$ です。'],
+          sol: [[`$\\operatorname{Cov}=\\tfrac12(${n(V)}-\\tfrac{35}{6})=${n((V - 2 * V1) / 2)}$.`, `$\\operatorname{Cov}=\\tfrac12(${n(V)}-\\tfrac{35}{6})=${n((V - 2 * V1) / 2)}$ です。`], [`$\\rho=${n((V - 2 * V1) / 2)}/\\tfrac{35}{12}=${n(w)}$. ${w > 0 ? 'Positive dependence makes the sum spread more than for independent dice.' : 'Negative dependence makes the sum more concentrated than for independent dice.'}`, `$\\rho=${n((V - 2 * V1) / 2)}/\\tfrac{35}{12}=${n(w)}$ です。${w > 0 ? '正の依存があると、和は独立な場合より広がります。' : '負の依存があると、和は独立な場合より集中します。'}`]],
+          set: { w, b: 1 },
+        };
+      }
+      const ex = r.pick([[['$Y=X^2$ with $X$ uniform on $\\{-1,0,1\\}$', '$X$ が $\\{-1,0,1\\}$ 上の一様分布で $Y=X^2$'], '$E[XY]=E[X^3]=0=E[X]E[Y]$', 'Y=X^2'], [['$Y=|X|$ with $X$ uniform on $\\{-2,-1,1,2\\}$', '$X$ が $\\{-2,-1,1,2\\}$ 上の一様分布で $Y=|X|$'], '$E[XY]=E[X|X|]=0=E[X]E[Y]$', 'Y=|X|']]);
+      return {
+        q: [`Let ${ex[0][0]}. Are $X$ and $Y$ independent?`, `${ex[0][1]} とします。$X$ と $Y$ は独立ですか。`],
+        a: { type: 'choice', opts: [['No: they are uncorrelated but dependent', 'いいえ。無相関ですが従属です'], ['Yes: their covariance is zero', 'はい。共分散が0だからです'], ['No: their covariance is positive', 'いいえ。共分散が正だからです']], v: 0 },
+        hint: ['Compute the covariance, then ask whether knowing $X$ tells you $Y$.', '共分散を計算し、$X$ を知ると $Y$ がわかるかどうかを考えます。'],
+        sol: [[`${ex[1]}, so $\\operatorname{Cov}(X,Y)=0$.`, `${ex[1]} なので $\\operatorname{Cov}(X,Y)=0$ です。`], [`But $${ex[2]}$ is a function of $X$: $P(X=1,Y=1)=P(X=1)$, which differs from $P(X=1)P(Y=1)$ because $P(Y=1)<1$. Zero covariance rules out only linear dependence.`, `しかし $${ex[2]}$ は $X$ の関数です。$P(X=1,Y=1)=P(X=1)$ で、$P(Y=1)<1$ なので $P(X=1)P(Y=1)$ とは異なります。共分散が $0$ で排除できるのは線形な依存だけです。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. generating functions and extinction ---------- */
+  const G0 = [(m) => Math.exp(-m), (m) => (1 - m / 2) ** 2, (m) => 1 / (1 + m)];
+  const GF = [(s, m) => Math.exp(m * (s - 1)), (s, m) => (1 - m / 2 + (m / 2) * s) ** 2, (s, m) => 1 / (1 + m - m * s)];
+  const LN = [['Poisson', 'ポアソン分布'], ['binary split', '2分岐'], ['geometric', '幾何分布']];
+  const GT = [(m) => `e^{${n(m)}(s-1)}`, (m) => `(${n(1 - m / 2)}+${n(m / 2)}s)^2`, (m) => `\\dfrac{1}{${n(1 + m)}-${n(m)}s}`];
+  Q['pi-branching'] = [
+    (r) => {
+      const form = r.int(0, 1), law = r.int(0, 2), m = r.step(0.5, 2, 0.05), k = r.int(1, 6);
+      if (form === 0) return {
+        q: [`A branching process starts from one individual, and each individual has on average $m=${n(m)}$ children. What is $E[Z_{${k}}]$, the expected size of generation ${k}?`, `1個体から始まる分岐過程で、各個体の子の数の平均は $m=${n(m)}$ です。第 ${k} 世代の大きさの期待値 $E[Z_{${k}}]$ はいくつですか。`],
+        a: { type: 'num', v: m ** k },
+        hint: ['Each generation is the sum of the children of the previous one, so the mean multiplies by $m$ each time.', '各世代は前の世代の子の和なので、平均は毎回 $m$ 倍になります。'],
+        sol: [[`$E[Z_{j}]=m\\,E[Z_{j-1}]$, so $E[Z_{${k}}]=m^{${k}}$.`, `$E[Z_{j}]=m\\,E[Z_{j-1}]$ なので $E[Z_{${k}}]=m^{${k}}$ です。`], [`$${n(m)}^{${k}}=${n(m ** k)}$. ${m > 1 ? 'The mean grows, yet the line can still die out.' : 'The mean shrinks to $0$, and the line dies out for sure.'}`, `$${n(m)}^{${k}}=${n(m ** k)}$ です。${m > 1 ? '平均は増えますが、それでも家系が途絶えることはあります。' : '平均は $0$ に縮み、家系は確実に途絶えます。'}`]],
+        set: { law, m, gen: Math.max(1, k), seed: 1 },
+      };
+      return {
+        q: [`Offspring follow the ${LN[law][0]} law with mean $m=${n(m)}$, so $G(s)=${GT[law](m)}$. What is the probability that the first individual has no children?`, `子の数は平均 $m=${n(m)}$ の${LN[law][1]}に従い、$G(s)=${GT[law](m)}$ です。最初の個体に子がいない確率はいくつですか。`],
+        a: { type: 'num', v: G0[law](m) },
+        hint: ['$P(X=0)$ is the constant term of the generating function: $G(0)$.', '$P(X=0)$ は母関数の定数項、つまり $G(0)$ です。'],
+        sol: [['Setting $s=0$ kills every term $p_ks^k$ with $k\\ge1$.', '$s=0$ とおくと、$k\\ge1$ の項 $p_ks^k$ はすべて消えます。'], [`$p_0=G(0)=${n(G0[law](m))}$, which is also $P(Z_1=0)$, the first step of the cobweb.`, `$p_0=G(0)=${n(G0[law](m))}$ で、これはくもの巣図の最初の一歩 $P(Z_1=0)$ でもあります。`]],
+        set: { law, m, gen: 1, seed: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const p = r.step(0.55, 1, 0.05), q = ((1 - p) / p) ** 2;
+        return {
+          q: [`In a binary split each individual has two potential children, each born independently with probability $p=${n(p)}$. Find the extinction probability $q$.`, `2分岐では各個体が2個体の子をもつ可能性があり、それぞれ独立に確率 $p=${n(p)}$ で生まれます。絶滅確率 $q$ を求めてください。`],
+          a: { type: 'num', v: q },
+          hint: ['Solve $(1-p+ps)^2=s$; one root is always $s=1$.', '$(1-p+ps)^2=s$ を解きます。根の1つはいつも $s=1$ です。'],
+          sol: [[`The quadratic $p^2s^2+(2p(1-p)-1)s+(1-p)^2=0$ has roots whose product is $(1-p)^2/p^2$; one root is $1$.`, `2次方程式 $p^2s^2+(2p(1-p)-1)s+(1-p)^2=0$ の根の積は $(1-p)^2/p^2$ で、根の1つは $1$ です。`], [`So the other root is $q=\\big(\\tfrac{${n(1 - p)}}{${n(p)}}\\big)^2=${n(q)}$, the smallest fixed point in $[0,1]$: the line dies out with probability $${n(q)}$.`, `したがってもう1つの根は $q=\\big(\\tfrac{${n(1 - p)}}{${n(p)}}\\big)^2=${n(q)}$ で、$[0,1]$ の中の最小の不動点です。家系は確率 $${n(q)}$ で途絶えます。`]],
+          set: { law: 1, m: 2 * p, gen: 6, seed: 1 },
+        };
+      }
+      if (form === 1) {
+        const m = r.step(1.1, 2, 0.05);
+        return {
+          q: [`Offspring are geometric with mean $m=${n(m)}$: $P(X=k)=\\frac{1}{1+m}\\big(\\frac{m}{1+m}\\big)^k$. Find the extinction probability.`, `子の数は平均 $m=${n(m)}$ の幾何分布 $P(X=k)=\\frac{1}{1+m}\\big(\\frac{m}{1+m}\\big)^k$ に従います。絶滅確率を求めてください。`],
+          a: { type: 'num', v: 1 / m, show: `1/${n(m)}` },
+          hint: ['$G(s)=1/(1+m-ms)$; solve $G(s)=s$.', '$G(s)=1/(1+m-ms)$ です。$G(s)=s$ を解きます。'],
+          sol: [['$s(1+m-ms)=1$ gives $ms^2-(1+m)s+1=0$, that is $(s-1)(ms-1)=0$.', '$s(1+m-ms)=1$ より $ms^2-(1+m)s+1=0$、つまり $(s-1)(ms-1)=0$ です。'], [`The smaller root is $q=1/m=${n(1 / m)}$, so the line survives with probability $${n(1 - 1 / m)}$.`, `小さい方の根は $q=1/m=${n(1 / m)}$ なので、家系は確率 $${n(1 - 1 / m)}$ で続きます。`]],
+          set: { law: 2, m, gen: 6, seed: 1 },
+        };
+      }
+      const law = r.int(0, 2), m = r.step(0.5, 2, 0.05), s1 = G0[law](m), s2 = GF[law](s1, m);
+      return {
+        q: [`Offspring follow the ${LN[law][0]} law with $G(s)=${GT[law](m)}$. Find $P(Z_2=0)$, the probability that the line is extinct by generation 2.`, `子の数は $G(s)=${GT[law](m)}$ の${LN[law][1]}に従います。第2世代までに家系が途絶えている確率 $P(Z_2=0)$ を求めてください。`],
+        a: { type: 'num', v: s2 },
+        hint: ['$P(Z_n=0)=G_n(0)$, the $n$-fold composition evaluated at $0$.', '$P(Z_n=0)=G_n(0)$ で、$n$ 回合成した関数の $0$ での値です。'],
+        sol: [[`$P(Z_1=0)=G(0)=${n(s1)}$.`, `$P(Z_1=0)=G(0)=${n(s1)}$ です。`], [`$P(Z_2=0)=G(G(0))=G(${n(s1)})=${n(s2)}$: the second step of the cobweb. Each first-generation child must have no children of its own, and $G$ averages that over the number of first-generation children.`, `$P(Z_2=0)=G(G(0))=G(${n(s1)})=${n(s2)}$ で、くもの巣図の2歩目です。第1世代の子それぞれに子がいない必要があり、$G$ はそれを第1世代の子の数について平均します。`]],
+        set: { law, m, gen: 2, seed: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const [p, qt, qv] = r.pick([[0.75, '\\tfrac19', 1 / 9], [2 / 3, '\\tfrac14', 1 / 4], [0.8, '\\tfrac1{16}', 1 / 16], [0.6, '\\tfrac49', 4 / 9], [5 / 6, '\\tfrac1{25}', 1 / 25]]);
+        return {
+          q: [`In a binary split, what birth probability $p$ makes the extinction probability exactly $q=${qt}$?`, `2分岐で、絶滅確率がちょうど $q=${qt}$ になる出生確率 $p$ はいくつですか。`],
+          a: { type: 'num', v: p, tol: 0.002 },
+          hint: ['Invert $q=\\big(\\tfrac{1-p}{p}\\big)^2$, valid for $p>\\tfrac12$.', '$p>\\tfrac12$ で成り立つ $q=\\big(\\tfrac{1-p}{p}\\big)^2$ を逆に解きます。'],
+          sol: [[`$\\tfrac{1-p}{p}=\\sqrt q=${n(Math.sqrt(qv))}$, so $\\tfrac1p=1+${n(Math.sqrt(qv))}$.`, `$\\tfrac{1-p}{p}=\\sqrt q=${n(Math.sqrt(qv))}$ なので $\\tfrac1p=1+${n(Math.sqrt(qv))}$ です。`], [`$p=1/(1+\\sqrt q)=${n(p)}$, a mean of $m=2p=${n(2 * p)}$ children.`, `$p=1/(1+\\sqrt q)=${n(p)}$ で、子の数の平均は $m=2p=${n(2 * p)}$ です。`]],
+          set: Math.abs(p * 20 - Math.round(p * 20)) < 1e-9 ? { law: 1, m: 2 * p, gen: 8, seed: 1 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const m = r.step(1.2, 2, 0.1); let q = 0; for (let i = 0; i < 4000; i++) q = Math.exp(m * (q - 1));
+        return {
+          q: [`Offspring are Poisson with mean $m=${n(m)}$. Find the extinction probability to three decimals.`, `子の数は平均 $m=${n(m)}$ のポアソン分布に従います。絶滅確率を小数第3位まで求めてください。`],
+          a: { type: 'num', v: q, tol: 0.0015 },
+          hint: ['Iterate $s\\mapsto e^{m(s-1)}$ starting from $s=0$ until it settles.', '$s=0$ から始めて、落ち着くまで $s\\mapsto e^{m(s-1)}$ を繰り返します。'],
+          sol: [[`$q$ is the smallest root of $q=e^{${n(m)}(q-1)}$, which has no closed form.`, `$q$ は $q=e^{${n(m)}(q-1)}$ の最小の根で、閉じた形はありません。`], [`The cobweb from $0$ gives $${n(G0[0](m))},\\ ${n(GF[0](G0[0](m), m))},\\ \\dots$, converging to $q\\approx${n(q, 4)}$.`, `$0$ からのくもの巣図は $${n(G0[0](m))},\\ ${n(GF[0](G0[0](m), m))},\\ \\dots$ となり、$q\\approx${n(q, 4)}$ に収束します。`], [`The line survives with probability about $${n(1 - q, 3)}$.`, `家系は約 $${n(1 - q, 3)}$ の確率で続きます。`]],
+          set: { law: 0, m, gen: 10, seed: 1 },
+        };
+      }
+      const p = r.pick([0.5, 0.75, 0.25, 0.6]), a = n(1 - p), b = n(p);
+      return {
+        q: [`For the binary split with $p=${b}$, $G(s)=(${a}+${b}s)^2$. Write $G_2(s)=E[s^{Z_2}]$ as a function of $s$.`, `$p=${b}$ の2分岐では $G(s)=(${a}+${b}s)^2$ です。$G_2(s)=E[s^{Z_2}]$ を $s$ の式で表してください。`],
+        a: { type: 'expr', v: `(${a}+${b}*(${a}+${b}*s)^2)^2`, vars: ['s'], dom: { s: [0, 1] }, lhs: ['$G_2(s)=$', '$G_2(s)=$'] },
+        hint: ['Generation 2 is the sum of the children of $Z_1$ independent individuals, so $G_2=G\\circ G$.', '第2世代は独立な $Z_1$ 個体の子の和なので、$G_2=G\\circ G$ です。'],
+        sol: [['Given $Z_1=k$, $Z_2$ is a sum of $k$ independent offspring counts, with PGF $G(s)^k$.', '$Z_1=k$ のとき、$Z_2$ は独立な $k$ 個の子の数の和で、その母関数は $G(s)^k$ です。'], [`Averaging over $k$: $G_2(s)=\\sum_kP(Z_1=k)G(s)^k=G(G(s))=\\big(${a}+${b}(${a}+${b}s)^2\\big)^2$.`, `$k$ について平均すると $G_2(s)=\\sum_kP(Z_1=k)G(s)^k=G(G(s))=\\big(${a}+${b}(${a}+${b}s)^2\\big)^2$ です。`], [`At $s=0$ it gives $P(Z_2=0)=${n(((1 - p) + p * (1 - p) ** 2) ** 2)}$.`, `$s=0$ では $P(Z_2=0)=${n(((1 - p) + p * (1 - p) ** 2) ** 2)}$ となります。`]],
+        set: { law: 1, m: 2 * p, gen: 2, seed: 1 },
+      };
+    },
+  ];
+
+  /* ---------- 6. the Galton board and its limits ---------- */
+  const choose = (N, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (N - k + i) / i; return Math.round(c); };
+  const fct = (k) => { let f = 1; for (let i = 2; i <= k; i++) f *= i; return f; };
+  const poisP = (lam, K) => { const out = []; let pr = Math.exp(-lam); for (let k = 0; k <= K; k++) { if (k) pr *= lam / k; out.push(pr); } return out; };
+  const tvPois = (N, p) => { const b = binPmf(N, p), K = N + 60, po = poisP(N * p, K); let s = 0; for (let k = 0; k <= K; k++) s += Math.abs((b[k] || 0) - po[k]); return s / 2; };
+  const tvNorm = (N, p) => { const b = binPmf(N, p), mu = N * p, sd = Math.sqrt(N * p * (1 - p)); let s = 0, inside = 0; for (let k = 0; k <= N; k++) { const P2 = Phi((k + 0.5 - mu) / sd) - Phi((k - 0.5 - mu) / sd); inside += P2; s += Math.abs(b[k] - P2); } return (s + (1 - inside)) / 2; };
+  const pRow = (r, lo = 0.05, hi = 0.95) => Math.round(r.step(lo, hi, 0.05) * 100) / 100;
+  Q['pi-galton'] = [
+    (r) => {
+      const form = r.int(0, 2), N = r.int(2, 16), p = pRow(r);
+      if (form === 0) return {
+        q: [`A Galton board has $n=${N}$ rows, and each peg sends a ball right with probability $p=${n(p)}$. In which bin does a ball land on average (bins numbered $0$ to $${N}$ by the number of right turns)?`, `ゴルトンボードは $n=${N}$ 段で、各くぎは確率 $p=${n(p)}$ で玉を右へ送ります。玉は平均してどの箱に入りますか（箱は右へ曲がった回数で $0$ から $${N}$ まで番号を付けます）。`],
+        a: { type: 'num', v: N * p },
+        hint: ['The bin number is the number of right turns, a sum of Bernoulli trials.', '箱の番号は右へ曲がった回数で、ベルヌーイ試行の和です。'],
+        sol: [[`Each row adds $1$ with probability $p$, so each row contributes $p$ to the mean.`, `各段は確率 $p$ で $1$ を加えるので、平均に $p$ ずつ寄与します。`], [`$E[K]=np=${N}\\cdot${n(p)}=${n(N * p)}$.`, `$E[K]=np=${N}\\cdot${n(p)}=${n(N * p)}$ です。`]],
+        set: { rows: N, p, approx: 0 },
+      };
+      if (form === 1) return {
+        q: [`With $n=${N}$ rows and $p=${n(p)}$, what is the probability that a ball lands in bin $0$, the leftmost?`, `$n=${N}$ 段、$p=${n(p)}$ で、玉が一番左の箱 $0$ に入る確率はいくつですか。`],
+        a: { type: 'num', v: (1 - p) ** N },
+        hint: ['The ball must turn left at every one of the rows.', '玉はすべての段で左へ曲がる必要があります。'],
+        sol: [[`Each row is a left turn with probability $1-p=${n(1 - p)}$, independently.`, `各段で左へ曲がる確率は独立に $1-p=${n(1 - p)}$ です。`], [`$P(K=0)=(1-p)^n=${n(1 - p)}^{${N}}=${n((1 - p) ** N)}$.`, `$P(K=0)=(1-p)^n=${n(1 - p)}^{${N}}=${n((1 - p) ** N)}$ です。`]],
+        set: { rows: N, p, approx: 0 },
+      };
+      return {
+        q: [`With $n=${N}$ rows and $p=${n(p)}$, find the variance of the bin number $K$.`, `$n=${N}$ 段、$p=${n(p)}$ で、箱の番号 $K$ の分散を求めてください。`],
+        a: { type: 'num', v: N * p * (1 - p) },
+        hint: ['Variances of independent rows add; one row has variance $p(1-p)$.', '独立な段の分散は足し算になり、1段の分散は $p(1-p)$ です。'],
+        sol: [[`One Bernoulli trial has variance $p(1-p)=${n(p * (1 - p))}$.`, `ベルヌーイ試行1回の分散は $p(1-p)=${n(p * (1 - p))}$ です。`], [`$\\operatorname{Var}K=np(1-p)=${n(N * p * (1 - p))}$, so the spread of the bins grows like $\\sqrt n$.`, `$\\operatorname{Var}K=np(1-p)=${n(N * p * (1 - p))}$ なので、箱の広がりは $\\sqrt n$ のように大きくなります。`]],
+        set: { rows: N, p, approx: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const N = r.int(3, 16), p = pRow(r, 0.1, 0.9), k = r.int(1, N - 1), c = choose(N, k), v = c * p ** k * (1 - p) ** (N - k);
+        return {
+          q: [`With $n=${N}$ rows and $p=${n(p)}$, find the probability that a ball lands in bin $${k}$.`, `$n=${N}$ 段、$p=${n(p)}$ で、玉が箱 $${k}$ に入る確率を求めてください。`],
+          a: { type: 'num', v },
+          hint: ['Count the paths with exactly $k$ right turns, and multiply by the probability of one such path.', 'ちょうど $k$ 回右へ曲がる経路の数を数え、そのような経路1本の確率を掛けます。'],
+          sol: [[`There are $\\binom{${N}}{${k}}=${c}$ paths with ${k} right turns, each with probability $${n(p)}^{${k}}\\cdot${n(1 - p)}^{${N - k}}$.`, `右へ ${k} 回曲がる経路は $\\binom{${N}}{${k}}=${c}$ 本あり、それぞれの確率は $${n(p)}^{${k}}\\cdot${n(1 - p)}^{${N - k}}$ です。`], [`$P(K=${k})=${c}\\cdot${n(p ** k * (1 - p) ** (N - k), 4)}=${n(v)}$.`, `$P(K=${k})=${c}\\cdot${n(p ** k * (1 - p) ** (N - k), 4)}=${n(v)}$ です。`]],
+          set: { rows: N, p, approx: 0 },
+        };
+      }
+      const N = r.int(8, 16), p = r.pick([0.05, 0.1, 0.15]), lam = N * p, k = r.int(0, 3), v = Math.exp(-lam) * lam ** k / fct(k), ex = choose(N, k) * p ** k * (1 - p) ** (N - k);
+      return {
+        q: [`Rare deflections: $n=${N}$ rows with $p=${n(p)}$. Use the Poisson approximation to estimate the probability that a ball lands in bin $${k}$.`, `まれな右への落下：$n=${N}$ 段、$p=${n(p)}$ です。ポアソン近似を使って、玉が箱 $${k}$ に入る確率を見積もってください。`],
+        a: { type: 'num', v, rel: 0.01 },
+        hint: ['Use $\\lambda=np$ and $P(K=k)\\approx e^{-\\lambda}\\lambda^k/k!$.', '$\\lambda=np$ とし、$P(K=k)\\approx e^{-\\lambda}\\lambda^k/k!$ を使います。'],
+        sol: [[`$\\lambda=np=${n(lam)}$.`, `$\\lambda=np=${n(lam)}$ です。`], [`$e^{-${n(lam)}}\\cdot${n(lam)}^{${k}}/${k}!=${n(v)}$.`, `$e^{-${n(lam)}}\\cdot${n(lam)}^{${k}}/${k}!=${n(v)}$ です。`], [`The exact binomial value is $${n(ex)}$; Le Cam's inequality bounds the total error over all bins by $np^2=${n(N * p * p)}$.`, `厳密な二項分布の値は $${n(ex)}$ です。ル・カムの不等式により、すべての箱にわたる誤差の合計は $np^2=${n(N * p * p)}$ 以下です。`]],
+        set: { rows: N, p, approx: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const N = r.int(4, 16), p = pRow(r, 0.05, 0.5), tp = tvPois(N, p), tn = tvNorm(N, p), pois = tp < tn;
+        return {
+          q: [`For $n=${N}$ rows and $p=${n(p)}$, which law is closer to $\\operatorname{Bin}(${N},${n(p)})$ in total variation, and why?`, `$n=${N}$ 段、$p=${n(p)}$ で、全変動距離で $\\operatorname{Bin}(${N},${n(p)})$ により近いのはどちらの分布ですか。理由も選んでください。`],
+          a: { type: 'choice', opts: pois ? [['Poisson: deflections are rare enough that $np^2$ is small', 'ポアソン分布：右への落下が十分まれで $np^2$ が小さいから'], ['Normal: there are enough rows for the central limit theorem', '正規分布：中心極限定理に十分な段数があるから'], ['They are equally close', '同じくらい近い']] : [['Normal: $np(1-p)$ is large enough and $p$ is not small', '正規分布：$np(1-p)$ が十分大きく、$p$ は小さくないから'], ['Poisson: every binomial with fixed $np$ is nearly Poisson', 'ポアソン分布：$np$ が一定の二項分布はどれもほぼポアソン分布だから'], ['They are equally close', '同じくらい近い']], v: 0 },
+          hint: ['Compare $np^2$ (the Poisson error bound) with how skewed the binomial is.', 'ポアソン近似の誤差の上界 $np^2$ と、二項分布の歪みの大きさを比べます。'],
+          sol: [[`Total variation to Poisson: $${n(tp, 3)}$ (Le Cam bound $np^2=${n(N * p * p, 3)}$); to the normal law with the continuity correction: $${n(tn, 3)}$.`, `ポアソン分布との全変動距離は $${n(tp, 3)}$（ル・カムの上界 $np^2=${n(N * p * p, 3)}$）、連続性補正をした正規分布とは $${n(tn, 3)}$ です。`], [pois ? 'Small $p$ makes the binomial skewed like a Poisson law, which the symmetric normal curve cannot follow.' : 'With $p$ this large the Poisson law has the wrong variance, $np$ instead of $np(1-p)$, while the normal curve matches both mean and variance.', pois ? '$p$ が小さいと二項分布はポアソン分布のように歪み、対称な正規曲線では追えません。' : '$p$ がこれほど大きいと、ポアソン分布の分散は $np(1-p)$ ではなく $np$ となって合いませんが、正規曲線は平均と分散の両方が一致します。']],
+          set: { rows: N, p, approx: pois ? 1 : 0 },
+        };
+      }
+      if (form === 1) {
+        const N = r.int(4, 16), eps = r.pick([0.01, 0.02, 0.05]), pmax = Math.sqrt(eps / N);
+        return {
+          q: [`A board has $n=${N}$ rows. What is the largest $p$ for which Le Cam's bound guarantees that the Poisson approximation is within total variation $${n(eps)}$?`, `ボードは $n=${N}$ 段です。ル・カムの上界によってポアソン近似の全変動距離が $${n(eps)}$ 以内と保証される最大の $p$ はいくつですか。`],
+          a: { type: 'num', v: pmax, rel: 0.005 },
+          hint: ['Le Cam: the total variation distance is at most $np^2$.', 'ル・カム：全変動距離は $np^2$ 以下です。'],
+          sol: [[`Require $np^2\\le${n(eps)}$, so $p\\le\\sqrt{${n(eps)}/${N}}$.`, `$np^2\\le${n(eps)}$ が必要なので $p\\le\\sqrt{${n(eps)}/${N}}$ です。`], [`$p_{\\max}=${n(pmax, 4)}$: the bound depends on $p$ through its square, so halving $p$ cuts it by four.`, `$p_{\\max}=${n(pmax, 4)}$ です。上界は $p$ の2乗で効くので、$p$ を半分にすると4分の1になります。`]],
+        };
+      }
+      const p = pRow(r, 0.1, 0.9), k = r.int(0, 5);
+      return {
+        q: [`On a board whose pegs send a ball right with probability $p=${n(p)}$, let $T$ be the number of left turns before the first right turn. Find $P(T=${k})$.`, `くぎが確率 $p=${n(p)}$ で玉を右へ送るボードで、最初に右へ曲がるまでに左へ曲がる回数を $T$ とします。$P(T=${k})$ を求めてください。`],
+        a: { type: 'num', v: (1 - p) ** k * p },
+        hint: ['$T=k$ means $k$ left turns followed by one right turn.', '$T=k$ は、左へ $k$ 回曲がった後に右へ1回曲がることです。'],
+        sol: [[`$P(T=${k})=(1-p)^{${k}}p=${n(1 - p)}^{${k}}\\cdot${n(p)}=${n((1 - p) ** k * p)}$.`, `$P(T=${k})=(1-p)^{${k}}p=${n(1 - p)}^{${k}}\\cdot${n(p)}=${n((1 - p) ** k * p)}$ です。`], [`This is the geometric law, with mean $(1-p)/p=${n((1 - p) / p)}$. Measured in small time steps it becomes the exponential distribution, the continuous waiting time.`, `これは幾何分布で、平均は $(1-p)/p=${n((1 - p) / p)}$ です。小さな時間刻みで測ると、連続的な待ち時間である指数分布になります。`]],
+        set: { rows: 10, p, approx: 1 },
+      };
+    },
+  ];
 })();

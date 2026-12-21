@@ -321,4 +321,198 @@
       };
     },
   ];
+
+  /* ---------------- 4. characteristics and the type of an equation ---------------- */
+  const TYPES = [['hyperbolic', '双曲型'], ['parabolic', '放物型'], ['elliptic', '楕円型']];
+  const tyOf = (B, C) => { const d = B * B - 4 * C; return Math.abs(d) < 1e-9 ? 1 : d > 0 ? 0 : 2; };
+  const pde = (B, C) => `u_{tt}${B ? (B > 0 ? '+' : '-') + (Math.abs(B) === 1 ? '' : n(Math.abs(B))) + 'u_{tx}' : ''}${C ? (C > 0 ? '+' : '-') + (Math.abs(C) === 1 ? '' : n(Math.abs(C))) + 'u_{xx}' : ''}=0`;
+  // integer speed pairs whose B = l1 + l2 and C = l1 l2 fit the controls
+  const PAIRS = []; for (let a = -3; a <= 3; a++) for (let b = -3; b < a; b++) if (Math.abs(a + b) <= 3 && a * b >= -4 && a * b <= 3) PAIRS.push([a, b]);
+  Q['pde-characteristics'] = [
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const [B, C] = r.pick([[0, -1], [0, 1], [2, 1], [-2, 1], [1, -2], [1, 1], [3, 2], [0, 0], [-1, 2], [2, -3], [-3, 2.2], [1, 0.2]]), ty = tyOf(B, C);
+        return {
+          q: [`What type is $${pde(B, C)}$?`, `$${pde(B, C)}$ はどの型ですか。`],
+          a: { type: 'choice', opts: TYPES, v: ty, fixed: true },
+          hint: ['Compute the discriminant $B^2-4C$ of $\\lambda^2-B\\lambda+C=0$.', '$\\lambda^2-B\\lambda+C=0$ の判別式 $B^2-4C$ を計算します。'],
+          sol: [[`Here $B=${n(B)}$, $C=${n(C)}$, so $B^2-4C=${n(B * B - 4 * C)}$.`, `ここでは $B=${n(B)}$、$C=${n(C)}$ なので $B^2-4C=${n(B * B - 4 * C)}$ です。`], [`${['Positive: two real characteristic speeds, hyperbolic.', 'Zero: one characteristic speed, parabolic.', 'Negative: no real characteristics, elliptic.'][ty]}`, `${['正なので実の特性速度が2つあり、双曲型です。', '0 なので特性速度は1つで、放物型です。', '負なので実の特性線はなく、楕円型です。'][ty]}`]],
+          set: { B, C },
+        };
+      }
+      const lam = r.pick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), x0 = r.int(-3, 3), t0 = r.pick([0.5, 1, 1.5, 2]), v = Math.exp(-((x0 - lam * t0) ** 2));
+      return {
+        q: [`Solve $u_t${lam < 0 ? '-' : '+'}${n(Math.abs(lam))}u_x=0$ with $u(x,0)=e^{-x^2}$ and evaluate $u(${x0},${n(t0)})$.`, `$u_t${lam < 0 ? '-' : '+'}${n(Math.abs(lam))}u_x=0$、$u(x,0)=e^{-x^2}$ を解き、$u(${x0},${n(t0)})$ を求めてください。`],
+        a: { type: 'num', v },
+        hint: ['$u$ is constant along the characteristics $x-\\lambda t=\\text{const}$.', '$u$ は特性線 $x-\\lambda t=\\text{一定}$ に沿って一定です。'],
+        sol: [[`$u(x,t)=e^{-(x-${n(lam)}t)^2}$: the profile moves at speed $${n(lam)}$.`, `$u(x,t)=e^{-(x-${n(lam)}t)^2}$ で、分布は速さ $${n(lam)}$ で動きます。`], [`$u(${x0},${n(t0)})=e^{-(${n(x0 - lam * t0)})^2}=${n(v)}$, the value the initial profile had at $x=${n(x0 - lam * t0)}$.`, `$u(${x0},${n(t0)})=e^{-(${n(x0 - lam * t0)})^2}=${n(v)}$ で、初期分布の $x=${n(x0 - lam * t0)}$ での値です。`]],
+      };
+    },
+    (r) => {
+      const [l1, l2] = r.pick(PAIRS), B = l1 + l2, C = l1 * l2, form = r.int(0, 1);
+      if (form === 0) return {
+        q: [`Find the two characteristic speeds $\\lambda_+>\\lambda_-$ of $${pde(B, C)}$.`, `$${pde(B, C)}$ の2つの特性速度 $\\lambda_+>\\lambda_-$ を求めてください。`],
+        a: { type: 'tuple', v: [l1, l2], labels: ['$\\lambda_+$', '$\\lambda_-$'] },
+        hint: ['Try $u=f(x-\\lambda t)$: it solves the equation when $\\lambda^2-B\\lambda+C=0$.', '$u=f(x-\\lambda t)$ を試すと、$\\lambda^2-B\\lambda+C=0$ のとき方程式を満たします。'],
+        sol: [[`$\\lambda^2${B ? (B > 0 ? '-' : '+') + n(Math.abs(B)) + '\\lambda' : ''}${C ? (C > 0 ? '+' : '-') + n(Math.abs(C)) : ''}=(\\lambda-(${l1}))(\\lambda-(${l2}))$.`, `$\\lambda^2${B ? (B > 0 ? '-' : '+') + n(Math.abs(B)) + '\\lambda' : ''}${C ? (C > 0 ? '+' : '-') + n(Math.abs(C)) : ''}=(\\lambda-(${l1}))(\\lambda-(${l2}))$ です。`], [`So $\\lambda_+=${l1}$, $\\lambda_-=${l2}$: the characteristics are the lines $x-${l1}t=\\text{const}$ and $x-(${l2})t=\\text{const}$.`, `したがって $\\lambda_+=${l1}$、$\\lambda_-=${l2}$ で、特性線は直線 $x-${l1}t=\\text{一定}$ と $x-(${l2})t=\\text{一定}$ です。`]],
+        set: { B, C },
+      };
+      const w = -l2 / (l1 - l2);
+      return {
+        q: [`A bump $f$ is released from rest under $${pde(B, C)}$. It splits into a piece moving at $\\lambda_+=${l1}$ and one at $\\lambda_-=${l2}$. What fraction of $f$ moves at $\\lambda_+$?`, `$${pde(B, C)}$ のもとで山 $f$ を静かに放します。山は速さ $\\lambda_+=${l1}$ の部分と $\\lambda_-=${l2}$ の部分に分かれます。$\\lambda_+$ で動くのは $f$ の何割ですか。`],
+        a: { type: 'num', v: w, show: frac(-l2, l1 - l2) },
+        hint: ['Write $u=pf(x-\\lambda_+t)+qf(x-\\lambda_-t)$ and impose $u=f$ and $u_t=0$ at $t=0$.', '$u=pf(x-\\lambda_+t)+qf(x-\\lambda_-t)$ とおき、$t=0$ で $u=f$、$u_t=0$ を課します。'],
+        sol: [[`$p+q=1$ and $-\\lambda_+p-\\lambda_-q=0$.`, `$p+q=1$、$-\\lambda_+p-\\lambda_-q=0$ です。`], [`So $p=\\dfrac{-\\lambda_-}{\\lambda_+-\\lambda_-}=${frac(-l2, l1 - l2)}$. ${l1 === -l2 ? 'Equal speeds in opposite directions split the bump in half, as for the wave equation.' : 'The slower piece carries more of the bump.'}`, `したがって $p=\\dfrac{-\\lambda_-}{\\lambda_+-\\lambda_-}=${frac(-l2, l1 - l2)}$ です。${l1 === -l2 ? '逆向きで同じ速さなら、波動方程式と同じく山は半分ずつに分かれます。' : '遅い方の部分が山のより多くを運びます。'}`]],
+        set: { B, C },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const B = r.pick([0, 1, -1, 2]), C = r.pick([1.5, 2, 2.5, 3]), beta = Math.sqrt(4 * C - B * B) / 2, k = r.int(2, 5), t = r.pick([0.5, 1]);
+        return {
+          q: [`For the elliptic equation $${pde(B, C)}$, data $u(x,0)=\\varepsilon\\cos ${k}x$ grow roughly like $\\varepsilon e^{k\\beta t}$. Find the factor $e^{k\\beta t}$ at $t=${n(t)}$.`, `楕円型方程式 $${pde(B, C)}$ では、データ $u(x,0)=\\varepsilon\\cos ${k}x$ はおよそ $\\varepsilon e^{k\\beta t}$ のように増大します。$t=${n(t)}$ での倍率 $e^{k\\beta t}$ を求めてください。`],
+          a: { type: 'num', v: Math.exp(k * beta * t), rel: 0.01 },
+          hint: ['$\\lambda=\\alpha\\pm i\\beta$ with $\\beta=\\tfrac12\\sqrt{4C-B^2}$.', '$\\beta=\\tfrac12\\sqrt{4C-B^2}$ として $\\lambda=\\alpha\\pm i\\beta$ です。'],
+          sol: [[`$\\beta=\\tfrac12\\sqrt{${n(4 * C)}-${n(B * B)}}=${n(beta)}$.`, `$\\beta=\\tfrac12\\sqrt{${n(4 * C)}-${n(B * B)}}=${n(beta)}$ です。`], [`$e^{${k}\\cdot${n(beta)}\\cdot${n(t)}}=${n(Math.exp(k * beta * t))}$. Doubling the frequency squares this factor, so small, wiggly data blow up fastest: the initial value problem is ill-posed.`, `$e^{${k}\\cdot${n(beta)}\\cdot${n(t)}}=${n(Math.exp(k * beta * t))}$ です。振動数を2倍にするとこの倍率は2乗になるので、小さく細かいデータほど速く発散します。初期値問題は非適切です。`]],
+          set: { B, C },
+        };
+      }
+      const lam = r.pick([-2, -1, 1, 2, 3]), t = r.pick([1, 2]);
+      return {
+        q: [`Solve $u_t${lam < 0 ? '-' : '+'}${Math.abs(lam) === 1 ? '' : Math.abs(lam)}u_x=0$ with $u(x,0)=x^2$, and write $u(x,${t})$.`, `$u_t${lam < 0 ? '-' : '+'}${Math.abs(lam) === 1 ? '' : Math.abs(lam)}u_x=0$、$u(x,0)=x^2$ を解き、$u(x,${t})$ を書いてください。`],
+        a: { type: 'expr', v: `(x-(${lam * t}))^2`, vars: ['x'], lhs: [`$u(x,${t})=$`, `$u(x,${t})=$`] },
+        hint: ['Follow the characteristic through $(x,t)$ back to $t=0$.', '$(x,t)$ を通る特性線を $t=0$ までさかのぼります。'],
+        sol: [[`The characteristic through $(x,${t})$ started at $x-${n(lam)}\\cdot${t}=x-(${lam * t})$.`, `$(x,${t})$ を通る特性線は $x-${n(lam)}\\cdot${t}=x-(${lam * t})$ から出発しました。`], [`So $u(x,${t})=(x-(${lam * t}))^2$: the parabola has moved ${lam > 0 ? 'right' : 'left'} by $${Math.abs(lam * t)}$ without changing shape.`, `したがって $u(x,${t})=(x-(${lam * t}))^2$ で、放物線は形を変えずに${lam > 0 ? '右' : '左'}へ $${Math.abs(lam * t)}$ 動いています。`]],
+      };
+    },
+  ];
+
+  /* ---------------- 5. separation of variables and Fourier series ---------------- */
+  const SHB = [(k) => (2 / (k * PI)) * (Math.cos(k * PI / 4) - Math.cos(3 * k * PI / 4)), (k) => (8 / (PI * PI * k * k)) * Math.sin(k * PI / 2), (k) => (k % 2 ? 32 / (PI ** 3 * k ** 3) : 0)];
+  const SHN = [['the square pulse ($1$ on $[\\pi/4,3\\pi/4]$, else $0$)', '矩形パルス（$[\\pi/4,3\\pi/4]$ で $1$、それ以外で $0$）'], ['the tent of height $1$ peaked at $\\pi/2$', '$\\pi/2$ に頂点をもつ高さ $1$ の三角形'], ['the parabola $4x(\\pi-x)/\\pi^2$', '放物線 $4x(\\pi-x)/\\pi^2$']];
+  const SHF = ['\\frac{2}{n\\pi}\\big(\\cos\\frac{n\\pi}4-\\cos\\frac{3n\\pi}4\\big)', '\\frac{8}{\\pi^2n^2}\\sin\\frac{n\\pi}2', '\\frac{32}{\\pi^3n^3}\\ (n\\text{ odd})'];
+  Q['pde-fourier'] = [
+    (r) => {
+      const form = r.int(0, 1), k = r.int(2, 6), t = r.pick([0.05, 0.1, 0.2, 0.3, 0.5]);
+      if (form === 0) return {
+        q: [`On $[0,\\pi]$ with ends at $0$, by what factor has the mode $\\sin ${k}x$ of $u_t=u_{xx}$ decayed at $t=${n(t)}$?`, `両端を $0$ とした $[0,\\pi]$ 上の $u_t=u_{xx}$ で、モード $\\sin ${k}x$ は $t=${n(t)}$ で何倍に減衰していますか。`],
+        a: { type: 'num', v: Math.exp(-k * k * t) },
+        hint: ['Mode $n$ carries the factor $e^{-n^2t}$.', 'モード $n$ には因子 $e^{-n^2t}$ が付きます。'],
+        sol: [[`$X=\\sin ${k}x$ has $X''=-${k * k}X$, so $T'=-${k * k}T$.`, `$X=\\sin ${k}x$ は $X''=-${k * k}X$ を満たすので $T'=-${k * k}T$ です。`], [`$e^{-${k * k}\\cdot${n(t)}}=${n(Math.exp(-k * k * t))}$, while the first mode keeps $e^{-${n(t)}}=${n(Math.exp(-t))}$.`, `$e^{-${k * k}\\cdot${n(t)}}=${n(Math.exp(-k * k * t))}$ で、第1モードは $e^{-${n(t)}}=${n(Math.exp(-t))}$ が残ります。`]],
+        set: { shape: 1, N: Math.max(k, 3), time: t },
+      };
+      return {
+        q: [`How many times faster does the mode $\\sin ${k}x$ decay than $\\sin x$ in $u_t=u_{xx}$?`, `$u_t=u_{xx}$ で、モード $\\sin ${k}x$ は $\\sin x$ の何倍の速さで減衰しますか。`],
+        a: { type: 'int', v: k * k },
+        hint: ['Compare the exponents $n^2$.', '指数 $n^2$ を比べます。'],
+        sol: [[`The decay rates are $${k}^2=${k * k}$ and $1$.`, `減衰率は $${k}^2=${k * k}$ と $1$ です。`], ['Doubling the wavenumber quadruples the rate: fine detail disappears first.', '波数を2倍にすると減衰率は4倍になり、細かい構造から先に消えます。']],
+        set: { shape: 0, N: 9, time: 0.02 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), sh = r.int(0, 2), k = r.int(1, 5);
+      if (form === 0) return {
+        q: [`Find the sine coefficient $b_{${k}}=\\tfrac2\\pi\\int_0^\\pi f(x)\\sin ${k}x\\,dx$ for ${SHN[sh][0]}.`, `${SHN[sh][1]}について、正弦係数 $b_{${k}}=\\tfrac2\\pi\\int_0^\\pi f(x)\\sin ${k}x\\,dx$ を求めてください。`],
+        a: { type: 'num', v: SHB[sh](k), tol: 5e-4 },
+        hint: [`The general formula is $b_n=${SHF[sh]}$.`, `一般式は $b_n=${SHF[sh]}$ です。`],
+        sol: [[`Integrate $f(x)\\sin ${k}x$ over $[0,\\pi]$ and multiply by $\\tfrac2\\pi$; this gives $b_n=${SHF[sh]}$.`, `$f(x)\\sin ${k}x$ を $[0,\\pi]$ で積分して $\\tfrac2\\pi$ を掛けると $b_n=${SHF[sh]}$ です。`], [`For $n=${k}$: $b_{${k}}=${n(SHB[sh](k))}$${Math.abs(SHB[sh](k)) < 1e-12 ? ', because the profile is symmetric about $\\pi/2$ and this mode is antisymmetric' : ''}.`, `$n=${k}$ では $b_{${k}}=${n(SHB[sh](k))}$ です${Math.abs(SHB[sh](k)) < 1e-12 ? '。分布は $\\pi/2$ について対称で、このモードは反対称だからです' : ''}。`]],
+        set: { shape: sh, N: Math.max(5, k), time: 0 },
+      };
+      const t = r.pick([0.5, 0.8, 1]), b1 = SHB[sh](1), v = b1 * Math.exp(-t);
+      return {
+        q: [`Starting from ${SHN[sh][0]}, estimate $u(\\pi/2,${n(t)})$ using the first mode only.`, `${SHN[sh][1]}から始めて、第1モードだけを使って $u(\\pi/2,${n(t)})$ を見積もってください。`],
+        a: { type: 'num', v, rel: 0.01 },
+        hint: ['By this time the higher modes carry factors $e^{-9t}$ and smaller.', 'この時刻では高いモードに $e^{-9t}$ 以下の因子が付いています。'],
+        sol: [[`$b_1=${n(b1)}$, and $\\sin(\\pi/2)=1$.`, `$b_1=${n(b1)}$、$\\sin(\\pi/2)=1$ です。`], [`$u\\approx${n(b1)}e^{-${n(t)}}=${n(v)}$. The neglected third mode is at most $|b_3|e^{-9\\cdot${n(t)}}=${n(Math.abs(SHB[sh](3)) * Math.exp(-9 * t))}$.`, `$u\\approx${n(b1)}e^{-${n(t)}}=${n(v)}$ です。無視した第3モードは高々 $|b_3|e^{-9\\cdot${n(t)}}=${n(Math.abs(SHB[sh](3)) * Math.exp(-9 * t))}$ です。`]],
+        set: { shape: sh, N: 9, time: t },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const frac0 = r.pick([2, 4, 10]), k = r.int(1, 3), tt = Math.log(frac0) / (k * k);
+        return {
+          q: [`How long does it take the mode $\\sin ${k}x$ of $u_t=u_{xx}$ to fall to $1/${frac0}$ of its initial amplitude?`, `$u_t=u_{xx}$ のモード $\\sin ${k}x$ が初めの振幅の $1/${frac0}$ になるまでにかかる時間はいくらですか。`],
+          a: { type: 'num', v: tt, show: `\\ln ${frac0}/${k * k}` },
+          hint: [`Solve $e^{-${k * k}t}=1/${frac0}$.`, `$e^{-${k * k}t}=1/${frac0}$ を解きます。`],
+          sol: [[`$${k * k}t=\\ln ${frac0}$.`, `$${k * k}t=\\ln ${frac0}$ です。`], [`$t=${n(tt)}$. The time scale is $1/n^2$: the length scale squared, as for any diffusion.`, `$t=${n(tt)}$ です。時間尺度は $1/n^2$、つまり長さの尺度の2乗で、どんな拡散でも同じです。`]],
+          set: { shape: 1, N: 9, time: Math.min(1, Math.round(tt * 100) / 100) },
+        };
+      }
+      if (form === 1) {
+        const a = r.int(1, 3), c = r.int(1, 3), k = r.pick([2, 3]), t = r.pick([0.1, 0.2, 0.5]), E = (PI / 2) * (a * a * Math.exp(-2 * t) + c * c * Math.exp(-2 * k * k * t));
+        return {
+          q: [`The initial temperature is $f=${a === 1 ? '' : a}\\sin x+${c === 1 ? '' : c}\\sin ${k}x$ on $[0,\\pi]$. Find the energy $E(t)=\\int_0^\\pi u^2\\,dx$ at $t=${n(t)}$.`, `$[0,\\pi]$ 上の初期温度が $f=${a === 1 ? '' : a}\\sin x+${c === 1 ? '' : c}\\sin ${k}x$ です。$t=${n(t)}$ でのエネルギー $E(t)=\\int_0^\\pi u^2\\,dx$ を求めてください。`],
+          a: { type: 'num', v: E },
+          hint: ['The modes are orthogonal and $\\int_0^\\pi\\sin^2nx\\,dx=\\pi/2$.', 'モードは直交し、$\\int_0^\\pi\\sin^2nx\\,dx=\\pi/2$ です。'],
+          sol: [[`$u=${a}e^{-t}\\sin x+${c}e^{-${k * k}t}\\sin ${k}x$.`, `$u=${a}e^{-t}\\sin x+${c}e^{-${k * k}t}\\sin ${k}x$ です。`], [`$E=\\tfrac\\pi2\\big(${a * a}e^{-2t}+${c * c}e^{-${2 * k * k}t}\\big)=${n(E)}$, less than $E(0)=${n((PI / 2) * (a * a + c * c))}$: the energy only decreases, which is what proves uniqueness.`, `$E=\\tfrac\\pi2\\big(${a * a}e^{-2t}+${c * c}e^{-${2 * k * k}t}\\big)=${n(E)}$ で、$E(0)=${n((PI / 2) * (a * a + c * c))}$ より小さくなります。エネルギーは減る一方で、それが一意性の証明になります。`]],
+        };
+      }
+      const t = r.pick([0.1, 0.25, 0.5]), A = r.int(2, 4);
+      return {
+        q: [`On $[0,\\pi]$ with ends at $0$, the initial temperature is $${A}\\sin 2x$. Write $u(x,${n(t)})$.`, `両端を $0$ とした $[0,\\pi]$ で、初期温度は $${A}\\sin 2x$ です。$u(x,${n(t)})$ を書いてください。`],
+        a: { type: 'expr', v: `${A}*exp(-${4 * t})*sin(2*x)`, vars: ['x'], dom: { x: [0.1, 3] }, lhs: [`$u(x,${n(t)})=$`, `$u(x,${n(t)})=$`] },
+        hint: ['A single mode stays a single mode and only shrinks.', '1つのモードは1つのモードのまま縮むだけです。'],
+        sol: [['$\\sin 2x$ has eigenvalue $4$, so its factor is $e^{-4t}$.', '$\\sin 2x$ の固有値は $4$ なので、因子は $e^{-4t}$ です。'], [`$u=${A}e^{-${n(4 * t)}}\\sin 2x\\approx${n(A * Math.exp(-4 * t))}\\sin 2x$; its maximum never exceeds the initial $${A}$, as the maximum principle demands.`, `$u=${A}e^{-${n(4 * t)}}\\sin 2x\\approx${n(A * Math.exp(-4 * t))}\\sin 2x$ です。最大値原理のとおり、最大値は初めの $${A}$ を超えません。`]],
+      };
+    },
+  ];
+
+  /* ---------------- 6. the vibrating drum ---------------- */
+  const JZ = [[2.404826, 5.520078, 8.653728], [3.831706, 7.015587, 10.173468], [5.135622, 8.417244, 11.619841], [6.380162, 9.761023, 13.015201], [7.588342, 11.064709, 14.372537]];
+  Q['pde-drum'] = [
+    (r) => {
+      const m = r.int(0, 4), k = r.int(1, 3);
+      return {
+        q: [`How many nodal diameters and how many nodal circles (inside the rim) does the drum mode $(m,n)=(${m},${k})$ have?`, `太鼓のモード $(m,n)=(${m},${k})$ には節直径と（縁の内側の）節円がいくつありますか。`],
+        a: { type: 'tuple', v: [m, k - 1], labels: [['diameters', '節直径'], ['circles', '節円']] },
+        hint: ['$\\cos m\\theta$ vanishes on $m$ diameters; $J_m(j_{mn}r/a)$ vanishes at the first $n$ zeros, the last one being the rim.', '$\\cos m\\theta$ は $m$ 本の直径上で $0$ になり、$J_m(j_{mn}r/a)$ は最初の $n$ 個の零点で $0$ になります。最後の零点は縁です。'],
+        sol: [[`$\\cos ${m}\\theta=0$ on ${m} diameter${m === 1 ? '' : 's'}.`, `$\\cos ${m}\\theta=0$ となる直径は ${m} 本です。`], [`$J_${m}(j_{${m}${k}}r/a)=0$ at $r/a=j_{${m}i}/j_{${m}${k}}$ for $i=1,\\dots,${k}$; excluding the rim leaves ${k - 1} circle${k === 2 ? '' : 's'}.`, `$J_${m}(j_{${m}${k}}r/a)=0$ となるのは $i=1,\\dots,${k}$ について $r/a=j_{${m}i}/j_{${m}${k}}$ で、縁を除くと節円は ${k - 1} 個です。`]],
+        set: { m, n: k },
+      };
+    },
+    (r) => {
+      const m = r.int(0, 2), k = r.int(1, 2), a = r.pick([0.15, 0.18, 0.2, 0.25, 0.3]), c = r.pick([80, 100, 120, 150]), j = JZ[m][k - 1], f = j * c / (2 * PI * a);
+      return {
+        q: [`A drumhead of radius $a=${n(a)}$ m has wave speed $c=${c}$ m/s. Using $j_{${m}${k}}=${n(j, 5)}$, find the frequency of the mode $(${m},${k})$.`, `半径 $a=${n(a)}$ m の太鼓の皮で、波の速さは $c=${c}$ m/s です。$j_{${m}${k}}=${n(j, 5)}$ を使って、モード $(${m},${k})$ の振動数を求めてください。`],
+        a: { type: 'num', v: f, unit: ['Hz', 'Hz'] },
+        hint: ['$f_{mn}=\\dfrac{j_{mn}c}{2\\pi a}$.', '$f_{mn}=\\dfrac{j_{mn}c}{2\\pi a}$ です。'],
+        sol: [[`$\\omega=j_{${m}${k}}c/a=${n(j * c / a)}$ rad/s.`, `$\\omega=j_{${m}${k}}c/a=${n(j * c / a)}$ rad/s です。`], [`$f=\\omega/2\\pi=${n(f)}$ Hz. A smaller or tighter drum sounds higher.`, `$f=\\omega/2\\pi=${n(f)}$ Hz です。小さいか張りの強い太鼓ほど高く鳴ります。`]],
+        set: { m, n: k },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const m = r.int(1, 4), k = r.int(1, 3), ratio = JZ[m][k - 1] / JZ[0][0], near = Math.round(ratio);
+        return {
+          q: [`Is the drum mode $(${m},${k})$, at $f_{${m}${k}}/f_{01}=${n(ratio, 4)}$, a harmonic of the fundamental (a whole-number multiple)?`, `太鼓のモード $(${m},${k})$ は $f_{${m}${k}}/f_{01}=${n(ratio, 4)}$ です。基本振動の倍音（整数倍）ですか。`],
+          a: { type: 'choice', opts: [['No', 'いいえ'], ['Yes', 'はい']], v: 0, fixed: true },
+          hint: ['Compare with the nearest whole number.', '最も近い整数と比べます。'],
+          sol: [[`The nearest whole number is $${near}$, off by $${n(Math.abs(ratio - near), 3)}$.`, `最も近い整数は $${near}$ で、$${n(Math.abs(ratio - near), 3)}$ ずれています。`], ['Bessel zeros are not integer multiples of one another, so a membrane has no harmonic series and its pitch is less definite than a string\'s.', 'ベッセル関数の零点は互いの整数倍ではないので、膜は調和級数をもたず、弦ほど音程がはっきりしません。']],
+          set: { m, n: k },
+        };
+      }
+      if (form === 1) {
+        const k = r.pick([1.1, 1.2, 1.44, 1.5, 2, 4]);
+        return {
+          q: [`Tightening a drumhead multiplies its tension by $${n(k)}$ (mass unchanged). By what factor do all its mode frequencies change?`, `太鼓の皮を締めて張力を $${n(k)}$ 倍にします（質量は変わりません）。すべてのモードの振動数は何倍になりますか。`],
+          a: { type: 'num', v: Math.sqrt(k) },
+          hint: ['$c=\\sqrt{\\text{tension}/\\text{mass per area}}$, and $f_{mn}\\propto c$.', '$c=\\sqrt{\\text{張力}/\\text{面密度}}$ で、$f_{mn}\\propto c$ です。'],
+          sol: [[`$c$ grows by $\\sqrt{${n(k)}}=${n(Math.sqrt(k))}$.`, `$c$ は $\\sqrt{${n(k)}}=${n(Math.sqrt(k))}$ 倍になります。`], ['Every $f_{mn}=j_{mn}c/(2\\pi a)$ scales the same way, so the ratios between modes, set by the Bessel zeros alone, do not change.', 'どの $f_{mn}=j_{mn}c/(2\\pi a)$ も同じ倍率で変わるので、ベッセル関数の零点だけで決まるモード間の比は変わりません。']],
+          set: { m: 0, n: 1 },
+        };
+      }
+      const m = r.int(0, 2), k = r.int(2, 3), j = JZ[m][k - 1], rr = JZ[m][0] / j;
+      return {
+        q: [`For the mode $(${m},${k})$, at what fraction $r/a$ of the radius is the innermost nodal circle? Use $j_{${m}1}=${n(JZ[m][0], 5)}$ and $j_{${m}${k}}=${n(j, 5)}$.`, `モード $(${m},${k})$ で、最も内側の節円は半径の何割 $r/a$ の位置にありますか。$j_{${m}1}=${n(JZ[m][0], 5)}$、$j_{${m}${k}}=${n(j, 5)}$ を使ってください。`],
+        a: { type: 'num', v: rr },
+        hint: ['The radial factor $J_m(j_{mn}r/a)$ vanishes when $j_{mn}r/a$ equals an earlier zero.', '動径因子 $J_m(j_{mn}r/a)$ は $j_{mn}r/a$ がそれより前の零点に等しいときに $0$ になります。'],
+        sol: [[`$j_{${m}${k}}r/a=j_{${m}1}$ gives $r/a=${n(JZ[m][0], 5)}/${n(j, 5)}$.`, `$j_{${m}${k}}r/a=j_{${m}1}$ より $r/a=${n(JZ[m][0], 5)}/${n(j, 5)}$ です。`], [`$r/a=${n(rr)}$: a probe placed there stays still while the rest of the drumhead moves.`, `$r/a=${n(rr)}$ です。そこに置いた探針は、皮のほかの部分が動いても静止しています。`]],
+        set: { m, n: k },
+      };
+    },
+  ];
 })();

@@ -134,4 +134,155 @@
       };
     },
   ];
+
+  /* ---------- 4. the Frenet-Serret frame ---------- */
+  Q['dg-frenet'] = [
+    (r) => {
+      const a = r.pick([0.5, 1, 1.5, 2]), b = r.pick([0.25, 0.5, 1, 1.5]), d = a * a + b * b, which = r.int(0, 1);
+      return {
+        q: [`Find the ${which ? 'torsion' : 'curvature'} of the helix $(${n(a)}\\cos t,\\ ${n(a)}\\sin t,\\ ${n(b)}t)$.`, `らせん $(${n(a)}\\cos t,\\ ${n(a)}\\sin t,\\ ${n(b)}t)$ の${which ? '捩率' : '曲率'}を求めてください。`],
+        a: { type: 'num', v: which ? b / d : a / d },
+        hint: ['For $(a\\cos t,a\\sin t,bt)$: $\\kappa=a/(a^2+b^2)$, $\\tau=b/(a^2+b^2)$.', '$(a\\cos t,a\\sin t,bt)$ では $\\kappa=a/(a^2+b^2)$、$\\tau=b/(a^2+b^2)$ です。'],
+        sol: [[`$a^2+b^2=${n(d)}$.`, `$a^2+b^2=${n(d)}$ です。`], [`$${which ? '\\tau' : '\\kappa'}=${n(which ? b : a)}/${n(d)}=${n(which ? b / d : a / d)}$, the same at every point: the helix turns and twists at a steady rate.`, `$${which ? '\\tau' : '\\kappa'}=${n(which ? b : a)}/${n(d)}=${n(which ? b / d : a / d)}$ で、どの点でも同じです。らせんは一定の割合で曲がり、ねじれます。`]],
+        set: { curve: 0, at: 0.3 },
+      };
+    },
+    (r) => {
+      const c = r.int(1, 3), dd = r.nz(-3, 3), which = r.int(0, 1);
+      const kap = 2 * c, tau = 3 * dd / c;
+      return {
+        q: [`For the curve $\\mathbf r(t)=(t,\\ ${c === 1 ? '' : c}t^2,\\ ${dd === 1 ? '' : dd === -1 ? '-' : dd}t^3)$, find the ${which ? 'torsion' : 'curvature'} at $t=0$.`, `曲線 $\\mathbf r(t)=(t,\\ ${c === 1 ? '' : c}t^2,\\ ${dd === 1 ? '' : dd === -1 ? '-' : dd}t^3)$ の $t=0$ での${which ? '捩率' : '曲率'}を求めてください。`],
+        a: { type: 'num', v: which ? tau : kap, show: which ? frac(3 * dd, c) : String(kap) },
+        hint: ['Use $\\kappa=|\\mathbf r\'\\times\\mathbf r\'\'|/|\\mathbf r\'|^3$ and $\\tau=(\\mathbf r\'\\times\\mathbf r\'\')\\cdot\\mathbf r\'\'\'/|\\mathbf r\'\\times\\mathbf r\'\'|^2$.', '$\\kappa=|\\mathbf r\'\\times\\mathbf r\'\'|/|\\mathbf r\'|^3$、$\\tau=(\\mathbf r\'\\times\\mathbf r\'\')\\cdot\\mathbf r\'\'\'/|\\mathbf r\'\\times\\mathbf r\'\'|^2$ を使います。'],
+        sol: [[`At $t=0$: $\\mathbf r'=(1,0,0)$, $\\mathbf r''=(0,${2 * c},0)$, $\\mathbf r'''=(0,0,${6 * dd})$, so $\\mathbf r'\\times\\mathbf r''=(0,0,${2 * c})$.`, `$t=0$ では $\\mathbf r'=(1,0,0)$、$\\mathbf r''=(0,${2 * c},0)$、$\\mathbf r'''=(0,0,${6 * dd})$ なので $\\mathbf r'\\times\\mathbf r''=(0,0,${2 * c})$ です。`], [which ? `$\\tau=\\dfrac{${2 * c}\\cdot${6 * dd}}{${4 * c * c}}=${n(tau)}$: the cubic term lifts the curve out of its osculating plane.` : `$\\kappa=${2 * c}/1^3=${kap}$: the quadratic term alone sets the bending at the origin.`, which ? `$\\tau=\\dfrac{${2 * c}\\cdot${6 * dd}}{${4 * c * c}}=${n(tau)}$ です。3次の項が曲線を接触平面から持ち上げます。` : `$\\kappa=${2 * c}/1^3=${kap}$ です。原点での曲がりは2次の項だけで決まります。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const k = r.pick([0.5, 0.8, 1, 0.6]), t = r.pick([0.2, 0.4, 0.5, 0.8]), d = k * k + t * t;
+        return {
+          q: [`A curve has constant curvature $\\kappa=${n(k)}$ and constant torsion $\\tau=${n(t)}$. It is a helix $(a\\cos s',a\\sin s',bs')$; find $a$ and $b$.`, `曲線の曲率は一定で $\\kappa=${n(k)}$、捩率も一定で $\\tau=${n(t)}$ です。これはらせん $(a\\cos s',a\\sin s',bs')$ です。$a$ と $b$ を求めてください。`],
+          a: { type: 'tuple', v: [k / d, t / d], labels: ['$a$', '$b$'] },
+          hint: ['Invert $\\kappa=a/(a^2+b^2)$, $\\tau=b/(a^2+b^2)$: note $\\kappa^2+\\tau^2=1/(a^2+b^2)$.', '$\\kappa=a/(a^2+b^2)$、$\\tau=b/(a^2+b^2)$ を逆に解きます。$\\kappa^2+\\tau^2=1/(a^2+b^2)$ に注目します。'],
+          sol: [[`$\\kappa^2+\\tau^2=${n(d)}$, so $a^2+b^2=1/${n(d)}$.`, `$\\kappa^2+\\tau^2=${n(d)}$ なので $a^2+b^2=1/${n(d)}$ です。`], [`$a=\\kappa/(\\kappa^2+\\tau^2)=${n(k / d)}$ and $b=\\tau/(\\kappa^2+\\tau^2)=${n(t / d)}$. By the fundamental theorem of curves, this helix is the only curve with these $\\kappa,\\tau$, up to a rigid motion.`, `$a=\\kappa/(\\kappa^2+\\tau^2)=${n(k / d)}$、$b=\\tau/(\\kappa^2+\\tau^2)=${n(t / d)}$ です。曲線論の基本定理により、剛体運動を除いてこの $\\kappa,\\tau$ をもつ曲線はこのらせんだけです。`]],
+          set: { curve: 0, at: 0.5 },
+        };
+      }
+      const a = r.pick([1, 2, 3]);
+      return {
+        q: [`For the helix $(${a === 1 ? '' : a}\\cos t,\\ ${a === 1 ? '' : a}\\sin t,\\ bt)$, write the curvature $\\kappa$ as a function of $b$.`, `らせん $(${a === 1 ? '' : a}\\cos t,\\ ${a === 1 ? '' : a}\\sin t,\\ bt)$ の曲率 $\\kappa$ を $b$ の関数として書いてください。`],
+        a: { type: 'expr', v: `${a}/(${a * a}+b^2)`, vars: ['b'], lhs: ['$\\kappa(b)=$', '$\\kappa(b)=$'] },
+        hint: ['$|\\mathbf r\'|^2=a^2+b^2$ and $|\\mathbf r\'\\times\\mathbf r\'\'|=a\\sqrt{a^2+b^2}$.', '$|\\mathbf r\'|^2=a^2+b^2$、$|\\mathbf r\'\\times\\mathbf r\'\'|=a\\sqrt{a^2+b^2}$ です。'],
+        sol: [[`$\\kappa=\\dfrac{${a}\\sqrt{${a * a}+b^2}}{(${a * a}+b^2)^{3/2}}=\\dfrac{${a}}{${a * a}+b^2}$.`, `$\\kappa=\\dfrac{${a}\\sqrt{${a * a}+b^2}}{(${a * a}+b^2)^{3/2}}=\\dfrac{${a}}{${a * a}+b^2}$ です。`], [`At $b=0$ it is the circle's $1/${a}$; stretching the helix lowers its curvature toward $0$, the straight line.`, `$b=0$ では円の $1/${a}$ で、らせんを引き伸ばすと曲率は直線の $0$ に向かって下がります。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. principal curvatures and Euler's formula ---------- */
+  Q['dg-principal'] = [
+    (r) => {
+      const k1 = r.pick([0.5, 1, 1.5, 2, 3]), k2 = r.pick([-2, -1, -0.5, 0, 0.5, 1]), which = r.int(0, 1);
+      return {
+        q: [`At a point of a surface the principal curvatures are $\\kappa_1=${n(k1)}$ and $\\kappa_2=${n(k2)}$. Find the ${which ? 'mean curvature $H$' : 'Gaussian curvature $K$'}.`, `曲面のある点で主曲率が $\\kappa_1=${n(k1)}$、$\\kappa_2=${n(k2)}$ です。${which ? '平均曲率 $H$' : 'ガウス曲率 $K$'}を求めてください。`],
+        a: { type: 'num', v: which ? (k1 + k2) / 2 : k1 * k2, tol: 1e-9 },
+        hint: ['$K=\\kappa_1\\kappa_2$ and $H=\\tfrac12(\\kappa_1+\\kappa_2)$.', '$K=\\kappa_1\\kappa_2$、$H=\\tfrac12(\\kappa_1+\\kappa_2)$ です。'],
+        sol: [[which ? `$H=\\tfrac12(${n(k1)}+${n(k2)})=${n((k1 + k2) / 2)}$.` : `$K=${n(k1)}\\cdot${n(k2)}=${n(k1 * k2)}$.`, which ? `$H=\\tfrac12(${n(k1)}+${n(k2)})=${n((k1 + k2) / 2)}$ です。` : `$K=${n(k1)}\\cdot${n(k2)}=${n(k1 * k2)}$ です。`], [k1 * k2 > 0 ? 'Both curvatures have the same sign: an elliptic point.' : k1 * k2 < 0 ? 'Opposite signs: a hyperbolic, saddle-like point.' : 'One curvature is zero: a parabolic point.', k1 * k2 > 0 ? '2つの曲率は同符号で、楕円点です。' : k1 * k2 < 0 ? '異符号で、鞍のような双曲点です。' : '一方の曲率が0で、放物点です。']],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), k1 = r.pick([1, 1.5, 2, 3]), k2 = r.pick([-2, -1, -0.5, 0.25, 0.5]);
+      if (form === 0) {
+        const th = r.pick([30, 45, 60, 120, 150]), v = k1 * Math.cos(rad(th)) ** 2 + k2 * Math.sin(rad(th)) ** 2;
+        return {
+          q: [`With principal curvatures $\\kappa_1=${n(k1)}$ and $\\kappa_2=${n(k2)}$, find the normal curvature in the direction at $\\theta=${th}^\\circ$ from $\\mathbf e_1$.`, `主曲率が $\\kappa_1=${n(k1)}$、$\\kappa_2=${n(k2)}$ のとき、$\\mathbf e_1$ から $\\theta=${th}^\\circ$ の方向の法曲率を求めてください。`],
+          a: { type: 'num', v },
+          hint: ["Euler's formula: $\\kappa_n=\\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta$.", 'オイラーの公式：$\\kappa_n=\\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta$ です。'],
+          sol: [[`$\\cos^2${th}^\\circ=${n(Math.cos(rad(th)) ** 2)}$, $\\sin^2${th}^\\circ=${n(Math.sin(rad(th)) ** 2)}$.`, `$\\cos^2${th}^\\circ=${n(Math.cos(rad(th)) ** 2)}$、$\\sin^2${th}^\\circ=${n(Math.sin(rad(th)) ** 2)}$ です。`], [`$\\kappa_n=${n(k1)}\\cdot${n(Math.cos(rad(th)) ** 2)}+(${n(k2)})\\cdot${n(Math.sin(rad(th)) ** 2)}=${n(v)}$, between $\\kappa_2$ and $\\kappa_1$ as it must be.`, `$\\kappa_n=${n(k1)}\\cdot${n(Math.cos(rad(th)) ** 2)}+(${n(k2)})\\cdot${n(Math.sin(rad(th)) ** 2)}=${n(v)}$ で、当然 $\\kappa_2$ と $\\kappa_1$ の間にあります。`]],
+        };
+      }
+      const kk2 = r.pick([-0.5, -1, -2, -3]), th = Math.atan(Math.sqrt(-k1 / kk2)) * 180 / PI;
+      return {
+        q: [`At a saddle point $\\kappa_1=${n(k1)}$ and $\\kappa_2=${n(kk2)}$. At what angle $\\theta$ from $\\mathbf e_1$ (between $0^\\circ$ and $90^\\circ$) is the normal curvature zero?`, `鞍点で $\\kappa_1=${n(k1)}$、$\\kappa_2=${n(kk2)}$ です。$\\mathbf e_1$ から何度（$0^\\circ$ から $90^\\circ$ の間）の方向で法曲率が $0$ になりますか。`],
+        a: { type: 'num', v: th, tol: 0.2, unit: ['°', '°'] },
+        hint: ['Set $\\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta=0$, so $\\tan^2\\theta=-\\kappa_1/\\kappa_2$.', '$\\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta=0$ とおくと $\\tan^2\\theta=-\\kappa_1/\\kappa_2$ です。'],
+        sol: [[`$\\tan^2\\theta=${n(k1)}/${n(-kk2)}=${n(-k1 / kk2)}$.`, `$\\tan^2\\theta=${n(k1)}/${n(-kk2)}=${n(-k1 / kk2)}$ です。`], [`$\\theta=\\arctan${n(Math.sqrt(-k1 / kk2))}=${n(th)}^\\circ$: an asymptotic direction, along which the surface is momentarily flat. Its mirror image $-\\theta$ is the other one.`, `$\\theta=\\arctan${n(Math.sqrt(-k1 / kk2))}=${n(th)}^\\circ$ です。漸近方向で、その方向には曲面が一瞬平らです。鏡像の $-\\theta$ がもう1つの漸近方向です。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const Rr = r.pick([1.5, 2, 3]), rr = r.pick([0.5, 0.6, 1]), vdeg = r.pick([0, 45, 90, 135, 180]), v = rad(vdeg), K = Math.cos(v) / (rr * (Rr + rr * Math.cos(v)));
+        return {
+          q: [`A torus has center radius $R=${n(Rr)}$ and tube radius $r=${n(rr)}$. Find the Gaussian curvature at tube angle $v=${vdeg}^\\circ$ ($v=0$ on the outer equator).`, `トーラスの中心の半径は $R=${n(Rr)}$、管の半径は $r=${n(rr)}$ です。管の角度 $v=${vdeg}^\\circ$（外側の赤道が $v=0$）でのガウス曲率を求めてください。`],
+          a: { type: 'num', v: K, tol: Math.abs(K) < 1e-9 ? 1e-6 : undefined },
+          hint: ['The principal curvatures are $1/r$ along the tube and $\\cos v/(R+r\\cos v)$ around the axis.', '主曲率は管に沿って $1/r$、軸のまわりで $\\cos v/(R+r\\cos v)$ です。'],
+          sol: [[`$K=\\dfrac{\\cos v}{r(R+r\\cos v)}$ with $\\cos v=${n(Math.cos(v))}$.`, `$\\cos v=${n(Math.cos(v))}$ として $K=\\dfrac{\\cos v}{r(R+r\\cos v)}$ です。`], [`$K=${n(K)}$: ${K > 1e-9 ? 'positive on the outside' : K < -1e-9 ? 'negative on the inside' : 'zero on the top and bottom circles'}. The positive and negative parts cancel exactly, as Gauss–Bonnet requires for a torus.`, `$K=${n(K)}$ です。${K > 1e-9 ? '外側では正' : K < -1e-9 ? '内側では負' : '上下の円では0'}です。ガウス・ボンネの定理がトーラスに要求するとおり、正の部分と負の部分はちょうど打ち消し合います。`]],
+          set: { surface: 1, u: 30, lat: Math.round(L_lat(vdeg) * 20) / 20, dir: 30 },
+        };
+      }
+      const Rs = r.pick([0.5, 2, 4, 5]);
+      return {
+        q: [`On a sphere of radius $${n(Rs)}$, what are the principal curvatures (with the inward normal), and which directions are principal?`, `半径 $${n(Rs)}$ の球面で（内向きの法線について）主曲率はいくつで、どの方向が主方向ですか。`],
+        a: { type: 'choice', opts: [[`$\\kappa_1=\\kappa_2=${n(1 / Rs)}$; every direction is principal`, `$\\kappa_1=\\kappa_2=${n(1 / Rs)}$ で、すべての方向が主方向`], [`$\\kappa_1=${n(1 / Rs)}$, $\\kappa_2=0$; only meridians are principal`, `$\\kappa_1=${n(1 / Rs)}$、$\\kappa_2=0$ で、子午線だけが主方向`], [`$\\kappa_1=\\kappa_2=${n(Rs)}$; every direction is principal`, `$\\kappa_1=\\kappa_2=${n(Rs)}$ で、すべての方向が主方向`]], v: 0 },
+        hint: ['Every normal section of a sphere is a great circle.', '球面の法断面はどれも大円です。'],
+        sol: [[`Each normal section is a great circle of radius $${n(Rs)}$, curvature $${n(1 / Rs)}$.`, `どの法断面も半径 $${n(Rs)}$ の大円で、曲率は $${n(1 / Rs)}$ です。`], ['All normal curvatures are equal, so every point is an umbilic and every direction is principal; $K=1/R^2$.', 'すべての法曲率が等しいので、どの点も臍点で、すべての方向が主方向です。$K=1/R^2$ です。']],
+      };
+    },
+  ];
+  const L_lat = (vdeg) => Math.max(-1, Math.min(1, (vdeg > 180 ? vdeg - 360 : vdeg) / 180));
+
+  /* ---------- 6. Theorema Egregium and Gauss-Bonnet ---------- */
+  Q['dg-gauss-bonnet'] = [
+    (r) => {
+      const R = r.pick([1, 2, 3, 6370]), frac0 = r.pick([0.05, 0.1, 0.25, 0.5]), A = frac0 * R * R, sumDeg = 180 + frac0 * 180 / PI;
+      return {
+        q: [`A geodesic triangle on a sphere of radius $R=${R}$ has area $${n(A)}$. What is the sum of its angles in degrees?`, `半径 $R=${R}$ の球面上の測地三角形の面積が $${n(A)}$ です。角の和は何度ですか。`],
+        a: { type: 'num', v: sumDeg, unit: ['°', '°'] },
+        hint: ['$\\alpha+\\beta+\\gamma=\\pi+\\text{area}/R^2$.', '$\\alpha+\\beta+\\gamma=\\pi+\\text{面積}/R^2$ です。'],
+        sol: [[`The excess is $\\text{area}/R^2=${n(frac0)}$ rad $=${n(frac0 * 180 / PI)}^\\circ$.`, `超過は $\\text{面積}/R^2=${n(frac0)}$ rad $=${n(frac0 * 180 / PI)}^\\circ$ です。`], [`So the angles add to $180^\\circ+${n(frac0 * 180 / PI)}^\\circ=${n(sumDeg)}^\\circ$.`, `したがって角の和は $180^\\circ+${n(frac0 * 180 / PI)}^\\circ=${n(sumDeg)}^\\circ$ です。`]],
+        set: R <= 1.6 ? { R } : undefined,
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1), R = r.pick([0.6, 1, 1.2, 1.5]);
+      if (form === 0) {
+        const [a, b, c] = [r.pick([80, 90, 100, 110]), r.pick([60, 70, 90]), r.pick([50, 60, 90])], ex = rad(a + b + c - 180), A = R * R * ex;
+        return {
+          q: [`A geodesic triangle on a sphere of radius $${n(R)}$ has angles $${a}^\\circ$, $${b}^\\circ$ and $${c}^\\circ$. Find its area.`, `半径 $${n(R)}$ の球面上の測地三角形の角は $${a}^\\circ$、$${b}^\\circ$、$${c}^\\circ$ です。面積を求めてください。`],
+          a: { type: 'num', v: A },
+          hint: ['Area $=R^2(\\alpha+\\beta+\\gamma-\\pi)$, with the angles in radians.', '面積 $=R^2(\\alpha+\\beta+\\gamma-\\pi)$ で、角はラジアンで測ります。'],
+          sol: [[`The excess is $${a + b + c - 180}^\\circ=${n(ex)}$ rad.`, `超過は $${a + b + c - 180}^\\circ=${n(ex)}$ rad です。`], [`Area $=${n(R * R)}\\cdot${n(ex)}=${n(A)}$. On a sphere the angles alone fix the area: there are no similar triangles of different sizes.`, `面積は $${n(R * R)}\\cdot${n(ex)}=${n(A)}$ です。球面では角だけで面積が決まり、大きさの違う相似な三角形はありません。`]],
+          set: { R },
+        };
+      }
+      const k = r.pick([2, 3, 4, 6]), ang = 360 / k;
+      return {
+        q: [`A lune on the unit sphere is bounded by two great semicircles meeting at angle $${ang}^\\circ$. Find its area.`, `単位球面上の月形は、角 $${ang}^\\circ$ で交わる2本の大半円で囲まれています。その面積を求めてください。`],
+        a: { type: 'num', v: 2 * rad(ang), show: `${frac(4, k)}\\pi` },
+        hint: ['A lune of angle $\\theta$ is the fraction $\\theta/2\\pi$ of the sphere of area $4\\pi$.', '角 $\\theta$ の月形は面積 $4\\pi$ の球面の $\\theta/2\\pi$ です。'],
+        sol: [[`Area $=\\dfrac{\\theta}{2\\pi}\\cdot4\\pi=2\\theta=2\\cdot${n(rad(ang))}=${n(2 * rad(ang))}$.`, `面積 $=\\dfrac{\\theta}{2\\pi}\\cdot4\\pi=2\\theta=2\\cdot${n(rad(ang))}=${n(2 * rad(ang))}$ です。`], ['Check with Gauss–Bonnet: a lune is a geodesic 2-gon with two angles $\\theta$, and its angle sum $2\\theta$ exceeds the flat value $0$ by exactly $\\iint K\\,dA=2\\theta$.', 'ガウス・ボンネで確かめます。月形は2つの角 $\\theta$ をもつ測地2角形で、角の和 $2\\theta$ は平らな場合の値 $0$ をちょうど $\\iint K\\,dA=2\\theta$ だけ超えます。']],
+        set: { R: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 1);
+      if (form === 0) {
+        const g = r.int(0, 4), v = 2 * PI * (2 - 2 * g);
+        return {
+          q: [`A closed surface has ${g === 0 ? 'no holes (it is shaped like a sphere)' : `${g} hole${g > 1 ? 's' : ''}`}. What is its total Gaussian curvature $\\iint K\\,dA$?`, `閉曲面に穴が${g === 0 ? 'ありません（球面の形です）' : ` ${g} 個あります`}。全ガウス曲率 $\\iint K\\,dA$ はいくつですか。`],
+          a: { type: 'num', v, tol: 1e-6, show: v === 0 ? '0' : `${2 - 2 * g === 1 ? '' : 2 * (2 - 2 * g)}\\pi` },
+          hint: ['$\\iint K\\,dA=2\\pi\\chi$ and a surface with $g$ holes has $\\chi=2-2g$.', '$\\iint K\\,dA=2\\pi\\chi$ で、穴が $g$ 個の曲面は $\\chi=2-2g$ です。'],
+          sol: [[`$\\chi=2-2\\cdot${g}=${2 - 2 * g}$.`, `$\\chi=2-2\\cdot${g}=${2 - 2 * g}$ です。`], [`$\\iint K\\,dA=2\\pi\\cdot${2 - 2 * g}=${n(v)}$, whatever the shape: bending moves curvature around but cannot change the total.`, `$\\iint K\\,dA=2\\pi\\cdot${2 - 2 * g}=${n(v)}$ で、形によりません。曲げても曲率は移動するだけで、総和は変わりません。`]],
+        };
+      }
+      const poly = r.pick([[['cube', '立方体'], 8, 12, 6], [['tetrahedron', '正四面体'], 4, 6, 4], [['octahedron', '正八面体'], 6, 12, 8], [['icosahedron', '正二十面体'], 12, 30, 20]]), [nm2, V, E, Fc] = poly;
+      return {
+        q: [`A ${nm2[0]} has $V=${V}$ vertices, $E=${E}$ edges and $F=${Fc}$ faces. Its curvature sits at the vertices as angle defects. What is the sum of the angle defects, in radians?`, `${nm2[1]}は頂点 $V=${V}$、辺 $E=${E}$、面 $F=${Fc}$ をもちます。その曲率は頂点に角の不足として集中しています。角の不足の総和は何ラジアンですか。`],
+        a: { type: 'num', v: 4 * PI, show: '4\\pi' },
+        hint: ["Descartes' theorem is the polyhedral Gauss–Bonnet: total defect $=2\\pi(V-E+F)$.", 'デカルトの定理は多面体版のガウス・ボンネの定理です：不足の総和 $=2\\pi(V-E+F)$。'],
+        sol: [[`$\\chi=V-E+F=${V}-${E}+${Fc}=2$.`, `$\\chi=V-E+F=${V}-${E}+${Fc}=2$ です。`], [`Total defect $=2\\pi\\cdot2=4\\pi\\approx${n(4 * PI)}$, exactly the total curvature of a round sphere: the ${nm2[0]} is a sphere with its curvature concentrated at ${V} points.`, `不足の総和 $=2\\pi\\cdot2=4\\pi\\approx${n(4 * PI)}$ で、丸い球面の全曲率にちょうど等しくなります。${nm2[1]}は曲率が ${V} 個の点に集中した球面です。`]],
+      };
+    },
+  ];
 })();

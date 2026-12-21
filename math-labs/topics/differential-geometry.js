@@ -1,7 +1,9 @@
 'use strict';
 (() => {
   const L = window.Lab, T = L.T, fmt = L.fmt, D = window.LabDefs = window.LabDefs || {};
-  const fig = (host, o) => { const f = L.fig(host, o); f.svg.setAttribute('data-ig-tex', 'off'); return f; };
+  const fig = (host, o) => L.fig(host, o);
+  const tx = String.raw;
+  const nm = (x, d = 3) => fmt(x, d).replace(/−/g, '-');
   const PI = Math.PI, TAU = 2 * PI, rad = (d) => d * PI / 180;
 
   // ---------- 1. curvature of a plane curve ----------
@@ -43,13 +45,13 @@
       }
       f.arrow(p, [p[0] + tg[0] * 0.8, p[1] + tg[1] * 0.8], { c: 'c1', w: 2.4 });
       f.arrow(p, [p[0] + nn[0] * 0.6, p[1] + nn[1] * 0.6], { c: 'c3', w: 2.4 });
-      f.text(p[0] + tg[0] * 1.02, p[1] + tg[1] * 1.02, 'T', { math: true, c: 'c1', anchor: 'middle', dy: 5 });
-      f.text(p[0] + nn[0] * 0.8, p[1] + nn[1] * 0.8, 'N', { math: true, c: 'c3', anchor: 'middle', dy: 5 });
+      f.text(p[0] + tg[0] * 1.02, p[1] + tg[1] * 1.02, tx`\(\mathbf T\)`, { c: 'c1', anchor: 'middle', dy: 5 });
+      f.text(p[0] + nn[0] * 0.8, p[1] + nn[1] * 0.8, tx`\(\mathbf N\)`, { c: 'c3', anchor: 'middle', dy: 5 });
       f.handle(p[0], p[1], { c: 'c2', label: T('Point on the curve', '曲線上の点'), onDrag: (x, y) => { let best = 0, bd = Infinity; P.forEach((q, i) => { const dd = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (dd < bd) { bd = dd; best = i; } }); ctx.set('at', ts[best] >= 1 && closed ? 0 : ts[best]); } });
       // right: kappa against arc length
-      L.h('p', 'lab-cap', c2, T('Signed curvature κ against arc length s. The area under the graph is the total turning of the tangent.', '弧長 s に対する符号付き曲率 κ。グラフの下の面積が接線の総回転角です。'));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Signed curvature \(\kappa\) against arc length \(s\). The area under the graph is the total turning of the tangent.`, tx`弧長 \(s\) に対する符号付き曲率 \(\kappa\)。グラフの下の面積が接線の総回転角です。`));
       const ky = Math.max(0.5, kmax) * 1.15;
-      const g = fig(c2, { x: [0, total], y: [-ky, ky], aspect: 0.8, maxH: 380, xlabel: T('arc length s', '弧長 s'), ylabel: 'κ' });
+      const g = fig(c2, { x: [0, total], y: [-ky, ky], aspect: 0.8, maxH: 380, xlabel: T(tx`arc length \(s\)`, tx`弧長 \(s\)`), ylabel: tx`\(\kappa\)` });
       const KS = K.map((kk, i) => [sArr[i], kk]);
       g.area(KS.map(([s, kk]) => [s, Math.max(0, kk)]), { c: 'pos', fo: 0.25 });
       g.area(KS.map(([s, kk]) => [s, Math.min(0, kk)]), { c: 'neg', fo: 0.25 });
@@ -58,12 +60,12 @@
       let running = 0; for (let i = 1; i <= iAt; i++) running += 0.5 * (K[i] + K[i - 1]) * (sArr[i] - sArr[i - 1]);
       g.vline(si, { c: 'hl', w: 1.2 }); g.dot(si, k, { c: 'hl', r: 6.5 });
       g.hover((x) => { let i = sArr.findIndex((s) => s >= x); if (i < 0) return null; return { x: sArr[i], y: K[i], text: `s = ${fmt(sArr[i], 2)}: κ = ${fmt(K[i], 3)}` }; });
-      L.legend(ctx.host, [{ c: 'c1', label: T('unit tangent T', '単位接ベクトル T') }, { c: 'c3', label: T('unit normal N (T turned 90° anticlockwise)', '単位法線 N（T を反時計回りに90°回転）') }, { c: 'hl', dash: true, label: T('osculating circle, radius 1/|κ|', '接触円（半径 1/|κ|）') }, { kind: 'fill', c: 'pos', label: T('κ > 0: turning left', 'κ > 0：左に曲がる') }, { kind: 'fill', c: 'neg', label: T('κ < 0: turning right', 'κ < 0：右に曲がる') }]);
+      L.legend(ctx.host, [{ c: 'c1', label: T(tx`unit tangent \(\mathbf T\)`, tx`単位接ベクトル \(\mathbf T\)`) }, { c: 'c3', label: T(tx`unit normal \(\mathbf N\) (\(\mathbf T\) turned \(90^\circ\) counterclockwise)`, tx`単位法線 \(\mathbf N\)（\(\mathbf T\) を反時計回りに \(90^\circ\) 回転）`) }, { c: 'hl', dash: true, label: T(tx`osculating circle, radius \(1/|\kappa|\)`, tx`接触円（半径 \(1/|\kappa|\)）`) }, { kind: 'fill', c: 'pos', label: T(tx`\(\kappa>0\): turning left`, tx`\(\kappa>0\)：左に曲がる`) }, { kind: 'fill', c: 'neg', label: T(tx`\(\kappa<0\): turning right`, tx`\(\kappa<0\)：右に曲がる`) }]);
       ctx.readout([
-        { k: 'κ', v: fmt(k, 3), tone: 'key' },
-        { k: T('radius 1/|κ|', '半径 1/|κ|'), v: Math.abs(k) < 1e-3 ? '∞' : fmt(1 / Math.abs(k), 3) },
-        closed ? { k: '∮κ ds', v: `${fmt(turning, 3)} = ${fmt(turning / TAU, 2)} × 2π` } : { k: T('∫₀ˢ κ ds up to the point', '点までの ∫₀ˢ κ ds'), v: `${fmt(running, 3)} rad` },
-      ], closed ? T('For a closed curve the total turning is 2π times the number of times the tangent goes round, however the curve is bent.', '閉曲線では、曲げ方によらず総回転角は接線が回る回数の 2π 倍になります。') : T('Where the curve is straightest the osculating circle grows without bound; at an inflection κ changes sign.', '曲線がまっすぐに近いほど接触円は大きくなり、変曲点で κ の符号が変わります。'));
+        { k: tx`\(\kappa\)`, v: fmt(k, 3), tone: 'key' },
+        { k: T(tx`radius \(1/|\kappa|\)`, tx`半径 \(1/|\kappa|\)`), v: Math.abs(k) < 1e-3 ? tx`\(\infty\)` : fmt(1 / Math.abs(k), 3) },
+        closed ? { k: tx`\(\oint\kappa\,ds\)`, v: tx`\(${nm(turning, 3)}=${nm(turning / TAU, 2)}\times2\pi\)` } : { k: T(tx`\(\int_0^s\kappa\,ds\) up to the point`, tx`点までの \(\int_0^s\kappa\,ds\)`), v: `${fmt(running, 3)} rad` },
+      ], closed ? T(tx`For a closed curve the total turning is \(2\pi\) times the number of times the tangent goes round, however the curve is bent.`, tx`閉曲線では、曲げ方によらず総回転角は接線が回る回数の \(2\pi\) 倍になります。`) : T(tx`Where the curve is straightest the osculating circle grows without bound; at an inflection \(\kappa\) changes sign.`, tx`曲線がまっすぐに近いほど接触円は大きくなり、変曲点で \(\kappa\) の符号が変わります。`));
     },
   };
 
@@ -117,25 +119,25 @@
       f.dot(s0[0], s0[1], { c: 'ink', r: 5.5 });
       }
       // right: the coordinate chart
-      L.h('p', 'lab-cap', c2, T('The same curves in the (u, v) chart. The coordinate line is straight here; the geodesic is not.', '同じ曲線を (u, v) 座標で表示。座標直線はここでは直線ですが、測地線は曲がります。'));
-      const g = fig(c2, { x: [0, TAU], y: [-PI, PI], aspect: 0.8, maxH: 380, xlabel: T('u (around the axis)', 'u（軸のまわり）'), ticksX: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2'], [TAU, '2π']], ticksY: [[-PI, '−π'], [-PI / 2, '−π/2'], [0, '0'], [PI / 2, 'π/2'], [PI, 'π']] });
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The same curves in the \((u,v)\) chart. The coordinate line is straight here; the geodesic is not.`, tx`同じ曲線を \((u,v)\) 座標で表示。座標直線はここでは直線ですが、測地線は曲がります。`));
+      const g = fig(c2, { x: [0, TAU], y: [-PI, PI], aspect: 0.8, maxH: 380, xlabel: T(tx`\(u\) (around the axis)`, tx`\(u\)（軸のまわり）`), ticksX: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2'], [TAU, '2π']], ticksY: [[-PI, '−π'], [-PI / 2, '−π/2'], [0, '0'], [PI / 2, 'π/2'], [PI, 'π']] });
       g.raster((x, y) => Kt(y) / 1.05 * 0.8, { cmap: 'div', res: 4 });
       const chart = (pts, o) => { let seg = [], last = null; pts.forEach(([u, vv]) => { const q = [wrapU(u), wrap(vv)]; if (last && (Math.abs(q[0] - last[0]) > PI || Math.abs(q[1] - last[1]) > PI)) { if (seg.length > 1) g.line(seg, o); seg = []; } seg.push(q); last = q; }); if (seg.length > 1) g.line(seg, o); };
       if (Math.abs(c0) > TR - Tr) { const vb = Math.acos(L.clamp((Math.abs(c0) - TR) / Tr, -1, 1)); [vb, -vb].forEach((y) => g.hline(y, { c: 'ink', w: 1, dash: '3 4', op: 0.6 })); }
       chart(Cl, { c: 'c2', w: 2 });
       chart(C, { c: 'hl', w: 2.6 });
       g.dot(0, v0, { c: 'ink', r: 5.5 });
-      g.text(TAU, PI, T('v (around the tube)', 'v（管のまわり）'), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: 14 });
+      g.text(TAU, PI, T(tx`\(v\) (around the tube)`, tx`\(v\)（管のまわり）`), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: 14 });
       g.text(TAU, 0, T('outer equator', '外側の赤道'), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: -5 });
       g.text(TAU, -PI, T('inner equator', '内側の赤道'), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: -5 });
       const aU = 2 * (-Tr * Math.sin(v0) / rho(v0)) * up0 * vp0, aV = rho(v0) * Math.sin(v0) / Tr * up0 * up0;
       const kg = Math.hypot(rho(v0) * aU, Tr * aV);
-      L.legend(st.leg, [{ c: 'hl', label: T('Geodesic: solves ∇γ̇γ̇ = 0', '測地線：∇γ̇γ̇ = 0 の解') }, { c: 'c2', label: T('Coordinate straight line, same start and direction', '座標直線（同じ出発点と向き）') }, { kind: 'fill', c: 'pos', label: T('K > 0 (outer half)', 'K > 0（外側）') }, { kind: 'fill', c: 'neg', label: T('K < 0 (inner half)', 'K < 0（内側）') }].concat(Math.abs(c0) > TR - Tr ? [{ c: 'ink', dash: true, label: T('Clairaut band: ρ(v) = |c|', 'クレローの帯：ρ(v) = |c|') }] : []));
+      L.legend(st.leg, [{ c: 'hl', label: T(tx`geodesic: solves \(\nabla_{\dot\gamma}\dot\gamma=0\)`, tx`測地線：\(\nabla_{\dot\gamma}\dot\gamma=0\) の解`) }, { c: 'c2', label: T('coordinate straight line, same start and direction', '座標直線（同じ出発点と向き）') }, { kind: 'fill', c: 'pos', label: T(tx`\(K>0\) (outer half)`, tx`\(K>0\)（外側）`) }, { kind: 'fill', c: 'neg', label: T(tx`\(K<0\) (inner half)`, tx`\(K<0\)（内側）`) }].concat(Math.abs(c0) > TR - Tr ? [{ c: 'ink', dash: true, label: T(tx`Clairaut band: \(\rho(v)=|c|\)`, tx`クレローの帯：\(\rho(v)=|c|\)`) }] : []));
       ctx.readout([
-        { k: T('Clairaut c = ρ cos ψ', 'クレロー定数 c = ρ cos ψ'), v: fmt(c0, 4), tone: 'key' },
-        { k: T('drift of c along the geodesic', '測地線に沿った c のずれ'), v: fmt(drift, 2), tone: 'good' },
-        { k: T('|∇γ̇γ̇| of the coordinate line at the start', '出発点での座標直線の |∇γ̇γ̇|'), v: fmt(kg, 3), tone: kg > 1e-3 ? 'warn' : undefined },
-      ], T(`R = ${TR}, r = ${Tr}; the outer equator is v = 0. ρ = R + r cos v is the distance from the axis, and ψ the angle with the parallel.`, `R = ${TR}、r = ${Tr} で、外側の赤道が v = 0 です。ρ = R + r cos v は軸からの距離、ψ は緯線とのなす角です。`) + (Math.abs(c0) > TR - Tr ? T(' Since |c| > R − r, the geodesic cannot reach the inner equator and oscillates between the dashed lines.', ' |c| > R − r なので測地線は内側の赤道に届かず、破線の間を振動します。') : T(' Since |c| < R − r, the geodesic winds through the hole.', ' |c| < R − r なので、測地線は穴をくぐって巻き付きます。')));
+        { k: T(tx`Clairaut \(c=\rho\cos\psi\)`, tx`クレロー定数 \(c=\rho\cos\psi\)`), v: fmt(c0, 4), tone: 'key' },
+        { k: T(tx`drift of \(c\) along the geodesic`, tx`測地線に沿った \(c\) のずれ`), v: fmt(drift, 2), tone: 'good' },
+        { k: T(tx`\(|\nabla_{\dot\gamma}\dot\gamma|\) of the coordinate line at the start`, tx`出発点での座標直線の \(|\nabla_{\dot\gamma}\dot\gamma|\)`), v: fmt(kg, 3), tone: kg > 1e-3 ? 'warn' : undefined },
+      ], T(tx`\(R=${TR}\), \(r=${Tr}\); the outer equator is \(v=0\). \(\rho=R+r\cos v\) is the distance from the axis, and \(\psi\) the angle with the parallel.`, tx`\(R=${TR}\)、\(r=${Tr}\) で、外側の赤道が \(v=0\) です。\(\rho=R+r\cos v\) は軸からの距離、\(\psi\) は緯線とのなす角です。`) + (Math.abs(c0) > TR - Tr ? T(tx` Since \(|c|>R-r\), the geodesic cannot reach the inner equator and oscillates between the dashed lines.`, tx` \(|c|>R-r\) なので測地線は内側の赤道に届かず、破線の間を振動します。`) : T(tx` Since \(|c|<R-r\), the geodesic winds through the hole.`, tx` \(|c|<R-r\) なので、測地線は穴をくぐって巻き付きます。`)));
   }
 
   function geoFrame(ctx) {
@@ -145,7 +147,7 @@
       st.frame = L.h('div', '', ctx.host);
       const row = L.h('div', 'lab-row', st.frame);
       st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-      st.cap1 = L.h('p', 'lab-cap', st.c1, T('The torus in 3D, coloured by Gaussian curvature. Drag to turn it.', '3D のトーラス。ガウス曲率で色分けしています。ドラッグで回転できます。'));
+      st.cap1 = L.h('p', 'lab-cap', st.c1, T('The torus in 3D, colored by Gaussian curvature. Drag to turn it.', '3D のトーラス。ガウス曲率で色分けしています。ドラッグで回転できます。'));
       st.v3 = L.h('div', '', st.c1);
       st.leg = L.h('div', '', st.frame);
     }
@@ -165,8 +167,8 @@
           st.geo = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.045, glow: 0.35 });
           st.coord = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c2', r: 0.03 });
           st.start = S.sphere([0, 0, 0], 0.085, { c: 'ink' });
-          S.label(T('outer equator, K > 0', '外側の赤道、K > 0'), [TR + Tr, 0, 0.1], { small: true, align: 'end' });
-          S.label(T('inner equator, K < 0', '内側の赤道、K < 0'), [-(TR - Tr) + 0.12, 0, 0.12], { small: true });
+          S.label(T(tx`outer equator, \(K>0\)`, tx`外側の赤道、\(K>0\)`), [TR + Tr, 0, 0.1], { small: true, align: 'end' });
+          S.label(T(tx`inner equator, \(K<0\)`, tx`内側の赤道、\(K<0\)`), [-(TR - Tr) + 0.12, 0, 0.12], { small: true });
           st.draw3d = (G, Cl, v0) => {
             st.geo.update(G.map(([u, vv]) => X3(u, vv, 0.035)));
             st.coord.update(Cl.map(([u, vv]) => X3(u, vv, 0.03)));
@@ -226,7 +228,8 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The surface z = ½(x² + b y²) in 3D, coloured by K. Drag the gold point along the surface; drag elsewhere to turn it.', '3D の曲面 z = ½(x² + b y²)。K で色分けしています。金色の点は曲面に沿ってドラッグでき、それ以外の場所をドラッグすると回転します。'));
+        st.cap1 = L.h('p', 'lab-cap', st.c1, '');
+        L.setText(st.cap1, T(tx`The surface \(z=\tfrac12(x^2+by^2)\) in 3D, colored by \(K\). Drag the gold point along the surface; drag elsewhere to turn it.`, tx`3D の曲面 \(z=\tfrac12(x^2+by^2)\)。\(K\) で色分けしています。金色の点は曲面に沿ってドラッグでき、それ以外の場所をドラッグすると回転します。`));
         st.v3 = L.h('div', '', st.c1);
         st.leg = L.h('div', '', st.frame);
       }
@@ -236,11 +239,11 @@
         st.c2.replaceChildren(); st.leg.replaceChildren();
         if (st.flat) {
           st.c1.replaceChildren();
-          L.h('p', 'lab-cap', st.c1, T('The surface z = ½(x² + b y²), shaded by the sign of K. Drag across the picture to turn it.', '曲面 z = ½(x² + b y²)。K の符号で塗り分けています。図をドラッグすると回転します。'));
+          L.setText(L.h('p', 'lab-cap', st.c1), T(tx`The surface \(z=\tfrac12(x^2+by^2)\), shaded by the sign of \(K\). Drag across the picture to turn it.`, tx`曲面 \(z=\tfrac12(x^2+by^2)\)。\(K\) の符号で塗り分けています。図をドラッグすると回転します。`));
           gaussFlat(fig(st.c1, { axes: false, x: [-1.9, 1.9], y: [-1.45, 2.15], equal: true, maxH: 380 }), b, px, py, st.turn ?? 35, ctx);
         }
-        L.h('p', 'lab-cap', st.c2, T('Gaussian curvature K(x, y) from above, with contours of height. Drag the gold point.', '上から見たガウス曲率 K(x, y) と高さの等高線。金色の点をドラッグできます。'));
-        const g = fig(st.c2, { x: [-GR, GR], y: [-GR, GR], equal: true, maxH: 360, xlabel: 'x', ylabel: 'y' });
+        L.setText(L.h('p', 'lab-cap', st.c2), T(tx`Gaussian curvature \(K(x,y)\) from above, with contours of height. Drag the gold point.`, tx`上から見たガウス曲率 \(K(x,y)\) と高さの等高線。金色の点をドラッグできます。`));
+        const g = fig(st.c2, { x: [-GR, GR], y: [-GR, GR], equal: true, maxH: 360, xlabel: tx`\(x\)`, ylabel: tx`\(y\)` });
         g.raster((x, y) => K(x, y) * 0.85, { cmap: 'div', res: 3 });
         for (const c of [-0.6, -0.4, -0.2, 0.2, 0.4, 0.6]) {
           [1, -1].forEach((sg) => { const pts = L.sample(-GR, GR, 120, (y) => { const qq = (2 * c - b * y * y); return qq >= 0 ? [sg * Math.sqrt(qq), y] : [NaN, NaN]; }); g.line(pts, { c: 'ink', w: 0.9, op: 0.45 }); });
@@ -248,14 +251,14 @@
         g.line([[-GR, py], [GR, py]], { c: 'c1', w: 1.6, dash: '5 4' });
         g.line([[px, -GR], [px, GR]], { c: 'c3', w: 1.6, dash: '5 4' });
         g.handle(px, py, { c: 'hl', label: T('Point on the surface', '曲面上の点'), onDrag: (x, y) => { st.p = [x, y]; ctx.redraw(); } });
-        L.legend(st.leg, [{ kind: 'fill', c: 'pos', label: T('K > 0: bowl-like', 'K > 0：鉢型') }, { kind: 'fill', c: 'neg', label: T('K < 0: saddle-like', 'K < 0：鞍型') }, { c: 'c1', label: T('curve y = const through the point', '点を通る y = 一定の曲線') }, { c: 'c3', label: T('curve x = const through the point', '点を通る x = 一定の曲線') }, { c: 'ink', label: T('contours of z', 'z の等高線') }]);
+        L.legend(st.leg, [{ kind: 'fill', c: 'pos', label: T(tx`\(K>0\): bowl-like`, tx`\(K>0\)：鉢型`) }, { kind: 'fill', c: 'neg', label: T(tx`\(K<0\): saddle-like`, tx`\(K<0\)：鞍型`) }, { c: 'c1', label: T(tx`curve \(y=\text{const}\) through the point`, tx`点を通る \(y=\text{一定}\) の曲線`) }, { c: 'c3', label: T(tx`curve \(x=\text{const}\) through the point`, tx`点を通る \(x=\text{一定}\) の曲線`) }, { c: 'ink', label: T(tx`contours of \(z\)`, tx`\(z\) の等高線`) }]);
         ctx.readout([
-          { k: 'E, F, G', v: `${fmt(q.E, 3)}, ${fmt(q.F, 3)}, ${fmt(q.Gg, 3)}` },
-          { k: 'L, M, N', v: `${fmt(q.Lf, 3)}, ${fmt(q.M, 3)}, ${fmt(q.Nf, 3)}` },
-          { k: 'K = (LN − M²)/(EG − F²)', v: fmt(q.Kp, 4), tone: 'key' },
-          { k: 'κ₁, κ₂', v: `${fmt(q.k1, 3)}, ${fmt(q.k2, 3)}` },
-          { k: T('K at the origin = b', '原点での K = b'), v: fmt(b, 3) },
-        ], Math.abs(b) < 1e-9 ? T('With b = 0 the surface is a parabolic cylinder: one principal curvature vanishes, K = 0 everywhere, and the surface can be unrolled onto a plane without stretching.', 'b = 0 では曲面は放物柱面で、主曲率の一方が 0 になり、至るところ K = 0 です。伸縮なしに平面へ展開できます。') : b > 0 ? T('Both principal curvatures have the same sign: the surface bends the same way in every direction.', '2つの主曲率が同符号なので、どの方向にも同じ向きに曲がります。') : T('The principal curvatures have opposite signs: the surface bends up in one direction and down in the other.', '主曲率が異符号なので、一方の方向には上に、他方には下に曲がります。'));
+          { k: tx`\(E,F,G\)`, v: `${fmt(q.E, 3)}, ${fmt(q.F, 3)}, ${fmt(q.Gg, 3)}` },
+          { k: tx`\(L,M,N\)`, v: `${fmt(q.Lf, 3)}, ${fmt(q.M, 3)}, ${fmt(q.Nf, 3)}` },
+          { k: tx`\(K=\frac{LN-M^2}{EG-F^2}\)`, v: fmt(q.Kp, 4), tone: 'key' },
+          { k: tx`\(\kappa_1,\kappa_2\)`, v: `${fmt(q.k1, 3)}, ${fmt(q.k2, 3)}` },
+          { k: T(tx`\(K\) at the origin \(=b\)`, tx`原点での \(K=b\)`), v: fmt(b, 3) },
+        ], Math.abs(b) < 1e-9 ? T(tx`With \(b=0\) the surface is a parabolic cylinder: one principal curvature vanishes, \(K=0\) everywhere, and the surface can be unrolled onto a plane without stretching.`, tx`\(b=0\) では曲面は放物柱面で、主曲率の一方が \(0\) になり、至るところ \(K=0\) です。伸縮なしに平面へ展開できます。`) : b > 0 ? T('Both principal curvatures have the same sign: the surface bends the same way in every direction.', '2つの主曲率が同符号なので、どの方向にも同じ向きに曲がります。') : T('The principal curvatures have opposite signs: the surface bends up in one direction and down in the other.', '主曲率が異符号なので、一方の方向には上に、他方には下に曲がります。'));
         return { z };
       };
       L.view3d(ctx, v, {
@@ -267,7 +270,7 @@
           st.cy = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c3', r: 0.022 });
           st.n = S.arrow([0, 0, 0], [0, 0, 0.5], { c: 'ink', r: 0.014 });
           st.h = S.handle([0, 0, 0], { r: 0.075, plane: [[0, 0, 1], [0, 0, 0]], bounds: [-GR, GR, -GR, GR], onDrag: (q) => { st.p = [q.x, q.y]; ctx.redraw(); return [q.x, q.y, gz(st.b)(q.x, q.y) + 0.02]; } });
-          st.lab = S.label('K', [0, 0, 0], { small: true });
+          st.lab = S.label(tx`\(K\)`, [0, 0, 0], { small: true });
         },
         update(S, vv) {
           const bb = -vv.saddle, z = gz(bb);
@@ -278,12 +281,295 @@
           const fx = px, fy = bb * py, W = Math.hypot(1, fx, fy);
           st.n.set([px, py, z(px, py)], [-fx / W * 0.5, -fy / W * 0.5, 1 / W * 0.5]);
           st.h.at([px, py, z(px, py) + 0.02]);
-          st.lab.set([px, py, z(px, py) + 0.12], 'K = ' + fmt(gaussQuantities(bb, px, py).Kp, 3));
+          st.lab.set([px, py, z(px, py) + 0.12], tx`\(K=${nm(gaussQuantities(bb, px, py).Kp, 3)}\)`);
           draw2d();
         },
         fallback() { st.flat = true; draw2d(); },
       });
       if (!st.__v3 && !st.flat) draw2d();
+    },
+  };
+
+  /* ================= models for experiments 4 to 6 (pure mathematics, no DOM) ================= */
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len3 = (a) => Math.sqrt(dot3(a, a)), unit = (a) => mul(a, 1 / (len3(a) || 1));
+  // 4. space curves r(t) on [t0, t1]
+  const HA = 1, HB = 0.35;
+  const SPACE = [
+    { r: (t) => [HA * Math.cos(t), HA * Math.sin(t), HB * t], t: [-2 * PI, 2 * PI] },
+    { r: (t) => [0.6 * (2 + Math.cos(3 * t)) * Math.cos(2 * t), 0.6 * (2 + Math.cos(3 * t)) * Math.sin(2 * t), 0.6 * Math.sin(3 * t)], t: [0, TAU] },
+    { r: (t) => [0.8 * (1 + Math.cos(t)) - 0.8, 0.8 * Math.sin(t), 1.6 * Math.sin(t / 2)], t: [0, 2 * TAU] },
+  ];
+  // Frenet frame, curvature and torsion from the first three derivatives
+  const frenet = (r, t) => {
+    const h = 2e-3, p = r(t), d1 = mul(sub(r(t + h), r(t - h)), 1 / (2 * h)), d2 = mul(add(sub(r(t + h), mul(p, 2)), r(t - h)), 1 / (h * h));
+    const d3 = mul(add(sub(sub(r(t + 2 * h), mul(r(t + h), 2)), mul(r(t - h), -2)), mul(r(t - 2 * h), -1)), 1 / (2 * h ** 3));
+    const c = cross(d1, d2), sp = len3(d1), kap = len3(c) / sp ** 3, tau = dot3(c, d3) / dot3(c, c);
+    const T3 = unit(d1), B3 = unit(c), N3 = cross(B3, T3);
+    return { p, T: T3, N: N3, B: B3, kap, tau, speed: sp };
+  };
+  // 5. surfaces x(u, v): ellipsoid, torus, hyperboloid of one sheet; fundamental forms by central differences
+  const SURF = [
+    { x: (u, v) => [1.6 * Math.cos(v) * Math.cos(u), 1.1 * Math.cos(v) * Math.sin(u), 0.8 * Math.sin(v)], v: (s) => s * 1.35 },
+    { x: (u, v) => [(1.5 + 0.6 * Math.cos(v)) * Math.cos(u), (1.5 + 0.6 * Math.cos(v)) * Math.sin(u), 0.6 * Math.sin(v)], v: (s) => s * PI },
+    { x: (u, v) => [0.8 * Math.cosh(v) * Math.cos(u), 0.8 * Math.cosh(v) * Math.sin(u), 0.8 * Math.sinh(v)], v: (s) => s * 1.2 },
+  ];
+  const forms = (X, u, v) => {
+    const h = 1e-3, p = X(u, v);
+    const xu = mul(sub(X(u + h, v), X(u - h, v)), 1 / (2 * h)), xv = mul(sub(X(u, v + h), X(u, v - h)), 1 / (2 * h));
+    const xuu = mul(add(sub(X(u + h, v), mul(p, 2)), X(u - h, v)), 1 / (h * h)), xvv = mul(add(sub(X(u, v + h), mul(p, 2)), X(u, v - h)), 1 / (h * h));
+    const xuv = mul(add(sub(X(u + h, v + h), X(u + h, v - h)), sub(X(u - h, v - h), X(u - h, v + h))), 1 / (4 * h * h));
+    const n = unit(cross(xu, xv)), E = dot3(xu, xu), F = dot3(xu, xv), G = dot3(xv, xv), Lf = dot3(xuu, n), M = dot3(xuv, n), N = dot3(xvv, n);
+    const det = E * G - F * F, K = (Lf * N - M * M) / det, H = (E * N - 2 * F * M + G * Lf) / (2 * det), disc = Math.sqrt(Math.max(0, H * H - K)), k1 = H + disc, k2 = H - disc;
+    // principal directions: kernel of II - k I in (u, v) coordinates, mapped to 3D
+    const dirOf = (k) => { const a = Lf - k * E, b = M - k * F, c = N - k * G; let du, dv; if (Math.abs(a) + Math.abs(b) > Math.abs(b) + Math.abs(c)) { du = -b; dv = a; } else { du = -c; dv = b; } if (Math.abs(du) + Math.abs(dv) < 1e-12) { du = 1; dv = 0; } return unit(add(mul(xu, du), mul(xv, dv))); };
+    let e1 = dirOf(k1), e2 = cross(n, e1);
+    if (disc < 1e-6) { e1 = unit(xu); e2 = cross(n, e1); }
+    return { p, n, xu, xv, E, F, G, L: Lf, M, N, K, H, k1, k2, e1, e2 };
+  };
+  const euler = (k1, k2, th) => k1 * Math.cos(th) ** 2 + k2 * Math.sin(th) ** 2;
+  // 6. geodesic triangles on a sphere of radius R: angles from tangent vectors, area from the excess and from Van Oosterom and Strackee
+  const triAngles = (A, B, C) => { const ang = (P, Q, Rr) => { const t1 = unit(sub(Q, mul(P, dot3(P, Q)))), t2 = unit(sub(Rr, mul(P, dot3(P, Rr)))); return Math.acos(Math.max(-1, Math.min(1, dot3(t1, t2)))); }; return [ang(A, B, C), ang(B, C, A), ang(C, A, B)]; };
+  const triExcess = (A, B, C) => 2 * Math.atan2(Math.abs(dot3(A, cross(B, C))), 1 + dot3(A, B) + dot3(B, C) + dot3(C, A));
+  const slerp = (P, Q, s) => { const w = Math.acos(Math.max(-1, Math.min(1, dot3(P, Q)))); if (w < 1e-9) return P; return add(mul(P, Math.sin((1 - s) * w) / Math.sin(w)), mul(Q, Math.sin(s * w) / Math.sin(w))); };
+
+  window.LabModels = window.LabModels || {};
+  window.LabModels['differential-geometry'] = { geodesic, rho, Kt, TR, Tr, gaussQuantities, SPACE, HA, HB, frenet, SURF, forms, euler, triAngles, triExcess, slerp, dot3, cross, unit };
+
+  /* ---------- 4. the Frenet-Serret frame of a space curve (3D) ---------- */
+  const CNAME = [['helix', 'らせん'], ['trefoil knot', '三葉結び目'], ["Viviani's curve", 'ヴィヴィアーニの曲線']];
+  function curveSamples(ci) {
+    const C = SPACE[ci], n = 600, ts = L.seq(n + 1, (i) => C.t[0] + (C.t[1] - C.t[0]) * i / n), P = ts.map(C.r), s = [0];
+    for (let i = 1; i <= n; i++) s.push(s[i - 1] + len3(sub(P[i], P[i - 1])));
+    const F = ts.map((t) => frenet(C.r, t));
+    return { ts, P, s, F };
+  }
+  D['dg-frenet'] = {
+    three: true,
+    render(ctx, v) {
+      ctx.state.anim?.stop();
+      const st = ctx.state, ci = Math.round(v.curve), at = v.at;
+      if (st.ci !== ci) { st.ci = ci; st.cs = curveSamples(ci); }
+      const CS = st.cs, C = SPACE[ci], t = C.t[0] + (C.t[1] - C.t[0]) * at, Fr = frenet(C.r, t), i0 = Math.round(at * 600);
+      if (!st.frame || !st.frame.isConnected) {
+        ctx.host.replaceChildren();
+        st.frame = L.h('div', '', ctx.host);
+        const row = L.h('div', 'lab-row is-wide', st.frame);
+        st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
+        st.cap1 = L.h('p', 'lab-cap', st.c1, '');
+        st.v3 = L.h('div', '', st.c1);
+        st.cap2 = L.h('p', 'lab-cap', st.c2, '');
+        st.g2 = L.h('div', '', st.c2);
+        st.animHost = L.h('div', '', st.frame);
+        st.leg = L.h('div', '', st.frame);
+      }
+      L.setText(st.cap1, T(tx`The ${CNAME[ci][0]} with its moving frame \(\mathbf T,\mathbf N,\mathbf B\), the osculating plane and the osculating circle. Drag the gold point along the curve.`, tx`${CNAME[ci][1]}と動標構 \(\mathbf T,\mathbf N,\mathbf B\)、接触平面、接触円。金色の点を曲線に沿ってドラッグしてください。`));
+      L.setText(st.cap2, T(tx`Curvature \(\kappa\) and torsion \(\tau\) against arc length \(s\)`, tx`弧長 \(s\) に対する曲率 \(\kappa\) と捩率 \(\tau\)`));
+      const side = (k) => {
+        st.g2.replaceChildren();
+        const K = CS.F.map((q) => q.kap), Tq = CS.F.map((q) => q.tau), top = Math.max(...K, ...Tq.map(Math.abs)) * 1.15, bot = Math.min(0, ...Tq) * 1.15;
+        const g = L.fig(st.g2, { x: [0, CS.s[600]], y: [bot - 0.05, top], aspect: 0.78, maxH: 360, xlabel: tx`\(s\)` });
+        g.hline(0, { c: 'ink', w: 1, op: 0.5, layer: 'under' });
+        g.line(CS.s.map((s, i) => [s, K[i]]), { c: 'c4', w: 2.4 });
+        g.line(CS.s.map((s, i) => [s, Tq[i]]), { c: 'c2', w: 2.4, dash: '6 4' });
+        g.vline(CS.s[k], { c: 'hl', w: 1.4 });
+        g.dot(CS.s[k], K[k], { c: 'hl', r: 5.5 }); g.dot(CS.s[k], Tq[k], { c: 'hl', r: 5.5 });
+      };
+      side(i0);
+      st.leg.replaceChildren();
+      L.legend(st.leg, [{ c: 'c1', label: T(tx`tangent \(\mathbf T\)`, tx`接ベクトル \(\mathbf T\)`) }, { c: 'c3', label: T(tx`normal \(\mathbf N\)`, tx`主法線 \(\mathbf N\)`) }, { c: 'c2', label: T(tx`binormal \(\mathbf B\); torsion \(\tau\) (dashed, right)`, tx`従法線 \(\mathbf B\)、捩率 \(\tau\)（右の破線）`) }, { c: 'c4', label: T(tx`curvature \(\kappa\) (right)`, tx`曲率 \(\kappa\)（右）`) }, { c: 'hl', label: T('osculating circle', '接触円') }]);
+      ctx.readout([
+        { k: tx`\(\kappa\)`, v: fmt(Fr.kap, 4), tone: 'key' },
+        { k: tx`\(\tau\)`, v: fmt(Fr.tau, 4), tone: 'key' },
+        { k: T(tx`radius of curvature \(1/\kappa\)`, tx`曲率半径 \(1/\kappa\)`), v: Fr.kap > 1e-6 ? fmt(1 / Fr.kap, 3) : tx`\(\infty\)` },
+        { k: T(tx`arc length \(s\)`, tx`弧長 \(s\)`), v: fmt(CS.s[i0], 3) },
+      ].concat(ci === 0 ? [{ k: T(tx`helix: \(\frac{a}{a^2+b^2}\), \(\frac{b}{a^2+b^2}\)`, tx`らせん：\(\frac{a}{a^2+b^2}\)、\(\frac{b}{a^2+b^2}\)`), v: `${fmt(HA / (HA * HA + HB * HB), 4)}, ${fmt(HB / (HA * HA + HB * HB), 4)}` }] : []),
+      ci === 0 ? T('A helix is the only curve with constant nonzero curvature and torsion: the frame turns at a steady rate everywhere.', 'らせんは曲率と捩率がどちらも一定で0でない唯一の曲線で、標構はどこでも一定の速さで回ります。')
+        : ci === 1 ? T(tx`The torsion changes sign where the knot passes from rising to falling: \(\tau\) measures how fast the osculating plane twists.`, tx`結び目が上りから下りに変わる所で捩率の符号が変わります。\(\tau\) は接触平面のねじれの速さを測ります。`)
+          : T(tx`Viviani's curve lies on a sphere of radius \(1.6\) and on a cylinder; the frame shows how it leaves every plane.`, tx`ヴィヴィアーニの曲線は半径 \(1.6\) の球面と円柱面の上にあります。標構はこの曲線がどの平面からも離れていく様子を示します。`));
+      const place = (k, S) => {
+        const q = CS.F[k], p = q.p, sc = 0.85;
+        st.aT.set(p, mul(q.T, sc)); st.aN.set(p, mul(q.N, sc)); st.aB.set(p, mul(q.B, sc));
+        const R = 1 / Math.max(q.kap, 1e-6), ctr = add(p, mul(q.N, R));
+        st.circ.update(q.kap > 0.05 ? L.seq(97, (j) => { const a = j / 96 * TAU; return add(ctr, add(mul(q.N, -R * Math.cos(a)), mul(q.T, R * Math.sin(a)))); }) : [p, add(p, mul(q.T, 0.01))]);
+        st.plane.position.set(...p); st.plane.lookAt(...add(p, q.B));
+        st.h.at(p);
+        S.invalidate();
+      };
+      L.view3d(ctx, v, {
+        host: st.v3, aspect: 0.8, maxH: 480, camera: [3.4, -4.4, 3], target: [0, 0, 0], fov: 38,
+        init(S) {
+          st.flat = false; st.S = S; st.cid = -1;
+          st.curve = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'ink', r: 0.03 });
+          st.aT = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.022 }); st.aN = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.022 }); st.aB = S.arrow([0, 0, 0], [0, 0, 1], { c: 'c2', r: 0.022 });
+          st.circ = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.012, opacity: 0.85 });
+          st.plane = S.disc([0, 0, 0], [0, 0, 1], 0.75, { c: 'c3', opacity: 0.16 });
+          st.h = S.handle([0, 0, 0], { c: 'hl', r: 0.07, facing: true, onDrag: (q) => { let best = 0, bd = Infinity; st.cs.P.forEach((P, i) => { const d = (P[0] - q.x) ** 2 + (P[1] - q.y) ** 2 + (P[2] - q.z) ** 2; if (d < bd) { bd = d; best = i; } }); ctx.set('at', best / 600); return st.cs.P[best]; } });
+        },
+        update(S) {
+          if (st.cid !== ci) { st.cid = ci; st.curve.update(CS.P); S.look(ci === 0 ? [4.2, -5.2, 3.2] : [3.4, -4.4, 3], [0, 0, ci === 2 ? 0.2 : 0], true); }
+          place(i0, S);
+        },
+        fallback() {
+          st.flat = true; st.v3.replaceChildren();
+          const f = L.fig(st.v3, { x: [-2.6, 2.6], y: [-2.6, 2.6], equal: true, maxH: 400, axes: false });
+          const pr = (p) => [p[0] * 0.94 - p[1] * 0.34, p[2] * 0.94 + (p[0] * 0.34 + p[1] * 0.94) * 0.3];
+          f.line(CS.P.map(pr), { c: 'ink', w: 2.2 });
+          const q = CS.F[i0], p0 = pr(q.p);
+          [[q.T, 'c1'], [q.N, 'c3'], [q.B, 'c2']].forEach(([w, c]) => f.arrow(p0, pr(add(q.p, mul(w, 0.7))), { c, w: 2.4 }));
+          f.dot(p0[0], p0[1], { c: 'hl', r: 6 });
+        },
+      });
+      st.animHost.replaceChildren();
+      st.anim = L.animator(st.animHost, (dt, tt) => {
+        if (!st.S || st.flat || !st.aT) return false;
+        const k = Math.min(600, Math.round(tt * 60)); place(k, st.S); side(k);
+        if (k >= 600) { place(i0, st.S); side(i0); return false; }
+        return true;
+      }, { autoplay: false, once: true, initialT: 1e6, playLabel: T('Run the frame along the curve', '標構を曲線に沿って動かす') });
+    },
+  };
+
+  /* ---------- 5. principal curvatures and Euler's formula on a surface (3D) ---------- */
+  const SNAME = [['ellipsoid', '楕円面'], ['torus', 'トーラス'], ['hyperboloid of one sheet', '一葉双曲面']];
+  D['dg-principal'] = {
+    three: true,
+    render(ctx, v) {
+      const st = ctx.state, si = Math.round(v.surface), Sf = SURF[si], u = rad(v.u), vv = Sf.v(v.lat), th = rad(v.dir);
+      const Q = forms(Sf.x, u, vv), w = add(mul(Q.e1, Math.cos(th)), mul(Q.e2, Math.sin(th))), kn = euler(Q.k1, Q.k2, th);
+      if (!st.frame || !st.frame.isConnected) {
+        ctx.host.replaceChildren();
+        st.frame = L.h('div', '', ctx.host);
+        const row = L.h('div', 'lab-row is-wide', st.frame);
+        st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
+        st.cap1 = L.h('p', 'lab-cap', st.c1, '');
+        st.v3 = L.h('div', '', st.c1);
+        st.cap2 = L.h('p', 'lab-cap', st.c2, '');
+        st.g2 = L.h('div', '', st.c2);
+        st.leg = L.h('div', '', st.frame);
+      }
+      L.setText(st.cap1, T(tx`The ${SNAME[si][0]}, colored by Gaussian curvature, with the normal \(\mathbf n\), the principal directions \(\mathbf e_1,\mathbf e_2\) and a direction at angle \(\theta\) from \(\mathbf e_1\). The gold circle is the circle of curvature of the normal section in that direction.`, tx`${SNAME[si][1]}（ガウス曲率で色分け）と法線 \(\mathbf n\)、主方向 \(\mathbf e_1,\mathbf e_2\)、\(\mathbf e_1\) から角 \(\theta\) の方向。金色の円は、その方向の法断面の曲率円です。`));
+      L.setText(st.cap2, T(tx`Euler's formula: the normal curvature \(\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta\) lies between the principal curvatures`, tx`オイラーの公式：法曲率 \(\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta\) は2つの主曲率の間にあります`));
+      st.g2.replaceChildren();
+      const lo = Math.min(0, Q.k2) - 0.15, hi = Math.max(0, Q.k1) + 0.15;
+      const g = L.fig(st.g2, { x: [0, 180], y: [lo, hi], aspect: 0.78, maxH: 360, xlabel: T(tx`direction \(\theta\) (degrees)`, tx`方向 \(\theta\)（度）`), ylabel: tx`\(\kappa_n\)`, ticksX: [[0, '0'], [45, '45'], [90, '90'], [135, '135'], [180, '180']] });
+      g.hline(0, { c: 'ink', w: 1, op: 0.5, layer: 'under' });
+      g.hline(Q.k1, { c: 'c1', w: 1.4, dash: '5 4' }); g.hline(Q.k2, { c: 'c3', w: 1.4, dash: '5 4' });
+      g.line(L.sample(0, 180, 181, (d) => euler(Q.k1, Q.k2, rad(d))), { c: 'hl', w: 2.6 });
+      g.dot(v.dir, kn, { c: 'hl', r: 6 });
+      g.text(178, Q.k1, tx`\(\kappa_1\)`, { anchor: 'end', dy: -6, small: true, c: 'c1', layer: 'main' });
+      g.text(92, Q.k2, tx`\(\kappa_2\)`, { anchor: 'start', dy: Q.k2 < lo + 0.2 ? -6 : 14, small: true, c: 'c3', layer: 'main' });
+      g.handle(v.dir, kn, { c: 'hl', axis: 'x', bounds: [0, 180, lo, hi], label: T('Direction', '方向'), onDrag: (x) => ctx.set('dir', x) });
+      st.leg.replaceChildren();
+      L.legend(st.leg, [{ c: 'ink', label: T(tx`unit normal \(\mathbf n\)`, tx`単位法線 \(\mathbf n\)`) }, { c: 'c1', label: T(tx`principal direction \(\mathbf e_1\), curvature \(\kappa_1\)`, tx`主方向 \(\mathbf e_1\)、曲率 \(\kappa_1\)`) }, { c: 'c3', label: T(tx`principal direction \(\mathbf e_2\), curvature \(\kappa_2\)`, tx`主方向 \(\mathbf e_2\)、曲率 \(\kappa_2\)`) }, { c: 'hl', label: T(tx`direction \(\theta\) and its normal curvature`, tx`方向 \(\theta\) とその法曲率`) }, { kind: 'fill', c: 'pos', label: tx`\(K>0\)` }, { kind: 'fill', c: 'neg', label: tx`\(K<0\)` }]);
+      ctx.readout([
+        { k: tx`\(E,F,G\)`, v: `${fmt(Q.E, 3)}, ${fmt(Q.F, 3)}, ${fmt(Q.G, 3)}` },
+        { k: tx`\(L,M,N\)`, v: `${fmt(Q.L, 3)}, ${fmt(Q.M, 3)}, ${fmt(Q.N, 3)}` },
+        { k: tx`\(\kappa_1,\kappa_2\)`, v: `${fmt(Q.k1, 3)}, ${fmt(Q.k2, 3)}`, tone: 'key' },
+        { k: tx`\(K=\kappa_1\kappa_2\), \(H=\tfrac12(\kappa_1+\kappa_2)\)`, v: `${fmt(Q.K, 3)}, ${fmt(Q.H, 3)}` },
+        { k: tx`\(\kappa_n(\theta)\)`, v: fmt(kn, 3) },
+      ], Q.K > 1e-6 ? T('Elliptic point: every normal section bends the same way, toward or away from the normal.', '楕円点です。どの法断面も法線に対して同じ側に曲がります。') : Q.K < -1e-6 ? T(tx`Hyperbolic point: \(\kappa_n\) changes sign, and vanishes in the two asymptotic directions \(\tan^2\theta=-\kappa_1/\kappa_2\).`, tx`双曲点です。\(\kappa_n\) は符号を変え、2つの漸近方向 \(\tan^2\theta=-\kappa_1/\kappa_2\) で \(0\) になります。`) : T('Parabolic point: one principal curvature is zero.', '放物点です。主曲率の一方が0です。'));
+      const draw = (S) => {
+        const s = 0.6;
+        st.an.set(Q.p, mul(Q.n, s)); st.a1.set(Q.p, mul(Q.e1, s)); st.a2.set(Q.p, mul(Q.e2, s)); st.aw.set(Q.p, mul(w, s * 1.15));
+        const R = Math.abs(kn) > 0.02 ? 1 / kn : 0;
+        if (R) { const ctr = add(Q.p, mul(Q.n, R)); st.oc.update(L.seq(97, (j) => { const a = j / 96 * TAU; return add(ctr, add(mul(Q.n, -R * Math.cos(a)), mul(w, Math.abs(R) * Math.sin(a)))); })); }
+        else st.oc.update([add(Q.p, mul(w, -1.2)), add(Q.p, mul(w, 1.2))]);
+        st.pt.at(Q.p); S.invalidate();
+      };
+      L.view3d(ctx, v, {
+        host: st.v3, aspect: 0.8, maxH: 480, camera: [3.6, -4.2, 2.9], target: [0, 0, 0], fov: 38,
+        init(S) {
+          st.flat = false; st.sid = -1;
+          st.surf = S.surface((a, b) => [0, 0, 0], { u: [0, TAU], v: [-1, 1], nu: 96, nv: 60, colour: () => S.colour('muted'), rough: 0.5, coat: 0.3, opacity: 0.92 });
+          st.an = S.arrow([0, 0, 0], [0, 0, 1], { c: 'ink', r: 0.018 }); st.a1 = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.02 }); st.a2 = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.02 }); st.aw = S.arrow([0, 0, 0], [1, 0, 0], { c: 'hl', r: 0.016 });
+          st.oc = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.012 });
+          st.pt = S.sphere([0, 0, 0], 0.05, { c: 'hl' });
+        },
+        update(S) {
+          if (st.sid !== si) {
+            st.sid = si; const ks = [];
+            for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) ks.push(Math.abs(forms(Sf.x, TAU * i / 12, Sf.v(-1 + 2 * j / 12)).K));
+            const km = Math.max(...ks) || 1;
+            st.surf.update((a, b) => Sf.x(a, Sf.v(b)), (a, b) => { const k = forms(Sf.x, a, Sf.v(b)).K / km; return S.cmap.div(0.95 * Math.sign(k) * Math.pow(Math.abs(k), 0.45)); });
+          }
+          draw(S);
+        },
+        fallback() {
+          st.flat = true; st.v3.replaceChildren();
+          const f = L.fig(st.v3, { x: [0, 360], y: [-1, 1], aspect: 0.6, maxH: 360, xlabel: tx`\(u\) (degrees)`, ylabel: T('latitude', '緯度') });
+          f.raster((a, b) => { const K = forms(Sf.x, rad(a), Sf.v(b)).K; return Math.max(-1, Math.min(1, K)); }, { cmap: 'div', res: 6 });
+          f.dot(v.u, v.lat, { c: 'hl', r: 6 });
+        },
+      });
+    },
+  };
+
+  /* ---------- 6. Gauss-Bonnet: a geodesic triangle on a sphere (3D) ---------- */
+  D['dg-gauss-bonnet'] = {
+    three: true,
+    render(ctx, v) {
+      const st = ctx.state, R = v.R;
+      st.V ||= [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(unit);
+      const [A, B, C] = st.V, ang = triAngles(A, B, C), sum = ang[0] + ang[1] + ang[2], ex = triExcess(A, B, C), area = R * R * ex;
+      if (!st.frame || !st.frame.isConnected) {
+        ctx.host.replaceChildren();
+        st.frame = L.h('div', '', ctx.host);
+        const row = L.h('div', 'lab-row is-wide', st.frame);
+        st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
+        st.cap1 = L.h('p', 'lab-cap', st.c1, '');
+        st.v3 = L.h('div', '', st.c1);
+        st.cap2 = L.h('p', 'lab-cap', st.c2, '');
+        st.g2 = L.h('div', '', st.c2);
+        st.leg = L.h('div', '', st.frame);
+      }
+      L.setText(st.cap1, T(tx`A triangle of great-circle arcs on a sphere of radius \(R=${nm(R, 1)}\), where \(K=1/R^2\). Drag the three gold corners.`, tx`半径 \(R=${nm(R, 1)}\) の球面上の大円の弧でできた三角形。ここで \(K=1/R^2\) です。金色の3つの頂点をドラッグしてください。`));
+      L.setText(st.cap2, T(tx`Angle excess \(\alpha+\beta+\gamma-\pi\) against \(\iint K\,dA=\text{area}/R^2\): every geodesic triangle lies on the diagonal`, tx`角の超過 \(\alpha+\beta+\gamma-\pi\) と \(\iint K\,dA=\text{面積}/R^2\)：どの測地三角形も対角線上にあります`));
+      st.g2.replaceChildren();
+      const g = L.fig(st.g2, { x: [0, TAU], y: [0, TAU], equal: true, maxH: 340, xlabel: tx`\(\iint K\,dA\)`, ylabel: tx`\(\alpha+\beta+\gamma-\pi\)`, ticksX: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2'], [TAU, '2π']], ticksY: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2'], [TAU, '2π']] });
+      g.line([[0, 0], [TAU, TAU]], { c: 'muted', w: 1.6, dash: '6 4' });
+      g.dot(area / (R * R), sum - PI, { c: 'hl', r: 7 });
+      g.text(TAU, TAU, T('Gauss–Bonnet', 'ガウス・ボンネ'), { anchor: 'end', dx: -10, dy: 16, small: true, c: 'muted', layer: 'main' });
+      st.leg.replaceChildren();
+      L.legend(st.leg, [{ c: 'hl', label: T('geodesic triangle and its corners', '測地三角形とその頂点') }, { kind: 'fill', c: 'c1', label: T('the enclosed region', '囲まれた領域') }, { c: 'muted', dash: true, label: T(tx`\(\alpha+\beta+\gamma-\pi=\iint K\,dA\)`, tx`\(\alpha+\beta+\gamma-\pi=\iint K\,dA\)`) }]);
+      const deg = (x) => fmt(x * 180 / PI, 4);
+      ctx.readout([
+        { k: tx`\(\alpha,\beta,\gamma\)`, v: `${deg(ang[0])}°, ${deg(ang[1])}°, ${deg(ang[2])}°` },
+        { k: tx`\(\alpha+\beta+\gamma\)`, v: `${deg(sum)}°`, tone: 'key' },
+        { k: T('area', '面積'), v: fmt(area, 4) },
+        { k: tx`\(\iint K\,dA=\text{area}/R^2\)`, v: fmt(ex, 4), tone: 'good' },
+        { k: tx`\(\iint_{S^2}K\,dA=4\pi=2\pi\chi\)`, v: fmt(4 * PI, 4) },
+      ], T(tx`The excess does not depend on \(R\): shrinking the sphere shrinks the area by \(R^2\) and raises \(K\) by the same factor. On a plane, \(K=0\) and the angles add to exactly \(\pi\).`, tx`超過は \(R\) によりません。球を縮めると面積は \(R^2\) 倍に減り、\(K\) は同じ倍率で増えるからです。平面では \(K=0\) で、角の和はちょうど \(\pi\) です。`));
+      const arc = (P, Q2) => L.seq(41, (j) => mul(slerp(P, Q2, j / 40), R * 1.005));
+      L.view3d(ctx, v, {
+        host: st.v3, aspect: 0.86, maxH: 460, camera: [3.2, 2.2, 2.4], target: [0, 0, 0], fov: 36,
+        init(S) {
+          st.flat = false; st.R = null;
+          st.sph = S.sphere([0, 0, 0], 1, { c: 'c3', rough: 0.45, coat: 0.3 });
+          st.sides = [0, 1, 2].map(() => S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.02 }));
+          st.fill = S.surface((a, b) => [0, 0, 0], { u: [0, 1], v: [0, 1], nu: 30, nv: 30, c: 'c1', opacity: 0.55 });
+          st.hs = [0, 1, 2].map((i) => S.handle(mul(st.V[i], R), { c: 'hl', r: 0.07, label: tx`\(${'ABC'[i]}\)`, sphere: [[0, 0, 0], R], onDrag: (q) => { const p = unit([q.x, q.y, q.z]); st.V[i] = p; ctx.redraw(); return mul(p, R * 1.01); } }));
+          st.labs = [0, 1, 2].map(() => S.label('', [0, 0, 0], { small: true }));
+        },
+        update(S) {
+          if (st.R !== R) { st.R = R; st.sph.scale.setScalar(R); st.hs.forEach((h) => { h.userData.handle.sphere = [[0, 0, 0], R]; }); }
+          const V = st.V;
+          [[0, 1], [1, 2], [2, 0]].forEach(([i, j], k) => st.sides[k].update(arc(V[i], V[j])));
+          // fill: map the unit triangle (a, b) onto the spherical triangle and push it to the sphere
+          st.fill.update((a, b) => { const p = add(add(mul(V[0], 1 - a), mul(V[1], a * (1 - b))), mul(V[2], a * b)); return mul(unit(p), R * 1.002); });
+          V.forEach((p, i) => { st.hs[i].at(mul(p, R * 1.01)); st.labs[i].set(mul(p, R * 1.3), tx`\(${['\\alpha', '\\beta', '\\gamma'][i]}=${nm(ang[i] * 180 / PI, 1)}^\circ\)`); });
+          S.invalidate();
+        },
+        fallback() {
+          st.flat = true; st.v3.replaceChildren();
+          const f = L.fig(st.v3, { x: [-1.2, 1.2], y: [-1.2, 1.2], equal: true, maxH: 380, axes: false });
+          f.circle(0, 0, 1, { c: 'ink', w: 1.5 });
+          const pr = (p) => [p[0] * 0.8 - p[1] * 0.6, p[2] * 0.9 + (p[0] * 0.6 + p[1] * 0.8) * 0.3];
+          [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => f.line(L.seq(41, (k) => pr(slerp(st.V[i], st.V[j], k / 40))), { c: 'hl', w: 2.4 }));
+          st.V.forEach((p) => { const q = pr(p); f.dot(q[0], q[1], { c: 'hl', r: 6 }); });
+        },
+      });
     },
   };
 })();
