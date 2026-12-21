@@ -7,7 +7,7 @@
   const r2 = (x) => Math.round(x * 100) / 100;
 
   /* ---------------- 1. the linear spiral  x' = ax - y, y' = x + ay ---------------- */
-  const TYPES = [['stable spiral', '安定渦状点'], ['unstable spiral', '不安定渦状点'], ['centre', '中心'], ['saddle', '鞍点'], ['stable node', '安定結節点'], ['unstable node', '不安定結節点']];
+  const TYPES = [['stable spiral', '安定渦状点'], ['unstable spiral', '不安定渦状点'], ['center', '中心'], ['saddle', '鞍点'], ['stable node', '安定結節点'], ['unstable node', '不安定結節点']];
   function classify(tr, det) {
     if (det < 0) return 3;
     const disc = tr * tr - 4 * det;
@@ -61,7 +61,7 @@
           q: [`Classify the origin for $\\dot{\\mathbf x} = ${mat([[A[0], A[1]], [A[2], A[3]]])}\\mathbf x$.`, `$\\dot{\\mathbf x} = ${mat([[A[0], A[1]], [A[2], A[3]]])}\\mathbf x$ の原点を分類してください。`],
           a: { type: 'choice', v: k, opts },
           hint: ['Use the trace $\\tau$, the determinant $\\Delta$ and the discriminant $\\tau^2 - 4\\Delta$.', '跡 $\\tau$、行列式 $\\Delta$、判別式 $\\tau^2 - 4\\Delta$ を使ってください。'],
-          sol: [[`$\\tau = ${tr}$, $\\Delta = ${det}$, $\\tau^2 - 4\\Delta = ${disc}$.`, `$\\tau = ${tr}$、$\\Delta = ${det}$、$\\tau^2 - 4\\Delta = ${disc}$ です。`], [det < 0 ? 'A negative determinant means real eigenvalues of opposite signs: a saddle.' : disc < 0 ? `Complex eigenvalues $${n(tr / 2)} \\pm ${n(Math.sqrt(-disc) / 2, 4)}i$; ${tr === 0 ? 'zero real part gives a centre.' : tr < 0 ? 'negative real part gives a stable spiral.' : 'positive real part gives an unstable spiral.'}` : `Real eigenvalues of the same sign as $\\tau$: a${tr < 0 ? ' stable' : 'n unstable'} node.`, det < 0 ? '行列式が負なので、固有値は異符号の実数で、鞍点です。' : disc < 0 ? `固有値は複素数 $${n(tr / 2)} \\pm ${n(Math.sqrt(-disc) / 2, 4)}i$ で、${tr === 0 ? '実部が 0 なので中心です。' : tr < 0 ? '実部が負なので安定渦状点です。' : '実部が正なので不安定渦状点です。'}` : `固有値は $\\tau$ と同符号の実数なので、${tr < 0 ? '安定' : '不安定'}結節点です。`]],
+          sol: [[`$\\tau = ${tr}$, $\\Delta = ${det}$, $\\tau^2 - 4\\Delta = ${disc}$.`, `$\\tau = ${tr}$、$\\Delta = ${det}$、$\\tau^2 - 4\\Delta = ${disc}$ です。`], [det < 0 ? 'A negative determinant means real eigenvalues of opposite signs: a saddle.' : disc < 0 ? `Complex eigenvalues $${n(tr / 2)} \\pm ${n(Math.sqrt(-disc) / 2, 4)}i$; ${tr === 0 ? 'zero real part gives a center.' : tr < 0 ? 'negative real part gives a stable spiral.' : 'positive real part gives an unstable spiral.'}` : `Real eigenvalues of the same sign as $\\tau$: a${tr < 0 ? ' stable' : 'n unstable'} node.`, det < 0 ? '行列式が負なので、固有値は異符号の実数で、鞍点です。' : disc < 0 ? `固有値は複素数 $${n(tr / 2)} \\pm ${n(Math.sqrt(-disc) / 2, 4)}i$ で、${tr === 0 ? '実部が 0 なので中心です。' : tr < 0 ? '実部が負なので安定渦状点です。' : '実部が正なので不安定渦状点です。'}` : `固有値は $\\tau$ と同符号の実数なので、${tr < 0 ? '安定' : '不安定'}結節点です。`]],
         };
       }
       if (form === 1) {
@@ -81,7 +81,7 @@
         q: [`Find the eigenvalues $\\lambda = \\alpha \\pm i\\beta$ ($\\beta > 0$) of $${mat([[A[0], A[1]], [A[2], A[3]]])}$.`, `$${mat([[A[0], A[1]], [A[2], A[3]]])}$ の固有値 $\\lambda = \\alpha \\pm i\\beta$（$\\beta > 0$）を求めてください。`],
         a: { type: 'tuple', v: [re, im], labels: ['$\\alpha$', '$\\beta$'], tol: 2e-3 },
         hint: ['$\\lambda^2 - \\tau\\lambda + \\Delta = 0$ with $\\tau$ the trace and $\\Delta$ the determinant.', '$\\tau$ を跡、$\\Delta$ を行列式として $\\lambda^2 - \\tau\\lambda + \\Delta = 0$ です。'],
-        sol: [[`$\\tau = ${tr}$, $\\Delta = ${det}$, so $\\lambda = \\tfrac12\\left(${tr} \\pm \\sqrt{${disc}}\\right)$.`, `$\\tau = ${tr}$、$\\Delta = ${det}$ なので $\\lambda = \\tfrac12\\left(${tr} \\pm \\sqrt{${disc}}\\right)$ です。`], [`$\\alpha = ${n(re)}$, $\\beta = \\sqrt{${-disc}}/2 = ${n(im, 4)}$: trajectories turn with angular speed $${n(im, 4)}$ and their size changes like $e^{${n(re)}t}$, ${re < 0 ? 'a stable' : re > 0 ? 'an unstable' : 'a neutral'} spiral${re === 0 ? ' (a centre)' : ''}.`, `$\\alpha = ${n(re)}$、$\\beta = \\sqrt{${-disc}}/2 = ${n(im, 4)}$ です。軌道は角速度 $${n(im, 4)}$ で回り、大きさは $e^{${n(re)}t}$ のように変わります。${re < 0 ? '安定渦状点' : re > 0 ? '不安定渦状点' : '中心'}です。`]],
+        sol: [[`$\\tau = ${tr}$, $\\Delta = ${det}$, so $\\lambda = \\tfrac12\\left(${tr} \\pm \\sqrt{${disc}}\\right)$.`, `$\\tau = ${tr}$、$\\Delta = ${det}$ なので $\\lambda = \\tfrac12\\left(${tr} \\pm \\sqrt{${disc}}\\right)$ です。`], [`$\\alpha = ${n(re)}$, $\\beta = \\sqrt{${-disc}}/2 = ${n(im, 4)}$: trajectories turn with angular speed $${n(im, 4)}$ and their size changes like $e^{${n(re)}t}$, ${re < 0 ? 'a stable' : re > 0 ? 'an unstable' : 'a neutral'} spiral${re === 0 ? ' (a center)' : ''}.`, `$\\alpha = ${n(re)}$、$\\beta = \\sqrt{${-disc}}/2 = ${n(im, 4)}$ です。軌道は角速度 $${n(im, 4)}$ で回り、大きさは $e^{${n(re)}t}$ のように変わります。${re < 0 ? '安定渦状点' : re > 0 ? '不安定渦状点' : '中心'}です。`]],
       };
     },
     (r) => {
@@ -118,7 +118,7 @@
         q: [`The damped pendulum $\\dot\\theta = \\omega$, $\\dot\\omega = -${w * w}\\sin\\theta - ${n(c)}\\omega$ has equilibria at $(0, 0)$ and $(\\pi, 0)$. Classify ${at ? '$(\\pi, 0)$, the inverted position' : '$(0, 0)$, the hanging position'} by linearising.`.replace('- 0\\omega', ''), `減衰振り子 $\\dot\\theta = \\omega$、$\\dot\\omega = -${w * w}\\sin\\theta - ${n(c)}\\omega$ は $(0, 0)$ と $(\\pi, 0)$ に平衡点をもちます。線形化して${at ? '倒立した位置 $(\\pi, 0)$' : '吊り下がった位置 $(0, 0)$'}を分類してください。`.replace('- 0\\omega', '')],
         a: { type: 'choice', v: { 0: 0, 2: 1, 3: 2, 4: 3 }[k], opts: [TYPES[0], TYPES[2], TYPES[3], TYPES[4], TYPES[1]] },
         hint: ['The Jacobian is $\\begin{pmatrix} 0 & 1 \\\\ -' + (w * w) + '\\cos\\theta & -' + n(c) + ' \\end{pmatrix}$; $\\cos\\pi = -1$ flips the sign of the determinant.', 'ヤコビ行列は $\\begin{pmatrix} 0 & 1 \\\\ -' + (w * w) + '\\cos\\theta & -' + n(c) + ' \\end{pmatrix}$ です。$\\cos\\pi = -1$ で行列式の符号が反転します。'],
-        sol: [[`At ${at ? '$(\\pi, 0)$' : '$(0, 0)$'}: $\\tau = ${n(-c)}$, $\\Delta = ${at ? -w * w : w * w}$.`, `${at ? '$(\\pi, 0)$' : '$(0, 0)$'} では $\\tau = ${n(-c)}$、$\\Delta = ${at ? -w * w : w * w}$ です。`], [at ? 'A negative determinant: real eigenvalues of opposite signs, a saddle. The inverted pendulum falls away along the unstable direction, whatever the damping.' : c === 0 ? 'Zero trace and positive determinant: a centre, undamped oscillation. (For the nonlinear pendulum this survives because energy is conserved.)' : disc < 0 ? `$\\tau^2 - 4\\Delta = ${n(disc)} < 0$: decaying oscillation, a stable spiral.` : `$\\tau^2 - 4\\Delta = ${n(disc)} \\ge 0$: overdamped, a stable node, with no oscillation.`, at ? '行列式が負なので、固有値は異符号の実数で、鞍点です。減衰の大きさによらず、倒立振り子は不安定な方向に沿って倒れます。' : c === 0 ? '跡が 0 で行列式が正なので中心で、減衰しない振動です（非線形の振り子でもエネルギー保存によりこれが保たれます）。' : disc < 0 ? `$\\tau^2 - 4\\Delta = ${n(disc)} < 0$ なので、減衰振動する安定渦状点です。` : `$\\tau^2 - 4\\Delta = ${n(disc)} \\ge 0$ なので過減衰で、振動しない安定結節点です。`]],
+        sol: [[`At ${at ? '$(\\pi, 0)$' : '$(0, 0)$'}: $\\tau = ${n(-c)}$, $\\Delta = ${at ? -w * w : w * w}$.`, `${at ? '$(\\pi, 0)$' : '$(0, 0)$'} では $\\tau = ${n(-c)}$、$\\Delta = ${at ? -w * w : w * w}$ です。`], [at ? 'A negative determinant: real eigenvalues of opposite signs, a saddle. The inverted pendulum falls away along the unstable direction, whatever the damping.' : c === 0 ? 'Zero trace and positive determinant: a center, undamped oscillation. (For the nonlinear pendulum this survives because energy is conserved.)' : disc < 0 ? `$\\tau^2 - 4\\Delta = ${n(disc)} < 0$: decaying oscillation, a stable spiral.` : `$\\tau^2 - 4\\Delta = ${n(disc)} \\ge 0$: overdamped, a stable node, with no oscillation.`, at ? '行列式が負なので、固有値は異符号の実数で、鞍点です。減衰の大きさによらず、倒立振り子は不安定な方向に沿って倒れます。' : c === 0 ? '跡が 0 で行列式が正なので中心で、減衰しない振動です（非線形の振り子でもエネルギー保存によりこれが保たれます）。' : disc < 0 ? `$\\tau^2 - 4\\Delta = ${n(disc)} < 0$ なので、減衰振動する安定渦状点です。` : `$\\tau^2 - 4\\Delta = ${n(disc)} \\ge 0$ なので過減衰で、振動しない安定結節点です。`]],
       };
     },
   ];
@@ -343,6 +343,326 @@
         hint: ['$4\\sin^2\\theta(1 - \\sin^2\\theta) = (2\\sin\\theta\\cos\\theta)^2 = \\sin^2 2\\theta$.', '$4\\sin^2\\theta(1 - \\sin^2\\theta) = (2\\sin\\theta\\cos\\theta)^2 = \\sin^2 2\\theta$ です。'],
         sol: [[`Each step doubles the angle, so $x_${k} = \\sin^2(${2 ** k}\\pi/${m})$.`, `各ステップで角度が2倍になるので $x_${k} = \\sin^2(${2 ** k}\\pi/${m})$ です。`], [`$x_${k} = ${n(xk, 6)}$.`, `$x_${k} = ${n(xk, 6)}$ です。`], [`Doubling an angle doubles any error in it, so $\\lambda = \\ln 2$ at $r = 4$. Because $2^j\\pi/${m}$ eventually repeats modulo $\\pi$, this particular orbit is periodic, but an error of $10^{-6}$ in $x_0$ would destroy it within about $20$ steps.`, `角度を2倍にすると誤差も2倍になるので、$r = 4$ では $\\lambda = \\ln 2$ です。$2^j\\pi/${m}$ は $\\pi$ を法としていずれ繰り返すので、この軌道は周期的ですが、$x_0$ に $10^{-6}$ の誤差があれば約 $20$ ステップで崩れます。`]],
         set: { r: 4, x: Math.min(0.9, Math.max(0.05, Math.round(x0 * 100) / 100)) },
+      };
+    },
+  ];
+
+  /* ---------------- 4. linearization and the trace-determinant plane ---------------- */
+  const tx = String.raw;
+  const KINDS = [['saddle', '鞍点'], ['stable node', '安定結節点'], ['unstable node', '不安定結節点'], ['stable spiral', '安定渦状点'], ['unstable spiral', '不安定渦状点'], ['center', '中心']];
+  const kindOf = (tau, det) => (det < 0 ? 0 : Math.abs(tau) < 1e-12 ? 5 : tau * tau - 4 * det < 0 ? (tau < 0 ? 3 : 4) : (tau < 0 ? 1 : 2));
+  const t10 = (x) => Math.round(x * 10) / 10;
+  Q['ds-linearize'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        let tau, det;
+        do { tau = t10(r.step(-3, 3, 0.1)); det = t10(r.step(-2, 3, 0.1)); } while (Math.abs(det) < 0.15 || Math.abs(tau * tau - 4 * det) < 0.05);
+        if (r.chance(0.15)) { tau = 0; det = t10(r.step(0.5, 3, 0.1)); }
+        const k = kindOf(tau, det), disc = tau * tau - 4 * det;
+        return {
+          q: [tx`The Jacobian at an equilibrium has trace $\tau=${n(tau)}$ and determinant $\Delta=${n(det)}$. What type is the equilibrium of the linearized system?`, tx`ある平衡点でのヤコビ行列の跡は $\tau=${n(tau)}$、行列式は $\Delta=${n(det)}$ です。線形化した系の平衡点の型は何ですか。`],
+          a: { type: 'choice', v: k, opts: KINDS },
+          hint: [tx`Look at the sign of $\Delta$ first, then the sign of $\tau^2-4\Delta$, then the sign of $\tau$.`, tx`まず $\Delta$ の符号、次に $\tau^2-4\Delta$ の符号、最後に $\tau$ の符号を見ます。`],
+          sol: [[tx`$\Delta=${n(det)}$ ${det < 0 ? 'is negative, so the eigenvalues are real with opposite signs.' : 'is positive, so the eigenvalues have the same sign of real part, the sign of $\\tau$.'}`, tx`$\Delta=${n(det)}$ は${det < 0 ? '負なので、固有値は符号の異なる実数です。' : '正なので、固有値の実部はどちらも $\\tau$ と同じ符号です。'}`],
+            [tx`$\tau^2-4\Delta=${n(disc, 3)}$${det < 0 ? '' : disc < 0 ? ', negative: complex eigenvalues, so the orbits turn.' : ', positive: real eigenvalues, so the orbits do not turn.'}`, tx`$\tau^2-4\Delta=${n(disc, 3)}$ ${det < 0 ? 'です。' : disc < 0 ? 'は負なので固有値は複素数で、軌道は回ります。' : 'は正なので固有値は実数で、軌道は回りません。'}`],
+            [`It is a ${KINDS[k][0]}: the gold point in the left panel lies in that region.`, `${KINDS[k][1]}です。左の図の金色の点はその領域にあります。`]],
+          set: { tau, det, eps: 0 },
+        };
+      }
+      if (form === 1) {
+        const a = r.nz(-4, 4), b = r.nz(-4, 4), c = r.int(-4, 4), d = r.int(-4, 4);
+        return {
+          q: [tx`Find the trace $\tau$ and the determinant $\Delta$ of the Jacobian $A=${mat([[a, b], [c, d]], 'bmatrix')}$.`, tx`ヤコビ行列 $A=${mat([[a, b], [c, d]], 'bmatrix')}$ の跡 $\tau$ と行列式 $\Delta$ を求めてください。`],
+          a: { type: 'tuple', v: [a + d, a * d - b * c], labels: [tx`$\tau$`, tx`$\Delta$`] },
+          hint: ['The trace is the sum of the diagonal entries; the determinant is $ad-bc$.', '跡は対角成分の和、行列式は $ad-bc$ です。'],
+          sol: [[tx`$\tau=${a}+${d < 0 ? `(${d})` : d}=${a + d}$.`, tx`$\tau=${a}+${d < 0 ? `(${d})` : d}=${a + d}$ です。`], [tx`$\Delta=${a}\cdot${d < 0 ? `(${d})` : d}-${b < 0 ? `(${b})` : b}\cdot${c < 0 ? `(${c})` : c}=${a * d - b * c}$. These two numbers place the equilibrium in the trace-determinant plane.`, tx`$\Delta=${a}\cdot${d < 0 ? `(${d})` : d}-${b < 0 ? `(${b})` : b}\cdot${c < 0 ? `(${c})` : c}=${a * d - b * c}$ です。この2つの数で平衡点が跡・行列式平面のどこにあるかが決まります。`]],
+          ...(Math.abs(a + d) <= 3 && a * d - b * c >= -2 && a * d - b * c <= 3 ? { set: { tau: a + d, det: a * d - b * c, eps: 0 } } : {}),
+        };
+      }
+      const re = r.pick([-0.5, -0.3, 0, 0, 0.2, 0.4]), hyp = Math.abs(re) > 0;
+      const im = r.pick([1, 1.5, 2]), dd = re * re + im * im, grid = Math.abs(t10(dd) - dd) < 1e-9 && dd <= 3;
+      return {
+        q: [tx`The linearization at an equilibrium has eigenvalues $${n(re)}\pm${n(im)}i$. Is the equilibrium hyperbolic, so that Hartman–Grobman applies?`, tx`ある平衡点での線形化の固有値は $${n(re)}\pm${n(im)}i$ です。平衡点は双曲型で、ハートマン・グロブマンの定理が使えますか。`],
+        a: { type: 'choice', v: hyp ? 0 : 1, fixed: true, opts: [['Yes', 'はい'], ['No', 'いいえ']] },
+        hint: ['Hyperbolic means no eigenvalue has zero real part.', '双曲型とは、実部が $0$ の固有値がないことです。'],
+        sol: [[tx`The real part is $${n(re)}$.`, tx`実部は $${n(re)}$ です。`], [hyp ? `It is not zero, so the equilibrium is hyperbolic and the nonlinear flow near it looks like a ${re < 0 ? 'stable' : 'unstable'} spiral.` : 'It is zero: the linearization is a center, and the nonlinear terms decide whether orbits spiral in or out.', hyp ? `$0$ ではないので平衡点は双曲型で、その近くの非線形の流れは${re < 0 ? '安定' : '不安定'}渦状点のように見えます。` : '$0$ なので線形化は中心であり、軌道が内に巻くか外に巻くかは非線形項が決めます。']],
+        ...(grid ? { set: { tau: t10(2 * re), det: t10(dd), eps: 0 } } : {}),
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        let l1, l2; do { l1 = r.int(-3, 3); l2 = r.int(-3, 3); } while (l1 === l2 || l1 * l2 === 0 || Math.abs(l1 + l2) > 3 || l1 * l2 > 3 || l1 * l2 < -2);
+        const tau = l1 + l2, det = l1 * l2, hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+        return {
+          q: [tx`An equilibrium has Jacobian with $\tau=${tau}$ and $\Delta=${det}$. Find its eigenvalues, larger first.`, tx`ある平衡点のヤコビ行列は $\tau=${tau}$、$\Delta=${det}$ です。固有値を大きい順に求めてください。`],
+          a: { type: 'tuple', v: [hi, lo], labels: [tx`$\lambda_1$`, tx`$\lambda_2$`] },
+          hint: [tx`The eigenvalues solve $\lambda^2-\tau\lambda+\Delta=0$.`, tx`固有値は $\lambda^2-\tau\lambda+\Delta=0$ の解です。`],
+          sol: [[tx`$\lambda=\tfrac\tau2\pm\sqrt{\tfrac{\tau^2}4-\Delta}=${n(tau / 2)}\pm\sqrt{${n(tau * tau / 4 - det)}}=${n(tau / 2)}\pm${n((hi - lo) / 2)}$.`, tx`$\lambda=\tfrac\tau2\pm\sqrt{\tfrac{\tau^2}4-\Delta}=${n(tau / 2)}\pm\sqrt{${n(tau * tau / 4 - det)}}=${n(tau / 2)}\pm${n((hi - lo) / 2)}$ です。`], [`So $\\lambda_1=${hi}$, $\\lambda_2=${lo}$: ${det < 0 ? 'opposite signs, a saddle.' : hi < 0 ? 'both negative, a stable node.' : 'both positive, an unstable node.'}`, `$\\lambda_1=${hi}$、$\\lambda_2=${lo}$ で、${det < 0 ? '符号が異なるので鞍点です。' : hi < 0 ? 'どちらも負なので安定結節点です。' : 'どちらも正なので不安定結節点です。'}`]],
+          set: { tau, det, eps: 0 },
+        };
+      }
+      if (form === 1) {
+        const c = r.pick([0.2, 0.5, 0.8, 1, 1.5, 1.9, 2.5, 3]), top = r.chance(0.3);
+        const tau = -c, det = top ? -1 : 1, k = kindOf(tau, det);
+        return {
+          q: [tx`The damped pendulum $\ddot\theta+${n(c)}\dot\theta+\sin\theta=0$, written as $\dot\theta=\omega,\ \dot\omega=-\sin\theta-${n(c)}\omega$, has an equilibrium at ${top ? '$(\\pi,0)$' : '$(0,0)$'}. Classify it.`, tx`減衰のある振り子 $\ddot\theta+${n(c)}\dot\theta+\sin\theta=0$ を $\dot\theta=\omega,\ \dot\omega=-\sin\theta-${n(c)}\omega$ と書くと、${top ? '$(\\pi,0)$' : '$(0,0)$'} に平衡点があります。分類してください。`],
+          a: { type: 'choice', v: k, opts: KINDS },
+          hint: [tx`The Jacobian is $\begin{bmatrix}0&1\\-\cos\theta&-c\end{bmatrix}$.`, tx`ヤコビ行列は $\begin{bmatrix}0&1\\-\cos\theta&-c\end{bmatrix}$ です。`],
+          sol: [[tx`At ${top ? '$\\theta=\\pi$, $-\\cos\\theta=1$' : '$\\theta=0$, $-\\cos\\theta=-1$'}, so $\tau=${n(tau)}$ and $\Delta=${det}$.`, tx`${top ? '$\\theta=\\pi$ では $-\\cos\\theta=1$' : '$\\theta=0$ では $-\\cos\\theta=-1$'} なので、$\tau=${n(tau)}$、$\Delta=${det}$ です。`],
+            [top ? 'A negative determinant means a saddle, whatever the damping: the inverted pendulum is unstable.' : tx`$\tau^2-4\Delta=${n(c * c - 4, 3)}$, so it is a ${KINDS[k][0]}: ${c < 2 ? 'underdamped, it swings while it settles' : 'overdamped, it creeps back without swinging'}.`,
+              top ? '行列式が負なので、減衰によらず鞍点です。倒立した振り子は不安定です。' : tx`$\tau^2-4\Delta=${n(c * c - 4, 3)}$ なので${KINDS[k][1]}です。${c < 2 ? '減衰が弱く、振れながら落ち着きます' : '減衰が強く、振れずにゆっくり戻ります'}。`]],
+          set: { tau: t10(tau), det, eps: 0 },
+        };
+      }
+      const tau = t10(r.pick([-1.2, -0.8, -0.6, -0.4, 0.4, 0.6])), det = t10(r.pick([1.5, 2, 2.5, 3]));
+      const om = Math.sqrt(det - tau * tau / 4), fac = Math.exp(tau / 2 * 2 * Math.PI / om);
+      return {
+        q: [tx`For $\tau=${n(tau)}$ and $\Delta=${n(det)}$ the equilibrium is a spiral. By what factor does the distance from the equilibrium change during one turn?`, tx`$\tau=${n(tau)}$、$\Delta=${n(det)}$ のとき平衡点は渦状点です。1周する間に平衡点からの距離は何倍になりますか。`],
+        a: { type: 'num', v: fac, rel: 0.01 },
+        hint: [tx`With $\lambda=\alpha\pm i\omega$ the radius changes like $e^{\alpha t}$ and one turn takes $2\pi/\omega$.`, tx`$\lambda=\alpha\pm i\omega$ なら半径は $e^{\alpha t}$ のように変わり、1周には $2\pi/\omega$ かかります。`],
+        sol: [[tx`$\alpha=\tau/2=${n(tau / 2)}$ and $\omega=\sqrt{\Delta-\tau^2/4}=${n(om, 4)}$.`, tx`$\alpha=\tau/2=${n(tau / 2)}$、$\omega=\sqrt{\Delta-\tau^2/4}=${n(om, 4)}$ です。`], [tx`Factor $=e^{2\pi\alpha/\omega}=${n(fac, 4)}$: the spiral ${tau < 0 ? 'tightens' : 'widens'} by this much each turn.`, tx`倍率 $=e^{2\pi\alpha/\omega}=${n(fac, 4)}$ で、らせんは1周ごとにこれだけ${tau < 0 ? '締まり' : '広がり'}ます。`]],
+        set: { tau, det, eps: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        return {
+          q: [tx`For $\ddot x+c\dot x+kx=0$ with $k>0$, the origin is a spiral for small $c>0$ and a node for large $c$. Find the critical damping $c$ as a function of $k$.`, tx`$k>0$ の $\ddot x+c\dot x+kx=0$ では、原点は小さい $c>0$ で渦状点、大きい $c$ で結節点です。臨界減衰 $c$ を $k$ の関数として求めてください。`],
+          a: { type: 'expr', v: '2*sqrt(k)', vars: ['k'], dom: { k: [0.3, 4] }, lhs: ['$c =$', '$c =$'] },
+          hint: [tx`Here $\tau=-c$ and $\Delta=k$; the boundary is the parabola $\tau^2=4\Delta$.`, tx`ここでは $\tau=-c$、$\Delta=k$ で、境界は放物線 $\tau^2=4\Delta$ です。`],
+          sol: [[tx`The Jacobian $\begin{bmatrix}0&1\\-k&-c\end{bmatrix}$ has $\tau=-c$, $\Delta=k$.`, tx`ヤコビ行列 $\begin{bmatrix}0&1\\-k&-c\end{bmatrix}$ は $\tau=-c$、$\Delta=k$ です。`], [tx`Spirals need $\tau^2<4\Delta$, that is $c^2<4k$, so the switch is at $c=2\sqrt k$: critical damping, the fastest return without overshoot.`, tx`渦状点には $\tau^2<4\Delta$、つまり $c^2<4k$ が必要なので、切り替わりは $c=2\sqrt k$ です。これが臨界減衰で、行き過ぎずに最も速く戻ります。`]],
+        };
+      }
+      if (form === 1) {
+        const det = t10(r.pick([0.5, 1, 1.5, 2, 2.5])), eps = r.pick([-0.5, -0.3, 0.3, 0.5, 1]);
+        return {
+          q: [tx`Consider $\dot{\mathbf x}=A\mathbf x-${eps < 0 ? `(${n(eps)})` : n(eps)}|\mathbf x|^2\mathbf x$ with $A=\begin{bmatrix}0&1\\-${n(det)}&0\end{bmatrix}$. Using $V=${n(det)}x^2+y^2$, what does the origin do?`, tx`$A=\begin{bmatrix}0&1\\-${n(det)}&0\end{bmatrix}$ として $\dot{\mathbf x}=A\mathbf x-${eps < 0 ? `(${n(eps)})` : n(eps)}|\mathbf x|^2\mathbf x$ を考えます。$V=${n(det)}x^2+y^2$ を使うと、原点はどう振る舞いますか。`],
+          a: { type: 'choice', v: eps > 0 ? 0 : 1, opts: [['It attracts: orbits spiral slowly inward', '吸引します。軌道はゆっくり内側へらせんを描きます'], ['It repels: orbits spiral slowly outward', '反発します。軌道はゆっくり外側へらせんを描きます'], ['It stays a center: orbits are closed', '中心のままで、軌道は閉じています'], ['It is a saddle', '鞍点です']] },
+          hint: [tx`Compute $\dot V=2\cdot${n(det)}x\dot x+2y\dot y$; the linear part cancels.`, tx`$\dot V=2\cdot${n(det)}x\dot x+2y\dot y$ を計算します。線形の部分は打ち消し合います。`],
+          sol: [[tx`The linear part gives $2\cdot${n(det)}xy-2\cdot${n(det)}xy=0$: the linearization is a center and cannot decide.`, tx`線形の部分は $2\cdot${n(det)}xy-2\cdot${n(det)}xy=0$ を与えます。線形化は中心で、決めることができません。`], [tx`The cubic part gives $\dot V=-2(${n(eps)})|\mathbf x|^2V$, which is ${eps > 0 ? 'negative' : 'positive'} away from the origin.`, tx`3次の部分から $\dot V=-2(${n(eps)})|\mathbf x|^2V$ となり、原点以外では${eps > 0 ? '負' : '正'}です。`], [eps > 0 ? 'So $V$ is a strict Lyapunov function and the origin is asymptotically stable, though only polynomially fast.' : 'So $V$ grows along every orbit and the origin is unstable.', eps > 0 ? 'したがって $V$ は狭義のリャプノフ関数で、原点は漸近安定です。ただし近づく速さは多項式的です。' : 'したがって $V$ はすべての軌道に沿って増え、原点は不安定です。']],
+          set: { tau: 0, det, eps },
+        };
+      }
+      const c = r.pick([0.5, 1, 2, 3, 4]), at = r.int(0, 1), k = at ? (c * c < 8 ? 3 : 1) : 0;
+      return {
+        q: [tx`The double-well oscillator $\dot x=y,\ \dot y=x-x^3-${n(c)}y$ has equilibria at $(0,0)$ and $(\pm1,0)$. Classify the equilibrium at ${at ? '$(1,0)$' : '$(0,0)$'}.`, tx`二重井戸の振動子 $\dot x=y,\ \dot y=x-x^3-${n(c)}y$ は $(0,0)$ と $(\pm1,0)$ に平衡点をもちます。${at ? '$(1,0)$' : '$(0,0)$'} の平衡点を分類してください。`],
+        a: { type: 'choice', v: k, opts: KINDS },
+        hint: [tx`The Jacobian is $\begin{bmatrix}0&1\\1-3x^2&-c\end{bmatrix}$.`, tx`ヤコビ行列は $\begin{bmatrix}0&1\\1-3x^2&-c\end{bmatrix}$ です。`],
+        sol: [[tx`At ${at ? '$x=1$: $1-3x^2=-2$, so $\\tau=' + n(-c) + '$, $\\Delta=2$' : '$x=0$: $1-3x^2=1$, so $\\Delta=-1$'}.`, tx`${at ? '$x=1$ では $1-3x^2=-2$ なので $\\tau=' + n(-c) + '$、$\\Delta=2$' : '$x=0$ では $1-3x^2=1$ なので $\\Delta=-1$'} です。`],
+          [at ? tx`$\tau^2-4\Delta=${n(c * c - 8)}$, so it is a ${KINDS[k][0]}; it is hyperbolic, so the nonlinear well really ${c * c < 8 ? 'spirals' : 'settles without turning'} to its bottom.` : 'A negative determinant makes it a saddle: the hump between the two wells.',
+            at ? tx`$\tau^2-4\Delta=${n(c * c - 8)}$ なので${KINDS[k][1]}です。双曲型なので、非線形の井戸でも本当に底へ${c * c < 8 ? 'らせんを描いて' : '回らずに'}落ち着きます。` : '行列式が負なので鞍点で、2つの井戸の間の山にあたります。']],
+        ...(at && c <= 3 ? { set: { tau: -c, det: 2, eps: 0 } } : {}),
+      };
+    },
+  ];
+
+  /* ---------------- 5. van der Pol: Lyapunov functions and the limit cycle ---------------- */
+  const VK = [['stable spiral', '安定渦状点'], ['unstable spiral', '不安定渦状点'], ['stable node', '安定結節点'], ['unstable node', '不安定結節点'], ['center', '中心']];
+  const vdpKind = (mu) => (Math.abs(mu) < 1e-12 ? 4 : mu * mu < 4 ? (mu < 0 ? 0 : 1) : (mu < 0 ? 2 : 3));
+  Q['ds-vdp'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const mu = r.pick([-1, -0.5, 0.5, 1, 1.5, 2]), x = r.pick([-2, -1.5, -0.5, 0.5, 1.5, 2]), y = r.pick([-2, -1, 1, 2, 2.5]);
+        const vd = mu * (1 - x * x) * y * y;
+        return {
+          q: [tx`For $\ddot x-\mu(1-x^2)\dot x+x=0$ with $\mu=${n(mu)}$ and $V=\tfrac12(x^2+\dot x^2)$, find $\dot V$ at the state $x=${n(x)}$, $\dot x=${n(y)}$.`, tx`$\mu=${n(mu)}$ の $\ddot x-\mu(1-x^2)\dot x+x=0$ と $V=\tfrac12(x^2+\dot x^2)$ について、状態 $x=${n(x)}$、$\dot x=${n(y)}$ での $\dot V$ を求めてください。`],
+          a: { type: 'num', v: vd, tol: 1e-6 + Math.abs(vd) * 0.002 },
+          hint: [tx`$\dot V=x\dot x+\dot x\ddot x$, and $\ddot x=\mu(1-x^2)\dot x-x$.`, tx`$\dot V=x\dot x+\dot x\ddot x$ で、$\ddot x=\mu(1-x^2)\dot x-x$ です。`],
+          sol: [[tx`The $x\dot x$ terms cancel, leaving $\dot V=\mu(1-x^2)\dot x^2$.`, tx`$x\dot x$ の項が打ち消し合い、$\dot V=\mu(1-x^2)\dot x^2$ が残ります。`], [tx`$\dot V=${n(mu)}\cdot(1-${n(x * x)})\cdot${n(y * y)}=${n(vd, 4)}$: energy is ${vd > 0 ? 'being pumped in' : vd < 0 ? 'being drained' : 'momentarily constant'} at this state.`, tx`$\dot V=${n(mu)}\cdot(1-${n(x * x)})\cdot${n(y * y)}=${n(vd, 4)}$ で、この状態ではエネルギーが${vd > 0 ? '注ぎ込まれて' : vd < 0 ? '吸い取られて' : '一瞬だけ一定になって'}います。`]],
+          set: { mu, x, y },
+        };
+      }
+      if (form === 1) {
+        const mu = r.pick([-2.5, -1, -0.4, 0, 0.6, 1.5, 2.5, 3, 4.5]), k = vdpKind(mu);
+        return {
+          q: [tx`Linearize the van der Pol equation with $\mu=${n(mu)}$ at the origin. What type of equilibrium is it?`, tx`$\mu=${n(mu)}$ のファン・デル・ポール方程式を原点で線形化します。平衡点の型は何ですか。`],
+          a: { type: 'choice', v: k, opts: VK },
+          hint: [tx`Near the origin $x^2$ is negligible, so $\ddot x-\mu\dot x+x\approx0$: $\tau=\mu$, $\Delta=1$.`, tx`原点の近くでは $x^2$ は無視できるので $\ddot x-\mu\dot x+x\approx0$、つまり $\tau=\mu$、$\Delta=1$ です。`],
+          sol: [[tx`$\lambda=\tfrac\mu2\pm\sqrt{\tfrac{\mu^2}4-1}$, and $\tfrac{\mu^2}4-1=${n(mu * mu / 4 - 1, 4)}$.`, tx`$\lambda=\tfrac\mu2\pm\sqrt{\tfrac{\mu^2}4-1}$ で、$\tfrac{\mu^2}4-1=${n(mu * mu / 4 - 1, 4)}$ です。`], [`So the origin is a ${VK[k][0]}.${mu > 0 ? ' Trajectories leave it, and they end on the limit cycle.' : ''}`, `したがって原点は${VK[k][1]}です。${mu > 0 ? '軌道はそこから離れ、リミットサイクルに行き着きます。' : ''}`]],
+          ...(mu >= -1 ? { set: { mu } } : {}),
+        };
+      }
+      const ask = r.int(0, 1), mu = r.pick([0.1, 0.2, 0.3]);
+      return ask ? {
+        q: [tx`For small $\mu>0$, the van der Pol limit cycle is close to a circle. What is its radius, to leading order?`, tx`$\mu>0$ が小さいとき、ファン・デル・ポールのリミットサイクルは円に近くなります。最低次の近似で、その半径はいくつですか。`],
+        a: { type: 'num', v: 2 },
+        hint: [tx`Average $\dot V=\mu(1-x^2)\dot x^2$ over a circle $x=a\cos t$, $\dot x=-a\sin t$ and ask when it vanishes.`, tx`円 $x=a\cos t$、$\dot x=-a\sin t$ の上で $\dot V=\mu(1-x^2)\dot x^2$ を平均し、それが \(0\) になる条件を考えます。`.replace('\\(0\\)', '$0$')],
+        sol: [[tx`Over one turn the average of $\sin^2t$ is $\tfrac12$ and of $\cos^2t\sin^2t$ is $\tfrac18$, so $\langle\dot V\rangle=\mu a^2(\tfrac12-\tfrac{a^2}8)$.`, tx`1周での $\sin^2t$ の平均は $\tfrac12$、$\cos^2t\sin^2t$ の平均は $\tfrac18$ なので、$\langle\dot V\rangle=\mu a^2(\tfrac12-\tfrac{a^2}8)$ です。`], [tx`This vanishes at $a=2$: energy gained inside balances energy lost outside, whatever the small $\mu$.`, tx`これは $a=2$ で \(0\) になります。内側で得るエネルギーと外側で失うエネルギーが、小さい $\mu$ によらずつり合います。`.replace('\\(0\\)', '$0$')]],
+        set: { mu },
+      } : {
+        q: [tx`Using $T\approx2\pi(1+\mu^2/16)$, estimate the period of the van der Pol cycle for $\mu=${n(mu)}$.`, tx`$T\approx2\pi(1+\mu^2/16)$ を使って、$\mu=${n(mu)}$ のファン・デル・ポールのサイクルの周期を見積もってください。`],
+        a: { type: 'num', v: 2 * Math.PI * (1 + mu * mu / 16), rel: 0.0005 },
+        hint: ['Substitute; the correction to $2\\pi$ is second order in $\\mu$.', '代入します。$2\\pi$ からの補正は $\\mu$ の2次です。'],
+        sol: [[tx`$T\approx2\pi(1+${n(mu * mu, 4)}/16)=2\pi\cdot${n(1 + mu * mu / 16, 6)}$.`, tx`$T\approx2\pi(1+${n(mu * mu, 4)}/16)=2\pi\cdot${n(1 + mu * mu / 16, 6)}$ です。`], [tx`$T\approx${n(2 * Math.PI * (1 + mu * mu / 16), 5)}$, only slightly longer than the harmonic oscillator's $2\pi$.`, tx`$T\approx${n(2 * Math.PI * (1 + mu * mu / 16), 5)}$ で、調和振動子の $2\pi$ よりわずかに長いだけです。`]],
+        set: { mu },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const mu = r.pick([20, 30, 50, 100]), T0 = (3 - 2 * Math.log(2)) * mu;
+        return {
+          q: [tx`For large $\mu$ the van der Pol oscillator relaxes: $T\approx(3-2\ln2)\mu$. Estimate the period for $\mu=${mu}$.`, tx`$\mu$ が大きいとファン・デル・ポール振動子は緩和振動になり、$T\approx(3-2\ln2)\mu$ です。$\mu=${mu}$ のときの周期を見積もってください。`],
+          a: { type: 'num', v: T0, rel: 0.003 },
+          hint: [tx`$3-2\ln2\approx1.614$.`, tx`$3-2\ln2\approx1.614$ です。`],
+          sol: [[tx`$T\approx1.6137\times${mu}=${n(T0, 4)}$.`, tx`$T\approx1.6137\times${mu}=${n(T0, 4)}$ です。`], [tx`Almost all of this time is spent creeping along the slow branches; the jumps take only $O(1/\mu)$. The next correction, $7.01\mu^{-1/3}=${n(7.014 * Math.pow(mu, -1 / 3), 3)}$, is still noticeable.`, tx`この時間のほとんどはゆっくりした枝に沿って這う時間で、跳びにかかるのは $O(1/\mu)$ だけです。次の補正 $7.01\mu^{-1/3}=${n(7.014 * Math.pow(mu, -1 / 3), 3)}$ もまだ無視できません。`]],
+        };
+      }
+      if (form === 1) {
+        const k = r.pick([0.5, 1, 2, 3]), p = r.pick([3, 5]);
+        return {
+          q: [tx`For $\dot x=y,\ \dot y=-x-${n(k)}y^${p}$, compute $\dot V$ for $V=\tfrac12(x^2+y^2)$ as a function of $y$.`, tx`$\dot x=y,\ \dot y=-x-${n(k)}y^${p}$ について、$V=\tfrac12(x^2+y^2)$ の $\dot V$ を $y$ の関数として求めてください。`],
+          a: { type: 'expr', v: `-${k}*y^${p + 1}`, vars: ['y'], dom: { y: [-1.5, 1.5] }, lhs: [tx`$\dot V=$`, tx`$\dot V=$`] },
+          hint: [tx`$\dot V=x\dot x+y\dot y$.`, tx`$\dot V=x\dot x+y\dot y$ です。`],
+          sol: [[tx`$\dot V=xy+y(-x-${n(k)}y^${p})=-${n(k)}y^${p + 1}$.`, tx`$\dot V=xy+y(-x-${n(k)}y^${p})=-${n(k)}y^${p + 1}$ です。`], [tx`It is $\le0$ and vanishes only on the axis $y=0$, which no orbit except the origin stays on, so by LaSalle's principle the origin is globally asymptotically stable.`, tx`これは $\le0$ で、\(y=0\) の軸上でだけ \(0\) になります。原点以外にその軸にとどまる軌道はないので、ラサールの原理により原点は大域的に漸近安定です。`.replace('\\(y=0\\)', '$y=0$').replace('\\(0\\)', '$0$')]],
+        };
+      }
+      const mu = r.pick([0.4, 0.8, 1.2, 1.6, -0.4, -1.2]);
+      return {
+        q: [tx`At the origin of the van der Pol equation with $\mu=${n(mu)}$, find the real part of the eigenvalues.`, tx`$\mu=${n(mu)}$ のファン・デル・ポール方程式の原点で、固有値の実部を求めてください。`],
+        a: { type: 'num', v: mu / 2 },
+        hint: [tx`The Jacobian at the origin is $\begin{bmatrix}0&1\\-1&\mu\end{bmatrix}$.`, tx`原点でのヤコビ行列は $\begin{bmatrix}0&1\\-1&\mu\end{bmatrix}$ です。`],
+        sol: [[tx`$\tau=\mu=${n(mu)}$ and $\Delta=1$; since $\mu^2<4$ the eigenvalues are complex, $\tfrac\mu2\pm i\sqrt{1-\mu^2/4}$.`, tx`$\tau=\mu=${n(mu)}$、$\Delta=1$ で、$\mu^2<4$ なので固有値は複素数 $\tfrac\mu2\pm i\sqrt{1-\mu^2/4}$ です。`], [tx`Real part $${n(mu / 2)}$: small oscillations ${mu > 0 ? 'grow' : 'decay'} like $e^{${n(mu / 2)}t}$.`, tx`実部は $${n(mu / 2)}$ で、小さな振動は $e^{${n(mu / 2)}t}$ のように${mu > 0 ? '増大' : '減衰'}します。`]],
+        ...(mu >= -1 ? { set: { mu } } : {}),
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const sc = r.int(0, 2);
+        const S = [
+          [tx`A planar flow has a single equilibrium, an unstable spiral, and every trajectory eventually enters and stays in the disc $|\mathbf x|\le3$. What can you conclude?`, tx`ある平面の流れはただ1つの平衡点（不安定渦状点）をもち、すべての軌道はやがて円板 $|\mathbf x|\le3$ に入ってとどまります。何が結論できますか。`, 0],
+          [tx`A flow in three dimensions has a single equilibrium, unstable, and every trajectory enters and stays in a ball. What can you conclude?`, tx`3次元のある流れはただ1つの不安定な平衡点をもち、すべての軌道はある球に入ってとどまります。何が結論できますか。`, 2],
+          [tx`A planar flow has a single equilibrium, an asymptotically stable spiral, and a Lyapunov function with $\dot V<0$ away from it on the whole plane. What can you conclude?`, tx`ある平面の流れはただ1つの平衡点（漸近安定な渦状点）をもち、平面全体でそれ以外では $\dot V<0$ となるリャプノフ関数があります。何が結論できますか。`, 1],
+        ][sc];
+        return {
+          q: [S[0], S[1]],
+          a: { type: 'choice', v: S[2], opts: [['There is a periodic orbit in the region', '領域の中に周期軌道があります'], ['Every trajectory tends to the equilibrium, and there is no periodic orbit', 'すべての軌道が平衡点に近づき、周期軌道はありません'], ['Nothing forces a periodic orbit: the motion may be chaotic', '周期軌道があるとは限らず、運動はカオス的かもしれません'], ['The equilibrium must be a center', '平衡点は中心でなければなりません']] },
+          hint: ['Poincaré–Bendixson needs the plane; a strict Lyapunov function forbids orbits that return.', 'ポアンカレ・ベンディクソンの定理には平面が必要です。狭義のリャプノフ関数は戻ってくる軌道を許しません。'],
+          sol: [[['Take the annulus between a small circle round the repelling equilibrium and the disc: it traps trajectories and contains no equilibrium.', 'In three dimensions Poincaré–Bendixson does not apply: a bounded orbit may wander forever, as on the Lorenz attractor.', '$V$ strictly decreases along every non-constant orbit, so no orbit can return to where it was.'][sc], ['反発する平衡点を囲む小さな円と円板の間の円環をとると、軌道を閉じ込め、平衡点を含みません。', '3次元ではポアンカレ・ベンディクソンの定理は使えません。ローレンツ・アトラクタのように、有界な軌道が永遠にさまようことがあります。', '定数でない軌道に沿って $V$ は真に減少するので、軌道が元の場所に戻ることはできません。'][sc]],
+            [['By Poincaré–Bendixson every trajectory in it approaches a periodic orbit there.', 'So nothing forces a periodic orbit.', 'So there is no periodic orbit, and every trajectory tends to the equilibrium.'][sc], ['ポアンカレ・ベンディクソンの定理により、その中の軌道はすべてそこにある周期軌道に近づきます。', 'したがって周期軌道の存在は保証されません。', 'したがって周期軌道はなく、すべての軌道が平衡点に近づきます。'][sc]]],
+        };
+      }
+      if (form === 1) {
+        const sgn = r.int(0, 1);
+        return {
+          q: [sgn ? tx`For which $\mu>0$ does the origin of the van der Pol equation change from an unstable spiral to an unstable node?` : tx`For which $\mu<0$ does the origin of the van der Pol equation change from a stable spiral to a stable node?`, sgn ? tx`$\mu>0$ がいくつのとき、ファン・デル・ポール方程式の原点は不安定渦状点から不安定結節点に変わりますか。` : tx`$\mu<0$ がいくつのとき、ファン・デル・ポール方程式の原点は安定渦状点から安定結節点に変わりますか。`],
+          a: { type: 'num', v: sgn ? 2 : -2 },
+          hint: [tx`Spiral or node is decided by the sign of $\tau^2-4\Delta$ with $\tau=\mu$, $\Delta=1$.`, tx`渦状点か結節点かは、$\tau=\mu$、$\Delta=1$ として $\tau^2-4\Delta$ の符号で決まります。`],
+          sol: [[tx`$\tau^2-4\Delta=\mu^2-4$ changes sign at $\mu=\pm2$.`, tx`$\tau^2-4\Delta=\mu^2-4$ は $\mu=\pm2$ で符号を変えます。`], [tx`So $\mu=${sgn ? 2 : -2}$. Beyond it the oscillation ${sgn ? 'leaves the origin without turning, already the fast jump of a relaxation oscillator' : 'dies without a single swing'}.`, tx`したがって $\mu=${sgn ? 2 : -2}$ です。それを越えると、振動は${sgn ? '回らずに原点を離れ、すでに緩和振動の速い跳びになっています' : '一度も振れずに消えます'}。`]],
+          set: { mu: sgn ? 2 : -1 },
+        };
+      }
+      const a = r.pick([0.5, 1, 1.5]);
+      const avg = a * a * (0.5 - a * a / 8);
+      return {
+        q: [tx`On the circle $x=a\cos t,\ \dot x=-a\sin t$ with $a=${n(a)}$, the average of $\dot V=\mu(1-x^2)\dot x^2$ over one turn is $\mu a^2(\tfrac12-\tfrac{a^2}8)$. For $\mu=1$, find it and say whether energy is gained or lost.`, tx`円 $x=a\cos t,\ \dot x=-a\sin t$（$a=${n(a)}$）の上で、$\dot V=\mu(1-x^2)\dot x^2$ の1周の平均は $\mu a^2(\tfrac12-\tfrac{a^2}8)$ です。$\mu=1$ のときの値を求め、エネルギーが得られるか失われるかを答えてください。`],
+        a: { type: 'num', v: avg, rel: 0.002 },
+        hint: ['Substitute $a$; the sign tells you whether the orbit grows.', '$a$ を代入します。符号から軌道が育つかどうかがわかります。'],
+        sol: [[tx`$a^2(\tfrac12-\tfrac{a^2}8)=${n(a * a)}\cdot(${n(0.5)}-${n(a * a / 8, 4)})=${n(avg, 4)}$.`, tx`$a^2(\tfrac12-\tfrac{a^2}8)=${n(a * a)}\cdot(${n(0.5)}-${n(a * a / 8, 4)})=${n(avg, 4)}$ です。`], [`Positive: energy is gained on average, so an orbit of radius ${n(a)} grows toward the cycle of radius $2$.`, `正なので平均としてエネルギーが得られ、半径 ${n(a)} の軌道は半径 $2$ のサイクルに向かって育ちます。`]],
+        set: { mu: 1, x: a, y: 0 },
+      };
+    },
+  ];
+
+  /* ---------------- 6. Lorenz: equilibria, Hopf point, dissipation ---------------- */
+  Q['ds-lorenz'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const rr = r.pick([4, 7, 10, 13, 16, 25, 28]), s = Math.sqrt(8 / 3 * (rr - 1));
+        return {
+          q: [tx`For the Lorenz system with $b=8/3$ and $r=${rr}$, find the coordinates of the equilibrium $C_+$.`, tx`$b=8/3$、$r=${rr}$ のローレンツ系で、平衡点 $C_+$ の座標を求めてください。`],
+          a: { type: 'tuple', v: [s, s, rr - 1], labels: ['$x$', '$y$', '$z$'], rel: 0.003 },
+          hint: [tx`Set the right-hand sides to zero: $y=x$, then $z=r-1$, then $x^2=bz$.`, tx`右辺を \(0\) とおきます。$y=x$、次に $z=r-1$、最後に $x^2=bz$ です。`.replace('\\(0\\)', '$0$')],
+          sol: [[tx`$\dot x=0$ gives $y=x$; then $\dot y=x(r-1-z)=0$ gives $z=r-1=${rr - 1}$.`, tx`$\dot x=0$ から $y=x$、すると $\dot y=x(r-1-z)=0$ から $z=r-1=${rr - 1}$ です。`], [tx`$\dot z=x^2-bz=0$ gives $x=\sqrt{b(r-1)}=\sqrt{${n(8 / 3 * (rr - 1), 4)}}=${n(s, 4)}$: steady convection rolls turning one way.`, tx`$\dot z=x^2-bz=0$ から $x=\sqrt{b(r-1)}=\sqrt{${n(8 / 3 * (rr - 1), 4)}}=${n(s, 4)}$ です。一方向に回る定常な対流ロールにあたります。`]],
+          set: { r: rr },
+        };
+      }
+      if (form === 1) {
+        const s = r.pick([10, 12, 16]), b = r.pick([[8 / 3, '8/3'], [2, '2'], [1, '1']]);
+        const d = -(s + 1 + b[0]);
+        return {
+          q: [tx`Find the divergence $\nabla\cdot\mathbf f$ of the Lorenz vector field with $\sigma=${s}$ and $b=${b[1]}$.`, tx`$\sigma=${s}$、$b=${b[1]}$ のローレンツのベクトル場の発散 $\nabla\cdot\mathbf f$ を求めてください。`],
+          a: { type: 'num', v: d },
+          hint: [tx`Add $\partial\dot x/\partial x$, $\partial\dot y/\partial y$ and $\partial\dot z/\partial z$.`, tx`$\partial\dot x/\partial x$、$\partial\dot y/\partial y$、$\partial\dot z/\partial z$ を足します。`],
+          sol: [[tx`$\partial_x[\sigma(y-x)]=-\sigma$, $\partial_y[x(r-z)-y]=-1$, $\partial_z[xy-bz]=-b$.`, tx`$\partial_x[\sigma(y-x)]=-\sigma$、$\partial_y[x(r-z)-y]=-1$、$\partial_z[xy-bz]=-b$ です。`], [tx`$\nabla\cdot\mathbf f=-(\sigma+1+b)=${n(d, 4)}$, the same everywhere: every volume of states shrinks like $e^{${n(d, 4)}t}$, so the attractor has zero volume.`, tx`$\nabla\cdot\mathbf f=-(\sigma+1+b)=${n(d, 4)}$ でどこでも同じです。状態の体積はすべて $e^{${n(d, 4)}t}$ のように縮むので、アトラクタの体積は \(0\) です。`.replace('\\(0\\)', '$0$')]],
+        };
+      }
+      const rr = r.pick([0.5, 1.5, 10, 20, 24.5, 26, 28, 35]);
+      const k = rr < 1 ? 0 : rr < 470 / 19 ? 1 : 2;
+      return {
+        q: [tx`For $\sigma=10$, $b=8/3$ and $r=${n(rr)}$, which equilibria of the Lorenz system are stable?`, tx`$\sigma=10$、$b=8/3$、$r=${n(rr)}$ のとき、ローレンツ系のどの平衡点が安定ですか。`],
+        a: { type: 'choice', v: k, opts: [['The origin only, and $C_\\pm$ do not exist', '原点だけで、$C_\\pm$ は存在しません'], ['$C_+$ and $C_-$; the origin is unstable', '$C_+$ と $C_-$ で、原点は不安定です'], ['None of them', 'どれも安定ではありません'], ['All three', '3つすべてです']] },
+        hint: [tx`$C_\pm$ exist for $r>1$ and lose stability at $r_H\approx24.74$.`, tx`$C_\pm$ は $r>1$ で存在し、$r_H\approx24.74$ で安定性を失います。`],
+        sol: [[rr < 1 ? 'For $r<1$ the origin is the only equilibrium and it is stable.' : 'For $r>1$ the origin is a saddle with one unstable direction.', rr < 1 ? '$r<1$ では原点がただ1つの平衡点で、安定です。' : '$r>1$ では原点は不安定な方向を1つもつ鞍点です。'], [rr < 1 ? 'Convection never starts.' : rr < 470 / 19 ? tx`$r=${n(rr)}<r_H$, so the complex pair at $C_\pm$ has negative real part: steady convection is stable.` : tx`$r=${n(rr)}>r_H$, so the complex pair at $C_\pm$ has positive real part: no equilibrium is stable, and solutions wander on the attractor.`, rr < 1 ? '対流は始まりません。' : rr < 470 / 19 ? tx`$r=${n(rr)}<r_H$ なので $C_\pm$ の複素固有値の実部は負で、定常な対流は安定です。` : tx`$r=${n(rr)}>r_H$ なので $C_\pm$ の複素固有値の実部は正です。安定な平衡点はなく、解はアトラクタの上をさまよいます。`]],
+        set: { r: rr },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const s = r.pick([10, 12, 14, 16]), b = r.pick([[8 / 3, '8/3'], [2, '2'], [1, '1']]);
+        const rh = s * (s + b[0] + 3) / (s - b[0] - 1);
+        return {
+          q: [tx`Find the Hopf value $r_H=\dfrac{\sigma(\sigma+b+3)}{\sigma-b-1}$ for $\sigma=${s}$, $b=${b[1]}$.`, tx`$\sigma=${s}$、$b=${b[1]}$ のホップ値 $r_H=\dfrac{\sigma(\sigma+b+3)}{\sigma-b-1}$ を求めてください。`],
+          a: { type: 'num', v: rh, rel: 0.002 },
+          hint: ['Substitute directly; it needs $\\sigma>b+1$.', '直接代入します。$\\sigma>b+1$ が必要です。'],
+          sol: [[tx`$r_H=\dfrac{${s}\cdot${n(s + b[0] + 3, 4)}}{${n(s - b[0] - 1, 4)}}$.`, tx`$r_H=\dfrac{${s}\cdot${n(s + b[0] + 3, 4)}}{${n(s - b[0] - 1, 4)}}$ です。`], [tx`$r_H\approx${n(rh, 4)}$: above this heating the steady rolls are unstable.`, tx`$r_H\approx${n(rh, 4)}$ で、これより強く加熱すると定常なロールは不安定になります。`]],
+          ...(s === 10 && b[1] === '8/3' ? { set: { r: 25 } } : {}),
+        };
+      }
+      if (form === 1) {
+        const t = r.pick([0.1, 0.2, 0.5, 1]), d = 41 / 3, f = Math.exp(-d * t);
+        return {
+          q: [tx`With $\sigma=10$, $b=8/3$, a small blob of initial states has volume $V_0$. What fraction $V(t)/V_0$ remains at $t=${n(t)}$?`, tx`$\sigma=10$、$b=8/3$ のとき、初期状態の小さな塊の体積が $V_0$ です。$t=${n(t)}$ で残る割合 $V(t)/V_0$ はいくつですか。`],
+          a: { type: 'num', v: f, rel: 0.005 },
+          hint: [tx`Liouville: $\dot V=(\nabla\cdot\mathbf f)V$ and the divergence is constant.`, tx`リウヴィルの式 $\dot V=(\nabla\cdot\mathbf f)V$ で、発散は定数です。`],
+          sol: [[tx`$\nabla\cdot\mathbf f=-(10+1+8/3)=-41/3\approx-13.67$.`, tx`$\nabla\cdot\mathbf f=-(10+1+8/3)=-41/3\approx-13.67$ です。`], [tx`$V(t)/V_0=e^{-41t/3}=${n(f, 4)}$. The volume collapses quickly even though orbits stay bounded and keep spreading in one direction.`, tx`$V(t)/V_0=e^{-41t/3}=${n(f, 4)}$ です。軌道は有界で一方向には広がり続けるのに、体積は急速につぶれます。`]],
+        };
+      }
+      const rr = r.pick([4, 10, 19, 28, 37]);
+      const det = -2 * 10 * 8 / 3 * (rr - 1);
+      return {
+        q: [tx`At $C_\pm$ the characteristic polynomial is $\lambda^3+\tfrac{41}3\lambda^2+\tfrac83(10+r)\lambda+\tfrac{160}3(r-1)$. For $r=${rr}$, find the product of the three eigenvalues.`, tx`$C_\pm$ での特性多項式は $\lambda^3+\tfrac{41}3\lambda^2+\tfrac83(10+r)\lambda+\tfrac{160}3(r-1)$ です。$r=${rr}$ のとき、3つの固有値の積を求めてください。`],
+        a: { type: 'num', v: det },
+        hint: [tx`For a monic cubic the product of the roots is minus the constant term.`, tx`最高次の係数が \(1\) の3次式では、根の積は定数項の符号を変えたものです。`.replace('\\(1\\)', '$1$')],
+        sol: [[tx`$\lambda_1\lambda_2\lambda_3=-\tfrac{160}3(r-1)=-\tfrac{160}3\cdot${rr - 1}$.`, tx`$\lambda_1\lambda_2\lambda_3=-\tfrac{160}3(r-1)=-\tfrac{160}3\cdot${rr - 1}$ です。`], [tx`$=${n(det, 5)}$. It is negative, so either all three real parts are negative or one is negative and two are positive; the Hopf crossing decides which.`, tx`$=${n(det, 5)}$ です。負なので、3つの実部がすべて負か、1つが負で2つが正かのどちらかで、どちらになるかをホップ横断が決めます。`]],
+        set: { r: rr },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        return {
+          q: [tx`Keep $b=8/3$ and write the Hopf value as a function of $\sigma$ (for $\sigma>b+1$).`, tx`$b=8/3$ のまま、ホップ値を $\sigma$ の関数として書いてください（$\sigma>b+1$）。`],
+          a: { type: 'expr', v: 's*(s+8/3+3)/(s-8/3-1)', vars: ['s'], dom: { s: [5, 20] }, lhs: ['$r_H(\\sigma) =$', '$r_H(\\sigma) =$'], show: '\\dfrac{\\sigma(\\sigma+17/3)}{\\sigma-11/3}' },
+          hint: [tx`At the Hopf point the cubic has roots $\pm i\omega$; write it as $(\lambda+a)(\lambda^2+\omega^2)$ and match coefficients.`, tx`ホップ点では3次式は根 $\pm i\omega$ をもちます。$(\lambda+a)(\lambda^2+\omega^2)$ と書いて係数を比べます。`],
+          sol: [[tx`$(\lambda+a)(\lambda^2+\omega^2)$ has $a=\sigma+b+1$, $\omega^2=b(\sigma+r)$, and constant term $a\omega^2=2\sigma b(r-1)$.`, tx`$(\lambda+a)(\lambda^2+\omega^2)$ では $a=\sigma+b+1$、$\omega^2=b(\sigma+r)$ で、定数項は $a\omega^2=2\sigma b(r-1)$ です。`], [tx`So $(\sigma+b+1)(\sigma+r)=2\sigma(r-1)$, giving $r=\dfrac{\sigma(\sigma+b+3)}{\sigma-b-1}$; with $b=8/3$, $r_H=\dfrac{\sigma(\sigma+17/3)}{\sigma-11/3}$, which is $470/19$ at $\sigma=10$.`, tx`したがって $(\sigma+b+1)(\sigma+r)=2\sigma(r-1)$ となり $r=\dfrac{\sigma(\sigma+b+3)}{\sigma-b-1}$ です。$b=8/3$ では $r_H=\dfrac{\sigma(\sigma+17/3)}{\sigma-11/3}$ で、$\sigma=10$ のとき $470/19$ です。`]],
+          set: { r: 24.5 },
+        };
+      }
+      if (form === 1) {
+        const k = r.pick([5, 6, 8, 10]), lam = 0.906, t = k * Math.log(10) / lam;
+        return {
+          q: [tx`At $r=28$ the largest Lyapunov exponent is about $0.906$. Two solutions start $10^{-${k}}$ apart. Roughly when does their separation reach $1$?`, tx`$r=28$ での最大リャプノフ指数は約 $0.906$ です。2つの解が $10^{-${k}}$ だけ離れて出発します。差が $1$ に達するのはおよそいつですか。`],
+          a: { type: 'num', v: t, rel: 0.02 },
+          hint: [tx`Solve $10^{-${k}}e^{0.906t}=1$.`, tx`$10^{-${k}}e^{0.906t}=1$ を解きます。`],
+          sol: [[tx`$t=\dfrac{${k}\ln10}{0.906}=\dfrac{${n(k * Math.log(10), 4)}}{0.906}$.`, tx`$t=\dfrac{${k}\ln10}{0.906}=\dfrac{${n(k * Math.log(10), 4)}}{0.906}$ です。`], [tx`$t\approx${n(t, 3)}$. Each extra digit of precision buys only $\ln10/0.906\approx2.5$ more time units of prediction.`, tx`$t\approx${n(t, 3)}$ です。精度を1桁上げても、予測できる時間は $\ln10/0.906\approx2.5$ 時間単位しか延びません。`]],
+          set: { r: 28 },
+        };
+      }
+      const rr = r.pick([0.5, 0.8]);
+      return {
+        q: [tx`For $r=${n(rr)}<1$, show that $V=x^2+\sigma y^2+\sigma z^2$ is a Lyapunov function for the origin: $\dot V=-2\sigma Q$. With $\sigma=10$, $b=8/3$, what is $Q$ in terms of $x,y,z$?`, tx`$r=${n(rr)}<1$ のとき、$V=x^2+\sigma y^2+\sigma z^2$ は原点のリャプノフ関数で、$\dot V=-2\sigma Q$ となります。$\sigma=10$、$b=8/3$ のとき $Q$ を $x,y,z$ で表してください。`],
+        a: { type: 'expr', v: `x^2-(1+${rr})*x*y+y^2+8/3*z^2`, vars: ['x', 'y', 'z'], dom: { x: [-1, 1], y: [-1, 1], z: [-1, 1] }, lhs: ['$Q =$', '$Q =$'] },
+        hint: [tx`$\dot V=2x\dot x+2\sigma y\dot y+2\sigma z\dot z$; the $xyz$ terms cancel.`, tx`$\dot V=2x\dot x+2\sigma y\dot y+2\sigma z\dot z$ で、$xyz$ の項は打ち消し合います。`],
+        sol: [[tx`$\tfrac12\dot V=\sigma(xy-x^2)+\sigma(rxy-xyz-y^2)+\sigma(xyz-bz^2)=-\sigma\big[x^2-(1+r)xy+y^2+bz^2\big]$.`, tx`$\tfrac12\dot V=\sigma(xy-x^2)+\sigma(rxy-xyz-y^2)+\sigma(xyz-bz^2)=-\sigma\big[x^2-(1+r)xy+y^2+bz^2\big]$ です。`], [tx`So $Q=x^2-${n(1 + rr)}xy+y^2+\tfrac83z^2$, positive definite because $(1+r)^2<4$ when $r<1$: the origin attracts every solution.`, tx`したがって $Q=x^2-${n(1 + rr)}xy+y^2+\tfrac83z^2$ で、$r<1$ なら $(1+r)^2<4$ なので正定値です。原点はすべての解を吸引します。`]],
+        ...(rr === 0.5 ? { set: { r: rr } } : {}),
       };
     },
   ];

@@ -314,4 +314,340 @@
       };
     },
   ];
+
+  /* ---------- 4. classification of states ---------- */
+  const tx = String.raw;
+  const gcdq = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  function classesOf(P) {   // communicating classes and which are closed, from first principles
+    const n = P.length, R = P.map((row, i) => row.map((p, j) => p > 0 || i === j));
+    for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) if (R[i][k]) for (let j = 0; j < n; j++) if (R[k][j]) R[i][j] = true;
+    const cls = new Array(n).fill(-1), classes = [];
+    for (let i = 0; i < n; i++) if (cls[i] < 0) { const c = []; for (let j = 0; j < n; j++) if (R[i][j] && R[j][i]) { cls[j] = classes.length; c.push(j); } classes.push(c); }
+    const closed = classes.map((c) => c.every((i) => P[i].every((p, j) => p <= 0 || c.includes(j))));
+    return { cls, classes, closed };
+  }
+  const setName = (c) => `\\{${c.map((i) => i + 1).join(',')}\\}`;
+  function randChain(r, n) {   // a random chain on n states with a few zero entries, rows of tenths
+    const P = [];
+    for (let i = 0; i < n; i++) {
+      const k = r.int(1, Math.min(3, n)), tgt = r.sample(L0(n), k), row = new Array(n).fill(0);
+      let left = 10; tgt.forEach((j, t) => { const w = t === k - 1 ? left : r.int(1, left - (k - 1 - t)); row[j] += w / 10; left -= w; });
+      P.push(row);
+    }
+    return P;
+  }
+  const L0 = (n) => Array.from({ length: n }, (_, i) => i);
+  Q['mc-classes'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const P = randChain(r, 3), C = classesOf(P);
+        return {
+          q: [tx`How many communicating classes does the chain with $P=${mat(P.map((row) => row.map((x) => n(x))), 'bmatrix')}$ have?`, tx`$P=${mat(P.map((row) => row.map((x) => n(x))), 'bmatrix')}$ の連鎖には、互いに行き来できる類がいくつありますか。`],
+          a: { type: 'int', v: C.classes.length },
+          hint: ['Draw an arrow $i\\to j$ for each positive entry; two states share a class when each can reach the other.', '正の成分ごとに矢印 $i\\to j$ を描きます。互いに到達できる2つの状態は同じ類に属します。'],
+          sol: [[tx`The classes are ${C.classes.map((c) => `$${setName(c)}$`).join(', ')}.`, tx`類は ${C.classes.map((c) => `$${setName(c)}$`).join('、')} です。`], [`So there ${C.classes.length === 1 ? 'is one class: the chain is irreducible.' : `are ${C.classes.length} classes; ${C.closed.filter(Boolean).length} of them closed.`}`, `したがって類は ${C.classes.length} 個です。${C.classes.length === 1 ? '連鎖は既約です。' : `そのうち閉じた類は ${C.closed.filter(Boolean).length} 個です。`}`]],
+        };
+      }
+      if (form === 1) {
+        const m = r.int(2, 7), loop = r.chance(0.3);
+        return {
+          q: [tx`States $1\to2\to\cdots\to${m}\to1$ form a cycle, each arrow with probability ${loop ? `$0.9$, and state $1$ also stays put with probability $0.1$` : '$1$'}. What is the period of state $1$?`, tx`状態 $1\to2\to\cdots\to${m}\to1$ が閉路をなし、各矢印の確率は ${loop ? `$0.9$ で、状態 $1$ は確率 $0.1$ でとどまることもあります` : '$1$ です'}。状態 $1$ の周期はいくつですか。`],
+          a: { type: 'int', v: loop ? 1 : m },
+          hint: [tx`The period is the gcd of the lengths of all paths from $1$ back to $1$.`, tx`周期は、$1$ から $1$ へ戻るすべての経路の長さの最大公約数です。`],
+          sol: [[loop ? tx`Return paths have lengths $1$ (the self-loop) and $${m}$, among others.` : tx`Every return path goes once or more round the cycle, so its length is a multiple of $${m}$.`, loop ? tx`戻る経路には長さ $1$（自己ループ）や $${m}$ などがあります。` : tx`戻る経路はどれも閉路を1周以上回るので、その長さは $${m}$ の倍数です。`], [loop ? 'Their gcd is $1$: one self-loop makes the class aperiodic.' : tx`The gcd is $${m}$: the chain visits the states in strict rotation.`, loop ? '最大公約数は $1$ です。自己ループが1つあれば類は非周期的になります。' : tx`最大公約数は $${m}$ で、連鎖は状態を厳密に順番にめぐります。`]],
+          ...(m === 3 && !loop ? { set: { chain: 3, eps: 0, start: 1 } } : m === 2 && !loop ? { set: { chain: 0, eps: 0, start: 5 } } : {}),
+        };
+      }
+      const j = r.int(1, 6), rec = j >= 3;
+      return {
+        q: [tx`In the first chain of the figure with $\varepsilon=0$, is state $${j}$ recurrent or transient?`, tx`図の最初の連鎖で $\varepsilon=0$ のとき、状態 $${j}$ は再帰的ですか、一時的ですか。`],
+        a: { type: 'choice', v: rec ? 0 : 1, fixed: true, opts: [['Recurrent', '再帰的'], ['Transient', '一時的']] },
+        hint: ['In a finite chain a class is recurrent exactly when it is closed.', '有限の連鎖では、類が再帰的であるのは閉じているときちょうどです。'],
+        sol: [[tx`State $${j}$ lies in the class $${j <= 2 ? '\\{1,2\\}' : j <= 4 ? '\\{3,4\\}' : '\\{5,6\\}'}$.`, tx`状態 $${j}$ は類 $${j <= 2 ? '\\{1,2\\}' : j <= 4 ? '\\{3,4\\}' : '\\{5,6\\}'}$ に属します。`], [rec ? 'No arrow leaves that class, so it is closed and therefore recurrent.' : 'The arrows $1\\to3$ and $2\\to5$ leave it and never come back, so it is transient.', rec ? 'その類から出る矢印はないので閉じており、したがって再帰的です。' : '矢印 $1\\to3$ と $2\\to5$ がそこから出て戻ってこないので、一時的です。']],
+        set: { chain: 0, eps: 0, start: j },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        let P, C, i;
+        do { P = randChain(r, 4); C = classesOf(P); } while (C.classes.length < 2);
+        i = r.int(0, 3);
+        const rec = C.closed[C.cls[i]], c = C.classes[C.cls[i]];
+        const leave = []; c.forEach((u) => P[u].forEach((p, v) => { if (p > 0 && !c.includes(v)) leave.push(`${u + 1}\\to${v + 1}`); }));
+        return {
+          q: [tx`For $P=${mat(P.map((row) => row.map((x) => n(x))), 'bmatrix')}$, is state $${i + 1}$ recurrent or transient?`, tx`$P=${mat(P.map((row) => row.map((x) => n(x))), 'bmatrix')}$ のとき、状態 $${i + 1}$ は再帰的ですか、一時的ですか。`],
+          a: { type: 'choice', v: rec ? 0 : 1, fixed: true, opts: [['Recurrent', '再帰的'], ['Transient', '一時的']] },
+          hint: ['Find the class of the state, then check whether any positive entry leads out of it.', 'その状態の類を求め、類の外へ出る正の成分があるかを調べます。'],
+          sol: [[tx`State $${i + 1}$ communicates with exactly $${setName(c)}$.`, tx`状態 $${i + 1}$ と互いに行き来できるのはちょうど $${setName(c)}$ です。`], [rec ? 'No transition leaves this class: it is closed, and a closed class of a finite chain is recurrent.' : tx`The transition $${leave[0]}$ leaves the class and no path returns, so the state is transient.`, rec ? 'この類から出る遷移はないので閉じており、有限の連鎖の閉じた類は再帰的です。' : tx`遷移 $${leave[0]}$ が類から出ていき、戻る経路はないので、この状態は一時的です。`]],
+        };
+      }
+      if (form === 1) {
+        let a, b; do { a = r.int(2, 9); b = r.int(2, 9); } while (a === b);
+        return {
+          q: [tx`State $0$ lies on two cycles through it, of lengths $${a}$ and $${b}$, and the chain has no other way back to $0$. What is the period of state $0$?`, tx`状態 $0$ を通る長さ $${a}$ と $${b}$ の2つの閉路があり、$0$ へ戻る方法はほかにありません。状態 $0$ の周期はいくつですか。`],
+          a: { type: 'int', v: gcdq(a, b) },
+          hint: [tx`Return times are the sums $ma+nb$; take their gcd.`, tx`戻る時刻は和 $ma+nb$ です。その最大公約数をとります。`],
+          sol: [[tx`Every return time is a combination $m\cdot${a}+n\cdot${b}$ with $m,n\ge0$.`, tx`戻る時刻はどれも $m,n\ge0$ として $m\cdot${a}+n\cdot${b}$ の形です。`], [tx`The gcd of all of these is $\gcd(${a},${b})=${gcdq(a, b)}$${gcdq(a, b) === 1 ? ': aperiodic, so for large $n$ a return is possible at every time.' : '.'}`, tx`それらすべての最大公約数は $\gcd(${a},${b})=${gcdq(a, b)}$ です。${gcdq(a, b) === 1 ? '非周期的なので、$n$ が大きければどの時刻にも戻れます。' : ''}`]],
+        };
+      }
+      const N = r.int(3, 12);
+      return {
+        q: [tx`In the first chain with $\varepsilon=0$, the chain starts in state $5$. What is $P(X_{${N}}=5)$?`, tx`最初の連鎖で $\varepsilon=0$ とし、状態 $5$ から出発します。$P(X_{${N}}=5)$ はいくつですか。`],
+        a: { type: 'num', v: N % 2 ? 0 : 1 },
+        hint: [tx`From $5$ the only moves are $5\to6$ and $6\to5$.`, tx`$5$ からの移動は $5\to6$ と $6\to5$ しかありません。`],
+        sol: [[tx`The class $\{5,6\}$ is closed with period $2$: the chain alternates $5,6,5,6,\dots$`, tx`類 $\{5,6\}$ は周期 $2$ の閉じた類で、連鎖は $5,6,5,6,\dots$ と交互に移ります。`], [tx`At the ${N % 2 ? 'odd' : 'even'} time $${N}$ it is surely in state $${N % 2 ? 6 : 5}$, so the probability is $${N % 2 ? 0 : 1}$. It never settles: this is why periodic chains do not converge.`, tx`${N % 2 ? '奇数' : '偶数'}時刻 $${N}$ では確実に状態 $${N % 2 ? 6 : 5}$ にいるので、確率は $${N % 2 ? 0 : 1}$ です。決して落ち着かず、これが周期的な連鎖が収束しない理由です。`]],
+        set: { chain: 0, eps: 0, start: 5 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const j = r.int(2, 5);
+        return {
+          q: [tx`In the chain with absorbing ends ($\varepsilon=0$: states $1$ and $6$ absorb, and $2,\dots,5$ step left or right with probability $\tfrac12$), what is the probability of being absorbed at $6$ when starting at $${j}$?`, tx`両端が吸収的な連鎖（$\varepsilon=0$：状態 $1$ と $6$ が吸収的で、$2,\dots,5$ は確率 $\tfrac12$ で左右に動きます）で、$${j}$ から出発して $6$ に吸収される確率はいくつですか。`],
+          a: { type: 'num', v: (j - 1) / 5, show: `\\tfrac{${j - 1}}{5}` },
+          hint: [tx`First-step analysis: $h_i=\tfrac12(h_{i-1}+h_{i+1})$ with $h_1=0$, $h_6=1$.`, tx`第1ステップ解析：$h_1=0$、$h_6=1$ として $h_i=\tfrac12(h_{i-1}+h_{i+1})$ です。`],
+          sol: [[tx`The equation says $h$ is linear in $i$, so $h_i=(i-1)/5$.`, tx`この式は $h$ が $i$ について線形であることを意味するので、$h_i=(i-1)/5$ です。`], [tx`$h_{${j}}=${j - 1}/5=${n((j - 1) / 5)}$: the fair gambler's ruin on five steps.`, tx`$h_{${j}}=${j - 1}/5=${n((j - 1) / 5)}$ で、5段の公平なギャンブラーの破産問題です。`]],
+          set: { chain: 2, eps: 0, start: j },
+        };
+      }
+      if (form === 1) {
+        const a = r.pick([0.1, 0.2, 0.3, 0.4]), b = r.pick([0.2, 0.3, 0.4, 0.5]), c = r.pick([0.2, 0.4, 0.5, 0.6]);
+        const f = a + b * c, G = 1 / (1 - f);
+        return {
+          q: [tx`State $1$ stays put with probability $${n(a)}$, moves to state $2$ with probability $${n(b)}$ and otherwise leaves for a closed class. From $2$ the chain returns to $1$ with probability $${n(c)}$ and otherwise also leaves for good. Find the expected number of visits to $1$, counting time $0$.`, tx`状態 $1$ は確率 $${n(a)}$ でとどまり、確率 $${n(b)}$ で状態 $2$ へ移り、それ以外は閉じた類へ去ります。$2$ からは確率 $${n(c)}$ で $1$ へ戻り、それ以外はやはり永久に去ります。時刻 $0$ を含めて、$1$ への訪問回数の期待値を求めてください。`],
+          a: { type: 'num', v: G, rel: 0.002 },
+          hint: [tx`Find the return probability $f$; the number of visits is geometric with mean $1/(1-f)$.`, tx`戻る確率 $f$ を求めます。訪問回数は平均 $1/(1-f)$ の幾何分布に従います。`],
+          sol: [[tx`$f=${n(a)}+${n(b)}\cdot${n(c)}=${n(f, 4)}$: return directly, or through $2$.`, tx`$f=${n(a)}+${n(b)}\cdot${n(c)}=${n(f, 4)}$ で、直接戻るか、$2$ を経由して戻ります。`], [tx`Each visit is followed by another with probability $f$, so the mean is $1/(1-f)=${n(G, 4)}$. It is finite because $f<1$: the state is transient.`, tx`各訪問の後に確率 $f$ でまた訪問があるので、平均は $1/(1-f)=${n(G, 4)}$ です。$f<1$ なので有限で、状態は一時的です。`]],
+        };
+      }
+      const eps = r.pick([0, 0, 0.05, 0.2, 0.35]);
+      return {
+        q: [tx`In the cycle of six states, each step goes to a neighbor with probability $\tfrac{1-\varepsilon}2$ each and stays with probability $\varepsilon$. For $\varepsilon=${n(eps)}$, what is the period, and does $P^n$ converge?`, tx`6つの状態の閉路で、各ステップは確率 $\tfrac{1-\varepsilon}2$ ずつで隣へ移り、確率 $\varepsilon$ でとどまります。$\varepsilon=${n(eps)}$ のとき、周期はいくつで、$P^n$ は収束しますか。`],
+        a: { type: 'choice', v: eps > 0 ? 0 : 1, opts: [['Period 1; $P^n$ converges to the uniform distribution', '周期 1 で、$P^n$ は一様分布に収束します'], ['Period 2; $P^n$ does not converge', '周期 2 で、$P^n$ は収束しません'], ['Period 6; $P^n$ does not converge', '周期 6 で、$P^n$ は収束しません'], ['Period 2; $P^n$ still converges to the uniform distribution', '周期 2 ですが、$P^n$ は一様分布に収束します']] },
+        hint: ['Color the states alternately: without a self-loop every step changes the color.', '状態を交互に塗り分けます。自己ループがなければ、どのステップでも色が変わります。'],
+        sol: [[eps > 0 ? 'The self-loops give return paths of length $1$, so the gcd of return times is $1$.' : 'Each step changes the parity of the state, so returns happen only at even times: period $2$.', eps > 0 ? '自己ループにより長さ $1$ の戻る経路があるので、戻る時刻の最大公約数は $1$ です。' : 'どのステップも状態の偶奇を変えるので、戻れるのは偶数時刻だけで、周期は $2$ です。'], [eps > 0 ? 'Irreducible and aperiodic, so $P^n$ converges to the stationary distribution, uniform by symmetry.' : 'The mass alternates between the even and odd states, so $P^n$ has no limit, although the uniform distribution is stationary.', eps > 0 ? '既約かつ非周期的なので、$P^n$ は対称性から一様な定常分布に収束します。' : '確率は偶数番目と奇数番目の状態の間を行き来するので、一様分布が定常であるにもかかわらず $P^n$ は極限をもちません。']],
+        set: { chain: 1, eps, start: 1 },
+      };
+    },
+  ];
+
+  /* ---------- 5. Polya's theorem ---------- */
+  const binomHalf = (k) => { let u = 1; for (let i = 1; i <= k; i++) u *= (2 * i - 1) / (2 * i); return u; };   // C(2k,k)/4^k
+  const fact = (m) => { let f = 1; for (let i = 2; i <= m; i++) f *= i; return f; };
+  const u3 = (k) => { let s = 0; for (let i = 0; i <= k; i++) for (let j = 0; i + j <= k; j++) { const l = k - i - j; s += (fact(k) / (fact(i) * fact(j) * fact(l))) ** 2; } return binomHalf(k) * s / 9 ** k; };
+  const G3 = 1.516386059;
+  const DIMS = [['1D', '1次元'], ['2D', '2次元'], ['3D', '3次元']];
+  Q['mc-polya'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const d = r.int(1, 4);
+        return {
+          q: [tx`For the simple random walk on $\mathbb Z^${d}$, what is the probability $P(S_2=0)$ of being back at the origin after two steps?`, tx`$\mathbb Z^${d}$ 上の単純ランダムウォークで、2ステップ後に原点に戻っている確率 $P(S_2=0)$ はいくつですか。`],
+          a: { type: 'num', v: 1 / (2 * d), show: `\\tfrac1{${2 * d}}` },
+          hint: [tx`There are $2d$ equally likely first steps; the second must undo the first.`, tx`最初のステップは等確率で $2d$ 通りあり、2歩目は1歩目を打ち消さなければなりません。`],
+          sol: [[tx`Whatever the first step, exactly one of the $${2 * d}$ possible second steps returns.`, tx`1歩目が何であれ、$${2 * d}$ 通りの2歩目のうち戻るのはちょうど1つです。`], [tx`So $P(S_2=0)=1/${2 * d}$; the more directions, the harder it is to come back.`, tx`したがって $P(S_2=0)=1/${2 * d}$ です。方向が多いほど戻りにくくなります。`]],
+          ...(d <= 3 ? { set: { dim: d } } : {}),
+        };
+      }
+      if (form === 1) {
+        const d = r.int(1, 5);
+        return {
+          q: [tx`Is the simple random walk on $\mathbb Z^${d}$ recurrent (it returns to the origin with probability $1$)?`, tx`$\mathbb Z^${d}$ 上の単純ランダムウォークは再帰的（確率 $1$ で原点に戻る）ですか。`],
+          a: { type: 'choice', v: d <= 2 ? 0 : 1, fixed: true, opts: [['Yes', 'はい'], ['No', 'いいえ']] },
+          hint: ['Pólya: the answer changes between dimension 2 and dimension 3.', 'ポーヤの定理：答えは2次元と3次元の間で変わります。'],
+          sol: [[tx`$P(S_{2k}=0)\sim2(d/4\pi k)^{d/2}$, and $\sum_kk^{-${d}/2}$ ${d <= 2 ? 'diverges' : 'converges'} for $d=${d}$.`, tx`$P(S_{2k}=0)\sim2(d/4\pi k)^{d/2}$ で、$d=${d}$ では $\sum_kk^{-${d}/2}$ は${d <= 2 ? '発散' : '収束'}します。`], [d <= 2 ? 'Infinitely many expected returns: the walk is recurrent.' : 'Finitely many expected returns: the walk is transient and escapes with positive probability.', d <= 2 ? '帰還回数の期待値が無限大なので、歩行は再帰的です。' : '帰還回数の期待値が有限なので、歩行は一時的で、正の確率で逃げ去ります。']],
+          ...(d <= 3 ? { set: { dim: d } } : {}),
+        };
+      }
+      const m = 2 * r.int(1, 20) + 1, d = r.int(1, 3);
+      return {
+        q: [tx`For the simple random walk on $\mathbb Z^${d}$, what is $P(S_{${m}}=0)$?`, tx`$\mathbb Z^${d}$ 上の単純ランダムウォークで、$P(S_{${m}}=0)$ はいくつですか。`],
+        a: { type: 'num', v: 0, tol: 1e-9 },
+        hint: ['Look at the parity of the sum of the coordinates.', '座標の和の偶奇を見ます。'],
+        sol: [['Every step changes the sum of the coordinates by $\\pm1$, so after an odd number of steps the sum is odd.', 'どのステップも座標の和を $\\pm1$ 変えるので、奇数ステップ後には和は奇数です。'], [tx`The origin has sum $0$, so $P(S_{${m}}=0)=0$: returns happen only at even times.`, tx`原点の和は $0$ なので $P(S_{${m}}=0)=0$ です。帰還は偶数時刻にしか起こりません。`]],
+        set: { dim: d },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const d = r.int(1, 3), v = d === 1 ? 3 / 8 : d === 2 ? 9 / 64 : u3(2);
+        return {
+          q: [tx`Find $P(S_4=0)$ for the simple random walk on $\mathbb Z^${d}$.`, tx`$\mathbb Z^${d}$ 上の単純ランダムウォークの $P(S_4=0)$ を求めてください。`],
+          a: { type: 'num', v, show: d === 1 ? '\\tfrac38' : d === 2 ? '\\tfrac9{64}' : '\\tfrac{90}{1296}' },
+          hint: [d === 1 ? 'Count the paths with two steps right and two left.' : d === 2 ? 'Rotating the lattice by $45^\\circ$ makes the walk two independent 1D walks.' : 'Sum over how the four steps split among the three axes: two steps on one axis, or one back-and-forth on each of two axes.', d === 1 ? '右に2歩、左に2歩の経路を数えます。' : d === 2 ? '格子を $45^\\circ$ 回すと、歩行は2つの独立な1次元の歩行になります。' : '4歩を3つの軸にどう分けるかで和をとります。1つの軸で往復2組か、2つの軸で1往復ずつです。'],
+          sol: d === 1 ? [[tx`$\binom42=6$ of the $2^4=16$ paths return.`, tx`$2^4=16$ 通りの経路のうち $\binom42=6$ 通りが戻ります。`], [tx`$P=6/16=3/8$.`, tx`$P=6/16=3/8$ です。`]]
+            : d === 2 ? [[tx`$P(S_4=0)=\big[\binom42/16\big]^2=(3/8)^2$.`, tx`$P(S_4=0)=\big[\binom42/16\big]^2=(3/8)^2$ です。`], [tx`$=9/64\approx${n(9 / 64, 4)}$, smaller than on the line because both coordinates must return.`, tx`$=9/64\approx${n(9 / 64, 4)}$ で、両方の座標が戻らなければならないので直線より小さくなります。`]]
+              : [[tx`Both steps on one axis there and back twice: $3\cdot\binom42=18$ paths; one round trip on each of two axes: $3\cdot4!=72$ paths.`, tx`1つの軸で2往復：$3\cdot\binom42=18$ 通り、2つの軸で1往復ずつ：$3\cdot4!=72$ 通りです。`], [tx`$P=90/6^4=90/1296\approx${n(v, 4)}$.`, tx`$P=90/6^4=90/1296\approx${n(v, 4)}$ です。`]],
+          set: { dim: d },
+        };
+      }
+      if (form === 1) {
+        const back = r.int(0, 1);
+        if (back) {
+          const F = r.pick([0.25, 0.34, 0.5, 0.6, 0.75]);
+          return {
+            q: [tx`A walk returns to the origin with probability $F=${n(F)}$. What is the expected number of visits to the origin, counting time $0$?`, tx`ある歩行は確率 $F=${n(F)}$ で原点に戻ります。時刻 $0$ を含めて、原点への訪問回数の期待値はいくつですか。`],
+            a: { type: 'num', v: 1 / (1 - F) },
+            hint: ['After each visit, another follows with probability $F$, independently of the past.', '各訪問の後、過去とは独立に確率 $F$ でもう1回の訪問があります。'],
+            sol: [[tx`The number of visits $V$ has $P(V=k)=F^{k-1}(1-F)$.`, tx`訪問回数 $V$ は $P(V=k)=F^{k-1}(1-F)$ を満たします。`], [tx`$E[V]=1/(1-F)=${n(1 / (1 - F), 4)}$, finite exactly when $F<1$.`, tx`$E[V]=1/(1-F)=${n(1 / (1 - F), 4)}$ で、$F<1$ のときちょうど有限です。`]],
+          };
+        }
+        return {
+          q: [tx`In three dimensions the expected number of visits to the origin, counting time $0$, is $G_3\approx${n(G3, 5)}$. Find the probability $F$ that the walk ever returns.`, tx`3次元では、時刻 $0$ を含めた原点への訪問回数の期待値は $G_3\approx${n(G3, 5)}$ です。歩行がいつか戻る確率 $F$ を求めてください。`],
+          a: { type: 'num', v: 1 - 1 / G3, rel: 0.002 },
+          hint: [tx`$G=1/(1-F)$.`, tx`$G=1/(1-F)$ です。`],
+          sol: [[tx`$F=1-1/G_3=1-1/${n(G3, 5)}$.`, tx`$F=1-1/G_3=1-1/${n(G3, 5)}$ です。`], [tx`$F\approx${n(1 - 1 / G3, 4)}$: about two walks in three never come back.`, tx`$F\approx${n(1 - 1 / G3, 4)}$ で、およそ3本に2本の歩行は二度と戻りません。`]],
+          set: { dim: 3 },
+        };
+      }
+      const k = r.int(2, 7), v = binomHalf(k), d2 = r.chance(0.4);
+      return {
+        q: [tx`Find $P(S_{${2 * k}}=0)$ for the simple random walk on ${d2 ? '$\\mathbb Z^2$' : 'the line $\\mathbb Z$'}.`, tx`${d2 ? '$\\mathbb Z^2$' : '直線 $\\mathbb Z$'} 上の単純ランダムウォークの $P(S_{${2 * k}}=0)$ を求めてください。`],
+        a: { type: 'num', v: d2 ? v * v : v, rel: 0.002 },
+        hint: [tx`On the line, choose which $${k}$ of the $${2 * k}$ steps go right: $\binom{2k}{k}2^{-2k}$.${d2 ? ' On the plane, square it.' : ''}`, tx`直線では $${2 * k}$ 歩のうちどの $${k}$ 歩が右かを選び、$\binom{2k}{k}2^{-2k}$ です。${d2 ? '平面ではそれを2乗します。' : ''}`],
+        sol: [[tx`$\binom{${2 * k}}{${k}}/4^{${k}}=${Math.round(v * 4 ** k)}/${4 ** k}=${n(v, 5)}$.`, tx`$\binom{${2 * k}}{${k}}/4^{${k}}=${Math.round(v * 4 ** k)}/${4 ** k}=${n(v, 5)}$ です。`], [d2 ? tx`Squared: $${n(v * v, 5)}$, roughly $1/(\pi k)$, whose sum diverges like $\ln n$.` : tx`This is roughly $1/\sqrt{\pi k}=${n(1 / Math.sqrt(Math.PI * k), 4)}$, whose sum diverges.`, d2 ? tx`2乗して $${n(v * v, 5)}$ で、およそ $1/(\pi k)$ です。その和は $\ln n$ のように発散します。` : tx`これはおよそ $1/\sqrt{\pi k}=${n(1 / Math.sqrt(Math.PI * k), 4)}$ で、その和は発散します。`]],
+        set: { dim: d2 ? 2 : 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const d = r.int(1, 3);
+        return {
+          q: [tx`Stirling's formula gives $P(S_{2k}=0)\sim2\big(\tfrac{d}{4\pi k}\big)^{d/2}$. Write the leading term as a function of $k$ for $d=${d}$.`, tx`スターリングの公式から $P(S_{2k}=0)\sim2\big(\tfrac{d}{4\pi k}\big)^{d/2}$ です。$d=${d}$ のときの主要項を $k$ の関数として書いてください。`],
+          a: { type: 'expr', v: `2*(${d}/(4*pi*k))^(${d}/2)`, vars: ['k'], dom: { k: [1, 50] }, lhs: [tx`$P(S_{2k}=0)\approx$`, tx`$P(S_{2k}=0)\approx$`] },
+          hint: ['Substitute $d$ and simplify; for $d=1$ it is $1/\\sqrt{\\pi k}$.', '$d$ を代入して整理します。$d=1$ なら $1/\\sqrt{\\pi k}$ です。'],
+          sol: [[d === 1 ? tx`$2(1/4\pi k)^{1/2}=1/\sqrt{\pi k}$.` : d === 2 ? tx`$2\cdot\tfrac{2}{4\pi k}=\tfrac1{\pi k}$.` : tx`$2\big(\tfrac{3}{4\pi k}\big)^{3/2}$.`, d === 1 ? tx`$2(1/4\pi k)^{1/2}=1/\sqrt{\pi k}$ です。` : d === 2 ? tx`$2\cdot\tfrac{2}{4\pi k}=\tfrac1{\pi k}$ です。` : tx`$2\big(\tfrac{3}{4\pi k}\big)^{3/2}$ です。`], [tx`The series $\sum_k$ of this ${d <= 2 ? 'diverges' : 'converges'}, so the walk is ${d <= 2 ? 'recurrent' : 'transient'}.`, tx`この項の級数 $\sum_k$ は${d <= 2 ? '発散' : '収束'}するので、歩行は${d <= 2 ? '再帰的' : '一時的'}です。`]],
+          set: { dim: d },
+        };
+      }
+      if (form === 1) {
+        const N = r.pick([400, 1000, 2000, 4000]);
+        const v = Math.sqrt(2 * N / Math.PI);
+        return {
+          q: [tx`On the line, $G(n)=\sum_{k\le n}P(S_k=0)\approx\sqrt{2n/\pi}$. Estimate the expected number of visits to the origin within $n=${N}$ steps.`, tx`直線上では $G(n)=\sum_{k\le n}P(S_k=0)\approx\sqrt{2n/\pi}$ です。$n=${N}$ ステップ以内の原点への訪問回数の期待値を見積もってください。`],
+          a: { type: 'num', v, rel: 0.02 },
+          hint: [tx`Sum $1/\sqrt{\pi k}$ over $k\le n/2$: the integral of $k^{-1/2}$ is $2\sqrt k$.`, tx`$k\le n/2$ について $1/\sqrt{\pi k}$ を足します。$k^{-1/2}$ の積分は $2\sqrt k$ です。`],
+          sol: [[tx`$\sum_{k\le n/2}\frac1{\sqrt{\pi k}}\approx\frac{2\sqrt{n/2}}{\sqrt\pi}=\sqrt{2n/\pi}$.`, tx`$\sum_{k\le n/2}\frac1{\sqrt{\pi k}}\approx\frac{2\sqrt{n/2}}{\sqrt\pi}=\sqrt{2n/\pi}$ です。`], [tx`$\sqrt{2\cdot${N}/\pi}\approx${n(v, 4)}$ visits: unbounded growth, so returns never stop.`, tx`$\sqrt{2\cdot${N}/\pi}\approx${n(v, 4)}$ 回です。際限なく増えるので、帰還は決して止まりません。`]],
+          set: { dim: 1, steps: N },
+        };
+      }
+      const k = r.int(1, 3), v = u3(k);
+      return {
+        q: [tx`In three dimensions $P(S_{2k}=0)=\binom{2k}{k}4^{-k}\sum_{i+j+l=k}\big(\tfrac{k!}{i!\,j!\,l!\,3^k}\big)^2$. Evaluate it for $k=${k}$.`, tx`3次元では $P(S_{2k}=0)=\binom{2k}{k}4^{-k}\sum_{i+j+l=k}\big(\tfrac{k!}{i!\,j!\,l!\,3^k}\big)^2$ です。$k=${k}$ のときの値を求めてください。`],
+        a: { type: 'num', v, rel: 0.002 },
+        hint: ['List the triples $(i,j,l)$ with $i+j+l=k$; each counts the round trips along one axis.', '$i+j+l=k$ となる組 $(i,j,l)$ を書き出します。それぞれが1つの軸に沿った往復の数です。'],
+        sol: [[tx`$\binom{${2 * k}}{${k}}4^{-${k}}=${n(binomHalf(k), 5)}$, and the sum over triples is $${n(v / binomHalf(k), 5)}$.`, tx`$\binom{${2 * k}}{${k}}4^{-${k}}=${n(binomHalf(k), 5)}$ で、組についての和は $${n(v / binomHalf(k), 5)}$ です。`], [tx`$P(S_{${2 * k}}=0)\approx${n(v, 5)}$, already falling like $k^{-3/2}$, fast enough for the series to converge.`, tx`$P(S_{${2 * k}}=0)\approx${n(v, 5)}$ で、すでに $k^{-3/2}$ のように減っており、級数が収束するのに十分な速さです。`]],
+        set: { dim: 3 },
+      };
+    },
+  ];
+
+  /* ---------- 6. ergodic theorem, mixing, PageRank ---------- */
+  function prIter(links, alpha) {
+    const N = links.length; let v = new Array(N).fill(1 / N);
+    for (let it = 0; it < 2000; it++) {
+      const w = new Array(N).fill((1 - alpha) / N);
+      links.forEach((out, i) => { if (out.length) out.forEach((j) => { w[j] += alpha * v[i] / out.length; }); else for (let j = 0; j < N; j++) w[j] += alpha * v[i] / N; });
+      v = w;
+    }
+    return v;
+  }
+  Q['mc-pagerank'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const N = r.int(4, 10), m = r.int(1, 4), a = r.pick([0.5, 0.75, 0.8, 0.85, 0.9]), v = a / m + (1 - a) / N;
+        return {
+          q: [tx`A web has $N=${N}$ pages and damping $\alpha=${n(a)}$. Page $i$ has $${m}$ outgoing link${m > 1 ? 's' : ''}, one of them to page $j$. Find the Google-matrix entry $G_{ij}$.`, tx`ページ数 $N=${N}$、減衰係数 $\alpha=${n(a)}$ のウェブがあります。ページ $i$ には $${m}$ 本の外向きリンクがあり、その1本がページ $j$ へ向かいます。Google 行列の成分 $G_{ij}$ を求めてください。`],
+          a: { type: 'num', v, rel: 0.002 },
+          hint: [tx`Follow a link (probability $\alpha$, split among the links) or jump uniformly (probability $1-\alpha$, split among all pages).`, tx`リンクをたどる（確率 $\alpha$ をリンクで等分）か、一様に跳ぶ（確率 $1-\alpha$ を全ページで等分）かのどちらかです。`],
+          sol: [[tx`$G_{ij}=\alpha/${m}+(1-\alpha)/${N}=${n(a / m, 4)}+${n((1 - a) / N, 4)}$.`, tx`$G_{ij}=\alpha/${m}+(1-\alpha)/${N}=${n(a / m, 4)}+${n((1 - a) / N, 4)}$ です。`], [tx`$G_{ij}=${n(v, 4)}$. Even a page with no link from $i$ gets $${n((1 - a) / N, 4)}>0$, which is what makes $G$ irreducible.`, tx`$G_{ij}=${n(v, 4)}$ です。$i$ からリンクのないページも $${n((1 - a) / N, 4)}>0$ を受け取り、これが $G$ を既約にしています。`]],
+          set: { alpha: a },
+        };
+      }
+      if (form === 1) {
+        let x, y; do { x = r.shuffle([r.int(1, 6), r.int(1, 6), r.int(1, 6)]); y = r.shuffle([r.int(1, 6), r.int(1, 6), r.int(1, 6)]); } while (x.join() === y.join());
+        const sx = x.reduce((s, t) => s + t, 0), sy = y.reduce((s, t) => s + t, 0), mu = x.map((t) => t / sx), nu = y.map((t) => t / sy);
+        const d = 0.5 * mu.reduce((s, t, i) => s + Math.abs(t - nu[i]), 0);
+        return {
+          q: [tx`Find the total variation distance between $\mu=(${mu.map((t) => n(t, 3)).join(',\\ ')})$ and $\nu=(${nu.map((t) => n(t, 3)).join(',\\ ')})$.`, tx`$\mu=(${mu.map((t) => n(t, 3)).join(',\\ ')})$ と $\nu=(${nu.map((t) => n(t, 3)).join(',\\ ')})$ の全変動距離を求めてください。`],
+          a: { type: 'num', v: d, tol: 0.003 },
+          hint: [tx`$\|\mu-\nu\|_{TV}=\tfrac12\sum_j|\mu_j-\nu_j|$.`, tx`$\|\mu-\nu\|_{TV}=\tfrac12\sum_j|\mu_j-\nu_j|$ です。`],
+          sol: [[tx`The absolute differences are $${mu.map((t, i) => n(Math.abs(t - nu[i]), 3)).join(',\\ ')}$.`, tx`差の絶対値は $${mu.map((t, i) => n(Math.abs(t - nu[i]), 3)).join(',\\ ')}$ です。`], [tx`Half their sum is $${n(d, 3)}$: the largest difference in probability the two give to any event.`, tx`その和の半分は $${n(d, 3)}$ で、2つの分布がある事象に与える確率の差の最大値です。`]],
+        };
+      }
+      const N = r.int(3, 12);
+      return {
+        q: [tx`In a web of $N=${N}$ pages, the surfer is on a page with no outgoing links. What is the probability that the next page is any particular page, whatever $\alpha$ is?`, tx`$N=${N}$ ページのウェブで、閲覧者が外向きリンクのないページにいます。$\alpha$ によらず、次のページが特定のある1ページである確率はいくつですか。`],
+        a: { type: 'num', v: 1 / N, show: `\\tfrac1{${N}}` },
+        hint: ['A dangling page is treated as linking to every page.', 'リンクのないページは、すべてのページにリンクしているものとして扱います。'],
+        sol: [[tx`Following a link means a uniform choice: $\alpha/${N}$; jumping is also uniform: $(1-\alpha)/${N}$.`, tx`リンクをたどることは一様な選択 $\alpha/${N}$ で、跳躍も一様 $(1-\alpha)/${N}$ です。`], [tx`Together $1/${N}$: the row of a dangling page is uniform.`, tx`合わせて $1/${N}$ で、リンクのないページの行は一様です。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const a = r.pick([0.5, 0.7, 0.8, 0.85, 0.9, 0.95]), e = r.pick([0.25, 0.1, 0.01, 0.001]), k = Math.ceil(Math.log(e) / Math.log(a) - 1e-12);
+        return {
+          q: [tx`The distance to PageRank satisfies $\|\mu_n-\pi\|_{TV}\le\alpha^n$. With $\alpha=${n(a)}$, after how many steps is it guaranteed to be at most $${n(e)}$?`, tx`ページランクまでの距離は $\|\mu_n-\pi\|_{TV}\le\alpha^n$ を満たします。$\alpha=${n(a)}$ のとき、何ステップ後に $${n(e)}$ 以下になることが保証されますか。`],
+          a: { type: 'int', v: k },
+          hint: [tx`Solve $\alpha^n\le\varepsilon$: $n\ge\ln\varepsilon/\ln\alpha$.`, tx`$\alpha^n\le\varepsilon$ を解くと $n\ge\ln\varepsilon/\ln\alpha$ です。`],
+          sol: [[tx`$\ln${n(e)}/\ln${n(a)}=${n(Math.log(e) / Math.log(a), 4)}$.`, tx`$\ln${n(e)}/\ln${n(a)}=${n(Math.log(e) / Math.log(a), 4)}$ です。`], [tx`So $n=${k}$ steps suffice from any start; the bound depends on $\alpha$, not on the size of the web.`, tx`したがってどの出発点からも $n=${k}$ ステップで十分です。この上界はウェブの大きさではなく $\alpha$ で決まります。`]],
+          ...(a >= 0.5 && k <= 40 ? { set: { alpha: a, steps: k } } : {}),
+        };
+      }
+      if (form === 1) {
+        const a = r.pick([0.5, 0.6, 0.75, 0.85, 0.9]), v = 1 / (2 + a);
+        return {
+          q: [tx`A two-page web: page $1$ links to page $2$, and page $2$ has no links. With damping $\alpha=${n(a)}$, find the PageRank $\pi_1$.`, tx`2ページのウェブで、ページ $1$ はページ $2$ にリンクし、ページ $2$ にはリンクがありません。減衰係数 $\alpha=${n(a)}$ のとき、ページランク $\pi_1$ を求めてください。`],
+          a: { type: 'num', v, rel: 0.002 },
+          hint: [tx`Page $1$ receives only jumps: $(1-\alpha)/2$ from page $1$ and $\tfrac12$ from the dangling page $2$.`, tx`ページ $1$ が受け取るのは跳躍だけで、ページ $1$ から $(1-\alpha)/2$、リンクのないページ $2$ から $\tfrac12$ です。`],
+          sol: [[tx`$\pi_1=\pi_1\frac{1-\alpha}2+\pi_2\cdot\frac12$ with $\pi_2=1-\pi_1$.`, tx`$\pi_2=1-\pi_1$ として $\pi_1=\pi_1\frac{1-\alpha}2+\pi_2\cdot\frac12$ です。`], [tx`So $\pi_1(1+\tfrac\alpha2)=\tfrac12$ and $\pi_1=\frac1{2+\alpha}=${n(v, 4)}$: the page that is linked to gets the larger share.`, tx`したがって $\pi_1(1+\tfrac\alpha2)=\tfrac12$ で $\pi_1=\frac1{2+\alpha}=${n(v, 4)}$ です。リンクされている側のページが大きな割合を得ます。`]],
+          set: { alpha: a },
+        };
+      }
+      const p = r.step(0.1, 0.9, 0.1), q = r.step(0.1, 0.9, 0.1), f = [r.int(0, 5), r.int(0, 5)];
+      const pi = q / (p + q), avg = pi * f[0] + (1 - pi) * f[1];
+      return {
+        q: [tx`A two-state chain moves $A\to B$ with probability $${n(p)}$ and $B\to A$ with probability $${n(q)}$. It earns $${f[0]}$ per step in $A$ and $${f[1]}$ per step in $B$. What is the long-run average earning per step?`, tx`2状態の連鎖が確率 $${n(p)}$ で $A\to B$、確率 $${n(q)}$ で $B\to A$ と移ります。$A$ では1ステップあたり $${f[0]}$、$B$ では $${f[1]}$ を得ます。長期的な1ステップあたりの平均の稼ぎはいくつですか。`],
+        a: { type: 'num', v: avg, rel: 0.002 },
+        hint: ['By the ergodic theorem the time average equals the average under the stationary distribution.', 'エルゴード定理により、時間平均は定常分布での平均に等しくなります。'],
+        sol: [[tx`$\pi=\big(\tfrac{q}{p+q},\tfrac{p}{p+q}\big)=(${n(pi, 4)},\ ${n(1 - pi, 4)})$.`, tx`$\pi=\big(\tfrac{q}{p+q},\tfrac{p}{p+q}\big)=(${n(pi, 4)},\ ${n(1 - pi, 4)})$ です。`], [tx`Average $=${n(pi, 4)}\cdot${f[0]}+${n(1 - pi, 4)}\cdot${f[1]}=${n(avg, 4)}$, almost surely, whatever the start.`, tx`平均 $=${n(pi, 4)}\cdot${f[0]}+${n(1 - pi, 4)}\cdot${f[1]}=${n(avg, 4)}$ で、出発点によらず確率 $1$ でこの値になります。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        return {
+          q: [tx`For the two-page web where page $1$ links to page $2$ and page $2$ has no links, write $\pi_1$ as a function of the damping $a=\alpha$.`, tx`ページ $1$ がページ $2$ にリンクし、ページ $2$ にリンクがない2ページのウェブで、$\pi_1$ を減衰係数 $a=\alpha$ の関数として書いてください。`],
+          a: { type: 'expr', v: '1/(2+a)', vars: ['a'], dom: { a: [0.1, 0.95] }, lhs: ['$\\pi_1(a) =$', '$\\pi_1(a) =$'] },
+          hint: [tx`Balance the probability flowing into page $1$ with $\pi_1$ itself.`, tx`ページ $1$ に流れ込む確率と $\pi_1$ 自身をつり合わせます。`],
+          sol: [[tx`Inflow to page $1$: $\pi_1\frac{1-a}2+(1-\pi_1)\frac12$.`, tx`ページ $1$ への流入は $\pi_1\frac{1-a}2+(1-\pi_1)\frac12$ です。`], [tx`Setting it equal to $\pi_1$ gives $\pi_1=\frac1{2+a}$: from $\tfrac12$ at $a=0$ down to $\tfrac13$ as $a\to1$.`, tx`それを $\pi_1$ に等しいとおくと $\pi_1=\frac1{2+a}$ です。$a=0$ では $\tfrac12$ で、$a\to1$ で $\tfrac13$ まで下がります。`]],
+        };
+      }
+      if (form === 1) {
+        const a = r.pick([0.5, 0.7, 0.85, 0.9]), ask = r.int(0, 2), v = prIter([[1], [2], [0, 1]], a)[ask];
+        return {
+          q: [tx`Three pages: $1\to2$, $2\to3$, and $3$ links to both $1$ and $2$. With $\alpha=${n(a)}$, find the PageRank of page $${ask + 1}$.`, tx`3つのページで、$1\to2$、$2\to3$、$3$ は $1$ と $2$ の両方にリンクしています。$\alpha=${n(a)}$ のとき、ページ $${ask + 1}$ のページランクを求めてください。`],
+          a: { type: 'num', v, rel: 0.004 },
+          hint: [tx`Write $\pi_j=\frac{1-\alpha}3+\alpha\sum_{i\to j}\pi_i/\text{out}(i)$ for each page and solve.`, tx`各ページについて $\pi_j=\frac{1-\alpha}3+\alpha\sum_{i\to j}\pi_i/\text{out}(i)$ と書いて解きます。`],
+          sol: [[tx`$\pi_1=c+\tfrac\alpha2\pi_3$, $\pi_2=c+\alpha\pi_1+\tfrac\alpha2\pi_3$, $\pi_3=c+\alpha\pi_2$, with $c=\frac{1-\alpha}3$.`, tx`$c=\frac{1-\alpha}3$ として $\pi_1=c+\tfrac\alpha2\pi_3$、$\pi_2=c+\alpha\pi_1+\tfrac\alpha2\pi_3$、$\pi_3=c+\alpha\pi_2$ です。`], [tx`Solving gives $\pi_${ask + 1}\approx${n(v, 4)}$${ask === 0 ? ': page 1 receives only half of page 3, so it ranks lowest.' : '.'}`, tx`解くと $\pi_${ask + 1}\approx${n(v, 4)}$ です。${ask === 0 ? 'ページ 1 はページ 3 の半分しか受け取らないので、順位が最も低くなります。' : ''}`]],
+        };
+      }
+      const a = r.pick([0.5, 0.6, 0.75, 0.85, 0.9, 0.95]), k = Math.ceil(Math.log(4) / Math.log(1 / a) - 1e-12);
+      return {
+        q: [tx`Using only $\|\mu_n-\pi\|_{TV}\le\alpha^n$, give an upper bound for the mixing time $t_{\rm mix}(1/4)$ of a Google chain with $\alpha=${n(a)}$, on any web.`, tx`$\|\mu_n-\pi\|_{TV}\le\alpha^n$ だけを使って、$\alpha=${n(a)}$ の Google 連鎖の混合時間 $t_{\rm mix}(1/4)$ の上界を、どんなウェブについても成り立つ形で求めてください。`],
+        a: { type: 'int', v: k },
+        hint: [tx`The first $n$ with $\alpha^n\le\tfrac14$.`, tx`$\alpha^n\le\tfrac14$ となる最初の $n$ です。`],
+        sol: [[tx`$n\ge\ln4/\ln(1/\alpha)=${n(Math.log(4) / Math.log(1 / a), 4)}$.`, tx`$n\ge\ln4/\ln(1/\alpha)=${n(Math.log(4) / Math.log(1 / a), 4)}$ です。`], [tx`So $t_{\rm mix}(1/4)\le${k}$; for the six pages in the figure the true value is at most this, often smaller.`, tx`したがって $t_{\rm mix}(1/4)\le${k}$ です。図の6ページでは実際の値はこれ以下で、もっと小さいことも多くあります。`]],
+        set: { alpha: a },
+      };
+    },
+  ];
 })();

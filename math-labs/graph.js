@@ -104,6 +104,13 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'fourier-transform': ['quantum-mechanics', 'distributions'],
+    'limit-theorems': ['statistics-inference', 'random-matrices'],
+    'hilbert-spaces': ['special-functions', 'quantum-mechanics'],
+    'railway-wheelsets': ['vibration-resonance', 'dynamical-systems'],
+    'relativistic-electrodynamics': ['electromagnetism', 'general-relativity'],
+    'tower-cranes': ['vibration-resonance', 'control-theory'],
+    'complex-analysis': ['harmonic-functions', 'conformal-maps', 'riemann-surfaces'],
     'homology': ['fundamental-group', 'surfaces'],
     'classical-field-theory': ['special-relativity', 'lie-groups'],
     'banach-spaces': ['uniform-convergence', 'fourier-analysis'],
@@ -122,11 +129,11 @@
     'partial-differential-equations': ['classical-mechanics', 'thermodynamics'],
     'linear-algebra': ['quantum-mechanics', 'calculus-of-variations'],
     'fourier-analysis': ['optics', 'information-theory'],
-    'dynamical-systems': ['classical-mechanics'],
+    'dynamical-systems': ['classical-mechanics', 'nonlinear-oscillators-chaos', 'geophysical-fluids'],
     'differential-geometry': ['calculus-of-variations', 'algebraic-topology'],
     'statistical-mechanics': ['thermodynamics', 'probability-inference', 'quantum-mechanics'],
     'measure-theory': ['probability-inference', 'numerical-analysis', 'partial-differential-equations'],
-    'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory'],
+    'markov-chains': ['probability-inference', 'dynamical-systems', 'information-theory', 'stochastic-processes', 'spectral-graph-theory'],
     'differential-forms': ['differential-geometry', 'algebraic-topology', 'electromagnetism'],
     'general-relativity': ['special-relativity', 'differential-geometry', 'classical-mechanics'],
     'functional-analysis': ['measure-theory', 'linear-algebra', 'numerical-analysis'],
@@ -303,6 +310,13 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'fourier-transform': ['fourier-analysis', 'multiple-integrals'],
+    'limit-theorems': ['probability-inference', 'measure-theory'],
+    'hilbert-spaces': ['functional-analysis', 'linear-operators'],
+    'railway-wheelsets': ['rigid-body-dynamics', 'friction'],
+    'relativistic-electrodynamics': ['special-relativity', 'radiation-antennas', 'tensor-calculus'],
+    'tower-cranes': ['classical-mechanics', 'structural-mechanics'],
+    'complex-analysis': ['vector-calculus', 'sequences-series'],
     'homology': ['algebraic-topology', 'modules'],
     'classical-field-theory': ['lagrangian-mechanics', 'linear-waves', 'calculus-of-variations'],
     'banach-spaces': ['metric-spaces', 'functional-analysis'],
@@ -456,7 +470,7 @@
     'linear-waves': ['partial-differential-equations', 'fourier-analysis'], // The wave equation, Fourier components
     'electrostatics': ['electromagnetism', 'vector-calculus', 'partial-differential-equations'], // Fields and charges, Gauss's theorem, Laplace's equation
     'numerical-analysis': ['calculus'],                    // Derivatives and integrals
-    'dynamical-systems': ['calculus'],                    // Derivatives and integrals
+    'dynamical-systems': ['calculus', 'ordinary-differential-equations', 'linear-algebra'],                    // Derivatives and integrals
     'partial-differential-equations': ['calculus'],                    // Derivatives and integrals
     'fourier-analysis': ['calculus'],                    // Derivatives and integrals
     // Undergraduate pure math core, batch 1 (December 2026)
