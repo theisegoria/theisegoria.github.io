@@ -334,7 +334,13 @@ slips in is still checked and gets rewritten to a word on the next run.
 reading order, each with a group (foundations, analysis, geometry,
 applications, physics). `python3 tools/build-math-hub.py` writes the `<main>`
 of both hubs from it, so an entry appears once and every group has a jump
-link; `--check` reports a stale hub. The kit-built topic pages come from
+link; `--check` reports a stale hub. Physics is long enough to read in parts: every physics entry
+also carries a `part` (mechanics, electromagnetism, thermal, fluids, quantum,
+condensed, particles, cosmos, methods; names and order in `PHYSICS_PARTS` in
+the builder), and the hub shows one section per non-empty part under a short
+Physics head with jump links. Queued physics topics in `math-labs/queue.json`
+carry their part too, and `integrate.py` copies it into the JSON; an entry
+with no part lands under "More physics" and the builder warns. The kit-built topic pages come from
 `math-labs/` (see its README and KIT.md); `math-labs/integrate.py` runs the
 hub builder for you. The same JSON drives the Math encyclopedia breadcrumb
 and library category.

@@ -17,13 +17,21 @@ R = Path(__file__).resolve().parents[1]
 data = json.loads((R / 'math-labs/content.json').read_text())
 p = R / 'tools/math-encyclopedia.json'
 entries = json.loads(p.read_text())
+# a physics topic's hub part (see PHYSICS_PARTS in tools/build-math-hub.py) comes
+# from content.json if set there, else from its queue.json entry
+queue = json.loads((R / 'math-labs/queue.json').read_text())
+queued_part = {q['slug']: q['part'] for k, v in queue.items() if isinstance(v, list) for q in v if q.get('part')}
 added = 0
 for t in data:
     route = '/' + t['slug'] + '/'
     if not any(e['route'] == route for e in entries):
-        entries.append(dict(title=t['title'][0], title_ja=t['title'][1], route=route, route_ja='/ja' + route,
-                            description=t['description'][0], description_ja=t['description'][1], group=t['group'],
-                            added=datetime.datetime.now().astimezone().isoformat(timespec='seconds')[:19]))
+        e = dict(title=t['title'][0], title_ja=t['title'][1], route=route, route_ja='/ja' + route,
+                 description=t['description'][0], description_ja=t['description'][1], group=t['group'])
+        part = t.get('part') or queued_part.get(t['slug'])
+        if t['group'] == 'physics' and part:
+            e['part'] = part
+        e['added'] = datetime.datetime.now().astimezone().isoformat(timespec='seconds')[:19]
+        entries.append(e)
         added += 1
 p.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n')
 

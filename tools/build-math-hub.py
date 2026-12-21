@@ -6,7 +6,8 @@ tools/math-encyclopedia.json.
 The JSON is the single list of encyclopedia entries: one record per page, in
 reading order, each with a group. This script writes the page-contents nav and
 one section per group, so an entry appears exactly once and every group has a
-jump link. Everything outside <main> (head, shell, footer) is left alone.
+jump link. Physics is split into parts (see PHYSICS_PARTS). Everything
+outside <main> (head, shell, footer) is left alone.
 
     python3 tools/build-math-hub.py            # write both hubs
     python3 tools/build-math-hub.py --check    # exit 1 if either hub is stale
@@ -25,6 +26,22 @@ GROUPS = [
     ('physics', 'Physics', '物理'),
     ('engineering', 'Engineering: machines, devices and flight', '工学：機械・機器・飛行'),
 ]
+# Physics is long enough to read in parts. Each physics entry carries a `part`
+# (one of these keys) in the JSON; the hub shows one section per non-empty part,
+# in this order, after a short Physics head with jump links. An entry with no or
+# an unknown part is listed last under "More physics" and the script warns.
+PHYSICS_PARTS = [
+    ('mechanics', 'Mechanics and waves', '力学と波動'),
+    ('electromagnetism', 'Electromagnetism and optics', '電磁気学と光学'),
+    ('thermal', 'Heat and statistical physics', '熱と統計物理'),
+    ('fluids', 'Fluids, plasmas and living systems', '流体・プラズマ・生体物理'),
+    ('quantum', 'Quantum physics', '量子物理'),
+    ('condensed', 'Condensed matter', '物性物理'),
+    ('particles', 'Nuclear and particle physics', '原子核と素粒子'),
+    ('cosmos', 'Relativity, astrophysics and cosmology', '相対論・宇宙物理・宇宙論'),
+    ('methods', 'Methods, computation and the lab', '方法・計算・実験'),
+]
+PART_OTHER = ('other', 'More physics', 'その他の物理')
 ATLAS = [('topology', 'Topology', '位相空間'), ('metric', 'Metric spaces', '距離空間'), ('real', 'Real analysis', '実解析'),
          ('complex', 'Complex analysis', '複素解析'), ('functional', 'Functional analysis', '関数解析')]
 PDFS = [('/structure-before-algebra.pdf', 'Structure Before Algebra'), ('/jacobians-wronskians-hessians.pdf', 'Jacobians, Wronskians &amp; Hessians'),
@@ -75,6 +92,39 @@ def card(e, ja):
             f'<span class="d">{esc(e["description_ja" if ja else "description"])}</span>{tail}</a>')
 
 
+WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+
+
+def physics_parts(items):
+    """The non-empty physics parts, in PHYSICS_PARTS order, each with its entries
+    in JSON reading order. Entries with no or an unknown part go last."""
+    keys = {k for k, _, _ in PHYSICS_PARTS}
+    parts = [(p, [e for e in items if e.get('part') == p[0]]) for p in PHYSICS_PARTS]
+    stray = [e for e in items if e.get('part') not in keys]
+    if stray:
+        print('warning: physics entries with no known part: ' + ', '.join(e['route'] for e in stray), file=sys.stderr)
+        parts.append((PART_OTHER, stray))
+    return [(p, es) for p, es in parts if es]
+
+
+def physics_sections(items, en, j, ja):
+    """The Physics head (count and jump links to each part), then one section per part."""
+    esc = html.escape
+    parts = physics_parts(items)
+    n = len(parts)
+    links = ' · '.join(f'<a href="#physics-{k}">{esc(pj if ja else pe)}</a>' for (k, pe, pj), _ in parts)
+    label = f'{len(items)}件・{n}部' if ja else f'{len(items)} entries in {WORDS[n] if n < len(WORDS) else n} parts'
+    note = f'順に読むことも、各部へ直接進むこともできます：{links}' if ja else f'Read in order, or go straight to a part: {links}'
+    out = [f'<section class="section" id="physics"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
+           f'<p class="label">{label}</p><p class="section-note">{note}</p></div></section>']
+    for (k, pe, pj), es in parts:
+        out.append(f'<section class="section" id="physics-{k}"><div class="section-head"><h2>{esc(pj if ja else pe)}</h2>'
+                   f'<p class="label">{"物理・" + str(len(es)) + "件" if ja else "Physics · " + str(len(es)) + " entries"}</p></div><div class="index">')
+        out += [card(e, ja) for e in es]
+        out.append('</div></section>')
+    return out
+
+
 def main_html(ja):
     esc = html.escape
     count = len(DATA)
@@ -93,6 +143,9 @@ def main_html(ja):
     out.append('</nav>')
     for g, en, j in groups:
         items = [e for e in DATA if e['group'] == g]
+        if g == 'physics':
+            out += physics_sections(items, en, j, ja)
+            continue
         out.append(f'<section class="section" id="{g}"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
                    f'<p class="label">{len(items)}{"件" if ja else " entries"}</p></div><div class="index">')
         out += [card(e, ja) for e in items]
