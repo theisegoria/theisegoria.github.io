@@ -80,7 +80,11 @@ def thumb(e, ja=False):
     letter, so the grid stays even."""
     slug = e['route'].strip('/').replace('/', '-')
     if (THUMBS / f'{slug}.webp').exists():
-        return f'<span class="th"><img src="/assets/thumbs/{slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></span>'
+        # A dark-theme shot of the same figure, when there is one, shows in the dark theme (see .th-dark in isegoria.css).
+        dark = (f'<img class="th-dark" src="/assets/thumbs/{slug}-dark.webp" alt="" width="640" height="400" loading="lazy" decoding="async">'
+                if (THUMBS / f'{slug}-dark.webp').exists() else '')
+        return (f'<span class="th"><img class="th-light" src="/assets/thumbs/{slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">'
+                f'{dark}</span>')
     return f'<span class="th is-blank" aria-hidden="true">{html.escape((e["title_ja"] if ja else e["title"])[:1])}</span>'
 
 

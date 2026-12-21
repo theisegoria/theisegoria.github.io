@@ -25,6 +25,24 @@
 }
 html[lang="ja"] { line-break: strict; word-break: normal; }
 
+/* interactive*.js reads --ink, --ink-soft, --line, --card, --teal, --coral and --gold with
+   getComputedStyle and paints canvases with them. Custom properties come back unresolved,
+   so these must be plain colors, not light-dark(): the token values, per theme. */
+html.ig-document.ig-editorial, :root {
+  --ink: #1b1917; --ink-soft: #5f5850; --line: #e4ded4; --card: #f2efe8;
+  --teal: #1d6f7a; --teal-deep: #175a63; --coral: #b4553a; --gold: #8a6a1f; --navy: #1b1917;
+}
+html.ig-document.ig-editorial[data-theme="dark"], :root[data-theme="dark"] {
+  --ink: #ece7df; --ink-soft: #ada498; --line: #2c2825; --card: #1a1816;
+  --teal: #5fb9c6; --teal-deep: #7fcdd8; --coral: #e08a6a; --gold: #d2a94e; --navy: #0d0c0a;
+}
+@media (prefers-color-scheme: dark) {
+  html.ig-document.ig-editorial:not([data-theme="light"]), :root:not([data-theme="light"]) {
+    --ink: #ece7df; --ink-soft: #ada498; --line: #2c2825; --card: #1a1816;
+    --teal: #5fb9c6; --teal-deep: #7fcdd8; --coral: #e08a6a; --gold: #d2a94e; --navy: #0d0c0a;
+  }
+}
+
 /* ---------- page ground ---------- */
 body {
   background: var(--paper) !important;   /* drop the teal radial wash */

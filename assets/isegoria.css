@@ -729,3 +729,13 @@ a:hover { color: var(--c-accent); text-decoration-color: currentColor; }
 .sheet-row .formats a { display: inline-block; padding: var(--s-2) 0; color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-rule-strong); text-underline-offset: .22em; }
 .sheet-row .formats a:hover { color: var(--c-accent); text-decoration-color: currentColor; }
 .sheet-row .formats a.topic { margin-left: var(--s-2); padding-left: var(--s-4); border-left: 1px solid var(--c-rule); }
+
+/* tiles: the dark-theme shot of a figure replaces the light one in the dark theme */
+.th .th-dark { display: none; }
+:root[data-theme="dark"] .th:has(.th-dark) .th-light { display: none; }
+:root[data-theme="dark"] .th .th-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .th:has(.th-dark) .th-light { display: none; }
+  :root:not([data-theme]) .th .th-dark { display: block; }
+}
+:root[data-theme="dark"] .index .th img { filter: none; }
