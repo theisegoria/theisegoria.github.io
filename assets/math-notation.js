@@ -44,6 +44,18 @@ function convert(raw){
 }
 const ESC=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function mathHTML(raw,authored=false){const tex=authored?raw:convert(raw),key=tex;if(cache.has(key))return cache.get(key);try{const html=katex.renderToString(tex,{throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'});cache.set(key,html);return html;}catch(e){errors.push({raw,tex,message:e.message});return ESC(raw);}}
+// Ordinals ("1. Order matters"), counts ("the 256 rules", "28 ページ"), years in prose
+// ("1854", "© 2026") and hyphenated compounds ("26-page", "2-plane", "3-SAT") are words,
+// not formulas: typesetting them turns list numbers into math and hyphens into minus signs.
+function keepPlain(s,start,end,raw){
+ const before=s.slice(0,start),after=s.slice(end),mathBefore=/[=<>+*\/^_−-]\s*$/.test(before);
+ if(/^\d+$/.test(raw)&&/^\s*$/.test(before)&&/^[.)]/.test(after))return true;
+ if(/^\d+(?:[.,]\d+)?-[A-Za-z]*$/.test(raw)&&(/[A-Za-z]$/.test(raw)||/^[A-Za-z]/.test(after)))return true;
+ if(/^[12]\d{3}$/.test(raw)&&!mathBefore&&!/^\s*[=<>+*\/^_−]/.test(after))return true;
+ const next=after.match(/^\s*([A-Za-z]+|[\u3040-\u30ff\u4e00-\u9fff])/);
+ if(/^\d+$|^\d{1,3}(?:,\d{3})+$/.test(raw)&&!mathBefore&&next&&!MATH_VERBS.has(next[1]))return true;
+ return false;
+}
 function runs(s){
  const list=[];const re=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|(?:[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ]+|[0-9]+(?:[.,][0-9]+)*(?:[eE][+−-]?[0-9]+)?|[α-ωΑ-Ωℝℂℕℤℚ∅∞∫∑∏∂∇√ℓ½⅓⅔¼¾]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷ₀-₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ]+|[⁄=<>≤≥≠≈≃∝+−*/^_:→↦∈∉∩∪⊆⊂⊊∖∀∃⇔⇒×·⋅∘⋯…′″°±∣∥∼≡∧∨¬⊕⊗%()[\]{},|.-])/g;
  let current=null;
@@ -51,7 +63,7 @@ function runs(s){
   if(raw&&( /\d|[α-ωΑ-Ωℝℂℕℤℚ∅∞∫∑∏∂∇√ℓ½⅓⅔¼¾]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉]/.test(raw)||/[A-Za-z].*[=<>≤≥≠≈∝+−*/^→↦∈]/.test(raw)||/^[A-HJ-Zb-z]$/.test(raw))){
    // Keep prose punctuation and unmatched parentheses outside the formula.
    let start=a,end=a+raw.length;while(raw.startsWith('(')&&!raw.includes(')')){raw=raw.slice(1);start++;}while(raw.endsWith(')')&&(raw.match(/\)/g)||[]).length>(raw.match(/\(/g)||[]).length){raw=raw.slice(0,-1);end--;}
-   if(raw)list.push({start,end,raw});
+   if(raw&&!keepPlain(s,start,end,raw))list.push({start,end,raw});
   }current=null;};
  for(const m of s.matchAll(re)){if(m[1]!==undefined||m[2]!==undefined||m[3]!==undefined){finish();list.push({start:m.index,end:m.index+m[0].length,raw:m[1]??m[2]??m[3],authored:true,display:m[1]!==undefined||m[3]!==undefined});continue;}
   const token=m[0],isWord=/^[A-Za-z]+$/.test(token),valid=!isWord||token.length===1||words.has(token)||/^[A-Z]{1,3}$/.test(token)||['dx','dy','dt','df','px','az','bc','cz','ad','dxdy','bh','aq','Pq','na','xy','xz','yz','xyy','Py','Pμ','Qx','Qy'].includes(token);
@@ -59,13 +71,14 @@ function runs(s){
   if(isWord&&token.length===1){const prev=s[m.index-1]||'';if(prev==='’'||prev==="'"||/[µμ]/.test(prev)){finish();continue;}
    const after=s.slice(m.index+1).match(/^\s+([a-z][a-z]+|[0-9])/),article=after&&!MATH_VERBS.has(after[1]);
    if(token==='a'&&article){finish();continue;}
-   if(token==='A'&&article){const before=s.slice(0,m.index);if(/^\s*$/.test(before)||/[.!?:;]["”’)]?\s+$/.test(before)||/[(“"]\s*$/.test(before)){finish();continue;}}}
+   if(token==='A'||token==='I'){const before=s.slice(0,m.index),next=s.slice(m.index+1).match(/^\s+([A-Za-z][a-z]*|[0-9])/),prose=next&&!MATH_VERBS.has(next[1]);
+    if(prose&&(/^\s*$/.test(before)||/[.!?:;]["”’)]?\s+$/.test(before)||/[(“"]\s*$/.test(before))){finish();continue;}}}
   const gap=current?s.slice(current.end,m.index):'';if(current&&(!/^\s*$/.test(gap)||gap.includes('\n\n')))finish();
   if(!current)current={start:m.index,end:m.index+token.length};else current.end=m.index+token.length;
  }finish();return list;
 }
 function inlineHTML(text){let result='',last=0;for(const r of runs(text)){result+=ESC(text.slice(last,r.start))+'<span class="ig-latex'+(r.display?' ig-latex-display':'')+'" data-ig-tex="'+ESC(r.authored?r.raw:convert(r.raw))+'">'+mathHTML(r.raw,r.authored)+'</span>';last=r.end;}return result+ESC(text.slice(last));}
-const skip='#ig-header,#ig-breadcrumb,#ig-footer,script,style,pre,code,textarea,input,select,option,noscript,.katex,.MathJax,mjx-container,[data-ig-tex],[data-ig-no-math],.ig-canvas-math,[contenteditable="true"]';
+const skip='#ig-header,#ig-breadcrumb,#ig-footer,footer,.prereq,script,style,pre,code,textarea,input,select,option,noscript,.katex,.MathJax,mjx-container,[data-ig-tex],[data-ig-no-math],.ig-canvas-math,[contenteditable="true"]';
 const sourceNodes=new Map(),svgNodes=new WeakMap();let ready=!!window.katex,observer,timer;
 function richRaw(node){if(node.nodeType===3)return node.data;if(node.nodeType!==1)return '';if(node.tagName==='BR')return '\n';if(node.tagName==='SUB')return '_{'+node.textContent+'}';if(node.tagName==='SUP')return '^{'+node.textContent+'}';return [...node.childNodes].map(richRaw).join('');}
 function svgMath(node){const text=node.textContent;if(!runs(text).length)return;let state=svgNodes.get(node);if(state&&state.text===text&&state.x===node.getAttribute('x')&&state.y===node.getAttribute('y'))return;if(state)state.fo.remove();
