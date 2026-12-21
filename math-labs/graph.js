@@ -104,6 +104,12 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'topological-matter': ['differential-geometry', 'quantum-mechanics'],
+    'difference-engine': ['numerical-analysis', 'logic-computability'],
+    'relativistic-kinematics': ['particle-physics', 'scattering-theory'],
+    'algorithms': ['graph-theory', 'combinatorics'],
+    'particles-in-matter': ['nuclear-physics', 'particle-physics'],
+    'computational-geometry': ['algorithms', 'numerical-pdes'],
     'probability-inference': ['statistics-inference', 'markov-chains', 'poisson-processes', 'limit-theorems', 'stochastic-processes', 'measure-theory', 'information-theory'],
     'mathematical-biology': ['partial-differential-equations', 'complex-systems'],
     'crystal-diffraction': ['solid-state-physics', 'interference-diffraction'],
@@ -348,6 +354,12 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'topological-matter': ['solid-state-physics', 'fibre-bundles'],
+    'difference-engine': ['combinatorics', 'gears-mechanisms'],
+    'relativistic-kinematics': ['special-relativity'],
+    'algorithms': ['computational-complexity'],
+    'particles-in-matter': ['scattering-theory', 'relativistic-kinematics'],
+    'computational-geometry': ['convex-geometry', 'graph-theory'],
     'differential-geometry': ['multivariable-differentiation', 'vector-calculus'],
     'probability-inference': ['combinatorics'],
     'mathematical-biology': ['ordinary-differential-equations', 'dynamical-systems'],

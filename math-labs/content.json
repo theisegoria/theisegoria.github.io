@@ -62851,5 +62851,1516 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       }
     ]
+  },
+  {
+    "slug": "topological-matter",
+    "title": [
+      "Topological matter: Berry phase and the quantum Hall effect",
+      "トポロジカル物質：ベリー位相と量子ホール効果"
+    ],
+    "description": [
+      "Some properties of matter are fixed not by the details of a material but by its topology, by integers that cannot change unless something drastic happens. In 1980 Klaus von Klitzing found that the Hall resistance of a thin sheet of electrons in a strong magnetic field sits on plateaus at \\(h/(ie^2)\\) with \\(i\\) an integer, reproducible to better than a part in a billion in samples full of impurities. The explanation runs through a phase that a quantum state picks up when it is carried slowly round a loop, Berry’s geometric phase, which depends only on the shape of the loop. Integrated over a closed surface it gives an integer, a Chern number, and that integer is the Hall conductance in units of \\(e^2/h\\). These experiments carry a spin round a cone to see the geometric phase, sweep the magnetic field through the Landau levels to watch the plateaus form, and open up the simplest topological insulator, a chain with two alternating bonds, to find the states that topology forces onto its ends.",
+      "物質の性質の中には、材料の細部ではなくトポロジーによって決まり、何か劇的なことが起こらない限り変えられない整数で表されるものがあります。1980 年にクラウス・フォン・クリッツィングは、強い磁場の中の薄い電子のシートのホール抵抗が、\\(i\\) を整数として \\(h/(ie^2)\\) のプラトーに乗り、不純物だらけの試料でも 10 億分の 1 より良い精度で再現することを見いだしました。その説明は、量子状態をループに沿ってゆっくり運ぶと得られる位相、つまりループの形だけで決まるベリーの幾何学的位相を通ります。それを閉じた曲面全体で積分すると整数、チャーン数が得られ、その整数が \\(e^2/h\\) を単位としたホール伝導度です。ここでの実験では、スピンを円錐に沿って運んで幾何学的位相を確かめ、磁場をランダウ準位に沿って掃引してプラトーができる様子を見て、最も簡単なトポロジカル絶縁体である 2 種類の結合が交互に並ぶ鎖を開いて、トポロジーが端に押しつける状態を見つけます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Quantum mechanics of spin and the Schrödinger equation, band theory of solids, line and surface integrals",
+      "スピンの量子力学とシュレーディンガー方程式、固体のバンド理論、線積分と面積分"
+    ],
+    "source": "David Tong · Lectures on the Quantum Hall Effect (University of Cambridge)",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/qhe.html",
+    "labs": [
+      {
+        "id": "berry-phase-spin",
+        "title": [
+          "1. The Berry phase of a spin following a field",
+          "1. 磁場に従うスピンのベリー位相"
+        ],
+        "body": [
+          "A spin one half in a magnetic field has two states, along the field and against it. Turn the field slowly and the adiabatic theorem says the spin stays in the state along the field, so after the field has gone once round a closed loop and come back, the spin is back in the same physical state. The only thing that can differ is its phase. Part of that phase is dynamical, the energy times the time elapsed, and depends on how long the trip took. The rest, found by Michael Berry in 1984, does not depend on the speed at all: for a spin one half it is minus one half of the solid angle \\(\\Omega\\) that the field direction sweeps out on the unit sphere. The phase is the flux of a fictitious magnetic field, the Berry curvature, through the loop; for the spin that curvature is the field of a monopole of strength one half sitting where the real field vanishes, and its total flux through any sphere around it is \\(2\\pi\\) times an integer, the Chern number. Here the field turns at rate \\(\\omega\\) on a cone, the spin precesses about it at the Larmor frequency \\(\\omega_0\\), and the exact motion is computed in the frame that turns with the field. When \\(\\omega\\ll\\omega_0\\) the spin rides along the cone; when the two rates are comparable it lags and swings away, and the clean geometric phase is lost.",
+          "磁場の中のスピン 1/2 には、磁場に沿った状態と逆らう状態の 2 つがあります。磁場をゆっくり回すと、断熱定理により、スピンは磁場に沿った状態にとどまります。そのため、磁場が閉じたループを 1 周してもとに戻ると、スピンも物理的に同じ状態に戻ります。違いうるのは位相だけです。その位相の一部は動的なもので、エネルギーに経過時間を掛けたものであり、1 周にかかった時間によります。残りは 1984 年にマイケル・ベリーが見いだしたもので、速さにはまったくよりません。スピン 1/2 では、磁場の向きが単位球面上で掃く立体角 \\(\\Omega\\) の 2 分の 1 にマイナスをつけたものです。この位相は、ベリー曲率という仮想的な磁場がループを貫く磁束です。スピンの場合、この曲率は、実際の磁場がゼロになる点に置かれた強さ 1/2 の単極子の場で、それを囲むどんな球面を貫く全磁束も \\(2\\pi\\) の整数倍、つまりチャーン数を与えます。ここでは磁場が円錐に沿って角速度 \\(\\omega\\) で回り、スピンはラーモア周波数 \\(\\omega_0\\) でその周りを歳差運動し、厳密な運動は磁場とともに回る座標系で計算しています。\\(\\omega\\ll\\omega_0\\) ならスピンは円錐に沿って進み、2 つの速さが同じ程度になると遅れて大きく外れ、きれいな幾何学的位相は失われます。"
+        ],
+        "formula": "\\gamma=i\\oint\\langle n|\\nabla_{\\mathbf R}n\\rangle\\cdot d\\mathbf R=-\\tfrac12\\Omega,\\qquad \\Omega=2\\pi(1-\\cos\\theta),\\qquad \\frac1{2\\pi}\\oint_{S^2}\\mathcal F\\,dA\\in\\mathbb Z,\\qquad P_{\\max}=\\frac{\\varepsilon^2\\sin^2\\theta}{1-2\\varepsilon\\cos\\theta+\\varepsilon^2}",
+        "example": [
+          "For a cone of half-angle \\(60^\\circ\\) the field sweeps out \\(\\Omega=2\\pi(1-\\tfrac12)=\\pi\\) steradians, so the Berry phase is \\(\\gamma=-\\pi/2\\), a quarter turn of the spin’s phase whether the trip takes a microsecond or an hour. With the field turning at a tenth of the Larmor frequency, \\(\\varepsilon=0.1\\), the spin makes \\(\\sqrt{1-0.1+0.01}/0.1=9.54\\) precessions per turn and is never found reversed with probability above \\(0.0082\\). At \\(\\theta=90^\\circ\\) the loop is a great circle, \\(\\Omega=2\\pi\\) and \\(\\gamma=-\\pi\\): the state comes back with its sign flipped.",
+          "半頂角 \\(60^\\circ\\) の円錐では、磁場が掃く立体角は \\(\\Omega=2\\pi(1-\\tfrac12)=\\pi\\) ステラジアンなので、ベリー位相は \\(\\gamma=-\\pi/2\\) です。1 周に 1 マイクロ秒かかっても 1 時間かかっても、スピンの位相は 4 分の 1 回転します。磁場がラーモア周波数の 10 分の 1 で回るとき、つまり \\(\\varepsilon=0.1\\) のとき、スピンは 1 周の間に \\(\\sqrt{1-0.1+0.01}/0.1=9.54\\) 回歳差運動し、反転して見つかる確率は \\(0.0082\\) を超えません。\\(\\theta=90^\\circ\\) ではループは大円で、\\(\\Omega=2\\pi\\)、\\(\\gamma=-\\pi\\) となり、状態は符号が反転して戻ってきます。"
+        ],
+        "caution": [
+          "The precession is computed exactly for a field of fixed strength turning at a constant rate, with no relaxation. Only the geometric part of the phase is plotted; the dynamical phase, which is much larger, has been removed, as it is in experiments that compare two paths. The Berry phase is defined modulo \\(2\\pi\\), so \\(-\\Omega/2\\) and \\(2\\pi-\\Omega/2\\) describe the same state.",
+          "歳差運動は、強さが一定で一定の速さで回る磁場について緩和なしで厳密に計算しています。描いているのは位相の幾何学的な部分だけで、それよりはるかに大きい動的位相は、2 つの経路を比べる実験と同じように取り除いてあります。ベリー位相は \\(2\\pi\\) を法として定まるので、\\(-\\Omega/2\\) と \\(2\\pi-\\Omega/2\\) は同じ状態を表します。"
+        ],
+        "question": [
+          "Why does the Berry phase not depend on how long the field takes to go round?",
+          "磁場が 1 周するのにかかる時間に、ベリー位相がよらないのはなぜですか？"
+        ],
+        "answer": [
+          "It is the integral of \\(i\\langle n|\\nabla n\\rangle\\) along the path in the space of field directions, which depends on the path and not on how fast it is traversed. Time enters only the dynamical phase.",
+          "それは、磁場の向きの空間での経路に沿った \\(i\\langle n|\\nabla n\\rangle\\) の積分であり、経路には依存しますが、たどる速さには依存しないからです。時間が入るのは動的位相だけです。"
+        ],
+        "params": [
+          [
+            "theta",
+            "Cone half-angle \\(\\theta\\) (°)",
+            "円錐の半頂角 \\(\\theta\\)（°）",
+            5,
+            175,
+            1,
+            60
+          ],
+          [
+            "eps",
+            "Turning rate over Larmor frequency \\(\\varepsilon=\\omega/\\omega_0\\)",
+            "回転の速さとラーモア周波数の比 \\(\\varepsilon=\\omega/\\omega_0\\)",
+            0.02,
+            1,
+            0.01,
+            0.1
+          ]
+        ],
+        "source": "David Tong · Lectures on the Quantum Hall Effect (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qhe.html"
+      },
+      {
+        "id": "quantum-hall-plateaus",
+        "title": [
+          "2. Landau levels and the Hall plateaus",
+          "2. ランダウ準位とホールのプラトー"
+        ],
+        "body": [
+          "Electrons confined to a thin sheet, as at the interface of gallium arsenide and aluminum gallium arsenide, move in circles in a perpendicular magnetic field. Quantum mechanics allows only certain circular orbits, and the continuum of kinetic energies collapses into Landau levels \\(E_n=(n+\\tfrac12)\\hbar\\omega_c\\), spaced by the cyclotron energy \\(\\hbar\\omega_c=\\hbar eB/m^*\\). Each level holds the same enormous number of electrons, \\(eB/h\\) per unit area for each spin, so as the field rises every level holds more, fewer levels are needed, and the Fermi energy drops from one level to the next. The filling factor \\(\\nu=nh/(eB)\\) counts the filled levels. Disorder broadens each level into a band, and almost all of its states become localized around hills and valleys of the random potential; only a narrow core of each level carries current from one edge of the sample to the other. While the Fermi energy lies among localized states, the number of filled extended states cannot change, so the Hall conductance stays exactly an integer times \\(e^2/h\\), and the current flows without dissipation. That integer is a Chern number of the filled bands, which is why impurities do not spoil it. The plateaus are now the standard of electrical resistance: the von Klitzing constant \\(R_K=h/e^2\\) is fixed in SI units.",
+          "ヒ化ガリウムとヒ化アルミニウムガリウムの界面のように、薄いシートに閉じ込められた電子は、垂直な磁場の中で円を描いて動きます。量子力学では特定の円軌道だけが許され、運動エネルギーの連続体はランダウ準位 \\(E_n=(n+\\tfrac12)\\hbar\\omega_c\\) へとつぶれます。準位の間隔はサイクロトロンエネルギー \\(\\hbar\\omega_c=\\hbar eB/m^*\\) です。どの準位も同じ膨大な数の電子、スピン 1 つにつき単位面積あたり \\(eB/h\\) 個を収めるので、磁場が強くなると各準位がより多くを収め、必要な準位の数が減り、フェルミエネルギーは準位から準位へと下がっていきます。占有率 \\(\\nu=nh/(eB)\\) は、詰まった準位の数を数えます。乱れは各準位を帯へと広げ、その状態のほとんどはでたらめなポテンシャルの山や谷の周りに局在します。試料の一方の端からもう一方の端へ電流を運ぶのは、各準位の狭い芯だけです。フェルミエネルギーが局在した状態の中にある間は、詰まった広がった状態の数は変われないので、ホール伝導度は \\(e^2/h\\) の正確に整数倍にとどまり、電流は散逸なしに流れます。その整数は詰まったバンドのチャーン数であり、不純物がそれを損なわないのはそのためです。プラトーは今では電気抵抗の標準になっていて、フォン・クリッツィング定数 \\(R_K=h/e^2\\) は SI 単位系で定義値になっています。"
+        ],
+        "formula": "E_n=\\bigl(n+\\tfrac12\\bigr)\\hbar\\omega_c,\\qquad \\omega_c=\\frac{eB}{m^*},\\qquad \\nu=\\frac{nh}{eB},\\qquad \\sigma_{xy}=i\\,\\frac{e^2}{h},\\qquad R_{xy}=\\frac{h}{ie^2}=\\frac{25\\,812.807\\ \\Omega}{i}",
+        "example": [
+          "Take \\(n=3\\times10^{15}\\ \\mathrm{m^{-2}}\\) and \\(m^*=0.067\\,m_e\\). At \\(B=6\\) T the cyclotron energy is \\(1.728\\times6=10.37\\) meV, each spin-degenerate level holds \\(2eB/h=2.90\\times10^{15}\\ \\mathrm{m^{-2}}\\), and \\(\\nu=2.07\\): the lowest level is full and the Fermi energy, 15.09 meV, sits in the localized tail just above it. The Hall resistance is \\(h/(2e^2)=12.906\\) k\\(\\Omega\\), while the classical formula \\(B/(ne)\\) would give 12.48 k\\(\\Omega\\). Exactly at \\(\\nu=2\\), \\(B=6.20\\) T, the two agree.",
+          "\\(n=3\\times10^{15}\\ \\mathrm{m^{-2}}\\)、\\(m^*=0.067\\,m_e\\) とします。\\(B=6\\) T ではサイクロトロンエネルギーは \\(1.728\\times6=10.37\\) meV、スピン縮退した各準位は \\(2eB/h=2.90\\times10^{15}\\ \\mathrm{m^{-2}}\\) を収め、\\(\\nu=2.07\\) です。最低の準位が満たされ、フェルミエネルギー 15.09 meV はそのすぐ上の局在したすその中にあります。ホール抵抗は \\(h/(2e^2)=12.906\\) k\\(\\Omega\\) で、古典的な式 \\(B/(ne)\\) なら 12.48 k\\(\\Omega\\) になるところです。ちょうど \\(\\nu=2\\) となる \\(B=6.20\\) T で、両者は一致します。"
+        ],
+        "caution": [
+          "Each level is treated as spin degenerate, so plateaus appear only at even \\(i\\); in real samples the Zeeman and exchange splitting also open the odd ones at high field. The levels are Gaussians whose width is the same at every field, and the extended core is taken as a quarter of that width. The longitudinal curve is proportional to the extended density of states at the Fermi energy and is drawn on a relative scale; the plateau values, which are exact, do not depend on these choices.",
+          "各準位はスピン縮退として扱っているので、プラトーは偶数の \\(i\\) にだけ現れます。実際の試料では、強い磁場でゼーマン分裂と交換分裂によって奇数のプラトーも開きます。準位はどの磁場でも幅の同じガウス関数とし、広がった芯はその幅の 4 分の 1 としています。縦方向の曲線はフェルミエネルギーでの広がった状態の密度に比例し、相対的な目盛りで描いています。プラトーの値は厳密で、これらの選び方にはよりません。"
+        ],
+        "question": [
+          "Why does disorder make the plateaus flat instead of washing them out?",
+          "乱れがプラトーをぼかすのではなく平らにするのはなぜですか？"
+        ],
+        "answer": [
+          "Disorder localizes most states. As the field changes, the Fermi energy moves through localized states, which carry no current across the sample, so the number of filled current-carrying states, and with it the Hall conductance, stays fixed over a whole range of field.",
+          "乱れはほとんどの状態を局在させます。磁場が変わる間、フェルミエネルギーは試料を横切る電流を運ばない局在した状態の中を動くので、電流を運ぶ詰まった状態の数、したがってホール伝導度は、磁場のある範囲全体で一定のままです。"
+        ],
+        "params": [
+          [
+            "B",
+            "Magnetic field \\(B\\) (T)",
+            "磁場 \\(B\\)（T）",
+            0.5,
+            14,
+            0.05,
+            6
+          ],
+          [
+            "n",
+            "Electron density \\(n\\) (\\(10^{15}\\ \\mathrm{m^{-2}}\\))",
+            "電子密度 \\(n\\)（\\(10^{15}\\ \\mathrm{m^{-2}}\\)）",
+            1,
+            6,
+            0.1,
+            3
+          ],
+          [
+            "G",
+            "Level broadening by disorder (meV)",
+            "乱れによる準位の広がり（meV）",
+            0.05,
+            0.8,
+            0.01,
+            0.25
+          ]
+        ],
+        "source": "David Tong · Lectures on the Quantum Hall Effect (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qhe.html"
+      },
+      {
+        "id": "ssh-edge-states",
+        "title": [
+          "3. The SSH chain: winding number and edge states",
+          "3. SSH 鎖：巻き数と端状態"
+        ],
+        "body": [
+          "The Su, Schrieffer and Heeger model is a chain of sites with two kinds of bond that alternate, a hopping \\(v\\) inside each unit cell and \\(w\\) between neighboring cells, as in the alternating single and double bonds of polyacetylene. In momentum space the Hamiltonian of each cell is a two by two matrix with no diagonal part, \\(H(k)=\\mathbf d(k)\\cdot\\boldsymbol\\sigma\\), and its energies are \\(\\pm|\\mathbf d(k)|\\). Because the diagonal vanishes, a property called chiral or sublattice symmetry, the vector \\(\\mathbf d(k)\\) is confined to a plane, and as \\(k\\) goes once round the Brillouin zone it traces a closed loop. Whether that loop goes round the origin is a topological fact: to change it the loop must pass through the origin, which means \\(|\\mathbf d|=0\\) somewhere and the gap closes. So the two insulating phases, \\(v>w\\) and \\(v<w\\), cannot be deformed into each other while staying insulating. The difference shows at the ends. Cut the chain open, and in the phase with winding number one a state appears at zero energy on each end, decaying into the bulk on one sublattice only. This bulk-boundary correspondence, an integer in the bulk forcing states onto the surface, is the same principle that puts conducting edge channels on a quantum Hall sample and on topological insulators.",
+          "スー、シュリーファー、ヒーガーの模型は、2 種類の結合が交互に並ぶサイトの鎖です。単位セルの中のホッピングを \\(v\\)、隣り合うセルの間のホッピングを \\(w\\) とします。ポリアセチレンの単結合と二重結合が交互に並ぶのと同じです。運動量空間では各セルのハミルトニアンは対角成分のない 2 行 2 列の行列 \\(H(k)=\\mathbf d(k)\\cdot\\boldsymbol\\sigma\\) で、エネルギーは \\(\\pm|\\mathbf d(k)|\\) です。対角成分がない性質、カイラル対称性または副格子対称性のために、ベクトル \\(\\mathbf d(k)\\) は平面の中に閉じ込められ、\\(k\\) がブリルアン域を 1 周すると閉じたループを描きます。そのループが原点を囲むかどうかはトポロジカルな事実です。それを変えるにはループが原点を通らなければならず、そのときどこかで \\(|\\mathbf d|=0\\) となってギャップが閉じます。そのため、2 つの絶縁相 \\(v>w\\) と \\(v<w\\) は、絶縁体のままでは互いに変形できません。違いは端に現れます。鎖を切って開くと、巻き数 1 の相では各端にゼロエネルギーの状態が 1 つ現れ、一方の副格子の上だけでバルクへ向かって減衰します。バルクの整数が表面に状態を押しつけるというこのバルク・エッジ対応は、量子ホール試料やトポロジカル絶縁体の端に伝導チャネルを生むのと同じ原理です。"
+        ],
+        "formula": "H(k)=\\begin{pmatrix}0&v+we^{-ik}\\\\v+we^{ik}&0\\end{pmatrix},\\qquad E(k)=\\pm\\sqrt{v^2+w^2+2vw\\cos k},\\qquad W=\\frac1{2\\pi}\\oint d\\arg\\bigl(v+we^{ik}\\bigr)=\\begin{cases}1,&v<w\\\\0,&v>w\\end{cases},\\qquad \\psi_{A,j}\\propto\\Bigl(-\\frac vw\\Bigr)^{j}",
+        "example": [
+          "With \\(v=0.5\\,w\\) the loop is a circle of radius \\(w\\) centered at \\(0.5\\,w\\), so it encloses the origin and \\(W=1\\). The bulk gap is \\(2|w-v|=w\\). A chain of 10 cells then has two states at \\(E=\\pm7.3\\times10^{-4}\\,w\\), essentially zero; they are the even and odd combinations of two end states whose amplitude falls by a factor \\(v/w=0.5\\) per cell, a decay length of \\(1/\\ln2=1.44\\) cells. Their splitting shrinks like \\((v/w)^N\\) as the chain grows. At \\(v=1.5\\,w\\) the smallest energy is \\(\\pm0.58\\,w\\): no state in the gap.",
+          "\\(v=0.5\\,w\\) のとき、ループは中心 \\(0.5\\,w\\)、半径 \\(w\\) の円なので原点を囲み、\\(W=1\\) です。バルクのギャップは \\(2|w-v|=w\\) です。このとき 10 セルの鎖には \\(E=\\pm7.3\\times10^{-4}\\,w\\)、ほとんどゼロの状態が 2 つあります。これらは 2 つの端状態の偶と奇の組み合わせで、端状態の振幅は 1 セルごとに \\(v/w=0.5\\) 倍に減り、減衰長は \\(1/\\ln2=1.44\\) セルです。2 つのエネルギーの差は、鎖が長くなるにつれて \\((v/w)^N\\) のように小さくなります。\\(v=1.5\\,w\\) では最小のエネルギーは \\(\\pm0.58\\,w\\) で、ギャップの中に状態はありません。"
+        ],
+        "caution": [
+          "Energies are in units of \\(w\\) and the on-site energies are zero, which is what gives the chiral symmetry; an on-site potential that differs between the two sublattices would break it and could move the end states away from zero. The winding number is computed for the infinite chain, the spectrum and states for an open chain of whole unit cells. Which phase counts as topological depends on how the unit cell is chosen; with the cell chosen here it is \\(v<w\\).",
+          "エネルギーは \\(w\\) を単位とし、サイト上のエネルギーはゼロとしています。これがカイラル対称性を与えます。2 つの副格子で異なるサイト上のポテンシャルはそれを壊し、端状態をゼロから動かすことがあります。巻き数は無限の鎖について、スペクトルと状態は単位セル全体からなる開いた鎖について計算しています。どちらの相をトポロジカルとみなすかは単位セルの選び方によります。ここでの選び方では \\(v<w\\) がトポロジカルです。"
+        ],
+        "question": [
+          "Why must the gap close when the chain goes from winding number 0 to winding number 1?",
+          "鎖が巻き数 0 から巻き数 1 に移るとき、ギャップが閉じなければならないのはなぜですか？"
+        ],
+        "answer": [
+          "The winding number counts how often the loop \\(\\mathbf d(k)\\) goes round the origin. A continuous change of the loop can alter that count only by passing through the origin, where \\(|\\mathbf d(k)|=0\\) and so the energy gap is zero.",
+          "巻き数は、ループ \\(\\mathbf d(k)\\) が原点の周りを回る回数を数えます。ループを連続的に変えてその回数を変えるには原点を通るしかなく、そこでは \\(|\\mathbf d(k)|=0\\) なのでエネルギーギャップがゼロになります。"
+        ],
+        "params": [
+          [
+            "v",
+            "Intracell hopping \\(v/w\\)",
+            "セル内ホッピング \\(v/w\\)",
+            0,
+            2,
+            0.01,
+            0.5
+          ],
+          [
+            "N",
+            "Number of cells \\(N\\)",
+            "セルの数 \\(N\\)",
+            4,
+            40,
+            1,
+            10
+          ]
+        ],
+        "source": "David Tong · Lectures on the Quantum Hall Effect (University of Cambridge)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qhe.html"
+      }
+    ]
+  },
+  {
+    "slug": "difference-engine",
+    "title": [
+      "Babbage’s difference engine: polynomials by repeated addition",
+      "バベッジの階差機関：足し算だけで多項式を作る"
+    ],
+    "description": [
+      "In the 1820s the mathematical tables that navigators, engineers and astronomers relied on were computed by hand and set in type by hand, and they were full of errors. Charles Babbage designed a machine to do both jobs, built on one fact about polynomials: their differences. Take the values of a polynomial of degree \\(n\\) at equally spaced points, subtract neighbors, subtract the differences, and after \\(n\\) rounds the column is constant. Run that backwards and the whole table follows from addition alone, with no multiplication anywhere. His Difference Engine No. 2 holds a value and seven differences of 31 digits each in columns of figure wheels, and each turn of its crank adds every column into the one beside it. These experiments crank a three-column engine through Euler’s prime-rich polynomial \\(x^2+x+41\\), push the method onto functions that are not polynomials to see the error build up, and look at the hardest part of the design, the carrying of tens.",
+      "1820 年代、航海士や技術者や天文学者が頼りにした数表は、手で計算され、手で活字に組まれ、誤りだらけでした。チャールズ・バベッジは、その両方を行う機械を設計しました。土台は、多項式の差分についての一つの事実です。\\(n\\) 次の多項式の値を等間隔の点でとり、隣どうしを引き、その差分をさらに引いていくと、\\(n\\) 回目で列が一定になります。これを逆にたどると、表全体が足し算だけで、掛け算を一度も使わずに得られます。階差機関 2 号は、値と 7 つの差分をそれぞれ 31 桁で数字車の列に保持し、クランクを回すたびに各列をその隣の列に足し込みます。ここでの実験では、素数を多く生むオイラーの多項式 \\(x^2+x+41\\) について 3 列のエンジンのクランクを回し、多項式でない関数にこの方法を当てはめて誤差が積み重なる様子を見て、設計で最も難しかった部分である桁の繰り上げを調べます。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Polynomials, sequences and sums, place-value arithmetic, binomial coefficients",
+      "多項式、数列と和、位取りの計算、二項係数"
+    ],
+    "source": "Computer History Museum · The Babbage Engine: how it works",
+    "url": "https://www.computerhistory.org/babbage/howitworks/",
+    "labs": [
+      {
+        "id": "difference-engine-3d",
+        "title": [
+          "1. Turning the crank",
+          "1. クランクを回す"
+        ],
+        "body": [
+          "A difference engine is a set of vertical columns of figure wheels, each wheel engraved with the digits 0 to 9 and each column holding one number, units at the bottom. The first column holds the value \\(f(x)\\) of the table being computed, the next holds its first difference \\(\\Delta f(x)=f(x+1)-f(x)\\), the next the second difference, and so on. For a quadratic such as \\(x^2+x+41\\) the second difference is the constant 2, so three columns are enough. One cycle of the machine does two additions: the first difference is added into the value, which moves the table on by one row, and the second difference is added into the first, ready for the next row. The order matters: the value must take in the old first difference before the first difference is updated, which is why the engine does the two additions in alternate halves of its cycle. Each addition happens in two stages. In the first, every wheel of the receiving column turns forward by the digit on the wheel beside it, all places at once; any wheel that passes from 9 back to 0 trips a warning lever. In the second, the warnings are acted on and the next wheel up is advanced by one. Nothing in the machine multiplies, and nothing ever has to be looked up: once the first row of differences is set by hand, the table runs out for as long as the crank is turned. Turn it here by dragging the wooden handle and watch the wheels, the warnings and the printed table together.",
+          "階差機関は、縦に並んだ数字車の列の集まりです。どの車にも 0 から 9 の数字が刻まれ、各列が一つの数を保持し、一の位がいちばん下です。最初の列は計算する表の値 \\(f(x)\\) を、次の列はその 1 階差分 \\(\\Delta f(x)=f(x+1)-f(x)\\) を、その次は 2 階差分を、というように保持します。\\(x^2+x+41\\) のような 2 次式では 2 階差分は定数 2 なので、3 列で足ります。機械の 1 サイクルでは 2 回の足し算を行います。1 階差分を値に足し込んで表を 1 行進め、2 階差分を 1 階差分に足し込んで次の行に備えます。順序が大切です。1 階差分が更新される前に、値が古い 1 階差分を受け取らなければなりません。エンジンが 2 つの足し算をサイクルの前半と後半に分けて行うのはそのためです。それぞれの足し算は 2 段階で行われます。1 段階目では、受け取る列のどの車も、隣の車の数字だけ、すべての位で同時に進みます。9 から 0 に戻った車は警告レバーを上げます。2 段階目では、その警告に従って一つ上の車を 1 だけ進めます。機械の中には掛け算をするものも、何かを参照するものもありません。差分の最初の行を手で設定すれば、クランクを回す限り表が出てきます。ここでは木の取っ手をドラッグしてクランクを回し、車と警告と印刷される表をあわせて見てください。"
+        ],
+        "formula": "f(x+1)=f(x)+\\Delta f(x),\\qquad \\Delta f(x+1)=\\Delta f(x)+\\Delta^2 f,\\qquad f(x)=x^2+x+41:\\ \\ f(0)=41,\\ \\Delta f(0)=2,\\ \\Delta^2 f=2",
+        "example": [
+          "Start with 41, 2 and 2 on the columns. The first turn makes \\(41+2=43\\) and \\(2+2=4\\); the second \\(43+4=47\\) and \\(4+2=6\\); then 53, 61, 71, 83, 97, each found with two additions. Every value up to \\(x=39\\), where \\(f=1601\\), is prime. At the fortieth turn the \\(f\\) column reads \\(1601+80=1681=41^2\\) and the first difference becomes 82. In the turn from \\(x=7\\), adding 16 to 97, the units wheel passes 0 on its way from 7 to 3 and the tens wheel passes 0 going from 9 to 0. Both warning levers rise, and the two carries turn the tens wheel to 1 and the hundreds wheel to 1: \\(97+16=113\\).",
+          "各列に 41、2、2 を置いて始めます。1 回目の回転で \\(41+2=43\\) と \\(2+2=4\\) を、2 回目で \\(43+4=47\\) と \\(4+2=6\\) を作り、続いて 53、61、71、83、97 が、それぞれ 2 回の足し算で得られます。\\(f=1601\\) となる \\(x=39\\) まで、すべての値が素数です。40 回目の回転で \\(f\\) の列は \\(1601+80=1681=41^2\\) を示し、1 階差分は 82 になります。\\(x=7\\) からの回転で 97 に 16 を足すとき、一の位の車は 7 から 3 へ進む途中で 0 を通り、十の位の車は 9 から 0 へ進んで 0 を通ります。2 つの警告レバーが上がり、2 つの繰り上がりが十の位の車を 1 に、百の位の車を 1 に進めて、\\(97+16=113\\) になります。"
+        ],
+        "caution": [
+          "The model is reduced to three columns of four digits; Babbage’s Difference Engine No. 2 has eight columns of 31 digits and tabulates polynomials up to the seventh degree, and it needs several turns of its crank for each cycle rather than one. Its additions to odd and even columns alternate in the two halves of the cycle, as here. The warning levers and the wheel proportions are drawn schematically; the arithmetic is exact.",
+          "模型は 4 桁の 3 列に簡略化しています。バベッジの階差機関 2 号は 31 桁の列を 8 本もち、7 次までの多項式を作表します。また 1 サイクルに 1 回転ではなく、何回かクランクを回す必要があります。奇数列と偶数列への足し算をサイクルの前半と後半で交互に行う点は、ここでと同じです。警告レバーと車の比率は模式的に描いていますが、計算は正確です。"
+        ],
+        "question": [
+          "Why does the engine never need to multiply, even though \\(x^2\\) contains a product?",
+          "\\(x^2\\) は積を含むのに、エンジンが掛け算をまったく必要としないのはなぜですか？"
+        ],
+        "answer": [
+          "Going from one row to the next changes \\(x^2\\) by \\(2x+1\\), which itself changes by the constant 2. Storing those differences turns every step into additions of numbers already on the columns.",
+          "1 行から次の行へ進むと、\\(x^2\\) は \\(2x+1\\) だけ変わり、それ自身は一定の 2 ずつ変わります。これらの差分を保持しておけば、すべてのステップが、すでに列にある数どうしの足し算になります。"
+        ],
+        "params": [
+          [
+            "t",
+            "Crank turns",
+            "クランクの回転数",
+            0,
+            60,
+            0.01,
+            5
+          ],
+          [
+            "poly",
+            "Polynomial",
+            "多項式",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "\\(x^2+x+41\\)",
+                "\\(x^2+x+41\\)"
+              ],
+              [
+                "\\(x^2\\)",
+                "\\(x^2\\)"
+              ],
+              [
+                "\\(x(x+1)/2\\)",
+                "\\(x(x+1)/2\\)"
+              ]
+            ]
+          ]
+        ],
+        "source": "Computer History Museum · The Babbage Engine: how it works",
+        "url": "https://www.computerhistory.org/babbage/howitworks/"
+      },
+      {
+        "id": "forward-differences",
+        "title": [
+          "2. Finite differences and the error that builds up",
+          "2. 有限差分と積み重なる誤差"
+        ],
+        "body": [
+          "Why does the method work, and what happens when the function is not a polynomial? The difference operator \\(\\Delta f(x)=f(x+h)-f(x)\\) lowers the degree of a polynomial by exactly one, because the leading terms cancel: \\(\\Delta x^n=nhx^{n-1}+\\dots\\). After \\(n\\) applications a polynomial of degree \\(n\\) has become the constant \\(n!\\,a_nh^n\\), and the next difference is zero. Running the engine forward from the first entries of each column is the same as evaluating Newton’s forward-difference formula, \\(f(x_0+mh)=\\sum_j\\binom{m}{j}\\Delta^jf(x_0)\\), which for a polynomial stops after \\(n+1\\) terms and is exact. Babbage meant the engine for logarithms and trigonometric functions too. They have no last difference, but over a short interval their high differences are tiny, so a polynomial of modest degree matches them closely. The engine, which keeps only so many columns, is then computing that polynomial, and the error is the first term it drops, \\(\\binom{m}{k+1}\\Delta^{k+1}f\\), which grows like \\(m^{k+1}\\) as the run goes on. The cure is to keep the runs short: restart with freshly computed differences every so often, and carry more digits in the columns than the printed table needs. Change the function, the number of columns kept and the spacing, and compare the engine’s output with the truth.",
+          "この方法はなぜうまくいくのでしょうか。また、関数が多項式でないときには何が起こるでしょうか。差分演算子 \\(\\Delta f(x)=f(x+h)-f(x)\\) は、最高次の項が打ち消し合うので、多項式の次数をちょうど 1 だけ下げます：\\(\\Delta x^n=nhx^{n-1}+\\dots\\)。\\(n\\) 回作用させると、\\(n\\) 次の多項式は定数 \\(n!\\,a_nh^n\\) になり、次の差分はゼロです。各列の最初の値からエンジンを進めることは、ニュートンの前進差分公式 \\(f(x_0+mh)=\\sum_j\\binom{m}{j}\\Delta^jf(x_0)\\) を計算することと同じで、多項式ではこれが \\(n+1\\) 項で終わり、正確です。バベッジはこのエンジンを対数や三角関数にも使うつもりでした。それらには最後の差分がありませんが、短い区間では高階の差分がとても小さいので、ほどほどの次数の多項式がよく一致します。そのとき、限られた数の列しか保持しないエンジンはその多項式を計算していることになり、誤差は捨てた最初の項 \\(\\binom{m}{k+1}\\Delta^{k+1}f\\) で、実行が進むにつれて \\(m^{k+1}\\) のように増えます。対策は実行を短く保つことです。ときどき新しく計算した差分で始め直し、印刷する表に必要な桁より多くの桁を列に保持します。関数、保持する列の数、間隔を変えて、エンジンの出力と本当の値を比べてください。"
+        ],
+        "formula": "\\Delta f(x)=f(x+h)-f(x),\\qquad \\Delta^n\\!\\bigl(a_nx^n+\\dots\\bigr)=n!\\,a_nh^n,\\qquad f(x_0+mh)=\\sum_{j=0}^{k}\\binom{m}{j}\\Delta^jf(x_0)+\\binom{m}{k+1}\\Delta^{k+1}f(\\xi)",
+        "example": [
+          "For \\(x^3-2x\\) with \\(h=0.1\\) the columns start at \\(0,\\ -0.199,\\ 0.006,\\ 0.006\\) and the fourth difference is zero, so a four-column engine is exact forever. For \\(\\sin x\\) from \\(x_0=0.5\\) with \\(h=0.05\\) and columns up to \\(\\Delta^3\\), twenty steps reach \\(x=1.5\\) with the engine at 0.97689 against \\(\\sin1.5=0.99749\\), an error of \\(-0.0206\\); the first neglected term, \\(\\binom{20}{4}\\Delta^4f(x_0)=0.0171\\), predicts most of it. Doubling the run to forty steps multiplies the error by about 20, to \\(-0.444\\).",
+          "\\(h=0.1\\) の \\(x^3-2x\\) では、列は \\(0,\\ -0.199,\\ 0.006,\\ 0.006\\) から始まり、4 階差分はゼロなので、4 列のエンジンはいつまでも正確です。\\(x_0=0.5\\) から \\(h=0.05\\) で \\(\\Delta^3\\) までの列をもつ \\(\\sin x\\) では、20 ステップで \\(x=1.5\\) に達し、エンジンは 0.97689、\\(\\sin1.5=0.99749\\) で、誤差は \\(-0.0206\\) です。最初に捨てた項 \\(\\binom{20}{4}\\Delta^4f(x_0)=0.0171\\) が、その大部分を予測します。実行を 40 ステップに倍にすると、誤差は約 20 倍の \\(-0.444\\) になります。"
+        ],
+        "caution": [
+          "The engine here works in exact real arithmetic, so the error shown is the truncation of Newton’s formula and not rounding; a real engine works in whole numbers of a fixed number of places and adds its own rounding, which also grows with the run. The dashed curve uses the first neglected difference at the starting point; the higher ones are left out.",
+          "ここでのエンジンは正確な実数で計算するので、示している誤差はニュートンの公式の打ち切りによるもので、丸めによるものではありません。実際のエンジンは決まった桁数の整数で計算し、それ自身の丸め誤差を加えます。それも実行とともに増えます。破線の曲線は出発点での最初に捨てた差分を使っていて、それより高い階のものは省いています。"
+        ],
+        "question": [
+          "Why is the fourth difference of a cubic exactly zero?",
+          "3 次式の 4 階差分がちょうどゼロになるのはなぜですか？"
+        ],
+        "answer": [
+          "Each difference lowers the degree by one, so the third difference of a cubic is the constant \\(6a_3h^3\\), and the difference of a constant is zero.",
+          "差分をとるたびに次数が 1 下がるので、3 次式の 3 階差分は定数 \\(6a_3h^3\\) で、定数の差分はゼロだからです。"
+        ],
+        "params": [
+          [
+            "fn",
+            "Function",
+            "関数",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "\\(x^3-2x\\)",
+                "\\(x^3-2x\\)"
+              ],
+              [
+                "\\(\\sin x\\)",
+                "\\(\\sin x\\)"
+              ],
+              [
+                "\\(\\log_{10}x\\)",
+                "\\(\\log_{10}x\\)"
+              ]
+            ]
+          ],
+          [
+            "k",
+            "Last column kept \\(k\\)",
+            "保持する最後の列 \\(k\\)",
+            1,
+            5,
+            1,
+            3
+          ],
+          [
+            "h",
+            "Spacing \\(h\\)",
+            "間隔 \\(h\\)",
+            0.02,
+            0.5,
+            0.01,
+            0.05
+          ],
+          [
+            "steps",
+            "Steps \\(m\\)",
+            "ステップ数 \\(m\\)",
+            5,
+            120,
+            1,
+            20
+          ]
+        ],
+        "source": "Computer History Museum · The Babbage Engine: how it works",
+        "url": "https://www.computerhistory.org/babbage/howitworks/"
+      },
+      {
+        "id": "anticipating-carriage",
+        "title": [
+          "3. The carry: successive and anticipating",
+          "3. 繰り上げ：逐次と先回り"
+        ],
+        "body": [
+          "Adding two numbers digit by digit is easy until a place overflows. On a column of wheels the place-by-place additions can all happen at once, but a carry changes the wheel above it, and if that wheel shows 9 it overflows in turn and must pass the carry further. Adding 1 to 999,999 sends a carry through every place. Done one step at a time, each carry waiting for the one below, the time for an addition grows with the number of digits, and on a 31-digit column the worst case takes 30 steps. Because a machine cycle must allow for the worst case, carrying set the speed of the whole engine, and Babbage worked on it for years. Difference Engine No. 2 makes its carries in sequence, staggering them through the cycle so that each place is ready before the carry from below arrives. For the Analytical Engine he designed something cleverer, the anticipating carriage: before any carry is made, the mechanism finds every run of nines that a carry will pass through, and all the carries are made in one step. It is the same idea as the carry look-ahead adder in every modern processor, which computes from the digits alone, before any carry exists, which places will receive one. Compare the two schemes on a worst case and on random numbers, and see how the number of steps grows with the width of the column.",
+          "2 つの数を 1 桁ずつ足すのは、ある位があふれるまでは簡単です。車の列では、各位の足し算はすべて同時に行えますが、繰り上がりは一つ上の車を変え、その車が 9 を示していれば、それもあふれて繰り上がりをさらに先へ送らなければなりません。999,999 に 1 を足すと、繰り上がりはすべての位を通ります。1 ステップずつ、各繰り上がりが下からの繰り上がりを待って行うと、足し算にかかる時間は桁数とともに増え、31 桁の列では最悪の場合 30 ステップかかります。機械の 1 サイクルは最悪の場合に備えなければならないので、繰り上げがエンジン全体の速さを決め、バベッジは何年もそれに取り組みました。階差機関 2 号は繰り上げを順に行い、サイクルの中でずらして、下からの繰り上がりが届く前に各位の準備ができているようにしています。解析機関のために、彼はもっと巧妙なもの、先回り繰り上げを設計しました。繰り上げを行う前に、繰り上がりが通り抜ける 9 の並びをすべて見つけ、すべての繰り上がりを 1 ステップで行う仕組みです。これは、現代のあらゆるプロセッサにある桁上げ先見加算器と同じ考えで、繰り上がりが生じる前に、数字だけからどの位が繰り上がりを受け取るかを計算します。最悪の場合とでたらめな数で 2 つの方式を比べ、ステップ数が列の幅とともにどう増えるかを見てください。"
+        ],
+        "formula": "c_{i+1}=g_i\\lor\\bigl(p_i\\land c_i\\bigr),\\qquad g_i=[a_i+b_i\\ge10],\\quad p_i=[a_i+b_i=9],\\qquad t_{\\rm successive}=1+\\max(\\text{run of }p_i\\text{ reached by a carry}),\\qquad t_{\\rm anticipating}=1",
+        "example": [
+          "For \\(999\\,999\\,999\\,999+1\\) on a 12-digit column the units wheel overflows at once, and each of the eleven nines above it overflows only when its carry arrives: successive carriage takes 11 steps, anticipating carriage 1. On 31 digits the worst case is 30 steps against 1. For random 31-digit numbers successive carriage needs only 1.9 steps on average, because a carry passes through a place only when its digits sum to exactly 9, which happens one time in ten.",
+          "12 桁の列で \\(999\\,999\\,999\\,999+1\\) を計算すると、一の位の車はすぐにあふれ、その上の 11 個の 9 はそれぞれ繰り上がりが届いたときに初めてあふれます。逐次繰り上げでは 11 ステップ、先回り繰り上げでは 1 ステップです。31 桁では、最悪の場合 30 ステップに対して 1 ステップです。でたらめな 31 桁の数では、逐次繰り上げに必要なのは平均 1.9 ステップだけです。繰り上がりがある位を通り抜けるのは、その位の数字の和がちょうど 9 のときだけで、それは 10 回に 1 回しか起こらないからです。"
+        ],
+        "caution": [
+          "Steps are counted in carry operations, each of which can act on any number of places at once; the real engines spend a fixed part of every cycle on carrying, which is why the worst case matters. The description of Difference Engine No. 2’s staggered carriage is simplified to the timing argument. The average for random numbers is computed from a fixed sample of 600 additions.",
+          "ステップは繰り上げの操作の回数で数えていて、各操作はいくつの位にでも同時に作用できます。実際のエンジンはどのサイクルでも決まった時間を繰り上げに使うので、最悪の場合が重要です。階差機関 2 号のずらした繰り上げの説明は、時間についての議論に簡略化しています。でたらめな数での平均は、600 回の足し算からなる決まった標本から計算しています。"
+        ],
+        "question": [
+          "Why does adding 1 to a long row of nines take the longest with successive carriage?",
+          "9 の長い並びに 1 を足すと、逐次繰り上げで最も時間がかかるのはなぜですか？"
+        ],
+        "answer": [
+          "Each nine overflows only after the carry from the place below has arrived, so the carries cannot be made together: they pass up the column one place per step.",
+          "それぞれの 9 は、下の位からの繰り上がりが届いた後で初めてあふれるので、繰り上げを同時に行えません。繰り上がりは 1 ステップに 1 桁ずつ列を上がっていきます。"
+        ],
+        "params": [
+          [
+            "N",
+            "Digits \\(N\\)",
+            "桁数 \\(N\\)",
+            4,
+            31,
+            1,
+            12
+          ],
+          [
+            "mode",
+            "Numbers",
+            "数",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "A row of nines plus one",
+                "9 の並びに 1"
+              ],
+              [
+                "Random digits",
+                "でたらめな数字"
+              ],
+              [
+                "A run of nines inside",
+                "中に 9 の並び"
+              ]
+            ]
+          ],
+          [
+            "seed",
+            "Sample",
+            "標本",
+            0,
+            20,
+            1,
+            3
+          ]
+        ],
+        "source": "Computer History Museum · The Babbage Engine: how it works",
+        "url": "https://www.computerhistory.org/babbage/howitworks/"
+      }
+    ]
+  },
+  {
+    "slug": "relativistic-kinematics",
+    "title": [
+      "Relativistic kinematics: four-momentum, collisions and decays",
+      "相対論的運動学：4元運動量・衝突・崩壊"
+    ],
+    "description": [
+      "In particle physics almost every question about what can happen in a collision or a decay is answered before any force is considered, by energy and momentum conservation and by the one combination of them that all observers agree on, the invariant mass \\(p^2=E^2-|\\mathbf p|^2\\) (with \\(c=1\\)). It decides which reactions are possible at a given beam energy, which directions the products can take, and how the mass of a short-lived particle can be read off from what it decays into. These experiments follow a two-body decay from the parent’s rest frame into the laboratory, where the sphere of possible momenta becomes an ellipsoid, compare the beam energy needed to make new particles on a fixed target with that needed in a collider, and fill the Dalitz plot of a three-body decay, where phase space is flat and every structure is a sign of the forces at work.",
+      "素粒子物理学では、衝突や崩壊で何が起こりうるかについてのほとんどの問いは、力を考える前に、エネルギーと運動量の保存、そしてそれらの組み合わせのうち観測者全員が一致する唯一のもの、不変質量 \\(p^2=E^2-|\\mathbf p|^2\\)（\\(c=1\\)）によって答えられます。それは、あるビームエネルギーでどの反応が可能か、生成物がどの向きに進めるか、短命な粒子の質量をその崩壊生成物からどう読み取るかを決めます。ここでの実験では、2 体崩壊を親粒子の静止系から実験室系へと追い、可能な運動量の球面が楕円体になる様子を見て、新しい粒子を作るのに必要なビームのエネルギーを固定標的と衝突型加速器で比べ、3 体崩壊のダリッツプロットを満たします。そこでは位相空間が平らで、どんな構造もはたらいている力のしるしです。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Special relativity: Lorentz transformations, energy and momentum, and vectors",
+      "特殊相対論：ローレンツ変換、エネルギーと運動量、ベクトル"
+    ],
+    "source": "Particle Data Group · Review of Particle Physics, Kinematics",
+    "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf",
+    "labs": [
+      {
+        "id": "two-body-decay",
+        "title": [
+          "1. Two-body decay in the rest frame and the lab",
+          "1. 静止系と実験室系での 2 体崩壊"
+        ],
+        "body": [
+          "A particle of mass \\(M\\) at rest that decays into two particles has no choice about their momenta except direction. Energy and momentum conservation fix both magnitudes: the daughters fly apart back to back with \\(p^*=\\sqrt{\\lambda(M^2,m_1^2,m_2^2)}/2M\\), where \\(\\lambda(a,b,c)=a^2+b^2+c^2-2ab-2ac-2bc\\), and with energies \\(E_1^*=(M^2+m_1^2-m_2^2)/2M\\). For \\(\\pi^+\\to\\mu^+\\nu_\\mu\\) the muon always has 29.8 MeV/c, which is why the muon tracks from stopped pions all have the same length. Now let the parent move with velocity \\(\\beta\\) along \\(x\\). A Lorentz boost changes the momentum along \\(x\\) and the energy but leaves the transverse momentum alone, so the rest-frame sphere of possible momenta, radius \\(p^*\\), becomes an ellipsoid: stretched by \\(\\gamma\\) along the flight direction and pushed forward by \\(\\gamma\\beta E^*\\). Whether a daughter can go backward depends on whether the ellipsoid still encloses the origin, which happens when the daughter’s speed in the rest frame exceeds the parent’s speed in the lab. If it does not, there is a largest lab angle, \\(\\sin\\theta_{\\max}=\\beta^*\\gamma^*/\\beta\\gamma\\), and every product is folded into a forward cone. Through all of this one thing does not change: the invariant mass of the two daughters, computed from their lab energies and momenta, is exactly the mass of the parent.",
+          "静止した質量 \\(M\\) の粒子が 2 つの粒子に崩壊するとき、その運動量について選べるのは向きだけです。エネルギーと運動量の保存が両方の大きさを決めます。娘粒子は \\(p^*=\\sqrt{\\lambda(M^2,m_1^2,m_2^2)}/2M\\)（ただし \\(\\lambda(a,b,c)=a^2+b^2+c^2-2ab-2ac-2bc\\)）で背中合わせに飛び去り、エネルギーは \\(E_1^*=(M^2+m_1^2-m_2^2)/2M\\) です。\\(\\pi^+\\to\\mu^+\\nu_\\mu\\) ではミューオンは常に 29.8 MeV/c をもちます。止まったパイ中間子からのミューオンの飛跡がどれも同じ長さなのはそのためです。次に、親粒子が \\(x\\) 方向に速度 \\(\\beta\\) で動くとします。ローレンツブーストは \\(x\\) 方向の運動量とエネルギーを変えますが、横向きの運動量は変えないので、可能な運動量がなす半径 \\(p^*\\) の静止系での球面は楕円体になります。飛行方向に \\(\\gamma\\) 倍に引き伸ばされ、\\(\\gamma\\beta E^*\\) だけ前に押し出されます。娘粒子が後ろへ進めるかどうかは、楕円体がまだ原点を囲んでいるかどうかで決まり、それは静止系での娘粒子の速さが実験室系での親粒子の速さを超えるときです。そうでなければ実験室系での最大の角度 \\(\\sin\\theta_{\\max}=\\beta^*\\gamma^*/\\beta\\gamma\\) があり、すべての生成物が前方の円錐の中に折りたたまれます。このすべてを通じて、変わらないものが一つあります。実験室系でのエネルギーと運動量から計算した 2 つの娘粒子の不変質量は、ちょうど親粒子の質量です。"
+        ],
+        "formula": "p^*=\\frac{\\sqrt{\\lambda(M^2,m_1^2,m_2^2)}}{2M},\\qquad E=\\gamma\\bigl(E^*+\\beta p^*\\cos\\theta^*\\bigr),\\qquad p_x=\\gamma\\bigl(p^*\\cos\\theta^*+\\beta E^*\\bigr),\\quad p_\\perp=p^*\\sin\\theta^*,\\qquad (p_1+p_2)^2=M^2",
+        "example": [
+          "A \\(\\Lambda\\) of momentum 1 GeV/c has \\(\\gamma=1.343\\) and \\(\\beta=0.667\\); it decays to \\(p\\pi^-\\) with \\(p^*=100.6\\) MeV/c. If the proton goes off at \\(\\theta^*=60^\\circ\\) in the \\(\\Lambda\\) frame, in the lab it has 1.312 GeV at \\(5.4^\\circ\\) and the pion 0.186 GeV at \\(45.1^\\circ\\). The proton is slow in the rest frame, \\(\\beta^*=0.107\\), so it never leaves a cone of \\(6.9^\\circ\\); the pion, with \\(\\beta^*=0.585\\), is held within \\(53.5^\\circ\\). The pair’s invariant mass is 1115.68 MeV for every decay direction.",
+          "運動量 1 GeV/c の \\(\\Lambda\\) は \\(\\gamma=1.343\\)、\\(\\beta=0.667\\) で、\\(p^*=100.6\\) MeV/c で \\(p\\pi^-\\) に崩壊します。陽子が \\(\\Lambda\\) の静止系で \\(\\theta^*=60^\\circ\\) の向きに出ると、実験室系では陽子は \\(5.4^\\circ\\) の向きに 1.312 GeV を、パイ中間子は \\(45.1^\\circ\\) の向きに 0.186 GeV をもちます。陽子は静止系で遅く（\\(\\beta^*=0.107\\)）、\\(6.9^\\circ\\) の円錐から出ることはありません。\\(\\beta^*=0.585\\) のパイ中間子は \\(53.5^\\circ\\) 以内にとどまります。組の不変質量は、崩壊の向きにかかわらず 1115.68 MeV です。"
+        ],
+        "caution": [
+          "Masses are from the Review of Particle Physics; widths, spins and polarization are ignored, so the decay direction in the rest frame is a free choice rather than a distribution. The momentum space is drawn to scale, with the same scale on all three axes.",
+          "質量は Review of Particle Physics の値です。崩壊幅、スピン、偏極は無視しているので、静止系での崩壊の向きは分布ではなく自由に選べます。運動量空間は 3 つの軸に同じ縮尺をとり、正しい比率で描いています。"
+        ],
+        "question": [
+          "Why can every decay product of a fast enough parent only go forward?",
+          "十分に速い親粒子の崩壊生成物が、前にしか進めないのはなぜですか？"
+        ],
+        "answer": [
+          "The boost shifts the rest-frame sphere of momenta forward by \\(\\gamma\\beta E^*\\) while stretching it only to \\(\\gamma p^*\\) along the flight direction. Once \\(\\beta E^*>p^*\\), that is \\(\\beta>\\beta^*\\), the whole ellipsoid lies at positive \\(p_x\\).",
+          "ブーストは静止系での運動量の球面を \\(\\gamma\\beta E^*\\) だけ前にずらしますが、飛行方向には \\(\\gamma p^*\\) にしか引き伸ばしません。\\(\\beta E^*>p^*\\)、つまり \\(\\beta>\\beta^*\\) になると、楕円体全体が正の \\(p_x\\) にあります。"
+        ],
+        "params": [
+          [
+            "dec",
+            "Decay",
+            "崩壊",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "\\(\\Lambda\\to p\\pi^-\\)",
+                "\\(\\Lambda\\to p\\pi^-\\)"
+              ],
+              [
+                "\\(\\pi^+\\to\\mu^+\\nu_\\mu\\)",
+                "\\(\\pi^+\\to\\mu^+\\nu_\\mu\\)"
+              ],
+              [
+                "\\(K^+\\to\\mu^+\\nu_\\mu\\)",
+                "\\(K^+\\to\\mu^+\\nu_\\mu\\)"
+              ],
+              [
+                "\\(D^0\\to K^-\\pi^+\\)",
+                "\\(D^0\\to K^-\\pi^+\\)"
+              ]
+            ]
+          ],
+          [
+            "p",
+            "Parent momentum \\(P\\) (GeV)",
+            "親粒子の運動量 \\(P\\)（GeV）",
+            0,
+            5,
+            0.01,
+            1
+          ],
+          [
+            "ts",
+            "Rest-frame angle \\(\\theta^*\\) (°)",
+            "静止系での角度 \\(\\theta^*\\)（°）",
+            0,
+            180,
+            1,
+            60
+          ],
+          [
+            "ps",
+            "Azimuth \\(\\varphi^*\\) (°)",
+            "方位角 \\(\\varphi^*\\)（°）",
+            -180,
+            180,
+            1,
+            90
+          ]
+        ],
+        "source": "Particle Data Group · Review of Particle Physics, Kinematics",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf"
+      },
+      {
+        "id": "threshold-energy",
+        "title": [
+          "2. Threshold energy: fixed target against colliding beams",
+          "2. しきい値エネルギー：固定標的と衝突ビーム"
+        ],
+        "body": [
+          "To create new particles, a collision must supply their rest energy in a frame where they can be made at rest, the center-of-momentum frame. The energy available there is \\(\\sqrt s\\), the invariant mass of the incoming pair, and the reaction is possible only when \\(\\sqrt s\\ge\\sum m_f\\). For a beam of energy \\(E\\) on a target at rest, \\(s=m_a^2+m_b^2+2Em_b\\): the available energy grows only as the square root of the beam energy, because conservation of momentum forces the products to carry the beam’s momentum forward, and the energy of that motion is not available for making mass. In a collider with two equal beams meeting head on the total momentum is zero, \\(s=4E^2\\), and all of the energy can become new mass. The difference is dramatic. Producing antiprotons in proton collisions, \\(pp\\to ppp\\bar p\\), needs \\(\\sqrt s=4m_p\\): on a fixed target a beam of kinetic energy \\(6m_pc^2=5.63\\) GeV, against 0.94 GeV of kinetic energy per beam in a collider. The Bevatron at Berkeley was built to just above this threshold, and the antiproton was found there in 1955. For a Z boson made from electrons the ratio is nearly two hundred thousand. Choose a reaction and slide the beam energy.",
+          "新しい粒子を作るには、それらを静止して作れる系、つまり運動量中心系で、その静止エネルギーを衝突が供給しなければなりません。そこで使えるエネルギーは入射する組の不変質量 \\(\\sqrt s\\) で、反応が可能なのは \\(\\sqrt s\\ge\\sum m_f\\) のときだけです。静止した標的にエネルギー \\(E\\) のビームを当てると \\(s=m_a^2+m_b^2+2Em_b\\) で、使えるエネルギーはビームのエネルギーの平方根にしか比例しません。運動量の保存によって生成物はビームの運動量を前に運ばなければならず、その運動のエネルギーは質量を作るのに使えないからです。2 本の等しいビームを正面衝突させる衝突型加速器では、全運動量はゼロで \\(s=4E^2\\) となり、エネルギー全部を新しい質量にできます。違いは劇的です。陽子どうしの衝突で反陽子を作る \\(pp\\to ppp\\bar p\\) には \\(\\sqrt s=4m_p\\) が必要です。固定標的では運動エネルギー \\(6m_pc^2=5.63\\) GeV のビームが必要ですが、衝突型加速器では各ビームに 0.94 GeV の運動エネルギーがあれば足ります。バークレーのベバトロンはこのしきい値のすぐ上に作られ、1955 年にそこで反陽子が見つかりました。電子から Z ボソンを作る場合、比は 20 万倍近くになります。反応を選び、ビームのエネルギーを動かしてください。"
+        ],
+        "formula": "s=(p_a+p_b)^2,\\qquad s_{\\rm fixed}=m_a^2+m_b^2+2E\\,m_b,\\qquad s_{\\rm collider}=4E^2,\\qquad E_{\\rm th}^{\\rm fixed}=\\frac{\\bigl(\\sum m_f\\bigr)^2-m_a^2-m_b^2}{2m_b}",
+        "example": [
+          "For \\(pp\\to ppp\\bar p\\): \\(\\sum m_f=4\\times0.93827=3.753\\) GeV, so \\(E_{\\rm th}=(16-2)m_p^2/2m_p=7m_p=6.568\\) GeV, a kinetic energy of \\(6m_p=5.63\\) GeV. Two colliding proton beams need only \\(2m_p=1.877\\) GeV each, 3.5 times less. For \\(e^+e^-\\to Z\\) the fixed-target threshold is \\(M_Z^2/2m_e=8.1\\times10^{6}\\) GeV, about 8 PeV, while LEP made Z bosons with two beams of 45.6 GeV.",
+          "\\(pp\\to ppp\\bar p\\) では \\(\\sum m_f=4\\times0.93827=3.753\\) GeV なので、\\(E_{\\rm th}=(16-2)m_p^2/2m_p=7m_p=6.568\\) GeV で、運動エネルギーにして \\(6m_p=5.63\\) GeV です。陽子ビームを 2 本ぶつけるなら、各 \\(2m_p=1.877\\) GeV で足り、3.5 分の 1 です。\\(e^+e^-\\to Z\\) では固定標的のしきい値は \\(M_Z^2/2m_e=8.1\\times10^{6}\\) GeV、約 8 PeV ですが、LEP は 45.6 GeV のビーム 2 本で Z ボソンを作りました。"
+        ],
+        "caution": [
+          "Beam energies are total energies, including rest energy. The collider is taken symmetric, with equal particles and equal energies; for unequal beams \\(s=m_a^2+m_b^2+2(E_aE_b+p_ap_b)\\). Threshold means the products could just be made at rest in the center-of-momentum frame; real cross sections near threshold are tiny, and binding of target nucleons, the Fermi motion used at the Bevatron, lowers the effective threshold a little.",
+          "ビームのエネルギーは静止エネルギーを含む全エネルギーです。衝突型加速器は、同じ粒子、同じエネルギーの対称なものとしています。等しくないビームでは \\(s=m_a^2+m_b^2+2(E_aE_b+p_ap_b)\\) です。しきい値とは、運動量中心系で生成物がちょうど静止して作れることを意味します。しきい値近くの実際の断面積はとても小さく、標的の核子の束縛、つまりベバトロンで利用されたフェルミ運動によって、実効的なしきい値は少し下がります。"
+        ],
+        "question": [
+          "Why does doubling the beam energy on a fixed target raise the available energy by only about forty percent?",
+          "固定標的でビームのエネルギーを 2 倍にしても、使えるエネルギーが約 40 % しか増えないのはなぜですか？"
+        ],
+        "answer": [
+          "At high energy \\(s\\approx2Em_b\\), so \\(\\sqrt s\\) grows as \\(\\sqrt E\\), and \\(\\sqrt2=1.41\\). The rest of the beam energy goes into moving the center of mass forward.",
+          "高エネルギーでは \\(s\\approx2Em_b\\) なので、\\(\\sqrt s\\) は \\(\\sqrt E\\) に比例し、\\(\\sqrt2=1.41\\) だからです。ビームのエネルギーの残りは、重心を前に動かすのに使われます。"
+        ],
+        "params": [
+          [
+            "rx",
+            "Reaction",
+            "反応",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "\\(pp\\to ppp\\bar p\\)",
+                "\\(pp\\to ppp\\bar p\\)"
+              ],
+              [
+                "\\(pp\\to pp\\pi^0\\)",
+                "\\(pp\\to pp\\pi^0\\)"
+              ],
+              [
+                "\\(\\pi^-p\\to K^0\\Lambda\\)",
+                "\\(\\pi^-p\\to K^0\\Lambda\\)"
+              ],
+              [
+                "\\(e^+e^-\\to Z\\)",
+                "\\(e^+e^-\\to Z\\)"
+              ]
+            ]
+          ],
+          [
+            "logE",
+            "Beam energy \\(\\log_{10}(E/\\mathrm{GeV})\\)",
+            "ビームのエネルギー \\(\\log_{10}(E/\\mathrm{GeV})\\)",
+            -3,
+            8,
+            0.01,
+            0.8
+          ]
+        ],
+        "source": "Particle Data Group · Review of Particle Physics, Kinematics",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf"
+      },
+      {
+        "id": "dalitz-plot",
+        "title": [
+          "3. The Dalitz plot of a three-body decay",
+          "3. 3 体崩壊のダリッツプロット"
+        ],
+        "body": [
+          "A decay into three particles has more freedom than a decay into two: the energies are no longer fixed. In the parent’s rest frame the three momenta lie in a plane and sum to zero, and once the overall orientation is set aside, two numbers describe the whole event. Richard Dalitz chose two invariant masses squared, here \\(m^2_{K\\pi_a}\\) and \\(m^2_{K\\pi_b}\\) for \\(D^+\\to K^-\\pi^+\\pi^+\\); the third follows from \\(m_{12}^2+m_{13}^2+m_{23}^2=M^2+m_1^2+m_2^2+m_3^2\\). The allowed region is bounded by the configurations in which all three momenta are collinear, and it has a remarkable property: the density of states, the phase space, is uniform in these variables. If the three products did not interact at all, the decays would scatter evenly over the region. Any structure is therefore dynamics. A short-lived resonance in one pair, such as the \\(K^*(892)\\) decaying to \\(K\\pi\\), concentrates events in a band at its mass squared; interference between resonances makes the bands uneven; the spin of the resonance shows as a pattern along the band. Fill the plot with simulated decays, change the share that goes through the resonance, and drag a point to see the triangle of momenta it stands for, collapsing to a line on the boundary.",
+          "3 つの粒子への崩壊には、2 つへの崩壊より多くの自由度があります。エネルギーはもはや決まっていません。親粒子の静止系では 3 つの運動量は一つの平面にあり、和はゼロです。全体の向きを除けば、2 つの数で事象全体が記述できます。リチャード・ダリッツは 2 つの不変質量の 2 乗を選びました。\\(D^+\\to K^-\\pi^+\\pi^+\\) では \\(m^2_{K\\pi_a}\\) と \\(m^2_{K\\pi_b}\\) で、3 つ目は \\(m_{12}^2+m_{13}^2+m_{23}^2=M^2+m_1^2+m_2^2+m_3^2\\) から決まります。許される領域の境界は 3 つの運動量がすべて一直線になる配置で、この領域には注目すべき性質があります。状態の密度、つまり位相空間が、これらの変数について一様なのです。3 つの生成物がまったく相互作用しなければ、崩壊は領域の上に一様に散らばります。したがって、どんな構造も力学によるものです。\\(K\\pi\\) に崩壊する \\(K^*(892)\\) のような、ある組の短命な共鳴は、その質量の 2 乗のところの帯に事象を集めます。共鳴どうしの干渉は帯を不均一にし、共鳴のスピンは帯に沿った模様として現れます。シミュレーションした崩壊でプロットを満たし、共鳴を経由する割合を変え、点をドラッグして、それが表す運動量の三角形を見てください。境界では三角形は一直線につぶれます。"
+        ],
+        "formula": "m_{ij}^2=(p_i+p_j)^2,\\qquad m_{12}^2+m_{13}^2+m_{23}^2=M^2+m_1^2+m_2^2+m_3^2,\\qquad d\\Gamma=\\frac{|\\mathcal M|^2}{256\\pi^3M^3}\\,dm_{12}^2\\,dm_{13}^2",
+        "example": [
+          "For \\(D^+\\to K^-\\pi^+\\pi^+\\) (\\(M=1.86966\\) GeV) the invariant masses squared sum to \\(3.7783\\ \\mathrm{GeV^2}\\) and each \\(m^2_{K\\pi}\\) runs from \\((m_K+m_\\pi)^2=0.401\\) to \\((M-m_\\pi)^2=2.993\\ \\mathrm{GeV^2}\\). At \\(m^2_{K\\pi_a}=0.8\\) and \\(m^2_{K\\pi_b}=1.5\\ \\mathrm{GeV^2}\\), \\(m_{\\pi\\pi}=\\sqrt{1.4783}=1.216\\) GeV, and the rest-frame momenta are 0.349 GeV for the kaon, 0.521 and 0.713 GeV for the pions, closing into a triangle. The \\(K^*(892)\\) band sits at \\(0.892^2=0.795\\ \\mathrm{GeV^2}\\) in both variables.",
+          "\\(D^+\\to K^-\\pi^+\\pi^+\\)（\\(M=1.86966\\) GeV）では、不変質量の 2 乗の和は \\(3.7783\\ \\mathrm{GeV^2}\\) で、各 \\(m^2_{K\\pi}\\) は \\((m_K+m_\\pi)^2=0.401\\) から \\((M-m_\\pi)^2=2.993\\ \\mathrm{GeV^2}\\) まで動きます。\\(m^2_{K\\pi_a}=0.8\\)、\\(m^2_{K\\pi_b}=1.5\\ \\mathrm{GeV^2}\\) では \\(m_{\\pi\\pi}=\\sqrt{1.4783}=1.216\\) GeV で、静止系での運動量はケイオンが 0.349 GeV、パイ中間子が 0.521 GeV と 0.713 GeV で、三角形を閉じます。\\(K^*(892)\\) の帯は、両方の変数で \\(0.892^2=0.795\\ \\mathrm{GeV^2}\\) にあります。"
+        ],
+        "caution": [
+          "The events are simulated: uniform phase space plus a share of \\(K^*(892)\\) drawn as a simple Breit–Wigner band in each \\(K\\pi\\) pair, with no spin pattern and no interference, so the picture is cleaner than real data. The real \\(D^+\\to K^-\\pi^+\\pi^+\\) Dalitz plot is dominated by broad \\(K\\pi\\) S-wave structure as well as the \\(K^*(892)\\).",
+          "事象はシミュレーションです。一様な位相空間に、各 \\(K\\pi\\) の組での単純なブライト・ウィグナー型の帯として \\(K^*(892)\\) の分を加えたもので、スピンによる模様も干渉もないので、実際のデータよりきれいな図になっています。実際の \\(D^+\\to K^-\\pi^+\\pi^+\\) のダリッツプロットでは、\\(K^*(892)\\) に加えて、幅の広い \\(K\\pi\\) の S 波の構造が大きな割合を占めます。"
+        ],
+        "question": [
+          "Why does a decay with no forces between its products fill the Dalitz plot uniformly?",
+          "生成物の間に力がはたらかない崩壊が、ダリッツプロットを一様に満たすのはなぜですか？"
+        ],
+        "answer": [
+          "The three-body phase space element, written in two invariant masses squared, is a constant times \\(dm_{12}^2\\,dm_{13}^2\\). With a constant matrix element every allowed point is equally likely.",
+          "3 体の位相空間の要素を 2 つの不変質量の 2 乗で書くと、定数かける \\(dm_{12}^2\\,dm_{13}^2\\) になります。行列要素が一定なら、許されるどの点も同じ確からしさです。"
+        ],
+        "params": [
+          [
+            "res",
+            "Share through \\(K^*(892)\\)",
+            "\\(K^*(892)\\) を経由する割合",
+            0,
+            1,
+            0.05,
+            0.8
+          ],
+          [
+            "nev",
+            "Decays",
+            "崩壊の数",
+            200,
+            3000,
+            100,
+            1500
+          ],
+          [
+            "x",
+            "\\(m^2_{K\\pi_a}\\) (GeV\\(^2\\))",
+            "\\(m^2_{K\\pi_a}\\)（GeV\\(^2\\)）",
+            0.4,
+            3,
+            0.001,
+            0.8
+          ],
+          [
+            "y",
+            "\\(m^2_{K\\pi_b}\\) (GeV\\(^2\\))",
+            "\\(m^2_{K\\pi_b}\\)（GeV\\(^2\\)）",
+            0.4,
+            3,
+            0.001,
+            1.5
+          ]
+        ],
+        "source": "Particle Data Group · Review of Particle Physics, Kinematics",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "algorithms",
+    "title": [
+      "Algorithms: recurrences, divide and conquer and dynamic programming",
+      "アルゴリズム：漸化式、分割統治法、動的計画法"
+    ],
+    "description": [
+      "An algorithm is a finite recipe whose cost can be counted, and three ideas, splitting a problem into smaller copies of itself, tabulating subproblems that overlap and letting chance choose, explain the running times of most of the algorithms in daily use.",
+      "アルゴリズムとは費用を数えられる有限の手順のことで、問題を自分自身の小さな写しに分けること、重なり合う部分問題を表にすること、偶然に選ばせることという三つの考え方が、日常で使われるアルゴリズムの実行時間のほとんどを説明します。"
+    ],
+    "group": "foundations",
+    "prerequisite": [
+      "Proof by induction, sums of geometric series, logarithms, big-O and \\(\\Theta\\) notation, and expectation with its linearity",
+      "数学的帰納法、等比級数の和、対数、O 記法と \\(\\Theta\\) 記法、期待値とその線形性"
+    ],
+    "source": "E. Demaine, J. Ku, J. Solomon · Introduction to Algorithms (MIT OpenCourseWare 6.006, Spring 2020)",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "labs": [
+      {
+        "id": "algo-master",
+        "title": [
+          "1. The master theorem as a recursion tree",
+          "1. 再帰木で見るマスター定理"
+        ],
+        "body": [
+          "Divide and conquer solves a problem of size \\(n\\) by splitting it into \\(a\\) smaller problems of size \\(n/b\\), solving each recursively, and combining the answers in time proportional to \\(n^d\\). Its running time therefore satisfies the recurrence \\(T(n)=aT(n/b)+n^d\\). Merge sort halves a list, sorts both halves and merges them in linear time: \\(a=2\\), \\(b=2\\), \\(d=1\\). Karatsuba noticed in 1960 that two \\(n\\)-digit numbers can be multiplied with three half-size products instead of four, because the cross terms are \\(x_1y_0+x_0y_1=\\) \\((x_1+x_0)(y_1+y_0)-x_1y_1-x_0y_0\\): \\(a=3\\), \\(b=2\\), \\(d=1\\). Strassen (1969) multiplied \\(2\\times2\\) block matrices with seven block products instead of eight: \\(a=7\\), \\(b=2\\), \\(d=2\\). Unrolling the recurrence draws a tree. Row \\(j\\) has \\(a^j\\) subproblems of size \\(n/b^j\\), each costing \\((n/b^j)^d\\), so the row costs \\(n^d(a/b^d)^j\\): the rows form a geometric series with ratio \\(r=a/b^d\\), and the tree has \\(\\log_b n+1\\) rows. Everything follows from which end of the series is largest. If \\(r<1\\), equivalently \\(d>\\log_b a\\), the root dominates and \\(T(n)=\\Theta(n^d)\\). If \\(r=1\\), every row costs \\(n^d\\) and \\(T(n)=\\Theta(n^d\\log n)\\). If \\(r>1\\), the leaves dominate, and since there are \\(a^{\\log_b n}=n^{\\log_b a}\\) of them, \\(T(n)=\\Theta(n^{\\log_b a})\\). This is the master theorem. The critical exponent \\(\\log_b a\\) measures how fast the subproblems multiply against how fast they shrink. Karatsuba's three products give \\(n^{\\log_2 3}\\approx n^{1.585}\\) instead of the schoolbook \\(n^2\\), and Strassen's seven give \\(n^{\\log_2 7}\\approx n^{2.807}\\) instead of \\(n^3\\). Saving one subproblem changes the exponent, while a faster combine step changes nothing once the leaves dominate. Press Play to grow the tree row by row, and choose Custom to set \\(a\\), \\(b\\) and \\(d\\) yourself.",
+          "分割統治法は、大きさ \\(n\\) の問題を大きさ \\(n/b\\) の小さな問題 \\(a\\) 個に分け、それぞれを再帰的に解き、答えを \\(n^d\\) に比例する時間で組み合わせて解きます。そのため実行時間は漸化式 \\(T(n)=aT(n/b)+n^d\\) を満たします。マージソートはリストを半分に分け、両方を整列し、線形時間で併合します。\\(a=2\\)、\\(b=2\\)、\\(d=1\\) です。カラツバは 1960 年に、交差項が \\(x_1y_0+x_0y_1=\\) \\((x_1+x_0)(y_1+y_0)-x_1y_1-x_0y_0\\) となるので、\\(n\\) 桁の二つの数は半分の大きさの積四つではなく三つで掛けられることに気づきました。\\(a=3\\)、\\(b=2\\)、\\(d=1\\) です。シュトラッセン（1969 年）は \\(2\\times2\\) のブロック行列を、ブロックの積八つではなく七つで掛けました。\\(a=7\\)、\\(b=2\\)、\\(d=2\\) です。漸化式を展開すると木が描けます。\\(j\\) 段目には大きさ \\(n/b^j\\) の部分問題が \\(a^j\\) 個あり、それぞれ \\((n/b^j)^d\\) かかるので、段の費用は \\(n^d(a/b^d)^j\\) です。段の費用は比 \\(r=a/b^d\\) の等比数列をなし、木には \\(\\log_b n+1\\) 段あります。すべては級数のどちらの端が最大かで決まります。\\(r<1\\)、つまり \\(d>\\log_b a\\) なら根が支配的で \\(T(n)=\\Theta(n^d)\\) です。\\(r=1\\) ならどの段も \\(n^d\\) で \\(T(n)=\\Theta(n^d\\log n)\\) です。\\(r>1\\) なら葉が支配的で、葉は \\(a^{\\log_b n}=n^{\\log_b a}\\) 個あるので \\(T(n)=\\Theta(n^{\\log_b a})\\) です。これがマスター定理です。臨界指数 \\(\\log_b a\\) は、部分問題が増える速さと縮む速さの釣り合いを測ります。カラツバの三つの積は筆算の \\(n^2\\) の代わりに \\(n^{\\log_2 3}\\approx n^{1.585}\\) を与え、シュトラッセンの七つの積は \\(n^3\\) の代わりに \\(n^{\\log_2 7}\\approx n^{2.807}\\) を与えます。部分問題を一つ減らすと指数が変わりますが、葉が支配的なら組み合わせの段階を速くしても何も変わりません。再生を押すと木が一段ずつ育ちます。「カスタム」を選ぶと \\(a\\)、\\(b\\)、\\(d\\) を自分で決められます。"
+        ],
+        "formula": "T(n)=a\\,T(n/b)+n^d,\\qquad a^j\\Big(\\frac{n}{b^j}\\Big)^{d}=n^d\\,r^j,\\quad r=\\frac{a}{b^d},\\qquad T(n)=\\begin{cases}\\Theta(n^d)&d>\\log_b a\\\\ \\Theta(n^d\\log n)&d=\\log_b a\\\\ \\Theta(n^{\\log_b a})&d<\\log_b a\\end{cases}",
+        "example": [
+          "Karatsuba has \\(a=3\\), \\(b=2\\), \\(d=1\\), so \\(r=3/2>1\\) and the leaves dominate: \\(T(n)=\\Theta(n^{\\log_2 3})=\\Theta(n^{1.585})\\). With \\(T(1)=1\\) the sum is exact, \\(T(2^k)=3^{k+1}-2^{k+1}\\), so at \\(n=64\\) it is \\(2187-128=2059\\), about half the \\(4096\\) digit products of the schoolbook method. Merge sort at \\(n=64\\) gives \\(T=7\\cdot64=448\\): seven rows of \\(64\\) each.",
+          "カラツバ法は \\(a=3\\)、\\(b=2\\)、\\(d=1\\) なので \\(r=3/2>1\\) で、葉が支配的です。\\(T(n)=\\Theta(n^{\\log_2 3})=\\Theta(n^{1.585})\\) です。\\(T(1)=1\\) とすると和は厳密に \\(T(2^k)=3^{k+1}-2^{k+1}\\) となり、\\(n=64\\) では \\(2187-128=2059\\) で、筆算の桁の積 \\(4096\\) 回のおよそ半分です。マージソートは \\(n=64\\) で \\(T=7\\cdot64=448\\) で、\\(64\\) ずつの段が七つあります。"
+        ],
+        "caution": [
+          "The theorem needs subproblems of equal size and a combine cost that is a power of \\(n\\); recurrences such as \\(T(n)=T(n/3)+T(2n/3)+n\\) need the Akra–Bazzi method. Here \\(n\\) is an exact power of \\(b\\) and \\(T(1)=1\\); floors and ceilings change only constants. \\(\\Theta\\) hides constants that matter in practice: Strassen's method pays off only for large matrices.",
+          "この定理は、部分問題の大きさがそろっていて、組み合わせの費用が \\(n\\) のべき乗であることを必要とします。\\(T(n)=T(n/3)+T(2n/3)+n\\) のような漸化式にはアクラ・バッツィの方法が要ります。ここでは \\(n\\) は \\(b\\) のべき乗ちょうどで \\(T(1)=1\\) とします。切り捨てや切り上げは定数を変えるだけです。\\(\\Theta\\) は実際には重要な定数を隠しています。シュトラッセンの方法が得になるのは大きな行列だけです。"
+        ],
+        "question": [
+          "Why does replacing four half-size products by three change the exponent of multiplication?",
+          "半分の大きさの積四つを三つに置き換えると、掛け算の指数が変わるのはなぜですか？"
+        ],
+        "answer": [
+          "With four products \\(\\log_2 4=2>1\\), so the leaves dominate, and there are \\(a^{\\log_2 n}=n^{\\log_2 a}\\) of them. Lowering \\(a\\) from 4 to 3 lowers the exponent from \\(2\\) to \\(\\log_2 3\\approx1.585\\). The extra additions only cost \\(O(n)\\) per node and live in the rows near the root, which carry a vanishing share of the total.",
+          "積が四つなら \\(\\log_2 4=2>1\\) で葉が支配的で、葉は \\(a^{\\log_2 n}=n^{\\log_2 a}\\) 個あります。\\(a\\) を 4 から 3 に下げると指数は \\(2\\) から \\(\\log_2 3\\approx1.585\\) に下がります。増えた足し算は各節点で \\(O(n)\\) しかかからず、根に近い段にあって、全体に占める割合は 0 に近づきます。"
+        ],
+        "params": [
+          [
+            "rec",
+            "Recurrence",
+            "漸化式",
+            0,
+            4,
+            1,
+            0,
+            [
+              [
+                "Merge sort",
+                "マージソート"
+              ],
+              [
+                "Karatsuba",
+                "カラツバ法"
+              ],
+              [
+                "Strassen",
+                "シュトラッセン法"
+              ],
+              [
+                "Binary search",
+                "二分探索"
+              ],
+              [
+                "Custom",
+                "カスタム"
+              ]
+            ]
+          ],
+          [
+            "a",
+            "Subproblems \\(a\\)",
+            "部分問題の数 \\(a\\)",
+            1,
+            8,
+            1,
+            4
+          ],
+          [
+            "b",
+            "Shrink factor \\(b\\)",
+            "縮小率 \\(b\\)",
+            2,
+            4,
+            1,
+            2
+          ],
+          [
+            "d",
+            "Combine exponent \\(d\\)",
+            "組み合わせの指数 \\(d\\)",
+            0,
+            3,
+            0.5,
+            1
+          ],
+          [
+            "k",
+            "Depth \\(k\\), \\(n=b^k\\)",
+            "深さ \\(k\\)、\\(n=b^k\\)",
+            1,
+            12,
+            1,
+            6
+          ]
+        ],
+        "source": "E. Demaine, J. Ku, J. Solomon · Introduction to Algorithms (MIT OpenCourseWare 6.006, Spring 2020)",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      },
+      {
+        "id": "algo-dp",
+        "title": [
+          "2. Dynamic programming: edit distance and knapsack tables",
+          "2. 動的計画法：編集距離とナップサックの表"
+        ],
+        "body": [
+          "Dynamic programming applies when a problem breaks into subproblems that overlap: the same smaller question is asked again and again by different branches of a naive recursion, which therefore takes exponential time. Instead of recomputing, store each answer in a table, fill the table in an order in which every entry's ingredients are already there, and read the answer from the last cell. Bellman named the method in the 1950s. Its correctness rests on optimal substructure: an optimal solution is assembled from optimal solutions of its parts. The edit distance between two strings is the fewest insertions, deletions and substitutions that turn one into the other (Levenshtein, 1965). Let \\(D_{i,j}\\) be the distance between the first \\(i\\) letters of \\(s\\) and the first \\(j\\) letters of \\(t\\). The last step of an optimal edit either deletes \\(s_i\\), inserts \\(t_j\\), or aligns \\(s_i\\) with \\(t_j\\), at cost \\(0\\) if they agree and the substitution cost \\(c\\) otherwise, so \\(D_{i,j}\\) is the minimum of three neighboring cells plus the cost of that step. For strings of lengths \\(m\\) and \\(n\\) the table has \\((m+1)(n+1)\\) cells, each filled in constant time, against the exponentially many alignments a search would try. Walking back from the corner through cells that achieved the minimum, the traceback, recovers an optimal alignment. Spell checkers, the diff utility and DNA sequence alignment (Needleman and Wunsch, Smith and Waterman) all run this recurrence with different costs. The 0/1 knapsack chooses items of weight \\(w_i\\) and value \\(v_i\\) to maximize the total value within a capacity \\(W\\). Let \\(K_{i,w}\\) be the best value from the first \\(i\\) items within capacity \\(w\\): either item \\(i\\) is left out, giving \\(K_{i-1,w}\\), or it is taken, giving \\(K_{i-1,w-w_i}+v_i\\). The table has \\(n+1\\) rows and \\(W+1\\) columns. Choosing greedily by value per unit of weight can fail, because a good item may leave an awkward gap. Drag the gold cursor to see which cells an entry reads, and press Play to watch the table fill.",
+          "動的計画法は、問題が重なり合う部分問題に分かれるときに使えます。素朴な再帰では同じ小さな問いが別々の枝から何度も問われ、そのため指数時間がかかります。計算し直す代わりに、答えを表に記録し、どの項目もその材料がすでにそろっている順に表を埋め、最後のセルから答えを読みます。この方法は 1950 年代にベルマンが名づけました。正しさは最適部分構造、つまり最適解が部分の最適解から組み立てられることに基づきます。二つの文字列の編集距離とは、一方を他方に変える挿入、削除、置換の最少回数です（レーベンシュタイン、1965 年）。\\(s\\) の最初の \\(i\\) 文字と \\(t\\) の最初の \\(j\\) 文字の距離を \\(D_{i,j}\\) とします。最適な編集の最後の一手は、\\(s_i\\) を削除するか、\\(t_j\\) を挿入するか、\\(s_i\\) と \\(t_j\\) をそろえるかで、そろえる費用は一致すれば \\(0\\)、そうでなければ置換の費用 \\(c\\) です。ですから \\(D_{i,j}\\) は隣り合う三つのセルにその一手の費用を足したものの最小値です。長さ \\(m\\) と \\(n\\) の文字列では表のセルは \\((m+1)(n+1)\\) 個で、どれも定数時間で埋まります。探索なら指数個の整列を試すことになります。最小値を与えたセルをたどって角から戻ること、つまりトレースバックで、最適な整列が一つ得られます。スペルチェッカー、diff ユーティリティ、DNA の配列アラインメント（ニードルマンとウンシュ、スミスとウォーターマン）は、どれも費用を変えてこの漸化式を計算しています。0/1 ナップサック問題は、重さ \\(w_i\\)、価値 \\(v_i\\) の品物を選んで、容量 \\(W\\) 以内で価値の合計を最大にする問題です。最初の \\(i\\) 個の品物から容量 \\(w\\) 以内で得られる最大の価値を \\(K_{i,w}\\) とします。品物 \\(i\\) を入れなければ \\(K_{i-1,w}\\)、入れれば \\(K_{i-1,w-w_i}+v_i\\) です。表は \\(n+1\\) 行 \\(W+1\\) 列です。重さあたりの価値で貪欲に選ぶ方法は失敗することがあります。良い品物が半端なすき間を残すことがあるからです。金色のカーソルをドラッグすると、項目がどのセルを読むかがわかります。再生を押すと表が埋まっていく様子を見られます。"
+        ],
+        "formula": "D_{i,j}=\\min\\big\\{D_{i-1,j}+1,\\ D_{i,j-1}+1,\\ D_{i-1,j-1}+c\\,[s_i\\ne t_j]\\big\\},\\qquad K_{i,w}=\\max\\big\\{K_{i-1,w},\\ K_{i-1,w-w_i}+v_i\\big\\}",
+        "example": [
+          "From kitten to sitting the table has \\(7\\times8=56\\) cells and the corner holds \\(3\\): substitute k by s, substitute e by i, and insert g. With substitution priced at \\(2\\) the distance becomes \\(6+7-2\\cdot4=5\\), because the longest common subsequence is i, t, t, n, of length \\(4\\). For the knapsack with capacity \\(W=10\\) the best value is \\(14\\), from items \\(2,4,5\\) of weights \\(3+5+2=10\\).",
+          "kitten から sitting への表は \\(7\\times8=56\\) セルで、角には \\(3\\) が入ります。k を s に置換し、e を i に置換し、g を挿入します。置換の費用を \\(2\\) にすると、最長共通部分列が長さ \\(4\\) の i, t, t, n なので、距離は \\(6+7-2\\cdot4=5\\) になります。容量 \\(W=10\\) のナップサックでは最大の価値は \\(14\\) で、重さ \\(3+5+2=10\\) の品物 \\(2,4,5\\) から得られます。"
+        ],
+        "caution": [
+          "The knapsack table is polynomial in the capacity \\(W\\), not in the length of the input, which writes \\(W\\) with about \\(\\log_2 W\\) bits: the problem is NP-hard and this is a pseudo-polynomial algorithm. Memory can be cut to two rows when only the value is wanted, but the traceback then needs the full table or Hirschberg's divide-and-conquer refinement.",
+          "ナップサックの表は容量 \\(W\\) について多項式ですが、入力の長さについてはそうではありません。入力は \\(W\\) をおよそ \\(\\log_2 W\\) ビットで書くからです。この問題は NP 困難で、これは擬多項式時間のアルゴリズムです。値だけが欲しいならメモリは 2 行で足りますが、そのときトレースバックには表全体か、ハーシュバーグの分割統治による工夫が必要です。"
+        ],
+        "question": [
+          "Why is choosing by value per unit of weight not optimal for the 0/1 knapsack?",
+          "0/1 ナップサック問題で、重さあたりの価値の順に選ぶ方法が最適でないのはなぜですか？"
+        ],
+        "answer": [
+          "At \\(W=9\\) the greedy rule takes item 5 (ratio \\(1.5\\)) and item 4 (\\(1.4\\)), weight \\(7\\); items 2 and 3 no longer fit, so it adds item 1 and stops at value \\(11\\) with one unit unused. The table finds items \\(2,3,5\\), weight exactly \\(9\\), value \\(12\\). Items cannot be split, so the best ratio need not lead to the best packing.",
+          "\\(W=9\\) では、貪欲法は品物 5（比 \\(1.5\\)）と品物 4（\\(1.4\\)）を取って重さ \\(7\\) になり、品物 2 と 3 はもう入らないので品物 1 を足して価値 \\(11\\) で止まり、1 単位が余ります。表は重さちょうど \\(9\\)、価値 \\(12\\) の品物 \\(2,3,5\\) を見つけます。品物は分けられないので、比が最良でも詰め方が最良とは限りません。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Problem",
+            "問題",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Edit distance",
+                "編集距離"
+              ],
+              [
+                "Knapsack",
+                "ナップサック"
+              ]
+            ]
+          ],
+          [
+            "pair",
+            "Word pair (edit distance)",
+            "単語の組（編集距離）",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "kitten, sitting",
+                "kitten, sitting"
+              ],
+              [
+                "sunday, saturday",
+                "sunday, saturday"
+              ],
+              [
+                "intention, execution",
+                "intention, execution"
+              ],
+              [
+                "algorithm, altruistic",
+                "algorithm, altruistic"
+              ]
+            ]
+          ],
+          [
+            "sub",
+            "Substitution cost",
+            "置換の費用",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "1 (Levenshtein)",
+                "1（レーベンシュタイン）"
+              ],
+              [
+                "2 (no substitution)",
+                "2（置換なし）"
+              ]
+            ]
+          ],
+          [
+            "cap",
+            "Knapsack capacity \\(W\\)",
+            "ナップサックの容量 \\(W\\)",
+            1,
+            14,
+            1,
+            10
+          ]
+        ],
+        "source": "E. Demaine, J. Ku, J. Solomon · Introduction to Algorithms (MIT OpenCourseWare 6.006, Spring 2020)",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      },
+      {
+        "id": "algo-quicksort",
+        "title": [
+          "3. Randomized quicksort: expected comparisons against the worst case",
+          "3. 乱択クイックソート：比較回数の期待値と最悪の場合"
+        ],
+        "body": [
+          "Quicksort (Hoare, 1959) picks a pivot, splits the other keys into those smaller and those larger by comparing each with the pivot, and sorts the two parts recursively. A partition of \\(m\\) keys costs \\(m-1\\) comparisons. If the pivot always lands near the middle, the recursion is the merge-sort tree and costs about \\(n\\log_2 n\\) comparisons. If it is always the smallest key, the parts have sizes \\(0\\) and \\(m-1\\) and the total is \\((n-1)+(n-2)+\\dots+1=n(n-1)/2\\). That worst case is exactly what happens when an already sorted list is split around its first key. Choosing the pivot uniformly at random removes the dependence on the input. The expected count \\(C_n\\) satisfies \\(C_n=n-1+\\frac2n\\sum_{k<n}C_k\\), whose solution is \\(C_n=2(n+1)H_n-4n\\) with \\(H_n\\) the harmonic number, so \\(C_n\\approx2n\\ln n\\approx1.386\\,n\\log_2 n\\). There is a shorter proof by linearity of expectation. Label the keys by rank \\(1,\\dots,n\\). Keys \\(i<j\\) are compared at most once, and only if one of them is the pivot that first separates them, that is, the first pivot chosen from the block \\(i,i+1,\\dots,j\\). Each of the \\(j-i+1\\) keys of the block is equally likely to be that first pivot, so the probability is \\(2/(j-i+1)\\), and summing over all pairs gives \\(C_n\\). Neighbors in rank are always compared and distant keys rarely, which is the triangle in the figure. No comparison sort can beat \\(\\log_2 n!\\approx n\\log_2 n-1.44\\,n\\) comparisons, since it must tell \\(n!\\) orderings apart with yes or no answers, so randomized quicksort is within about 39 percent of optimal on average. The counts also concentrate: the standard deviation grows only like \\(n\\), so the relative spread shrinks as \\(n\\) grows. Change the run number to draw a new random experiment, and try a sorted input with the first key as pivot.",
+          "クイックソート（ホーア、1959 年）は軸を一つ選び、残りのキーを軸と比べて小さいものと大きいものに分け、二つの部分を再帰的に整列します。\\(m\\) 個のキーの分割には \\(m-1\\) 回の比較がかかります。軸がいつも真ん中あたりに来れば、再帰はマージソートの木になり、比較はおよそ \\(n\\log_2 n\\) 回です。軸がいつも最小のキーなら、部分の大きさは \\(0\\) と \\(m-1\\) で、合計は \\((n-1)+(n-2)+\\dots+1=n(n-1)/2\\) です。整列済みのリストを先頭のキーで分けると、ちょうどこの最悪の場合になります。軸を一様に無作為に選ぶと、入力への依存がなくなります。比較回数の期待値 \\(C_n\\) は \\(C_n=n-1+\\frac2n\\sum_{k<n}C_k\\) を満たし、その解は調和数 \\(H_n\\) を使って \\(C_n=2(n+1)H_n-4n\\) です。ですから \\(C_n\\approx2n\\ln n\\approx1.386\\,n\\log_2 n\\) です。期待値の線形性を使うともっと短い証明があります。キーに順位 \\(1,\\dots,n\\) をつけます。キー \\(i<j\\) が比べられるのはたかだか一回で、それは二つを最初に引き離す軸がそのどちらかであるとき、つまりブロック \\(i,i+1,\\dots,j\\) から最初に選ばれる軸がそのどちらかであるときだけです。ブロックの \\(j-i+1\\) 個のキーはどれも等しい確率でその最初の軸になるので、確率は \\(2/(j-i+1)\\) で、すべての組について足すと \\(C_n\\) が得られます。順位が隣り合うキーは必ず比べられ、離れたキーはまれにしか比べられません。それが図の三角形です。比較ソートはどれも \\(n!\\) 通りの並びをはいかいいえの答えで区別しなければならないので、\\(\\log_2 n!\\approx n\\log_2 n-1.44\\,n\\) 回より少なくはできません。乱択クイックソートは平均して最適からおよそ 39 パーセント以内にあります。比較回数は集中してもいます。標準偏差は \\(n\\) 程度でしか増えないので、相対的なばらつきは \\(n\\) とともに小さくなります。実行番号を変えると新しい無作為な実験になります。整列済みの入力で先頭のキーを軸にする場合も試してください。"
+        ],
+        "formula": "C_n=n-1+\\frac2n\\sum_{k=0}^{n-1}C_k=2(n+1)H_n-4n,\\qquad \\Pr[\\,i,j\\text{ compared}\\,]=\\frac{2}{j-i+1},\\qquad C_n\\sim2n\\ln n",
+        "example": [
+          "For \\(n=10\\), \\(H_{10}=7381/2520\\approx2.929\\) and \\(C_{10}=22\\cdot2.929-40\\approx24.44\\). The pair sum agrees: distance-1 pairs contribute \\(9\\cdot1\\), distance-2 pairs \\(8\\cdot\\tfrac23\\), and so on down to \\(1\\cdot\\tfrac15\\), totalling \\(24.44\\). The worst case is \\(45\\), and the information bound is \\(\\log_2 10!\\approx21.79\\).",
+          "\\(n=10\\) では \\(H_{10}=7381/2520\\approx2.929\\) で、\\(C_{10}=22\\cdot2.929-40\\approx24.44\\) です。組の和も一致します。距離 1 の組が \\(9\\cdot1\\)、距離 2 の組が \\(8\\cdot\\tfrac23\\)、と続いて \\(1\\cdot\\tfrac15\\) までで、合計は \\(24.44\\) です。最悪の場合は \\(45\\)、情報量の下界は \\(\\log_2 10!\\approx21.79\\) です。"
+        ],
+        "caution": [
+          "The randomness is in the algorithm, not in the input: the expectation holds for every input. Keys are assumed distinct; with many equal keys a two-way partition degrades and a three-way partition is needed. Only key comparisons are counted here, not swaps or memory traffic, and library sorts switch to insertion sort on small parts and guard against bad pivots (introsort).",
+          "無作為さは入力ではなくアルゴリズムの中にあります。期待値はどんな入力についても成り立ちます。キーは相異なると仮定しています。等しいキーが多いと二分割は劣化し、三分割が必要になります。ここで数えるのはキーの比較だけで、交換やメモリの読み書きは数えません。ライブラリの整列は小さな部分では挿入ソートに切り替え、悪い軸に備えています（イントロソート）。"
+        ],
+        "question": [
+          "Why are two keys never compared twice?",
+          "二つのキーが二度比べられることがないのはなぜですか？"
+        ],
+        "answer": [
+          "Every comparison involves the current pivot. After the partition the pivot is in its final place and takes part in no later call, so the pair cannot meet again.",
+          "どの比較もそのときの軸を含みます。分割のあと軸は最終的な位置にあり、それ以降の呼び出しには加わらないので、その組が再び出会うことはありません。"
+        ],
+        "params": [
+          [
+            "n",
+            "Keys \\(n\\)",
+            "キーの数 \\(n\\)",
+            4,
+            256,
+            1,
+            64
+          ],
+          [
+            "input",
+            "Input",
+            "入力",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Random order",
+                "無作為な順序"
+              ],
+              [
+                "Already sorted",
+                "整列済み"
+              ]
+            ]
+          ],
+          [
+            "pivot",
+            "Pivot",
+            "軸",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Random key",
+                "無作為なキー"
+              ],
+              [
+                "First key",
+                "先頭のキー"
+              ]
+            ]
+          ],
+          [
+            "run",
+            "Run",
+            "実行番号",
+            1,
+            40,
+            1,
+            1
+          ]
+        ],
+        "source": "E. Demaine, J. Ku, J. Solomon · Introduction to Algorithms (MIT OpenCourseWare 6.006, Spring 2020)",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ]
+  },
+  {
+    "slug": "particles-in-matter",
+    "title": [
+      "Particles in matter: energy loss and detectors",
+      "物質中の粒子：エネルギー損失と検出器"
+    ],
+    "description": [
+      "A charged particle crossing matter gives up energy to the electrons it passes, and how that loss depends on speed, charge and medium, through ionization, electromagnetic showers and Cherenkov light, is what every particle detector and every proton therapy plan is built on.",
+      "物質を横切る荷電粒子は通り過ぎる電子にエネルギーを渡します。その損失が速さ、電荷、媒質にどう依存するかは、電離、電磁シャワー、チェレンコフ光を通じて、あらゆる粒子検出器と陽子線治療の計画の土台になっています。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Special relativity (\\(\\beta\\), \\(\\gamma\\), momentum and energy), Rutherford scattering, logarithms and exponential attenuation, and basic electromagnetism",
+      "特殊相対論（\\(\\beta\\)、\\(\\gamma\\)、運動量とエネルギー）、ラザフォード散乱、対数と指数関数的な減衰、電磁気学の基礎"
+    ],
+    "source": "Particle Data Group · Passage of particles through matter (Review of Particle Physics, 2024)",
+    "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-passage-particles-matter.pdf",
+    "labs": [
+      {
+        "id": "pim-bethe",
+        "title": [
+          "1. The Bethe formula and the Bragg peak",
+          "1. ベーテの式とブラッグピーク"
+        ],
+        "body": [
+          "A charged particle moving through matter pulls on every electron it passes. An electron at impact parameter \\(b\\) receives a sideways kick \\(\\Delta p=2ze^2/(4\\pi\\varepsilon_0bv)\\) and carries off the energy \\((\\Delta p)^2/2m_e\\), which grows as the particle slows down. Adding up the electrons in a slab, with the closest collisions limited by the largest energy transfer kinematics allows, \\(T_{\\max}\\), and the most distant ones by the binding of the electrons, measured by the mean excitation energy \\(I\\), gives the Bethe formula. The mean loss per unit areal density, \\(-\\langle dE/dx\\rangle\\), depends on the projectile only through its charge \\(z\\) and speed \\(\\beta\\), and on the material mainly through \\(Z/A\\), with \\(I\\) appearing only inside a logarithm. At low speed the loss falls as \\(1/\\beta^2\\). It reaches a broad minimum near \\(\\beta\\gamma\\approx3.5\\), where the particle is minimum ionizing, about \\(2\\) MeV cm²/g in water and \\(1.1\\) in lead. At higher energy it rises slowly as \\(\\ln\\beta\\gamma\\), until the polarization of the medium screens the distant electrons (the density effect \\(\\delta\\)) and flattens the curve into the Fermi plateau. Plotted against momentum instead of \\(\\beta\\gamma\\), the curves for \\(\\mu\\), \\(\\pi\\), K and p separate, which is how tracking detectors identify slow particles from their ionization. For a single particle the \\(1/\\beta^2\\) rise has a striking consequence. A proton deposits little energy while it is fast, but as it slows its loss climbs ever faster, so the dose piles up in a sharp Bragg peak just before the particle stops, and almost nothing lies beyond it. The range \\(R\\), the depth at which the energy runs out, is the integral of \\(dE\\) divided by the stopping power. It grows roughly as \\(E^{1.77}\\), so the depth of the peak is set by the beam energy. That is the basis of proton therapy: choose the energy so that the peak sits in the tumor and the healthy tissue behind it is spared. Choose the material for the left panel, and drag the Bragg peak to a depth.",
+          "物質中を進む荷電粒子は、通り過ぎるすべての電子を引っ張ります。衝突径数 \\(b\\) の電子は横向きの力積 \\(\\Delta p=2ze^2/(4\\pi\\varepsilon_0bv)\\) を受け、エネルギー \\((\\Delta p)^2/2m_e\\) を持ち去ります。これは粒子が遅くなるほど大きくなります。層の中の電子について足し合わせ、最も近い衝突を運動学が許す最大のエネルギー移行 \\(T_{\\max}\\) で、最も遠い衝突を電子の束縛、つまり平均励起エネルギー \\(I\\) で打ち切ると、ベーテの式が得られます。面密度あたりの平均損失 \\(-\\langle dE/dx\\rangle\\) は、入射粒子にはその電荷 \\(z\\) と速さ \\(\\beta\\) を通じてだけ依存し、物質には主に \\(Z/A\\) を通じて依存し、\\(I\\) は対数の中にしか現れません。遅いときは損失は \\(1/\\beta^2\\) のように減ります。\\(\\beta\\gamma\\approx3.5\\) 付近でゆるやかな最小に達し、そこで粒子は最小電離粒子となり、損失は水で約 \\(2\\) MeV cm²/g、鉛で \\(1.1\\) です。さらにエネルギーが高いと \\(\\ln\\beta\\gamma\\) のようにゆっくり増えますが、やがて媒質の分極が遠くの電子を遮蔽し（密度効果 \\(\\delta\\)）、曲線はフェルミ・プラトーに平らになります。\\(\\beta\\gamma\\) ではなく運動量に対して描くと、\\(\\mu\\)、\\(\\pi\\)、K、p の曲線は分かれます。飛跡検出器が遅い粒子を電離の量から見分けるのはこのためです。一つの粒子にとって、\\(1/\\beta^2\\) の増加は印象的な結果をもたらします。陽子は速いうちはあまりエネルギーを落としませんが、遅くなるにつれて損失がますます速く増えるので、止まる直前の鋭いブラッグピークに線量が積み上がり、その先にはほとんど何も残りません。エネルギーが尽きる深さである飛程 \\(R\\) は、\\(dE\\) を阻止能で割った積分です。飛程はおよそ \\(E^{1.77}\\) のように増えるので、ピークの深さはビームのエネルギーで決まります。これが陽子線治療の基礎です。ピークが腫瘍に来るようにエネルギーを選べば、その奥の健康な組織は守られます。左の図の物質を選び、ブラッグピークを好きな深さまでドラッグしてください。"
+        ],
+        "formula": "-\\Big\\langle\\frac{dE}{dx}\\Big\\rangle=Kz^2\\frac{Z}{A}\\frac{1}{\\beta^2}\\Big[\\frac12\\ln\\frac{2m_ec^2\\beta^2\\gamma^2T_{\\max}}{I^2}-\\beta^2-\\frac{\\delta(\\beta\\gamma)}{2}\\Big],\\qquad R(E)=\\int_0^{E}\\frac{dE'}{\\rho\\,|dE'/dx|}",
+        "example": [
+          "A \\(150\\) MeV proton has \\(\\gamma=1.160\\) and \\(\\beta\\gamma=0.588\\), so \\(\\beta^2=0.257\\). The Bethe formula gives \\(5.40\\) MeV cm²/g in water, \\(2.7\\) times the minimum-ionizing value. Integrating \\(1/S\\) down from \\(150\\) MeV gives a range of \\(15.9\\) cm, and the peak lies at \\(15.7\\) cm with about five times the entrance dose. At \\(10\\) MeV, near the end of the track, the loss is \\(45.5\\) MeV cm²/g, more than eight times the entrance value.",
+          "\\(150\\) MeV の陽子は \\(\\gamma=1.160\\)、\\(\\beta\\gamma=0.588\\) なので \\(\\beta^2=0.257\\) です。ベーテの式は水中で \\(5.40\\) MeV cm²/g を与え、最小電離の値の \\(2.7\\) 倍です。\\(150\\) MeV から \\(1/S\\) を積分すると飛程は \\(15.9\\) cm で、ピークは \\(15.7\\) cm にあり、入口の約 5 倍の線量です。飛跡の終わり近くの \\(10\\) MeV では損失は \\(45.5\\) MeV cm²/g で、入口の 8 倍を超えます。"
+        ],
+        "caution": [
+          "The Bethe formula holds for about \\(0.1\\lesssim\\beta\\gamma\\lesssim1000\\); at lower speeds shell corrections and electron capture matter, and at higher energies radiative losses take over. The curves are means: the energy left in a thin layer follows a skewed Landau distribution whose most probable value is well below the mean. The Bragg curve is for one beam energy with range straggling and a linear loss of protons to nuclear reactions; clinical beams also have an energy spread that broadens the peak. Electrons are not covered: above the critical energy they lose energy mainly by bremsstrahlung.",
+          "ベーテの式が成り立つのはおよそ \\(0.1\\lesssim\\beta\\gamma\\lesssim1000\\) の範囲です。もっと遅いと殻補正や電子捕獲が効き、もっと高いエネルギーでは放射損失が主になります。曲線は平均です。薄い層に落とされるエネルギーは偏ったランダウ分布に従い、その最頻値は平均よりかなり小さくなります。ブラッグ曲線は単一エネルギーのビームについてのもので、飛程のふらつきと核反応による陽子の線形な減少を含みます。臨床のビームにはエネルギーの広がりもあり、ピークが広がります。電子はここでは扱いません。臨界エネルギーより上では電子は主に制動放射でエネルギーを失います。"
+        ],
+        "question": [
+          "Why does a proton deposit most of its energy at the end of its track rather than at the start?",
+          "陽子がエネルギーの大部分を飛跡の始めではなく終わりで落とすのはなぜですか？"
+        ],
+        "answer": [
+          "Its rate of energy loss grows as \\(1/\\beta^2\\) as it slows, so the last few millimeters, where it is slowest, receive the most energy per unit length. Once it stops, nothing is left for the tissue beyond.",
+          "遅くなるにつれてエネルギー損失の割合が \\(1/\\beta^2\\) のように増えるので、最も遅い最後の数ミリメートルが単位長さあたり最も多くのエネルギーを受け取ります。止まってしまえば、その先の組織に渡すものは何も残りません。"
+        ],
+        "params": [
+          [
+            "mat",
+            "Material for the energy-loss curves",
+            "エネルギー損失の曲線の物質",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Water",
+                "水"
+              ],
+              [
+                "Silicon",
+                "シリコン"
+              ],
+              [
+                "Lead",
+                "鉛"
+              ]
+            ]
+          ],
+          [
+            "E",
+            "Proton beam energy (MeV)",
+            "陽子線のエネルギー（MeV）",
+            50,
+            250,
+            1,
+            150
+          ]
+        ],
+        "source": "Particle Data Group · Passage of particles through matter (Review of Particle Physics, 2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-passage-particles-matter.pdf"
+      },
+      {
+        "id": "pim-shower",
+        "title": [
+          "2. Electromagnetic showers: radiation length and the depth of maximum",
+          "2. 電磁シャワー：放射長と最大の深さ"
+        ],
+        "body": [
+          "Above a few tens of MeV, electrons lose energy mainly by bremsstrahlung in the fields of nuclei, and photons disappear mainly by producing electron and positron pairs. Both processes are governed by one length, the radiation length \\(X_0\\): an electron's energy falls as \\(e^{-x/X_0}\\), and a photon converts after a mean free path of \\(\\tfrac97X_0\\). \\(X_0\\) shrinks roughly as \\(1/Z^2\\) per atom, from \\(36\\) cm in water to \\(5.6\\) mm in lead. A high-energy electron entering a block therefore radiates photons, which make pairs, which radiate again, and the number of particles multiplies into an electromagnetic shower. Heitler's toy model captures the mechanism. Every \\(X_0\\ln2\\) each particle splits into two of half its energy, so after \\(n\\) steps there are \\(2^n\\) particles of energy \\(E_0/2^n\\). Multiplication stops at the critical energy \\(E_c\\), where ionization losses equal radiation losses (\\(7.4\\) MeV in lead, \\(78\\) MeV in water); below it the particles simply range out. The model predicts that the number of particles at the maximum is about \\(E_0/E_c\\) and that the maximum lies at the depth \\(X_0\\ln(E_0/E_c)\\): the shower grows in proportion to the energy in size, but only logarithmically in depth. Simulations and measurements refine this into a gamma-distribution profile in \\(t=x/X_0\\), with \\(b\\approx0.5\\) and the maximum at \\(t_{\\max}=(a-1)/b=\\ln(E_0/E_c)+C\\), where \\(C=-0.5\\) for an electron and \\(+0.5\\) for a photon, which must convert first. The lateral spread comes from multiple scattering of the low-energy electrons and is measured by the Molière radius \\(R_M\\). A calorimeter is built deep enough to contain the shower: the lead tungstate crystals of the CMS experiment at CERN are \\(23\\) cm long, \\(25.8\\,X_0\\), and \\(2.2\\) cm wide, about one Molière radius. Change the energy over three decades and watch the maximum move by only a few \\(X_0\\), then drag the back of the calorimeter to see how much leaks out.",
+          "数十 MeV を超えると、電子は主に原子核の場の中での制動放射でエネルギーを失い、光子は主に電子と陽電子の対を作って消えます。どちらの過程も一つの長さ、放射長 \\(X_0\\) で決まります。電子のエネルギーは \\(e^{-x/X_0}\\) のように減り、光子は平均自由行程 \\(\\tfrac97X_0\\) で対に変わります。\\(X_0\\) は原子あたりおよそ \\(1/Z^2\\) のように短くなり、水の \\(36\\) cm から鉛の \\(5.6\\) mm まで変わります。ですから高エネルギーの電子がブロックに入ると光子を放射し、光子は対を作り、それがまた放射し、粒子の数は増えていって電磁シャワーになります。ハイトラーの簡単な模型がこの仕組みをとらえています。\\(X_0\\ln2\\) ごとに各粒子はエネルギーが半分の二つに分かれるので、\\(n\\) 段のあとにはエネルギー \\(E_0/2^n\\) の粒子が \\(2^n\\) 個あります。増殖は、電離損失と放射損失が等しくなる臨界エネルギー \\(E_c\\)（鉛で \\(7.4\\) MeV、水で \\(78\\) MeV）で止まり、それより下では粒子はただ止まるまで進みます。この模型によれば、最大時の粒子数はおよそ \\(E_0/E_c\\) で、最大は深さ \\(X_0\\ln(E_0/E_c)\\) にあります。シャワーの大きさはエネルギーに比例して増えますが、深さは対数的にしか増えません。シミュレーションと測定はこれを \\(t=x/X_0\\) についてのガンマ分布の形に精密化します。\\(b\\approx0.5\\) で、最大は \\(t_{\\max}=(a-1)/b=\\ln(E_0/E_c)+C\\) にあり、\\(C\\) は電子なら \\(-0.5\\)、まず対に変わらなければならない光子なら \\(+0.5\\) です。横の広がりは低エネルギーの電子の多重散乱から生じ、モリエール半径 \\(R_M\\) で測られます。カロリメータはシャワーが収まるだけの深さに作られます。CERN の CMS 実験のタングステン酸鉛の結晶は長さ \\(23\\) cm、つまり \\(25.8\\,X_0\\) で、幅は \\(2.2\\) cm、ほぼモリエール半径一つ分です。エネルギーを 3 桁にわたって変え、最大が数 \\(X_0\\) しか動かないことを見てください。それからカロリメータの後端をドラッグして、どれだけ漏れ出すかを確かめてください。"
+        ],
+        "formula": "\\frac{1}{E_0}\\frac{dE}{dt}=\\frac{b\\,(bt)^{a-1}e^{-bt}}{\\Gamma(a)},\\quad t=\\frac{x}{X_0},\\qquad t_{\\max}=\\frac{a-1}{b}=\\ln\\frac{E_0}{E_c}+C,\\qquad N_{\\max}\\approx\\frac{E_0}{E_c},\\qquad R_M=\\frac{21.2\\,\\mathrm{MeV}}{E_c}\\,X_0",
+        "example": [
+          "A \\(50\\) GeV electron in lead tungstate (\\(X_0=0.89\\) cm, \\(E_c=9.64\\) MeV) has \\(E_0/E_c\\approx5190\\), so Heitler's model gives about \\(5000\\) particles at the maximum, reached at \\(\\ln5190\\approx8.6\\,X_0\\). The gamma profile puts \\(t_{\\max}\\) at \\(8.05\\,X_0\\), \\(7.2\\) cm into the crystal. A \\(25.8\\,X_0\\) crystal contains \\(99.6\\) percent of the energy, and the Molière radius is \\(1.96\\) cm.",
+          "タングステン酸鉛（\\(X_0=0.89\\) cm、\\(E_c=9.64\\) MeV）中の \\(50\\) GeV の電子では \\(E_0/E_c\\approx5190\\) なので、ハイトラーの模型によれば最大時の粒子数は約 \\(5000\\) 個で、最大は \\(\\ln5190\\approx8.6\\,X_0\\) にあります。ガンマ分布の形では \\(t_{\\max}\\) は \\(8.05\\,X_0\\)、結晶の入口から \\(7.2\\) cm です。\\(25.8\\,X_0\\) の結晶にはエネルギーの \\(99.6\\) パーセントが収まり、モリエール半径は \\(1.96\\) cm です。"
+        ],
+        "caution": [
+          "Heitler's model is schematic: real showers fluctuate, the splittings are unequal, and it overestimates the ratio of electrons to photons. The gamma profile with \\(b=0.5\\) is a fit that is good near the maximum but underestimates the long tail, so the containment computed from it is slightly optimistic at large depths. Hadronic showers are a different matter, governed by the much longer nuclear interaction length.",
+          "ハイトラーの模型は模式的です。実際のシャワーはゆらぎ、分岐は不均等で、模型は電子と光子の比を大きく見積もりすぎます。\\(b=0.5\\) のガンマ分布の形は最大付近ではよく合う当てはめですが、長い裾を小さく見積もるので、そこから計算した収まる割合は深いところでやや楽観的です。ハドロンシャワーは別もので、ずっと長い核相互作用長で決まります。"
+        ],
+        "question": [
+          "Why does doubling the electron energy move the shower maximum by only about 0.7 radiation lengths?",
+          "電子のエネルギーを 2 倍にしても、シャワーの最大が放射長の約 0.7 倍しか動かないのはなぜですか？"
+        ],
+        "answer": [
+          "The depth of the maximum grows as \\(\\ln E_0\\), and \\(\\ln2\\approx0.69\\): one more halving step is needed before the energy per particle falls to \\(E_c\\).",
+          "最大の深さは \\(\\ln E_0\\) のように増え、\\(\\ln2\\approx0.69\\) だからです。粒子あたりのエネルギーが \\(E_c\\) に下がるまでに、半分にする段階がもう一つ必要になるだけです。"
+        ],
+        "params": [
+          [
+            "lE",
+            "Energy \\(\\log_{10}(E_0/\\mathrm{GeV})\\)",
+            "エネルギー \\(\\log_{10}(E_0/\\mathrm{GeV})\\)",
+            0,
+            3,
+            0.05,
+            1
+          ],
+          [
+            "mat",
+            "Absorber",
+            "吸収体",
+            0,
+            3,
+            1,
+            1,
+            [
+              [
+                "Lead",
+                "鉛"
+              ],
+              [
+                "Lead tungstate",
+                "タングステン酸鉛"
+              ],
+              [
+                "Cesium iodide",
+                "ヨウ化セシウム"
+              ],
+              [
+                "Water",
+                "水"
+              ]
+            ]
+          ],
+          [
+            "part",
+            "Incoming particle",
+            "入射粒子",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Electron",
+                "電子"
+              ],
+              [
+                "Photon",
+                "光子"
+              ]
+            ]
+          ],
+          [
+            "L",
+            "Calorimeter depth in \\(X_0\\)",
+            "カロリメータの深さ（\\(X_0\\) 単位）",
+            5,
+            40,
+            0.5,
+            25
+          ]
+        ],
+        "source": "Particle Data Group · Passage of particles through matter (Review of Particle Physics, 2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-passage-particles-matter.pdf"
+      },
+      {
+        "id": "pim-cherenkov",
+        "title": [
+          "3. Cherenkov light: the angle that tells the mass",
+          "3. チェレンコフ光：質量を教える角度"
+        ],
+        "body": [
+          "A charged particle that moves through a medium faster than light does in that medium, \\(\\beta c>c/n\\), emits Cherenkov radiation, the optical analogue of a sonic boom. Each point of the track sends out a spherical wavelet at speed \\(c/n\\). In a time \\(t\\) the particle moves \\(\\beta ct\\) while the wavelets reach \\(ct/n\\), so their envelope is a cone with \\(\\cos\\theta_c=1/(n\\beta)\\). Below the threshold \\(\\beta=1/n\\) there is no light at all, and as \\(\\beta\\to1\\) the angle saturates at \\(\\theta_{\\max}=\\arccos(1/n)\\): \\(41.4^\\circ\\) in water and \\(3.0^\\circ\\) in the gas C4F10. The Frank–Tamm formula gives the number of photons per unit length and wavelength, \\(2\\pi\\alpha z^2\\sin^2\\theta_c/\\lambda^2\\), about \\(370\\sin^2\\theta_c\\) photons per cm for each eV of photon energy, so a relativistic muon in water emits some \\(330\\) photons per centimeter between \\(300\\) and \\(600\\) nm. The light is faint, less than a thousandth of the energy lost to ionization, but its angle carries the particle's speed. Combined with a momentum measured from the curvature of the track in a magnetic field, the speed gives the mass, \\(m=p/(\\beta\\gamma c)\\), and so the identity of the particle. Detectors exploit this in two ways. Ring-imaging Cherenkov counters focus the cone onto a plane of photon detectors and measure the radius of the ring; LHCb uses gas radiators to tell pions from kaons up to about \\(100\\) GeV/\\(c\\). Large water tanks lined with photomultipliers, such as Super-Kamiokande with \\(50{,}000\\) tonnes of water and some \\(11{,}000\\) tubes, see the ring the cone paints on the walls. A muon gives a sharp ring and an electron a fuzzy one, because the electron showers, and the position and timing of the ring give the direction of the neutrino that produced the particle. Choose the particle and its momentum, and drag the track to tilt it.",
+          "媒質中の光の速さより速く、\\(\\beta c>c/n\\) で進む荷電粒子は、チェレンコフ放射を出します。音速を超えたときの衝撃音の、光での類似物です。飛跡の各点は速さ \\(c/n\\) の球面波を出します。時間 \\(t\\) の間に粒子は \\(\\beta ct\\) 進み、球面波は \\(ct/n\\) まで広がるので、その包絡面は \\(\\cos\\theta_c=1/(n\\beta)\\) の円錐です。しきい値 \\(\\beta=1/n\\) より下では光はまったく出ず、\\(\\beta\\to1\\) で角度は \\(\\theta_{\\max}=\\arccos(1/n)\\) に飽和します。水では \\(41.4^\\circ\\)、気体の C4F10 では \\(3.0^\\circ\\) です。フランク・タムの公式は単位長さ、単位波長あたりの光子数 \\(2\\pi\\alpha z^2\\sin^2\\theta_c/\\lambda^2\\) を与え、光子のエネルギー 1 eV ごとに 1 cm あたり約 \\(370\\sin^2\\theta_c\\) 個です。ですから相対論的なミュー粒子は水中で \\(300\\) から \\(600\\) nm の間に 1 cm あたり約 \\(330\\) 個の光子を出します。光は弱く、電離で失うエネルギーの千分の一にも満たないのですが、その角度には粒子の速さが刻まれています。磁場中の飛跡の曲がり方から測った運動量と合わせると、速さから質量 \\(m=p/(\\beta\\gamma c)\\) が、つまり粒子の正体がわかります。検出器はこれを二通りに使います。リングイメージ・チェレンコフ検出器は円錐を光検出器の面に集めて環の半径を測ります。LHCb は気体の放射体を使って、約 \\(100\\) GeV/\\(c\\) までパイ中間子と K 中間子を見分けます。スーパーカミオカンデのように \\(50{,}000\\) トンの水と約 \\(11{,}000\\) 本の光電子増倍管をもつ大きな水槽は、円錐が壁に描く環を見ます。ミュー粒子はくっきりした環を、電子はシャワーを起こすのでぼやけた環を作り、環の位置と時刻からその粒子を作ったニュートリノの方向がわかります。粒子と運動量を選び、飛跡をドラッグして傾けてください。"
+        ],
+        "formula": "\\cos\\theta_c=\\frac{1}{n\\beta},\\qquad p_{\\mathrm{thr}}=\\frac{mc}{\\sqrt{n^2-1}},\\qquad \\theta_{\\max}=\\arccos\\frac1n,\\qquad \\frac{d^2N}{dx\\,d\\lambda}=\\frac{2\\pi\\alpha z^2}{\\lambda^2}\\Big(1-\\frac{1}{n^2\\beta^2}\\Big)",
+        "example": [
+          "A \\(1\\) GeV/\\(c\\) muon in water has \\(\\beta=0.9945\\), so \\(\\cos\\theta_c=0.754\\) and \\(\\theta_c=41.0^\\circ\\), close to the \\(41.4^\\circ\\) maximum. Its threshold momentum is \\(105.7/0.8815=120\\) MeV/\\(c\\), and it emits about \\(329\\) photons per cm between \\(300\\) and \\(600\\) nm. At \\(10\\) GeV/\\(c\\) in C4F10 a pion radiates at \\(2.89^\\circ\\) and a kaon at \\(1.00^\\circ\\), so the two are easy to separate, while a muon at \\(2.94^\\circ\\) is much harder to tell from the pion.",
+          "水中の \\(1\\) GeV/\\(c\\) のミュー粒子は \\(\\beta=0.9945\\) なので \\(\\cos\\theta_c=0.754\\)、\\(\\theta_c=41.0^\\circ\\) で、最大値 \\(41.4^\\circ\\) に近い値です。しきい運動量は \\(105.7/0.8815=120\\) MeV/\\(c\\) で、\\(300\\) から \\(600\\) nm の間に 1 cm あたり約 \\(329\\) 個の光子を出します。C4F10 中の \\(10\\) GeV/\\(c\\) では、パイ中間子は \\(2.89^\\circ\\)、K 中間子は \\(1.00^\\circ\\) で光を出すので二つは容易に見分けられますが、\\(2.94^\\circ\\) のミュー粒子をパイ中間子と見分けるのはずっと難しくなります。"
+        ],
+        "caution": [
+          "The refractive index depends on wavelength, so blue and red light leave at slightly different angles, which blurs real rings. The tank is drawn smaller than detectors such as Super-Kamiokande; light is emitted from a fixed \\(0.6\\) m of track and the energy lost along it is neglected, although a real muon's angle shrinks as it slows. Light reaching the cut-away front half of the wall is not drawn.",
+          "屈折率は波長によるので、青い光と赤い光はわずかに違う角度で出て、実際の環はぼやけます。槽はスーパーカミオカンデのような検出器より小さく描いています。光は決まった \\(0.6\\) m の飛跡から出るものとし、その間のエネルギー損失は無視しています。実際のミュー粒子では遅くなるにつれて角度が小さくなります。取り除いた手前半分の壁に届く光は描いていません。"
+        ],
+        "question": [
+          "Why does a 300 MeV/c electron in water give Cherenkov light while a proton of the same momentum does not?",
+          "水中で、300 MeV/c の電子はチェレンコフ光を出すのに、同じ運動量の陽子が出さないのはなぜですか？"
+        ],
+        "answer": [
+          "The electron has \\(\\beta\\approx1\\), above the threshold \\(1/n=0.75\\). The proton has \\(\\beta=300/\\sqrt{300^2+938^2}=0.30\\), far below it; a proton needs at least \\(938/0.88\\approx1060\\) MeV/\\(c\\) to radiate in water.",
+          "電子は \\(\\beta\\approx1\\) で、しきい値 \\(1/n=0.75\\) を超えています。陽子は \\(\\beta=300/\\sqrt{300^2+938^2}=0.30\\) で、しきい値よりずっと下です。陽子が水中で光を出すには少なくとも \\(938/0.88\\approx1060\\) MeV/\\(c\\) が必要です。"
+        ],
+        "params": [
+          [
+            "lp",
+            "Momentum \\(\\log_{10}(p\\,c/\\mathrm{GeV})\\)",
+            "運動量 \\(\\log_{10}(p\\,c/\\mathrm{GeV})\\)",
+            -1,
+            1,
+            0.01,
+            0
+          ],
+          [
+            "part",
+            "Particle",
+            "粒子",
+            0,
+            4,
+            1,
+            1,
+            [
+              [
+                "Electron",
+                "電子"
+              ],
+              [
+                "Muon",
+                "ミュー粒子"
+              ],
+              [
+                "Pion",
+                "パイ中間子"
+              ],
+              [
+                "Kaon",
+                "K 中間子"
+              ],
+              [
+                "Proton",
+                "陽子"
+              ]
+            ]
+          ],
+          [
+            "med",
+            "Medium",
+            "媒質",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Water",
+                "水"
+              ],
+              [
+                "Mineral oil",
+                "鉱油"
+              ],
+              [
+                "C4F10 gas",
+                "C4F10 気体"
+              ]
+            ]
+          ],
+          [
+            "tilt",
+            "Track tilt (degrees)",
+            "飛跡の傾き（度）",
+            0,
+            30,
+            1,
+            0
+          ]
+        ],
+        "source": "Particle Data Group · Passage of particles through matter (Review of Particle Physics, 2024)",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-passage-particles-matter.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "computational-geometry",
+    "title": [
+      "Computational geometry: convex hulls, Voronoi diagrams and Delaunay triangulations",
+      "計算幾何学：凸包、ボロノイ図、ドロネー三角形分割"
+    ],
+    "description": [
+      "Computational geometry turns questions about points in the plane, which are extreme, which are close and where the empty spaces lie, into algorithms that answer them in about \\(n\\log n\\) steps, and its three central structures, the convex hull, the Voronoi diagram and the Delaunay triangulation, turn out to be one object seen from a dimension higher.",
+      "計算幾何学は、平面上の点についての問い、つまりどれが端にあり、どれが近く、空いた場所はどこかという問いを、およそ \\(n\\log n\\) 手で答えるアルゴリズムに変えます。その中心にある三つの構造、凸包、ボロノイ図、ドロネー三角形分割は、一つ上の次元から見ると一つの対象であることがわかります。"
+    ],
+    "group": "geometry",
+    "prerequisite": [
+      "Vectors and determinants, convex sets, graphs and Euler's formula \\(V-E+F=2\\), sorting and big-O notation",
+      "ベクトルと行列式、凸集合、グラフとオイラーの公式 \\(V-E+F=2\\)、整列と O 記法"
+    ],
+    "source": "D. M. Mount · CMSC 754 Computational Geometry, lecture notes (University of Maryland, 2020)",
+    "url": "https://www.cs.umd.edu/class/spring2020/cmsc754/Lects/cmsc754-spring2020-lects.pdf",
+    "labs": [
+      {
+        "id": "cg-hull",
+        "title": [
+          "1. Convex hulls: gift wrapping, Graham scan and the sorting bound",
+          "1. 凸包：ギフト包装法、グラハムの走査、整列による下界"
+        ],
+        "body": [
+          "The convex hull of a finite set of points is the smallest convex polygon containing them all, the shape a rubber band takes when it snaps around nails driven at the points. Its corners are some of the points, and computing them is the first problem of computational geometry. Everything rests on one primitive, the orientation test: for points \\(a,b,c\\) the sign of \\((b-a)\\times(c-a)\\) \\(=(b_x-a_x)(c_y-a_y)\\) \\(-(b_y-a_y)(c_x-a_x)\\) says whether the turn \\(a\\to b\\to c\\) is to the left, to the right, or straight. Gift wrapping (Jarvis, 1973) starts at the leftmost point, which must be on the hull, and wraps a string around the set: from the current corner it tests every other point against the current candidate edge and keeps whichever lies furthest clockwise, so that all points end up on the left. Each corner costs about \\(n\\) tests, so the total is about \\(nh\\) for \\(h\\) hull vertices. That is excellent when \\(h\\) is small, as for random points in a disc, where \\(h\\) grows only like \\(n^{1/3}\\), but quadratic when every point is on the hull. The Graham scan (1972) first sorts the points by angle around the lowest point, then walks through them keeping the hull so far on a stack; whenever the last three points make a right turn the middle one cannot be a corner and is popped. Each point is pushed once and popped at most once, so after the \\(O(n\\log n)\\) sort the scan takes linear time, whatever \\(h\\) is. No algorithm can do better in general, by a reduction from sorting: put the numbers \\(x_1,\\dots,x_n\\) on the parabola as \\((x_i,x_i^2)\\). Every one is a hull vertex, and walking round the hull from the leftmost lists them in increasing order, so a hull algorithm faster than \\(n\\log n\\) would sort faster than the \\(\\log_2 n!\\) comparisons any comparison sort needs. Chan's algorithm (1996) reaches the output-sensitive optimum \\(O(n\\log h)\\). Drag any point to change the hull, and press Play to watch the algorithm work.",
+          "有限個の点の凸包とは、それらをすべて含む最小の凸多角形で、点に打った釘のまわりで輪ゴムがはじけたときの形です。その角は点のいくつかで、それを求めることが計算幾何学の最初の問題です。すべては一つの基本操作、向きの判定に基づきます。点 \\(a,b,c\\) について \\((b-a)\\times(c-a)\\) \\(=(b_x-a_x)(c_y-a_y)\\) \\(-(b_y-a_y)(c_x-a_x)\\) の符号が、\\(a\\to b\\to c\\) の曲がり方が左か右かまっすぐかを教えます。ギフト包装法（ジャービス、1973 年）は、凸包に必ず含まれる最も左の点から始め、点の集合のまわりにひもを巻きつけます。現在の角から、ほかのすべての点を現在の候補の辺と比べ、最も時計回りにある点を残すので、最後にはすべての点が左側にきます。角一つにおよそ \\(n\\) 回の判定がかかるので、凸包の頂点が \\(h\\) 個なら合計はおよそ \\(nh\\) です。円板内の無作為な点のように \\(h\\) が \\(n^{1/3}\\) 程度でしか増えないときにはとても速いのですが、すべての点が凸包上にあると 2 乗になります。グラハムの走査（1972 年）は、まず最も下の点のまわりの角度で点を整列し、それまでの凸包をスタックに保ちながら順にたどります。最後の三点が右に曲がるたびに、真ん中の点は角になりえないので取り除きます。どの点も一度だけ積まれ、高々一度だけ取り除かれるので、\\(O(n\\log n)\\) の整列のあとの走査は \\(h\\) によらず線形時間です。一般にはこれより速いアルゴリズムはありません。整列からの帰着があるからです。数 \\(x_1,\\dots,x_n\\) を放物線上の点 \\((x_i,x_i^2)\\) として置くと、どれも凸包の頂点で、最も左の点から凸包を一周すると小さい順に並びます。ですから \\(n\\log n\\) より速い凸包のアルゴリズムがあれば、どの比較ソートにも必要な \\(\\log_2 n!\\) 回の比較より速く整列できてしまいます。チャンのアルゴリズム（1996 年）は出力に応じた最適な \\(O(n\\log h)\\) に達します。どの点もドラッグして凸包を変えられます。再生を押すとアルゴリズムの動きを見られます。"
+        ],
+        "formula": "\\operatorname{orient}(a,b,c)=\\det\\begin{pmatrix}b_x-a_x&c_x-a_x\\\\ b_y-a_y&c_y-a_y\\end{pmatrix},\\qquad T_{\\text{wrap}}=O(nh),\\qquad T_{\\text{Graham}}=O(n\\log n),\\qquad \\log_2 n!=n\\log_2 n-O(n)",
+        "example": [
+          "For \\(a=(0,0)\\), \\(b=(2,1)\\), \\(c=(1,3)\\) the orientation is \\(2\\cdot3-1\\cdot1=5>0\\), a left turn, so \\(b\\) can sit on a counterclockwise hull between \\(a\\) and \\(c\\). With \\(16\\) random points in a disc of which \\(h=7\\) are hull vertices, gift wrapping makes \\(7\\cdot14=98\\) orientation tests, about the same as Graham's \\(16\\log_2 16=64\\) plus its scan. With \\(16\\) points on a circle every point is a vertex and gift wrapping needs \\(16\\cdot14=224\\) tests.",
+          "\\(a=(0,0)\\)、\\(b=(2,1)\\)、\\(c=(1,3)\\) では向きは \\(2\\cdot3-1\\cdot1=5>0\\) で左に曲がるので、\\(b\\) は反時計回りの凸包上で \\(a\\) と \\(c\\) の間に来られます。円板内の無作為な \\(16\\) 点で凸包の頂点が \\(h=7\\) 個なら、ギフト包装法の向きの判定は \\(7\\cdot14=98\\) 回で、グラハムの \\(16\\log_2 16=64\\) に走査を加えたものとほぼ同じです。円周上の \\(16\\) 点ではどの点も頂点で、ギフト包装法には \\(16\\cdot14=224\\) 回の判定が必要です。"
+        ],
+        "caution": [
+          "The orientation test must be computed exactly, or with care, for nearly collinear points: rounding errors can make a hull algorithm produce a nonconvex polygon or loop forever. Collinear points on a hull edge are dropped here. The lower bound holds for algorithms that compare and test signs of polynomials (algebraic decision trees), the model in which sorting needs \\(\\Omega(n\\log n)\\).",
+          "ほぼ一直線上の点については、向きの判定を正確に、あるいは注意して計算しなければなりません。丸め誤差によって凸包のアルゴリズムが凸でない多角形を返したり、終わらなくなったりすることがあります。ここでは凸包の辺上の一直線上の点は省きます。下界は、比較と多項式の符号の判定を行うアルゴリズム（代数的決定木）についてのもので、そのモデルでは整列に \\(\\Omega(n\\log n)\\) が必要です。"
+        ],
+        "question": [
+          "Why must the leftmost point be a vertex of the convex hull?",
+          "最も左の点が凸包の頂点でなければならないのはなぜですか？"
+        ],
+        "answer": [
+          "A vertical line through it has every other point on its right (or on it, above or below). The line is a supporting line of the set, so the point is extreme: it cannot be a convex combination of other points, all of which have larger \\(x\\) (ties broken by the lowest \\(y\\)).",
+          "その点を通る鉛直線に対して、ほかの点はすべて右側（またはその線上の上か下）にあります。この線は集合の支持線なので、その点は端点です。ほかの点はすべて \\(x\\) が大きい（等しければ \\(y\\) が小さい方を選ぶ）ので、それらの凸結合にはなりえません。"
+        ],
+        "params": [
+          [
+            "alg",
+            "Algorithm",
+            "アルゴリズム",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Gift wrapping",
+                "ギフト包装法"
+              ],
+              [
+                "Graham scan",
+                "グラハムの走査"
+              ]
+            ]
+          ],
+          [
+            "set",
+            "Point set",
+            "点集合",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Random in a disc",
+                "円板内に無作為"
+              ],
+              [
+                "On a circle",
+                "円周上"
+              ],
+              [
+                "On a parabola",
+                "放物線上"
+              ]
+            ]
+          ],
+          [
+            "n",
+            "Points \\(n\\)",
+            "点の数 \\(n\\)",
+            5,
+            40,
+            1,
+            16
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "D. M. Mount · CMSC 754 Computational Geometry, lecture notes (University of Maryland, 2020)",
+        "url": "https://www.cs.umd.edu/class/spring2020/cmsc754/Lects/cmsc754-spring2020-lects.pdf"
+      },
+      {
+        "id": "cg-delaunay",
+        "title": [
+          "2. Voronoi and Delaunay as duals, and the lift to a paraboloid",
+          "2. 双対としてのボロノイ図とドロネー三角形分割、放物面への持ち上げ"
+        ],
+        "body": [
+          "Given sites \\(p_1,\\dots,p_n\\) in the plane, the Voronoi cell of \\(p_i\\) is the set of points closer to \\(p_i\\) than to any other site: an intersection of half-planes bounded by perpendicular bisectors, so a convex polygon. The cells tile the plane, and the Voronoi diagram is the network of their edges. Three cells meet at each Voronoi vertex, which is equidistant from three sites and so is the center of a circle through them that contains no site inside: an empty circle. Joining two sites whenever their cells share an edge gives the dual graph, the Delaunay triangulation (Delaunay, 1934). Its triangles are exactly those whose circumcircles are empty. Euler's formula fixes its size: with \\(h\\) sites on the convex hull there are \\(2n-2-h\\) triangles and \\(3n-3-h\\) edges, so both structures have linear size. Among all triangulations of the sites, the Delaunay one maximizes the smallest angle, which is why it is the standard mesh for finite elements and for interpolating scattered data. The cleanest way to see all of this is to lift each site to the paraboloid \\(z=x^2+y^2\\). A non-vertical plane \\(z=\\alpha x+\\beta y+\\gamma\\) meets the paraboloid in a curve whose shadow on the plane is the circle \\(x^2+y^2=\\alpha x+\\beta y+\\gamma\\), and a site lies inside that circle exactly when its lift lies below the plane. So a triangle has an empty circumcircle exactly when the plane through its three lifted vertices has all other lifted points above it, that is, when it is a face of the lower convex hull of the lifted points. The Delaunay triangulation is the shadow of a convex hull in three dimensions, and any three-dimensional hull algorithm computes it in \\(O(n\\log n)\\) time; Fortune's sweep line computes the Voronoi diagram directly in the same time. Drag the sites in the flat view, and drag the gold probe to choose a triangle whose plane and circle are shown.",
+          "平面上の点 \\(p_1,\\dots,p_n\\) が与えられたとき、\\(p_i\\) のボロノイ領域とは、ほかのどの点よりも \\(p_i\\) に近い点の集合です。垂直二等分線を境界とする半平面の共通部分なので、凸多角形です。領域は平面を敷き詰め、ボロノイ図はそれらの辺の網目です。ボロノイ図の各頂点では三つの領域が出会い、そこは三つの点から等距離なので、それらを通り内部に点を含まない円、つまり空の円の中心です。二つの点の領域が辺を共有するたびにそれらを結ぶと双対グラフが得られ、それがドロネー三角形分割（ドロネー、1934 年）です。その三角形は、外接円が空であるような三角形とちょうど一致します。大きさはオイラーの公式で決まります。凸包上に \\(h\\) 個の点があれば、三角形は \\(2n-2-h\\) 個、辺は \\(3n-3-h\\) 本で、どちらの構造も大きさは線形です。点のあらゆる三角形分割の中で、ドロネー三角形分割は最小の角を最大にします。有限要素法や散らばったデータの補間で標準の網目として使われるのはそのためです。これらすべてを最もすっきり見る方法は、各点を放物面 \\(z=x^2+y^2\\) の上に持ち上げることです。鉛直でない平面 \\(z=\\alpha x+\\beta y+\\gamma\\) は放物面と曲線で交わり、その平面への影は円 \\(x^2+y^2=\\alpha x+\\beta y+\\gamma\\) です。点がその円の内部にあるのは、持ち上げた点が平面より下にあるときちょうどです。ですから三角形の外接円が空であるのは、持ち上げた三頂点を通る平面がほかの持ち上げた点をすべて上に見るとき、つまりその三角形が持ち上げた点の下側凸包の面であるときちょうどです。ドロネー三角形分割は 3 次元の凸包の影であり、3 次元の凸包のアルゴリズムなら何でも \\(O(n\\log n)\\) の時間でそれを計算できます。フォーチュンの掃引線法はボロノイ図を同じ時間で直接計算します。平らな図で点をドラッグし、金色の探り針をドラッグして、平面と円を表示する三角形を選んでください。"
+        ],
+        "formula": "\\mathrm{Vor}(p_i)=\\{x:\\ |x-p_i|\\le|x-p_j|\\ \\forall j\\},\\qquad (x,y)\\mapsto(x,y,x^2+y^2),\\qquad x^2+y^2<\\alpha x+\\beta y+\\gamma\\iff \\text{lift below the plane},\\qquad \\#\\triangle=2n-2-h",
+        "example": [
+          "The sites \\((0,0)\\), \\((2,0)\\), \\((0,2)\\) lift to heights \\(0\\), \\(4\\), \\(4\\). The plane through the lifts is \\(z=2x+2y\\), so \\(\\alpha=\\beta=2\\) and \\(\\gamma=0\\): the circle has center \\((1,1)\\) and radius \\(\\sqrt{0+1+1}=\\sqrt2\\), which is indeed the circumcircle. The site \\((1.5,1.5)\\) lifts to \\(4.5\\), below the plane's \\(6\\), so it lies inside the circle and the triangle is not Delaunay once that site is added.",
+          "点 \\((0,0)\\)、\\((2,0)\\)、\\((0,2)\\) は高さ \\(0\\)、\\(4\\)、\\(4\\) に持ち上がります。持ち上げた点を通る平面は \\(z=2x+2y\\) なので \\(\\alpha=\\beta=2\\)、\\(\\gamma=0\\) で、円の中心は \\((1,1)\\)、半径は \\(\\sqrt{0+1+1}=\\sqrt2\\) となり、確かに外接円です。点 \\((1.5,1.5)\\) は \\(4.5\\) に持ち上がり、平面の高さ \\(6\\) より下なので円の内部にあり、この点を加えるとこの三角形はドロネー三角形ではなくなります。"
+        ],
+        "caution": [
+          "When four or more sites lie on one empty circle the Delaunay triangulation is not unique (the lifted points then share a face that is not a triangle), and any triangulation of that face is valid. The paraboloid is drawn raised above the plane of the sites and scaled vertically; heights are only compared, so this changes nothing. Voronoi edges of hull sites are rays and are cut off at the frame.",
+          "四つ以上の点が一つの空の円の上にあると、ドロネー三角形分割は一意ではありません（そのとき持ち上げた点は三角形でない面を共有し）、その面のどの三角形分割も正しいものです。放物面は点の平面より上に浮かせ、縦に縮尺を変えて描いています。高さは比べるだけなので、これで何も変わりません。凸包上の点のボロノイ図の辺は半直線で、枠で切っています。"
+        ],
+        "question": [
+          "Why is every vertex of the Voronoi diagram the center of an empty circle?",
+          "ボロノイ図のどの頂点も空の円の中心であるのはなぜですか？"
+        ],
+        "answer": [
+          "A Voronoi vertex lies on the boundary of three cells, so it is at the same distance \\(r\\) from three sites and no site is closer, since otherwise the vertex would belong to that site's cell. The circle of radius \\(r\\) around it passes through the three sites and has no site inside.",
+          "ボロノイ図の頂点は三つの領域の境界上にあるので、三つの点から同じ距離 \\(r\\) にあり、それより近い点はありません。もしあれば、その頂点はその点の領域に属してしまいます。頂点のまわりの半径 \\(r\\) の円は三つの点を通り、内部に点を含みません。"
+        ],
+        "params": [
+          [
+            "n",
+            "Sites \\(n\\)",
+            "点の数 \\(n\\)",
+            4,
+            24,
+            1,
+            12
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            30,
+            1,
+            3
+          ],
+          [
+            "view",
+            "Show",
+            "表示",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Both",
+                "両方"
+              ],
+              [
+                "Delaunay",
+                "ドロネー"
+              ],
+              [
+                "Voronoi",
+                "ボロノイ"
+              ]
+            ]
+          ]
+        ],
+        "source": "D. M. Mount · CMSC 754 Computational Geometry, lecture notes (University of Maryland, 2020)",
+        "url": "https://www.cs.umd.edu/class/spring2020/cmsc754/Lects/cmsc754-spring2020-lects.pdf"
+      },
+      {
+        "id": "cg-nearest",
+        "title": [
+          "3. Nearest neighbors and point location from the Voronoi diagram",
+          "3. ボロノイ図による最近傍探索と点の位置決定"
+        ],
+        "body": [
+          "The Voronoi diagram is the answer to every nearest-neighbor question asked in advance. To find the site nearest a query point \\(q\\), the post office closest to a house or the cell tower that should carry a call, it is enough to know which Voronoi cell contains \\(q\\): a point-location problem in a planar subdivision with \\(O(n)\\) edges. A brute-force search computes \\(n\\) distances per query. With the diagram preprocessed into a search structure, Kirkpatrick's hierarchy of coarser triangulations (1983) or a randomized trapezoidal map, each query takes \\(O(\\log n)\\) time after \\(O(n\\log n)\\) preparation and \\(O(n)\\) space. A simpler method shows why the Delaunay graph is the right graph for this. Start at any site and repeatedly move to the neighbor closest to \\(q\\), stopping when no neighbor is closer. On an arbitrary graph such a greedy walk can get stuck at a local minimum, but on the Delaunay graph it cannot: if the current site \\(p\\) is not the nearest, the segment from \\(p\\) toward \\(q\\) leaves \\(p\\)'s Voronoi cell through an edge shared with a neighbor that is strictly closer to \\(q\\). The walk therefore always ends at the true nearest site, and for random sites it takes about \\(\\sqrt n\\) steps. The same diagram answers questions about empty space. The largest empty circle among the sites, centered inside their convex hull, is the best place for a new shop far from all competitors or the safest point in a minefield. Its center must be a Voronoi vertex (or a point where a Voronoi edge crosses the hull), because a circle that touches fewer than three sites can be moved to grow, so only the \\(2n-2-h\\) vertices need to be checked. Every cell has on average fewer than six neighbors, since the Delaunay graph has fewer than \\(3n\\) edges. Drag the query point and watch the shaded cell and the walk, or switch to the empty-circle question.",
+          "ボロノイ図は、あらかじめ問われるすべての最近傍の問いへの答えです。問い合わせ点 \\(q\\) に最も近い点、たとえば家に最も近い郵便局や、通話を受けもつべき基地局を見つけるには、\\(q\\) を含むボロノイ領域がわかれば十分です。これは \\(O(n)\\) 本の辺をもつ平面分割の中の点位置決定問題です。総当たりの探索では問い合わせごとに \\(n\\) 個の距離を計算します。ボロノイ図を探索構造、たとえばカークパトリックの粗い三角形分割の階層（1983 年）や無作為な台形分割に前処理しておけば、\\(O(n\\log n)\\) の準備と \\(O(n)\\) の記憶量のあと、各問い合わせは \\(O(\\log n)\\) の時間で済みます。もっと簡単な方法から、なぜドロネーのグラフがこの目的にふさわしいかがわかります。どの点から始めてもよく、\\(q\\) に最も近い隣の点へ繰り返し移り、それより近い隣がなくなったら止まります。一般のグラフではこのような貪欲な歩みは局所的な最小で行き詰まることがありますが、ドロネーのグラフではそうなりません。現在の点 \\(p\\) が最も近い点でなければ、\\(p\\) から \\(q\\) に向かう線分は \\(p\\) のボロノイ領域を、\\(q\\) により近い隣と共有する辺を通って出ていくからです。ですから歩みは必ず本当に最も近い点で終わり、無作為な点ではおよそ \\(\\sqrt n\\) 歩かかります。同じ図は空いた場所についての問いにも答えます。点の凸包の内部に中心をもつ最大の空の円は、すべての競合から離れた新しい店の場所や、地雷原で最も安全な点にあたります。三つより少ない点にしか触れない円は動かして大きくできるので、その中心はボロノイ図の頂点（またはボロノイ図の辺が凸包と交わる点）でなければならず、\\(2n-2-h\\) 個の頂点だけを調べれば十分です。ドロネーのグラフの辺は \\(3n\\) 本より少ないので、各領域の隣の数は平均して六つより少なくなります。問い合わせ点をドラッグして網掛けの領域と歩みを見てください。空の円の問いに切り替えることもできます。"
+        ],
+        "formula": "\\mathrm{NN}(q)=p_i\\iff q\\in\\mathrm{Vor}(p_i),\\qquad p\\to\\arg\\min_{p'\\in N(p)}|p'-q|,\\qquad \\text{query } O(\\log n),\\ \\text{space } O(n),\\qquad \\bar d=\\frac{2(3n-3-h)}{n}<6",
+        "example": [
+          "With \\(n=30\\) random sites and \\(h=8\\) on the hull, the Delaunay graph has \\(3\\cdot30-3-8=79\\) edges, so the average site has \\(2\\cdot79/30\\approx5.3\\) neighbors. A greedy walk from a corner of the cloud to a query in the opposite corner typically takes \\(4\\) to \\(6\\) steps and computes about \\(30\\) distances, no fewer than brute force at this size; its advantage appears for large \\(n\\), where it costs about \\(\\sqrt n\\) steps of constant work each.",
+          "\\(n=30\\) 個の無作為な点のうち \\(h=8\\) 個が凸包上にあれば、ドロネーのグラフの辺は \\(3\\cdot30-3-8=79\\) 本なので、点の隣の数は平均 \\(2\\cdot79/30\\approx5.3\\) です。点の集まりの一つの隅から反対側の隅にある問い合わせ点への貪欲な歩みは、ふつう \\(4\\) から \\(6\\) 歩で、約 \\(30\\) 個の距離を計算します。この大きさでは総当たりより少なくはなりませんが、\\(n\\) が大きいと利点が現れ、一歩あたり定数の手間でおよそ \\(\\sqrt n\\) 歩で済みます。"
+        ],
+        "caution": [
+          "The greedy walk is guaranteed only on the Delaunay graph; on a different triangulation it can stop at a site that is not the nearest. Its \\(\\sqrt n\\) step count is an average for random sites, not a worst-case bound. The empty-circle search here checks Voronoi vertices inside the hull and ignores the rarer case of a center on the hull boundary.",
+          "貪欲な歩みが保証されるのはドロネーのグラフの上だけで、別の三角形分割では最も近くない点で止まることがあります。\\(\\sqrt n\\) という歩数は無作為な点についての平均で、最悪の場合の上界ではありません。ここでの空の円の探索は凸包の内部にあるボロノイ図の頂点を調べ、中心が凸包の境界上にあるまれな場合は無視しています。"
+        ],
+        "question": [
+          "Why can the greedy walk on the Delaunay graph never stop at the wrong site?",
+          "ドロネーのグラフ上の貪欲な歩みが、間違った点で止まることがないのはなぜですか？"
+        ],
+        "answer": [
+          "If \\(q\\) is not in the Voronoi cell of the current site \\(p\\), the segment from \\(p\\) to \\(q\\) leaves that cell through an edge shared with some site \\(p'\\). Points beyond that edge are closer to \\(p'\\) than to \\(p\\), and \\(q\\) is beyond it, so \\(|p'-q|<|p-q|\\). Since \\(p'\\) is a Delaunay neighbor of \\(p\\), the walk can always improve until it reaches the cell containing \\(q\\).",
+          "\\(q\\) が現在の点 \\(p\\) のボロノイ領域に含まれなければ、\\(p\\) から \\(q\\) への線分はある点 \\(p'\\) と共有する辺を通ってその領域を出ます。その辺の向こうの点は \\(p\\) より \\(p'\\) に近く、\\(q\\) はその向こうにあるので \\(|p'-q|<|p-q|\\) です。\\(p'\\) は \\(p\\) のドロネーの隣なので、歩みは \\(q\\) を含む領域に着くまで必ず改善できます。"
+        ],
+        "params": [
+          [
+            "n",
+            "Sites \\(n\\)",
+            "点の数 \\(n\\)",
+            5,
+            50,
+            1,
+            30
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            30,
+            1,
+            1
+          ],
+          [
+            "mode",
+            "Question",
+            "問い",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Nearest site to the query",
+                "問い合わせ点に最も近い点"
+              ],
+              [
+                "Largest empty circle",
+                "最大の空の円"
+              ]
+            ]
+          ]
+        ],
+        "source": "D. M. Mount · CMSC 754 Computational Geometry, lecture notes (University of Maryland, 2020)",
+        "url": "https://www.cs.umd.edu/class/spring2020/cmsc754/Lects/cmsc754-spring2020-lects.pdf"
+      }
+    ]
   }
 ]
