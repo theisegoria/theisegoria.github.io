@@ -104,6 +104,11 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'interference-diffraction': ['acoustics'],
+    'fourier-optics': ['camera-lenses', 'microprocessors'],
+    'fluctuations-brownian-motion': ['markov-chains', 'neuron-biophysics'],
+    'critical-phenomena': ['fractal-geometry', 'quantum-many-body'],
+    'linear-models': ['optimization', 'linear-operators'],
     'fields-in-matter': ['magnetism-ising', 'semiconductor-physics'],
     'em-waves-in-media': ['optics', 'plasma-physics'],
     'waveguides-transmission-lines': ['radiation-antennas', 'microwave-ovens'],
@@ -316,6 +321,11 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'interference-diffraction': ['linear-waves', 'fourier-analysis', 'optics'],
+    'fourier-optics': ['interference-diffraction', 'fourier-analysis'],
+    'fluctuations-brownian-motion': ['stochastic-processes', 'statistical-mechanics'],
+    'critical-phenomena': ['magnetism-ising', 'phase-transitions'],
+    'linear-models': ['statistics-inference', 'linear-algebra'],
     'fields-in-matter': ['electrostatics', 'electromagnetism'],
     'em-waves-in-media': ['electromagnetism', 'fields-in-matter'],
     'waveguides-transmission-lines': ['em-waves-in-media', 'circuits'],

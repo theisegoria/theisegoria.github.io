@@ -53630,6 +53630,235 @@
     ]
   },
   {
+    "slug": "interference-diffraction",
+    "title": [
+      "Interference and diffraction: gratings, Fraunhofer and Fresnel",
+      "干渉と回折：回折格子、フラウンホーファー、フレネル"
+    ],
+    "description": [
+      "Light bends round edges and spreads behind every opening, and where waves from different parts of an opening meet they add with their phases, so that the pattern on a screen is the interference of everything that got through. Huygens imagined each point of a wavefront as a source of secondary wavelets, Fresnel made the idea quantitative in 1818 by adding the wavelets with their phases, and Kirchhoff later derived it from the wave equation. Two limits organize the subject. Far from the opening, or in the focal plane of a lens, the phase across the aperture varies linearly with position and the field is the Fourier transform of the aperture: this is Fraunhofer diffraction, governed by the ratio of wavelength to size, \\(\\theta\\sim\\lambda/a\\). Closer in, the phase also has a quadratic part, the aperture is divided into Fresnel zones whose contributions alternate in sign, and what matters is the Fresnel number \\(N_F=a^2/\\lambda z\\). Many regularly spaced openings turn diffraction into a measuring instrument. A grating with \\(N\\) lines a distance \\(d\\) apart sends each wavelength into sharp principal maxima at \\(d\\sin\\theta=m\\lambda\\), each \\(N\\) times narrower than the pattern of one slit, and it can separate two wavelengths whose ratio differs by \\(1/mN\\). The same mathematics sets the resolution of every telescope and microscope, through the Airy disk of a circular aperture, and decides the spacing of atoms in a crystal from the angles of X-ray reflections. The experiments put a grating on a spectrometer table and split the two yellow lines of sodium, compute Fraunhofer patterns as Fourier transforms of slits, circles and pairs of holes, and slide a screen along an optical rail behind a hole and a disk to find the Poisson spot.",
+      "光は縁のまわりで曲がり、どの開口の後ろでも広がります。開口のさまざまな部分から来た波が出会うと位相とともに足し合わされるので、スクリーン上の模様は通り抜けたものすべての干渉です。ホイヘンスは波面の各点を二次波の源と考え、フレネルは 1818 年に二次波を位相とともに足し合わせてこの考えを定量的にし、のちにキルヒホッフがそれを波動方程式から導きました。この分野は二つの極限で整理されます。開口から遠く、あるいはレンズの焦点面では、開口にわたる位相は位置に対して線形に変わり、場は開口のフーリエ変換になります。これがフラウンホーファー回折で、波長と大きさの比 \\(\\theta\\sim\\lambda/a\\) で決まります。もっと近くでは位相に 2 次の部分も加わり、開口は寄与の符号が交互に変わるフレネル帯に分かれ、効くのはフレネル数 \\(N_F=a^2/\\lambda z\\) です。規則正しく並んだたくさんの開口は、回折を測定器に変えます。間隔 \\(d\\) で \\(N\\) 本の線をもつ回折格子は、各波長を \\(d\\sin\\theta=m\\lambda\\) の鋭い主極大に送り、それは一つのスリットの模様より \\(N\\) 倍細く、比が \\(1/mN\\) だけ違う二つの波長を分けられます。同じ数学が、円形開口のエアリーディスクを通じてあらゆる望遠鏡と顕微鏡の分解能を決め、X 線の反射角から結晶の原子間隔を決めます。ここでの実験では、分光計の台に回折格子を置いてナトリウムの 2 本の黄色い線を分け、スリット・円・二つの穴のフラウンホーファー模様をフーリエ変換として計算し、光学レールの上で穴と円板の後ろのスクリーンを動かしてポアソンの斑点を見つけます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Waves and superposition, phase and path difference; the Fourier transform; complex exponentials; geometrical optics and lenses",
+      "波と重ね合わせ、位相と経路差、フーリエ変換、複素指数関数、幾何光学とレンズ"
+    ],
+    "source": "MIT OpenCourseWare · 8.03SC Physics III: Vibrations and Waves (interference and diffraction)",
+    "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+    "labs": [
+      {
+        "id": "id-grating",
+        "title": [
+          "1. The grating spectrometer: orders, sharpness and resolving power",
+          "1. 回折格子分光計：次数、鋭さ、分解能"
+        ],
+        "body": [
+          "A transmission grating is a glass plate ruled with \\(N\\) parallel lines a distance \\(d\\) apart, a few hundred to a few thousand per millimeter. Light of wavelength \\(\\lambda\\) falling straight on it leaves each slit with a phase that depends on direction, and neighboring slits differ by \\(\\varphi=2\\pi d\\sin\\theta/\\lambda\\). Adding \\(N\\) equal phasors gives the grating factor \\(\\big[\\sin(N\\varphi/2)/N\\sin(\\varphi/2)\\big]^2\\), multiplied by the diffraction pattern of one slit of width \\(a\\). Wherever \\(\\varphi\\) is a whole multiple of \\(2\\pi\\), all \\(N\\) phasors line up and the intensity is \\(N^2\\) times that of one slit: these are the principal maxima, at \\(d\\sin\\theta=m\\lambda\\). Between them the phasors curl round and nearly cancel. A principal maximum is narrow because a small turn away from it, one that adds a phase of \\(2\\pi/N\\) per slit, closes the polygon of phasors completely: its half-width to the first zero is \\(\\Delta\\theta=\\lambda/Nd\\cos\\theta\\). Two wavelengths are resolved, by Rayleigh's criterion, when the maximum of one falls on the first zero of the other, which gives the resolving power \\(\\lambda/\\Delta\\lambda=mN\\). The sodium lamp is the classic test: its yellow light is a doublet at \\(588.995\\) nm and \\(589.592\\) nm, with the shorter line about twice as bright, so splitting it needs \\(mN\\ge987\\). The experiment is a spectrometer table: a collimator brings the lamp's slit to the grating, and a telescope on an arm swings round to catch the orders. Drag the telescope round the table; its view is the zoomed graph, in arcminutes about the doublet. Change the number of illuminated lines and the ruling; Play rebuilds the pattern one slit at a time.",
+          "透過型回折格子は、間隔 \\(d\\) の \\(N\\) 本の平行な線を刻んだガラス板で、線は 1 ミリメートルあたり数百から数千本です。波長 \\(\\lambda\\) の光がまっすぐ当たると、各スリットからは方向に応じた位相で光が出て、隣り合うスリットの位相差は \\(\\varphi=2\\pi d\\sin\\theta/\\lambda\\) です。等しい \\(N\\) 個のフェーザーを足すと格子因子 \\(\\big[\\sin(N\\varphi/2)/N\\sin(\\varphi/2)\\big]^2\\) が得られ、それに幅 \\(a\\) の一つのスリットの回折模様がかかります。\\(\\varphi\\) が \\(2\\pi\\) の整数倍のところでは \\(N\\) 個のフェーザーがすべてそろい、強度は一つのスリットの \\(N^2\\) 倍になります。これが主極大で、\\(d\\sin\\theta=m\\lambda\\) にあります。その間ではフェーザーが丸まり、ほとんど打ち消し合います。主極大が細いのは、そこからわずかに向きを変えてスリットごとに位相 \\(2\\pi/N\\) を加えると、フェーザーの多角形が完全に閉じるからです。最初の零点までの半幅は \\(\\Delta\\theta=\\lambda/Nd\\cos\\theta\\) です。レイリーの基準によれば、一方の極大が他方の最初の零点に重なるとき二つの波長は分解され、分解能 \\(\\lambda/\\Delta\\lambda=mN\\) が得られます。古典的な試験はナトリウムランプです。その黄色い光は \\(588.995\\) nm と \\(589.592\\) nm の二重線で、短い方が約 2 倍明るく、分けるには \\(mN\\ge987\\) が必要です。実験は分光計の台です。コリメーターがランプのスリットの光を回折格子へ送り、腕の上の望遠鏡が回って各次数をとらえます。望遠鏡を台のまわりでドラッグしてください。その視野が、二重線のまわりを分角で拡大したグラフです。照らされる線の数と刻線の密度を変えてください。再生すると、スリットを一つずつ加えて模様を組み立て直します。"
+        ],
+        "formula": "I(\\theta)=I_1\\,\\mathrm{sinc}^2\\!\\Big(\\frac{\\pi a\\sin\\theta}{\\lambda}\\Big)\\bigg[\\frac{\\sin(N\\varphi/2)}{\\sin(\\varphi/2)}\\bigg]^2,\\qquad \\varphi=\\frac{2\\pi d\\sin\\theta}{\\lambda},\\qquad d\\sin\\theta_m=m\\lambda,\\qquad \\Delta\\theta=\\frac{\\lambda}{Nd\\cos\\theta},\\qquad \\frac{\\lambda}{\\Delta\\lambda}=mN",
+        "example": [
+          "A grating of 600 lines/mm has \\(d=1.667\\ \\mu\\)m. The second order of sodium is at \\(\\sin\\theta=2\\times0.5893/1.667=0.707\\), \\(\\theta=45.0^\\circ\\), and the doublet is spread by \\(d\\theta/d\\lambda=m/d\\cos\\theta=1.70\\times10^{-3}\\) rad/nm, so the two lines are \\(1.01\\times10^{-3}\\) rad \\(=3.5\\) arcminutes apart. With \\(N=600\\) lines illuminated, \\(mN=1200>987\\): the lines are resolved, each \\(\\lambda/Nd\\cos\\theta=0.83\\times10^{-3}\\) rad from its peak to its first zero. In first order, \\(mN=600\\), they merge.",
+          "600 本/mm の回折格子は \\(d=1.667\\ \\mu\\)m です。ナトリウムの 2 次は \\(\\sin\\theta=2\\times0.5893/1.667=0.707\\)、\\(\\theta=45.0^\\circ\\) にあり、二重線は \\(d\\theta/d\\lambda=m/d\\cos\\theta=1.70\\times10^{-3}\\) rad/nm で広がるので、2 本の線は \\(1.01\\times10^{-3}\\) rad \\(=3.5\\) 分角離れます。照らされる線が \\(N=600\\) 本なら \\(mN=1200>987\\) で、線は分解されます。それぞれピークから最初の零点まで \\(\\lambda/Nd\\cos\\theta=0.83\\times10^{-3}\\) rad です。1 次では \\(mN=600\\) で、2 本は重なります。"
+        ],
+        "caution": [
+          "The formula assumes a plane wave at normal incidence and identical, equally spaced slits; ruling errors put faint ghost lines beside the real ones. Each line of a real lamp has its own width, which no grating can beat. The beams in the 3D view are drawn to their true angles but their widths are not to scale; the zoomed graph is the quantitative view. Both lines are drawn in one yellow.",
+          "式は垂直に入射する平面波と、等間隔で同一のスリットを仮定しています。刻線の誤差があると、本物の線のそばに淡いゴーストが出ます。実際のランプの線にはそれぞれ固有の幅があり、どんな回折格子もそれより細くはできません。3D 図の光線は正しい角度で描いていますが、幅は縮尺どおりではありません。定量的なのは拡大したグラフです。2 本の線は同じ黄色で描いています。"
+        ],
+        "question": [
+          "Why does using a higher order resolve a doublet with the same grating?",
+          "同じ回折格子で、高い次数を使うと二重線を分解できるのはなぜですか？"
+        ],
+        "answer": [
+          "The angular separation grows as \\(m/d\\cos\\theta\\), faster than the width of each line, which depends only on \\(N\\) and \\(\\cos\\theta\\); their ratio gives \\(\\lambda/\\Delta\\lambda=mN\\). Higher orders are fainter and overlap other orders, which limits how far this goes.",
+          "角度の差は \\(m/d\\cos\\theta\\) に比例して大きくなり、\\(N\\) と \\(\\cos\\theta\\) だけで決まる各線の幅より速く増えます。その比が \\(\\lambda/\\Delta\\lambda=mN\\) です。高い次数は暗く、ほかの次数と重なるので、これには限りがあります。"
+        ],
+        "params": [
+          [
+            "arm",
+            "Telescope angle \\(\\theta\\) (°)",
+            "望遠鏡の角度 \\(\\theta\\)（°）",
+            -80,
+            80,
+            0.1,
+            45
+          ],
+          [
+            "N",
+            "Lines illuminated \\(N\\)",
+            "照らされる線の数 \\(N\\)",
+            2,
+            1500,
+            1,
+            600
+          ],
+          [
+            "lpm",
+            "Ruling (lines per mm)",
+            "刻線の密度（本/mm）",
+            100,
+            1200,
+            50,
+            600
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.03SC Physics III: Vibrations and Waves (interference and diffraction)",
+        "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+      },
+      {
+        "id": "id-fraunhofer",
+        "title": [
+          "2. Fraunhofer diffraction: the pattern is the Fourier transform",
+          "2. フラウンホーファー回折：模様はフーリエ変換"
+        ],
+        "body": [
+          "Far from an aperture, the waves arriving in direction \\((\\theta_x,\\theta_y)\\) from a point \\((x,y)\\) of the opening carry an extra path \\(x\\sin\\theta_x+y\\sin\\theta_y\\), and nothing else about the position matters. The field is therefore the two-dimensional Fourier transform of the aperture function \\(A(x,y)\\), evaluated at the spatial frequencies \\(f_x=\\sin\\theta_x/\\lambda\\), \\(f_y=\\sin\\theta_y/\\lambda\\), and the intensity is its squared modulus. Everything familiar about Fourier transforms becomes something you can see. Narrow features spread wide: a square of side \\(a\\) gives \\(\\mathrm{sinc}^2(\\pi af_x)\\,\\mathrm{sinc}^2(\\pi af_y)\\), with its first zeros at \\(\\theta=\\lambda/a\\), and shrinking the square widens the pattern. A long rectangle spreads mostly across its short side. A circle of diameter \\(D\\) has the transform \\(2J_1(x)/x\\) with \\(x=\\pi D\\sin\\theta/\\lambda\\), the Airy pattern, whose first dark ring is at \\(\\sin\\theta=1.22\\lambda/D\\) and which keeps \\(83.8\\%\\) of the light in the central disk. A telescope's secondary mirror blocks the middle of the aperture: an annulus moves light from the central disk into the rings while making the central disk slightly narrower. Two small holes a distance \\(s\\) apart give the pattern of one hole crossed by Young's fringes of spacing \\(\\lambda/s\\), because the aperture is a hole convolved with two points and the transform of a convolution is a product. The pattern does not depend on where the aperture sits, only on its shape, since a shift only changes the phase. Drag the gold handle on the aperture to change its size; the pattern is drawn on a logarithmic brightness scale so that the faint rings show, and the profile below is linear.",
+          "開口から遠くでは、開口の点 \\((x,y)\\) から方向 \\((\\theta_x,\\theta_y)\\) へ届く波は余分な経路 \\(x\\sin\\theta_x+y\\sin\\theta_y\\) をもち、位置についてそれ以外は何も効きません。したがって場は開口関数 \\(A(x,y)\\) の 2 次元フーリエ変換を空間周波数 \\(f_x=\\sin\\theta_x/\\lambda\\)、\\(f_y=\\sin\\theta_y/\\lambda\\) で評価したもので、強度はその絶対値の 2 乗です。フーリエ変換についてのおなじみの性質が、すべて目に見えるものになります。細い形は広く広がります。一辺 \\(a\\) の正方形は \\(\\mathrm{sinc}^2(\\pi af_x)\\,\\mathrm{sinc}^2(\\pi af_y)\\) を与え、最初の零点は \\(\\theta=\\lambda/a\\) にあり、正方形を小さくすると模様は広がります。細長い長方形は、主に短い辺の方向に広がります。直径 \\(D\\) の円の変換は \\(x=\\pi D\\sin\\theta/\\lambda\\) として \\(2J_1(x)/x\\) で、これがエアリー模様です。最初の暗い輪は \\(\\sin\\theta=1.22\\lambda/D\\) にあり、光の \\(83.8\\%\\) が中心の円盤に入ります。望遠鏡の副鏡は開口の中央をふさぎます。輪帯は中心の円盤の光を輪へ移し、同時に中心の円盤をわずかに細くします。距離 \\(s\\) 離れた二つの小さな穴は、一つの穴の模様に間隔 \\(\\lambda/s\\) のヤングの縞が重なった模様を与えます。開口は一つの穴と二つの点のたたみ込みで、たたみ込みの変換は積だからです。模様は開口の位置にはよらず形だけで決まります。平行移動は位相を変えるだけだからです。開口の金色のハンドルをドラッグして大きさを変えてください。淡い輪が見えるように模様は対数の明るさで描き、下の断面は線形で描いています。"
+        ],
+        "formula": "U(\\theta_x,\\theta_y)\\propto\\iint A(x,y)\\,e^{-2\\pi i(f_xx+f_yy)}\\,dx\\,dy,\\qquad f=\\frac{\\sin\\theta}{\\lambda},\\qquad \\text{square: }\\mathrm{sinc}(\\pi af_x)\\,\\mathrm{sinc}(\\pi af_y),\\qquad \\text{circle: }\\frac{2J_1(\\pi Df)}{\\pi Df},\\qquad \\sin\\theta_1=1.22\\frac{\\lambda}{D}",
+        "example": [
+          "The pupil of a human eye in daylight is about \\(D=3\\) mm. At \\(\\lambda=550\\) nm its Airy disk has radius \\(1.22\\times550\\ \\text{nm}/3\\ \\text{mm}=2.2\\times10^{-4}\\) rad, about \\(0.77\\) arcminutes, close to the spacing of cones in the fovea. A square of side \\(a=100\\ \\mu\\)m at \\(633\\) nm has its first zeros at \\(6.3\\) mrad, \\(6.3\\) mm away on a screen \\(1\\) m behind it.",
+          "昼間の人の目の瞳孔は約 \\(D=3\\) mm です。\\(\\lambda=550\\) nm ではエアリーディスクの半径は \\(1.22\\times550\\ \\text{nm}/3\\ \\text{mm}=2.2\\times10^{-4}\\) rad、約 \\(0.77\\) 分角で、中心窩の錐体の間隔に近い値です。一辺 \\(a=100\\ \\mu\\)m の正方形は \\(633\\) nm で最初の零点が \\(6.3\\) mrad にあり、\\(1\\) m 後ろのスクリーンでは \\(6.3\\) mm 離れています。"
+        ],
+        "caution": [
+          "Fraunhofer diffraction needs the Fresnel number \\(a^2/\\lambda z\\) to be small, or a lens to bring the far field to its focal plane. The angles here are small, so \\(\\sin\\theta\\approx\\theta\\). The pattern shows intensity only; the phase of the transform, which a hologram records, is lost when the light is detected.",
+          "フラウンホーファー回折には、フレネル数 \\(a^2/\\lambda z\\) が小さいか、レンズで遠方の場を焦点面にもってくることが必要です。ここでの角度は小さいので \\(\\sin\\theta\\approx\\theta\\) です。模様は強度だけを示しています。ホログラムが記録する変換の位相は、光を検出すると失われます。"
+        ],
+        "question": [
+          "If the aperture is moved sideways, what happens to the Fraunhofer pattern?",
+          "開口を横に動かすと、フラウンホーファー模様はどうなりますか？"
+        ],
+        "answer": [
+          "Nothing visible. A shift by \\(x_0\\) multiplies the transform by \\(e^{-2\\pi if_xx_0}\\), a phase of modulus one, so the intensity is unchanged. The pattern moves only if the incident light or the screen tilts.",
+          "目に見える変化はありません。\\(x_0\\) だけずらすと変換に絶対値 1 の位相 \\(e^{-2\\pi if_xx_0}\\) がかかるだけなので、強度は変わりません。模様が動くのは入射光かスクリーンが傾いたときだけです。"
+        ],
+        "params": [
+          [
+            "shape",
+            "Aperture",
+            "開口",
+            0,
+            4,
+            1,
+            2,
+            [
+              [
+                "Square",
+                "正方形"
+              ],
+              [
+                "Slit",
+                "スリット"
+              ],
+              [
+                "Circle",
+                "円"
+              ],
+              [
+                "Annulus",
+                "輪帯"
+              ],
+              [
+                "Two holes",
+                "二つの穴"
+              ]
+            ]
+          ],
+          [
+            "a",
+            "Size \\(a\\) (μm)",
+            "大きさ \\(a\\)（μm）",
+            20,
+            300,
+            1,
+            100
+          ],
+          [
+            "lam",
+            "Wavelength \\(\\lambda\\) (nm)",
+            "波長 \\(\\lambda\\)（nm）",
+            400,
+            700,
+            1,
+            633
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.03SC Physics III: Vibrations and Waves (interference and diffraction)",
+        "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+      },
+      {
+        "id": "id-fresnel",
+        "title": [
+          "3. Fresnel zones and the Poisson spot",
+          "3. フレネル帯とポアソンの斑点"
+        ],
+        "body": [
+          "Close to an aperture the far-field picture fails, because the path from a point of the opening to the screen also depends quadratically on its distance \\(\\rho\\) from the axis, \\(\\rho^2/2z\\). Seen from a point on the axis, the aperture divides into Fresnel zones, rings whose path lengths differ by successive half-wavelengths; the \\(n\\)th zone ends at radius \\(\\sqrt{n\\lambda z}\\). All zones have the same area, and adjacent zones send nearly equal waves in opposite phase. A circular hole of radius \\(a\\) holds \\(N_F=a^2/\\lambda z\\) zones, and the on-axis field is the sum of their contributions, which in the Fresnel approximation is exact and simple: \\(I/I_0=4\\sin^2(\\pi N_F/2)\\). With one zone open the center is four times brighter than with no aperture at all; with two it is dark. Moving the screen changes \\(N_F\\), and the center of the pattern blinks between bright and dark. An opaque disk is the complement of the hole: by Babinet's principle its field is the unobstructed wave minus the hole's field, and on the axis that gives \\(I/I_0=1\\) at every distance. There is always a bright spot in the middle of the shadow. Poisson raised this in 1818 as an absurd consequence of Fresnel's theory, Arago looked and found the spot, and it is called both Poisson's and Arago's. Off the axis the field is the Fresnel–Kirchhoff integral \\(U(r)=\\frac{2\\pi}{i\\lambda z}e^{i\\pi r^2/\\lambda z}\\int_0^aJ_0(2\\pi r\\rho/\\lambda z)\\,e^{i\\pi\\rho^2/\\lambda z}\\rho\\,d\\rho\\), computed here numerically. The bench is a helium-neon laser, its beam expanded, an aperture or a ball bearing on a glass slide, and a white screen on an optical rail. Drag the screen along the rail.",
+          "開口の近くでは遠方の描像は成り立ちません。開口の点からスクリーンまでの経路が、軸からの距離 \\(\\rho\\) にも 2 次の項 \\(\\rho^2/2z\\) で依存するからです。軸上の点から見ると、開口はフレネル帯に分かれます。経路長が半波長ずつ違う輪で、\\(n\\) 番目の帯は半径 \\(\\sqrt{n\\lambda z}\\) で終わります。どの帯も面積は同じで、隣り合う帯はほぼ等しく逆位相の波を送ります。半径 \\(a\\) の円い穴には \\(N_F=a^2/\\lambda z\\) 個の帯が入り、軸上の場はその寄与の和です。フレネル近似ではそれは厳密で簡単で、\\(I/I_0=4\\sin^2(\\pi N_F/2)\\) です。帯が一つだけ開いていると、中心は開口がまったくないときの 4 倍明るく、二つなら暗くなります。スクリーンを動かすと \\(N_F\\) が変わり、模様の中心が明暗を繰り返します。不透明な円板は穴の補集合です。バビネの原理により、その場はさえぎるもののない波から穴の場を引いたもので、軸上ではどの距離でも \\(I/I_0=1\\) になります。影の真ん中にはいつも明るい点があるのです。ポアソンは 1818 年にこれをフレネルの理論のばかげた帰結として持ち出し、アラゴが見て斑点を見つけました。それでポアソンの斑点ともアラゴの斑点とも呼ばれます。軸から外れた場はフレネル・キルヒホッフ積分 \\(U(r)=\\frac{2\\pi}{i\\lambda z}e^{i\\pi r^2/\\lambda z}\\int_0^aJ_0(2\\pi r\\rho/\\lambda z)\\,e^{i\\pi\\rho^2/\\lambda z}\\rho\\,d\\rho\\) で、ここでは数値的に計算しています。実験台は、ビームを広げたヘリウムネオンレーザー、開口またはガラス板の上の鋼球、光学レールの上の白いスクリーンです。スクリーンをレールに沿ってドラッグしてください。"
+        ],
+        "formula": "N_F=\\frac{a^2}{\\lambda z},\\qquad r_n=\\sqrt{n\\lambda z},\\qquad \\frac{I_{\\rm hole}(0)}{I_0}=4\\sin^2\\frac{\\pi N_F}{2},\\qquad U_{\\rm disk}=U_0-U_{\\rm hole}\\ \\Rightarrow\\ \\frac{I_{\\rm disk}(0)}{I_0}=1",
+        "example": [
+          "A hole of radius \\(a=1\\) mm lit by a helium-neon laser, \\(\\lambda=633\\) nm, has \\(N_F=1\\) on a screen at \\(z=a^2/\\lambda=1.58\\) m, where the center is four times the incident intensity; at \\(z=0.79\\) m, \\(N_F=2\\) and the center is dark. Replace the hole by a 2 mm ball bearing and the center of its shadow is as bright as the unobstructed beam at every distance, in a spot about \\(\\lambda z/a\\) across, \\(1.0\\) mm at \\(1.58\\) m.",
+          "ヘリウムネオンレーザー（\\(\\lambda=633\\) nm）で照らした半径 \\(a=1\\) mm の穴は、\\(z=a^2/\\lambda=1.58\\) m のスクリーンで \\(N_F=1\\) となり、中心は入射光の 4 倍の強度です。\\(z=0.79\\) m では \\(N_F=2\\) で中心は暗くなります。穴を直径 2 mm の鋼球に替えると、影の中心はどの距離でもさえぎるもののないビームと同じ明るさで、斑点の大きさは約 \\(\\lambda z/a\\)、\\(1.58\\) m では \\(1.0\\) mm です。"
+        ],
+        "caution": [
+          "The Fresnel approximation needs \\(z\\) large compared with \\(a\\) and the transverse scales of the pattern, which holds on this bench. A real disk must be very round, and the incident wave very uniform, for the spot to be bright: edge roughness of a fraction of a Fresnel zone washes it out. The screen pattern is computed for monochromatic light and drawn with a gamma that brings out faint rings.",
+          "フレネル近似には、\\(z\\) が \\(a\\) や模様の横の大きさより十分大きいことが必要で、この実験台ではそれが成り立っています。斑点が明るく見えるには、実際の円板がとても丸く、入射波がとても一様でなければなりません。縁の凹凸がフレネル帯の一部ほどもあると斑点は消えてしまいます。スクリーンの模様は単色光について計算し、淡い輪が見えるようにガンマ補正して描いています。"
+        ],
+        "question": [
+          "Why does the center of the shadow of a disk stay bright at every distance, while the center behind a hole blinks?",
+          "円板の影の中心はどの距離でも明るいままなのに、穴の後ろの中心が明滅するのはなぜですか？"
+        ],
+        "answer": [
+          "Behind the hole the center receives the first \\(N_F\\) zones, whose sum alternates as \\(N_F\\) passes whole numbers. Behind the disk it receives all the zones outside the disk, and an infinite alternating series of nearly equal terms sums to half of its first term, the same as an unobstructed wave, whatever zone it starts at.",
+          "穴の後ろの中心は最初の \\(N_F\\) 個の帯を受け取り、その和は \\(N_F\\) が整数を通るたびに交互に変わります。円板の後ろでは円板の外側のすべての帯を受け取り、ほぼ等しい項の無限交代級数は、どの帯から始まっても最初の項の半分、つまりさえぎるもののない波と同じ値になります。"
+        ],
+        "params": [
+          [
+            "obj",
+            "Obstacle",
+            "障害物",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Circular hole",
+                "円い穴"
+              ],
+              [
+                "Opaque disk",
+                "不透明な円板"
+              ]
+            ]
+          ],
+          [
+            "a",
+            "Radius \\(a\\) (mm)",
+            "半径 \\(a\\)（mm）",
+            0.25,
+            1.5,
+            0.05,
+            1
+          ],
+          [
+            "z",
+            "Screen distance \\(z\\) (m)",
+            "スクリーンまでの距離 \\(z\\)（m）",
+            0.1,
+            4,
+            0.01,
+            1.58
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 8.03SC Physics III: Vibrations and Waves (interference and diffraction)",
+        "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+      }
+    ]
+  },
+  {
     "slug": "tower-cranes",
     "title": [
       "Tower cranes: counterweights, load charts and a swinging hook",
@@ -53888,6 +54117,253 @@
         ],
         "source": "W. Singhose, J. Lawrence, K. Sorensen and D. Kim · Applications and Educational Uses of Crane Oscillation Control, FME Transactions 34 (2006) 175–183",
         "url": "https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol34/4/1._singhose_175-183.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "fourier-optics",
+    "title": [
+      "Fourier optics: lenses, resolution and holography",
+      "フーリエ光学：レンズ・解像・ホログラフィー"
+    ],
+    "description": [
+      "A lens does more than bend rays: in its back focal plane it computes, at the speed of light, the two-dimensional Fourier transform of whatever field lies in its front focal plane. Fourier optics treats light as a superposition of plane waves, each a spatial frequency of the field, and an optical system as a filter acting on those frequencies. A plane wave tilted at angle \\(\\theta\\) carries the spatial frequency \\(f=\\sin\\theta/\\lambda\\), a lens brings every plane wave of one direction to one point of its focal plane at \\(u=\\lambda f_Lf\\), and so the light in the focal plane is a map of the object's spectrum. Two lenses one after the other, the 4f system, transform twice and return an inverted copy of the object, with the spectrum laid out in between where it can be cut. Ernst Abbe understood in 1873 that this is how a microscope forms an image: the object diffracts the light into orders, the objective collects some of them, and the image is rebuilt only from what was collected, so detail finer than \\(\\lambda/\\mathrm{NA}\\) is lost because its orders miss the lens. Blocking or shifting parts of the spectrum on purpose is spatial filtering: it removes the mesh from a picture, shows edges by dark field, and makes transparent cells visible by phase contrast. Recording the spectrum's phase as well as its intensity is the idea of holography: interfere the light from an object with a reference beam, record the fringes, and the fringes, lit again by the reference, diffract light that is the object's wave once more. The experiments slide a card through the focal plane of a 4f bench, filter the spectrum of a wire mesh as Abbe and Porter did, and record and replay the hologram of a point.",
+      "レンズは光線を曲げるだけではありません。前側焦点面にある場の 2 次元フーリエ変換を、後側焦点面で光の速さで計算します。フーリエ光学は光を平面波の重ね合わせとして扱い、それぞれの平面波は場の一つの空間周波数で、光学系はその周波数に働くフィルターです。角 \\(\\theta\\) だけ傾いた平面波は空間周波数 \\(f=\\sin\\theta/\\lambda\\) をもち、レンズは同じ方向の平面波をすべて焦点面の一点 \\(u=\\lambda f_Lf\\) に集めるので、焦点面の光は物体のスペクトルの地図になります。二つのレンズを続けた 4f 系は 2 回変換して物体の倒立した写しを返し、その間にはスペクトルが広がっていて、そこを切り取れます。エルンスト・アッベは 1873 年に、顕微鏡はこうして像を作ると理解しました。物体は光を各次数に回折し、対物レンズがその一部を集め、像は集めたものだけから組み立て直されます。\\(\\lambda/\\mathrm{NA}\\) より細かい細部は、その次数がレンズに入らないので失われます。スペクトルの一部を意図的にさえぎったりずらしたりするのが空間フィルタリングで、写真から網目を消し、暗視野で縁を見せ、位相差で透明な細胞を見えるようにします。スペクトルの強度だけでなく位相も記録するのがホログラフィーの考え方です。物体からの光を参照光と干渉させて縞を記録すると、その縞をもう一度参照光で照らしたとき、縞が回折する光は再び物体の波になります。ここでの実験では、4f の光学台の焦点面にカードを通し、アッベとポーターのように金網のスペクトルにフィルターをかけ、一点のホログラムを記録して再生します。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "The Fourier transform in two dimensions and the convolution theorem; diffraction and interference; thin lenses; complex exponentials",
+      "2 次元フーリエ変換とたたみ込み定理、回折と干渉、薄いレンズ、複素指数関数"
+    ],
+    "source": "MIT OpenCourseWare · 2.71 Optics (Spring 2009), Fourier optics and holography",
+    "url": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/",
+    "labs": [
+      {
+        "id": "fo-4f",
+        "title": [
+          "1. A lens as a Fourier transformer: the 4f system",
+          "1. フーリエ変換器としてのレンズ：4f 系"
+        ],
+        "body": [
+          "Put a transparency \\(t(\\xi,\\eta)\\) in the front focal plane of a lens of focal length \\(f\\) and light it with a plane wave. Each spatial frequency of the transparency sends a plane wave off at its own angle, \\(\\sin\\theta=\\lambda f_\\xi\\), and the lens focuses every plane wave to a point of its back focal plane, at \\(u=\\lambda ff_\\xi\\). Adding the waves from every point of the object with their phases shows that the field there is exactly the Fourier transform, \\(U(u,v)\\propto T\\big(u/\\lambda f,\\,v/\\lambda f\\big)\\), with no extra phase. A grating of period \\(p\\) has frequencies \\(m/p\\) and becomes a row of bright spots \\(\\lambda f/p\\) apart; a square wire mesh becomes a square lattice of spots; a round hole becomes an Airy pattern. Away from the focal plane the transform blurs. The exact result for a card at distance \\(d\\) behind the lens is \\(U_d(u)\\propto\\int t(\\xi)\\,e^{i\\pi(f-d)\\xi^2/\\lambda f^2}e^{-2\\pi i\\xi u/\\lambda f}d\\xi\\): the transform of the object times a quadratic phase that vanishes only at \\(d=f\\), which is why the spots are sharpest there. A second identical lens a focal length further on transforms again, and since transforming twice gives \\(t(-\\xi,-\\eta)\\), an inverted image appears in its back focal plane, \\(4f\\) from the object. Between the lenses the spectrum is laid out in space, and anything placed there filters it: this is the basis of the next experiment. The bench here is a helium-neon laser with a beam expander, the transparency, two lenses of \\(f=100\\) mm, a frosted card on its own carrier and a camera screen at the image. Drag the card along the rail through the Fourier plane and watch the spots focus and blur.",
+          "焦点距離 \\(f\\) のレンズの前側焦点面に透過物体 \\(t(\\xi,\\eta)\\) を置き、平面波で照らします。透過物体の各空間周波数はそれぞれの角度 \\(\\sin\\theta=\\lambda f_\\xi\\) で平面波を送り出し、レンズはどの平面波も後側焦点面の一点 \\(u=\\lambda ff_\\xi\\) に集めます。物体のすべての点からの波を位相とともに足し合わせると、そこでの場はちょうどフーリエ変換 \\(U(u,v)\\propto T\\big(u/\\lambda f,\\,v/\\lambda f\\big)\\) で、余分な位相もないことがわかります。周期 \\(p\\) の格子は周波数 \\(m/p\\) をもち、間隔 \\(\\lambda f/p\\) の明るい点の列になります。正方形の金網は点の正方格子に、円い穴はエアリー模様になります。焦点面から離れると変換はぼやけます。レンズの後ろ距離 \\(d\\) のカードについての厳密な結果は \\(U_d(u)\\propto\\int t(\\xi)\\,e^{i\\pi(f-d)\\xi^2/\\lambda f^2}e^{-2\\pi i\\xi u/\\lambda f}d\\xi\\) です。物体に 2 次の位相をかけたものの変換で、その位相は \\(d=f\\) でだけ消えるので、点はそこで最も鋭くなります。さらに焦点距離一つ分先の同じ 2 枚目のレンズがもう一度変換し、2 回変換すると \\(t(-\\xi,-\\eta)\\) になるので、物体から \\(4f\\) のその後側焦点面に倒立像が現れます。レンズの間ではスペクトルが空間に広がっていて、そこに置いたものはスペクトルにフィルターをかけます。これが次の実験の基礎です。ここでの光学台は、ビームエキスパンダー付きのヘリウムネオンレーザー、透過物体、\\(f=100\\) mm の 2 枚のレンズ、専用の台に載せたすりガラスのカード、像の位置のカメラのスクリーンです。カードをレールに沿ってフーリエ面に通し、点が鋭くなったりぼやけたりするのを見てください。"
+        ],
+        "formula": "U_f(u,v)=\\frac{1}{i\\lambda f}\\iint t(\\xi,\\eta)\\,e^{-2\\pi i(\\xi u+\\eta v)/\\lambda f}\\,d\\xi\\,d\\eta,\\qquad u_m=\\frac{m\\lambda f}{p},\\qquad U_d(u)\\propto\\int t(\\xi)\\,e^{i\\pi(f-d)\\xi^2/\\lambda f^2}e^{-2\\pi i\\xi u/\\lambda f}\\,d\\xi,\\qquad U_{4f}(x)=t(-x)",
+        "example": [
+          "A grating of period \\(p=200\\ \\mu\\)m in red helium-neon light, \\(\\lambda=633\\) nm, with \\(f=100\\) mm puts its orders \\(\\lambda f/p=0.317\\) mm apart in the Fourier plane, so the first orders of a 50 lines/mm grating are a third of a millimeter from the zero order. A wire mesh of period \\(100\\ \\mu\\)m gives a square lattice of spots \\(0.63\\) mm apart.",
+          "周期 \\(p=200\\ \\mu\\)m の格子を赤いヘリウムネオン光（\\(\\lambda=633\\) nm）と \\(f=100\\) mm で見ると、各次数はフーリエ面で \\(\\lambda f/p=0.317\\) mm 間隔に並びます。50 本/mm の格子の 1 次は 0 次から 3 分の 1 ミリメートルのところにあります。周期 \\(100\\ \\mu\\)m の金網は \\(0.63\\) mm 間隔の点の正方格子を与えます。"
+        ],
+        "caution": [
+          "The transform is exact in the paraxial approximation for a thin lens with an aperture large enough to pass every order; a real lens cuts off frequencies above about \\(D/2\\lambda f\\) and adds aberrations. The card's pattern is computed on a grid of \\(128\\times128\\) points across a 2 mm field and is drawn with a logarithmic brightness, so the zero order does not swamp the others. Components are drawn larger than life; distances along the rail are to scale.",
+          "変換は、すべての次数を通せるほど大きな開口の薄いレンズについて、近軸近似で厳密です。実際のレンズは約 \\(D/2\\lambda f\\) より高い周波数を切り、収差も加えます。カードの模様は 2 mm の視野にわたる \\(128\\times128\\) 点の格子で計算し、0 次がほかを覆い隠さないよう対数の明るさで描いています。部品は実物より大きく描いていて、レールに沿った距離は縮尺どおりです。"
+        ],
+        "question": [
+          "Why is the image after the second lens upside down?",
+          "2 枚目のレンズの後の像が倒立しているのはなぜですか？"
+        ],
+        "answer": [
+          "Each lens takes a Fourier transform, and transforming twice gives \\(\\mathcal F\\mathcal F t(x)=t(-x)\\): the frequencies are read out again with the same sign of the kernel, which reverses every coordinate. In ray terms, rays through the common focus cross the axis.",
+          "各レンズがフーリエ変換をとり、2 回変換すると \\(\\mathcal F\\mathcal F t(x)=t(-x)\\) になるからです。同じ符号の核で周波数をもう一度読み出すので、すべての座標が反転します。光線で言えば、共通の焦点を通る光線が軸を横切るのです。"
+        ],
+        "params": [
+          [
+            "obj",
+            "Object",
+            "物体",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "Grating",
+                "格子"
+              ],
+              [
+                "Wire mesh",
+                "金網"
+              ],
+              [
+                "Round hole",
+                "円い穴"
+              ]
+            ]
+          ],
+          [
+            "p",
+            "Period or hole size \\(p\\) (μm)",
+            "周期または穴の大きさ \\(p\\)（μm）",
+            100,
+            400,
+            10,
+            200
+          ],
+          [
+            "d",
+            "Card distance behind the lens \\(d/f\\)",
+            "レンズの後ろのカードの距離 \\(d/f\\)",
+            0.6,
+            1.4,
+            0.01,
+            1
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.71 Optics (Spring 2009), Fourier optics and holography",
+        "url": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/"
+      },
+      {
+        "id": "fo-abbe",
+        "title": [
+          "2. Spatial filtering: Abbe and Porter",
+          "2. 空間フィルタリング：アッベとポーター"
+        ],
+        "body": [
+          "Abbe's theory of the microscope says that an image is the interference of the diffraction orders that the objective collects, and in 1906 Porter turned it into a demonstration that still makes the point better than any argument. Image a fine wire mesh through a 4f system and put things in the Fourier plane, where the mesh's spectrum is a square lattice of spots \\(T(f_x,f_y)\\). Whatever passes is transformed back, so the image is the inverse transform of \\(T\\cdot H\\), where \\(H\\) is the filter: the image intensity is \\(\\big|\\mathcal F^{-1}[T\\,H]\\big|^2\\). A horizontal slit lets through only the spots on the horizontal axis, frequencies \\((m/p,0)\\), and the image becomes vertical lines: the horizontal wires vanish although nothing touched them. A vertical slit does the opposite. A small hole that passes only the zero order leaves a uniform field, and a slightly larger one that passes the first ring returns a blurred mesh, the lowest-frequency sketch of it: a lens of small aperture can do no better, which is Abbe's resolution limit, \\(\\lambda/\\mathrm{NA}\\). A stop that blocks the zero order and passes the rest gives dark field, in which the background turns black and every edge lights up, because a uniform region has no high frequencies to pass. The mesh with a letter behind it shows the practical use: the letter is broad and lives near the center of the spectrum, the mesh is fine and lives in the outer spots, so a pinhole keeps the letter and removes the mesh, which is how a photograph's halftone screen is removed optically. Choose the object and the filter, and drag the gold handle on the filter to change its size; the spectrum is drawn on a logarithmic scale with the filter's opening outlined.",
+          "アッベの顕微鏡の理論によれば、像は対物レンズが集めた回折次数の干渉です。1906 年にポーターはそれを実演に変え、その実演は今でもどんな議論よりよくこの点を示します。細かい金網を 4f 系で結像し、金網のスペクトルが点の正方格子 \\(T(f_x,f_y)\\) になっているフーリエ面にものを置きます。通り抜けたものは逆変換されるので、像は \\(T\\cdot H\\) の逆変換です。\\(H\\) はフィルターで、像の強度は \\(\\big|\\mathcal F^{-1}[T\\,H]\\big|^2\\) です。水平なスリットは水平軸上の点、つまり周波数 \\((m/p,0)\\) だけを通し、像は縦の線になります。水平な針金は、何も触れていないのに消えてしまいます。縦のスリットはその逆です。0 次だけを通す小さな穴は一様な場を残し、最初の輪を通す少し大きな穴はぼやけた金網、つまり最も低い周波数による下書きを返します。開口の小さなレンズはそれ以上のことはできず、これがアッベの分解能の限界 \\(\\lambda/\\mathrm{NA}\\) です。0 次をさえぎって残りを通す遮蔽板は暗視野を与え、背景は黒くなり、すべての縁が光ります。一様な部分には通すべき高い周波数がないからです。後ろに文字がある金網は実用的な使い方を示します。文字は太くスペクトルの中央付近にあり、金網は細かく外側の点にあるので、ピンホールは文字を残して金網を取り除きます。写真の網点をこうして光学的に取り除くのです。物体とフィルターを選び、フィルターの金色のハンドルをドラッグして大きさを変えてください。スペクトルは対数目盛で描き、フィルターの開口を輪郭で示しています。"
+        ],
+        "formula": "I_{\\rm image}(x,y)=\\big|\\mathcal F^{-1}\\{T(f_x,f_y)\\,H(f_x,f_y)\\}\\big|^2,\\qquad H_{\\rm slit}=\\mathbf 1_{|f_y|\\le w},\\qquad H_{\\rm pinhole}=\\mathbf 1_{|f|\\le r},\\qquad H_{\\rm dark\\ field}=\\mathbf 1_{|f|>r},\\qquad d_{\\min}\\approx\\frac{\\lambda}{\\mathrm{NA}}",
+        "example": [
+          "A mesh of period \\(p=8\\) pixels has its first orders \\(1/8\\) of the sampling frequency from the center, \\(16\\) pixels out in a \\(128\\)-pixel spectrum. A pinhole of radius \\(10\\) passes only the zero order and the mesh disappears; a radius of \\(20\\) passes the four nearest orders and the mesh returns as soft cosine ripples, \\(\\cos(2\\pi x/p)+\\cos(2\\pi y/p)\\).",
+          "周期 \\(p=8\\) ピクセルの金網では 1 次は中心からサンプリング周波数の \\(1/8\\)、\\(128\\) ピクセルのスペクトルで \\(16\\) ピクセル外側にあります。半径 \\(10\\) のピンホールは 0 次だけを通して金網は消え、半径 \\(20\\) では最も近い 4 つの次数が通って、金網はやわらかな余弦のさざ波 \\(\\cos(2\\pi x/p)+\\cos(2\\pi y/p)\\) として戻ってきます。"
+        ],
+        "caution": [
+          "The computation uses a discrete Fourier transform on a periodic \\(128\\times128\\) grid, which is what a 4f system does with coherent light up to the size of its lenses; with incoherent light a system filters intensities, not amplitudes, and the rules change. Phase objects and phase filters (Zernike's phase contrast) are not shown. The spectrum and the images are normalized separately.",
+          "計算は周期的な \\(128\\times128\\) の格子上の離散フーリエ変換を使っていて、これはコヒーレントな光での 4f 系がレンズの大きさの範囲でしていることです。インコヒーレントな光では系は振幅ではなく強度にフィルターをかけ、規則が変わります。位相物体と位相フィルター（ゼルニケの位相差）は扱っていません。スペクトルと像はそれぞれ別に規格化しています。"
+        ],
+        "question": [
+          "Why does a horizontal slit in the Fourier plane erase the horizontal wires of the mesh?",
+          "フーリエ面の水平なスリットが、金網の水平な針金を消すのはなぜですか？"
+        ],
+        "answer": [
+          "Horizontal wires vary only in \\(y\\), so their spectrum lies on the vertical axis, at \\((0,m/p)\\). The horizontal slit blocks every spot with \\(f_y\\ne0\\) except the zero order, so nothing that varies in \\(y\\) reaches the image.",
+          "水平な針金は \\(y\\) 方向にだけ変化するので、そのスペクトルは縦軸上の \\((0,m/p)\\) にあります。水平なスリットは 0 次以外の \\(f_y\\ne0\\) の点をすべてさえぎるので、\\(y\\) 方向に変化するものは像に届きません。"
+        ],
+        "params": [
+          [
+            "obj",
+            "Object",
+            "物体",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Wire mesh",
+                "金網"
+              ],
+              [
+                "Letter behind a mesh",
+                "金網の後ろの文字"
+              ],
+              [
+                "Line grating",
+                "線格子"
+              ]
+            ]
+          ],
+          [
+            "filt",
+            "Filter",
+            "フィルター",
+            0,
+            4,
+            1,
+            1,
+            [
+              [
+                "Open",
+                "なし"
+              ],
+              [
+                "Horizontal slit",
+                "水平なスリット"
+              ],
+              [
+                "Vertical slit",
+                "縦のスリット"
+              ],
+              [
+                "Pinhole (low pass)",
+                "ピンホール（低域通過）"
+              ],
+              [
+                "Central stop (dark field)",
+                "中央遮蔽（暗視野）"
+              ]
+            ]
+          ],
+          [
+            "r",
+            "Filter size \\(r\\) (frequency pixels)",
+            "フィルターの大きさ \\(r\\)（周波数ピクセル）",
+            1,
+            40,
+            1,
+            4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.71 Optics (Spring 2009), Fourier optics and holography",
+        "url": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/"
+      },
+      {
+        "id": "fo-hologram",
+        "title": [
+          "3. A hologram recorded and replayed",
+          "3. ホログラムの記録と再生"
+        ],
+        "body": [
+          "A photograph records intensity and throws away phase, so it cannot tell how far away each point of the scene was. Gabor's idea in 1948 was to add a known reference wave \\(R\\) to the object's wave \\(O\\) and record the interference, \\(I=|R+O|^2=|R|^2+|O|^2+R^*O+RO^*\\). The cross terms carry the object's phase, written into the position of the fringes. Develop the plate so that its transmission is proportional to \\(I\\) and light it again with the reference alone. What comes through is \\(IR=(|R|^2+|O|^2)R+|R|^2O+R^2O^*\\): the first term is the reference continuing on its way, the second is the object's wave itself, diverging from the original point as if the object were still there (the virtual image), and the third is the conjugate wave, converging to a real image on the other side. With the reference along the axis, Gabor's arrangement, the three overlap and the real image spoils the virtual one. Leith and Upatnieks in 1962 tilted the reference by an angle \\(\\theta_r\\), which writes a carrier of spatial frequency \\(\\sin\\theta_r/\\lambda\\) into the fringes and sends the three terms off in different directions, in the paraxial picture along \\(\\theta_r\\) (the undiffracted beam), along the object direction and at about \\(2\\theta_r\\); with a laser this made the first bright three-dimensional holograms. The hologram of a single point is a set of curved fringes, an off-axis piece of a Fresnel zone plate, and a hologram of a scene is the sum of the zone plates of all its points. The experiment is drawn in units of the wavelength so that the fringes can be seen. The left panel records: drag the object point and change the reference angle. The right panel replays the hologram with the reference, propagating the transmitted field by its angular spectrum; Play sets the waves moving.",
+          "写真は強度を記録して位相を捨てるので、場面の各点がどれだけ遠くにあったかはわかりません。1948 年のガボールの考えは、物体の波 \\(O\\) に既知の参照波 \\(R\\) を加えて干渉を記録することでした。\\(I=|R+O|^2=|R|^2+|O|^2+R^*O+RO^*\\) です。交差項は物体の位相を運び、それは縞の位置に書き込まれます。透過率が \\(I\\) に比例するように乾板を現像し、参照波だけでもう一度照らします。通り抜けるのは \\(IR=(|R|^2+|O|^2)R+|R|^2O+R^2O^*\\) です。第 1 項はそのまま進む参照波、第 2 項は物体の波そのもので、物体がまだそこにあるかのように元の点から広がります（虚像）。第 3 項は共役な波で、反対側の実像へ集まります。参照波が軸に沿っているガボールの配置では三つが重なり、実像が虚像を損ないます。1962 年にリースとウパトニークスは参照波を角 \\(\\theta_r\\) だけ傾け、空間周波数 \\(\\sin\\theta_r/\\lambda\\) の搬送波を縞に書き込んで、三つの項を別々の方向、近軸の描像では \\(\\theta_r\\)（回折しないビーム）、物体の方向、約 \\(2\\theta_r\\) の方向へ送りました。レーザーと組み合わせて、これが初めての明るい立体ホログラムになりました。一点のホログラムは曲がった縞の集まりで、フレネルゾーンプレートの軸から外れた一部です。場面のホログラムは、そのすべての点のゾーンプレートの和です。実験は縞が見えるように波長を単位として描いています。左の図は記録です。物体の点をドラッグし、参照光の角度を変えてください。右の図は参照光でホログラムを再生し、透過した場をその角スペクトルで伝搬させています。再生すると波が動き出します。"
+        ],
+        "formula": "I=|R+O|^2=|R|^2+|O|^2+R^*O+RO^*,\\qquad t\\propto I,\\qquad tR=(|R|^2+|O|^2)R+|R|^2\\,O+R^2\\,O^*,\\qquad \\Lambda=\\frac{\\lambda}{|\\sin\\theta_r-\\sin\\theta_o|}",
+        "example": [
+          "With a helium-neon reference at \\(\\theta_r=30^\\circ\\) and the object near the axis, the carrier fringes are \\(\\lambda/\\sin30^\\circ=1.27\\ \\mu\\)m apart, about 790 per millimeter, which is why holographic plates need emulsions resolving several thousand lines per millimeter and exposures that hold still to a fraction of a wavelength. In the figure, \\(\\theta_r=20^\\circ\\) gives fringes \\(\\lambda/\\sin20^\\circ=2.9\\lambda\\) apart near the axis.",
+          "ヘリウムネオンの参照光を \\(\\theta_r=30^\\circ\\) で当て、物体が軸の近くにあると、搬送波の縞の間隔は \\(\\lambda/\\sin30^\\circ=1.27\\ \\mu\\)m、1 ミリメートルあたり約 790 本です。ホログラム乾板に 1 ミリメートルあたり数千本を解像する乳剤と、波長の何分の一かまで静止した露光が必要なのはそのためです。図では \\(\\theta_r=20^\\circ\\) で、軸の近くの縞の間隔は \\(\\lambda/\\sin20^\\circ=2.9\\lambda\\) です。"
+        ],
+        "caution": [
+          "The geometry is two-dimensional (a line hologram and cylindrical waves) and scaled to tens of wavelengths so that individual fringes and wavefronts can be drawn; a real hologram is the same at about \\(10^4\\) times the scale. The plate is taken as a linear recording, \\(t\\propto I\\). The ring marks where the conjugate wave alone is brightest, computed numerically; the paraxial estimate \\((z_0,\\ y_0+2z_0\\sin\\theta_r)\\) holds only at small angles, and at larger ones the real image is aberrated and displaced.",
+          "幾何は 2 次元（線状のホログラムと円筒波）で、一つ一つの縞と波面が描けるように数十波長の大きさに縮めています。実際のホログラムはこれを約 \\(10^4\\) 倍にしたものです。乾板は線形な記録 \\(t\\propto I\\) とみなしています。輪は共役な波だけで最も明るくなるところを数値的に求めたものです。近軸の見積もり \\((z_0,\\ y_0+2z_0\\sin\\theta_r)\\) は角度が小さいときにしか成り立たず、角度が大きいと実像は収差をもってずれます。"
+        ],
+        "question": [
+          "Why does an off-axis reference separate the virtual image from the real image?",
+          "軸外しの参照光で虚像と実像が分かれるのはなぜですか？"
+        ],
+        "answer": [
+          "The reference writes a carrier \\(e^{\\pm i k\\sin\\theta_r x}\\) into the cross terms: on replay, \\(|R|^2O\\) carries no extra tilt while \\(R^2O^*\\) carries twice the reference tilt, so the two waves leave in different directions and no longer overlap with each other or with the undiffracted beam.",
+          "参照光は交差項に搬送波 \\(e^{\\pm i k\\sin\\theta_r x}\\) を書き込みます。再生のとき \\(|R|^2O\\) には余分な傾きがなく、\\(R^2O^*\\) には参照光の 2 倍の傾きがつくので、二つの波は別々の方向へ出ていき、互いにも、回折しないビームとも重なりません。"
+        ],
+        "params": [
+          [
+            "th",
+            "Reference angle \\(\\theta_r\\) (°)",
+            "参照光の角度 \\(\\theta_r\\)（°）",
+            0,
+            30,
+            1,
+            20
+          ],
+          [
+            "z0",
+            "Object distance \\(z_0\\) (\\(\\lambda\\))",
+            "物体の距離 \\(z_0\\)（\\(\\lambda\\)）",
+            10,
+            40,
+            1,
+            25
+          ],
+          [
+            "y0",
+            "Object height \\(y_0\\) (\\(\\lambda\\))",
+            "物体の高さ \\(y_0\\)（\\(\\lambda\\)）",
+            -12,
+            12,
+            1,
+            -4
+          ]
+        ],
+        "source": "MIT OpenCourseWare · 2.71 Optics (Spring 2009), Fourier optics and holography",
+        "url": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/"
       }
     ]
   },
@@ -54383,6 +54859,262 @@
     ]
   },
   {
+    "slug": "fluctuations-brownian-motion",
+    "title": [
+      "Fluctuations and Brownian motion: Langevin and fluctuation–dissipation",
+      "揺らぎとブラウン運動：ランジュバン方程式と揺動散逸定理"
+    ],
+    "description": [
+      "A pollen grain in water, a bead held in a laser focus and the electrons in a warm resistor all jiggle for the same reason: they are in contact with a bath of molecules at temperature \\(T\\), and the bath both pushes them at random and drags them when they move. Langevin wrote this as Newton's law with two extra forces, \\(m\\dot{\\mathbf v}=-\\gamma\\mathbf v+\\boldsymbol\\xi(t)\\), a friction \\(-\\gamma\\mathbf v\\) and a random force \\(\\boldsymbol\\xi\\) with zero mean and no memory, \\(\\langle\\xi_i(t)\\xi_j(t')\\rangle=2\\gamma k_BT\\,\\delta_{ij}\\,\\delta(t-t')\\). The strength of the noise is not free. Equipartition demands \\(\\tfrac12m\\langle v_x^2\\rangle=\\tfrac12k_BT\\) in equilibrium, and that fixes the noise strength in terms of the friction: the same molecular collisions cause both, so a system that dissipates energy must also fluctuate. This is the fluctuation–dissipation theorem in its simplest form. Its first consequence is Einstein's relation \\(D=k_BT/\\gamma\\) between the diffusion coefficient and the drag, which for a sphere of radius \\(a\\) in a fluid of viscosity \\(\\eta\\) is the Stokes–Einstein formula \\(D=k_BT/6\\pi\\eta a\\); Perrin used it in 1908 to count molecules and measure Avogadro's number. Its second is that a particle held by a spring of stiffness \\(\\kappa\\) wanders with variance \\(k_BT/\\kappa\\), whatever its friction, which is how optical tweezers are calibrated. Its third, found by Johnson and explained by Nyquist in 1928, is that any resistor \\(R\\) at temperature \\(T\\) carries a noise voltage of spectral density \\(4k_BTR\\), set by the same resistance that turns current into heat. The experiments follow a bead diffusing in water and its mean squared displacement from the ballistic to the diffusive regime, read a trap's stiffness from the histogram of positions, and measure Boltzmann's constant from the hiss of a resistor.",
+      "水中の花粉の粒、レーザーの焦点に捕まったビーズ、温かい抵抗の中の電子は、どれも同じ理由で小刻みに揺れています。温度 \\(T\\) の分子の熱浴に触れていて、熱浴はそれらをでたらめに押すと同時に、動けば引きとめるからです。ランジュバンはこれを、ニュートンの法則に 2 つの力を加えた形 \\(m\\dot{\\mathbf v}=-\\gamma\\mathbf v+\\boldsymbol\\xi(t)\\) に書きました。摩擦 \\(-\\gamma\\mathbf v\\) と、平均が 0 で記憶のないランダムな力 \\(\\boldsymbol\\xi\\) で、\\(\\langle\\xi_i(t)\\xi_j(t')\\rangle=2\\gamma k_BT\\,\\delta_{ij}\\,\\delta(t-t')\\) を満たします。雑音の強さは自由には選べません。平衡では等分配則により \\(\\tfrac12m\\langle v_x^2\\rangle=\\tfrac12k_BT\\) でなければならず、これが雑音の強さを摩擦で決めます。同じ分子の衝突が両方を生むので、エネルギーを散逸する系は必ず揺らぎます。これが最も簡単な形の揺動散逸定理です。第一の帰結は、拡散係数と抵抗を結ぶアインシュタインの関係 \\(D=k_BT/\\gamma\\) で、粘度 \\(\\eta\\) の流体中の半径 \\(a\\) の球ではストークス・アインシュタインの式 \\(D=k_BT/6\\pi\\eta a\\) になります。ペランは 1908 年にこれを使って分子を数え、アボガドロ数を測りました。第二の帰結は、ばね定数 \\(\\kappa\\) のばねにつながれた粒子が、摩擦によらず分散 \\(k_BT/\\kappa\\) でさまようことで、光ピンセットはこれで較正されます。第三の帰結は、1928 年にジョンソンが見つけナイキストが説明したもので、温度 \\(T\\) のどんな抵抗 \\(R\\) にも、スペクトル密度 \\(4k_BTR\\) の雑音電圧があります。電流を熱に変えるのと同じ抵抗が、雑音の大きさを決めるのです。ここでの実験では、水中を拡散するビーズを追って平均二乗変位を弾道的な領域から拡散の領域まで調べ、位置のヒストグラムから光トラップのばね定数を読み取り、抵抗の雑音からボルツマン定数を測ります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Newtonian mechanics and Stokes drag; the Boltzmann distribution and equipartition; Gaussian random variables, variance and white noise; first-order linear differential equations",
+      "ニュートン力学とストークス抵抗、ボルツマン分布と等分配則、正規分布に従う確率変数・分散・白色雑音、1 階線形微分方程式"
+    ],
+    "source": "D. Tong · Lectures on Kinetic Theory, University of Cambridge (section on Brownian motion and the Langevin equation)",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/kinetic.html",
+    "labs": [
+      {
+        "id": "fb-langevin-msd",
+        "title": [
+          "1. A bead in water: mean squared displacement and the Einstein relation",
+          "1. 水中のビーズ：平均二乗変位とアインシュタインの関係"
+        ],
+        "body": [
+          "A plastic sphere half a micrometer across, suspended in water, is struck by about \\(10^{20}\\) molecules per second, and under a microscope it wanders without ever settling. The Langevin equation \\(m\\dot{\\mathbf v}=-\\gamma\\mathbf v+\\boldsymbol\\xi\\) with Stokes drag \\(\\gamma=6\\pi\\eta a\\) can be solved exactly. The velocity forgets its past on the momentum relaxation time \\(\\tau_p=m/\\gamma\\), which for this bead is about 60 nanoseconds, and the mean squared displacement in three dimensions is \\(\\langle|\\Delta\\mathbf r(t)|^2\\rangle=6D\\big[t-\\tau_p(1-e^{-t/\\tau_p})\\big]\\) with \\(D=k_BT/\\gamma\\). For \\(t\\ll\\tau_p\\) this is \\(3(k_BT/m)\\,t^2\\): the bead coasts in a straight line at the thermal speed \\(\\sqrt{k_BT/m}\\), which is millimeters per second but lasts only a fraction of a nanometer. For \\(t\\gg\\tau_p\\) it is \\(6Dt\\), growing linearly in time, the signature of diffusion, and the bead's path becomes a continuous curve with no velocity at all, Brownian motion in the mathematical sense. On the log-log plot the two regimes are straight lines of slope 2 and slope 1 meeting at \\(\\tau_p\\). Einstein's 1905 argument predicted the slope-1 law and the value of \\(D\\) before atoms were accepted; Perrin measured \\(D\\) for resin beads of known size, and since \\(D\\,6\\pi\\eta a=k_BT=RT/N_A\\), the displacements counted the molecules. The 3D view shows ten seconds of a simulated path, sampled every 10 ms; the dots on the plot are its time-averaged mean squared displacement, which scatter round \\(6Dt\\) more at long lags because a single path contains fewer independent long intervals. Drag the gold marker along the time axis to read off the displacement at any lag.",
+          "直径 0.5 マイクロメートルのプラスチックの球を水に浮かべると、毎秒およそ \\(10^{20}\\) 個の分子がぶつかり、顕微鏡の下で落ち着くことなくさまよい続けます。ストークス抵抗 \\(\\gamma=6\\pi\\eta a\\) をもつランジュバン方程式 \\(m\\dot{\\mathbf v}=-\\gamma\\mathbf v+\\boldsymbol\\xi\\) は厳密に解けます。速度は運動量緩和時間 \\(\\tau_p=m/\\gamma\\) で過去を忘れ、このビーズではそれは約 60 ナノ秒です。3 次元での平均二乗変位は、\\(D=k_BT/\\gamma\\) として \\(\\langle|\\Delta\\mathbf r(t)|^2\\rangle=6D\\big[t-\\tau_p(1-e^{-t/\\tau_p})\\big]\\) です。\\(t\\ll\\tau_p\\) ではこれは \\(3(k_BT/m)\\,t^2\\) で、ビーズは熱的な速さ \\(\\sqrt{k_BT/m}\\) でまっすぐ惰性で進みます。速さは毎秒数ミリメートルですが、続くのは 1 ナノメートルにも満たない距離です。\\(t\\gg\\tau_p\\) では \\(6Dt\\) で、時間に比例して増えます。これが拡散のしるしで、ビーズの道筋は速度をまったくもたない連続曲線、数学的な意味でのブラウン運動になります。両対数グラフでは、2 つの領域は傾き 2 と傾き 1 の直線で、\\(\\tau_p\\) で出会います。アインシュタインの 1905 年の議論は、原子の存在が認められる前に傾き 1 の法則と \\(D\\) の値を予言しました。ペランは大きさのわかった樹脂のビーズで \\(D\\) を測りました。\\(D\\,6\\pi\\eta a=k_BT=RT/N_A\\) なので、変位が分子の数を数えたことになります。3D 図は、10 ms ごとに記録した 10 秒間のシミュレーションの道筋です。グラフの点はその時間平均の平均二乗変位で、1 本の道筋には長い独立な区間が少ないため、長い時間差ほど \\(6Dt\\) のまわりで大きくばらつきます。金色の目印を時間軸に沿ってドラッグすると、どの時間差での変位でも読み取れます。"
+        ],
+        "formula": "m\\dot{\\mathbf v}=-\\gamma\\mathbf v+\\boldsymbol\\xi,\\qquad \\gamma=6\\pi\\eta a,\\qquad D=\\frac{k_BT}{\\gamma},\\qquad \\langle|\\Delta\\mathbf r(t)|^2\\rangle=6D\\Big[t-\\tau_p\\big(1-e^{-t/\\tau_p}\\big)\\Big],\\quad \\tau_p=\\frac m\\gamma",
+        "example": [
+          "A polystyrene bead of radius \\(0.5\\ \\mu\\mathrm m\\) in water at \\(20^\\circ\\mathrm C\\) (\\(\\eta=1.002\\ \\mathrm{mPa\\,s}\\)) has \\(\\gamma=9.44\\times10^{-9}\\ \\mathrm{N\\,s/m}\\) and \\(D=k_BT/\\gamma=0.429\\ \\mu\\mathrm m^2/\\mathrm s\\). In one second it moves \\(\\sqrt{6D}\\approx1.6\\ \\mu\\mathrm m\\) in root mean square, three times its radius. Its mass is \\(5.5\\times10^{-16}\\ \\mathrm{kg}\\), so \\(\\tau_p=58\\ \\mathrm{ns}\\).",
+          "\\(20^\\circ\\mathrm C\\) の水（\\(\\eta=1.002\\ \\mathrm{mPa\\,s}\\)）中の半径 \\(0.5\\ \\mu\\mathrm m\\) のポリスチレンビーズでは、\\(\\gamma=9.44\\times10^{-9}\\ \\mathrm{N\\,s/m}\\)、\\(D=k_BT/\\gamma=0.429\\ \\mu\\mathrm m^2/\\mathrm s\\) です。1 秒間に二乗平均平方根で \\(\\sqrt{6D}\\approx1.6\\ \\mu\\mathrm m\\)、半径の 3 倍ほど動きます。質量は \\(5.5\\times10^{-16}\\ \\mathrm{kg}\\) なので、\\(\\tau_p=58\\ \\mathrm{ns}\\) です。"
+        ],
+        "caution": [
+          "The Langevin model treats the water as instantly relaxing. Real fluid carries momentum away more slowly: the bead drags along an added mass of half the displaced water, and the vorticity it sheds gives the velocity correlations a long \\(t^{-3/2}\\) tail, so the measured crossover near \\(\\tau_p\\) is broader than the curve drawn here (it has been resolved with optical traps since 2011). The diffusive regime and \\(D\\) are unaffected. The viscosity of water is taken from the Vogel equation, and the bead is assumed far from any wall, which would slow it.",
+          "ランジュバンのモデルは、水が瞬時に緩和するものとして扱います。実際の流体はもっとゆっくり運動量を運び去ります。ビーズは押しのけた水の半分の付加質量を引きずり、ビーズが放つ渦によって速度の相関には \\(t^{-3/2}\\) の長い裾が生じるため、\\(\\tau_p\\) 付近の移り変わりは、ここに描いた曲線より幅広くなります（2011 年以降、光トラップで分解されています）。拡散の領域と \\(D\\) は影響を受けません。水の粘度はフォーゲルの式から取り、ビーズは壁から十分離れているとしています。壁の近くでは遅くなります。"
+        ],
+        "question": [
+          "Why does doubling the radius of the bead halve its diffusion coefficient, although the random force on it grows?",
+          "ビーズの半径を 2 倍にすると、受けるランダムな力は大きくなるのに、拡散係数が半分になるのはなぜですか？"
+        ],
+        "answer": [
+          "The noise strength is \\(2\\gamma k_BT\\), so the force does grow with \\(\\gamma=6\\pi\\eta a\\), but the drag grows equally, and the displacement depends on force over drag squared: \\(D=2\\gamma k_BT/2\\gamma^2=k_BT/\\gamma\\). Fluctuation and dissipation come from the same collisions, and the larger bead is slowed more than it is pushed.",
+          "雑音の強さは \\(2\\gamma k_BT\\) なので、力は確かに \\(\\gamma=6\\pi\\eta a\\) とともに大きくなりますが、抵抗も同じだけ大きくなります。変位は力を抵抗の 2 乗で割ったものに比例し、\\(D=2\\gamma k_BT/2\\gamma^2=k_BT/\\gamma\\) です。揺らぎと散逸は同じ衝突から生じ、大きなビーズは押される以上に引きとめられます。"
+        ],
+        "params": [
+          [
+            "a",
+            "Bead radius \\(a\\) (\\(\\mu\\)m)",
+            "ビーズの半径 \\(a\\)（\\(\\mu\\)m）",
+            0.1,
+            2,
+            0.05,
+            0.5
+          ],
+          [
+            "tc",
+            "Water temperature \\(T\\) (°C)",
+            "水温 \\(T\\)（°C）",
+            0,
+            90,
+            1,
+            20
+          ],
+          [
+            "mat",
+            "Bead material",
+            "ビーズの材質",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "Polystyrene",
+                "ポリスチレン"
+              ],
+              [
+                "Silica",
+                "シリカ"
+              ],
+              [
+                "Gold",
+                "金"
+              ]
+            ]
+          ],
+          [
+            "lg",
+            "Lag time \\(\\log_{10}(t/\\mathrm s)\\)",
+            "時間差 \\(\\log_{10}(t/\\mathrm s)\\)",
+            -9,
+            1,
+            0.1,
+            -1
+          ],
+          [
+            "seed",
+            "Random path",
+            "ランダムな道筋",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "D. Tong · Lectures on Kinetic Theory, University of Cambridge (section on Brownian motion and the Langevin equation)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/kinetic.html"
+      },
+      {
+        "id": "fb-optical-trap",
+        "title": [
+          "2. Optical tweezers: the stiffness of a trap from equipartition",
+          "2. 光ピンセット：等分配則からトラップのばね定数を求める"
+        ],
+        "body": [
+          "A near-infrared laser focused through a high numerical aperture objective pulls a dielectric bead towards the brightest point: near the focus the restoring force is linear, \\(F=-\\kappa x\\), and the trap is a microscopic spring with a stiffness of order \\(0.1\\ \\mathrm{pN/nm}\\) at a hundred milliwatts. The bead still feels the water, so its position obeys the overdamped Langevin equation \\(\\gamma\\dot x=-\\kappa x+\\xi\\), an Ornstein–Uhlenbeck process. In equilibrium the positions follow the Boltzmann distribution \\(p(x)\\propto e^{-\\kappa x^2/2k_BT}\\), a Gaussian of variance \\(\\langle x^2\\rangle=k_BT/\\kappa\\). This is equipartition, \\(\\tfrac12\\kappa\\langle x^2\\rangle=\\tfrac12k_BT\\), and it needs nothing about the bead, the fluid or the friction: record the positions, compute their variance, and the stiffness follows. The friction only sets how fast the bead explores the well, through the relaxation time \\(\\tau=\\gamma/\\kappa\\) or the corner frequency \\(f_c=\\kappa/2\\pi\\gamma\\) of its power spectrum, which gives an independent check. Turning the histogram upside down with \\(U(x)=-k_BT\\ln p(x)\\) reconstructs the potential itself, which is how nonlinear and double-well potentials are mapped. Once calibrated, the trap is a force sensor: a displacement of a few nanometers from its center measures piconewton forces, which is how the steps of kinesin along a microtubule and the unfolding of single proteins were measured. In the 3D view the gold bead can be dragged away from the focus: the arrow is the restoring force, and the histogram shows how rarely thermal motion alone carries the bead that far. The positions are sampled every 0.1 ms, so consecutive samples are correlated and the estimate of \\(\\kappa\\) converges more slowly than the sample count suggests.",
+          "近赤外のレーザーを開口数の大きい対物レンズで絞ると、誘電体のビーズは最も明るい点へ引き寄せられます。焦点の近くでは復元力は線形で \\(F=-\\kappa x\\) となり、トラップは微小なばねになります。ばね定数は 100 ミリワットでおよそ \\(0.1\\ \\mathrm{pN/nm}\\) です。ビーズは水も感じるので、その位置は過減衰のランジュバン方程式 \\(\\gamma\\dot x=-\\kappa x+\\xi\\)、つまりオルンシュタイン・ウーレンベック過程に従います。平衡では位置はボルツマン分布 \\(p(x)\\propto e^{-\\kappa x^2/2k_BT}\\) に従い、これは分散 \\(\\langle x^2\\rangle=k_BT/\\kappa\\) の正規分布です。これは等分配則 \\(\\tfrac12\\kappa\\langle x^2\\rangle=\\tfrac12k_BT\\) であり、ビーズや流体や摩擦について何も知る必要がありません。位置を記録して分散を計算すれば、ばね定数がわかります。摩擦が決めるのは、ビーズが井戸を探る速さだけで、緩和時間 \\(\\tau=\\gamma/\\kappa\\)、あるいはパワースペクトルのコーナー周波数 \\(f_c=\\kappa/2\\pi\\gamma\\) を通じて独立な確認を与えます。\\(U(x)=-k_BT\\ln p(x)\\) でヒストグラムを逆さにすると、ポテンシャルそのものが再構成されます。非線形のポテンシャルや二重井戸はこうして描き出されます。較正が済めば、トラップは力のセンサーになります。中心から数ナノメートルずれると数ピコニュートンの力がわかり、微小管の上を歩くキネシンの一歩や、1 個のタンパク質がほどける様子はこうして測られました。3D 図では金色のビーズを焦点からドラッグして引き離せます。矢印は復元力で、ヒストグラムは熱運動だけでビーズがそこまで運ばれることがどれほどまれかを示します。位置は 0.1 ms ごとに記録しているので、続く標本どうしは相関をもち、\\(\\kappa\\) の推定は標本数から期待されるよりゆっくり収束します。"
+        ],
+        "formula": "\\gamma\\dot x=-\\kappa x+\\xi(t),\\qquad p(x)=\\frac{e^{-\\kappa x^2/2k_BT}}{\\sqrt{2\\pi k_BT/\\kappa}},\\qquad \\kappa=\\frac{k_BT}{\\langle x^2\\rangle},\\qquad f_c=\\frac{\\kappa}{2\\pi\\gamma},\\qquad U(x)=-k_BT\\ln p(x)",
+        "example": [
+          "At \\(100\\ \\mathrm{mW}\\) the trap here has \\(\\kappa=0.1\\ \\mathrm{pN/nm}=10^{-4}\\ \\mathrm{N/m}\\). At \\(20^\\circ\\mathrm C\\), \\(k_BT=4.05\\ \\mathrm{pN\\,nm}\\), so the bead's position has standard deviation \\(\\sqrt{k_BT/\\kappa}=6.4\\ \\mathrm{nm}\\). For a bead of radius \\(0.5\\ \\mu\\mathrm m\\), \\(\\gamma=9.44\\times10^{-9}\\ \\mathrm{N\\,s/m}\\), the relaxation time is \\(\\gamma/\\kappa=94\\ \\mu\\mathrm s\\) and the corner frequency \\(1.69\\ \\mathrm{kHz}\\).",
+          "\\(100\\ \\mathrm{mW}\\) のとき、ここでのトラップは \\(\\kappa=0.1\\ \\mathrm{pN/nm}=10^{-4}\\ \\mathrm{N/m}\\) です。\\(20^\\circ\\mathrm C\\) では \\(k_BT=4.05\\ \\mathrm{pN\\,nm}\\) なので、ビーズの位置の標準偏差は \\(\\sqrt{k_BT/\\kappa}=6.4\\ \\mathrm{nm}\\) です。半径 \\(0.5\\ \\mu\\mathrm m\\) のビーズでは \\(\\gamma=9.44\\times10^{-9}\\ \\mathrm{N\\,s/m}\\) で、緩和時間は \\(\\gamma/\\kappa=94\\ \\mu\\mathrm s\\)、コーナー周波数は \\(1.69\\ \\mathrm{kHz}\\) です。"
+        ],
+        "caution": [
+          "The stiffness per milliwatt used here, \\(10^{-3}\\ \\mathrm{pN/nm}\\) per mW at the sample, is representative of a micrometer polystyrene bead in a water-immersion trap; it depends on the bead, the wavelength and the optics, which is exactly why each trap is calibrated. Real detectors also have finite bandwidth, which narrows the measured histogram and overestimates \\(\\kappa\\). In the 3D view the objective and the beam are not to scale, and displacements of the bead are magnified thirty times.",
+          "ここで使っている 1 ミリワットあたりのばね定数、試料面で mW あたり \\(10^{-3}\\ \\mathrm{pN/nm}\\) は、水浸のトラップでのマイクロメートルのポリスチレンビーズの典型的な値です。ビーズ、波長、光学系によって変わるので、トラップは一つずつ較正されます。実際の検出器は帯域が有限なので、測ったヒストグラムが細くなり、\\(\\kappa\\) を大きく見積もります。3D 図では対物レンズとビームは縮尺どおりではなく、ビーズの変位は 30 倍に拡大しています。"
+        ],
+        "question": [
+          "Doubling the laser power doubles the stiffness. What happens to the width of the position histogram?",
+          "レーザーの出力を 2 倍にすると、ばね定数は 2 倍になります。位置のヒストグラムの幅はどうなりますか？"
+        ],
+        "answer": [
+          "The variance \\(k_BT/\\kappa\\) halves, so the standard deviation shrinks by \\(\\sqrt2\\), from \\(6.4\\) to \\(4.5\\ \\mathrm{nm}\\) at \\(100\\) to \\(200\\ \\mathrm{mW}\\). The bead also relaxes twice as fast.",
+          "分散 \\(k_BT/\\kappa\\) が半分になるので、標準偏差は \\(\\sqrt2\\) 分の 1 になり、\\(100\\) から \\(200\\ \\mathrm{mW}\\) で \\(6.4\\) から \\(4.5\\ \\mathrm{nm}\\) になります。ビーズの緩和も 2 倍速くなります。"
+        ],
+        "params": [
+          [
+            "pw",
+            "Laser power \\(P\\) (mW)",
+            "レーザー出力 \\(P\\)（mW）",
+            5,
+            300,
+            5,
+            100
+          ],
+          [
+            "tc",
+            "Temperature \\(T\\) (°C)",
+            "温度 \\(T\\)（°C）",
+            0,
+            60,
+            1,
+            20
+          ],
+          [
+            "nlog",
+            "Samples \\(\\log_{10}N\\)",
+            "標本数 \\(\\log_{10}N\\)",
+            2,
+            5,
+            0.1,
+            4
+          ],
+          [
+            "x0",
+            "Bead pulled to \\(x\\) (nm)",
+            "ビーズを引いた位置 \\(x\\)（nm）",
+            -40,
+            40,
+            0.5,
+            12
+          ],
+          [
+            "seed",
+            "Random record",
+            "ランダムな記録",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "D. Tong · Lectures on Kinetic Theory, University of Cambridge (section on Brownian motion and the Langevin equation)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/kinetic.html"
+      },
+      {
+        "id": "fb-johnson-noise",
+        "title": [
+          "3. Johnson noise: the hiss of a warm resistor",
+          "3. ジョンソン雑音：温かい抵抗のざわめき"
+        ],
+        "body": [
+          "Connect a resistor to nothing but a sensitive voltmeter and it still shows a voltage: a random signal with zero mean whose mean square grows with temperature. J. B. Johnson measured it at Bell Labs in 1927 and found \\(\\langle V^2\\rangle\\) proportional to \\(R\\), to \\(T\\) and to the bandwidth \\(\\Delta f\\) of his amplifier, the same for carbon, metal films and electrolytes. Nyquist explained it the following year with an argument that needs only thermodynamics. Join two equal resistors at the same temperature by a long lossless transmission line. Each sends noise power down the line and absorbs what arrives from the other, and the line's modes, in equilibrium, each carry \\(k_BT\\) by equipartition; counting the modes in a band \\(\\Delta f\\) gives an available noise power \\(k_BT\\Delta f\\) from each resistor. For a resistor that is a Thévenin source of open-circuit noise voltage with \\(\\langle V^2\\rangle=4k_BTR\\,\\Delta f\\), a flat (white) spectral density \\(S_V=4k_BTR\\). The resistance appears in the noise because it is the same coupling to the electrons' heat bath that turns current into heat: Nyquist's formula is the fluctuation–dissipation theorem for circuits, and it sets a floor no amplifier can beat, about \\(4\\ \\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) for a kilohm at room temperature. Quantum mechanics bends the spectrum only above \\(f\\sim k_BT/h\\), about \\(6\\) terahertz at room temperature, where \\(k_BT\\) is replaced by \\(hf/(e^{hf/k_BT}-1)\\). The oscilloscope shows a simulated record with the bandwidth chosen; the right panel plots the mean square voltage against temperature, as Johnson did, with points measured by averaging for a tenth of a second at each temperature, and their slope recovers Boltzmann's constant. Drag the gold point to change the temperature.",
+          "抵抗を高感度の電圧計だけにつないでも、電圧が表示されます。平均が 0 のランダムな信号で、その二乗平均は温度とともに大きくなります。J. B. ジョンソンは 1927 年にベル研究所でこれを測り、\\(\\langle V^2\\rangle\\) が \\(R\\)、\\(T\\)、増幅器の帯域幅 \\(\\Delta f\\) に比例し、炭素でも金属膜でも電解液でも同じであることを見つけました。翌年ナイキストが、熱力学だけを使う議論でこれを説明しました。同じ温度の 2 つの等しい抵抗を、損失のない長い伝送線でつなぎます。それぞれが線路に雑音電力を送り出し、相手から届く分を吸収します。平衡では線路の各モードは等分配則により \\(k_BT\\) をもち、帯域 \\(\\Delta f\\) のモードを数えると、各抵抗から取り出せる雑音電力は \\(k_BT\\Delta f\\) になります。抵抗にとってこれは、開放端の雑音電圧が \\(\\langle V^2\\rangle=4k_BTR\\,\\Delta f\\) のテブナン電源、つまり平らな（白色の）スペクトル密度 \\(S_V=4k_BTR\\) を意味します。雑音に抵抗が現れるのは、電流を熱に変えるのと同じ、電子の熱浴への結合だからです。ナイキストの式は回路の揺動散逸定理であり、どんな増幅器も下回れない下限を決めます。室温の 1 キロオームでは約 \\(4\\ \\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) です。量子力学がスペクトルを曲げるのは \\(f\\sim k_BT/h\\) より上だけで、室温では約 \\(6\\) テラヘルツです。そこでは \\(k_BT\\) が \\(hf/(e^{hf/k_BT}-1)\\) に置き換わります。オシロスコープには、選んだ帯域幅でシミュレーションした記録を示します。右の図はジョンソンと同じように二乗平均電圧を温度に対して描いたもので、点は各温度で 0.1 秒間平均して測った値です。その傾きからボルツマン定数が求まります。金色の点をドラッグすると温度が変わります。"
+        ],
+        "formula": "\\langle V^2\\rangle=4k_BTR\\,\\Delta f,\\qquad S_V(f)=4R\\,\\frac{hf}{e^{hf/k_BT}-1}\\ \\xrightarrow{\\ hf\\ll k_BT\\ }\\ 4k_BTR,\\qquad P_{\\text{avail}}=k_BT\\,\\Delta f",
+        "example": [
+          "A \\(1\\ \\mathrm{k\\Omega}\\) resistor at \\(300\\ \\mathrm K\\) has noise density \\(\\sqrt{4k_BTR}=4.07\\ \\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\); in a \\(10\\ \\mathrm{kHz}\\) band the rms voltage is \\(0.407\\ \\mu\\mathrm V\\). The available power \\(k_BT\\Delta f=4.1\\times10^{-17}\\ \\mathrm W\\) is \\(-134\\ \\mathrm{dBm}\\), the familiar \\(-174\\ \\mathrm{dBm/Hz}\\) plus \\(40\\ \\mathrm{dB}\\) for the bandwidth.",
+          "\\(300\\ \\mathrm K\\) の \\(1\\ \\mathrm{k\\Omega}\\) の抵抗の雑音密度は \\(\\sqrt{4k_BTR}=4.07\\ \\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) で、帯域 \\(10\\ \\mathrm{kHz}\\) での実効電圧は \\(0.407\\ \\mu\\mathrm V\\) です。取り出せる電力 \\(k_BT\\Delta f=4.1\\times10^{-17}\\ \\mathrm W\\) は \\(-134\\ \\mathrm{dBm}\\) で、おなじみの \\(-174\\ \\mathrm{dBm/Hz}\\) に帯域幅の分の \\(40\\ \\mathrm{dB}\\) を足した値です。"
+        ],
+        "caution": [
+          "Johnson noise is the equilibrium noise of a resistor. A resistor carrying a current also shows excess noise with a \\(1/f\\) spectrum that depends on its construction, and devices with a potential barrier, such as diodes, add shot noise \\(2qI\\Delta f\\). The bandwidth here is an ideal rectangular band; a real filter is described by its equivalent noise bandwidth. The scatter of the measured points comes from averaging a finite record, with relative error \\(1/\\sqrt{\\Delta f\\,\\tau}\\).",
+          "ジョンソン雑音は抵抗の平衡状態での雑音です。電流を流した抵抗には、作り方によって決まる \\(1/f\\) スペクトルの過剰雑音も現れ、ダイオードのように電位障壁をもつ素子にはショット雑音 \\(2qI\\Delta f\\) が加わります。ここでの帯域は理想的な長方形の帯域で、実際のフィルターは等価雑音帯域幅で表します。測定点のばらつきは有限の記録を平均することから生じ、相対誤差は \\(1/\\sqrt{\\Delta f\\,\\tau}\\) です。"
+        ],
+        "question": [
+          "Two resistors at the same temperature are connected in series. Is the noise of the pair the noise of a single resistor of the summed resistance?",
+          "同じ温度の 2 つの抵抗を直列につなぎます。この組の雑音は、抵抗値を足した 1 つの抵抗の雑音と同じですか？"
+        ],
+        "answer": [
+          "Yes. Independent noise voltages add in mean square, \\(4k_BTR_1\\Delta f+4k_BTR_2\\Delta f=4k_BT(R_1+R_2)\\Delta f\\), which is Nyquist's formula for \\(R_1+R_2\\). This consistency is required: thermodynamics cannot tell the pair from one resistor.",
+          "同じです。独立な雑音電圧は二乗平均で足し合わされ、\\(4k_BTR_1\\Delta f+4k_BTR_2\\Delta f=4k_BT(R_1+R_2)\\Delta f\\) となり、これは \\(R_1+R_2\\) についてのナイキストの式です。この整合性は必要なものです。熱力学には、この組と 1 つの抵抗を区別できないからです。"
+        ],
+        "params": [
+          [
+            "lgR",
+            "Resistance \\(\\log_{10}(R/\\Omega)\\)",
+            "抵抗 \\(\\log_{10}(R/\\Omega)\\)",
+            1,
+            7,
+            0.1,
+            3
+          ],
+          [
+            "bw",
+            "Bandwidth \\(\\Delta f\\) (kHz)",
+            "帯域幅 \\(\\Delta f\\)（kHz）",
+            1,
+            100,
+            1,
+            10
+          ],
+          [
+            "T",
+            "Temperature \\(T\\) (K)",
+            "温度 \\(T\\)（K）",
+            4,
+            400,
+            1,
+            300
+          ],
+          [
+            "seed",
+            "Random record",
+            "ランダムな記録",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "D. Tong · Lectures on Kinetic Theory, University of Cambridge (section on Brownian motion and the Langevin equation)",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/kinetic.html"
+      }
+    ]
+  },
+  {
     "slug": "statistical-estimation",
     "title": [
       "Estimation and testing: likelihood, Cramér–Rao and Neyman–Pearson",
@@ -54627,6 +55359,469 @@
         ],
         "source": "P. Rigollet · Statistics for Applications (MIT OpenCourseWare 18.650)",
         "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+      }
+    ]
+  },
+  {
+    "slug": "critical-phenomena",
+    "title": [
+      "Critical phenomena: Landau theory, universality and renormalization",
+      "臨界現象：ランダウ理論・普遍性・くりこみ"
+    ],
+    "description": [
+      "Heat a magnet and its magnetization falls, slowly at first and then steeply, to vanish at the Curie temperature; compress a gas along its coexistence curve and the difference between liquid and vapor densities vanishes at the critical point, where the fluid turns milky with critical opalescence. Near such a continuous transition the order parameter, the susceptibility and the correlation length follow power laws in \\(t=(T-T_c)/T_c\\): \\(m\\sim(-t)^\\beta\\), \\(\\chi\\sim|t|^{-\\gamma}\\), \\(\\xi\\sim|t|^{-\\nu}\\), and the exponents are strikingly universal. Iron, nickel and the liquid-gas point of xenon do not share a single microscopic detail, yet their exponents agree to the precision of the measurements, because they depend only on the dimension of space and the symmetry of the order parameter. Landau's theory expands the free energy in powers of the order parameter, \\(f=\\tfrac12a\\,t\\,m^2+\\tfrac14b\\,m^4-hm\\), and gets the qualitative picture right: a single minimum splitting into two, \\(\\beta=\\tfrac12\\), \\(\\gamma=1\\). It gets the numbers wrong below four dimensions, because it ignores fluctuations, and near \\(T_c\\) the fluctuations are everything: the correlation length diverges and every length scale from the lattice spacing to \\(\\xi\\) is involved at once. Onsager's exact solution of the two-dimensional Ising model gave \\(\\beta=\\tfrac18\\), not \\(\\tfrac12\\). Kadanoff's block spins and Wilson's renormalization group explained why: averaging out short-distance fluctuations maps the system onto one with fewer degrees of freedom and new couplings, and the flow of couplings under repeated coarse-graining has fixed points. Systems flowing to the same fixed point share their critical behavior, and the exponents are read from how the flow leaves it, \\(\\nu=\\ln b/\\ln\\lambda\\) for a scale factor \\(b\\) and an eigenvalue \\(\\lambda\\) of the linearized flow. The experiments draw the Landau free energy as a surface and follow its minima through second-order and first-order transitions, measure \\(\\beta/\\nu\\) and \\(\\gamma/\\nu\\) by finite-size scaling of a simulated Ising model at \\(T_c\\), and coarse-grain configurations block by block to watch the flow to the ordered and disordered fixed points.",
+      "磁石を熱すると磁化は下がり、はじめはゆっくり、やがて急に落ちて、キュリー温度で消えます。気体を共存曲線に沿って圧縮すると、液体と蒸気の密度の差は臨界点で消え、流体は臨界タンパク光で乳白色になります。このような連続転移の近くでは、秩序変数、感受率、相関長が \\(t=(T-T_c)/T_c\\) のべき乗則 \\(m\\sim(-t)^\\beta\\)、\\(\\chi\\sim|t|^{-\\gamma}\\)、\\(\\xi\\sim|t|^{-\\nu}\\) に従い、その指数は驚くほど普遍的です。鉄、ニッケル、キセノンの気液臨界点は微視的には何ひとつ共通していませんが、指数は測定の精度で一致します。指数は空間の次元と秩序変数の対称性だけで決まるからです。ランダウの理論は自由エネルギーを秩序変数のべきで展開し、\\(f=\\tfrac12a\\,t\\,m^2+\\tfrac14b\\,m^4-hm\\) として、定性的な描像を正しく与えます。1 つの極小が 2 つに分かれ、\\(\\beta=\\tfrac12\\)、\\(\\gamma=1\\) となります。しかし 4 次元より低い次元では数値を誤ります。揺らぎを無視しているからで、\\(T_c\\) の近くでは揺らぎこそがすべてです。相関長が発散し、格子間隔から \\(\\xi\\) までのあらゆる長さのスケールが同時に関わります。オンサーガーによる 2 次元イジング模型の厳密解は \\(\\beta=\\tfrac12\\) ではなく \\(\\beta=\\tfrac18\\) を与えました。カダノフのブロックスピンとウィルソンのくりこみ群がその理由を説明しました。短い距離の揺らぎを平均してしまうと、系は自由度が少なく結合の値が新しい系に写されます。粗視化を繰り返したときの結合の流れには固定点があります。同じ固定点に流れる系は同じ臨界的なふるまいを示し、指数は流れが固定点から離れていく様子から、尺度因子 \\(b\\) と線形化した流れの固有値 \\(\\lambda\\) を使って \\(\\nu=\\ln b/\\ln\\lambda\\) のように読み取れます。ここでの実験では、ランダウの自由エネルギーを曲面として描いて 2 次転移と 1 次転移での極小を追い、\\(T_c\\) でのイジング模型のシミュレーションの有限サイズスケーリングで \\(\\beta/\\nu\\) と \\(\\gamma/\\nu\\) を測り、配置をブロックごとに粗視化して、秩序と無秩序の固定点への流れを見ます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "The Ising model and the Boltzmann distribution; free energy and its minimization; Taylor expansion; power laws on log-log plots; Monte Carlo sampling",
+      "イジング模型とボルツマン分布、自由エネルギーとその最小化、テイラー展開、両対数グラフでのべき乗則、モンテカルロ法"
+    ],
+    "source": "M. Kardar · Statistical Mechanics II: Statistical Physics of Fields (MIT OpenCourseWare 8.334)",
+    "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/",
+    "labs": [
+      {
+        "id": "cp-landau",
+        "title": [
+          "1. The Landau free energy: one minimum becomes two",
+          "1. ランダウの自由エネルギー：1 つの極小が 2 つになる"
+        ],
+        "body": [
+          "Landau's idea is that near a transition the free energy per unit volume can be written as a smooth function of the order parameter \\(m\\), and that its symmetry decides which powers appear. For an Ising magnet, flipping every spin leaves the energy unchanged, so only even powers enter in zero field: \\(f(m)=\\tfrac12a\\,t\\,m^2+\\tfrac14b\\,m^4\\), with \\(t=(T-T_c)/T_c\\) and \\(a,b>0\\). Above \\(T_c\\) the quadratic coefficient is positive and the single minimum sits at \\(m=0\\). As \\(t\\) changes sign the bottom of the well flattens and then rises into a hump, and two minima at \\(m_0=\\pm\\sqrt{-a t/b}\\) take over: the order parameter grows from zero continuously, as \\((-t)^{1/2}\\), so \\(\\beta=\\tfrac12\\). The curvature of \\(f\\) at the minimum is the inverse susceptibility, \\(\\chi^{-1}=f''(m_0)\\), which is \\(a t\\) above \\(T_c\\) and \\(2a|t|\\) below: \\(\\chi\\) diverges with \\(\\gamma=1\\) on both sides, with amplitudes in the ratio \\(2:1\\). A field \\(h\\) adds \\(-hm\\), tilting the surface so that one minimum wins and the transition is smoothed away; at \\(T_c\\) itself \\(m\\propto h^{1/3}\\), so \\(\\delta=3\\). If symmetry or the coupling to other degrees of freedom makes the quartic coefficient negative, a sixth-order term is needed for stability, \\(f=\\tfrac12a\\,t\\,m^2-\\tfrac14|b|m^4+\\tfrac16c\\,m^6\\), and the picture changes: new minima appear away from zero while \\(m=0\\) is still stable, they become as deep as it at \\(a t=3b^2/16c\\), and the order parameter jumps there. That is a first-order transition, with latent heat, hysteresis between the spinodal points and coexisting phases. The 3D view draws \\(f\\) over the plane of \\(m\\) and \\(t\\), with the equilibrium minima as a gold track; drag the gold knob along the temperature axis to move the slice that the 2D panels show.",
+          "ランダウの考えは、転移の近くでは単位体積あたりの自由エネルギーを秩序変数 \\(m\\) の滑らかな関数として書けて、どのべきが現れるかは対称性が決めるというものです。イジング磁石では、すべてのスピンを反転してもエネルギーは変わらないので、外場がなければ偶数のべきだけが入ります。\\(t=(T-T_c)/T_c\\)、\\(a,b>0\\) として \\(f(m)=\\tfrac12a\\,t\\,m^2+\\tfrac14b\\,m^4\\) です。\\(T_c\\) より上では 2 次の係数が正で、ただ 1 つの極小が \\(m=0\\) にあります。\\(t\\) の符号が変わると井戸の底が平らになり、やがて盛り上がってこぶになり、\\(m_0=\\pm\\sqrt{-a t/b}\\) の 2 つの極小が代わりに現れます。秩序変数は 0 から連続的に \\((-t)^{1/2}\\) のように増えるので、\\(\\beta=\\tfrac12\\) です。極小での \\(f\\) の曲率は感受率の逆数 \\(\\chi^{-1}=f''(m_0)\\) で、\\(T_c\\) より上では \\(a t\\)、下では \\(2a|t|\\) です。\\(\\chi\\) は両側で \\(\\gamma=1\\) で発散し、振幅の比は \\(2:1\\) です。外場 \\(h\\) は \\(-hm\\) を加えて曲面を傾け、一方の極小が勝つので、転移はならされて消えます。\\(T_c\\) そのものでは \\(m\\propto h^{1/3}\\) となり、\\(\\delta=3\\) です。対称性やほかの自由度との結合のために 4 次の係数が負になると、安定のために 6 次の項が必要になり、\\(f=\\tfrac12a\\,t\\,m^2-\\tfrac14|b|m^4+\\tfrac16c\\,m^6\\) となって描像が変わります。\\(m=0\\) がまだ安定なうちに 0 から離れたところに新しい極小が現れ、\\(a t=3b^2/16c\\) でそれと同じ深さになり、秩序変数はそこで跳びます。これが 1 次転移で、潜熱と、スピノーダル点の間の履歴と、相の共存を伴います。3D 図は \\(m\\) と \\(t\\) の平面の上に \\(f\\) を描いたもので、平衡の極小を金色の軌跡で示しています。金色のつまみを温度の軸に沿ってドラッグすると、2D の図が示す切り口が動きます。"
+        ],
+        "formula": "f(m)=\\tfrac12a\\,t\\,m^2+\\tfrac14b\\,m^4-hm,\\qquad m_0=\\pm\\sqrt{-at/b}\\ (t<0),\\qquad \\chi^{-1}=f''(m_0)=\\begin{cases}a\\,t&t>0\\\\2a|t|&t<0\\end{cases},\\qquad \\beta=\\tfrac12,\\ \\gamma=1,\\ \\delta=3",
+        "example": [
+          "With \\(a=b=1\\), at \\(t=-0.25\\) the minima are at \\(m_0=\\pm0.5\\) with depth \\(f(m_0)=-t^2/4b=-0.0156\\) and susceptibility \\(\\chi=1/(2|t|)=2\\); at \\(t=+0.25\\), \\(\\chi=4\\). In the first-order case with \\(a=|b|=c=1\\), the ordered minima appear at \\(t=\\tfrac14\\), match the disordered one at \\(t=\\tfrac{3}{16}\\) with \\(m^2=\\tfrac34\\), and the disordered state stays metastable down to \\(t=0\\).",
+          "\\(a=b=1\\) とすると、\\(t=-0.25\\) で極小は \\(m_0=\\pm0.5\\) にあり、深さは \\(f(m_0)=-t^2/4b=-0.0156\\)、感受率は \\(\\chi=1/(2|t|)=2\\) です。\\(t=+0.25\\) では \\(\\chi=4\\) です。1 次転移の場合に \\(a=|b|=c=1\\) とすると、秩序のある極小は \\(t=\\tfrac14\\) で現れ、\\(t=\\tfrac{3}{16}\\)、\\(m^2=\\tfrac34\\) で無秩序の極小と同じ深さになり、無秩序の状態は \\(t=0\\) まで準安定にとどまります。"
+        ],
+        "caution": [
+          "Landau theory is a mean-field theory: it replaces the fluctuating order parameter by its average. It is quantitatively right above four dimensions (and for superconductors, whose correlation length is so long that the critical region is unobservably narrow) but gives the wrong exponents in two and three dimensions; the shape of the surface, not the numbers, is the lasting lesson. The coefficients are set to one, so the axes are in reduced units.",
+          "ランダウの理論は平均場理論で、揺らぐ秩序変数をその平均で置き換えます。4 次元より上では定量的にも正しく（相関長がとても長く、臨界領域が観測できないほど狭い超伝導体でも正しく）なりますが、2 次元と 3 次元では指数を誤ります。残る教訓は数値ではなく曲面の形です。係数は 1 にしているので、軸は換算単位です。"
+        ],
+        "question": [
+          "Why can no odd power of \\(m\\) appear in the Landau expansion of an Ising magnet in zero field?",
+          "外場のないイジング磁石のランダウ展開に、\\(m\\) の奇数べきが現れえないのはなぜですか？"
+        ],
+        "answer": [
+          "Reversing every spin maps a state with magnetization \\(m\\) to one with \\(-m\\) and the same energy, so \\(f(m)=f(-m)\\). An odd term would make the two orientations unequal, which only an applied field, the \\(-hm\\) term, can do.",
+          "すべてのスピンを反転すると、磁化 \\(m\\) の状態は同じエネルギーの \\(-m\\) の状態に写されるので、\\(f(m)=f(-m)\\) です。奇数べきの項は 2 つの向きを不平等にしますが、それができるのは加えた外場、つまり \\(-hm\\) の項だけです。"
+        ],
+        "params": [
+          [
+            "mode",
+            "Transition",
+            "転移",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "Second order, positive quartic term",
+                "2 次転移、4 次の項が正"
+              ],
+              [
+                "First order, negative quartic term",
+                "1 次転移、4 次の項が負"
+              ]
+            ]
+          ],
+          [
+            "t",
+            "Reduced temperature \\(t\\)",
+            "換算温度 \\(t\\)",
+            -1,
+            1,
+            0.01,
+            -0.25
+          ],
+          [
+            "h",
+            "Field \\(h\\)",
+            "外場 \\(h\\)",
+            -0.3,
+            0.3,
+            0.01,
+            0
+          ]
+        ],
+        "source": "M. Kardar · Statistical Mechanics II: Statistical Physics of Fields (MIT OpenCourseWare 8.334)",
+        "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/"
+      },
+      {
+        "id": "cp-exponents",
+        "title": [
+          "2. Critical exponents from a simulated Ising model",
+          "2. イジング模型のシミュレーションから臨界指数を求める"
+        ],
+        "body": [
+          "The two-dimensional Ising model, spins \\(s_i=\\pm1\\) on a square lattice with energy \\(-J\\sum_{\\langle ij\\rangle}s_is_j\\), is the one interacting model whose critical point is known exactly. Onsager found \\(T_c=2J/k_B\\ln(1+\\sqrt2)\\approx2.269\\,J/k_B\\), and Yang the spontaneous magnetization \\(M=\\big(1-\\sinh^{-4}(2J/k_BT)\\big)^{1/8}\\), so \\(\\beta=\\tfrac18\\); the other exponents are \\(\\gamma=\\tfrac74\\), \\(\\nu=1\\). A simulation can measure them, but not by approaching \\(T_c\\) directly: in a finite box of side \\(L\\) the correlation length cannot exceed \\(L\\), and the singularities are rounded off. Finite-size scaling turns this limitation into the method. At \\(T_c\\) the only length left is \\(L\\), so every quantity scales as a power of it set by its exponent: \\(\\langle|m|\\rangle\\propto L^{-\\beta/\\nu}\\) and \\(\\chi=L^2\\langle m^2\\rangle/T\\propto L^{\\gamma/\\nu}\\). Simulating several sizes at \\(T_c\\) and fitting straight lines on log-log plots gives \\(\\beta/\\nu\\) and \\(\\gamma/\\nu\\), and here the fits land near \\(0.125\\) and \\(1.75\\), not the mean-field values \\(\\tfrac12\\) and \\(2\\). Near \\(T_c\\) the ordinary single-spin Metropolis algorithm crawls, because flipping one spin inside a large correlated domain is almost always rejected; this is critical slowing down. The simulation uses Wolff's cluster algorithm instead: grow a cluster from a random spin, adding each aligned neighbor with probability \\(1-e^{-2J/k_BT}\\), and flip it whole. This satisfies detailed balance with no rejection, and at \\(T_c\\) the clusters are fractal, with the same dimension \\(2-\\beta/\\nu=\\tfrac{15}{8}\\) as the critical domains themselves. The lattice on the left is a \\(128\\times128\\) system at the chosen temperature: below \\(T_c\\) one orientation fills it, above it the domains are small, and at \\(T_c\\) there are islands within lakes within islands on every scale. Play keeps the cluster updates running.",
+          "正方格子上のスピン \\(s_i=\\pm1\\) でエネルギーが \\(-J\\sum_{\\langle ij\\rangle}s_is_j\\) の 2 次元イジング模型は、相互作用のある模型のうち臨界点が厳密にわかっている唯一のものです。オンサーガーは \\(T_c=2J/k_B\\ln(1+\\sqrt2)\\approx2.269\\,J/k_B\\) を、ヤンは自発磁化 \\(M=\\big(1-\\sinh^{-4}(2J/k_BT)\\big)^{1/8}\\) を求めたので、\\(\\beta=\\tfrac18\\) です。ほかの指数は \\(\\gamma=\\tfrac74\\)、\\(\\nu=1\\) です。シミュレーションでもこれらを測れますが、\\(T_c\\) に直接近づく方法ではうまくいきません。一辺 \\(L\\) の有限の箱では相関長は \\(L\\) を超えられず、特異性が丸められてしまうからです。有限サイズスケーリングは、この制約を逆に方法にします。\\(T_c\\) では残る長さは \\(L\\) だけなので、どの量もその指数で決まる \\(L\\) のべきに比例します。\\(\\langle|m|\\rangle\\propto L^{-\\beta/\\nu}\\)、\\(\\chi=L^2\\langle m^2\\rangle/T\\propto L^{\\gamma/\\nu}\\) です。\\(T_c\\) でいくつかの大きさをシミュレーションし、両対数グラフで直線を当てはめると \\(\\beta/\\nu\\) と \\(\\gamma/\\nu\\) が得られ、ここでの当てはめは平均場の値 \\(\\tfrac12\\) と \\(2\\) ではなく、\\(0.125\\) と \\(1.75\\) の近くに来ます。\\(T_c\\) の近くでは、ふつうの 1 スピンずつのメトロポリス法はほとんど進みません。大きな相関した領域の中の 1 つのスピンを反転する試みは、ほぼ必ず棄却されるからです。これが臨界減速です。そこでこのシミュレーションはウォルフのクラスター法を使います。ランダムに選んだスピンからクラスターを育て、向きのそろった隣を確率 \\(1-e^{-2J/k_BT}\\) で加え、まるごと反転します。これは棄却なしに詳細つり合いを満たし、\\(T_c\\) ではクラスターはフラクタルで、その次元は臨界的な領域そのものと同じ \\(2-\\beta/\\nu=\\tfrac{15}{8}\\) です。左の格子は、選んだ温度での \\(128\\times128\\) の系です。\\(T_c\\) より下では一方の向きが全体を占め、上では領域は小さく、\\(T_c\\) ではあらゆるスケールで島の中の湖の中の島があります。再生するとクラスターの更新が続きます。"
+        ],
+        "formula": "T_c=\\frac{2J}{k_B\\ln(1+\\sqrt2)},\\qquad M(T)=\\Big(1-\\sinh^{-4}\\tfrac{2J}{k_BT}\\Big)^{1/8},\\qquad \\langle|m|\\rangle_{T_c}\\propto L^{-\\beta/\\nu},\\quad \\chi_{T_c}\\propto L^{\\gamma/\\nu},\\qquad \\tfrac{\\beta}{\\nu}=\\tfrac18,\\ \\tfrac{\\gamma}{\\nu}=\\tfrac74",
+        "example": [
+          "At \\(T=2.0\\,J/k_B\\) Onsager's formula gives \\(M=0.911\\), and the simulated \\(128\\times128\\) lattice agrees to about a percent. At \\(T_c\\), going from \\(L=8\\) to \\(L=64\\) multiplies the size by \\(8\\), so \\(\\langle|m|\\rangle\\) should fall by \\(8^{1/8}=1.30\\) and \\(\\chi\\) should grow by \\(8^{7/4}=38\\).",
+          "\\(T=2.0\\,J/k_B\\) ではオンサーガーの式は \\(M=0.911\\) を与え、\\(128\\times128\\) の格子のシミュレーションは約 1 パーセントで一致します。\\(T_c\\) では \\(L=8\\) から \\(L=64\\) へ大きさが \\(8\\) 倍になるので、\\(\\langle|m|\\rangle\\) は \\(8^{1/8}=1.30\\) 分の 1 になり、\\(\\chi\\) は \\(8^{7/4}=38\\) 倍になるはずです。"
+        ],
+        "caution": [
+          "The fits use sizes from 8 to 64 and a few hundred cluster updates each, so they carry statistical errors of a few percent and small corrections to scaling; \\(\\gamma/\\nu\\) is usually better determined than \\(\\beta/\\nu\\), whose effect is small. Temperatures are in units of \\(J/k_B\\). Below \\(T_c\\) a finite system still flips between \\(+M\\) and \\(-M\\) over long times, which is why \\(\\langle|m|\\rangle\\), not \\(\\langle m\\rangle\\), is measured.",
+          "当てはめには 8 から 64 までの大きさを、それぞれ数百回のクラスター更新で使っているので、数パーセントの統計誤差とスケーリングへの小さな補正を含みます。効果の小さい \\(\\beta/\\nu\\) よりも、\\(\\gamma/\\nu\\) のほうがたいていよく決まります。温度の単位は \\(J/k_B\\) です。\\(T_c\\) より下でも、有限の系は長い時間のうちに \\(+M\\) と \\(-M\\) の間を行き来するので、\\(\\langle m\\rangle\\) ではなく \\(\\langle|m|\\rangle\\) を測ります。"
+        ],
+        "question": [
+          "If the magnetization at \\(T_c\\) falls only as \\(L^{-1/8}\\), why is the infinite system at \\(T_c\\) unmagnetized?",
+          "\\(T_c\\) での磁化が \\(L\\) のマイナス 8 分の 1 乗でしか減らないなら、\\(T_c\\) の無限の系が磁化をもたないのはなぜですか？"
+        ],
+        "answer": [
+          "Because \\(L^{-1/8}\\to0\\) as \\(L\\to\\infty\\), however slowly: a box \\(10^{8}\\) sites on a side still has \\(\\langle|m|\\rangle\\) a tenth of its value for \\(L=1\\). The slow decay is the fingerprint of \\(\\beta/\\nu=\\tfrac18\\), and it is why critical magnets look magnetized in small samples.",
+          "どんなにゆっくりでも、\\(L\\to\\infty\\) で \\(L^{-1/8}\\to0\\) となるからです。一辺 \\(10^{8}\\) サイトの箱でも、\\(\\langle|m|\\rangle\\) は \\(L=1\\) での値の 10 分の 1 あります。このゆっくりした減り方が \\(\\beta/\\nu=\\tfrac18\\) のしるしであり、臨界状態の磁石が小さな試料では磁化しているように見える理由です。"
+        ],
+        "params": [
+          [
+            "T",
+            "Temperature \\(k_BT/J\\)",
+            "温度 \\(k_BT/J\\)",
+            1.5,
+            3.5,
+            0.01,
+            2.27
+          ],
+          [
+            "seed",
+            "Random run",
+            "ランダムな試行",
+            1,
+            20,
+            1,
+            1
+          ]
+        ],
+        "source": "M. Kardar · Statistical Mechanics II: Statistical Physics of Fields (MIT OpenCourseWare 8.334)",
+        "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/"
+      },
+      {
+        "id": "cp-block-spin",
+        "title": [
+          "3. Block spins and the renormalization-group flow",
+          "3. ブロックスピンとくりこみ群の流れ"
+        ],
+        "body": [
+          "Kadanoff's insight was that near \\(T_c\\) one can stop looking at single spins. Group the lattice into \\(3\\times3\\) blocks and replace each block by one spin pointing the way of its majority: the lattice shrinks by \\(b=3\\), and the new configuration looks like an Ising configuration at some new effective temperature. Repeat, and the effective temperature flows. Below \\(T_c\\) each step makes the picture more uniform: the flow runs to the zero-temperature fixed point, perfect order. Above \\(T_c\\) each step makes it more random: the flow runs to infinite temperature, where neighboring blocks are uncorrelated. Exactly at \\(T_c\\) the picture looks statistically the same at every step, because the correlation length is infinite and nothing sets a scale: \\(T_c\\) is an unstable fixed point between the two basins. The panels show a \\(243\\times243\\) configuration and three generations of blocks, and the graph tracks the correlation of neighboring block spins step by step, rising, falling or holding steady. To turn the flow into numbers one needs the recursion for the coupling \\(K=J/k_BT\\) itself. In one dimension decimating every other spin gives it exactly, \\(K'=\\tfrac12\\ln\\cosh2K\\), whose only fixed points are \\(0\\) and \\(\\infty\\): no transition. In two dimensions Migdal and Kadanoff's bond-moving approximation gives \\(K'=\\tfrac12\\ln\\cosh4K\\) for \\(b=2\\). Its nontrivial fixed point \\(K^*=0.305\\) is a critical point, and linearizing there, \\(K'-K^*\\approx\\lambda(K-K^*)\\) with \\(\\lambda=2\\tanh4K^*=1.68\\), gives \\(\\nu=\\ln2/\\ln\\lambda=1.34\\), against the exact \\(K_c=0.441\\) and \\(\\nu=1\\). The cobweb shows the iteration from \\(K_0=J/k_BT\\); drag its starting point.",
+          "カダノフの洞察は、\\(T_c\\) の近くでは 1 つ 1 つのスピンを見るのをやめてよいということでした。格子を \\(3\\times3\\) のブロックにまとめ、各ブロックをその多数派の向きを向いた 1 つのスピンで置き換えます。格子は \\(b=3\\) 分の 1 に縮み、新しい配置は、ある新しい有効温度でのイジング配置のように見えます。これを繰り返すと有効温度が流れます。\\(T_c\\) より下では、各段階で絵はより一様になり、流れは完全な秩序である温度 0 の固定点に向かいます。\\(T_c\\) より上では各段階でよりでたらめになり、隣り合うブロックが無相関になる無限大の温度に向かいます。ちょうど \\(T_c\\) では、どの段階でも絵は統計的に同じに見えます。相関長が無限大で、スケールを決めるものが何もないからです。\\(T_c\\) は 2 つの流域の間の不安定な固定点です。パネルは \\(243\\times243\\) の配置と 3 世代のブロックを示し、グラフは隣り合うブロックスピンの相関を段階ごとに追います。相関は上がるか、下がるか、一定に保たれます。流れを数値にするには、結合 \\(K=J/k_BT\\) そのものの漸化式が必要です。1 次元では 1 つおきのスピンを消去すると厳密に \\(K'=\\tfrac12\\ln\\cosh2K\\) が得られ、その固定点は \\(0\\) と \\(\\infty\\) だけで、転移はありません。2 次元では、ミグダルとカダノフのボンド移動近似が \\(b=2\\) で \\(K'=\\tfrac12\\ln\\cosh4K\\) を与えます。その非自明な固定点 \\(K^*=0.305\\) が臨界点で、そこで線形化すると \\(\\lambda=2\\tanh4K^*=1.68\\) として \\(K'-K^*\\approx\\lambda(K-K^*)\\) となり、\\(\\nu=\\ln2/\\ln\\lambda=1.34\\) が得られます。厳密な値は \\(K_c=0.441\\)、\\(\\nu=1\\) です。くもの巣図は \\(K_0=J/k_BT\\) からの反復を示します。出発点をドラッグしてください。"
+        ],
+        "formula": "s'_{B}=\\operatorname{sign}\\sum_{i\\in B}s_i,\\qquad K'=\\tfrac12\\ln\\cosh4K\\ \\ (\\text{Migdal–Kadanoff},\\ b=2),\\qquad \\lambda=\\frac{dK'}{dK}\\Big|_{K^*}=2\\tanh4K^*,\\qquad \\nu=\\frac{\\ln b}{\\ln\\lambda}",
+        "example": [
+          "Starting from \\(K_0=0.33\\), slightly above \\(K^*=0.3047\\), the recursion gives \\(K_1=0.3479\\), \\(K_2=0.3792\\), \\(K_3=0.4354\\) and runs off to strong coupling, the ordered phase; starting from \\(K_0=0.28\\) it falls to \\(0.2640\\), \\(0.2385\\), \\(0.1997\\) and on to zero. The distance from \\(K^*\\) grows by about \\(\\lambda=1.68\\) per step at first.",
+          "\\(K^*=0.3047\\) より少し大きい \\(K_0=0.33\\) から始めると、漸化式は \\(K_1=0.3479\\)、\\(K_2=0.3792\\)、\\(K_3=0.4354\\) を与え、強結合、つまり秩序相へ流れていきます。\\(K_0=0.28\\) から始めると \\(0.2640\\)、\\(0.2385\\)、\\(0.1997\\) と下がり、0 へ向かいます。\\(K^*\\) からの距離は、はじめは 1 段階ごとに約 \\(\\lambda=1.68\\) 倍になります。"
+        ],
+        "caution": [
+          "Majority-rule blocking does not map the Ising model exactly onto another nearest-neighbor Ising model: it generates further-neighbor and multi-spin couplings, and a quantitative renormalization group must follow them all. The Migdal–Kadanoff recursion is one cheap approximation; it places the critical point at \\(k_BT/J=3.28\\) instead of \\(2.27\\), so the cobweb and the lattices, which use the exact model, do not change basin at the same temperature.",
+          "多数決によるブロック化は、イジング模型を別の最近接イジング模型に厳密には写しません。もっと遠い隣との結合や多体の結合を生み出すので、定量的なくりこみ群はそれらすべてを追う必要があります。ミグダル・カダノフの漸化式は手軽な近似の 1 つで、臨界点を \\(2.27\\) ではなく \\(k_BT/J=3.28\\) に置きます。そのため、厳密な模型を使う格子と、くもの巣図とは、流域が変わる温度が一致しません。"
+        ],
+        "question": [
+          "Why does the one-dimensional recursion \\(K^\\prime=\\tfrac12\\ln\\cosh2K\\) rule out a phase transition at any positive temperature?",
+          "1 次元の漸化式 \\(K^\\prime=\\tfrac12\\ln\\cosh2K\\) が、正のどの温度でも相転移を否定するのはなぜですか？"
+        ],
+        "answer": [
+          "For every finite \\(K>0\\), \\(\\tfrac12\\ln\\cosh2K<K\\), so the coupling shrinks at every step and flows to \\(0\\): on long scales any finite-temperature chain looks disordered. The only other fixed point is \\(K=\\infty\\), zero temperature, so the correlation length is finite at every \\(T>0\\).",
+          "有限のどの \\(K>0\\) についても \\(\\tfrac12\\ln\\cosh2K<K\\) なので、結合は各段階で小さくなり、0 に流れます。長いスケールでは、有限温度のどんな鎖も無秩序に見えます。ほかの固定点は \\(K=\\infty\\)、つまり温度 0 だけなので、相関長はどの \\(T>0\\) でも有限です。"
+        ],
+        "params": [
+          [
+            "T",
+            "Temperature \\(k_BT/J\\)",
+            "温度 \\(k_BT/J\\)",
+            1.5,
+            3.5,
+            0.01,
+            2.27
+          ],
+          [
+            "seed",
+            "Random configuration",
+            "ランダムな配置",
+            1,
+            20,
+            1,
+            1
+          ]
+        ],
+        "source": "M. Kardar · Statistical Mechanics II: Statistical Physics of Fields (MIT OpenCourseWare 8.334)",
+        "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/"
+      }
+    ]
+  },
+  {
+    "slug": "linear-models",
+    "title": [
+      "Linear models: regression, ANOVA and the F-test",
+      "線形モデル：回帰、分散分析、F検定"
+    ],
+    "description": [
+      "A linear model says that each observation is a known linear combination of unknown parameters plus noise: \\(\\mathbf y=X\\boldsymbol\\beta+\\boldsymbol\\varepsilon\\), with \\(\\mathbf y\\in\\mathbb R^n\\) the data, \\(X\\) an \\(n\\times p\\) design matrix whose columns are the explanatory variables, and errors \\(\\varepsilon_i\\) of mean zero and common variance \\(\\sigma^2\\), uncorrelated with each other. Fitting a line, a polynomial, a plane, or comparing the means of several groups are all the same problem, because the model is linear in \\(\\boldsymbol\\beta\\), not necessarily in the variables. Least squares chooses \\(\\hat{\\boldsymbol\\beta}\\) to minimize \\(|\\mathbf y-X\\boldsymbol\\beta|^2\\), and the geometry is the whole story: the fitted values \\(\\hat{\\mathbf y}=X\\hat{\\boldsymbol\\beta}\\) are the orthogonal projection of \\(\\mathbf y\\) onto the column space of \\(X\\), the residual \\(\\mathbf e=\\mathbf y-\\hat{\\mathbf y}\\) is perpendicular to that space, and the normal equations \\(X^{\\mathsf T}X\\hat{\\boldsymbol\\beta}=X^{\\mathsf T}\\mathbf y\\) say exactly that. The projection is the hat matrix \\(H=X(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}\\), symmetric and idempotent, with trace \\(p\\). Pythagoras in \\(\\mathbb R^n\\) splits the total variation about the mean into an explained and an unexplained part, \\(\\text{SST}=\\text{SSR}+\\text{SSE}\\), and every \\(F\\)-test in regression and analysis of variance compares the two pieces, each divided by the dimension of the subspace it lives in. Under the model, the Gauss–Markov theorem makes least squares the best linear unbiased estimator, with covariance \\(\\sigma^2(X^{\\mathsf T}X)^{-1}\\); with Gaussian errors, Cochran's theorem makes the two sums of squares independent chi-squared variables, which is why \\(t\\) and \\(F\\) statistics have exact distributions. The experiments project a data vector in three dimensions onto the plane of a regression line, repeat an experiment hundreds of times to watch the sampling distribution of a slope and its \\(t\\) statistic, and split the variation of grouped data into between-group and within-group pieces to build the \\(F\\)-test.",
+      "線形モデルは、各観測値が未知のパラメータの既知の線形結合に雑音を加えたものだと考えます。\\(\\mathbf y=X\\boldsymbol\\beta+\\boldsymbol\\varepsilon\\) で、\\(\\mathbf y\\in\\mathbb R^n\\) はデータ、\\(X\\) は説明変数を列にもつ \\(n\\times p\\) の計画行列、誤差 \\(\\varepsilon_i\\) は平均 0、共通の分散 \\(\\sigma^2\\) で、互いに無相関です。直線、多項式、平面の当てはめも、いくつかの群の平均の比較も、すべて同じ問題です。モデルは変数についてではなく、\\(\\boldsymbol\\beta\\) について線形だからです。最小二乗法は \\(|\\mathbf y-X\\boldsymbol\\beta|^2\\) を最小にする \\(\\hat{\\boldsymbol\\beta}\\) を選び、幾何がすべてを語ります。当てはめ値 \\(\\hat{\\mathbf y}=X\\hat{\\boldsymbol\\beta}\\) は \\(\\mathbf y\\) の \\(X\\) の列空間への直交射影で、残差 \\(\\mathbf e=\\mathbf y-\\hat{\\mathbf y}\\) はその空間に垂直であり、正規方程式 \\(X^{\\mathsf T}X\\hat{\\boldsymbol\\beta}=X^{\\mathsf T}\\mathbf y\\) はまさにそのことを述べています。射影はハット行列 \\(H=X(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}\\) で、対称かつべき等で、トレースは \\(p\\) です。\\(\\mathbb R^n\\) でのピタゴラスの定理は、平均のまわりの全変動を説明された部分と説明されない部分に分け、\\(\\text{SST}=\\text{SSR}+\\text{SSE}\\) となります。回帰と分散分析のどの \\(F\\) 検定も、それぞれを住んでいる部分空間の次元で割って、この 2 つを比べるものです。モデルのもとで、ガウス・マルコフの定理は最小二乗法を最良線形不偏推定量とし、その共分散は \\(\\sigma^2(X^{\\mathsf T}X)^{-1}\\) です。誤差が正規分布なら、コクランの定理により 2 つの平方和は独立なカイ二乗変数になり、そのため \\(t\\) 統計量と \\(F\\) 統計量は厳密な分布をもちます。ここでの実験では、3 次元のデータベクトルを回帰直線の平面に射影し、実験を何百回も繰り返して傾きとその \\(t\\) 統計量の標本分布を見て、群に分かれたデータの変動を群間と群内に分けて \\(F\\) 検定を組み立てます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Vectors, inner products and orthogonal projection; matrix inverse and transpose; the normal distribution, variance and sampling distributions; confidence intervals and hypothesis tests",
+      "ベクトル・内積・直交射影、逆行列と転置、正規分布・分散・標本分布、信頼区間と仮説検定"
+    ],
+    "source": "Penn State Eberly College of Science · STAT 501: Regression Methods",
+    "url": "https://online.stat.psu.edu/stat501/",
+    "labs": [
+      {
+        "id": "lm-projection",
+        "title": [
+          "1. Least squares in 3D: the data vector and its shadow",
+          "1. 3 次元の最小二乗法：データベクトルとその影"
+        ],
+        "body": [
+          "With three observations the data are a single vector \\(\\mathbf y=(y_1,y_2,y_3)\\) in ordinary space, and a straight-line model \\(y_i=\\beta_0+\\beta_1x_i\\) can only produce vectors of the form \\(\\beta_0\\mathbf 1+\\beta_1\\mathbf x\\), where \\(\\mathbf 1=(1,1,1)\\) and \\(\\mathbf x=(x_1,x_2,x_3)\\). Those vectors fill a plane through the origin, the column space of \\(X=[\\mathbf 1\\ \\mathbf x]\\). Unless the three points happen to lie on a line, \\(\\mathbf y\\) is off the plane, and least squares asks for the point of the plane closest to it. That point is the foot of the perpendicular, \\(\\hat{\\mathbf y}=H\\mathbf y\\), and the residual \\(\\mathbf e=\\mathbf y-\\hat{\\mathbf y}\\) is orthogonal to both \\(\\mathbf 1\\) and \\(\\mathbf x\\): \\(\\sum e_i=0\\) and \\(\\sum x_ie_i=0\\), which are the normal equations. The coefficients of \\(\\hat{\\mathbf y}\\) in the basis \\(\\mathbf 1,\\mathbf x\\) are the intercept and slope of the fitted line in the scatter plot beside it, so the same fit is seen twice: as a line through three points and as a shadow in three dimensions. Inside the plane sits the line through \\(\\bar y\\mathbf 1\\), the model with no slope. Projecting onto it gives the mean, and three vectors make a right triangle: \\(\\mathbf y-\\bar y\\mathbf 1\\), its part \\(\\hat{\\mathbf y}-\\bar y\\mathbf 1\\) in the plane, and the residual. Pythagoras gives \\(\\text{SST}=\\text{SSR}+\\text{SSE}\\) and \\(R^2=\\text{SSR}/\\text{SST}=\\cos^2\\theta\\), where \\(\\theta\\) is the angle between \\(\\mathbf y-\\bar y\\mathbf 1\\) and the plane. The diagonal entries \\(h_{ii}\\) of the hat matrix are the leverages: how strongly each observation pulls its own fitted value. They sum to \\(p=2\\), and an \\(x_i\\) far from the others has \\(h_{ii}\\) near 1. Drag the tip of \\(\\mathbf y\\) in the 3D view, or the points in the scatter plot.",
+          "観測が 3 つなら、データは普通の空間の 1 つのベクトル \\(\\mathbf y=(y_1,y_2,y_3)\\) です。直線のモデル \\(y_i=\\beta_0+\\beta_1x_i\\) が作れるのは \\(\\beta_0\\mathbf 1+\\beta_1\\mathbf x\\) の形のベクトルだけで、\\(\\mathbf 1=(1,1,1)\\)、\\(\\mathbf x=(x_1,x_2,x_3)\\) です。これらのベクトルは原点を通る平面、つまり \\(X=[\\mathbf 1\\ \\mathbf x]\\) の列空間を埋めます。3 点がたまたま一直線上にない限り \\(\\mathbf y\\) は平面の外にあり、最小二乗法はそれに最も近い平面上の点を求めます。その点は垂線の足 \\(\\hat{\\mathbf y}=H\\mathbf y\\) で、残差 \\(\\mathbf e=\\mathbf y-\\hat{\\mathbf y}\\) は \\(\\mathbf 1\\) と \\(\\mathbf x\\) の両方に直交します。\\(\\sum e_i=0\\)、\\(\\sum x_ie_i=0\\) で、これが正規方程式です。基底 \\(\\mathbf 1,\\mathbf x\\) での \\(\\hat{\\mathbf y}\\) の係数が、横の散布図の当てはめ直線の切片と傾きなので、同じ当てはめを 2 通りに見ることになります。3 点を通る直線として、そして 3 次元の影としてです。平面の中には、傾きのないモデルである \\(\\bar y\\mathbf 1\\) を通る直線があります。そこへの射影が平均を与え、3 つのベクトルが直角三角形を作ります。\\(\\mathbf y-\\bar y\\mathbf 1\\)、その平面内の部分 \\(\\hat{\\mathbf y}-\\bar y\\mathbf 1\\)、そして残差です。ピタゴラスの定理から \\(\\text{SST}=\\text{SSR}+\\text{SSE}\\)、そして \\(\\theta\\) を \\(\\mathbf y-\\bar y\\mathbf 1\\) と平面のなす角として \\(R^2=\\text{SSR}/\\text{SST}=\\cos^2\\theta\\) です。ハット行列の対角成分 \\(h_{ii}\\) はてこ比で、各観測値が自分の当てはめ値をどれだけ強く引くかを表します。合計は \\(p=2\\) で、ほかから離れた \\(x_i\\) は 1 に近い \\(h_{ii}\\) をもちます。3D 図で \\(\\mathbf y\\) の先端を、または散布図の点をドラッグしてください。"
+        ],
+        "formula": "\\hat{\\boldsymbol\\beta}=(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}\\mathbf y,\\qquad \\hat{\\mathbf y}=H\\mathbf y,\\quad H=X(X^{\\mathsf T}X)^{-1}X^{\\mathsf T},\\qquad X^{\\mathsf T}\\mathbf e=\\mathbf 0,\\qquad |\\mathbf y-\\bar y\\mathbf 1|^2=|\\hat{\\mathbf y}-\\bar y\\mathbf 1|^2+|\\mathbf e|^2",
+        "example": [
+          "With \\(\\mathbf x=(1,2,3)\\) and \\(\\mathbf y=(1,3,2)\\): \\(\\hat\\beta_0=1\\), \\(\\hat\\beta_1=0.5\\), \\(\\hat{\\mathbf y}=(1.5,2,2.5)\\), \\(\\mathbf e=(-0.5,1,-0.5)\\). Then \\(\\text{SST}=2\\), \\(\\text{SSR}=0.5\\), \\(\\text{SSE}=1.5\\), so \\(R^2=0.25\\). The leverages are \\(\\tfrac56,\\tfrac13,\\tfrac56\\), summing to 2.",
+          "\\(\\mathbf x=(1,2,3)\\)、\\(\\mathbf y=(1,3,2)\\) とすると、\\(\\hat\\beta_0=1\\)、\\(\\hat\\beta_1=0.5\\)、\\(\\hat{\\mathbf y}=(1.5,2,2.5)\\)、\\(\\mathbf e=(-0.5,1,-0.5)\\) です。すると \\(\\text{SST}=2\\)、\\(\\text{SSR}=0.5\\)、\\(\\text{SSE}=1.5\\) なので \\(R^2=0.25\\) です。てこ比は \\(\\tfrac56,\\tfrac13,\\tfrac56\\) で、合計は 2 です。"
+        ],
+        "caution": [
+          "Three points leave a single residual degree of freedom, so this is a picture of the geometry, not a sensible sample size. The coordinate axes in the 3D view are the observations, not the variables: each axis is one data point. Least squares is the right projection when the errors are uncorrelated with equal variance; otherwise the inner product, and so the projection, must be changed (generalized least squares).",
+          "3 点では残差の自由度が 1 つしかないので、これは幾何の図解であって、妥当な標本の大きさではありません。3D 図の座標軸は変数ではなく観測です。各軸が 1 つのデータ点です。最小二乗法が正しい射影になるのは、誤差が無相関で分散が等しいときです。そうでなければ内積を、したがって射影を変える必要があります（一般化最小二乗法）。"
+        ],
+        "question": [
+          "Why must the residuals of a fit with an intercept sum to zero?",
+          "切片を含む当てはめの残差の和が 0 になるのはなぜですか？"
+        ],
+        "answer": [
+          "The residual is orthogonal to every column of \\(X\\), and with an intercept one column is \\(\\mathbf 1\\): \\(\\mathbf 1\\cdot\\mathbf e=\\sum e_i=0\\). Geometrically, if the residuals had a nonzero mean, shifting the line by that mean would move \\(\\hat{\\mathbf y}\\) closer to \\(\\mathbf y\\).",
+          "残差は \\(X\\) のすべての列に直交し、切片があれば列の 1 つは \\(\\mathbf 1\\) なので、\\(\\mathbf 1\\cdot\\mathbf e=\\sum e_i=0\\) です。幾何的には、残差の平均が 0 でなければ、直線をその平均だけずらすと \\(\\hat{\\mathbf y}\\) が \\(\\mathbf y\\) に近づいてしまいます。"
+        ],
+        "params": [
+          [
+            "design",
+            "Design points x",
+            "計画点 x",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "x = (1, 2, 3)",
+                "x = (1, 2, 3)"
+              ],
+              [
+                "x = (0, 1, 4)",
+                "x = (0, 1, 4)"
+              ],
+              [
+                "x = (1, 1.5, 6)",
+                "x = (1, 1.5, 6)"
+              ]
+            ]
+          ],
+          [
+            "y1",
+            "\\(y_1\\)",
+            "\\(y_1\\)",
+            -3,
+            4,
+            0.1,
+            1
+          ],
+          [
+            "y2",
+            "\\(y_2\\)",
+            "\\(y_2\\)",
+            -3,
+            4,
+            0.1,
+            3
+          ],
+          [
+            "y3",
+            "\\(y_3\\)",
+            "\\(y_3\\)",
+            -3,
+            4,
+            0.1,
+            2
+          ]
+        ],
+        "source": "Penn State Eberly College of Science · STAT 501: Regression Methods",
+        "url": "https://online.stat.psu.edu/stat501/"
+      },
+      {
+        "id": "lm-gauss-markov",
+        "title": [
+          "2. Gauss–Markov and the t-test: a slope over a thousand experiments",
+          "2. ガウス・マルコフと t 検定：千回の実験での傾き"
+        ],
+        "body": [
+          "A fitted slope is a random variable. Fix the design points \\(x_1,\\dots,x_n\\), draw new errors, refit, and \\(\\hat\\beta_1\\) comes out different each time; its distribution over all the experiments that could have been run is what a standard error describes. Least squares writes the slope as a fixed linear combination of the data, \\(\\hat\\beta_1=\\sum_i w_iy_i\\) with \\(w_i=(x_i-\\bar x)/S_{xx}\\) and \\(S_{xx}=\\sum(x_i-\\bar x)^2\\), so \\(\\mathbb E\\hat\\beta_1=\\beta_1\\) and \\(\\operatorname{Var}\\hat\\beta_1=\\sigma^2/S_{xx}\\). Many other linear combinations are also unbiased, for instance the slope through the two end points, \\((y_n-y_1)/(x_n-x_1)\\), with variance \\(2\\sigma^2/(x_n-x_1)^2\\). The Gauss–Markov theorem says none beats least squares: among all linear unbiased estimators of any \\(\\mathbf c^{\\mathsf T}\\boldsymbol\\beta\\), \\(\\mathbf c^{\\mathsf T}\\hat{\\boldsymbol\\beta}\\) has the smallest variance, and it needs only uncorrelated errors with equal variance, not normality. The proof is again geometry: any other unbiased weights differ from \\(\\mathbf w\\) by a vector orthogonal to the column space, which can only add variance. To test or build an interval one must estimate \\(\\sigma\\) as well, by \\(s^2=\\text{SSE}/(n-2)\\), and the standardized slope \\(t=(\\hat\\beta_1-\\beta_1)/(s/\\sqrt{S_{xx}})\\) is no longer normal. With Gaussian errors it follows Student's \\(t\\) distribution with \\(n-2\\) degrees of freedom, whose heavier tails pay for the uncertainty in \\(s\\); the interval \\(\\hat\\beta_1\\pm t_{0.975,\\,n-2}\\,s/\\sqrt{S_{xx}}\\) then covers the true slope in 95% of experiments. The left panel shows the current experiment with both fitted lines; the right panels collect a thousand experiments. Play runs them one by one.",
+          "当てはめた傾きは確率変数です。計画点 \\(x_1,\\dots,x_n\\) を固定して新しい誤差を引き、当てはめ直すと、\\(\\hat\\beta_1\\) は毎回違う値になります。実行されえたすべての実験にわたるその分布こそ、標準誤差が表すものです。最小二乗法は傾きをデータの固定した線形結合 \\(\\hat\\beta_1=\\sum_i w_iy_i\\) として書き、\\(w_i=(x_i-\\bar x)/S_{xx}\\)、\\(S_{xx}=\\sum(x_i-\\bar x)^2\\) なので、\\(\\mathbb E\\hat\\beta_1=\\beta_1\\)、\\(\\operatorname{Var}\\hat\\beta_1=\\sigma^2/S_{xx}\\) です。ほかにも不偏な線形結合はたくさんあり、たとえば両端の 2 点を通る傾き \\((y_n-y_1)/(x_n-x_1)\\) の分散は \\(2\\sigma^2/(x_n-x_1)^2\\) です。ガウス・マルコフの定理は、どれも最小二乗法に勝てないことを述べます。任意の \\(\\mathbf c^{\\mathsf T}\\boldsymbol\\beta\\) の線形不偏推定量の中で \\(\\mathbf c^{\\mathsf T}\\hat{\\boldsymbol\\beta}\\) の分散が最小で、必要なのは誤差が無相関で分散が等しいことだけで、正規性はいりません。証明はやはり幾何です。ほかの不偏な重みは \\(\\mathbf w\\) と列空間に直交するベクトルの分だけ違い、それは分散を増やすことしかできません。検定や区間を作るには \\(\\sigma\\) も \\(s^2=\\text{SSE}/(n-2)\\) で推定する必要があり、標準化した傾き \\(t=(\\hat\\beta_1-\\beta_1)/(s/\\sqrt{S_{xx}})\\) はもはや正規分布ではありません。誤差が正規分布なら自由度 \\(n-2\\) のスチューデントの \\(t\\) 分布に従い、その重い裾が \\(s\\) の不確かさの代償です。区間 \\(\\hat\\beta_1\\pm t_{0.975,\\,n-2}\\,s/\\sqrt{S_{xx}}\\) は、実験の 95% で本当の傾きを含みます。左の図はいまの実験と 2 本の当てはめ直線を示し、右の図は千回の実験を集めたものです。再生すると 1 回ずつ実験が進みます。"
+        ],
+        "formula": "\\hat\\beta_1=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{S_{xx}},\\qquad \\operatorname{Var}\\hat\\beta_1=\\frac{\\sigma^2}{S_{xx}}\\le\\operatorname{Var}\\tilde\\beta_1\\ \\ (\\text{any linear unbiased }\\tilde\\beta_1),\\qquad t=\\frac{\\hat\\beta_1-\\beta_1}{s/\\sqrt{S_{xx}}}\\sim t_{n-2}",
+        "example": [
+          "With \\(n=10\\) equally spaced points \\(x=1,\\dots,10\\), \\(S_{xx}=82.5\\). For \\(\\sigma=1\\) the least-squares slope has standard deviation \\(1/\\sqrt{82.5}=0.110\\); the end-point slope has \\(\\sqrt{2/81}=0.157\\), so its variance is about twice as large (ratio \\(0.491\\)). With \\(8\\) degrees of freedom the 95% multiplier is \\(t_{0.975,8}=2.306\\) instead of \\(1.96\\).",
+          "等間隔の \\(n=10\\) 点 \\(x=1,\\dots,10\\) では \\(S_{xx}=82.5\\) です。\\(\\sigma=1\\) なら最小二乗法の傾きの標準偏差は \\(1/\\sqrt{82.5}=0.110\\) で、両端の傾きは \\(\\sqrt{2/81}=0.157\\) なので、分散は約 2 倍です（比は \\(0.491\\)）。自由度 \\(8\\) では 95% の乗数は \\(1.96\\) ではなく \\(t_{0.975,8}=2.306\\) です。"
+        ],
+        "caution": [
+          "Gauss–Markov compares only linear unbiased estimators: a biased estimator (ridge regression) or a nonlinear one (a robust fit) can have smaller mean squared error, especially with heavy-tailed noise. The \\(t\\) distribution is exact only for Gaussian errors; for other errors it holds approximately once \\(n\\) is moderate. The thousand experiments are simulated with Gaussian errors from a fixed random seed.",
+          "ガウス・マルコフの定理が比べるのは線形不偏推定量だけです。偏りのある推定量（リッジ回帰）や非線形の推定量（ロバストな当てはめ）は、とくに裾の重い雑音では、平均二乗誤差がより小さくなりえます。\\(t\\) 分布が厳密なのは誤差が正規分布のときだけで、ほかの誤差では \\(n\\) がある程度大きければ近似的に成り立ちます。千回の実験は、固定した乱数の種から正規分布の誤差でシミュレーションしています。"
+        ],
+        "question": [
+          "Doubling the spread of the design points around their mean does what to the standard error of the slope?",
+          "計画点の平均のまわりの広がりを 2 倍にすると、傾きの標準誤差はどうなりますか？"
+        ],
+        "answer": [
+          "It halves it: \\(S_{xx}\\) grows by a factor of 4 and the standard error is \\(\\sigma/\\sqrt{S_{xx}}\\). Spreading the \\(x\\) values is the cheapest way to pin down a slope, as long as the line stays straight over the wider range.",
+          "半分になります。\\(S_{xx}\\) が 4 倍になり、標準誤差は \\(\\sigma/\\sqrt{S_{xx}}\\) だからです。広い範囲でも直線が保たれる限り、\\(x\\) の値を広げることが傾きを決める最も安上がりな方法です。"
+        ],
+        "params": [
+          [
+            "n",
+            "Points per experiment \\(n\\)",
+            "1 回の実験の点の数 \\(n\\)",
+            4,
+            30,
+            1,
+            10
+          ],
+          [
+            "sigma",
+            "Noise \\(\\sigma\\)",
+            "雑音 \\(\\sigma\\)",
+            0.2,
+            3,
+            0.1,
+            1
+          ],
+          [
+            "spread",
+            "Design spread (range of \\(x\\))",
+            "計画点の広がり（\\(x\\) の範囲）",
+            2,
+            20,
+            1,
+            9
+          ],
+          [
+            "seed",
+            "Random seed",
+            "乱数の種",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "Penn State Eberly College of Science · STAT 501: Regression Methods",
+        "url": "https://online.stat.psu.edu/stat501/"
+      },
+      {
+        "id": "lm-anova",
+        "title": [
+          "3. One-way ANOVA: between and within, and the F statistic",
+          "3. 一元配置分散分析：群間と群内、そして F 統計量"
+        ],
+        "body": [
+          "Analysis of variance asks whether several groups share a mean. Write the data as \\(y_{gi}\\), observation \\(i\\) of group \\(g\\), with \\(k\\) groups of \\(n\\) each and \\(N=kn\\) in all. Each observation differs from the grand mean \\(\\bar y\\) by its group's offset plus its own scatter within the group, \\(y_{gi}-\\bar y=(\\bar y_g-\\bar y)+(y_{gi}-\\bar y_g)\\), and the two pieces are orthogonal as vectors in \\(\\mathbb R^N\\): the first is constant within each group, the second sums to zero within each group. So the total sum of squares splits exactly, \\(\\text{SST}=\\text{SSB}+\\text{SSW}\\), with \\(\\text{SSB}=n\\sum_g(\\bar y_g-\\bar y)^2\\) between groups and \\(\\text{SSW}=\\sum_g\\sum_i(y_{gi}-\\bar y_g)^2\\) within. This is the same projection as in regression: the group means are least-squares fitted values for a design matrix with one indicator column per group. The pieces live in subspaces of dimension \\(k-1\\) and \\(N-k\\), and dividing by these degrees of freedom gives two estimates of \\(\\sigma^2\\): \\(\\text{MSW}=\\text{SSW}/(N-k)\\) is unbiased whatever the means, while \\(\\text{MSB}=\\text{SSB}/(k-1)\\) has expectation \\(\\sigma^2+n\\sum_g(\\mu_g-\\bar\\mu)^2/(k-1)\\), inflated by any real differences. Their ratio \\(F=\\text{MSB}/\\text{MSW}\\) is near 1 when the means agree and large when they do not, and under the null hypothesis with Gaussian errors it follows the \\(F_{k-1,\\,N-k}\\) distribution exactly, so a value beyond the 95th percentile rejects equal means at the 5% level. One \\(F\\)-test replaces many pairwise \\(t\\)-tests and keeps the chance of a false alarm at 5%. Drag the true means of the groups up and down and watch the between-group bar grow, the within-group bar stay put, and \\(F\\) cross its critical value.",
+          "分散分析は、いくつかの群が同じ平均をもつかどうかを問います。データを群 \\(g\\) の観測値 \\(i\\) として \\(y_{gi}\\) と書き、各 \\(n\\) 個の \\(k\\) 群、全部で \\(N=kn\\) 個とします。各観測値と全体の平均 \\(\\bar y\\) との差は、群のずれと群の中での自分のばらつきの和 \\(y_{gi}-\\bar y=(\\bar y_g-\\bar y)+(y_{gi}-\\bar y_g)\\) で、この 2 つは \\(\\mathbb R^N\\) のベクトルとして直交します。1 つめは各群の中で一定で、2 つめは各群の中で和が 0 だからです。したがって全平方和はちょうど \\(\\text{SST}=\\text{SSB}+\\text{SSW}\\) に分かれ、群間は \\(\\text{SSB}=n\\sum_g(\\bar y_g-\\bar y)^2\\)、群内は \\(\\text{SSW}=\\sum_g\\sum_i(y_{gi}-\\bar y_g)^2\\) です。これは回帰と同じ射影です。群の平均は、群ごとに 1 本の指示変数の列をもつ計画行列での最小二乗の当てはめ値です。2 つの部分は次元 \\(k-1\\) と \\(N-k\\) の部分空間に住み、この自由度で割ると \\(\\sigma^2\\) の 2 つの推定値が得られます。\\(\\text{MSW}=\\text{SSW}/(N-k)\\) は平均によらず不偏ですが、\\(\\text{MSB}=\\text{SSB}/(k-1)\\) の期待値は \\(\\sigma^2+n\\sum_g(\\mu_g-\\bar\\mu)^2/(k-1)\\) で、本当の差があればその分ふくらみます。比 \\(F=\\text{MSB}/\\text{MSW}\\) は平均が等しければ 1 に近く、そうでなければ大きくなり、帰無仮説のもとで誤差が正規分布なら厳密に \\(F_{k-1,\\,N-k}\\) 分布に従います。そのため 95 パーセント点を超える値は、5% 水準で平均が等しいことを棄却します。1 回の \\(F\\) 検定が多くの 2 群ずつの \\(t\\) 検定に代わり、誤報の確率を 5% に保ちます。群の本当の平均を上下にドラッグして、群間の棒が伸び、群内の棒は変わらず、\\(F\\) が臨界値を越える様子を見てください。"
+        ],
+        "formula": "\\underbrace{\\sum_{g,i}(y_{gi}-\\bar y)^2}_{\\text{SST}}=\\underbrace{n\\sum_g(\\bar y_g-\\bar y)^2}_{\\text{SSB}}+\\underbrace{\\sum_{g,i}(y_{gi}-\\bar y_g)^2}_{\\text{SSW}},\\qquad F=\\frac{\\text{SSB}/(k-1)}{\\text{SSW}/(N-k)}\\sim F_{k-1,\\,N-k}\\ \\text{under }H_0",
+        "example": [
+          "Three groups of \\(10\\) with sample means \\(5,6,7\\) and \\(\\text{SSW}=54\\): \\(\\text{SSB}=10(1+0+1)=20\\), \\(\\text{MSB}=20/2=10\\), \\(\\text{MSW}=54/27=2\\), so \\(F=5.0\\). The 5% critical value of \\(F_{2,27}\\) is \\(3.35\\) and the \\(p\\)-value is \\(0.014\\): the means differ.",
+          "各 \\(10\\) 個の 3 群で、標本平均が \\(5,6,7\\)、\\(\\text{SSW}=54\\) とします。\\(\\text{SSB}=10(1+0+1)=20\\)、\\(\\text{MSB}=20/2=10\\)、\\(\\text{MSW}=54/27=2\\) なので \\(F=5.0\\) です。\\(F_{2,27}\\) の 5% 臨界値は \\(3.35\\) で、\\(p\\) 値は \\(0.014\\) です。平均は異なります。"
+        ],
+        "caution": [
+          "A significant \\(F\\) says that the means are not all equal, not which ones differ; follow-up comparisons need their own correction (Tukey's method, for instance). The \\(F\\)-test assumes independent errors with equal variance in every group; with very unequal variances and group sizes it can mislead, and Welch's version is safer. The simulated data are Gaussian with the chosen \\(\\sigma\\).",
+          "有意な \\(F\\) がわかるのは平均がすべて等しくはないことで、どれが違うかではありません。その後の比較には、それぞれの補正（たとえばテューキーの方法）が必要です。\\(F\\) 検定は、誤差が独立で、どの群でも分散が等しいことを仮定します。分散と群の大きさが大きく異なると誤りやすく、ウェルチの方法のほうが安全です。シミュレーションのデータは、選んだ \\(\\sigma\\) の正規分布です。"
+        ],
+        "question": [
+          "If all group means are truly equal, what value does F take on average, roughly?",
+          "群の平均が本当にすべて等しいとき、\\(F\\) は平均しておよそいくらになりますか？"
+        ],
+        "answer": [
+          "About 1: both mean squares then estimate \\(\\sigma^2\\). Exactly, \\(\\mathbb E F=(N-k)/(N-k-2)\\), slightly above 1, for example \\(27/25=1.08\\) with \\(27\\) within-group degrees of freedom.",
+          "およそ 1 です。そのとき 2 つの平均平方はどちらも \\(\\sigma^2\\) を推定するからです。厳密には \\(\\mathbb E F=(N-k)/(N-k-2)\\) で 1 より少し大きく、たとえば群内の自由度が \\(27\\) なら \\(27/25=1.08\\) です。"
+        ],
+        "params": [
+          [
+            "k",
+            "Groups \\(k\\)",
+            "群の数 \\(k\\)",
+            2,
+            4,
+            1,
+            3
+          ],
+          [
+            "n",
+            "Observations per group \\(n\\)",
+            "1 群あたりの観測数 \\(n\\)",
+            3,
+            30,
+            1,
+            10
+          ],
+          [
+            "sigma",
+            "Within-group \\(\\sigma\\)",
+            "群内の \\(\\sigma\\)",
+            0.3,
+            3,
+            0.1,
+            1.4
+          ],
+          [
+            "mu1",
+            "True mean \\(\\mu_1\\)",
+            "本当の平均 \\(\\mu_1\\)",
+            2,
+            10,
+            0.1,
+            5
+          ],
+          [
+            "mu2",
+            "True mean \\(\\mu_2\\)",
+            "本当の平均 \\(\\mu_2\\)",
+            2,
+            10,
+            0.1,
+            6
+          ],
+          [
+            "mu3",
+            "True mean \\(\\mu_3\\)",
+            "本当の平均 \\(\\mu_3\\)",
+            2,
+            10,
+            0.1,
+            7
+          ],
+          [
+            "mu4",
+            "True mean \\(\\mu_4\\)",
+            "本当の平均 \\(\\mu_4\\)",
+            2,
+            10,
+            0.1,
+            6
+          ],
+          [
+            "seed",
+            "Random sample",
+            "ランダムな標本",
+            1,
+            30,
+            1,
+            1
+          ]
+        ],
+        "source": "Penn State Eberly College of Science · STAT 501: Regression Methods",
+        "url": "https://online.stat.psu.edu/stat501/"
       }
     ]
   }
