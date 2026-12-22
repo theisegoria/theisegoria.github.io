@@ -37,6 +37,8 @@ function convert(raw){
   if(symbols[c]){result+=symbols[c];i++;continue;}
   const word=raw.slice(i).match(/^[A-Za-z]+/);if(word){let w=word[0];if(words.has(w))result+=['sin','cos','tan','cot','sec','csc','sinh','cosh','tanh','exp','log','ln','det','gcd','min','max','sup','inf','lim','dim','ker'].includes(w)?'\\'+w+' ':'\\operatorname{'+w+'}';else if(w.length>1&&!['dx','dy','dt','df','px','az','bc','cz','ad','bh','aq','Pq','na','xy','xz','yz','Py','DF','pq'].includes(w))result+='\\text{'+w+'}';else result+=w;i+=w.length;continue;}
   if((c==='^'||c==='_')&&raw[i+1]==='{'){let depth=1,start=i+2;i+=2;while(i<raw.length&&depth){if(raw[i]==='{')depth++;if(raw[i]==='}')depth--;i++;}result+=c+'{'+convert(raw.slice(start,i-1))+'}';continue;}
+  // A space beside a word ("when", "for", のとき) stays a space; TeX would drop it.
+  if(c===' '){const w=(raw.slice(0,i).match(/[A-Za-z]{3,}$/)||raw.slice(i).match(/^ +([A-Za-z]{3,})/)||[]);const x=(w[1]||w[0]||'').trim();if((x&&!words.has(x))||/[\u3040-\u30ff\u4e00-\u9fff]$/.test(raw.slice(0,i))||/^ +[\u3040-\u30ff\u4e00-\u9fff]/.test(raw.slice(i))){result+='\\ ';while(raw[i]===' ')i++;continue;}}
   if(c==='%'){result+='\\%';i++;continue;}if(c==='{'){result+='\\{';i++;continue;}if(c==='}'){result+='\\}';i++;continue;}if(c==='&'){result+='\\&';i++;continue;}if(c==='#'){result+='\\#';i++;continue;}
   result+=c;i++;
  }
