@@ -22,6 +22,14 @@ const TOKENS = ['c1', 'c2', 'c3', 'c4', 'hl', 'ink', 'muted', 'plate', 'grid', '
 const ja = document.documentElement.lang === 'ja';
 const T = (en, jp) => (ja ? jp : en);
 
+// The lamps of the figure studio, built Y-up: a key box, a cool edge strip, a front fill, and the light that a pale
+// table bounces back up (a dark table bounces little). [w, h, color, strength, direction, soft]
+const studioLamps = (dark) => [
+  [1.8, 0.9, 0xfff6ea, 3.2, [-0.55, 0.7, 0.45]],
+  [0.3, 1.8, 0xe6eeff, 3.0, [0.88, 0.2, -0.4]],
+  [1.6, 0.7, 0xffffff, 0.8, [0.2, 0.15, 0.97]],
+  [5.2, 5.2, 0xfffaf2, dark ? 0.22 : 0.75, [0, -1, 0.001], true],
+];
 function tokens(host) {
   const scope = host.closest('.math-wrap') || document.body;
   const raw = readColors(TOKENS.map((t) => '--lab-' + t), scope);
@@ -91,14 +99,14 @@ export async function create(host, opts = {}) {
           const { createStudio } = await import('/assets/lab-kit/studio-look.js');
           const look = await createStudio(L, {
             scale: stageScale, center: [target.x, target.y, target.z], floorY: 0,
-            hdri: opts.hdri ?? 'studio', strips: opts.strips ?? 'product', toneMapping: 'neutral',
-            exposure: opts.exposure ?? (dark ? 0.92 : 1.0), envIntensity: opts.envIntensity ?? (dark ? 0.95 : 1.05),
-            keyIntensity: opts.keyIntensity ?? 1.5, keyDir: opts.keyDir ?? [0.55, -0.75, 1.15],
+            hdri: opts.hdri ?? 'studio', strips: opts.strips ?? studioLamps(dark), toneMapping: 'neutral',
+            exposure: opts.exposure ?? (dark ? 0.92 : 1.0), envIntensity: opts.envIntensity ?? (dark ? 0.66 : 0.72),
+            keyIntensity: opts.keyIntensity ?? 1.2, keyDir: opts.keyDir ?? [0.55, -0.75, 1.15],
             shadowOpacity: dark ? 0.5 : 0.26, shadows: opts.shadows !== false && !noShadowQ,
             aoStrength: 1.1, bloom: { strength: 0.55, radius: 0.4 }, sharpen: 1.1,
           });
           // the studio is built Y-up; turn its sky to +Z, and lay its shadow catcher in a z plane
-          scene.environmentRotation.set(Math.PI / 2, 0, 0);
+          scene.environmentRotation.set(-Math.PI / 2, 0, 0);   // lookup is rotated the other way: +PI/2 puts the lamps under the floor
           if (look.floor) { look.floor.rotation.set(0, 0, 0); look.floor.visible = false; }
           S.studio = look; S.key = look.key;
           S.disposers.push(() => look.dispose());
