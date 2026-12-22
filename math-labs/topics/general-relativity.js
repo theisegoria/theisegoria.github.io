@@ -3,7 +3,7 @@
   const L = window.Lab, T = L.T, fmt = L.fmt, D = window.LabDefs = window.LabDefs || {};
 
   // A black hole reads as dark in either theme: filled with ink on a light page, with the plate on a dark one.
-  const hole = (f, r) => { const c = L.colours().ink, dark = c[0] + c[1] + c[2] < 384; f.circle(0, 0, r, { c: 'ink', fill: dark ? 'ink' : 'plate', fo: 0.95, w: dark ? 1 : 2.4 }); };
+  const hole = (f, r) => { f.circle(0, 0, r, { c: 'muted', fill: 'void', fo: 1, w: 1 }); };
 
   /* ---------- 1. Flamm's paraboloid ---------- */
   const zE = (r, rs) => 2 * Math.sqrt(Math.max(0, rs * (r - rs)));

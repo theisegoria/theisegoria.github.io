@@ -1,10 +1,26 @@
 {
  "debye": {
   "body": [
-   "Put a positive test charge into a plasma. Electrons crowd towards it and ions are pushed away, so a cloud of negative charge forms around it and hides it from far away. Change the Debye length and drag the gold probe sphere: the potential falls like the Coulomb potential times \\(e^{-r/\\lambda_D}\\), and the net charge inside the sphere shows how much of the test charge is still visible.",
-   "プラズマに正の試験電荷を置きます。電子は引き寄せられ、イオンは押しのけられるので、そのまわりに負電荷の雲ができ、遠くからは電荷が隠されます。デバイ長を変え、金色の球面をドラッグしてください。ポテンシャルはクーロンポテンシャルに \\(e^{-r/\\lambda_D}\\) を掛けた形で減衰し、球面の内側の正味の電荷から、試験電荷がどれだけ見えているかがわかります。"
+   "Put a positive test charge into a plasma. Electrons crowd towards it and ions are pushed away, so a cloud of negative charge forms around it and hides it from far away.\n\nTry: Change the Debye length and drag the gold probe sphere: the potential falls like the Coulomb potential times \\(e^{-r/\\lambda_D}\\), and the net charge inside the sphere shows how much of the test charge is still visible.",
+   "プラズマに正の試験電荷を置きます。電子は引き寄せられ、イオンは押しのけられるので、そのまわりに負電荷の雲ができ、遠くからは電荷が隠されます。\n\n試す：デバイ長を変え、金色の球面をドラッグしてください。ポテンシャルはクーロンポテンシャルに \\(e^{-r/\\lambda_D}\\) を掛けた形で減衰し、球面の内側の正味の電荷から、試験電荷がどれだけ見えているかがわかります。"
   ],
-  "formula": "\\begin{gathered}\\phi(r)=\\phi_0\\frac{e^{-r/\\lambda_D}}{r}\\\\\\lambda_D=\\sqrt{\\frac{\\varepsilon_0k_BT_e}{n_ee^2}}\\\\\\frac{Q(r)}{q}=\\Big(1+\\frac{r}{\\lambda_D}\\Big)e^{-r/\\lambda_D}\\end{gathered}",
+  "formula": [
+   [
+    "Screened potential",
+    "遮蔽されたポテンシャル",
+    "\\phi(r)=\\phi_0\\frac{e^{-r/\\lambda_D}}{r}"
+   ],
+   [
+    "Debye length",
+    "デバイ長",
+    "\\lambda_D=\\sqrt{\\frac{\\varepsilon_0k_BT_e}{n_ee^2}}"
+   ],
+   [
+    "Charge still visible",
+    "まだ見える電荷",
+    "\\frac{Q(r)}{q}=\\Big(1+\\frac{r}{\\lambda_D}\\Big)e^{-r/\\lambda_D}"
+   ]
+  ],
   "example": [
    "At r = λD the potential is e⁻¹ ≈ 0.37 of the bare Coulomb value and 74 % of the charge is still unscreened; at r = 3λD only 5 % of the potential and 20 % of the charge remain.",
    "r = λD ではポテンシャルは裸のクーロンの値の e⁻¹ ≈ 0.37 倍で、電荷の74 %がまだ遮蔽されていません。r = 3λD ではポテンシャルは5 %、電荷は20 %しか残りません。"
@@ -16,10 +32,26 @@
  },
  "cyclotron": {
   "body": [
-   "In a uniform magnetic field the Lorentz force is always perpendicular to the velocity, so it bends the path without changing the speed. Across the field the motion is a circle; along the field nothing acts, so any velocity \\(v_\\parallel\\) along \\(\\mathbf B\\) carries the circle steadily upward into a helix. Change the signed charge-to-mass ratio and the two speeds: the radius depends on |q|/m and \\(v_\\perp\\), the pitch on \\(v_\\parallel\\), while the sign of q decides the sense of rotation, shown against the faint helix of the opposite charge.",
-   "一様な磁場の中では、ローレンツ力は常に速度に垂直なので、速さを変えずに軌道を曲げます。磁場を横切る方向の運動は円になり、磁場に沿う方向には何も働かないので、\\(\\mathbf B\\) に沿った速度 \\(v_\\parallel\\) があれば円は一定の割合で上へ運ばれてらせんになります。符号付きの電荷質量比と2つの速さを変えてください。半径は |q|/m と \\(v_\\perp\\) で、ピッチは \\(v_\\parallel\\) で決まり、回転の向きは q の符号で決まります。薄い線は逆符号の電荷のらせんです。"
+   "In a uniform magnetic field the Lorentz force is always perpendicular to the velocity, so it bends the path without changing the speed. Across the field the motion is a circle; along the field nothing acts, so any velocity \\(v_\\parallel\\) along \\(\\mathbf B\\) carries the circle steadily upward into a helix.\n\nTry: Change the signed charge-to-mass ratio and the two speeds: the radius depends on |q|/m and \\(v_\\perp\\), the pitch on \\(v_\\parallel\\), while the sign of q decides the sense of rotation, shown against the faint helix of the opposite charge.",
+   "一様な磁場の中では、ローレンツ力は常に速度に垂直なので、速さを変えずに軌道を曲げます。磁場を横切る方向の運動は円になり、磁場に沿う方向には何も働かないので、\\(\\mathbf B\\) に沿った速度 \\(v_\\parallel\\) があれば円は一定の割合で上へ運ばれてらせんになります。\n\n試す：符号付きの電荷質量比と2つの速さを変えてください。半径は |q|/m と \\(v_\\perp\\) で、ピッチは \\(v_\\parallel\\) で決まり、回転の向きは q の符号で決まります。薄い線は逆符号の電荷のらせんです。"
   ],
-  "formula": "\\begin{gathered}m\\frac{d\\mathbf v}{dt}=q\\,\\mathbf v\\times\\mathbf B\\\\\\omega_c=\\frac{qB}{m},\\quad r_L=\\frac{v_\\perp}{|\\omega_c|},\\quad p=\\frac{2\\pi v_\\parallel}{|\\omega_c|}\\end{gathered}",
+  "formula": [
+   [
+    "Equation of motion",
+    "運動方程式",
+    "m\\frac{d\\mathbf v}{dt}=q\\,\\mathbf v\\times\\mathbf B"
+   ],
+   [
+    "Cyclotron frequency",
+    "サイクロトロン振動数",
+    "\\omega_c=\\frac{qB}{m}"
+   ],
+   [
+    "Radius and pitch",
+    "半径とピッチ",
+    "\\begin{aligned}r_L&=\\frac{v_\\perp}{|\\omega_c|}\\\\p&=\\frac{2\\pi v_\\parallel}{|\\omega_c|}\\end{aligned}"
+   ]
+  ],
   "example": [
    "With B = 1, q/m = 1 and v⊥ = 1, the orbit has radius 1 and period 2π. Doubling q/m halves both; flipping its sign reverses the rotation.",
    "B = 1、q/m = 1、v⊥ = 1 では、軌道の半径は1、周期は 2π です。q/m を2倍にすると両方とも半分になり、符号を反転すると回転が逆になります。"
@@ -68,10 +100,26 @@
  },
  "dispersion": {
   "body": [
-   "Electromagnetic waves in a cold plasma obey \\(\\omega^2 = \\omega_p^2 + c^2k^2\\): below the plasma frequency they cannot propagate at all. Drag the point along the branch. The chord from the origin gives the phase velocity, always faster than c, and the tangent gives the group velocity, always slower; the animation shows crests sliding through a wave packet whose envelope lags behind them.",
-   "冷たいプラズマ中の電磁波は \\(\\omega^2 = \\omega_p^2 + c^2k^2\\) に従い、プラズマ周波数より低い周波数ではまったく伝播できません。点を分枝に沿ってドラッグしてください。原点からの弦の傾きが位相速度で常に c より速く、接線の傾きが群速度で常に c より遅くなります。アニメーションでは、波の山が遅れて進む包絡線の中を通り抜けていきます。"
+   "Electromagnetic waves in a cold plasma obey \\(\\omega^2 = \\omega_p^2 + c^2k^2\\): below the plasma frequency they cannot propagate at all.\n\nTry: Drag the point along the branch.\n\nThe chord from the origin gives the phase velocity, always faster than c, and the tangent gives the group velocity, always slower; the animation shows crests sliding through a wave packet whose envelope lags behind them.",
+   "冷たいプラズマ中の電磁波は \\(\\omega^2 = \\omega_p^2 + c^2k^2\\) に従い、プラズマ周波数より低い周波数ではまったく伝播できません。\n\n試す：点を分枝に沿ってドラッグしてください。\n\n原点からの弦の傾きが位相速度で常に c より速く、接線の傾きが群速度で常に c より遅くなります。アニメーションでは、波の山が遅れて進む包絡線の中を通り抜けていきます。"
   ],
-  "formula": "\\begin{gathered}\\omega^2=\\omega_p^2+c^2k^2\\\\v_\\varphi=\\frac{\\omega}{k},\\quad v_g=\\frac{d\\omega}{dk}=\\frac{c^2k}{\\omega}\\\\v_\\varphi v_g=c^2\\end{gathered}",
+  "formula": [
+   [
+    "Dispersion relation",
+    "分散関係",
+    "\\omega^2=\\omega_p^2+c^2k^2"
+   ],
+   [
+    "Phase and group velocity",
+    "位相速度と群速度",
+    "\\begin{aligned}v_\\varphi&=\\frac{\\omega}{k}\\\\v_g&=\\frac{d\\omega}{dk}=\\frac{c^2k}{\\omega}\\end{aligned}"
+   ],
+   [
+    "Their product",
+    "二つの積",
+    "v_\\varphi v_g=c^2"
+   ]
+  ],
   "example": [
    "With \\(\\omega_p = 1\\), c = 1 and k = 1.2, ω ≈ 1.562, so \\(v_\\varphi\\) ≈ 1.302 and \\(v_g\\) ≈ 0.768, and their product is exactly c² = 1.",
    "\\(\\omega_p = 1\\)、c = 1、k = 1.2 では ω ≈ 1.562 なので、\\(v_\\varphi\\) ≈ 1.302、\\(v_g\\) ≈ 0.768 となり、その積はちょうど c² = 1 です。"

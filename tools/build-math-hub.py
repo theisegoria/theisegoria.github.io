@@ -41,7 +41,45 @@ PHYSICS_PARTS = [
     ('cosmos', 'Relativity, astrophysics and cosmology', '相対論・宇宙物理・宇宙論'),
     ('methods', 'Methods, computation and the lab', '方法・計算・実験'),
 ]
-PART_OTHER = ('other', 'More physics', 'その他の物理')
+PART_OTHER = ('other', 'More', 'その他')
+# Every other subject is split the same way; each entry's `part` in the JSON is one of these keys.
+GROUP_PARTS = {
+    'foundations': [
+        ('logic', 'Logic, sets and computation', '論理・集合・計算'),
+        ('linear', 'Linear algebra', '線形代数'),
+        ('groups', 'Groups and symmetry', '群と対称性'),
+        ('rings', 'Rings, fields and modules', '環・体・加群'),
+        ('numbers', 'Number theory', '数論'),
+        ('combinatorics', 'Graphs and combinatorics', 'グラフと組合せ'),
+    ],
+    'analysis': [
+        ('calculus', 'Calculus', '微積分'),
+        ('real', 'Real analysis and measure', '実解析と測度'),
+        ('functional', 'Function spaces and Fourier analysis', '関数空間とフーリエ解析'),
+        ('complex', 'Complex analysis and special functions', '複素解析と特殊関数'),
+        ('equations', 'Differential equations', '微分方程式'),
+    ],
+    'geometry': [
+        ('classical', 'Classical geometry', '古典幾何'),
+        ('topology', 'Topology', '位相幾何'),
+        ('differential', 'Curves, surfaces and manifolds', '曲線・曲面・多様体'),
+        ('algebraic', 'Algebraic and convex geometry', '代数幾何と凸幾何'),
+    ],
+    'applications': [
+        ('probability', 'Probability', '確率'),
+        ('statistics', 'Statistics and learning', '統計と学習'),
+        ('decisions', 'Information, optimization and systems', '情報・最適化・システム'),
+        ('numerical', 'Numerical methods and reference', '数値計算と参考資料'),
+    ],
+    'engineering': [
+        ('home', 'At home', '家の中'),
+        ('electronics', 'Electronics and sound', '電子機器と音'),
+        ('vehicles', 'Vehicles and transport', '乗り物'),
+        ('flight', 'Flight and space', '飛行と宇宙'),
+        ('machines', 'Machines, structures and power', '機械・構造・動力'),
+    ],
+    'physics': PHYSICS_PARTS,
+}
 ATLAS = [('topology', 'Topology', '位相空間'), ('metric', 'Metric spaces', '距離空間'), ('real', 'Real analysis', '実解析'),
          ('complex', 'Complex analysis', '複素解析'), ('functional', 'Functional analysis', '関数解析')]
 PDFS = [('/structure-before-algebra.pdf', 'Structure Before Algebra'), ('/jacobians-wronskians-hessians.pdf', 'Jacobians, Wronskians &amp; Hessians'),
@@ -99,36 +137,42 @@ def card(e, ja):
 WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
 
-def physics_parts(items):
-    """The non-empty physics parts, in PHYSICS_PARTS order, each with its entries
-    in JSON reading order. Entries with no or an unknown part go last."""
-    keys = {k for k, _, _ in PHYSICS_PARTS}
-    parts = [(p, [e for e in items if e.get('part') == p[0]]) for p in PHYSICS_PARTS]
-    stray = [e for e in items if e.get('part') not in keys]
+def group_parts(g, items):
+    """The non-empty parts of a subject, each with its entries in JSON reading order; stray entries last."""
+    known = GROUP_PARTS[g]
+    parts = [(p, [e for e in items if e.get('part') == p[0]]) for p in known]
+    stray = [e for e in items if e.get('part') not in {k for k, _, _ in known}]
     if stray:
-        print('warning: physics entries with no known part: ' + ', '.join(e['route'] for e in stray), file=sys.stderr)
+        print(f'warning: {g} entries with no known part: ' + ', '.join(e['route'] for e in stray), file=sys.stderr)
         parts.append((PART_OTHER, stray))
     return [(p, es) for p, es in parts if es]
 
 
-def physics_sections(items, en, j, ja):
-    """The Physics head (count and jump links to each part), then one section per part."""
+CHEVRON = '<svg class="fold-mark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.8 8 10.6l5-4.8"/></svg>'
+
+
+def group_section(g, items, en, j, ja, extra=''):
+    """One subject: a heading with its count, then short subgroups. Both levels are <details open>, so every entry is
+    there without JavaScript and on a wide screen; on a phone HUB_JS closes them."""
     esc = html.escape
-    parts = physics_parts(items)
-    n = len(parts)
-    links = ' · '.join(f'<a href="#physics-{k}">{esc(pj if ja else pe)}</a>' for (k, pe, pj), _ in parts)
-    label = f'{len(items)}件・{n}部' if ja else f'{len(items)} entries in {WORDS[n] if n < len(WORDS) else n} parts'
-    note = f'順に読むことも、各部へ直接進むこともできます：{links}' if ja else f'Read in order, or go straight to a part: {links}'
-    # One Physics section; each part is an h3 subsection with its own small jump link.
-    out = [f'<section class="section is-rows" id="physics"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
-           f'<p class="label">{label}</p><p class="section-note">{note}</p></div>']
-    for (k, pe, pj), es in parts:
-        out.append(f'<section class="subsection" id="physics-{k}"><div class="section-head"><h3>{esc(pj if ja else pe)}</h3>'
-                   f'<p class="label">{str(len(es)) + "件" if ja else str(len(es)) + " entries"}</p></div><div class="index">')
+    num = lambda n: f'{n}件' if ja else f'{n} entries' if n != 1 else '1 entry'
+    out = [f'<details class="section is-rows fold" id="{g}" open><summary class="section-head"><h2>{esc(j if ja else en)}</h2><span class="label">{num(len(items))}</span>{CHEVRON}</summary>']
+    for (k, pe, pj), es in group_parts(g, items):
+        out.append(f'<details class="subsection fold" id="{g}-{k}" open><summary class="section-head"><h3>{esc(pj if ja else pe)}</h3><span class="label">{num(len(es))}</span>{CHEVRON}</summary><div class="index">')
         out += [card(e, ja) for e in es]
-        out.append('</div></section>')
-    out.append('</section>')
-    return out
+        out.append('</div></details>')
+    return out + [extra, '</details>']
+
+
+# Phone: subjects and subgroups start closed, a link to one opens it, and Back returns to the same open sections and
+# the same place. On a wide screen everything is open and the headings are plain headings.
+HUB_JS = r"""<script>(function(){var F=[].slice.call(document.querySelectorAll('details.fold')),m=matchMedia('(max-width:760px)'),K='isegoria:hub:'+location.pathname;
+function get(){try{return JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){return null}}function put(){try{sessionStorage.setItem(K,JSON.stringify({open:F.filter(function(d){return d.open}).map(function(d){return d.id}),y:Math.round(scrollY)}))}catch(e){}}
+function show(id){var d=id&&document.getElementById(id);if(!d)return false;for(var e=d;e;e=e.parentElement)if(e.matches&&e.matches('details.fold'))e.open=true;return d}
+function set(){if(!m.matches){F.forEach(function(d){d.open=true});return}var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],back=n&&n.type!=='navigate',s=back&&get();F.forEach(function(d){d.open=!!(s&&s.open.indexOf(d.id)>=0)});var t=show(decodeURIComponent(location.hash.slice(1)));
+if(s){try{history.scrollRestoration='manual'}catch(e){}var go=function(){scrollTo({top:s.y,behavior:'instant'})};go();requestAnimationFrame(go);addEventListener('load',go,{once:true})}else if(t)requestAnimationFrame(function(){t.scrollIntoView()})}
+set();m.addEventListener('change',set);addEventListener('hashchange',function(){var t=show(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()});
+document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('summary');if(u&&!m.matches&&u.parentElement.matches('.fold'))e.preventDefault()});addEventListener('pagehide',put);document.addEventListener('visibilitychange',put)})();</script>"""
 
 
 def main_html(ja):
@@ -144,24 +188,19 @@ def main_html(ja):
            '<div class="hub-tools"><label class="hub-search"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg>'
            f'<input type="search" data-open-search placeholder="{search_label}" aria-label="{search_label}" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>'
            f'<a class="hub-graph" href="{graph}">{"知識グラフ" if ja else "Knowledge graph"} &rarr;</a></div></section>',
-           f'<nav class="ig-page-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
+           f'<nav class="ig-page-nav math-hub-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
     groups = [g for g in GROUPS if any(e['group'] == g[0] for e in DATA)]
     out += [f'<a href="#{g}">{esc(j if ja else en)}</a>' for g, en, j in groups]
     out.append('</nav>')
     for g, en, j in groups:
         items = [e for e in DATA if e['group'] == g]
-        if g == 'physics':
-            out += physics_sections(items, en, j, ja)
-            continue
-        out.append(f'<section class="section is-rows" id="{g}"><div class="section-head"><h2>{esc(j if ja else en)}</h2>'
-                   f'<p class="label">{len(items)}{"件" if ja else " entries"}</p></div><div class="index">')
-        out += [card(e, ja) for e in items]
-        out.append('</div>')
+        extra = ''
         if g == 'analysis':
             base = '/analysis-atlas/?lang=ja' if ja else '/analysis-atlas/'
             links = ' · '.join(f'<a href="{base}#{k}">{esc(jj if ja else ee)}</a>' for k, ee, jj in ATLAS)
-            out.append(f'<p>{"解析学アトラスの各レッスン：" if ja else "Jump to an Analysis Atlas lesson: "}{links}</p>')
-        out.append('</section>')
+            extra = f'<p>{"解析学アトラスの各レッスン：" if ja else "Jump to an Analysis Atlas lesson: "}{links}</p>'
+        out += group_section(g, items, en, j, ja, extra)
+    out.append(HUB_JS)
     title = 'PDF、新しいタブで開く' if ja else 'PDF, opens in a new tab'
     out.append(f'<section class="section is-rows"><div class="section-head"><h2>{"関連する PDF" if ja else "Companion PDFs"}</h2></div>'
                f'<p>{"以下の PDF は英語版です。" if ja else "English-language companions to the interactive guides."}</p><div class="index">')

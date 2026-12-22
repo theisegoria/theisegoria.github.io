@@ -56,7 +56,12 @@ function run(section){
  const ctx=ctxFor(section),v=values(section);
  if(!def.persist&&!def.three)ctx.host.replaceChildren();
  try{def.render(ctx,v);}catch(err){console.error(section.dataset.lab,err);ctx.host.replaceChildren();const p=document.createElement('p');p.className='lab-error';p.textContent=Lab.T('This experiment could not be drawn.','この実験を描画できませんでした。');ctx.host.append(p);}
+ captionsBelow(ctx.host);
  ctx.host.setAttribute('aria-label',section.querySelector('h2').textContent+'. '+(ctx.out.textContent||''));
+}
+/* A caption goes under its figure, so the figure comes first. Labs may write it before the figure; it is moved once. */
+function captionsBelow(host){
+ host.querySelectorAll('.lab-cap:not([data-below])').forEach(c=>{c.dataset.below='';const f=c.nextElementSibling;if(f&&!f.matches('.lab-cap,.lab-anim,p'))f.after(c);});
 }
 function tools(section){
  const bar=document.createElement('div');bar.className='lab-tools';
@@ -121,7 +126,7 @@ function shortRelated(){
  const b=document.createElement('button');b.type='button';b.className='related-more';b.setAttribute('data-ig-no-math','');b.textContent=Lab.T(`More (${ul.children.length-3})`,`もっと見る（${ul.children.length-3}）`);
  const show=()=>{b.hidden=!phone.matches||!ul.classList.contains('is-short');};b.addEventListener('click',()=>{ul.classList.remove('is-short');show();ul.children[3].querySelector('a')?.focus();});ul.after(b);phone.addEventListener('change',show);show();
 }
-/* Phone: while a figure is in view and its controls have scrolled away, one control at a time stays at the bottom of
+/* Phone: while a figure is in view and its controls are still below the screen, one control at a time stays at the bottom of
    the screen. It drives the page's own inputs, so there is one state. */
 let dockEl=null,docked=null;const dockAt=new Map();
 function dockSync(input){if(docked&&docked.input===input)docked.paint();}
@@ -143,8 +148,11 @@ function dock(){
  };
  const update=()=>{
   if(!phone.matches){dockEl.removeAttribute('data-on');return;}
-  const H=innerHeight;let hit=null;
-  for(const s of sections){const c=s.querySelector('.controls'),q=s.querySelector('.plot');if(!c||!c.querySelector('input')||!q)continue;const a=c.getBoundingClientRect(),b=q.getBoundingClientRect();if(a.bottom<120&&b.top<H*.7&&b.bottom>H*.4){hit=s;break;}}
+  // On from the moment one whole figure clears the bar until the first real control does, so the bar does not cover the
+  // figure it drives. A lab may stack several figures; the bar stays while the reader moves down them.
+  const floor=innerHeight-(dockEl.offsetHeight||112),was=dockEl.hasAttribute('data-on')&&docked&&docked.sec;let hit=null;
+  for(const s of sections){const c=s.querySelector('.controls label'),q=s.querySelector('.plot');if(!c||!q)continue;const a=c.getBoundingClientRect(),b=q.getBoundingClientRect();if(b.top>floor||b.bottom<innerHeight*.3||a.top+48<=floor)continue;
+   const clear=[...q.querySelectorAll('svg,canvas')].some(f=>{const r=f.getBoundingClientRect();return r.height>90&&r.bottom<=floor&&r.bottom>140;});if(clear||(was===s&&b.top<120)){hit=s;break;}}
   if(!hit){dockEl.removeAttribute('data-on');return;}
   if(!docked||docked.sec!==hit)mount(hit,dockAt.get(hit)||0);dockEl.setAttribute('data-on','');
  };

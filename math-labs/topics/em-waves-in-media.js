@@ -226,7 +226,7 @@
   };
 
   /* ================= 3. skin depth and the plasma frequency ================= */
-  const MNAME = [['copper', '銅'], ['aluminium', 'アルミニウム'], ['sodium', 'ナトリウム']];
+  const MNAME = [['copper', '銅'], ['aluminum', 'アルミニウム'], ['sodium', 'ナトリウム']];
   const lenTeX = (x) => { const u = [[1e-9, 'nm'], [1e-6, '\\mu m'], [1e-3, 'mm'], [1, 'm'], [1e3, 'km']]; let k = 0; while (k < u.length - 1 && x >= 1000 * u[k][0]) k++; return `${fmt(x / u[k][0], x / u[k][0] < 10 ? 2 : 1)}\\ \\mathrm{${u[k][1]}}`; };
   const lenUnit = (x) => { const u = [[1e-9, 'nm'], [1e-6, 'μm'], [1e-3, 'mm'], [1, 'm']]; let k = 0; while (k < u.length - 1 && x >= 1000 * u[k][0]) k++; return u[k]; };
   const FTICKS = [[6, '1 MHz'], [9, '1 GHz'], [12, '1 THz'], [15, '1 PHz']], DTICKS = [[-9, '1 nm'], [-6, '1 μm'], [-3, '1 mm'], [0, '1 m']];

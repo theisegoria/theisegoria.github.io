@@ -1,10 +1,21 @@
 {
  "wavefunction": {
   "body": [
-   "Here a particle is trapped between two infinitely high walls. Choose n to see the eigenstate ψₙ on the energy ladder and its probability density, with n − 1 nodes where the particle is never found. Switch to a superposition of two neighboring levels and play time: each component turns at its own frequency Eₖ/ħ, so the density sloshes from wall to wall. Drag the two orange handles to find the probability of the particle lying between them.",
-   "無限に高い2枚の壁の間に閉じ込められた粒子です。n を選ぶと、エネルギー準位上の固有状態 ψₙ とその確率密度が表示され、粒子が決して見つからない n − 1 個の節が見えます。隣り合う2準位の重ね合わせに切り替えて時間を進めると、各成分がそれぞれの角振動数 Eₖ/ħ で回るため、密度が壁から壁へと揺れ動きます。橙の2つのハンドルをドラッグすると、その間に粒子が見つかる確率がわかります。"
+   "Here a particle is trapped between two infinitely high walls. Choose n to see the eigenstate ψₙ on the energy ladder and its probability density, with n − 1 nodes where the particle is never found. Switch to a superposition of two neighboring levels and play time: each component turns at its own frequency Eₖ/ħ, so the density sloshes from wall to wall.\n\nTry: Drag the two orange handles to find the probability of the particle lying between them.",
+   "無限に高い2枚の壁の間に閉じ込められた粒子です。n を選ぶと、エネルギー準位上の固有状態 ψₙ とその確率密度が表示され、粒子が決して見つからない n − 1 個の節が見えます。隣り合う2準位の重ね合わせに切り替えて時間を進めると、各成分がそれぞれの角振動数 Eₖ/ħ で回るため、密度が壁から壁へと揺れ動きます。\n\n試す：橙の2つのハンドルをドラッグすると、その間に粒子が見つかる確率がわかります。"
   ],
-  "formula": "\\begin{gathered}\\Psi(x,t)=\\sum_n c_n\\sqrt{\\tfrac2L}\\sin\\frac{n\\pi x}{L}\\,e^{-iE_nt/\\hbar}\\\\E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}\\end{gathered}",
+  "formula": [
+   [
+    "Wavefunction",
+    "波動関数",
+    "\\Psi(x,t)=\\sum_n c_n\\sqrt{\\tfrac2L}\\sin\\frac{n\\pi x}{L}\\,e^{-iE_nt/\\hbar}"
+   ],
+   [
+    "Energy levels",
+    "エネルギー準位",
+    "E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}"
+   ]
+  ],
   "example": [
    "For n = 2 the density vanishes at the center, and the probability of finding the particle in the middle fifth, 0.4L < x < 0.6L, is only about 0.049, although a classical particle would be there a fifth of the time.",
    "n = 2 では中央で密度が0になり、中央の5分の1（0.4L < x < 0.6L）に粒子が見つかる確率はおよそ 0.049 しかありません。古典的な粒子なら5回に1回はそこにいるはずです。"
@@ -54,10 +65,21 @@
  },
  "uncertainty": {
   "body": [
-   "Every Gaussian wave packet has a position density and a momentum density, and narrowing one widens the other. Drag the width Δx and watch Δp = ħ/(2Δx) respond; the point in the lower plane stays on the curve Δx·Δp = ħ/2, the smallest product quantum mechanics allows. Press Play to let the packet move freely: it spreads in x while its momentum density is unchanged, so the product climbs above the bound.",
-   "ガウス波束には位置の確率密度と運動量の確率密度があり、一方を狭めるともう一方が広がります。幅 Δx をドラッグすると Δp = ħ/(2Δx) が応じ、下の平面の点は量子力学が許す最小の積を表す曲線 Δx·Δp = ħ/2 の上にとどまります。再生すると波束は自由に運動し、運動量の密度は変わらないまま位置の幅だけが広がるため、積は下限より大きくなります。"
+   "Every Gaussian wave packet has a position density and a momentum density, and narrowing one widens the other.\n\nTry: Drag the width Δx and watch Δp = ħ/(2Δx) respond; the point in the lower plane stays on the curve Δx·Δp = ħ/2, the smallest product quantum mechanics allows.\n\nPress Play to let the packet move freely: it spreads in x while its momentum density is unchanged, so the product climbs above the bound.",
+   "ガウス波束には位置の確率密度と運動量の確率密度があり、一方を狭めるともう一方が広がります。\n\n試す：幅 Δx をドラッグすると Δp = ħ/(2Δx) が応じ、下の平面の点は量子力学が許す最小の積を表す曲線 Δx·Δp = ħ/2 の上にとどまります。\n\n再生すると波束は自由に運動し、運動量の密度は変わらないまま位置の幅だけが広がるため、積は下限より大きくなります。"
   ],
-  "formula": "\\begin{gathered}\\Delta x\\,\\Delta p\\ge\\frac\\hbar2\\\\\\Delta x(t)=\\Delta x_0\\sqrt{1+\\left(\\frac{\\hbar t}{2m\\,\\Delta x_0^2}\\right)^2}\\end{gathered}",
+  "formula": [
+   [
+    "Uncertainty principle",
+    "不確定性原理",
+    "\\Delta x\\,\\Delta p\\ge\\frac\\hbar2"
+   ],
+   [
+    "Spreading packet",
+    "広がる波束",
+    "\\Delta x(t)=\\Delta x_0\\sqrt{1+\\left(\\frac{\\hbar t}{2m\\,\\Delta x_0^2}\\right)^2}"
+   ]
+  ],
   "example": [
    "With ħ = 1 and Δx = 0.7, the momentum spread is Δp = 1/(2 × 0.7) ≈ 0.714, and the product is exactly 0.5.",
    "ħ = 1、Δx = 0.7 のとき、運動量の広がりは Δp = 1/(2 × 0.7) ≈ 0.714 で、積はちょうど 0.5 です。"
@@ -88,8 +110,8 @@
  },
  "bloch": {
   "body": [
-   "Every pure state of a qubit is a point on a sphere. Drag the gold tip over the sphere, or set the polar angle θ and the azimuth φ; drag anywhere else to turn the sphere. Press the precession button to let the state turn about z, as a spin does in a magnetic field along z: φ advances while θ, and with it P(0), stays fixed. On the right, the amplitudes α and β are drawn as arrows in the complex plane, and the bars give the probability of each outcome when the qubit is measured along z, x or y.",
-   "量子ビットの純粋状態はすべて球面上の1点で表されます。金色の先端を球面上でドラッグするか、極角 θ と方位角 φ を設定してください。それ以外の場所をドラッグすると球を回せます。歳差運動のボタンを押すと、z 方向の磁場の中のスピンのように、状態が z 軸のまわりを回ります。φ は進みますが、θ とそれに伴う P(0) は変わりません。右側には振幅 α と β を複素平面上の矢印で示し、棒グラフで z、x、y 方向に測定したときの各結果の確率を示します。"
+   "Every pure state of a qubit is a point on a sphere.\n\nTry: Drag the gold tip over the sphere, or set the polar angle θ and the azimuth φ; drag anywhere else to turn the sphere.\n\nPress the precession button to let the state turn about z, as a spin does in a magnetic field along z: φ advances while θ, and with it P(0), stays fixed. On the right, the amplitudes α and β are drawn as arrows in the complex plane, and the bars give the probability of each outcome when the qubit is measured along z, x or y.",
+   "量子ビットの純粋状態はすべて球面上の1点で表されます。\n\n試す：金色の先端を球面上でドラッグするか、極角 θ と方位角 φ を設定してください。それ以外の場所をドラッグすると球を回せます。\n\n歳差運動のボタンを押すと、z 方向の磁場の中のスピンのように、状態が z 軸のまわりを回ります。φ は進みますが、θ とそれに伴う P(0) は変わりません。右側には振幅 α と β を複素平面上の矢印で示し、棒グラフで z、x、y 方向に測定したときの各結果の確率を示します。"
   ],
   "example": [
    "At θ = 90°, φ = 0 the state is |+⟩ = (|0⟩ + |1⟩)/√2: a z measurement gives 0 or 1 with probability ½ each, while an x measurement gives + with certainty.",

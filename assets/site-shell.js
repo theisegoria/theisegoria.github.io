@@ -60,7 +60,7 @@
     const actions=header.querySelector('.ig-header-actions');let mobile=null;
     if(actions){mobile=button.cloneNode(true);mobile.classList.add('ig-search-compact');mobile.setAttribute('aria-label',t('Search','検索'));actions.prepend(mobile)}
     const dialog=document.createElement('dialog');dialog.className='ig-search-dialog';dialog.setAttribute('aria-label',t('Search this site','サイト内検索'));
-    dialog.innerHTML='<form method="dialog" class="ig-search-form"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="'+t('Search every page: a topic, a device, a word','すべてのページから探す：分野、機器、ことば')+'" aria-label="'+t('Search','検索')+'" aria-controls="ig-search-results"><button class="ig-search-close" value="close" aria-label="'+t('Close','閉じる')+'">Esc</button></form><div class="ig-search-status" role="status"></div><ul id="ig-search-results" role="listbox"></ul><p class="ig-search-foot">'+t('↑ ↓ to move · Enter to open · <a href="'+home+'library.html">Browse the whole library</a>','↑ ↓ で移動 · Enter で開く · <a href="'+home+'library.html">全コンテンツの一覧</a>')+'</p>';
+    dialog.innerHTML='<form method="dialog" class="ig-search-form"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="'+(matchMedia('(max-width:760px)').matches?t('Search every page','すべてのページから探す'):t('Search every page: a topic, a device, a word','すべてのページから探す：分野、機器、ことば'))+'" aria-label="'+t('Search','検索')+'" aria-controls="ig-search-results"><button class="ig-search-close" value="close" aria-label="'+t('Close','閉じる')+'">Esc<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form><div class="ig-search-status" role="status"></div><ul id="ig-search-results" role="listbox"></ul><p class="ig-search-foot">'+t('↑ ↓ to move · Enter to open · <a href="'+home+'library.html">Browse the whole library</a>','↑ ↓ で移動 · Enter で開く · <a href="'+home+'library.html">全コンテンツの一覧</a>')+'</p>';
     document.body.append(dialog);
     const input=dialog.querySelector('input'),list=dialog.querySelector('ul'),status=dialog.querySelector('.ig-search-status');
     const quick=[[t('Math encyclopedia','数学百科事典'),t('Every subject, with experiments','すべての分野と実験'),home+'math-encyclopedia/'],[t('Knowledge graph','知識グラフ'),t('How the topics connect','項目どうしのつながり'),home+'math-encyclopedia/graph.html'],[t('Reference sheets','参考シート'),t('Print-and-keep summaries','印刷して手元に置く要約'),home+'sheets/'],[t('Software','ソフトウェア'),t('My open-source projects','オープンソースのプロジェクト'),home+'projects.html'],[t('Library','全コンテンツ'),t('Everything, filterable','すべてを絞り込んで探す'),home+'library.html']];
@@ -144,6 +144,11 @@
     const fit=()=>navs.forEach(n=>n.toggleAttribute('data-overflow',n.scrollWidth>n.clientWidth+1&&n.scrollLeft+n.clientWidth<n.scrollWidth-4));
     fit();addEventListener('resize',fit);navs.forEach(n=>n.addEventListener('scroll',fit,{passive:true}));
   }
-  function start(){ready();try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  // Long display equations on pages with their own KaTeX: broken over several lines when one does not fit the screen.
+  function mathFit(){
+    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=1';document.head.append(x)};
+    addEventListener('load',()=>[0,600,2000].forEach((t)=>setTimeout(look,t)));addEventListener('resize',look);document.addEventListener('toggle',()=>setTimeout(look,60),true);
+  }
+  function start(){ready();try{mathFit()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

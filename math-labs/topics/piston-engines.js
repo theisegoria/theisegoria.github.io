@@ -280,7 +280,7 @@
       // efficiency against compression ratio
       L.h('p', 'lab-cap', c2, T('Ideal efficiency against compression ratio: Otto (blue) and Diesel at this cutoff ratio (orange). Drag the gold point.', '圧縮比に対する理想効率です。オットー（青）と、この締切比でのディーゼル（オレンジ）です。金色の点をドラッグしてください。'));
       const g = L.fig(c2, { x: [2, 24], y: [0, 0.8], aspect: 0.72, xlabel: T('compression ratio r', '圧縮比 r'), ylabel: 'η', maxH: 320 });
-      g.rect(8, 0, 5, 0.8, { c: 'c1', fill: 'c1', fo: 0.07, nostroke: true, layer: 'under' }); g.text(10.5, 0.77, T('petrol', 'ガソリン'), { small: true, c: 'c1', dy: 4 });
+      g.rect(8, 0, 5, 0.8, { c: 'c1', fill: 'c1', fo: 0.07, nostroke: true, layer: 'under' }); g.text(10.5, 0.77, T('gasoline', 'ガソリン'), { small: true, c: 'c1', dy: 4 });
       g.rect(14, 0, 8, 0.8, { c: 'c2', fill: 'c2', fo: 0.07, nostroke: true, layer: 'under' }); g.text(18, 0.77, T('diesel', 'ディーゼル'), { small: true, c: 'c2', dy: 4 });
       g.line(L.sample(2, 24, 200, (r) => [r, ottoEta(r)]), { c: 'c1', w: 2.6 });
       g.line(L.sample(2, 24, 200, (r) => [r, dieselEta(r, cut)]), { c: 'c2', w: 2.2, dash: dies ? false : '6 4' });

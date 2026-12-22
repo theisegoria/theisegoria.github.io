@@ -739,3 +739,28 @@ a:hover { color: var(--c-accent); text-decoration-color: currentColor; }
   :root:not([data-theme]) .th .th-dark { display: block; }
 }
 :root[data-theme="dark"] .index .th img { filter: none; }
+
+/* hub: subjects and their short subgroups fold on a phone; on a wider screen the headings are plain headings */
+.fold>summary{list-style:none;cursor:default}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .label{grid-column:2}.fold-mark{display:none}
+@media (max-width:760px){
+  .section.fold{padding:0;border-top:1px solid var(--c-rule)}.section.fold:last-of-type{border-bottom:1px solid var(--c-rule)}
+  .fold>summary.section-head{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:var(--s-1) var(--s-3);min-height:64px;margin:0;padding:var(--s-3) 0;cursor:pointer}
+  .fold>summary .label,.fold>summary.section-head .label{grid-column:2;justify-self:end;white-space:nowrap;font-size:var(--t-meta)}
+  .fold>summary h2{font-size:1.375rem;line-height:1.25}.fold>summary h3{font-size:1.125rem;line-height:1.35}
+  .subsection.fold,.subsection.fold:first-of-type{padding:0;border-top:1px solid var(--c-rule)}.subsection.fold>summary.section-head{min-height:56px;padding-left:var(--s-4)}
+  .subsection.fold>.index{margin-left:var(--s-4)}
+  .fold-mark{display:block;color:var(--c-muted);transition:transform .18s}.fold[open]>summary>.fold-mark{transform:rotate(180deg)}
+  body nav.ig-page-nav.math-hub-nav{display:none}
+  .fold[id]{scroll-margin-top:calc(var(--ig-header-h,71px) + var(--s-2))}
+}
+
+/* rows on a phone: one 88 px figure and the text, the date under the description */
+@media (max-width:760px) and (min-width:421px){
+  .is-rows .index > a, .is-rows .index:has(> a > .th) > a, #research .index > a{grid-template-columns:88px minmax(0,1fr);column-gap:var(--s-4)}
+  .is-rows .index .th{width:88px;grid-row:1 / span 3}
+  .is-rows .index :is(.t,.d), #research .index :is(.t,.d){grid-column:2}
+  .is-rows .index .m, .is-rows .index .tail, #research .index .tail{grid-column:2;grid-row:auto;white-space:normal}
+  .is-rows .index > a:not(:has(> .th)), #research .index > a:not(:has(> .th)){grid-template-columns:minmax(0,1fr)}
+  .is-rows .index > a:not(:has(> .th)) > *, #research .index > a:not(:has(> .th)) > *{grid-column:1}
+}

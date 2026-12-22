@@ -519,7 +519,7 @@
   const CMD = [0.03, 0.04, 0.003];                          // full-stick roll, pitch and yaw moment coefficients
   const SC3 = 1.5;
   // a thin flying wing: sharp biconvex sections about 2% thick outboard, blending into a low centre body about 3.5%
-  // thick; |eta| is smoothed for the skin only, so the centreline carries no crease
+  // thick; |eta| is smoothed for the skin only, so the centerline carries no crease
   const sab = (eta) => Math.sqrt(eta * eta + 0.0025);
   const thick = (eta) => (xLE(sab(eta)) - xTE(sab(eta))) * (0.021 + 0.015 * Math.exp(-((eta / 0.3) ** 2)));
   const prof = (u, eta) => { const w = Math.exp(-((eta / 0.3) ** 2)), bic = 4 * u * (1 - u), rnd = Math.sqrt(Math.max(0, u)) * (1 - u) / 0.3849; return (1 - w) * bic + w * (0.5 * bic + 0.5 * rnd); };

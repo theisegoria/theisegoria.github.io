@@ -17,8 +17,8 @@
      Crossings are found as segment intersections; over/under comes from z, or, with o.alternate, by
      alternating along the curve (Gauss parity makes that consistent on any planar closed curve).
      Returns the crossings with their signs, the writhe, the arcs (between under-passes, as parameter
-     intervals), the colouring matrix (2·over − in − out per crossing), the determinant (a minor of it)
-     and the number of tricolourings. */
+     intervals), the coloring matrix (2·over − in − out per crossing), the determinant (a minor of it)
+     and the number of tricolorings. */
   function segInt(a, b, c, d) {
     const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
     const den = rx * sy - ry * sx; if (Math.abs(den) < 1e-14) return null;
@@ -86,7 +86,7 @@
     }
     return sign * M[n - 1][n - 1];
   }
-  // brute force: colourings of the m arcs with q colours satisfying 2·over − in − out ≡ 0 (mod q) at every crossing
+  // brute force: colorings of the m arcs with q colours satisfying 2·over − in − out ≡ 0 (mod q) at every crossing
   function countColourings(M, m, q) {
     if (!M.length || m === 0) return q;
     const rows = M.map((r) => { const nz = []; r.forEach((v, a) => { if (v) nz.push([a, v]); }); return nz; });
@@ -172,7 +172,7 @@
     pts.push(...hermite([xc + hc, yt], [0, K], [xa, h], [K, 0], 60));
     return pts;
   }
-  // the five knots of the colouring experiment: name, crossing count, generator
+  // the five knots of the coloring experiment: name, crossing count, generator
   const KNOTS = [
     { name: ['unknot', '自明な結び目'], sym: '0₁', gen: () => twistShadow(0) },
     { name: ['trefoil', '三葉結び目'], sym: '3₁', gen: () => torusShadow(3) },
@@ -264,9 +264,9 @@
         { k: T('crossings', '交点の数'), v: String(dg.n), tone: 'key' },
         { k: T('writhe Σ sign', 'ライズ Σ 符号'), v: fmt(dg.writhe, 0), tone: move === 0 ? 'warn' : 'good' },
         { k: T('determinant', '行列式'), v: String(dg.det), tone: 'good' },
-        { k: T('tricolourings', '三彩色の数'), v: String(dg.tri) },
-      ], [T('R1 adds one crossing and changes the writhe by exactly one; the determinant and the number of tricolourings do not move. Writhe is a property of the diagram, not of the knot.', 'R1 は交点を一つ増やし、ライズをちょうど 1 だけ変えます。行列式と三彩色の数は動きません。ライズは結び目ではなく図の性質です。'),
-        T('R2 adds two crossings of opposite sign, so the writhe is unchanged, and so are the determinant and the tricolourings.', 'R2 は符号が逆の交点を二つ加えるので、ライズは変わらず、行列式と三彩色の数も変わりません。'),
+        { k: T('tricolorings', '三彩色の数'), v: String(dg.tri) },
+      ], [T('R1 adds one crossing and changes the writhe by exactly one; the determinant and the number of tricolorings do not move. Writhe is a property of the diagram, not of the knot.', 'R1 は交点を一つ増やし、ライズをちょうど 1 だけ変えます。行列式と三彩色の数は動きません。ライズは結び目ではなく図の性質です。'),
+        T('R2 adds two crossings of opposite sign, so the writhe is unchanged, and so are the determinant and the tricolorings.', 'R2 は符号が逆の交点を二つ加えるので、ライズは変わらず、行列式と三彩色の数も変わりません。'),
         T('R3 keeps the number of crossings and every sign. The instant the middle strand passes through the crossing is the only non-generic moment of the move.', 'R3 は交点の数もすべての符号も保ちます。真ん中のひもが交点を通り過ぎる瞬間だけが、この移動で一般的でない唯一の瞬間です。')][move]);
       let last = draw(1); mark(1); readout(last);
       st.anim = L.animator(ctx.host, (dt, t, lab) => {
@@ -278,7 +278,7 @@
     },
   };
 
-  /* ---------- 2. colouring a knot ---------- */
+  /* ---------- 2. coloring a knot ---------- */
   const COL = ['c1', 'c2', 'hl'];
   D['tricolour'] = {
     render(ctx, v) {
@@ -304,7 +304,7 @@
       let sat = 0;
       dg.X.forEach((c, i) => { const good = rowOK(dg.M[i], col, 3); if (good) sat++; f.text(c.x, c.y, good ? '✓' : '✗', { small: true, c: 'ink', dx: 0, dy: -9, layer: 'over' }); });
       const valid = sat === dg.n, trivial = col.every((c) => c === col[0]);
-      // right: the colouring matrix
+      // right: the coloring matrix
       L.h('p', 'lab-cap', c2, T('The coloring matrix: one row per crossing (2 at the over-arc, −1 at the two under-arcs), one column per arc. A coloring is valid when every row sums to 0 mod 3 with the colors as 0, 1, 2. The determinant is any (n−1)×(n−1) minor.', '彩色行列です。行が交点（上側の弧に 2、下側の二本の弧に −1）、列が弧です。色を 0, 1, 2 とみなして各行の和が mod 3 で 0 になるとき、彩色は正しいものです。行列式は任意の (n−1)×(n−1) 小行列式です。'));
       const rows = Math.max(1, dg.n), cols = Math.max(1, m), W = cols + 2.6, H = rows + 1.6;
       const g = L.fig(c2, { x: [0, W], y: [0, H], equal: true, axes: false, maxH: 300 });
@@ -321,13 +321,13 @@
       const gq = gcd(q, dg.det), can = gq > 1;
       ctx.readout([
         { k: T('crossings satisfied', '規則を満たす交点'), v: `${sat} / ${dg.n}`, tone: valid ? 'good' : 'warn' },
-        { k: T('valid tricolouring', '正しい三彩色'), v: valid ? (trivial ? T('yes (trivial)', 'はい（自明）') : T('yes', 'はい')) : T('no', 'いいえ'), tone: valid && !trivial ? 'good' : undefined },
-        { k: T('tricolourings of this diagram', 'この図の三彩色の数'), v: String(dg.tri), tone: 'key' },
+        { k: T('valid tricoloring', '正しい三彩色'), v: valid ? (trivial ? T('yes (trivial)', 'はい（自明）') : T('yes', 'はい')) : T('no', 'いいえ'), tone: valid && !trivial ? 'good' : undefined },
+        { k: T('tricolorings of this diagram', 'この図の三彩色の数'), v: String(dg.tri), tone: 'key' },
         { k: T('determinant', '行列式'), v: String(dg.det), tone: 'key' },
         { k: `gcd(${q}, det)`, v: String(gq) },
         { k: T(`nontrivially ${q}-colourable`, `非自明な ${q}-彩色が可能`), v: can ? T('yes', 'はい') : T('no', 'いいえ'), tone: can ? 'good' : undefined },
         { k: T(`${q}-colorings (brute force)`, `${q}-彩色の数（総当たり）`), v: String(st.counts[q]) },
-      ], T(`A knot is nontrivially n-colorable exactly when gcd(n, det) > 1. Tricolourings always number 3·3ʲ for some j, the 3 trivial ones included, so ${KNOTS[k].sym} has ${dg.tri}: ${dg.tri === 3 ? 'only the trivial colourings' : 'six nontrivial ones on top of the trivial three'}.`, `結び目が非自明に n-彩色できるのは、ちょうど gcd(n, det) > 1 のときです。三彩色の数はつねに、自明な 3 通りを含めて 3·3ʲ の形になるので、${KNOTS[k].sym} では ${dg.tri} 通りです。${dg.tri === 3 ? '自明な彩色しかありません。' : '自明な 3 通りに加えて非自明なものが 6 通りあります。'}`));
+      ], T(`A knot is nontrivially n-colorable exactly when gcd(n, det) > 1. Tricolourings always number 3·3ʲ for some j, the 3 trivial ones included, so ${KNOTS[k].sym} has ${dg.tri}: ${dg.tri === 3 ? 'only the trivial colorings' : 'six nontrivial ones on top of the trivial three'}.`, `結び目が非自明に n-彩色できるのは、ちょうど gcd(n, det) > 1 のときです。三彩色の数はつねに、自明な 3 通りを含めて 3·3ʲ の形になるので、${KNOTS[k].sym} では ${dg.tri} 通りです。${dg.tri === 3 ? '自明な彩色しかありません。' : '自明な 3 通りに加えて非自明なものが 6 通りあります。'}`));
     },
   };
 

@@ -166,7 +166,7 @@
         fallback() {
           st.flat = true; st.v3.replaceChildren();
           const q = L.fig(st.v3, { x: [-32, 32], y: [-32, 32], equal: true, axes: false, grid: false, maxH: 420 });
-          q.circle(0, 0, 2, { c: 'ink', fill: true, fo: 1 }); q.circle(0, 0, 3, { c: 'muted', dash: true }); q.circle(0, 0, 6, { c: 'c3', dash: true });
+          q.circle(0, 0, 2, { c: 'muted', fill: 'void', fo: 1, w: 1 }); q.circle(0, 0, 3, { c: 'muted', dash: true }); q.circle(0, 0, 6, { c: 'c3', dash: true });
           q.line(o.pts.filter((_, i) => i % 4 === 0).map((p) => [Math.min(p[0], 40) * Math.cos(p[1]), Math.min(p[0], 40) * Math.sin(p[1])]), { c: 'c1', w: 1.6 });
           q.dot(r0, 0, { c: 'hl', r: 5 });
         },
@@ -207,7 +207,7 @@
       if (Number.isFinite(al) && al <= 4 * PI && b >= 4) g.dot(b, al, { c: 'hl', r: 5 });
       L.h('p', 'lab-cap', c2, T(tx`The chosen ray in the plane of its orbit: horizon black, photon sphere dashed at \(r=3M\).`, tx`選んだ光線を、その軌道面の中で描いたものです。地平線は黒、光子球は \(r=3M\) の破線です。`));
       const q = L.fig(c2, { x: [-16, 16], y: [-11, 11], equal: true, maxH: 300, axes: false, grid: false });
-      q.circle(0, 0, 2, { c: 'ink', fill: 'ink', fo: 1 }); q.circle(0, 0, 3, { c: 'muted', dash: '3 3' });
+      q.circle(0, 0, 2, { c: 'muted', fill: 'void', fo: 1, w: 1 }); q.circle(0, 0, 3, { c: 'muted', dash: '3 3' });
       const pts = ray.pts.map((p) => [p[0] * Math.cos(p[1]), p[0] * Math.sin(p[1])]).filter((p) => Math.abs(p[0]) < 40 && Math.abs(p[1]) < 40);
       q.line([[40, b], ...pts], { c: 'c2', w: 2 });
       q.line([[16, b], [-16, b]], { c: 'muted', w: 1, dash: '2 4' });

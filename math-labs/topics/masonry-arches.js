@@ -17,7 +17,7 @@
    * Buttress: a rectangular pier pushed at its top by a flying buttress, loaded by its own weight and a pinnacle.
    */
   const GAMMA = 22;   // kN/m^3, limestone or sandstone masonry
-  // centreline pieces of the arch, each [cx, cy, R, a0, a1] (angles of the centreline point about the piece's centre)
+  // centerline pieces of the arch, each [cx, cy, R, a0, a1] (angles of the centerline point about the piece's centre)
   function shape(kind, span) {
     if (kind === 1) { const a = 60 * DEG, R = span / (2 * Math.sin(a)), cy = -R * Math.cos(a); return { pieces: [[0, cy, R, PI / 2 + a, PI / 2 - a]], R, rise: R - R * Math.cos(a) }; }
     if (kind === 2) { const s = span, R = s, h = s * Math.sin(PI / 3); return { pieces: [[s / 2, 0, R, PI, 2 * PI / 3], [-s / 2, 0, R, PI / 3, 0]], R, rise: h }; }

@@ -116,10 +116,10 @@
     // E27 screw base: rolled thread, insulator and centre contact
     const th = [[0.01, 0], [5, 0], [5.4, 1.2], [9.5, 3.2], [12.6, 4.2]]; for (let k = 0; k < 6; k++) th.push([13.6, 5.2 + k * 3.6], [12.4, 7 + k * 3.6]); th.push([13.6, 26.8], [13.6, 28], [12.8, 28]); for (let k = 5; k >= 0; k--) th.push([11.6, 7 + k * 3.6], [12.8, 5.2 + k * 3.6]); th.push([11.8, 4.6], [9.3, 3.6], [0.01, 0.6]);
     lathe(th, nickel); lathe([[0.01, -0.6], [4.6, -0.6], [4.6, 0.3], [0.01, 0.3]], nickel, 0, TAU); lathe([[4.8, 0.2], [9.6, 3.0], [9.2, 3.4], [4.8, 0.9]], dark, 0, TAU);
-    // body: aluminium heat sink inside a plastic shell, widening to the LED board
+    // body: aluminum heat sink inside a plastic shell, widening to the LED board
     const sink = lathe([[12.5, 28.6], [14.2, 30], [18, 40], [24, 54], [27.5, 62], [27.5, 64.5], [25.8, 64.5], [25.8, 62.6], [22.4, 54.6], [16.6, 41], [13, 31.2], [12.5, 30.6]], alu);
     lathe([[13.4, 28], [15, 29.4], [19, 39.6], [25, 53.6], [28.8, 62], [28.8, 66], [27.6, 66], [27.6, 62.2], [24.1, 54], [18.1, 40], [14.3, 30], [13.4, 29]], sinkMat);
-    // LED board: aluminium-core disc with twelve chips under yellow phosphor
+    // LED board: aluminum-core disc with twelve chips under yellow phosphor
     lathe([[0.01, 64.6], [25.6, 64.6], [25.6, 66], [0.01, 66]], white, 0, TAU);
     const leds = []; const ledMat = S.mat('#f2d24a', { rough: 0.4, glow: 0.6, glowColour: '#fff3b0' });
     for (let k = 0; k < 12; k++) { const a = (k / 12) * TAU, m = box(3.5, 2.8, 0.7, 17 * Math.cos(a), 17 * Math.sin(a), 66.4, ledMat); m.rotation.z = a; leds.push(m); }

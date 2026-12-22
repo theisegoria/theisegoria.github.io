@@ -78,7 +78,6 @@ def page(ja):
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/software/">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/software/">
 <script src="/assets/lang.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/isegoria.css?v=202612072">
 <link rel="stylesheet" href="/assets/research.css?v=20261221">
 </head>

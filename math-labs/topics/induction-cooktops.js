@@ -16,7 +16,7 @@
     { en: 'cast iron', ja: '鋳鉄', rho: 1.0e-7, mu: 200, t: 4e-3, k: 50, R: 4.0 },
     { en: 'magnetic stainless steel', ja: '磁性ステンレス', rho: 6.0e-7, mu: 100, t: 0.8e-3, k: 25, R: 5.0 },
     { en: 'non-magnetic stainless steel', ja: '非磁性ステンレス', rho: 7.2e-7, mu: 1, t: 0.8e-3, k: 16, R: 1.1 },
-    { en: 'aluminium', ja: 'アルミニウム', rho: 2.8e-8, mu: 1, t: 3e-3, k: 230, R: 0.16 },
+    { en: 'aluminum', ja: 'アルミニウム', rho: 2.8e-8, mu: 1, t: 3e-3, k: 230, R: 0.16 },
     { en: 'copper', ja: '銅', rho: 1.7e-8, mu: 1, t: 2e-3, k: 400, R: 0.12 },
   ];
   const skin = (rho, mu, f) => Math.sqrt(rho / (PI * f * MU0 * mu));
@@ -101,7 +101,7 @@
       PANS.forEach((q, i) => a.line(L.sample(1, 2.2, 40, (x) => lg(skin(q.rho, q.mu, 10 ** x * 1000) * 1000)), { c: i === v.pan ? 'c1' : 'muted', w: i === v.pan ? 2.8 : 1.3 }));
       a.handle(lg(v.f), lg(d * 1000), { c: 'hl', axis: 'x', bounds: [1, 2.2, -2, 1], label: T('frequency', '周波数'), onDrag: (x) => ctx.set('f', clamp(Math.round(10 ** x), 10, 150)) });
       L.setText(L.h('p', 'lab-cap', c2), T(tx`Resistance of one square of each pan base as the induced current sees it, at \(${v.f}\) kHz. A thin current layer in a poor conductor is a large resistance, and for the same coil current the heat is in proportion to it. Aluminum and copper conduct too well and too deeply: the same current makes a few per cent of the heat.`, tx`\(${v.f}\) kHz で、誘導電流から見た鍋の底の正方形一つ分の抵抗です。伝導の悪い金属の薄い電流層は大きな抵抗になり、同じコイル電流なら、発熱はこれに比例します。アルミニウムと銅は電気をよく通しすぎ、電流も深く入りすぎるので、同じ電流でも熱は数パーセントしか生じません。`));
-      const top = Math.max(...PANS.map((q) => rs(q, f))) * 1e3 * 1.2, b = L.fig(c2, { x: [0.4, 5.6], y: [0, top], aspect: 0.7, maxH: 340, ylabel: T('surface resistance (mΩ per square)', '表面抵抗（mΩ/□）'), ticksX: PANS.map((q, i) => [i + 1, T(['cast iron', 'steel', 'stainless', 'aluminium', 'copper'][i], ['鋳鉄', '鋼', 'ステンレス', 'アルミ', '銅'][i])]) });
+      const top = Math.max(...PANS.map((q) => rs(q, f))) * 1e3 * 1.2, b = L.fig(c2, { x: [0.4, 5.6], y: [0, top], aspect: 0.7, maxH: 340, ylabel: T('surface resistance (mΩ per square)', '表面抵抗（mΩ/□）'), ticksX: PANS.map((q, i) => [i + 1, T(['cast iron', 'steel', 'stainless', 'aluminum', 'copper'][i], ['鋳鉄', '鋼', 'ステンレス', 'アルミ', '銅'][i])]) });
       PANS.forEach((q, i) => { const y = rs(q, f) * 1e3; b.rect(i + 0.68, 0, 0.64, y, { c: i === v.pan ? 'c1' : 'muted', fill: i === v.pan ? 'c1' : 'muted', fo: 0.6 }); b.text(i + 1, y, fmt(y, y < 0.1 ? 3 : 2), { small: true, dy: -8 }); });
       L.legend(ctx.host, [{ c: 'c1', label: T('the chosen pan', '選んだ鍋') }, { c: 'muted', label: T('the others', 'ほかの鍋') }]);
       ctx.readout([
