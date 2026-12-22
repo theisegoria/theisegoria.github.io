@@ -104,6 +104,7 @@
   };
   // Curated cross-links the encyclopedia has always drawn.
   const CROSS = {
+    'category-theory': ['homology', 'modules', 'graph-theory'],
     'information-theory': ['coding-theory', 'statistical-mechanics', 'quantum-information'],
     'optimization': ['linear-programming', 'numerical-linear-algebra', 'numerical-analysis', 'calculus-of-variations'],
     'calculus-of-variations': ['classical-mechanics', 'lagrangian-mechanics', 'riemannian-geometry', 'differential-geometry', 'path-integrals', 'optimization'],
@@ -374,6 +375,7 @@
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
+    'category-theory': ['order-theory', 'group-theory'],
     'compact-objects': ['quantum-many-body', 'stellar-astrophysics'],
     'galaxies-dark-matter': ['classical-mechanics', 'general-relativity'],
     'early-universe': ['cosmology', 'statistical-mechanics', 'nuclear-physics'],

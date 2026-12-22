@@ -1392,6 +1392,7 @@ seealso_reading={'probability-inference', 'partial-differential-equations', 'mea
 extra_seealso={'measure-theory': [('/lebesgue-integration/', 'Lebesgue integration, from measure to calculation', 'ルベーグ積分：測度から計算まで', '/ja/lebesgue-integration/'), ('/lebesgue-integration/lab.html', 'Lebesgue integration lab: build area from level sets', 'ルベーグ積分実験室：レベル集合から面積を構築する', '/ja/lebesgue-integration/lab.html'), ('/lebesgue-vs-riemann/', 'Lebesgue versus Riemann integration', 'ルベーグ積分とリーマン積分', '/ja/lebesgue-vs-riemann/')], 'probability-inference': [('/gamma-beta/', 'Gamma and Beta: an integral laboratory', 'ガンマとベータ：積分実験室', '/ja/gamma-beta/')], 'partial-differential-equations': [('/laurent-bessel-lab/', 'Laurent series and Bessel functions: a visual math lab', 'ローラン級数とベッセル関数：視覚的な数学実験室', '/laurent-bessel-lab/')], 'optimization': [('/linear-programming/', 'Linear programming and network flows: simplex, duality and max-flow min-cut', '線形計画法とネットワークフロー：単体法、双対性、最大流最小カット', '/ja/linear-programming/')]}
 # Sources are paired with the experiment they support.
 extra_sources={
+ 'cat-adjunctions': ('Tom Leinster · Basic Category Theory (Cambridge, 2014)', 'https://arxiv.org/pdf/1612.09375'),
  'cancellation':('David Goldberg · Floating-Point Arithmetic','https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html'),
  'interpolation':('Chebfun · Approximation Theory, §4.7','https://www.chebfun.org/docs/guide/guide04.html'),
  'clt':('Brown University · Probability Distributions','https://seeing-theory.brown.edu/probability-distributions/'),
