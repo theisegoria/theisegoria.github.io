@@ -149,6 +149,20 @@
     let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=1';document.head.append(x)};
     addEventListener('load',()=>[0,600,2000].forEach((t)=>setTimeout(look,t)));addEventListener('resize',look);document.addEventListener('toggle',()=>setTimeout(look,60),true);
   }
-  function start(){ready();try{mathFit()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  /* Phone: a table that would scroll sideways becomes stacked rows, each value beside its column heading. */
+  function tables(){
+    const m=matchMedia('(max-width:760px)');
+    const heads=(t)=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r&&r.cells.length>1?[...r.cells]:null};
+    const fit=()=>{for(const t of document.querySelectorAll('main table')){
+      if(!m.matches){t.classList.remove('ig-stack');continue}
+      if(t.classList.contains('ig-stack')||!t.getClientRects().length||t.closest('.katex,[data-no-stack]')||t.querySelector('[rowspan]:not([rowspan="1"])'))continue;
+      let e=t,wide=t.getBoundingClientRect().right>innerWidth+2;while(!wide&&e&&e!==document.body){wide=e.scrollWidth>e.clientWidth+2&&/auto|scroll|hidden|clip/.test(getComputedStyle(e).overflowX);e=e.parentElement}
+      const h=wide&&heads(t);if(!h)continue;const row=h[0].parentElement;row.classList.add('ig-stack-head');
+      for(const r of t.rows){if(r===row)continue;let i=0;for(const c of r.cells){const n=c.colSpan,k=i;i+=n;if(c.dataset.label!==undefined)continue;c.dataset.label=n>=h.length?'':h.slice(k,k+n).map((x)=>x.textContent.trim().replace(/\s+/g,' ')).join(', ');if(c.childNodes.length>1){const d=document.createElement('div');d.append(...c.childNodes);c.append(d)}c.setAttribute('role',c.tagName==='TH'?'rowheader':'cell')}r.setAttribute('role','row')}
+      t.setAttribute('role','table');t.classList.add('ig-stack');
+    }};
+    fit();addEventListener('load',()=>setTimeout(fit,300));addEventListener('resize',fit);document.addEventListener('toggle',()=>setTimeout(fit,30),true);
+  }
+  function start(){ready();try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

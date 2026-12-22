@@ -31,7 +31,8 @@ do not exist yet in content.json are simply left out of graph.js.
 1. `math-labs/additions/NNN-S.py`: exactly one `add_expansion(...)` call in the
    same shape as `batch-six.py` (read it for the argument order: slug, titles,
    descriptions, group, prerequisite text en/ja, source name, source url, then
-   three `L(...)` entries). Every lab has body, formula (KaTeX), worked example,
+   three `L(...)` entries). Every lab has body (paragraphs and a `Try: ` line), formula (a list, one
+   equation per item, each fitting 350 px: KIT.md "Equations, paragraphs and order"), worked example,
    caution, question and answer, all in both languages, and `p(...)` params.
    Source: a real, reputable, currently reachable reference (lecture notes,
    OCW, a standard textbook site). Check the URL resolves with curl.
@@ -137,6 +138,7 @@ rm -rf /tmp/thumbs
 THUMBS_GPU=1 node tools/shoot-thumbs.cjs /tmp/thumbs <S1> <S2>
 THUMBS_GPU=1 node tools/shoot-thumbs.cjs /tmp/thumbs --dark <S1> <S2>
 python3 tools/thumbs.py /tmp/thumbs && python3 tools/build-math-hub.py
+NODE_PATH=$(npm root -g) node tools/check-fit.cjs --touch --port=8770 $S   # must end with 0 and 0
 ```
 
 Look at all four files in `assets/thumbs/`: the figure should fill the plate and

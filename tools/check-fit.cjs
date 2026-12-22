@@ -8,7 +8,7 @@
  *   python3 -m http.server 8785 &
  *   NODE_PATH=$(npm root -g) node tools/check-fit.cjs                     every page in sitemap.xml
  *   NODE_PATH=$(npm root -g) node tools/check-fit.cjs lagrangian-mechanics optics
- *   options: --port=8785 --touch --json=out.json --jobs=6 --only=390
+ *   options: --port=8785 --touch --json=out.json --jobs=4 --only=390 --fast (equations only: figures are not drawn)
  * Exits 1 when something does not fit. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const A = process.argv.slice(2), opt = (k, d) => { const f = A.find((x) => x === '--' + k || x.startsWith('--' + k + '=')); return f ? (f.includes('=') ? f.split('=')[1] : true) : d; };
@@ -29,7 +29,7 @@ const probe = ([touch, w]) => {
   if (out.page > 0) for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect(); if (r.width && r.right > W + 1 && !e.closest('svg') && getComputedStyle(e).position !== 'fixed') { let p = e.parentElement, cut = false; while (p && p !== document.body) { if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) { cut = true; break; } p = p.parentElement; } if (!cut) { out.wide.push((e.tagName + '.' + (e.className.baseVal ?? e.className)).slice(0, 60) + ' +' + Math.round(r.right - W)); if (out.wide.length > 3) break; } } }
   if (touch) {
     const seen = new Set(), add = (L, s) => { if (!seen.has(s) && L.length < 12) { seen.add(s); L.push(s); } };
-    for (const e of document.querySelectorAll('main button, main select, main input, main summary, main [role=tab], main [role=radio], main nav a, main .links a, header button')) {
+    for (const e of document.querySelectorAll('main button, main select, main input, main summary, main [role=tab], main [role=radio], main nav a, main .links a, main .tail a, header button')) {
       const r = e.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue; const label = e.closest('label');
       if (/^(checkbox|radio)$/.test(e.type) && label && label.getBoundingClientRect().height >= 43.5) continue;
       const a = getComputedStyle(e, '::after'), extra = a.content !== 'none' && a.position === 'absolute' ? Math.max(0, -parseFloat(a.top) || 0) + Math.max(0, -parseFloat(a.bottom) || 0) : 0;
@@ -41,14 +41,18 @@ const probe = ([touch, w]) => {
   return out;
 };
 (async () => {
-  const b = await chromium.launch({ channel: 'chrome', args: ['--headless=new', '--disable-gpu'] }), bad = {}, only = +opt('only', 0); let done = 0;
-  const jobs = pages.flatMap((u) => [390, 1280].filter((w) => !only || w === only).map((w) => [u, w]));
-  await Promise.all(Array.from({ length: +opt('jobs', 6) }, async () => {
-    const C = {}; for (const w of [390, 1280]) { C[w] = await (await b.newContext({ viewport: { width: w, height: w < 800 ? 844 : 900 }, isMobile: w < 800, hasTouch: w < 800, timezoneId: 'Australia/Melbourne', locale: 'en-US' })).newPage(); await C[w].route(/\.(webp|png|jpe?g|glb|gltf|hdr|mp4|woff2?\?x)$|analytics|three.*\.js|three3d/, (r) => r.abort()); }
-    for (let j; (j = jobs.shift());) { const [u, w] = j, p = C[w];
-      try { await p.goto(base + u, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('load', { timeout: 15000 }).catch(() => {}); await p.evaluate(async () => { await document.fonts.ready; const H = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(H, 24000); y += 2400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); }); await p.waitForTimeout(350);
-        const r = await p.evaluate(probe, [touch && w < 800, w]); if (r.page > 0 || r.eq.length || r.small.length || r.tiny.length) bad[u + ' @' + w] = r;
-      } catch (e) { bad[u + ' @' + w] = { error: String(e.message).slice(0, 120) }; await p.goto('about:blank').catch(() => {}); }
+  const launch = () => chromium.launch({ channel: 'chrome', args: ['--headless=new', '--disable-gpu'] }), bad = {}, only = +opt('only', 0), fast = !!opt('fast', false); let done = 0, b = await launch(), again = null;
+  const jobs = pages.flatMap((u) => [390, 1280].filter((w) => !only || w === only).map((w) => [u, w, 0]));
+  const open = async (w) => { if (!b.isConnected()) { again = again || launch().then((x) => { b = x; again = null; }); await again; }
+    const p = await (await b.newContext({ viewport: { width: w, height: w < 800 ? 844 : 900 }, isMobile: w < 800, hasTouch: w < 800, timezoneId: 'Australia/Melbourne', locale: 'en-US' })).newPage(); await p.route(/\.(webp|png|jpe?g|glb|gltf|hdr|mp4)(\?|$)|analytics|three.*\.js|three3d/, (r) => r.abort()); return p; };
+  await Promise.all(Array.from({ length: +opt('jobs', 4) }, async () => {
+    const C = {};
+    for (let j; (j = jobs.shift());) { const [u, w, tries, slow] = j; // a page with a finding is opened a second time with a longer wait before it is reported
+      try { const p = C[w] = C[w] || await open(w);
+        await p.goto(base + u, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
+        await p.evaluate(async (fast) => { await document.fonts.ready; if (fast) return; const H = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(H, 24000); y += 2400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); }, fast); await p.waitForTimeout(slow ? 2500 : 350);
+        const r = await p.evaluate(probe, [touch && w < 800, w]); if (r.page > 0 || r.eq.length || r.small.length || r.tiny.length) { if (!slow) { jobs.push([u, w, tries, true]); continue; } bad[u + ' @' + w] = r; }
+      } catch (e) { const p = C[w]; C[w] = null; p?.context().close().catch(() => {}); if (tries < 2) { jobs.push([u, w, tries + 1, slow]); continue; } bad[u + ' @' + w] = { error: String(e.message).slice(0, 120) }; }
       if (++done % 100 === 0) process.stderr.write(`${done} `); }
   }));
   await b.close(); if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify(bad, null, 1));

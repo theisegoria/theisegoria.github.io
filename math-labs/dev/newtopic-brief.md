@@ -27,6 +27,11 @@ Lab ids must be unique across all topics (grep math-labs/content.json and math-l
 At least one lab is a three.js scene through L.view3d with a 2D view beside it (`lab-row is-wide`), a 2D
 fallback, and direct manipulation (S.handle). Mathematical and physical accuracy is non-negotiable.
 
+## Equations and paragraphs
+Follow KIT.md "Equations, paragraphs and order": `body` in short paragraphs with one `Try: ` / `試す：` paragraph, `formula`
+as a list with one equation per item, broken by hand to fit 350 px. `node tools/check-fit.cjs S --touch` must report 0.
+Give the topic its hub subgroup (`part`, see GROUP_PARTS in tools/build-math-hub.py).
+
 ## Coordination rules
 - Do NOT edit any shared file: math-labs/graph.js, tools/math-encyclopedia.json, math-labs/queue.json,
   math-labs/*.js (experience, three3d, practice, app), labs.css, build.py, integrate.py, assets/, tools/,

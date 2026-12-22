@@ -23,18 +23,22 @@ The experiments put each idea to work: a bead on a hoop spun by a motor, whose s
 L('lagr-bead-hoop','1. Generalized coordinates: a bead on a spinning hoop','1. 一般化座標：回転する輪の上のビーズ',
  r"""A bead slides without friction on a circular hoop of radius \(R\), and a motor turns the hoop about its vertical diameter at a fixed rate \(\Omega\). In Cartesian coordinates this needs the bead's three positions, two constraint forces and the motor's torque. In Lagrange's method it needs one number, the angle \(\theta\) from the bottom.
 
+Try: Drag the bead in the 3D scene to release it elsewhere, and drag \(\Omega\) across \(\Omega_c\) on the bifurcation diagram.
+
 The bead moves along the hoop with speed \(R\dot\theta\) and is carried round the axis with speed \(R\Omega\sin\theta\), so \(T=\tfrac m2R^2(\dot\theta^2+\Omega^2\sin^2\theta)\), and \(V=-mgR\cos\theta\). The Euler–Lagrange equation gives \(\ddot\theta=\sin\theta\,(\Omega^2\cos\theta-g/R)\), with no constraint force in sight.
 
 Everything follows from the effective potential \(U_{\rm eff}=-mgR\cos\theta-\tfrac m2R^2\Omega^2\sin^2\theta\): below \(\Omega_c=\sqrt{g/R}\) the bottom is a well; above it the bottom becomes a hilltop and two new wells appear at \(\cos\theta^*=g/R\Omega^2\), a pitchfork bifurcation.
 
-The constraint forces come back afterwards, from \(m\mathbf a=\mathbf N+m\mathbf g\), if you want them. Drag the bead in the 3D scene to release it elsewhere, and drag \(\Omega\) across \(\Omega_c\) on the bifurcation diagram.""",
+The constraint forces come back afterwards, from \(m\mathbf a=\mathbf N+m\mathbf g\), if you want them.""",
  r"""摩擦のない半径 \(R\) の円い輪の上をビーズが滑り、モーターが輪を鉛直な直径のまわりに一定の速さ \(\Omega\) で回します。デカルト座標では、ビーズの三つの位置、二つの拘束力、モーターのトルクが必要です。ラグランジュの方法では必要な数は一つ、底からの角度 \(\theta\) だけです。
+
+試す：3D の図でビーズをドラッグすると別の位置から放せます。分岐図の上で \(\Omega\) を \(\Omega_c\) の前後にドラッグしてください。
 
 ビーズは輪に沿って速さ \(R\dot\theta\) で動き、軸のまわりに速さ \(R\Omega\sin\theta\) で運ばれるので、\(T=\tfrac m2R^2(\dot\theta^2+\Omega^2\sin^2\theta)\)、\(V=-mgR\cos\theta\) です。オイラー・ラグランジュ方程式から \(\ddot\theta=\sin\theta\,(\Omega^2\cos\theta-g/R)\) が得られ、拘束力はどこにも現れません。
 
 すべては有効ポテンシャル \(U_{\rm eff}=-mgR\cos\theta-\tfrac m2R^2\Omega^2\sin^2\theta\) から決まります。\(\Omega_c=\sqrt{g/R}\) より遅ければ底は井戸ですが、それを超えると底は山の頂上になり、\(\cos\theta^*=g/R\Omega^2\) に二つの新しい井戸が現れます。熊手型の分岐です。
 
-拘束力が必要なら、後から \(m\mathbf a=\mathbf N+m\mathbf g\) で求められます。3D の図でビーズをドラッグすると別の位置から放せます。分岐図の上で \(\Omega\) を \(\Omega_c\) の前後にドラッグしてください。""",
+拘束力が必要なら、後から \(m\mathbf a=\mathbf N+m\mathbf g\) で求められます。""",
  [('Lagrangian','ラグランジアン',r"\begin{aligned}L={}&\tfrac m2R^2\bigl(\dot\theta^2+\Omega^2\sin^2\theta\bigr)\\&{}+mgR\cos\theta\end{aligned}"),
   ('Equation of motion','運動方程式',r"\ddot\theta=\sin\theta\,\bigl(\Omega^2\cos\theta-\tfrac gR\bigr)"),
   ('Conserved quantity','保存量',r"\begin{aligned}h&=\tfrac m2R^2\dot\theta^2+U_{\rm eff}(\theta)\\U_{\rm eff}&=-mgR\cos\theta\\&\quad{}-\tfrac m2R^2\Omega^2\sin^2\theta\end{aligned}"),
@@ -52,14 +56,18 @@ The constraint forces come back afterwards, from \(m\mathbf a=\mathbf N+m\mathbf
 L('lagr-normal-modes','2. Small oscillations: coupled pendulums and their normal modes','2. 微小振動：結合振り子と基準振動',
  r"""Hang two or three pendulums of length \(\ell\) side by side and join neighbors by springs clamped a distance \(a\ell\) below the pivots. For small angles the Lagrangian is quadratic, \(L=\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta}-\tfrac12\boldsymbol\theta^{\mathsf T}K\boldsymbol\theta\): the mass matrix \(M=\mathrm{diag}(m_i\ell^2)\) comes from the kinetic energy, and the stiffness matrix \(K\) from gravity, \(m_ig\ell\) on the diagonal, plus each spring's \(\tfrac12ka^2\ell^2(\theta_i-\theta_j)^2\).
 
+Try: Start one mode alone with the buttons, then pendulum 1 alone, and drag the gold clamp to change the coupling.
+
 Try \(\boldsymbol\theta=\mathbf v\cos\omega t\): the equations \(M\ddot{\boldsymbol\theta}=-K\boldsymbol\theta\) become the generalized eigenproblem \(K\mathbf v=\omega^2M\mathbf v\). Its solutions are the normal modes, patterns in which every pendulum swings at the same frequency, and any motion from rest is a sum of them, \(\boldsymbol\theta(t)=\sum_jc_j\mathbf v_j\cos\omega_jt\) with \(c_j=\mathbf v_j^{\mathsf T}M\boldsymbol\theta_0\).
 
-Start one mode alone with the buttons and nothing changes but the phase. Start pendulum 1 alone and the modes drift out of step: the energy passes to its neighbor and back, at the beat period. Drag the gold clamp to change the coupling.""",
+In one mode alone nothing changes but the phase. With pendulum 1 started alone the modes drift out of step: the energy passes to its neighbor and back, at the beat period.""",
  r"""長さ \(\ell\) の振り子を 2 本か 3 本並べてつるし、隣どうしを支点から \(a\ell\) 下に留めたばねでつなぎます。角度が小さいときラグランジアンは 2 次式 \(L=\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta}-\tfrac12\boldsymbol\theta^{\mathsf T}K\boldsymbol\theta\) になります。質量行列 \(M=\mathrm{diag}(m_i\ell^2)\) は運動エネルギーから、剛性行列 \(K\) は重力による対角成分 \(m_ig\ell\) と、各ばねの \(\tfrac12ka^2\ell^2(\theta_i-\theta_j)^2\) から来ます。
+
+試す：ボタンで一つの基準振動だけを始め、次に振り子 1 だけを動かして始めてください。金色の留め具をドラッグすると結合が変わります。
 
 \(\boldsymbol\theta=\mathbf v\cos\omega t\) とおくと、方程式 \(M\ddot{\boldsymbol\theta}=-K\boldsymbol\theta\) は一般化固有値問題 \(K\mathbf v=\omega^2M\mathbf v\) になります。その解が基準振動で、どの振り子も同じ振動数で振れるパターンです。静止から始まるどんな運動もその和 \(\boldsymbol\theta(t)=\sum_jc_j\mathbf v_j\cos\omega_jt\)（\(c_j=\mathbf v_j^{\mathsf T}M\boldsymbol\theta_0\)）で表されます。
 
-ボタンで一つの基準振動だけを始めると、変わるのは位相だけです。振り子 1 だけを動かして始めると基準振動の歩調がずれ、エネルギーがうなりの周期で隣へ移り、また戻ってきます。金色の留め具をドラッグすると結合が変わります。""",
+一つの基準振動だけなら、変わるのは位相だけです。振り子 1 だけを動かして始めると基準振動の歩調がずれ、エネルギーがうなりの周期で隣へ移り、また戻ってきます。""",
  [('Mass matrix','質量行列',r"M=\mathrm{diag}(m_i\ell^2)"),
   ('Stiffness matrix','剛性行列',r"\begin{aligned}K={}&\mathrm{diag}(m_ig\ell)\\&{}+ka^2\ell^2\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}\end{aligned}"),
   ('Normal modes','基準振動',r"\begin{aligned}K\mathbf v_j&=\omega_j^2M\mathbf v_j\\\mathbf v_i^{\mathsf T}M\mathbf v_j&=\delta_{ij}\end{aligned}"),
@@ -76,14 +84,18 @@ Start one mode alone with the buttons and nothing changes but the phase. Start p
 L('lagr-central-force','3. Central forces: the effective potential and Bertrand\'s theorem','3. 中心力：有効ポテンシャルとベルトランの定理',
  r"""A particle moving under a force that points at a fixed center has the Lagrangian \(L=\tfrac m2(\dot r^2+r^2\dot\varphi^2)-V(r)\) in polar coordinates. The angle \(\varphi\) does not appear, so its momentum \(\ell=mr^2\dot\varphi\) is conserved, and substituting it leaves a one-dimensional problem: \(E=\tfrac m2\dot r^2+U(r)\) with the effective potential \(U(r)=\ell^2/2mr^2+V(r)\). The first term is the angular-momentum barrier, which keeps the particle away from the center.
 
+Try: Drag the energy level, change the exponent, and watch whether the orbit closes.
+
 A level \(E\) above the minimum of \(U\) meets the curve at two turning points, and the orbit swings between \(r_{\min}\) and \(r_{\max}\); at the minimum the orbit is a circle; for an attractive \(V\to0\) and \(E\ge0\) there is no outer turning point and the particle escapes. Between the turning points the angle advances by \(\Delta\varphi=\int\ell\,dr/r^2\sqrt{2m(E-U)}\).
 
-For the power laws \(V=kr^n/n\) used here, nearly circular orbits have \(\Delta\varphi=\pi/\sqrt{n+2}\), and only \(n=-1\) (gravity, \(\Delta\varphi=\pi\)) and \(n=2\) (an isotropic spring, \(\pi/2\)) keep that value at every energy. Every other law makes the orbit precess, a rosette that never closes. Drag the energy level and the exponent.""",
+For the power laws \(V=kr^n/n\) used here, nearly circular orbits have \(\Delta\varphi=\pi/\sqrt{n+2}\), and only \(n=-1\) (gravity, \(\Delta\varphi=\pi\)) and \(n=2\) (an isotropic spring, \(\pi/2\)) keep that value at every energy. Every other law makes the orbit precess, a rosette that never closes.""",
  r"""固定された中心を向く力を受ける粒子のラグランジアンは、極座標で \(L=\tfrac m2(\dot r^2+r^2\dot\varphi^2)-V(r)\) です。角度 \(\varphi\) は現れないので、その運動量 \(\ell=mr^2\dot\varphi\) が保存され、これを代入すると 1 次元の問題 \(E=\tfrac m2\dot r^2+U(r)\) が残ります。\(U(r)=\ell^2/2mr^2+V(r)\) が有効ポテンシャルです。第 1 項は角運動量の障壁で、粒子を中心から遠ざけます。
+
+試す：エネルギーの水平線をドラッグし、指数を変えて、軌道が閉じるかどうかを見てください。
 
 \(U\) の最小値より上のエネルギー \(E\) の水平線は曲線と二つの折り返し点で交わり、軌道は \(r_{\min}\) と \(r_{\max}\) の間を往復します。最小値ちょうどなら軌道は円です。引力で \(V\to0\) となる場合に \(E\ge0\) なら外側の折り返し点はなく、粒子は逃げていきます。折り返し点の間で角度は \(\Delta\varphi=\int\ell\,dr/r^2\sqrt{2m(E-U)}\) だけ進みます。
 
-ここで使うべき乗則 \(V=kr^n/n\) では、円に近い軌道で \(\Delta\varphi=\pi/\sqrt{n+2}\) となり、すべてのエネルギーでこの値を保つのは \(n=-1\)（重力、\(\Delta\varphi=\pi\)）と \(n=2\)（等方的なばね、\(\pi/2\)）だけです。それ以外の法則では軌道は歳差運動し、決して閉じないロゼットになります。エネルギーの水平線と指数をドラッグしてください。""",
+ここで使うべき乗則 \(V=kr^n/n\) では、円に近い軌道で \(\Delta\varphi=\pi/\sqrt{n+2}\) となり、すべてのエネルギーでこの値を保つのは \(n=-1\)（重力、\(\Delta\varphi=\pi\)）と \(n=2\)（等方的なばね、\(\pi/2\)）だけです。それ以外の法則では軌道は歳差運動し、決して閉じないロゼットになります。""",
  [('Lagrangian','ラグランジアン',r"L=\tfrac m2\bigl(\dot r^2+r^2\dot\varphi^2\bigr)-V(r)"),
   ('Angular momentum','角運動量',r"\ell=mr^2\dot\varphi"),
   ('Energy','エネルギー',r"\begin{aligned}E&=\tfrac m2\dot r^2+U(r)\\U(r)&=\frac{\ell^2}{2mr^2}+V(r)\end{aligned}"),
