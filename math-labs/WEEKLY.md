@@ -46,7 +46,7 @@ do not exist yet in content.json are simply left out of graph.js.
 4. `math-labs/graph.js`: add S to `PREREQ` (existing prerequisite slugs) and to
    `CROSS` (1 to 3 existing slugs). Keep the comment style.
 5. integrate.py stamps each new entry with an `added` time; keep it when you move
-   the entry, since it drives the home page's Latest encyclopedia entries section.
+   the entry, since it drives the home page's Newest entries list.
    After integrate.py appends the entry to `tools/math-encyclopedia.json`, edit
    its hub `description`/`description_ja` to one short sentence each, and move
    the entry to sit sensibly within its group (the list is ordered).
@@ -128,7 +128,19 @@ Any EMPTY, ERROR, NONFINITE or page error is a failure. Build contact sheets wit
 at them (Desktop Commander read_file shows images). Check: labels not colliding,
 nothing leaving the frame, colours legible in dark, Japanese not overflowing,
 phone layout stacking. Try the min and max of every slider with `--q=`. Fix and
-reshoot until it is right. Kill the server afterwards.
+reshoot until it is right.
+
+Then make the catalogue figures, light and dark, for both topics:
+
+```
+rm -rf /tmp/thumbs
+THUMBS_GPU=1 node tools/shoot-thumbs.cjs /tmp/thumbs <S1> <S2>
+THUMBS_GPU=1 node tools/shoot-thumbs.cjs /tmp/thumbs --dark <S1> <S2>
+python3 tools/thumbs.py /tmp/thumbs && python3 tools/build-math-hub.py
+```
+
+Look at all four files in `assets/thumbs/`: the figure should fill the plate and
+be legible in its own theme. Kill the server afterwards.
 
 ## 6. Gate and ship
 
@@ -139,6 +151,8 @@ git add math-labs/additions/ math-labs/topics/<S1>.js math-labs/topics/<S2>.js \
   math-labs/questions/<S1>.js math-labs/questions/<S2>.js \
   math-labs/checks/ math-labs/graph.js math-labs/content.json math-labs/queue.json \
   <S1>/ ja/<S1>/ <S2>/ ja/<S2>/ tools/math-encyclopedia.json \
+  assets/thumbs/<S1>.webp assets/thumbs/<S1>-dark.webp \
+  assets/thumbs/<S2>.webp assets/thumbs/<S2>-dark.webp \
   math-encyclopedia/ ja/math-encyclopedia/ index.html ja/index.html sitemap.xml \
   library/ ja/library/        # only those that actually changed
 git diff --cached --stat      # review: nothing unrelated
@@ -157,8 +171,8 @@ If only one topic passes, ship that one alone: move the other's files out
 files, rebuild), leave its queue entry `queued` with a `"note"` saying what failed.
 If neither passes, commit nothing, leave the working tree clean, and report.
 
-Do not promote into the home page Latest section. The hub and the home page
-subject cards pick up the new count automatically.
+Do not edit the home page by hand. The hub, the home page tiles and the Newest
+entries list pick the topics up from the builder.
 
 ## 7. Report
 

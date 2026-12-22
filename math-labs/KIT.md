@@ -8,6 +8,28 @@ registers one definition per experiment in `window.LabDefs`.
 Reference implementations, read them before writing a topic:
 `topics/linear-algebra.js`, `topics/markov-chains.js`, `topics/electromagnetism.js`.
 
+## The entry page
+
+`math-labs/build.py` writes every topic page from one template, so a change to
+the page's shape is made there and never in a topic's HTML. From the top: the
+subject link, the title, a one-sentence lede (the hub description), a line with
+the number of experiments and the language link, "Before you begin", the
+overview at body size, "In this entry", then the experiments, each labelled
+"Experiment N" and followed by its worked example, "Watch out", practice and
+reference. The page closes with an optional "In practice" or "Further reading"
+section (`extra_seealso`; slugs in `seealso_reading` get the second heading) and
+"Continue exploring".
+
+- **Continue exploring** holds at most 8 links: topics joined to this one in
+  `graph.js` (its own group first, then the others), then neighbors from the same
+  group if there is room. Fix the graph, not the list.
+- **Before you begin** links the first mention of a topic the encyclopedia has.
+- Labels are plain words in sentence case. Colors, type and widths come from
+  `assets/tokens.css`; the figure palette (`c1` to `c4`, `hl`) is in `labs.css`.
+- **Tiles.** Every topic needs a light and a dark figure in `assets/thumbs/`
+  (WEEKLY.md, section 5). The first 3D scene is used, else the largest 2D figure,
+  so put the experiment that best shows the subject first.
+
 ## A topic module
 
 ```js
