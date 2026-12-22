@@ -214,7 +214,7 @@
       L.legend(ctx.host, [{ c: 'c3', label: T('SLC, 1 bit', 'SLC（1 ビット）') }, { c: 'c1', label: T('MLC, 2 bits', 'MLC（2 ビット）') }, { c: 'c2', label: T('TLC, 3 bits', 'TLC（3 ビット）') }, { c: 'c4', label: T('QLC, 4 bits', 'QLC（4 ビット）') }]);
       const sci = (x) => (x < 1e-12 ? tx`<10^{-12}` : x >= 0.001 ? fmt(x, 4) : (() => { const [m, e] = x.toExponential(1).split('e'); return tx`${m}\times10^{${Number(e)}}`; })());
       ctx.readout([
-        { k: T('levels, gap between neighbours', 'レベル数、隣どうしの間隔'), v: tx`\(${n},\ ${fmt(n > 2 ? (VWIN[1] - VWIN[0]) / (n - 2) : 4.5, 2)}\ \mathrm{V}\)` },
+        { k: T('levels, gap between neighbors', 'レベル数、隣どうしの間隔'), v: tx`\(${n},\ ${fmt(n > 2 ? (VWIN[1] - VWIN[0]) / (n - 2) : 4.5, 2)}\ \mathrm{V}\)` },
         { k: T('spread of one level (standard deviation)', '一つのレベルの広がり（標準偏差）'), v: tx`\(${fmt(lv[n - 1].sigma * 1000, 0)}\ \mathrm{mV}\)` },
         { k: T('raw bit error rate with these references', 'この参照電圧での生のビット誤り率'), v: tx`\(${sci(ber)}\)`, tone: ber < ECC_LIMIT ? 'good' : 'warn' },
         { k: T('with the best references', '最適な参照電圧での値'), v: tx`\(${sci(ber0)}\)`, tone: 'key' },

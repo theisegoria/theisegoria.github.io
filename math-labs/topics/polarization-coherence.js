@@ -323,7 +323,7 @@
       const [cr, cg, cb] = src.col;
       e.raster((x, y) => { const r = Math.hypot(x, y); if (r > 1) return [0, 0, 0]; const I = 0.5 * intensity(src, D0 * Math.cos(r * TM)); return [Math.round(255 * cr * I), Math.round(255 * cg * I), Math.round(255 * cb * I)]; }, { res: 3 });
       e.circle(0, 0, 1, { c: 'ink', w: 1.5 });
-      L.h('p', 'lab-cap', c2, T(tx`The detector signal at the centre of the field against path difference over the whole scan. Fringes are far too close to draw one by one here; the band between \(1\pm V\) shows how deep they are. Play scans the mirror; the gold line is where it is now.`, tx`走査全体にわたる、視野の中心での検出器の信号を光路差に対して描いています。ここでは縞が細かすぎて 1 本ずつは描けないので、\(1\pm V\) の間の帯で縞の深さを示します。再生すると鏡が走査され、金色の線がいまの位置です。`));
+      L.h('p', 'lab-cap', c2, T(tx`The detector signal at the center of the field against path difference over the whole scan. Fringes are far too close to draw one by one here; the band between \(1\pm V\) shows how deep they are. Play scans the mirror; the gold line is where it is now.`, tx`走査全体にわたる、視野の中心での検出器の信号を光路差に対して描いています。ここでは縞が細かすぎて 1 本ずつは描けないので、\(1\pm V\) の間の帯で縞の深さを示します。再生すると鏡が走査され、金色の線がいまの位置です。`));
       const g = L.fig(c2, { x: [-Wd, Wd], y: [0, 2.05], aspect: 0.5, maxH: 220, xlabel: T(tx`path difference \(\Delta\) (\(\mu\)m)`, tx`光路差 \(\Delta\)（\(\mu\)m）`), ylabel: tx`\(I/\bar I\)` });
       const N = 400, env = L.seq(N + 1, (i) => { const x = -Wd + (2 * Wd * i) / N; return [x, visibility(src, x)]; });
       const fine = (x0, x1, n) => L.sample(x0, x1, n, (x) => [x, intensity(src, x)]);
@@ -331,7 +331,7 @@
       if (resolvable) g.line(fine(-Wd, Wd, 1600), { c: 'c1', w: 1.4 });
       else g.poly([...env.map(([x, V]) => [x, 1 + V]), ...env.slice().reverse().map(([x, V]) => [x, 1 - V])], { c: 'c1', w: 0.8, fo: 0.35 });
       g.line(env.map(([x, V]) => [x, 1 + V]), { c: 'c2', w: 2 }); g.line(env.map(([x, V]) => [x, 1 - V]), { c: 'c2', w: 2 });
-      L.h('p', 'lab-cap', c2, T(tx`A close-up of a few micrometres of path difference around the mirror's position, where the individual fringes show.`, tx`鏡の位置のまわり数マイクロメートルの光路差を拡大したもので、1 本 1 本の縞が見えます。`));
+      L.h('p', 'lab-cap', c2, T(tx`A close-up of a few micrometers of path difference around the mirror's position, where the individual fringes show.`, tx`鏡の位置のまわり数マイクロメートルの光路差を拡大したもので、1 本 1 本の縞が見えます。`));
       const half = Math.min(Wd, 4), zx0 = clamp(D0 - half, -Wd, Wd - 2 * half), h = L.fig(c2, { x: [zx0, zx0 + 2 * half], y: [0, 2.05], aspect: 0.42, maxH: 180, xlabel: tx`\(\Delta\) (\(\mu\)m)`, ylabel: tx`\(I/\bar I\)` });
       h.line(fine(zx0, zx0 + 2 * half, 500), { c: 'c1', w: 2 });
       h.line(L.sample(zx0, zx0 + 2 * half, 60, (x) => [x, 1 + visibility(src, x)]), { c: 'c2', w: 1.6, dash: '5 4' }); h.line(L.sample(zx0, zx0 + 2 * half, 60, (x) => [x, 1 - visibility(src, x)]), { c: 'c2', w: 1.6, dash: '5 4' });

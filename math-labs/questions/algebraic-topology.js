@@ -167,10 +167,10 @@
       if (form === 0) {
         const m = r.int(5, 12), dd = chord(m, 1);
         return {
-          q: [`$${m}$ points sit evenly on the unit circle. At which threshold $\\varepsilon$ do neighbouring points first get joined by an edge?`, `$${m}$ 個の点が単位円上に等間隔に並んでいます。隣どうしの点が初めて辺で結ばれる閾値 $\\varepsilon$ はいくつですか。`],
+          q: [`$${m}$ points sit evenly on the unit circle. At which threshold $\\varepsilon$ do neighboring points first get joined by an edge?`, `$${m}$ 個の点が単位円上に等間隔に並んでいます。隣どうしの点が初めて辺で結ばれる閾値 $\\varepsilon$ はいくつですか。`],
           a: { type: 'num', v: dd, tol: 0.002 },
-          hint: ['Disks of diameter $\\varepsilon$ touch when the distance between centres is $\\varepsilon$.', '直径 $\\varepsilon$ の円板は、中心間の距離が $\\varepsilon$ のときに触れ合います。'],
-          sol: [[`Neighbours subtend $2\\pi/${m}$ at the centre, so their distance is the chord $2\\sin(\\pi/${m}) = ${n(dd, 4)}$.`, `隣どうしの点は中心角 $2\\pi/${m}$ をなすので、距離は弦の長さ $2\\sin(\\pi/${m}) = ${n(dd, 4)}$ です。`], [`At $\\varepsilon = ${n(dd, 3)}$ all $${m}$ edges appear at once: the components merge and a loop is born.`, `$\\varepsilon = ${n(dd, 3)}$ で $${m}$ 本の辺が一斉に現れ、連結成分が合流してループが生まれます。`]],
+          hint: ['Disks of diameter $\\varepsilon$ touch when the distance between centers is $\\varepsilon$.', '直径 $\\varepsilon$ の円板は、中心間の距離が $\\varepsilon$ のときに触れ合います。'],
+          sol: [[`Neighbors subtend $2\\pi/${m}$ at the center, so their distance is the chord $2\\sin(\\pi/${m}) = ${n(dd, 4)}$.`, `隣どうしの点は中心角 $2\\pi/${m}$ をなすので、距離は弦の長さ $2\\sin(\\pi/${m}) = ${n(dd, 4)}$ です。`], [`At $\\varepsilon = ${n(dd, 3)}$ all $${m}$ edges appear at once: the components merge and a loop is born.`, `$\\varepsilon = ${n(dd, 3)}$ で $${m}$ 本の辺が一斉に現れ、連結成分が合流してループが生まれます。`]],
           set: m === 8 ? { eps: upStep(dd) } : undefined,
         };
       }
@@ -220,7 +220,7 @@
           q: [`$${m}$ points sit evenly on the unit circle. The Vietoris–Rips filtration has one long $H_1$ bar. At which $\\varepsilon$ does it die?`, `$${m}$ 個の点が単位円上に等間隔に並んでいます。ヴィートリス・リップスのフィルトレーションには長い $H_1$ のバーが1本あります。それは $\\varepsilon$ がいくつで消えますか。`],
           a: { type: 'num', v: top.d, tol: 0.002 },
           hint: ['The loop dies when triangles can wrap all the way round: their sides must span at least a third of the circle.', '三角形が円を一周して覆えるようになるとループは消えます。三角形の辺が円の3分の1以上にわたる必要があります。'],
-          sol: [[`The bar is born at the neighbour chord $2\\sin(\\pi/${m}) = ${n(top.b, 4)}$.`, `バーは隣どうしの弦 $2\\sin(\\pi/${m}) = ${n(top.b, 4)}$ で生まれます。`], [`Reducing the boundary matrix over the two-element field, the loop's class is killed by a triangle at $\\varepsilon = ${n(top.d, 4)} = 2\\sin(${Math.round(Math.asin(top.d / 2) * m / PI)}\\pi/${m})$, the first chord to span at least a third of the circle, when triangles that surround the centre appear.`, `2元体上で境界行列を簡約すると、ループの類は $\\varepsilon = ${n(top.d, 4)} = 2\\sin(${Math.round(Math.asin(top.d / 2) * m / PI)}\\pi/${m})$ で三角形により消されます。円の3分の1以上にわたる最初の弦の長さで、中心を囲む三角形が現れるときです。`], ['Long bars like this one are the signal; the circle is detected from a finite sample.', 'このような長いバーが信号で、有限個の標本から円が検出されます。']],
+          sol: [[`The bar is born at the neighbor chord $2\\sin(\\pi/${m}) = ${n(top.b, 4)}$.`, `バーは隣どうしの弦 $2\\sin(\\pi/${m}) = ${n(top.b, 4)}$ で生まれます。`], [`Reducing the boundary matrix over the two-element field, the loop's class is killed by a triangle at $\\varepsilon = ${n(top.d, 4)} = 2\\sin(${Math.round(Math.asin(top.d / 2) * m / PI)}\\pi/${m})$, the first chord to span at least a third of the circle, when triangles that surround the center appear.`, `2元体上で境界行列を簡約すると、ループの類は $\\varepsilon = ${n(top.d, 4)} = 2\\sin(${Math.round(Math.asin(top.d / 2) * m / PI)}\\pi/${m})$ で三角形により消されます。円の3分の1以上にわたる最初の弦の長さで、中心を囲む三角形が現れるときです。`], ['Long bars like this one are the signal; the circle is detected from a finite sample.', 'このような長いバーが信号で、有限個の標本から円が検出されます。']],
           set: m === 8 ? { eps: upStep(top.d) } : undefined,
         };
       }
@@ -231,7 +231,7 @@
       return {
         q: [`Points on a line at $x = ${xs.join(', ')}$. What is the death time of the longest finite $H_0$ bar?`, `直線上の点 $x = ${xs.join(', ')}$ があります。有限な $H_0$ のバーのうち最も長いものが消える時刻はいくつですか。`],
         a: { type: 'num', v: G, tol: 1e-3 },
-        hint: ['Components merge along the shortest available edges: here, the gaps between neighbours.', '連結成分は利用できる最短の辺に沿って合流します。ここでは隣どうしの間隔です。'],
+        hint: ['Components merge along the shortest available edges: here, the gaps between neighbors.', '連結成分は利用できる最短の辺に沿って合流します。ここでは隣どうしの間隔です。'],
         sol: [[`The gaps are $${gaps.join(', ')}$; each $H_0$ bar dies when its gap is bridged.`, `間隔は $${gaps.join(', ')}$ で、各 $H_0$ のバーはその間隔が橋渡しされたときに消えます。`], [`The last merge happens at the largest gap, $${G}$: the barcode's longest finite $H_0$ bar measures the widest split in the data.`, `最後の合流は最大の間隔 $${G}$ で起こります。最も長い有限な $H_0$ のバーは、データの最も大きな切れ目を測ります。`]],
       };
     },
@@ -287,7 +287,7 @@
       if (form === 1) {
         const m = r.int(1, 6), V = m === 6 ? 7 : m + 2, E = m === 6 ? 12 : 2 * m + 1, F = m;
         return {
-          q: [`The hexagonal disk is built as a fan around its centre. After $${m}$ triangle${m > 1 ? 's' : ''} have been placed, what are $(V, E, F)$?`, `六角形の円板を中心のまわりの扇形として組み立てます。三角形を $${m}$ 枚置いた後の $(V, E, F)$ はいくつですか。`],
+          q: [`The hexagonal disk is built as a fan around its center. After $${m}$ triangle${m > 1 ? 's' : ''} have been placed, what are $(V, E, F)$?`, `六角形の円板を中心のまわりの扇形として組み立てます。三角形を $${m}$ 枚置いた後の $(V, E, F)$ はいくつですか。`],
           a: { type: 'tuple', v: [V, E, F], labels: ['$V$', '$E$', '$F$'], tol: 1e-9 },
           hint: ['Each new triangle shares one edge with the last; the sixth shares two.', '新しい三角形は直前のものと1辺を共有します。6枚目は2辺を共有します。'],
           sol: [[m < 6 ? `The first triangle brings $3$ vertices and $3$ edges; each later one adds $1$ vertex and $2$ edges. So $V = ${V}$, $E = ${E}$, $F = ${F}$.` : 'The last triangle adds no vertex and only one edge, since it closes the fan: $V = 7$, $E = 12$, $F = 6$.', m < 6 ? `最初の三角形で頂点 $3$、辺 $3$、その後は1枚ごとに頂点 $1$、辺 $2$ が増えます。よって $V = ${V}$、$E = ${E}$、$F = ${F}$ です。` : '最後の三角形は扇を閉じるので、頂点は増えず辺は1本だけ増えます。$V = 7$、$E = 12$、$F = 6$ です。'], [`$\\chi = ${V} - ${E} + ${F} = 1$ at this stage, as at every stage: each step adds $(1, 2, 1)$ or $(0, 1, 1)$, which leave $V - E + F$ unchanged.`, `この段階でも $\\chi = ${V} - ${E} + ${F} = 1$ で、どの段階でも同じです。各手順で $(1, 2, 1)$ か $(0, 1, 1)$ が加わり、$V - E + F$ は変わりません。`]],

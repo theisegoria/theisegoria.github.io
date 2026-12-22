@@ -117,7 +117,7 @@
       }
       const Ft = r.step(60, 140, 1), lev = (Ft * 1000 * R) / (p * 1e6 * A);
       return {
-        q: [`A test measures $${Ft}$ kN at the teeth, $${n(R, 2)}$ m from the bucket pin, with a $${bore}$ mm bucket cylinder at $${n(p, 1)}$ MPa. What lever arm $|dL/dq_3|$ does the linkage give at that angle? In metres, three decimals.`, `試験で、バケットピンから $${n(R, 2)}$ m の爪先で $${Ft}$ kN が測定されました。内径 $${bore}$ mm のバケットシリンダーは $${n(p, 1)}$ MPa です。その角度でリンクが与えるてこの腕 $|dL/dq_3|$ はいくらですか。m で、小数第 3 位まで答えてください。`],
+        q: [`A test measures $${Ft}$ kN at the teeth, $${n(R, 2)}$ m from the bucket pin, with a $${bore}$ mm bucket cylinder at $${n(p, 1)}$ MPa. What lever arm $|dL/dq_3|$ does the linkage give at that angle? In meters, three decimals.`, `試験で、バケットピンから $${n(R, 2)}$ m の爪先で $${Ft}$ kN が測定されました。内径 $${bore}$ mm のバケットシリンダーは $${n(p, 1)}$ MPa です。その角度でリンクが与えるてこの腕 $|dL/dq_3|$ はいくらですか。m で、小数第 3 位まで答えてください。`],
         a: { type: 'num', v: lev, tol: 0.0006, unit: ['m', 'm'] },
         hint: ['Invert $F = pA\\,|dL/dq|/R$.', '$F = pA\\,|dL/dq|/R$ を逆に解きます。'],
         sol: [[`$|dL/dq_3| = FR/(pA) = ${Ft * 1000} \\times ${n(R, 2)}/(${n(p, 1)} \\times 10^6 \\times ${sig(A, 4)})$.`, `$|dL/dq_3| = FR/(pA) = ${Ft * 1000} \\times ${n(R, 2)}/(${n(p, 1)} \\times 10^6 \\times ${sig(A, 4)})$ です。`], [`$= ${n(lev, 3)}$ m: the linkage multiplies the bucket's swing so that ${n(lev * 1000, 0)} mm of stroke per radian is enough.`, `$= ${n(lev, 3)}$ m です。リンクがバケットの振れを増幅するので、1 ラジアンあたり ${n(lev * 1000, 0)} mm のストロークで足ります。`]],
@@ -156,7 +156,7 @@
         return {
           q: [`Oil flows into a 120 mm cylinder at $${Qv}$ L/min. How fast does the piston move? In m/s, three decimals.`, `直径 120 mm のシリンダーに、油が $${Qv}$ L/min で流れ込みます。ピストンの速さはいくらですか。m/s で、小数第 3 位まで答えてください。`],
           a: { type: 'num', v, tol: 0.0006, unit: ['m/s', 'm/s'] },
-          hint: ['$v = Q/A$; convert litres per minute to cubic metres per second.', '$v = Q/A$ です。L/min を m³/s に直します。'],
+          hint: ['$v = Q/A$; convert liters per minute to cubic meters per second.', '$v = Q/A$ です。L/min を m³/s に直します。'],
           sol: [[`$Q = ${Qv}/60000 = ${sig(Qv / 60000, 4)}$ m³/s and $A = ${sig(A120, 4)}$ m².`, `$Q = ${Qv}/60000 = ${sig(Qv / 60000, 4)}$ m³/s、$A = ${sig(A120, 4)}$ m² です。`], [`$v = ${n(v, 3)}$ m/s, whatever the load: flow sets speed.`, `$v = ${n(v, 3)}$ m/s で、荷重にはよりません。速さを決めるのは流量です。`]],
           set: { Q: Qv },
         };
@@ -216,7 +216,7 @@
       return {
         q: [`Oil ($\\rho = ${rho}$ kg/m³, $c = ${c}$ J/kg K) passes through a relief valve from $${n(p, 1)}$ MPa to tank pressure. How much hotter does it come out, if no heat escapes? In kelvin, one decimal.`, `油（$\\rho = ${rho}$ kg/m³、$c = ${c}$ J/kg K）が、リリーフ弁を通って $${n(p, 1)}$ MPa からタンク圧力まで下がります。熱が逃げないとすると、出てくる油は何度熱くなりますか。K で、小数第 1 位まで答えてください。`],
         a: { type: 'num', v: dT, tol: 0.06, unit: ['K', 'K'] },
-        hint: ['Each cubic metre gives up $\\Delta p$ joules, and heats $\\rho$ kilograms.', '1 m³ ごとに $\\Delta p$ ジュールを失い、それが $\\rho$ kg を温めます。'],
+        hint: ['Each cubic meter gives up $\\Delta p$ joules, and heats $\\rho$ kilograms.', '1 m³ ごとに $\\Delta p$ ジュールを失い、それが $\\rho$ kg を温めます。'],
         sol: [[`Energy per kilogram: $\\Delta p/\\rho = ${n(p * 1e6 / rho, 0)}$ J/kg.`, `1 kg あたりのエネルギーは $\\Delta p/\\rho = ${n(p * 1e6 / rho, 0)}$ J/kg です。`], [`$\\Delta T = ${n(p * 1e6 / rho, 0)}/${c} = ${n(dT, 1)}$ K, independent of the flow: this is why machines need oil coolers.`, `$\\Delta T = ${n(p * 1e6 / rho, 0)}/${c} = ${n(dT, 1)}$ K で、流量にはよりません。機械にオイルクーラーが必要なのはこのためです。`]],
       };
     },

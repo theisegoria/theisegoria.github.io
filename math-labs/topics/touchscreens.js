@@ -47,14 +47,14 @@
       f.circle(v.fx, v.fy, a, { c: 'hl', w: 2.2 });
       f.line([[loc.x - 1.6, loc.y], [loc.x + 1.6, loc.y]], { c: 'ink', w: 2 }); f.line([[loc.x, loc.y - 1.6], [loc.x, loc.y + 1.6]], { c: 'ink', w: 2 });
       f.handle(v.fx, v.fy, { c: 'hl', bounds: [2.5, W - 2.5, 2.5, H - 2.5], label: T('finger position', '指の位置'), onDrag: (x, y) => { ctx.set('fx', Math.round(x * 10) / 10, true); ctx.set('fy', Math.round(y * 10) / 10); } });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The readings along the row of nodes nearest the finger (bars), the smooth profile they sample (line), the true centre (gold) and the estimate (black). The profile is wider than the spacing of the nodes, so several nodes respond at once and their balance gives the position far more finely than the 5 mm grid.`, tx`指に最も近い行のノードの読み取り値（棒）、それらが標本化している滑らかな分布（線）、真の中心（金色）、推定値（黒）です。分布はノードの間隔より広いので、複数のノードが同時に反応し、その釣り合いから 5 mm の格子よりはるかに細かく位置が分かります。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The readings along the row of nodes nearest the finger (bars), the smooth profile they sample (line), the true center (gold) and the estimate (black). The profile is wider than the spacing of the nodes, so several nodes respond at once and their balance gives the position far more finely than the 5 mm grid.`, tx`指に最も近い行のノードの読み取り値（棒）、それらが標本化している滑らかな分布（線）、真の中心（金色）、推定値（黒）です。分布はノードの間隔より広いので、複数のノードが同時に反応し、その釣り合いから 5 mm の格子よりはるかに細かく位置が分かります。`));
       const jr = clamp(Math.round(v.fy / GRID.p - 0.5), 0, GRID.ny - 1), yr = (jr + 0.5) * GRID.p;
       const g = L.fig(c2, { x: [0, W], y: [-0.06, 0.48], aspect: 0.62, maxH: 300, xlabel: T('position along the row (mm)', '行に沿った位置（mm）'), ylabel: T('fall in capacitance (pF)', '静電容量の低下（pF）') });
       for (let i = 0; i < GRID.nx; i++) { const q = z[jr * GRID.nx + i]; g.rect((i + 0.5) * GRID.p - 1.2, Math.min(0, q), 2.4, Math.abs(q), { c: 'c1', fill: 'c1', fo: 0.55, w: 0.6 }); }
       g.line(L.sample(0, W, 200, (x) => dC(Math.hypot(x - v.fx, yr - v.fy), a, t)), { c: 'c3', w: 2 });
       g.hline(0, { c: 'ink' }); if (noise > 0) { g.hline(noise, { c: 'c2', dash: '3 4' }); g.hline(-noise, { c: 'c2', dash: '3 4' }); }
       g.vline(v.fx, { c: 'hl', dash: '5 3', w: 1.8 }); g.vline(loc.x, { c: 'ink', w: 1.6, dash: '' });
-      L.legend(ctx.host, [{ c: 'c1', kind: 'fill', label: T('node readings', 'ノードの読み取り値') }, { c: 'c3', label: T('underlying profile', 'もとの分布') }, { c: 'hl', dash: true, label: T('true centre', '真の中心') }, { c: 'ink', label: T('estimate', '推定値') }, { c: 'c2', dash: true, label: T('noise level', 'ノイズの大きさ') }]);
+      L.legend(ctx.host, [{ c: 'c1', kind: 'fill', label: T('node readings', 'ノードの読み取り値') }, { c: 'c3', label: T('underlying profile', 'もとの分布') }, { c: 'hl', dash: true, label: T('true center', '真の中心') }, { c: 'ink', label: T('estimate', '推定値') }, { c: 'c2', dash: true, label: T('noise level', 'ノイズの大きさ') }]);
       ctx.readout([
         { k: T('estimated position', '推定した位置'), v: tx`\((${fmt(loc.x, 2)},\ ${fmt(loc.y, 2)})\ \mathrm{mm}\)` },
         { k: T('error of the estimate', '推定の誤差'), v: tx`\(${fmt(err, 2)}\ \mathrm{mm}\)`, tone: err < 0.5 ? 'good' : err < 1.5 ? 'key' : 'warn' },
@@ -143,9 +143,9 @@
       }
       const a = v.a, t = v.t + v.gap, pk = peak(a, t), sg = sigma(a, t);
       L.setText(st.cap1, T(tx`The layers of a phone screen, pulled apart. Under the cover glass are two films carrying rows and columns of diamond-shaped electrodes made of a transparent conductor, then the display. The blue columns show how much each crossing’s capacitance has fallen under the finger. Drag the gold marker to move the finger.`, tx`スマートフォンの画面の層を、引き離して描いています。カバーガラスの下には、透明な導電体でできた菱形の電極が行と列に並ぶ 2 枚のフィルムがあり、その下がディスプレイです。青い柱は、指の下でそれぞれの交点の静電容量がどれだけ下がったかを示します。金色の印をドラッグして指を動かしてください。`));
-      L.setText(st.cap2, T(tx`Fall in capacitance against distance from the centre of the contact, for this glass and contact size (blue), and for bare 0.4 mm glass (dashed). Thicker glass, a screen protector or a glove moves the finger away from the electrodes: the signal is both weaker and more spread out.`, tx`このガラスと接触の大きさでの、接触の中心からの距離に対する静電容量の低下（青）と、0.4 mm のガラスだけの場合（破線）です。厚いガラス、保護フィルム、手袋は指を電極から遠ざけます。信号は弱くなり、同時に広がります。`));
+      L.setText(st.cap2, T(tx`Fall in capacitance against distance from the center of the contact, for this glass and contact size (blue), and for bare 0.4 mm glass (dashed). Thicker glass, a screen protector or a glove moves the finger away from the electrodes: the signal is both weaker and more spread out.`, tx`このガラスと接触の大きさでの、接触の中心からの距離に対する静電容量の低下（青）と、0.4 mm のガラスだけの場合（破線）です。厚いガラス、保護フィルム、手袋は指を電極から遠ざけます。信号は弱くなり、同時に広がります。`));
       st.g2.replaceChildren();
-      const g = L.fig(st.g2, { x: [-15, 15], y: [0, 0.45], aspect: 0.8, maxH: 400, xlabel: T('distance from the centre of the contact (mm)', '接触の中心からの距離（mm）'), ylabel: T('fall in capacitance (pF)', '静電容量の低下（pF）') });
+      const g = L.fig(st.g2, { x: [-15, 15], y: [0, 0.45], aspect: 0.8, maxH: 400, xlabel: T('distance from the center of the contact (mm)', '接触の中心からの距離（mm）'), ylabel: T('fall in capacitance (pF)', '静電容量の低下（pF）') });
       for (let k = -3; k <= 3; k++) g.vline(k * GRID.p, { c: 'grid', dash: '' });
       g.line(L.sample(-15, 15, 200, (x) => dC(Math.abs(x), a, 0.4)), { c: 'muted', w: 1.6, dash: '5 4' });
       const cur = L.sample(-15, 15, 200, (x) => dC(Math.abs(x), a, t)); g.area(cur, { c: 'c1', fo: 0.16, base: 0 }); g.line(cur, { c: 'c1', w: 2.8 });
@@ -156,7 +156,7 @@
         { k: T('largest fall in capacitance', '静電容量の最大の低下'), v: tx`\(${fmt(pk, 3)}\ \mathrm{pF}\ (${fmt((100 * pk) / C0, 1)}\,\%)\)`, tone: 'key' },
         { k: T('signal against typical noise', '典型的なノイズに対する信号'), v: tx`\(${fmt(pk / 0.02, 0)} : 1\)`, tone: pk / 0.02 < 5 ? 'bad' : pk / 0.02 < 10 ? 'warn' : 'good' },
         { k: T('width of the response (standard deviation)', '応答の幅（標準偏差）'), v: tx`\(${fmt(sg, 1)}\ \mathrm{mm}\)` },
-      ], T('A glove mode works by raising the gain and lowering the threshold, accepting more noise. Water is the opposite problem: a drop bridges neighbouring electrodes and raises their capacitance, which the controller must tell apart from a finger lowering it.', '手袋モードは、利得を上げてしきい値を下げ、ノイズが増えるのを受け入れることで働きます。水は逆の問題です。水滴は隣り合う電極をつないで静電容量を上げるので、コントローラーはそれを、静電容量を下げる指と区別しなければなりません。'));
+      ], T('A glove mode works by raising the gain and lowering the threshold, accepting more noise. Water is the opposite problem: a drop bridges neighboring electrodes and raises their capacitance, which the controller must tell apart from a finger lowering it.', '手袋モードは、利得を上げてしきい値を下げ、ノイズが増えるのを受け入れることで働きます。水は逆の問題です。水滴は隣り合う電極をつないで静電容量を上げるので、コントローラーはそれを、静電容量を下げる指と区別しなければなりません。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.0 : 0.86, maxH: 600, camera: [7.6, -11.6, 10.0], target: [0.5, 0.2, 1.8], fov: 30,
         label: T('3D exploded view of a touchscreen stack with a finger. Drag to rotate.', '指とタッチスクリーンの層の 3D 分解図。ドラッグで回転できます。'),

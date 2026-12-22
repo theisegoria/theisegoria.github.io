@@ -15,7 +15,7 @@
         sol: [[`The period is $1/${f}$ s $= ${n(1e6 / f, 0)}$ µs.`, `周期は $1/${f}$ s $= ${n(1e6 / f, 0)}$ µs です。`], [`$\\varphi = 360^\\circ\\times${tau}/${n(1e6 / f, 0)} = ${n(360 * f * tau * 1e-6, 2)}^\\circ$.`, `$\\varphi = 360^\\circ\\times${tau}/${n(1e6 / f, 0)} = ${n(360 * f * tau * 1e-6, 2)}^\\circ$ です。`]], set: { tau, lf: Math.log10(f) },
       };
       return {
-        q: [`How far does sound travel in air ($343$ m/s) in $${tau}$ µs, in millimetres?`, `空気中の音（$343$ m/s）は、$${tau}$ µs の間に何ミリメートル進みますか。`],
+        q: [`How far does sound travel in air ($343$ m/s) in $${tau}$ µs, in millimeters?`, `空気中の音（$343$ m/s）は、$${tau}$ µs の間に何ミリメートル進みますか。`],
         a: { type: 'num', v: 0.343 * tau, rel: 0.01, unit: MMU }, hint: ['Distance is speed times time.', '距離は速さ掛ける時間です。'],
         sol: [[`$343\\ \\mathrm{m/s}\\times${tau}\\times10^{-6}$ s.`, `$343\\ \\mathrm{m/s}\\times${tau}\\times10^{-6}$ s を計算します。`], [`$${n(0.343 * tau, 2)}$ mm: an earbud's electronics have about this long to react.`, `$${n(0.343 * tau, 2)}$ mm です。イヤホンの電子回路が反応に使える時間は、この程度しかありません。`]], set: { tau },
       };
@@ -81,7 +81,7 @@
     (r) => {
       const a = r.int(4, 14), b = r.int(8, 30), c = r.int(0, 10);
       return {
-        q: [`At one frequency the ear tip removes $${a}$ dB, feed-forward cancelling $${b}$ dB and feedback cancelling $${c}$ dB. What fraction of the sound pressure reaches the eardrum, as a percentage?`, `ある周波数で、イヤーピースが $${a}$ dB、フィードフォワードが $${b}$ dB、フィードバックが $${c}$ dB の騒音を消します。鼓膜に届く音圧は、もとの何パーセントですか。`],
+        q: [`At one frequency the ear tip removes $${a}$ dB, feed-forward canceling $${b}$ dB and feedback canceling $${c}$ dB. What fraction of the sound pressure reaches the eardrum, as a percentage?`, `ある周波数で、イヤーピースが $${a}$ dB、フィードフォワードが $${b}$ dB、フィードバックが $${c}$ dB の騒音を消します。鼓膜に届く音圧は、もとの何パーセントですか。`],
         a: { type: 'num', v: 100 * 10 ** (-(a + b + c) / 20), rel: 0.03, unit: ['%', '%（パーセント）'] }, hint: ['Decibels add; then pressure ratio is $10^{-A/20}$.', 'デシベルは足し算できます。音圧の比は $10^{-A/20}$ です。'],
         sol: [[`Total: $${a}+${b}+${c} = ${a + b + c}$ dB.`, `合計は $${a}+${b}+${c} = ${a + b + c}$ dB です。`], [`$10^{-${a + b + c}/20} = ${n(10 ** (-(a + b + c) / 20), 4)}$, that is $${n(100 * 10 ** (-(a + b + c) / 20), 2)}$ %.`, `$10^{-${a + b + c}/20} = ${n(10 ** (-(a + b + c) / 20), 4)}$ で、$${n(100 * 10 ** (-(a + b + c) / 20), 2)}$ % です。`]],
       };

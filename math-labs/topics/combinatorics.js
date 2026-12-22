@@ -140,10 +140,10 @@
           add(f.text(part + 0.35, -r - 0.5, j ? `${part} = ${o}·2${sup(j)}` : `${part}`, { small: true, c: isNew ? 'hl' : tok, anchor: 'start', dy: 4 }));
         });
         cap.textContent = s === 0
-          ? T(`A partition of ${n} into odd parts, one row per part, coloured by its odd part. Press Play to merge equal rows two at a time.`, `${n} の奇数部分への分割です。部分ごとに一行で、奇数の部分で色分けしています。再生を押すと、等しい行を二つずつ合わせます。`)
+          ? T(`A partition of ${n} into odd parts, one row per part, colored by its odd part. Press Play to merge equal rows two at a time.`, `${n} の奇数部分への分割です。部分ごとに一行で、奇数の部分で色分けしています。再生を押すと、等しい行を二つずつ合わせます。`)
           : s < S
-            ? T(`Step ${s} of ${S}: two rows of ${st.merged} merged into one row of ${2 * st.merged}. The colour, the odd part, never changes.`, `${S} 段階中の ${s} 段階目：長さ ${st.merged} の二行を長さ ${2 * st.merged} の一行に合わせました。色、つまり奇数の部分は変わりません。`)
-            : T(`Done after ${S} merge${S === 1 ? '' : 's'}: no two rows are equal, so this is a partition of ${n} into distinct parts. Each colour has split its count into powers of two.`, `${S} 回の合併で完了です。等しい行が二つとないので、これは ${n} の相異なる部分への分割です。各色は個数を 2 のべきに分けています。`);
+            ? T(`Step ${s} of ${S}: two rows of ${st.merged} merged into one row of ${2 * st.merged}. The color, the odd part, never changes.`, `${S} 段階中の ${s} 段階目：長さ ${st.merged} の二行を長さ ${2 * st.merged} の一行に合わせました。色、つまり奇数の部分は変わりません。`)
+            : T(`Done after ${S} merge${S === 1 ? '' : 's'}: no two rows are equal, so this is a partition of ${n} into distinct parts. Each color has split its count into powers of two.`, `${S} 回の合併で完了です。等しい行が二つとないので、これは ${n} の相異なる部分への分割です。各色は個数を 2 のべきに分けています。`);
       };
       // right: the counts agree for every n
       L.h('p', 'lab-cap', c2, T('Partitions of n into odd parts (rings) and into distinct parts (dots) coincide for every n, while all partitions p(n) grow faster. Drag the gold point to choose n.', 'n の奇数部分への分割（輪）と相異なる部分への分割（点）の数は、どの n でも一致します。すべての分割の数 p(n) はより速く増えます。金色の点をドラッグして n を選んでください。'));

@@ -246,7 +246,7 @@
       if (form === 1) {
         const w = r.pick([0.3, 0.5, 1, 2.3, 4]), f = r.pick([50, 60, 400]), vol = r.pick([0.5, 1, 2, 5]), Pw = w * 1000 * f * (vol / 1000);
         return {
-          q: [`A core's hysteresis loop encloses $${w}\\ \\mathrm{kJ/m^3}$. The core has volume $${vol}$ litres and runs at $${f}$ Hz. What power is lost to hysteresis, in watts?`, `鉄心のヒステリシスループの面積は $${w}\\ \\mathrm{kJ/m^3}$ です。鉄心の体積は $${vol}$ リットルで、$${f}$ Hz で動作します。ヒステリシスによる損失は何ワットですか。`],
+          q: [`A core's hysteresis loop encloses $${w}\\ \\mathrm{kJ/m^3}$. The core has volume $${vol}$ liters and runs at $${f}$ Hz. What power is lost to hysteresis, in watts?`, `鉄心のヒステリシスループの面積は $${w}\\ \\mathrm{kJ/m^3}$ です。鉄心の体積は $${vol}$ リットルで、$${f}$ Hz で動作します。ヒステリシスによる損失は何ワットですか。`],
           a: { type: 'num', v: Pw, unit: ['W', 'W'] },
           hint: ['Loss per cycle per volume is the loop area; multiply by volume and by cycles per second.', '体積あたり 1 周期あたりの損失がループの面積です。体積と毎秒の周期数をかけます。'],
           sol: [[`$P = (\\oint H\\,dB)\\,f\\,V = ${w * 1000}\\times${f}\\times${vol / 1000}$.`, `$P = (\\oint H\\,dB)\\,f\\,V = ${w * 1000}\\times${f}\\times${vol / 1000}$ です。`], [`$P = ${sig(Pw, 4)}$ W, all turned to heat in the core every second.`, `$P = ${sig(Pw, 4)}$ W で、毎秒すべて鉄心の熱になります。`]],

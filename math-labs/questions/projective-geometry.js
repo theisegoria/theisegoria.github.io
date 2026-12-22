@@ -139,7 +139,7 @@
           q: ['Which of these is the same for four points on a line and for their images under any projection from a point onto another line?', '直線上の四点と、ある点から別の直線への任意の投影によるその像とで、同じ値になるのは次のうちどれですか。'],
           a: { type: 'choice', v: 0, opts: [['The cross-ratio $(A,B;C,D)$', '複比 $(A,B;C,D)$'], ['The length $AB$', '長さ $AB$'], ['The ratio $AC/BC$', '比 $AC/BC$'], ['Whether $C$ is the midpoint of $AB$', '$C$ が $AB$ の中点かどうか']] },
           hint: ['Move the screen in the experiment and watch which readout stays still.', '実験でスクリーンを動かして、どの読み出しが動かないかを見ます。'],
-          sol: [['Lengths change, and so does the single ratio $AC/BC$: midpoints are not preserved, because a projection foreshortens the far side.', '長さは変わり、単比 $AC/BC$ も変わります。投影は奥側を縮めるので、中点も保たれません。'], ['Only the ratio of two such ratios, the cross-ratio, survives. It is read from the sines of the angles at the centre of projection.', '残るのはそのような二つの比の比、複比だけです。これは投影の中心での角の正弦から読み取れます。']],
+          sol: [['Lengths change, and so does the single ratio $AC/BC$: midpoints are not preserved, because a projection foreshortens the far side.', '長さは変わり、単比 $AC/BC$ も変わります。投影は奥側を縮めるので、中点も保たれません。'], ['Only the ratio of two such ratios, the cross-ratio, survives. It is read from the sines of the angles at the center of projection.', '残るのはそのような二つの比の比、複比だけです。これは投影の中心での角の正弦から読み取れます。']],
         };
       }
       const [a, b, c, d] = dist4(r, -3, 7), [num, den] = nm(a, b, c, d), lam = num / den;
@@ -305,10 +305,10 @@
       }
       const t = r.pick([10, 15, 20, 25, 30, 35]), c = -Math.tan(rad(2 * t));
       return {
-        q: [`The ellipse cut at tilt $\\tau = ${t}^\\circ$ is $\\cos2\\tau\\,u^2 + v^2 + 2\\sin2\\tau\\,u - \\cos2\\tau = 0$ in the plane’s own coordinates $(u, v)$. At what $u$ is its centre?`, `傾き $\\tau = ${t}^\\circ$ で切った楕円は、平面上の座標 $(u, v)$ で $\\cos2\\tau\\,u^2 + v^2 + 2\\sin2\\tau\\,u - \\cos2\\tau = 0$ です。その中心の $u$ はいくつですか。`],
+        q: [`The ellipse cut at tilt $\\tau = ${t}^\\circ$ is $\\cos2\\tau\\,u^2 + v^2 + 2\\sin2\\tau\\,u - \\cos2\\tau = 0$ in the plane’s own coordinates $(u, v)$. At what $u$ is its center?`, `傾き $\\tau = ${t}^\\circ$ で切った楕円は、平面上の座標 $(u, v)$ で $\\cos2\\tau\\,u^2 + v^2 + 2\\sin2\\tau\\,u - \\cos2\\tau = 0$ です。その中心の $u$ はいくつですか。`],
         a: { type: 'num', v: c, tol: 0.01, show: `-\\tan ${2 * t}^\\circ` },
         hint: ['Complete the square in $u$.', '$u$ について平方完成します。'],
-        sol: [[`$\\cos2\\tau\\,(u + \\tan2\\tau)^2 + v^2 = \\dfrac{1}{\\cos2\\tau}$ after completing the square.`, `平方完成すると $\\cos2\\tau\\,(u + \\tan2\\tau)^2 + v^2 = \\dfrac{1}{\\cos2\\tau}$ です。`], [`The centre is at $u = -\\tan 2\\tau = -\\tan ${2 * t}^\\circ = ${n(c, 4)}$.`, `中心は $u = -\\tan 2\\tau = -\\tan ${2 * t}^\\circ = ${n(c, 4)}$ です。`]],
+        sol: [[`$\\cos2\\tau\\,(u + \\tan2\\tau)^2 + v^2 = \\dfrac{1}{\\cos2\\tau}$ after completing the square.`, `平方完成すると $\\cos2\\tau\\,(u + \\tan2\\tau)^2 + v^2 = \\dfrac{1}{\\cos2\\tau}$ です。`], [`The center is at $u = -\\tan 2\\tau = -\\tan ${2 * t}^\\circ = ${n(c, 4)}$.`, `中心は $u = -\\tan 2\\tau = -\\tan ${2 * t}^\\circ = ${n(c, 4)}$ です。`]],
         set: { tilt: t },
       };
     },
@@ -351,12 +351,12 @@
         };
       }
       const V = r.int(0, 2);
-      const E = [['e as a function of the tilt $t$ (in radians)', 'e を傾き $t$（ラジアン）の関数として', 'sqrt(2)*sin(t)', '$e = \\sqrt2\\sin t$', 'from $e = \\cos\\varphi/\\cos45^\\circ$ with $\\varphi = \\pi/2 - t$.', '$e = \\cos\\varphi/\\cos45^\\circ$ に $\\varphi = \\pi/2 - t$ を代入して得ます。', '$e =$'], ['the major semi-axis $a$ of the ellipse as a function of the tilt $t$ (in radians), for a plane at distance $1$ from the apex', '頂点から距離 $1$ の平面の切り口の楕円の長半軸 $a$ を傾き $t$（ラジアン）の関数として', '1/cos(2*t)', '$a = 1/\\cos2t$', 'by completing the square in $\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$.', '$\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$ を平方完成して得ます。', '$a =$'], ['the $u$-coordinate of the centre of that ellipse, as a function of the tilt $t$ (in radians)', 'その楕円の中心の $u$ 座標を傾き $t$（ラジアン）の関数として', '-sin(2*t)/cos(2*t)', '$u_0 = -\\tan2t$', 'by completing the square in $u$.', '$u$ について平方完成して得ます。', '$u_0 =$']][V];
+      const E = [['e as a function of the tilt $t$ (in radians)', 'e を傾き $t$（ラジアン）の関数として', 'sqrt(2)*sin(t)', '$e = \\sqrt2\\sin t$', 'from $e = \\cos\\varphi/\\cos45^\\circ$ with $\\varphi = \\pi/2 - t$.', '$e = \\cos\\varphi/\\cos45^\\circ$ に $\\varphi = \\pi/2 - t$ を代入して得ます。', '$e =$'], ['the major semi-axis $a$ of the ellipse as a function of the tilt $t$ (in radians), for a plane at distance $1$ from the apex', '頂点から距離 $1$ の平面の切り口の楕円の長半軸 $a$ を傾き $t$（ラジアン）の関数として', '1/cos(2*t)', '$a = 1/\\cos2t$', 'by completing the square in $\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$.', '$\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$ を平方完成して得ます。', '$a =$'], ['the $u$-coordinate of the center of that ellipse, as a function of the tilt $t$ (in radians)', 'その楕円の中心の $u$ 座標を傾き $t$（ラジアン）の関数として', '-sin(2*t)/cos(2*t)', '$u_0 = -\\tan2t$', 'by completing the square in $u$.', '$u$ について平方完成して得ます。', '$u_0 =$']][V];
       return {
         q: [`Write ${E[0]}.`, `${E[1]}表してください。`],
         a: { type: 'expr', v: E[2], vars: ['t'], dom: { t: [0.15, 0.7] }, lhs: [E[6], E[6]] },
         hint: ['Use the closed forms for the $45^\\circ$ cone: $e = \\sqrt2\\sin t$ and the section $\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$.', '半頂角 $45^\\circ$ の円錐の閉じた式 $e = \\sqrt2\\sin t$ と、切り口 $\\cos2t\\,u^2 + v^2 + 2\\sin2t\\,u - \\cos2t = 0$ を使います。'],
-        sol: [[`${E[3]}, ${E[4]}`, `${E[3]}、${E[5]}`], ['As $t \\to 0$ this is a circle ($e = 0$, $a = 1$, centre at $0$); as $t \\to \\pi/4$ both $a$ and the centre run off to infinity and the ellipse opens into the parabola.', '$t \\to 0$ では円（$e = 0$、$a = 1$、中心は $0$）です。$t \\to \\pi/4$ では $a$ も中心も無限遠へ飛び、楕円は開いて放物線になります。']],
+        sol: [[`${E[3]}, ${E[4]}`, `${E[3]}、${E[5]}`], ['As $t \\to 0$ this is a circle ($e = 0$, $a = 1$, center at $0$); as $t \\to \\pi/4$ both $a$ and the center run off to infinity and the ellipse opens into the parabola.', '$t \\to 0$ では円（$e = 0$、$a = 1$、中心は $0$）です。$t \\to \\pi/4$ では $a$ も中心も無限遠へ飛び、楕円は開いて放物線になります。']],
       };
     },
   ];

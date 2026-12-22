@@ -37,7 +37,7 @@
         q: [`Light inside a medium of index $${n1}$ meets a boundary with air. Above what angle of incidence (degrees) is it totally reflected?`, `屈折率 $${n1}$ の媒質の中の光が、空気との境界に当たります。入射角が何度を超えると全反射しますか。`],
         a: { type: 'num', v: c, tol: 0.1, unit: ['°', '°'] },
         hint: ['Snell gives $\\sin\\theta_t = (n_1/n_2)\\sin\\theta_i$, which cannot exceed 1.', 'スネルの法則 $\\sin\\theta_t = (n_1/n_2)\\sin\\theta_i$ は 1 を超えられません。'],
-        sol: [[`$\\sin\\theta_c = n_2/n_1 = 1/${n1} = ${n(1 / n1, 4)}$.`, `$\\sin\\theta_c = n_2/n_1 = 1/${n1} = ${n(1 / n1, 4)}$ です。`], [`$\\theta_c = ${n(c, 2)}^\\circ$; optical fibres keep light in by staying beyond it.`, `$\\theta_c = ${n(c, 2)}^\\circ$ です。光ファイバーはこれを超える角度を保って光を閉じ込めます。`]],
+        sol: [[`$\\sin\\theta_c = n_2/n_1 = 1/${n1} = ${n(1 / n1, 4)}$.`, `$\\sin\\theta_c = n_2/n_1 = 1/${n1} = ${n(1 / n1, 4)}$ です。`], [`$\\theta_c = ${n(c, 2)}^\\circ$; optical fibers keep light in by staying beyond it.`, `$\\theta_c = ${n(c, 2)}^\\circ$ です。光ファイバーはこれを超える角度を保って光を閉じ込めます。`]],
         set: { n1, n2: 1, th: Math.min(89, Math.round(c * 2) / 2 + 5) },
       };
     },
@@ -160,7 +160,7 @@
       if (form === 0) {
         const i = r.int(0, 2), m = MET[i], f = r.pick([50, 60, 1e3, 1e4, 1e6]), d = Math.sqrt(2 / (MU0 * m[2] * 2 * PI * f));
         return {
-          q: [`Find the skin depth of ${m[0]} ($\\sigma = ${sig(m[2], 3)}$ S/m) at $${sig(f, 3)}$ Hz, in millimetres.`, `${m[1]}（$\\sigma = ${sig(m[2], 3)}$ S/m）の $${sig(f, 3)}$ Hz での表皮深さを mm で求めてください。`],
+          q: [`Find the skin depth of ${m[0]} ($\\sigma = ${sig(m[2], 3)}$ S/m) at $${sig(f, 3)}$ Hz, in millimeters.`, `${m[1]}（$\\sigma = ${sig(m[2], 3)}$ S/m）の $${sig(f, 3)}$ Hz での表皮深さを mm で求めてください。`],
           a: { type: 'num', v: d * 1000, rel: 0.01, unit: ['mm', 'mm'] },
           hint: ['Good conductor: $\\delta = \\sqrt{2/\\mu_0\\sigma\\omega}$.', '良導体では $\\delta = \\sqrt{2/\\mu_0\\sigma\\omega}$ です。'],
           sol: [[`$\\omega = 2\\pi\\times${sig(f, 3)} = ${sig(2 * PI * f, 4)}$ rad/s.`, `$\\omega = 2\\pi\\times${sig(f, 3)} = ${sig(2 * PI * f, 4)}$ rad/s です。`], [`$\\delta = \\sqrt{2/(4\\pi\\times10^{-7}\\times${sig(m[2], 3)}\\times${sig(2 * PI * f, 4)})} = ${sig(d * 1000, 4)}$ mm.`, `$\\delta = \\sqrt{2/(4\\pi\\times10^{-7}\\times${sig(m[2], 3)}\\times${sig(2 * PI * f, 4)})} = ${sig(d * 1000, 4)}$ mm です。`]],
@@ -190,7 +190,7 @@
       }
       const nm = r.pick([2.65e28, 8.47e28, 18.1e28, 5.86e28]), wp = Math.sqrt((nm * 1.602176634e-19 ** 2) / (EPS0 * 9.1093837015e-31)), E = (1.054571817e-34 * wp) / 1.602176634e-19;
       return {
-        q: [`A metal has $${sig(nm / 1e28, 3)}\\times10^{28}$ free electrons per cubic metre. Find $\\hbar\\omega_p$ in eV.`, `ある金属は 1 立方メートルあたり $${sig(nm / 1e28, 3)}\\times10^{28}$ 個の自由電子をもちます。$\\hbar\\omega_p$ を eV で求めてください。`],
+        q: [`A metal has $${sig(nm / 1e28, 3)}\\times10^{28}$ free electrons per cubic meter. Find $\\hbar\\omega_p$ in eV.`, `ある金属は 1 立方メートルあたり $${sig(nm / 1e28, 3)}\\times10^{28}$ 個の自由電子をもちます。$\\hbar\\omega_p$ を eV で求めてください。`],
         a: { type: 'num', v: E, rel: 0.01, unit: ['eV', 'eV'] },
         hint: ['$\\omega_p = \\sqrt{Ne^2/\\varepsilon_0m}$.', '$\\omega_p = \\sqrt{Ne^2/\\varepsilon_0m}$ です。'],
         sol: [[`$\\omega_p = ${sig(wp, 4)}$ rad/s.`, `$\\omega_p = ${sig(wp, 4)}$ rad/s です。`], [`$\\hbar\\omega_p = ${n(E, 3)}$ eV, an ultraviolet photon energy for every common metal.`, `$\\hbar\\omega_p = ${n(E, 3)}$ eV で、ふつうの金属ではどれも紫外の光子のエネルギーです。`]],
@@ -201,7 +201,7 @@
       if (form === 0) {
         const s = r.pick([1e7, 2e7, 3.5e7, 6e7]);
         return {
-          q: [`Write the good-conductor skin depth $\\delta(f)$ in metres for $\\sigma = ${sig(s, 3)}$ S/m, as a function of the frequency $f$ in hertz.`, `$\\sigma = ${sig(s, 3)}$ S/m の良導体の表皮深さ $\\delta(f)$ をメートル単位で、ヘルツ単位の周波数 $f$ の関数として書いてください。`],
+          q: [`Write the good-conductor skin depth $\\delta(f)$ in meters for $\\sigma = ${sig(s, 3)}$ S/m, as a function of the frequency $f$ in hertz.`, `$\\sigma = ${sig(s, 3)}$ S/m の良導体の表皮深さ $\\delta(f)$ をメートル単位で、ヘルツ単位の周波数 $f$ の関数として書いてください。`],
           a: { type: 'expr', v: `${sig(1 / Math.sqrt(PI * MU0 * s), 6).replace(' \\times 10^{', 'e').replace('}', '')}/sqrt(f)`, vars: ['f'], dom: { f: [50, 5000] }, lhs: ['$\\delta =$', '$\\delta =$'] },
           hint: ['$\\delta = \\sqrt{2/\\mu_0\\sigma\\omega}$ with $\\omega = 2\\pi f$.', '$\\omega = 2\\pi f$ として $\\delta = \\sqrt{2/\\mu_0\\sigma\\omega}$ です。'],
           sol: [['$\\delta = 1/\\sqrt{\\pi\\mu_0\\sigma f}$.', '$\\delta = 1/\\sqrt{\\pi\\mu_0\\sigma f}$ です。'], [`$\\delta = ${sig(1 / Math.sqrt(PI * MU0 * s), 4)}/\\sqrt f$: a hundredfold rise in frequency thins the skin tenfold.`, `$\\delta = ${sig(1 / Math.sqrt(PI * MU0 * s), 4)}/\\sqrt f$ です。周波数が 100 倍になると表皮は 10 分の 1 になります。`]],

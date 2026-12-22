@@ -172,7 +172,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       const cruise = Math.round(v.flight) === 1, E = engine(v.T4, cruise); st.E = E;
-      L.setText(st.cap1, T(tx`A two-spool high-bypass turbofan with a quarter cut away. The fan, the booster behind it and the four-stage low-pressure turbine at the back turn together on the inner shaft; the nine-stage compressor and its turbine turn faster on the hollow shaft around it. Most of the air (pale) goes round the core and out of the bypass duct. The rest is squeezed, burned and expanded through the turbines that drive everything. Colour shows the gas temperature.`, tx`4 分の 1 を切り取った、2 軸の高バイパス比ターボファンです。ファン、その後ろのブースター、後部の 4 段の低圧タービンは内側の軸で一緒に回り、9 段の圧縮機とそのタービンは、それを囲む中空の軸でより速く回ります。空気の大部分（淡い色）はコアの外側を回ってバイパスダクトから出ます。残りは圧縮され、燃やされ、すべてを駆動するタービンを通って膨張します。色はガスの温度を表します。`));
+      L.setText(st.cap1, T(tx`A two-spool high-bypass turbofan with a quarter cut away. The fan, the booster behind it and the four-stage low-pressure turbine at the back turn together on the inner shaft; the nine-stage compressor and its turbine turn faster on the hollow shaft around it. Most of the air (pale) goes round the core and out of the bypass duct. The rest is squeezed, burned and expanded through the turbines that drive everything. Color shows the gas temperature.`, tx`4 分の 1 を切り取った、2 軸の高バイパス比ターボファンです。ファン、その後ろのブースター、後部の 4 段の低圧タービンは内側の軸で一緒に回り、9 段の圧縮機とそのタービンは、それを囲む中空の軸でより速く回ります。空気の大部分（淡い色）はコアの外側を回ってバイパスダクトから出ます。残りは圧縮され、燃やされ、すべてを駆動するタービンを通って膨張します。色はガスの温度を表します。`));
       L.setText(st.cap2, T(tx`Total pressure along the engine, as a multiple of the pressure at the fan face. The compressors build it up, the turbines spend most of it, and what is left drives the jet.`, tx`エンジンに沿った全圧を、ファン面での圧力の倍数で表しています。圧縮機が圧力を高め、タービンがその大部分を使い、残りがジェットを作ります。`));
       L.setText(st.cap3, T(tx`Total temperature along the engine. The burner raises it to the turbine inlet temperature \(T_{t4}\), far above the melting point of the turbine’s alloy, which survives because it is cooled from inside.`, tx`エンジンに沿った全温です。燃焼器が、タービン入口温度 \(T_{t4}\) まで温度を上げます。これはタービンの合金の融点をはるかに超えていますが、内部から冷却されているので耐えられます。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();
@@ -205,12 +205,12 @@
         init(S) {
           st.flat = false; st.eng = buildEngine(S);
           const NB = 190, NC = 150; st.NB = NB;
-          st.parts = L.seq(NB + NC, (i) => ({ core: i >= NB, q: ((i * 0.6180339887) % 1) * 0.84 + 0.08, ph: 0.12 + (((i * 0.3819660113) % 1) * (PI / 2 - 0.24)), x: -1.6 + ((i * 0.7548776662) % 1) * 6.6 }));
+          st.parts = L.seq(NB + NC, (i) => ({ core: i >= NB, q: ((i * 0.8191725134) % 1) * 0.84 + 0.08, ph: 0.12 + (((i * 0.6710436067) % 1) * (PI / 2 - 0.24)), x: -1.6 + ((i * 0.5497004779) % 1) * 6.6 }));
           st.pts = S.points(st.parts.map(() => [0, 0, 0]), { colours: st.parts.map(() => new S.THREE.Color(1, 1, 1)), r: 0.022, max: NB + NC, rough: 0.6, coat: 0 });
           st.pts.castShadow = false;
-          const lab = (s, p) => S.label(s, p, { small: true });
-          lab(T('fan', 'ファン'), [-0.05, -0.05, 1.45]); lab(T('bypass duct', 'バイパスダクト'), [1.0, -0.05, 1.42]); lab(T('compressor', '圧縮機'), [1.45, -0.05, 0.8]);
-          lab(T('combustor', '燃焼器'), [2.1, -0.05, 1.3]); lab(T('turbines', 'タービン'), [3.2, -0.05, 0.78]);
+          const lab = (s, p, to) => S.label(s, p, { small: true, align: 'middle', to });
+          lab(T('fan', 'ファン'), [-0.3, -0.05, 1.5], [-0.02, -0.42, 0.62]); lab(T('bypass duct', 'バイパスダクト'), [0.62, -0.05, 1.66], [0.98, -0.1, 0.8]); lab(T('compressor', '圧縮機'), [1.5, -0.05, 1.26], [1.42, -0.1, 0.36]);
+          lab(T('combustor', '燃焼器'), [2.2, -0.05, 1.42], [2.08, -0.1, 0.4]); lab(T('turbines', 'タービン'), [3.1, -0.05, 1.1], [2.75, -0.1, 0.38]);
           S.animate((dt) => {
             if (S.reduced()) return false;
             const d = Math.min(dt, 0.05), E2 = st.E;

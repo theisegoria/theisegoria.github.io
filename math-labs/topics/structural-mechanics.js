@@ -403,7 +403,7 @@
     three: true,
     render(ctx, v) {
       const st = frame(ctx, [
-        T('A steel beam, 6 m long, shaded by its bending stress: orange fibres are squeezed, blue ones stretched, and the grey line down the middle (the neutral axis) does neither. Cross-sections stay flat and square to the bent axis, which is the Euler–Bernoulli assumption. Drag the gold load; the deflection is exaggerated by the factor shown.', '長さ 6 m の鋼のはりを曲げ応力で塗り分けています。橙の繊維は縮み、青の繊維は伸び、中央の灰色の線（中立軸）はどちらでもありません。断面は平らなまま、曲がった軸に直交しつづけます。これがオイラー・ベルヌーイの仮定です。金色の荷重をドラッグしてください。たわみは表示の倍率で誇張しています。'),
+        T('A steel beam, 6 m long, shaded by its bending stress: orange fibers are squeezed, blue ones stretched, and the gray line down the middle (the neutral axis) does neither. Cross-sections stay flat and square to the bent axis, which is the Euler–Bernoulli assumption. Drag the gold load; the deflection is exaggerated by the factor shown.', '長さ 6 m の鋼のはりを曲げ応力で塗り分けています。橙の繊維は縮み、青の繊維は伸び、中央の灰色の線（中立軸）はどちらでもありません。断面は平らなまま、曲がった軸に直交しつづけます。これがオイラー・ベルヌーイの仮定です。金色の荷重をドラッグしてください。たわみは表示の倍率で誇張しています。'),
         T('Shear V is the slope of the moment M, and M is the second derivative of the deflection times EI. Drag the dot on the moment diagram to cut the beam where you like.', 'せん断力 V はモーメント M の傾きで、M はたわみの二階微分に EI をかけたものです。モーメント図の点をドラッグすると、好きな位置ではりを切断できます。'),
       ]);
       const sup = Math.round(v.sup), hh = v.h, I = secI(hh), EI = E_STEEL * I;

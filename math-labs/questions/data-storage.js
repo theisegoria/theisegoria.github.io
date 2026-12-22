@@ -18,7 +18,7 @@
       return {
         q: [`At $${rpm}$ rpm, how fast does a track of radius $${rr}$ mm move under the head, in m/s?`, `$${rpm}$ rpm のとき、半径 $${rr}$ mm のトラックはヘッドの下を何 m/s で通りますか。`],
         a: { type: 'num', v, rel: 0.01, unit: ['m/s', 'm/s'] }, hint: ['$v = 2\\pi r\\,n/60$.', '$v = 2\\pi r\\,n/60$ です。'],
-        sol: [[`The disc turns $${n(rpm / 60, 1)}$ times a second and the track is $2\\pi\\times${n(rr / 1000, 3)} = ${n(2 * Math.PI * rr / 1000, 4)}$ m round.`, `ディスクは毎秒 $${n(rpm / 60, 1)}$ 回転し、トラックの 1 周は $2\\pi\\times${n(rr / 1000, 3)} = ${n(2 * Math.PI * rr / 1000, 4)}$ m です。`], [`$v = ${n(v, 2)}$ m/s, or $${n(v * 3.6, 0)}$ km/h, a few nanometres under the head.`, `$v = ${n(v, 2)}$ m/s、すなわち時速 $${n(v * 3.6, 0)}$ km で、ヘッドの数ナノメートル下を通ります。`]], set: { rpm: i, r: rr },
+        sol: [[`The disc turns $${n(rpm / 60, 1)}$ times a second and the track is $2\\pi\\times${n(rr / 1000, 3)} = ${n(2 * Math.PI * rr / 1000, 4)}$ m round.`, `ディスクは毎秒 $${n(rpm / 60, 1)}$ 回転し、トラックの 1 周は $2\\pi\\times${n(rr / 1000, 3)} = ${n(2 * Math.PI * rr / 1000, 4)}$ m です。`], [`$v = ${n(v, 2)}$ m/s, or $${n(v * 3.6, 0)}$ km/h, a few nanometers under the head.`, `$v = ${n(v, 2)}$ m/s、すなわち時速 $${n(v * 3.6, 0)}$ km で、ヘッドの数ナノメートル下を通ります。`]], set: { rpm: i, r: rr },
       };
     },
     (r) => {
@@ -36,14 +36,14 @@
         return {
           q: [`A voice-coil actuator accelerates at a constant rate for the first half of a seek and brakes at the same rate for the second half. If the head must travel $${k}$ times as far, by what factor does the travel time grow (ignoring settling)?`, `ボイスコイルのアクチュエータは、シークの前半を一定の加速度で加速し、後半を同じ加速度で減速します。ヘッドが動く距離が $${k}$ 倍になると、移動時間は何倍になりますか（整定時間は無視します）。`],
           a: { type: 'num', v: Math.sqrt(k), rel: 0.005 }, hint: ['Distance under constant acceleration goes as $t^2$.', '一定の加速度での移動距離は $t^2$ に比例します。'],
-          sol: [['Each half covers $\\tfrac12a(t/2)^2$, so the distance is $at^2/4$ and $t = 2\\sqrt{d/a}$.', '前半と後半はそれぞれ $\\tfrac12a(t/2)^2$ 進むので、距離は $at^2/4$、$t = 2\\sqrt{d/a}$ です。'], [`Time goes as the square root of distance: $\\sqrt{${k}} = ${Math.sqrt(k)}$. Long seeks are cheap per millimetre, short ones are dominated by settling.`, `時間は距離の平方根に比例するので、$\\sqrt{${k}} = ${Math.sqrt(k)}$ 倍です。長いシークは 1 ミリメートルあたりでは安く、短いシークは整定時間が支配します。`]],
+          sol: [['Each half covers $\\tfrac12a(t/2)^2$, so the distance is $at^2/4$ and $t = 2\\sqrt{d/a}$.', '前半と後半はそれぞれ $\\tfrac12a(t/2)^2$ 進むので、距離は $at^2/4$、$t = 2\\sqrt{d/a}$ です。'], [`Time goes as the square root of distance: $\\sqrt{${k}} = ${Math.sqrt(k)}$. Long seeks are cheap per millimeter, short ones are dominated by settling.`, `時間は距離の平方根に比例するので、$\\sqrt{${k}} = ${Math.sqrt(k)}$ 倍です。長いシークは 1 ミリメートルあたりでは安く、短いシークは整定時間が支配します。`]],
         };
       }
       const rate = r.step(120, 280, 10), rpm = 7200, rr = 46, dens = (rate * 8e6) / ((rpm / 60) * 2 * Math.PI * (rr / 1000)) / 1e6;
       return {
-        q: [`A $7200$ rpm drive reads $${rate}$ MB/s on its outermost track, radius $46$ mm. How many megabits are stored along each metre of that track? (1 MB $= 8\\times10^6$ bits.)`, `$7200$ rpm のドライブが、最も外側の半径 $46$ mm のトラックで $${rate}$ MB/s で読めます。そのトラックの 1 メートルあたりに何メガビット記憶されていますか（1 MB $= 8\\times10^6$ ビット）。`],
-        a: { type: 'num', v: dens, rel: 0.01, unit: ['Mbit/m', 'Mbit/m（メガビット毎メートル）'] }, hint: ['Bits per second divided by metres per second.', '毎秒のビット数を、毎秒進むメートル数で割ります。'],
-        sol: [[`The track passes at $120\\times2\\pi\\times0.046 = ${n(120 * 2 * Math.PI * 0.046, 2)}$ m/s.`, `トラックは $120\\times2\\pi\\times0.046 = ${n(120 * 2 * Math.PI * 0.046, 2)}$ m/s で通ります。`], [`$${rate}\\times8\\times10^6/${n(120 * 2 * Math.PI * 0.046, 2)} = ${n(dens, 1)}$ Mbit per metre: one bit every $${n(1000 / dens, 1)}$ nm.`, `$${rate}\\times8\\times10^6/${n(120 * 2 * Math.PI * 0.046, 2)} = ${n(dens, 1)}$ Mbit/m で、ビット 1 個は $${n(1000 / dens, 1)}$ nm ごとに並びます。`]], set: { rpm: 1, r: 46 },
+        q: [`A $7200$ rpm drive reads $${rate}$ MB/s on its outermost track, radius $46$ mm. How many megabits are stored along each meter of that track? (1 MB $= 8\\times10^6$ bits.)`, `$7200$ rpm のドライブが、最も外側の半径 $46$ mm のトラックで $${rate}$ MB/s で読めます。そのトラックの 1 メートルあたりに何メガビット記憶されていますか（1 MB $= 8\\times10^6$ ビット）。`],
+        a: { type: 'num', v: dens, rel: 0.01, unit: ['Mbit/m', 'Mbit/m（メガビット毎メートル）'] }, hint: ['Bits per second divided by meters per second.', '毎秒のビット数を、毎秒進むメートル数で割ります。'],
+        sol: [[`The track passes at $120\\times2\\pi\\times0.046 = ${n(120 * 2 * Math.PI * 0.046, 2)}$ m/s.`, `トラックは $120\\times2\\pi\\times0.046 = ${n(120 * 2 * Math.PI * 0.046, 2)}$ m/s で通ります。`], [`$${rate}\\times8\\times10^6/${n(120 * 2 * Math.PI * 0.046, 2)} = ${n(dens, 1)}$ Mbit per meter: one bit every $${n(1000 / dens, 1)}$ nm.`, `$${rate}\\times8\\times10^6/${n(120 * 2 * Math.PI * 0.046, 2)} = ${n(dens, 1)}$ Mbit/m で、ビット 1 個は $${n(1000 / dens, 1)}$ nm ごとに並びます。`]], set: { rpm: 1, r: 46 },
       };
     },
   ];
@@ -58,7 +58,7 @@
       };
       const W = r.pick([4.2, 4.8, 5.6]);
       return {
-        q: [`The programmed levels of a cell storing $${Math.min(b + 1, 4)}$ bits are spread evenly over a window of $${n(W, 1)}$ V (the erased level lies outside it). How far apart are neighbouring programmed levels, in volts?`, `$${Math.min(b + 1, 4)}$ ビットを記憶するセルの書き込みレベルが、$${n(W, 1)}$ V の窓に等間隔で並んでいます（消去レベルは窓の外です）。隣どうしの書き込みレベルの間隔は何 V ですか。`],
+        q: [`The programmed levels of a cell storing $${Math.min(b + 1, 4)}$ bits are spread evenly over a window of $${n(W, 1)}$ V (the erased level lies outside it). How far apart are neighboring programmed levels, in volts?`, `$${Math.min(b + 1, 4)}$ ビットを記憶するセルの書き込みレベルが、$${n(W, 1)}$ V の窓に等間隔で並んでいます（消去レベルは窓の外です）。隣どうしの書き込みレベルの間隔は何 V ですか。`],
         a: { type: 'num', v: W / (2 ** Math.min(b + 1, 4) - 2), rel: 0.01, unit: ['V', 'V'] }, hint: ['One level is the erased one; the rest span the window end to end.', '1 つは消去レベルで、残りが窓の端から端まで並びます。'],
         sol: [[`There are $${2 ** Math.min(b + 1, 4) - 1}$ programmed levels, so $${2 ** Math.min(b + 1, 4) - 2}$ gaps.`, `書き込みレベルは $${2 ** Math.min(b + 1, 4) - 1}$ 個で、すき間は $${2 ** Math.min(b + 1, 4) - 2}$ 個です。`], [`$${n(W, 1)}/${2 ** Math.min(b + 1, 4) - 2} = ${n(W / (2 ** Math.min(b + 1, 4) - 2), 3)}$ V.`, `$${n(W, 1)}/${2 ** Math.min(b + 1, 4) - 2} = ${n(W / (2 ** Math.min(b + 1, 4) - 2), 3)}$ V です。`]], set: { bits: Math.min(b + 1, 4) },
       };
@@ -66,7 +66,7 @@
     (r) => {
       const gap = r.pick([0.4, 0.6, 0.8, 1.0]), sig = r.pick([0.1, 0.125, 0.15, 0.2]), z = gap / 2 / sig, pr = Qf(z);
       return {
-        q: [`Two neighbouring levels are $${n(gap, 1)}$ V apart and each is a normal distribution with standard deviation $${n(sig * 1000, 0)}$ mV. With the reference halfway between them, how many standard deviations is it from each level's centre?`, `隣り合う二つのレベルが $${n(gap, 1)}$ V 離れていて、それぞれ標準偏差 $${n(sig * 1000, 0)}$ mV の正規分布です。参照電圧をちょうど中間に置くと、各レベルの中心から標準偏差の何倍離れていますか。`],
+        q: [`Two neighboring levels are $${n(gap, 1)}$ V apart and each is a normal distribution with standard deviation $${n(sig * 1000, 0)}$ mV. With the reference halfway between them, how many standard deviations is it from each level's center?`, `隣り合う二つのレベルが $${n(gap, 1)}$ V 離れていて、それぞれ標準偏差 $${n(sig * 1000, 0)}$ mV の正規分布です。参照電圧をちょうど中間に置くと、各レベルの中心から標準偏差の何倍離れていますか。`],
         a: { type: 'num', v: z, rel: 0.01 }, hint: ['Half the gap divided by the standard deviation.', 'すき間の半分を標準偏差で割ります。'],
         sol: [[`Half the gap is $${n(gap * 500, 0)}$ mV, which is $${n(gap * 500, 0)}/${n(sig * 1000, 0)} = ${n(z, 2)}$ standard deviations.`, `すき間の半分は $${n(gap * 500, 0)}$ mV で、$${n(gap * 500, 0)}/${n(sig * 1000, 0)} = ${n(z, 2)}$ 標準偏差です。`], [`A fraction $Q(${n(z, 2)}) \\approx ${pr < 1e-3 ? pr.toExponential(1).replace('e', '\\times10^{') + '}' : n(pr, 4)}$ of the cells in each level falls on the wrong side and is misread.`, `各レベルのセルのうち $Q(${n(z, 2)}) \\approx ${pr < 1e-3 ? pr.toExponential(1).replace('e', '\\times10^{') + '}' : n(pr, 4)}$ の割合が反対側に落ち、読み誤られます。`]],
       };

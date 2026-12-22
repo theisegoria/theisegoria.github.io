@@ -60,18 +60,18 @@
       if (form === 2) {
         const Tn = r.step(40, 200, 10), mu = r.pick([2, 3, 5, 8, 12]), Z = Math.sqrt(Tn * mu / 1000);
         return {
-          q: [`A string under tension $${Tn}$ N has a mass of $${mu}$ g per metre. What is its characteristic impedance $Z = \\sqrt{\\tau\\mu}$? In kg/s.`, `張力 $${Tn}$ N、1 m あたりの質量 $${mu}$ g の弦があります。特性インピーダンス $Z = \\sqrt{\\tau\\mu}$ はいくらですか。kg/s で答えてください。`],
+          q: [`A string under tension $${Tn}$ N has a mass of $${mu}$ g per meter. What is its characteristic impedance $Z = \\sqrt{\\tau\\mu}$? In kg/s.`, `張力 $${Tn}$ N、1 m あたりの質量 $${mu}$ g の弦があります。特性インピーダンス $Z = \\sqrt{\\tau\\mu}$ はいくらですか。kg/s で答えてください。`],
           a: { type: 'num', v: Z, rel: 0.004, unit: ['kg/s', 'kg/s'] },
           hint: ['Convert the mass per length to kg/m first.', 'まず線密度を kg/m に直します。'],
-          sol: [[`$\\mu = ${n(mu / 1000, 4)}$ kg/m, so $Z = \\sqrt{${Tn}\\times${n(mu / 1000, 4)}} = ${n(Z, 4)}$ kg/s.`, `$\\mu = ${n(mu / 1000, 4)}$ kg/m なので $Z = \\sqrt{${Tn}\\times${n(mu / 1000, 4)}} = ${n(Z, 4)}$ kg/s です。`], [`Equivalently $Z = \\tau/c = \\mu c$, with wave speed $c = ${n(Math.sqrt(Tn / (mu / 1000)), 4)}$ m/s; it is the ratio of the transverse force to the transverse velocity in a travelling wave.`, `同じことですが $Z = \\tau/c = \\mu c$ で、波の速さは $c = ${n(Math.sqrt(Tn / (mu / 1000)), 4)}$ m/s です。進行波での横向きの力と横向きの速度の比です。`]],
+          sol: [[`$\\mu = ${n(mu / 1000, 4)}$ kg/m, so $Z = \\sqrt{${Tn}\\times${n(mu / 1000, 4)}} = ${n(Z, 4)}$ kg/s.`, `$\\mu = ${n(mu / 1000, 4)}$ kg/m なので $Z = \\sqrt{${Tn}\\times${n(mu / 1000, 4)}} = ${n(Z, 4)}$ kg/s です。`], [`Equivalently $Z = \\tau/c = \\mu c$, with wave speed $c = ${n(Math.sqrt(Tn / (mu / 1000)), 4)}$ m/s; it is the ratio of the transverse force to the transverse velocity in a traveling wave.`, `同じことですが $Z = \\tau/c = \\mu c$ で、波の速さは $c = ${n(Math.sqrt(Tn / (mu / 1000)), 4)}$ m/s です。進行波での横向きの力と横向きの速度の比です。`]],
         };
       }
       const fixed = r.chance(0.5);
       return {
-        q: [`A pulse travelling along a string reaches ${fixed ? 'a fixed end, tied to a wall' : 'a free end, a weightless ring sliding on a smooth rod'}. What comes back?`, `弦を進むパルスが${fixed ? '壁に結ばれた固定端' : 'なめらかな棒の上を滑る質量のない輪、つまり自由端'}に届きます。何が戻ってきますか。`],
+        q: [`A pulse traveling along a string reaches ${fixed ? 'a fixed end, tied to a wall' : 'a free end, a weightless ring sliding on a smooth rod'}. What comes back?`, `弦を進むパルスが${fixed ? '壁に結ばれた固定端' : 'なめらかな棒の上を滑る質量のない輪、つまり自由端'}に届きます。何が戻ってきますか。`],
         a: { type: 'choice', opts: [[fixed ? 'The same pulse upside down, with front and back swapped' : 'The same pulse the right way up, with front and back swapped', fixed ? '上下逆さまで、前後が入れ替わった同じパルス' : '上下そのままで、前後が入れ替わった同じパルス'], [fixed ? 'The same pulse the right way up, with front and back swapped' : 'The same pulse upside down, with front and back swapped', fixed ? '上下そのままで、前後が入れ替わった同じパルス' : '上下逆さまで、前後が入れ替わった同じパルス'], ['Nothing: the end absorbs it', '何も戻らない（端が吸収する）'], ['A pulse of twice the height', '高さが 2 倍のパルス']], v: 0 },
         hint: [fixed ? 'The end cannot move: what must the reflected wave do there?' : 'The rod exerts no vertical force, so the slope at the end must stay zero.', fixed ? '端は動けません。反射波はそこで何をしなければなりませんか。' : '棒は縦向きの力を及ぼさないので、端での傾きは 0 のままでなければなりません。'],
-        sol: [[fixed ? 'At the wall the displacement is always zero, so the reflected wave must cancel the incident one there: $R = -1$.' : 'At the ring the slope is always zero, so the reflected wave must cancel the incident slope there: $R = +1$.', fixed ? '壁では変位が常に 0 なので、反射波はそこで入射波を打ち消さなければなりません。$R = -1$ です。' : '輪では傾きが常に 0 なので、反射波はそこで入射波の傾きを打ち消さなければなりません。$R = +1$ です。'], ['The reflection is a mirror image travelling the other way, so the steep front of an asymmetric pulse now leads on the left.', '反射は逆向きに進む鏡像なので、非対称なパルスの急な前面は今度は左側を先頭にします。']],
+        sol: [[fixed ? 'At the wall the displacement is always zero, so the reflected wave must cancel the incident one there: $R = -1$.' : 'At the ring the slope is always zero, so the reflected wave must cancel the incident slope there: $R = +1$.', fixed ? '壁では変位が常に 0 なので、反射波はそこで入射波を打ち消さなければなりません。$R = -1$ です。' : '輪では傾きが常に 0 なので、反射波はそこで入射波の傾きを打ち消さなければなりません。$R = +1$ です。'], ['The reflection is a mirror image traveling the other way, so the steep front of an asymmetric pulse now leads on the left.', '反射は逆向きに進む鏡像なので、非対称なパルスの急な前面は今度は左側を先頭にします。']],
         set: { end: fixed ? 1 : 2 },
       };
     },
@@ -220,7 +220,7 @@
       }
       const k = r.step(3, 8, 0.1), vg = k / Math.sqrt(k * k + 9);
       return {
-        q: [`A Klein–Gordon wave has $\\omega = \\sqrt{c^2k^2 + \\mu^2}$ with $c = 1$ and $\\mu = 3$. Find the group velocity of a packet centred on $k_0 = ${n(k, 1)}$.`, `クライン–ゴルドン波は $\\omega = \\sqrt{c^2k^2 + \\mu^2}$ で、$c = 1$、$\\mu = 3$ です。$k_0 = ${n(k, 1)}$ を中心とする波束の群速度を求めてください。`],
+        q: [`A Klein–Gordon wave has $\\omega = \\sqrt{c^2k^2 + \\mu^2}$ with $c = 1$ and $\\mu = 3$. Find the group velocity of a packet centered on $k_0 = ${n(k, 1)}$.`, `クライン–ゴルドン波は $\\omega = \\sqrt{c^2k^2 + \\mu^2}$ で、$c = 1$、$\\mu = 3$ です。$k_0 = ${n(k, 1)}$ を中心とする波束の群速度を求めてください。`],
         a: { type: 'num', v: vg, tol: 0.002 },
         hint: ['$v_g = d\\omega/dk = c^2k/\\omega$.', '$v_g = d\\omega/dk = c^2k/\\omega$ です。'],
         sol: [[`$\\omega = \\sqrt{${n(k * k, 4)} + 9} = ${n(Math.sqrt(k * k + 9), 4)}$.`, `$\\omega = \\sqrt{${n(k * k, 4)} + 9} = ${n(Math.sqrt(k * k + 9), 4)}$ です。`], [`$v_g = ${n(k, 1)}/${n(Math.sqrt(k * k + 9), 4)} = ${n(vg, 4)}$, below $c$, while $v_p = ${n(1 / vg, 4)}$ is above it; their product is $c^2 = 1$.`, `$v_g = ${n(k, 1)}/${n(Math.sqrt(k * k + 9), 4)} = ${n(vg, 4)}$ で $c$ より小さく、$v_p = ${n(1 / vg, 4)}$ は $c$ より大きく、その積は $c^2 = 1$ です。`]],
@@ -359,10 +359,10 @@
       if (form === 1) {
         const k = r.pick([2, 3]), opts = [[`$(0,${k})$`, `$(0,${k})$`], ['$(1,1)$', '$(1,1)$'], ['$(2,1)$', '$(2,1)$'], [`$(1,${k})$`, `$(1,${k})$`]];
         return {
-          q: ['A drum is struck exactly at the centre of its head. Which of these modes is excited?', '太鼓のヘッドのちょうど中心を打ちます。次のモードのうち励起されるのはどれですか。'],
+          q: ['A drum is struck exactly at the center of its head. Which of these modes is excited?', '太鼓のヘッドのちょうど中心を打ちます。次のモードのうち励起されるのはどれですか。'],
           a: { type: 'choice', opts, v: 0 },
           hint: ['Which modes do not vanish at $r = 0$?', '$r = 0$ で 0 にならないモードはどれですか。'],
-          sol: [['$J_m(0) = 0$ for every $m \\ge 1$, so each of those modes has a nodal point at the centre (where its nodal diameters cross).', 'すべての $m \\ge 1$ について $J_m(0) = 0$ なので、それらのモードはどれも中心（節直径の交点）が節になっています。'], [`Only the axisymmetric modes $(0,n)$, with $J_0(0) = 1$, can be excited, so of these only $(0,${k})$. That is why a drum struck dead centre sounds dull: its overtones are few and widely spaced.`, `$J_0(0) = 1$ である軸対称なモード $(0,n)$ だけが励起されるので、この中では $(0,${k})$ だけです。真ん中を打った太鼓の音が鈍いのはこのためで、倍音が少なく、間隔も広いのです。`]],
+          sol: [['$J_m(0) = 0$ for every $m \\ge 1$, so each of those modes has a nodal point at the center (where its nodal diameters cross).', 'すべての $m \\ge 1$ について $J_m(0) = 0$ なので、それらのモードはどれも中心（節直径の交点）が節になっています。'], [`Only the axisymmetric modes $(0,n)$, with $J_0(0) = 1$, can be excited, so of these only $(0,${k})$. That is why a drum struck dead center sounds dull: its overtones are few and widely spaced.`, `$J_0(0) = 1$ である軸対称なモード $(0,n)$ だけが励起されるので、この中では $(0,${k})$ だけです。真ん中を打った太鼓の音が鈍いのはこのためで、倍音が少なく、間隔も広いのです。`]],
           set: { mode: 0, r0: 0 },
         };
       }

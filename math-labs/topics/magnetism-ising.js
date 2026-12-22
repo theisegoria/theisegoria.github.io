@@ -93,7 +93,7 @@
         ], Tk < TC2D * 0.9
           ? T('Below T꜀: a flip against the majority costs up to 8J and is almost always refused, so the lattice stays saturated apart from isolated flipped spins and the occasional small droplet.', 'T꜀ より下です。多数派に逆らう反転には最大 8J かかりほぼ常に拒否されるので、格子は孤立した反転スピンとときおりの小さな液滴を除いて飽和したままです。')
           : Tk > TC2D * 1.1
-            ? T('Above T꜀: domains of both signs form and dissolve with a finite correlation length, |m| averages to the 1/L noise of a finite lattice, and Onsager’s spontaneous magnetisation is exactly zero.', 'T꜀ より上です。両方の符号のドメインが有限の相関長で生成と消滅を繰り返し、|m| は有限格子の 1/L のノイズに平均され、オンサーガーの自発磁化はちょうど 0 です。')
+            ? T('Above T꜀: domains of both signs form and dissolve with a finite correlation length, |m| averages to the 1/L noise of a finite lattice, and Onsager’s spontaneous magnetization is exactly zero.', 'T꜀ より上です。両方の符号のドメインが有限の相関長で生成と消滅を繰り返し、|m| は有限格子の 1/L のノイズに平均され、オンサーガーの自発磁化はちょうど 0 です。')
             : T('Near T꜀: domains of every size, a correlation length comparable to the box, and critical slowing down. The running average drifts for a long time and can jump when the whole lattice changes sign.', 'T꜀ の近くです。あらゆる大きさのドメイン、箱に匹敵する相関長、そして臨界減速。移動平均は長い間さまよい、格子全体が符号を変えるときに跳ぶことがあります。'));
       };
       paint(); readout();
@@ -176,9 +176,9 @@
         { k: 'kT꜀: MF, exact', v: `${z}, ${exactTc ? fmt(exactTc, 3) : z === 2 ? '0' : '?'}` },
         { k: T('χ above T꜀ᴹᶠ', 'T꜀ᴹᶠ より上の χ'), v: Tk > z && h === 0 ? fmt(1 / (Tk - z), 3) : '·' },
       ], sols.length === 3
-        ? T(`Three crossings: ±m and the unstable m = 0 between them. Mean field at kT = ${fmt(Tk, 2)} gives m = ${fmt(mPlus, 3)}${exactM !== null ? `, the exact answer is ${fmt(exactM, 3)}` : ''}: the average neighbour overstates the order because real neighbours fluctuate together.`, `交点は三つです。±m と、その間の不安定な m = 0。kT = ${fmt(Tk, 2)} で平均場は m = ${fmt(mPlus, 3)} を与えます${exactM !== null ? `が、厳密解は ${fmt(exactM, 3)} です` : ''}。平均化された隣人は秩序を過大に見積もります。実際の隣人は一緒にゆらぐからです。`)
+        ? T(`Three crossings: ±m and the unstable m = 0 between them. Mean field at kT = ${fmt(Tk, 2)} gives m = ${fmt(mPlus, 3)}${exactM !== null ? `, the exact answer is ${fmt(exactM, 3)}` : ''}: the average neighbor overstates the order because real neighbors fluctuate together.`, `交点は三つです。±m と、その間の不安定な m = 0。kT = ${fmt(Tk, 2)} で平均場は m = ${fmt(mPlus, 3)} を与えます${exactM !== null ? `が、厳密解は ${fmt(exactM, 3)} です` : ''}。平均化された隣人は秩序を過大に見積もります。実際の隣人は一緒にゆらぐからです。`)
         : h > 0 ? T('With a field the tanh curve is shifted and there is a single crossing at every temperature: the field picks the direction and the transition is smoothed away, in mean field and exactly alike.', '磁場があると tanh の曲線がずれ、どの温度でも交点は一つだけです。磁場が向きを決め、転移は平均場でも厳密解でも同じように消えて滑らかになります。')
-          : T(`One crossing at m = 0: the slope zJ/kT = ${fmt(z / Tk, 2)} of the tanh at the origin is below 1, so no self-sustaining magnetisation exists. Lower T until the slope passes 1 and the ordered solutions are born.`, `m = 0 での交点が一つだけです。原点での tanh の傾き zJ/kT = ${fmt(z / Tk, 2)} は 1 未満なので、自己維持する磁化は存在しません。傾きが 1 を超えるまで T を下げると秩序解が生まれます。`));
+          : T(`One crossing at m = 0: the slope zJ/kT = ${fmt(z / Tk, 2)} of the tanh at the origin is below 1, so no self-sustaining magnetization exists. Lower T until the slope passes 1 and the ordered solutions are born.`, `m = 0 での交点が一つだけです。原点での tanh の傾き zJ/kT = ${fmt(z / Tk, 2)} は 1 未満なので、自己維持する磁化は存在しません。傾きが 1 を超えるまで T を下げると秩序解が生まれます。`));
     },
   };
 })();

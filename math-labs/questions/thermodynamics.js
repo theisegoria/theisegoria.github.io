@@ -97,7 +97,7 @@
       if (k === 1) {
         const p1 = r.step(1, 5, 0.5), v2 = r.step(1.5, 5, 0.1), W = Math.round(J(p1 * Math.log(v2))), ans = Math.exp(W / J(p1));
         return {
-          q: [`Gas at $P_1 = ${n(p1)}$ bar, $V_1 = 1$ L expands isothermally and does $${W}$ J of work. What is its final volume, in litres?`, `$P_1 = ${n(p1)}$ bar、$V_1 = 1$ L の気体が等温膨張して $${W}$ J の仕事をします。終わりの体積は何 L ですか。`],
+          q: [`Gas at $P_1 = ${n(p1)}$ bar, $V_1 = 1$ L expands isothermally and does $${W}$ J of work. What is its final volume, in liters?`, `$P_1 = ${n(p1)}$ bar、$V_1 = 1$ L の気体が等温膨張して $${W}$ J の仕事をします。終わりの体積は何 L ですか。`],
           a: { type: 'num', v: ans, tol: 0.01, unit: ['L', 'L'] },
           hint: ['Invert $W = P_1V_1\\ln(V_2/V_1)$.', '$W = P_1V_1\\ln(V_2/V_1)$ を逆に解きます。'],
           sol: [[`$P_1V_1 = ${n(p1)}$ bar·L $= ${n(J(p1))}$ J, so $\\ln(V_2/V_1) = ${W}/${n(J(p1))} = ${n(W / J(p1), 4)}$.`, `$P_1V_1 = ${n(p1)}$ bar·L $= ${n(J(p1))}$ J なので $\\ln(V_2/V_1) = ${W}/${n(J(p1))} = ${n(W / J(p1), 4)}$ です。`], [`$V_2 = e^{${n(W / J(p1), 4)}} = ${n(ans, 3)}$ L. Because the work grows only logarithmically, each extra joule costs an ever larger change of volume.`, `$V_2 = e^{${n(W / J(p1), 4)}} = ${n(ans, 3)}$ L です。仕事は体積の対数でしか増えないので、1 J 増やすごとに必要な体積の変化はどんどん大きくなります。`]],
@@ -107,13 +107,13 @@
       if (k === 2) {
         const p1 = r.step(1, 5, 0.5), askP = r.chance(0.5);
         return askP ? {
-          q: [`Write the pressure $P(V)$ in bar along the reversible adiabat of a monatomic gas through $V = 1$ L, $P = ${n(p1)}$ bar, with $V$ in litres.`, `$V = 1$ L、$P = ${n(p1)}$ bar を通る単原子気体の可逆断熱線に沿った圧力 $P(V)$（bar、$V$ は L）を式で表してください。`],
+          q: [`Write the pressure $P(V)$ in bar along the reversible adiabat of a monatomic gas through $V = 1$ L, $P = ${n(p1)}$ bar, with $V$ in liters.`, `$V = 1$ L、$P = ${n(p1)}$ bar を通る単原子気体の可逆断熱線に沿った圧力 $P(V)$（bar、$V$ は L）を式で表してください。`],
           a: { type: 'expr', v: `${p1}*V^(-5/3)`, vars: ['V'], dom: { V: [0.5, 5] }, lhs: ['$P(V) =$', '$P(V) =$'] },
           hint: ['$PV^{\\gamma}$ is constant along the adiabat, with $\\gamma = 5/3$.', '断熱線に沿って $PV^{\\gamma}$ が一定で、$\\gamma = 5/3$ です。'],
           sol: [[`$PV^{5/3} = ${n(p1)}\\cdot 1^{5/3} = ${n(p1)}$, so $P(V) = ${n(p1)}\\,V^{-5/3}$.`, `$PV^{5/3} = ${n(p1)}\\cdot 1^{5/3} = ${n(p1)}$ なので $P(V) = ${n(p1)}\\,V^{-5/3}$ です。`], ['It falls faster than the isotherm $P = P_1/V$ through the same point, because the gas also cools as it expands.', '同じ点を通る等温線 $P = P_1/V$ より速く下がります。膨張しながら気体が冷えるからです。']],
           set: { process: 2, pressure: p1 },
         } : {
-          q: ['For a monatomic ideal gas on a reversible adiabat starting at $V_1 = 1$ L, write $T(V)/T_1$ as a function of $V$ in litres.', '$V_1 = 1$ L から始まる単原子理想気体の可逆断熱変化について、$T(V)/T_1$ を $V$（L）の式で表してください。'],
+          q: ['For a monatomic ideal gas on a reversible adiabat starting at $V_1 = 1$ L, write $T(V)/T_1$ as a function of $V$ in liters.', '$V_1 = 1$ L から始まる単原子理想気体の可逆断熱変化について、$T(V)/T_1$ を $V$（L）の式で表してください。'],
           a: { type: 'expr', v: 'V^(-2/3)', vars: ['V'], dom: { V: [0.5, 5] }, lhs: ['$T/T_1 =$', '$T/T_1 =$'] },
           hint: ['Combine $PV^{\\gamma}$ = constant with $PV = nRT$.', '$PV^{\\gamma}$ = 一定 と $PV = nRT$ を組み合わせます。'],
           sol: [['$T \\propto PV = (PV^{\\gamma})V^{1 - \\gamma}$, and $PV^{\\gamma}$ is constant.', '$T \\propto PV = (PV^{\\gamma})V^{1 - \\gamma}$ で、$PV^{\\gamma}$ は一定です。'], ['So $T/T_1 = V^{1 - \\gamma} = V^{-2/3}$: halving the volume raises the temperature by $2^{2/3} \\approx 1.59$.', 'よって $T/T_1 = V^{1 - \\gamma} = V^{-2/3}$ です。体積を半分にすると温度は $2^{2/3} \\approx 1.59$ 倍になります。']],
@@ -224,7 +224,7 @@
       if (k === 0) return {
         q: [`$${n(nm)}$ mol of ideal gas at $${T}$ K fills $${V}$ L. What is its pressure in kPa? ($R = 8.314$ J/(mol·K).)`, `$${n(nm)}$ mol の理想気体が $${T}$ K で $${V}$ L を満たしています。圧力は何 kPa ですか（$R = 8.314$ J/(mol·K)）。`],
         a: { type: 'num', v: Pk, unit: ['kPa', 'kPa'] },
-        hint: ['$P = nRT/V$; joules per litre are kilopascals.', '$P = nRT/V$ です。1 L あたりの J は kPa に等しくなります。'],
+        hint: ['$P = nRT/V$; joules per liter are kilopascals.', '$P = nRT/V$ です。1 L あたりの J は kPa に等しくなります。'],
         sol: [[`$nRT = ${n(nm)}\\times 8.314\\times ${T} = ${n(nm * R * T, 5)}$ J.`, `$nRT = ${n(nm)}\\times 8.314\\times ${T} = ${n(nm * R * T, 5)}$ J です。`], [`$P = ${n(nm * R * T, 5)}\\ \\text{J}/${V}\\ \\text{L} = ${n(Pk, 4)}$ kPa, about $${n(Pk / 101.325, 3)}$ atm.`, `$P = ${n(nm * R * T, 5)}\\ \\text{J}/${V}\\ \\text{L} = ${n(Pk, 4)}$ kPa で、約 $${n(Pk / 101.325, 3)}$ 気圧です。`]],
         set: { n: nm, temperature: T, volume: V },
       };
@@ -302,7 +302,7 @@
           q: [`In reduced variables $p = P/P_c$, $v = V/V_c$, $t = T/T_c$ the van der Waals equation is universal. Write the reduced isotherm $p(v)$ at $t = ${n(Tr)}$.`, `換算変数 $p = P/P_c$、$v = V/V_c$、$t = T/T_c$ を使うとファンデルワールス方程式は物質によらない形になります。$t = ${n(Tr)}$ の換算等温線 $p(v)$ を書いてください。`],
           a: { type: 'expr', v: `8*${Tr}/(3*v-1) - 3/v^2`, vars: ['v'], dom: { v: [0.6, 3] }, lhs: ['$p(v) =$', '$p(v) =$'] },
           hint: ['Substitute $P = pP_c$, $V = vV_c$, $T = tT_c$ with $V_c = 3b$, $T_c = 8a/(27Rb)$, $P_c = a/(27b^2)$.', '$P = pP_c$、$V = vV_c$、$T = tT_c$ を、$V_c = 3b$、$T_c = 8a/(27Rb)$、$P_c = a/(27b^2)$ とともに代入します。'],
-          sol: [['The substitution gives $\\left(p + \\dfrac{3}{v^2}\\right)(3v - 1) = 8t$.', '代入すると $\\left(p + \\dfrac{3}{v^2}\\right)(3v - 1) = 8t$ となります。'], [`So $p(v) = \\dfrac{${n(8 * Tr)}}{3v - 1} - \\dfrac{3}{v^2}$.`, `よって $p(v) = \\dfrac{${n(8 * Tr)}}{3v - 1} - \\dfrac{3}{v^2}$ です。`], [Tr < 1 ? 'Below $t = 1$ this curve has a wiggle where $\\partial p/\\partial v > 0$, which is unstable: the real system splits into liquid and vapour there.' : Tr === 1 ? 'At $t = 1$ the curve has a flat inflection at $v = 1$, $p = 1$: the critical point.' : 'Above $t = 1$ it falls monotonically, like a distorted ideal-gas isotherm: no liquid can form.', Tr < 1 ? '$t = 1$ より下ではこの曲線に $\\partial p/\\partial v > 0$ となる波打ちがあり、そこは不安定です。実際の系はそこで液体と蒸気に分かれます。' : Tr === 1 ? '$t = 1$ では $v = 1$、$p = 1$ に水平な変曲点があり、これが臨界点です。' : '$t = 1$ より上では単調に減少し、ゆがんだ理想気体の等温線のようになります。液体はできません。']],
+          sol: [['The substitution gives $\\left(p + \\dfrac{3}{v^2}\\right)(3v - 1) = 8t$.', '代入すると $\\left(p + \\dfrac{3}{v^2}\\right)(3v - 1) = 8t$ となります。'], [`So $p(v) = \\dfrac{${n(8 * Tr)}}{3v - 1} - \\dfrac{3}{v^2}$.`, `よって $p(v) = \\dfrac{${n(8 * Tr)}}{3v - 1} - \\dfrac{3}{v^2}$ です。`], [Tr < 1 ? 'Below $t = 1$ this curve has a wiggle where $\\partial p/\\partial v > 0$, which is unstable: the real system splits into liquid and vapor there.' : Tr === 1 ? 'At $t = 1$ the curve has a flat inflection at $v = 1$, $p = 1$: the critical point.' : 'Above $t = 1$ it falls monotonically, like a distorted ideal-gas isotherm: no liquid can form.', Tr < 1 ? '$t = 1$ より下ではこの曲線に $\\partial p/\\partial v > 0$ となる波打ちがあり、そこは不安定です。実際の系はそこで液体と蒸気に分かれます。' : Tr === 1 ? '$t = 1$ では $v = 1$、$p = 1$ に水平な変曲点があり、これが臨界点です。' : '$t = 1$ より上では単調に減少し、ゆがんだ理想気体の等温線のようになります。液体はできません。']],
         };
       }
       const g = GASES[0], nm = r.step(1, 3, 0.5), V = r.int(5, 10), T = r.step(250, 400, 10);

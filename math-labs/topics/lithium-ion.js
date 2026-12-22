@@ -163,8 +163,8 @@
         st.leg = L.h('div', '', st.frame);
       }
       const tc = v.tc, q = roll(tc), soc = v.soc / 100;
-      L.setText(st.cap1, T(tx`An 18650 cell, 18 mm across and 65 mm tall, cut open. Inside the steel can two coated foils and two plastic separators are wound together about \(${fmt(q.turns, 0)}\) times: a strip \(${fmt(q.len, 0)}\) mm long. The graphite side turns from grey to gold as lithium fills it; the cap carries a vent and a disc that breaks the circuit if pressure builds.`, tx`直径 18 mm、高さ 65 mm の 18650 セルの断面です。鋼の缶の中で、活物質を塗った 2 枚の箔と 2 枚の樹脂のセパレーターが一緒に約 \(${fmt(q.turns, 0)}\) 回巻かれています。長さ \(${fmt(q.len, 0)}\) mm の帯です。黒鉛の側は、リチウムで満たされるにつれて灰色から金色に変わります。蓋には、ガス抜き弁と、内圧が上がると回路を切る板があります。`));
-      L.setText(st.cap2, T(tx`One turn of the winding, magnified: copper foil coated with graphite, separator, aluminium foil coated with the metal oxide, separator. On charge, lithium ions leave the oxide, cross the separator through the liquid electrolyte and slot between the graphite layers, while the electrons go round through the charger.`, tx`巻きの 1 周分を拡大した図です。黒鉛を塗った銅箔、セパレーター、金属酸化物を塗ったアルミニウム箔、セパレーターの順です。充電のとき、リチウムイオンは酸化物を出て、電解液を通ってセパレーターを横切り、黒鉛の層の間に入ります。その間、電子は充電器を通って回ります。`));
+      L.setText(st.cap1, T(tx`An 18650 cell, 18 mm across and 65 mm tall, cut open. Inside the steel can two coated foils and two plastic separators are wound together about \(${fmt(q.turns, 0)}\) times: a strip \(${fmt(q.len, 0)}\) mm long. The graphite side turns from gray to gold as lithium fills it; the cap carries a vent and a disc that breaks the circuit if pressure builds.`, tx`直径 18 mm、高さ 65 mm の 18650 セルの断面です。鋼の缶の中で、活物質を塗った 2 枚の箔と 2 枚の樹脂のセパレーターが一緒に約 \(${fmt(q.turns, 0)}\) 回巻かれています。長さ \(${fmt(q.len, 0)}\) mm の帯です。黒鉛の側は、リチウムで満たされるにつれて灰色から金色に変わります。蓋には、ガス抜き弁と、内圧が上がると回路を切る板があります。`));
+      L.setText(st.cap2, T(tx`One turn of the winding, magnified: copper foil coated with graphite, separator, aluminum foil coated with the metal oxide, separator. On charge, lithium ions leave the oxide, cross the separator through the liquid electrolyte and slot between the graphite layers, while the electrons go round through the charger.`, tx`巻きの 1 周分を拡大した図です。黒鉛を塗った銅箔、セパレーター、金属酸化物を塗ったアルミニウム箔、セパレーターの順です。充電のとき、リチウムイオンは酸化物を出て、電解液を通ってセパレーターを横切り、黒鉛の層の間に入ります。その間、電子は充電器を通って回ります。`));
       st.g2.replaceChildren();
       const W = q.pitch * 1000, a = L.fig(st.g2, { x: [0, W], y: [0, 1], aspect: 0.36, maxH: 190, xlabel: T('thickness through one turn (µm)', '1 周分の厚さ方向（µm）'), grid: false, ticksY: [] });
       let x = 0; const lay = (w, c, fo, name) => { a.rect(x, 0, w, 1, { c, fill: c, fo, w: 0.6 }); if (name && w > W * 0.09) a.text(x + w / 2, 0.9, name, { small: true }); x += w; };
@@ -184,14 +184,14 @@
         { k: T('capacity and energy', '容量とエネルギー'), v: tx`\(${fmt(q.cap, 2)}\ \mathrm{Ah},\ ${fmt(q.wh, 1)}\ \mathrm{Wh}\)`, tone: 'key' },
         { k: T('mass, specific energy', '質量、重量エネルギー密度'), v: tx`\(${fmt(q.mass, 0)}\ \mathrm{g},\ ${fmt(q.whkg, 0)}\ \mathrm{Wh/kg}\)` },
         { k: T('internal resistance, sag at 10 A', '内部抵抗、10 A での電圧降下'), v: tx`\(${fmt(q.R * 1000, 0)}\ \mathrm{m\Omega},\ ${fmt(q.R * 10, 2)}\ \mathrm{V}\)`, tone: q.R * 10 > 0.5 ? 'warn' : 'good' },
-      ], T('Cylindrical cells are wound because winding is fast: the strip is coated, dried and rolled at metres per second. The same layers stacked flat make the pouch cell in a phone.', '円筒形のセルが巻いて作られるのは、巻くのが速いからです。帯は毎秒数メートルの速さで塗布、乾燥、巻き取りされます。同じ層を平らに重ねたものが、スマートフォンのパウチ型セルです。'));
+      ], T('Cylindrical cells are wound because winding is fast: the strip is coated, dried and rolled at meters per second. The same layers stacked flat make the pouch cell in a phone.', '円筒形のセルが巻いて作られるのは、巻くのが速いからです。帯は毎秒数メートルの速さで塗布、乾燥、巻き取りされます。同じ層を平らに重ねたものが、スマートフォンのパウチ型セルです。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.15 : 1.0, maxH: 640, camera: [5.8, -13.6, 7.9], target: [0, 0, 3.3], fov: 30,
         label: T('3D cutaway of a cylindrical lithium-ion cell. Drag to rotate.', '円筒形リチウムイオンセルの 3D 断面。ドラッグで回転できます。'),
         init(S) {
           st.flat = false; st.cell = buildCell(S); st.tc = null;
           S.label(T('positive cap and vent', '正極の蓋とガス抜き弁'), [1.7, -1.3, 6.55], { small: true }); S.label(T('gasket', 'ガスケット'), [-1.7, 0, 6.2], { small: true }); S.label(T('jelly roll', '巻回体'), [1.6, -1.2, 3.6], { small: true });
-          S.label(T('steel can (negative)', '鋼の缶（負極）'), [-1.9, 0, 1.6], { small: true }); S.label(T('centre pin', 'センターピン'), [1.5, -1.2, 5.4], { small: true }); S.label(T('sleeve', '外装フィルム'), [-1.8, 0, 4.2], { small: true });
+          S.label(T('steel can (negative)', '鋼の缶（負極）'), [-1.9, 0, 1.6], { small: true }); S.label(T('center pin', 'センターピン'), [1.5, -1.2, 5.4], { small: true }); S.label(T('sleeve', '外装フィルム'), [-1.8, 0, 4.2], { small: true });
         },
         update(S) { if (st.tc !== tc) { st.cell.setRoll(tc); st.tc = tc; } st.cell.setSoc(soc); },
         fallback() {

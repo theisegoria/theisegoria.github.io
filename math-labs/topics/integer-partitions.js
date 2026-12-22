@@ -400,7 +400,7 @@
       const cap1 = L.h('p', 'lab-cap', c1), g1 = L.h('div', '', c1), ah = L.h('div', '', c1), cap2 = L.h('p', 'lab-cap', c2), g2 = L.h('div', '', c2), g2b = L.h('div', '', c2), leg = L.h('div', '', ctx.host);
 
       // left: the product switched on factor by factor
-      L.setText(cap1, T(tx`Coefficients of \(\prod_{k=1}^{${K}}\frac{1}{1-x^k}\) up to \(x^{${W}}\), on a log scale. Expanding \(\frac1{1-x^k}=1+x^k+x^{2k}+\cdots\) chooses how many parts equal \(k\), so the coefficient of \(x^m\) counts partitions of \(m\) with every part at most \(${K}\). Grey outlines are \(p(m)\), the limit as all factors are switched on.`, tx`\(\prod_{k=1}^{${K}}\frac{1}{1-x^k}\) の \(x^{${W}}\) までの係数を対数目盛で示します。\(\frac1{1-x^k}=1+x^k+x^{2k}+\cdots\) を展開することは、\(k\) に等しい部分をいくつ使うかを選ぶことなので、\(x^m\) の係数はすべての部分が \(${K}\) 以下である \(m\) の分割の数です。灰色の枠は、すべての因子を入れた極限 \(p(m)\) です。`));
+      L.setText(cap1, T(tx`Coefficients of \(\prod_{k=1}^{${K}}\frac{1}{1-x^k}\) up to \(x^{${W}}\), on a log scale. Expanding \(\frac1{1-x^k}=1+x^k+x^{2k}+\cdots\) chooses how many parts equal \(k\), so the coefficient of \(x^m\) counts partitions of \(m\) with every part at most \(${K}\). Gray outlines are \(p(m)\), the limit as all factors are switched on.`, tx`\(\prod_{k=1}^{${K}}\frac{1}{1-x^k}\) の \(x^{${W}}\) までの係数を対数目盛で示します。\(\frac1{1-x^k}=1+x^k+x^{2k}+\cdots\) を展開することは、\(k\) に等しい部分をいくつ使うかを選ぶことなので、\(x^m\) の係数はすべての部分が \(${K}\) 以下である \(m\) の分割の数です。灰色の枠は、すべての因子を入れた極限 \(p(m)\) です。`));
       const topL = log10(P[W]) + 0.35;
       const f1 = L.fig(g1, { x: [-0.8, W + 0.8], y: [BASE, topL], aspect: 0.72, maxH: 420, xlabel: tx`\(m\)`, ylabel: T('coefficient', '係数'), ticksY: powTicks(Math.floor(topL)) });
       const bw = Math.min(0.42, 0.42 * (40 / W) + 0.1);
@@ -427,7 +427,7 @@
       const handleN = (f, y, bounds) => f.handle(N, y, { c: 'hl', axis: 'x', bounds, label: tx`\(N\)`, onDrag: (x) => { const nn = clamp(Math.round(x), 1, 120); if (nn !== N) ctx.set('N', nn); } });
       if (view === 0) {
         const XM = Math.min(120, Math.max(30, N + 10)), terms = pentagonalTerms(N), topR = log10(P[XM]) + 0.6;
-        L.setText(cap2, T(tx`Euler's recurrence: multiplying \(\sum p(m)x^m\) by \(\prod(1-x^k)=1-x-x^2+x^5+x^7-x^{12}-\cdots\) gives \(1\), so \(p(N)\) is a signed sum of earlier values, one for each generalised pentagonal number \(g\le N\). Arcs bring \(p(N-g)\) to \(p(N)\): warm with \(+\), cool with \(-\).`, tx`オイラーの漸化式です。\(\sum p(m)x^m\) に \(\prod(1-x^k)=1-x-x^2+x^5+x^7-x^{12}-\cdots\) を掛けると \(1\) になるので、\(p(N)\) は、\(N\) 以下の一般五角数 \(g\) ごとに一つずつ、前の値の符号付きの和になります。弧は \(p(N-g)\) を \(p(N)\) に運び、暖色が \(+\)、寒色が \(-\) です。`));
+        L.setText(cap2, T(tx`Euler's recurrence: multiplying \(\sum p(m)x^m\) by \(\prod(1-x^k)=1-x-x^2+x^5+x^7-x^{12}-\cdots\) gives \(1\), so \(p(N)\) is a signed sum of earlier values, one for each generalized pentagonal number \(g\le N\). Arcs bring \(p(N-g)\) to \(p(N)\): warm with \(+\), cool with \(-\).`, tx`オイラーの漸化式です。\(\sum p(m)x^m\) に \(\prod(1-x^k)=1-x-x^2+x^5+x^7-x^{12}-\cdots\) を掛けると \(1\) になるので、\(p(N)\) は、\(N\) 以下の一般五角数 \(g\) ごとに一つずつ、前の値の符号付きの和になります。弧は \(p(N-g)\) を \(p(N)\) に運び、暖色が \(+\)、寒色が \(-\) です。`));
         f2 = L.fig(g2, { x: [-1, XM + 1], y: [BASE, topR], aspect: 0.72, maxH: 420, xlabel: tx`\(m\)`, ylabel: tx`\(p(m)\)`, ticksY: powTicks(Math.floor(topR)) });
         for (let m = 0; m <= XM; m++) f2.dot(m, log10(P[m]), { c: 'muted', r: 2.2, op: m <= N ? 0.9 : 0.4 });
         const yN = log10(P[N]);

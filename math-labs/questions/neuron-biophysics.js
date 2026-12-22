@@ -106,7 +106,7 @@
           q: [`At $V = ${V}$ mV with $m = ${n(m, 3)}$ and $h = ${h}$, what is the sodium current density $I_{\\rm Na} = \\bar g_{\\rm Na}m^3h(V - E_{\\rm Na})$, with $E_{\\rm Na} = 50$ mV? In µA/cm² (inward negative).`, `$V = ${V}$ mV、$m = ${n(m, 3)}$、$h = ${h}$ のとき、ナトリウム電流密度 $I_{\\rm Na} = \\bar g_{\\rm Na}m^3h(V - E_{\\rm Na})$（$E_{\\rm Na} = 50$ mV）はいくらですか。µA/cm² で答えてください（内向きを負とします）。`],
           a: { type: 'num', v: I, rel: 0.006 },
           hint: ['mS/cm² times mV gives µA/cm².', 'mS/cm² と mV の積が µA/cm² になります。'],
-          sol: [[`$g = 120 \\times ${n(m ** 3, 5)} \\times ${h} = ${n(120 * m ** 3 * h, 4)}$ mS/cm² and the driving force is $${V} - 50 = ${V - 50}$ mV.`, `$g = 120 \\times ${n(m ** 3, 5)} \\times ${h} = ${n(120 * m ** 3 * h, 4)}$ mS/cm²、駆動力は $${V} - 50 = ${V - 50}$ mV です。`], [`$I_{\\rm Na} = ${n(I, 4)}$ µA/cm², inward: it depolarises the membrane.`, `$I_{\\rm Na} = ${n(I, 4)}$ µA/cm² で内向きです。膜を脱分極させます。`]],
+          sol: [[`$g = 120 \\times ${n(m ** 3, 5)} \\times ${h} = ${n(120 * m ** 3 * h, 4)}$ mS/cm² and the driving force is $${V} - 50 = ${V - 50}$ mV.`, `$g = 120 \\times ${n(m ** 3, 5)} \\times ${h} = ${n(120 * m ** 3 * h, 4)}$ mS/cm²、駆動力は $${V} - 50 = ${V - 50}$ mV です。`], [`$I_{\\rm Na} = ${n(I, 4)}$ µA/cm², inward: it depolarizes the membrane.`, `$I_{\\rm Na} = ${n(I, 4)}$ µA/cm² で内向きです。膜を脱分極させます。`]],
         };
       }
       const amp = r.step(4, 14, 0.5), thr = 6.91, fires = amp > thr;
@@ -132,7 +132,7 @@
       if (form === 1) {
         const C = 1, I = r.pick([5, 10, 20, 40]), t = r.pick([0.5, 1, 2]), dV = (I * t) / C;
         return {
-          q: [`Before any channel responds, a current of $${I}$ µA/cm² charges a membrane of $1$ µF/cm² for $${t}$ ms. By how many mV does it depolarise?`, `どのチャネルも反応する前に、$${I}$ µA/cm² の電流が $1$ µF/cm² の膜を $${t}$ ms 充電します。何 mV 脱分極しますか。`],
+          q: [`Before any channel responds, a current of $${I}$ µA/cm² charges a membrane of $1$ µF/cm² for $${t}$ ms. By how many mV does it depolarize?`, `どのチャネルも反応する前に、$${I}$ µA/cm² の電流が $1$ µF/cm² の膜を $${t}$ ms 充電します。何 mV 脱分極しますか。`],
           a: { type: 'num', v: dV, rel: 0.003, unit: ['mV', 'mV'] },
           hint: ['$\\Delta V = I\\,\\Delta t / C$; µA·ms/µF = mV.', '$\\Delta V = I\\,\\Delta t / C$ で、µA·ms/µF = mV です。'],
           sol: [[`$\\Delta V = ${I} \\times ${t} / 1$.`, `$\\Delta V = ${I} \\times ${t} / 1$ です。`], [`$${n(dV, 3)}$ mV, so a 1 ms pulse just above threshold lifts the membrane by about 7 mV, from $-65$ to about $-58$ mV.`, `$${n(dV, 3)}$ mV です。しきい値をわずかに上回る 1 ms のパルスは膜を約 7 mV、$-65$ から約 $-58$ mV まで持ち上げます。`]],

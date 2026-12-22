@@ -17,7 +17,7 @@
       return {
         q: [`What is the energy, in electron-volts, of a photon of wavelength $${lam}$ nm? Use $E = 1240\\ \\mathrm{eV\\,nm}/\\lambda$.`, `波長 $${lam}$ nm の光子のエネルギーは何電子ボルトですか。$E = 1240\\ \\mathrm{eV\\,nm}/\\lambda$ を使ってください。`],
         a: { type: 'num', v: e, rel: 0.01, unit: ['eV', 'eV（電子ボルト）'] }, hint: ['Shorter wavelength, more energy.', '波長が短いほどエネルギーは大きくなります。'],
-        sol: [[`$1240/${lam}$.`, `$1240/${lam}$ を計算します。`], [`$${n(e, 2)}$ eV, so an LED of this colour needs a forward voltage of at least about $${n(e, 1)}$ V.`, `$${n(e, 2)}$ eV です。この色の LED には、少なくとも約 $${n(e, 1)}$ V の順方向電圧が必要です。`]],
+        sol: [[`$1240/${lam}$.`, `$1240/${lam}$ を計算します。`], [`$${n(e, 2)}$ eV, so an LED of this color needs a forward voltage of at least about $${n(e, 1)}$ V.`, `$${n(e, 2)}$ eV です。この色の LED には、少なくとも約 $${n(e, 1)}$ V の順方向電圧が必要です。`]],
       };
     },
     (r) => {

@@ -139,7 +139,7 @@
       const wmax = ws.reduce((m, x) => (Math.abs(x) > Math.abs(m) ? x : m), 0), iw = ws.indexOf(wmax);
       const Mmax = Ms.reduce((m, x) => (Math.abs(x) > Math.abs(m) ? x : m), 0), smax = (Math.abs(Mmax) * h / 2) / I;
       const hd = 0.075, scale = Math.abs(wmax) > 1e-12 ? 0.11 / Math.abs(wmax) : 1;
-      L.h('p', 'lab-cap', ctx.host, T(`A steel bar 1 m long, 40 mm wide and 60 mm deep, coloured by bending stress σ = −M y/I (warm: tension, cool: compression; full colour at 125 MPa, half the yield stress). Deflections are exaggerated ${fmt(scale, 0)} times and the depth is not to scale. Drag the gold handle to move the point load.`, `長さ 1 m、幅 40 mm、高さ 60 mm の鋼の棒を、曲げ応力 σ = −M y/I で色分けしています（暖色が引張、寒色が圧縮、降伏応力の半分の 125 MPa で最も濃い色）。たわみは ${fmt(scale, 0)} 倍に誇張し、高さは縮尺どおりではありません。金色のハンドルで集中荷重を動かせます。`));
+      L.h('p', 'lab-cap', ctx.host, T(`A steel bar 1 m long, 40 mm wide and 60 mm deep, colored by bending stress σ = −M y/I (warm: tension, cool: compression; full color at 125 MPa, half the yield stress). Deflections are exaggerated ${fmt(scale, 0)} times and the depth is not to scale. Drag the gold handle to move the point load.`, `長さ 1 m、幅 40 mm、高さ 60 mm の鋼の棒を、曲げ応力 σ = −M y/I で色分けしています（暖色が引張、寒色が圧縮、降伏応力の半分の 125 MPa で最も濃い色）。たわみは ${fmt(scale, 0)} 倍に誇張し、高さは縮尺どおりではありません。金色のハンドルで集中荷重を動かせます。`));
       const f = L.fig(ctx.host, { x: [-0.07, 1.07], y: [-0.27, 0.27], aspect: 0.4, maxH: 330, axes: false, grid: false });
       const col = L.colours(), wmap = (x) => scale * bm.w(clamp(x, 0, 1));
       f.raster((x, y) => { if (x < 0 || x > 1) return col.plate; const dy = (y - wmap(x)) / (hd / 2); if (Math.abs(dy) > 1) return col.plate; return L.cmaps.div((-bm.M(x) * dy * (h / 2)) / I / (sy / 2)); }, { res: 2 });
@@ -168,8 +168,8 @@
       const im = Ms.indexOf(Mmax); gm.dot(xs[im], Mmax / 1e3, { c: 'hl', r: 4.5 });
       L.legend(ctx.host, [{ c: 'pos', kind: 'fill', label: T('tension', '引張') }, { c: 'neg', kind: 'fill', label: T('compression', '圧縮') }, { c: 'c2', label: T('point load P', '集中荷重 P') }, { c: 'c4', label: T('distributed load q; moment', '分布荷重 q、モーメント') }, { c: 'c3', label: T('shear', 'せん断力') }]);
       const ref = sup === 'cantilever' ? [(P * a ** 2 * (3 * Lb - a)) / (6 * EI), (q * Lb ** 4) / (8 * EI), T('tip: P a²(3L − a)/6EI + qL⁴/8EI', '先端：P a²(3L − a)/6EI + qL⁴/8EI')]
-        : sup === 'simple' ? [(P * Lb ** 3) / (48 * EI), (5 * q * Lb ** 4) / (384 * EI), T('centre, load at mid-span: PL³/48EI + 5qL⁴/384EI', '中央、荷重が中央のとき：PL³/48EI + 5qL⁴/384EI')]
-        : [(P * Lb ** 3) / (192 * EI), (q * Lb ** 4) / (384 * EI), T('centre, load at mid-span: PL³/192EI + qL⁴/384EI', '中央、荷重が中央のとき：PL³/192EI + qL⁴/384EI')];
+        : sup === 'simple' ? [(P * Lb ** 3) / (48 * EI), (5 * q * Lb ** 4) / (384 * EI), T('center, load at mid-span: PL³/48EI + 5qL⁴/384EI', '中央、荷重が中央のとき：PL³/48EI + 5qL⁴/384EI')]
+        : [(P * Lb ** 3) / (192 * EI), (q * Lb ** 4) / (384 * EI), T('center, load at mid-span: PL³/192EI + qL⁴/384EI', '中央、荷重が中央のとき：PL³/192EI + qL⁴/384EI')];
       ctx.readout([
         { k: T('support', '支持'), v: T(...SUPNAMES[v.sup]), tone: 'key' },
         { k: T('largest deflection', '最大たわみ'), v: `${fmt(Math.abs(wmax) * 1e3, 2)} mm, x = ${fmt(xs[iw], 2)} m` },

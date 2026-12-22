@@ -300,7 +300,7 @@
 
       const out = [
         { k: T('roots', '根'), v: tx`\(${rootsTeX(R)}\)` },
-        { k: T('behaviour', '振る舞い'), v: T(...CASE[key]), tone: 'key' },
+        { k: T('behavior', '振る舞い'), v: T(...CASE[key]), tone: 'key' },
         { k: F ? T(tx`transient \(y_h\)`, tx`過渡解 \(y_h\)`) : T(tx`solution \(y\)`, tx`解 \(y\)`), v: tx`\(${homTeX(S)}\)` },
       ];
       if (F) out.push({ k: T(tx`steady state \(y_p\)`, tx`定常解 \(y_p\)`), v: tx`\(${partTeX(S.P, w)}\)`, tone: S.P.kind === 'resonant' ? 'warn' : undefined });
@@ -334,7 +334,7 @@
       const A = [[v.a, v.b], [v.c, v.d]], E = eig2(A), x0 = [v.x0, v.y0], tEnd = v.t, type = classify(E.tr, E.det, E.star);
       ctx.host.replaceChildren();
       const row = L.h('div', 'lab-row', ctx.host), col1 = L.h('div', 'lab-col', row), col2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', col1), T(tx`The phase plane of \(x'=Ax\). Grey curves are solutions; dashed lines are eigenvector directions, along which solutions move straight in or out. Drag the orange point to choose \(x(0)\). The gold point is \(x(t)=e^{tA}x(0)\), and the teal curve is the image of the unit circle under \(e^{tA}\).`, tx`\(x'=Ax\) の相平面です。灰色の曲線は解で、破線は固有ベクトルの方向です。その上では解はまっすぐ出入りします。オレンジの点をドラッグして \(x(0)\) を選んでください。金色の点は \(x(t)=e^{tA}x(0)\)、青緑の曲線は単位円の \(e^{tA}\) による像です。`));
+      L.setText(L.h('p', 'lab-cap', col1), T(tx`The phase plane of \(x'=Ax\). Gray curves are solutions; dashed lines are eigenvector directions, along which solutions move straight in or out. Drag the orange point to choose \(x(0)\). The gold point is \(x(t)=e^{tA}x(0)\), and the teal curve is the image of the unit circle under \(e^{tA}\).`, tx`\(x'=Ax\) の相平面です。灰色の曲線は解で、破線は固有ベクトルの方向です。その上では解はまっすぐ出入りします。オレンジの点をドラッグして \(x(0)\) を選んでください。金色の点は \(x(t)=e^{tA}x(0)\)、青緑の曲線は単位円の \(e^{tA}\) による像です。`));
       const g1 = L.h('div', '', col1), ah = L.h('div', '', col1);
       L.setText(L.h('p', 'lab-cap', col2), T(tx`The trace-determinant plane. The point \((\tau,\Delta)\) decides the type of the origin; the parabola \(\Delta=\tau^2/4\) separates real eigenvalues from complex ones. Dragging the gold point replaces \(A\) by the companion matrix \(\begin{pmatrix}0&1\\-\Delta&\tau\end{pmatrix}\), the system of \(y''-\tau y'+\Delta y=0\).`, tx`トレース・行列式平面です。点 \((\tau,\Delta)\) が原点の型を決め、放物線 \(\Delta=\tau^2/4\) が実固有値と複素固有値を分けます。金色の点をドラッグすると、\(A\) はコンパニオン行列 \(\begin{pmatrix}0&1\\-\Delta&\tau\end{pmatrix}\)、つまり \(y''-\tau y'+\Delta y=0\) を表す系に置き換わります。`));
       const g2 = L.h('div', '', col2), leg = L.h('div', '', ctx.host);
@@ -385,7 +385,7 @@
       const lbl = (x, y, en, ja) => fd.text(x, y, T(en, ja), { small: true, c: 'muted', layer: 'main' });
       lbl(0, -2.2, 'saddles', '鞍点'); lbl(-2.1, 3.6, 'stable spirals', '安定渦状点'); lbl(2.1, 3.6, 'unstable spirals', '不安定渦状点');
       lbl(-2.75, 0.45, 'stable nodes', '安定結節点'); lbl(2.75, 0.45, 'unstable nodes', '不安定結節点');
-      fd.text(0, 4.55, T('centres', '中心'), { small: true, c: 'muted', anchor: 'start', dx: 7, layer: 'main' });
+      fd.text(0, 4.55, T('centers', '中心'), { small: true, c: 'muted', anchor: 'start', dx: 7, layer: 'main' });
       if (!fd.small) fd.text(3.9, 4.55, tx`\(\Delta=\tau^2/4\)`, { small: true, c: 'c3', anchor: 'end', layer: 'main' });
       const inside = Math.abs(E.tr) <= 4 && E.det >= -3.5 && E.det <= 5;
       const pt = [clamp(E.tr, -3.9, 3.9), clamp(E.det, -3.4, 4.9)];

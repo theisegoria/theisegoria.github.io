@@ -26,7 +26,7 @@
       if (form === 1) {
         const E = r.pick([0.15, 0.2, 0.25, 0.3, 0.4, 0.5]), th = Math.acos(2 * E - 1), sl = flapSlope(E);
         return {
-          q: [`By thin-aerofoil theory a plain flap of chord fraction $E = ${E}$ adds $\\Delta C_L = 2[(\\pi - \\theta_h) + \\sin\\theta_h]\\,\\delta$, with $\\cos\\theta_h = 2E - 1$. What is $\\Delta C_L/\\delta$ per radian? Three decimals.`, `薄翼理論によると、翼弦比 $E = ${E}$ の普通のフラップは $\\Delta C_L = 2[(\\pi - \\theta_h) + \\sin\\theta_h]\\,\\delta$（$\\cos\\theta_h = 2E - 1$）を加えます。$\\Delta C_L/\\delta$（1/rad）を小数第三位まで求めてください。`],
+          q: [`By thin-airfoil theory a plain flap of chord fraction $E = ${E}$ adds $\\Delta C_L = 2[(\\pi - \\theta_h) + \\sin\\theta_h]\\,\\delta$, with $\\cos\\theta_h = 2E - 1$. What is $\\Delta C_L/\\delta$ per radian? Three decimals.`, `薄翼理論によると、翼弦比 $E = ${E}$ の普通のフラップは $\\Delta C_L = 2[(\\pi - \\theta_h) + \\sin\\theta_h]\\,\\delta$（$\\cos\\theta_h = 2E - 1$）を加えます。$\\Delta C_L/\\delta$（1/rad）を小数第三位まで求めてください。`],
           a: { type: 'num', v: sl, tol: 0.0006 },
           hint: ['The hinge sits at $x/c = 1 - E$, and $x/c = (1 - \\cos\\theta)/2$.', 'ヒンジは $x/c = 1 - E$ にあり、$x/c = (1 - \\cos\\theta)/2$ です。'],
           sol: [[`$\\cos\\theta_h = ${n(2 * E - 1, 3)}$, so $\\theta_h = ${n(th, 5)}$ rad.`, `$\\cos\\theta_h = ${n(2 * E - 1, 3)}$ なので $\\theta_h = ${n(th, 5)}$ rad です。`], [`$\\Delta C_L/\\delta = 2(${n(PI - th, 5)} + ${n(Math.sin(th), 5)}) = ${n(sl, 5)}$, which is ${n(100 * sl / (2 * PI), 3)}% of the $2\\pi$ an all-moving wing would give.`, `$\\Delta C_L/\\delta = 2(${n(PI - th, 5)} + ${n(Math.sin(th), 5)}) = ${n(sl, 5)}$ で、翼全体を動かした場合の $2\\pi$ の ${n(100 * sl / (2 * PI), 3)}% です。`]],
@@ -128,7 +128,7 @@
       if (form === 0) {
         const U = r.pick([20, 30, 40, 50]), G = r.pick([2, 3, 5, 8, 12]), Lp = RHO * U * G;
         return {
-          q: [`Blowing round a rounded trailing edge raises the circulation of a wing section to $${G}$ m²/s in a $${U}$ m/s stream of sea-level air. What lift per metre of span does it make? In N/m.`, `丸い後縁に沿って吹き出すことで、翼断面の循環が、海面高度の空気の $${U}$ m/s の流れの中で $${G}$ m²/s になりました。翼幅 1 メートルあたりの揚力は何 N/m ですか。`],
+          q: [`Blowing round a rounded trailing edge raises the circulation of a wing section to $${G}$ m²/s in a $${U}$ m/s stream of sea-level air. What lift per meter of span does it make? In N/m.`, `丸い後縁に沿って吹き出すことで、翼断面の循環が、海面高度の空気の $${U}$ m/s の流れの中で $${G}$ m²/s になりました。翼幅 1 メートルあたりの揚力は何 N/m ですか。`],
           a: { type: 'num', v: Lp, rel: 0.004, unit: ['N/m', 'N/m'] },
           hint: ['Kutta–Joukowski: $L^\\prime = \\rho U\\Gamma$, however the circulation was made.', 'クッタ・ジューコフスキー：循環をどう作ったかによらず $L^\\prime = \\rho U\\Gamma$ です。'],
           sol: [[`$L^\\prime = 1.225 \\times ${U} \\times ${G}$.`, `$L^\\prime = 1.225 \\times ${U} \\times ${G}$ です。`], [`$= ${n(Lp, 4)}$ N/m. The theorem does not care whether a sharp edge or a jet fixed $\\Gamma$.`, `$= ${n(Lp, 4)}$ N/m です。この定理は、$\\Gamma$ を決めたのが鋭い縁か噴流かを問いません。`]],
@@ -145,7 +145,7 @@
       }
       const eps = r.pick([0.1, 0.15, 0.2, 0.25, 0.3]), a = A0 + eps;
       return {
-        q: [`The lab's circle has centre $\\mu = 0.04i$ and clears $\\zeta = 1$ by $\\varepsilon = ${eps}$, so $a = |1 - \\mu| + \\varepsilon$. What is its radius? Four decimals.`, `この実験の円は中心が $\\mu = 0.04i$ で、$\\zeta = 1$ から $\\varepsilon = ${eps}$ だけ離れて通るので $a = |1 - \\mu| + \\varepsilon$ です。半径を小数第四位まで求めてください。`],
+        q: [`The lab's circle has center $\\mu = 0.04i$ and clears $\\zeta = 1$ by $\\varepsilon = ${eps}$, so $a = |1 - \\mu| + \\varepsilon$. What is its radius? Four decimals.`, `この実験の円は中心が $\\mu = 0.04i$ で、$\\zeta = 1$ から $\\varepsilon = ${eps}$ だけ離れて通るので $a = |1 - \\mu| + \\varepsilon$ です。半径を小数第四位まで求めてください。`],
         a: { type: 'num', v: a, tol: 0.00006 },
         hint: ['$|1 - 0.04i| = \\sqrt{1 + 0.04^2}$.', '$|1 - 0.04i| = \\sqrt{1 + 0.04^2}$ です。'],
         sol: [[`$|1 - \\mu| = \\sqrt{1.0016} = ${n(A0, 6)}$.`, `$|1 - \\mu| = \\sqrt{1.0016} = ${n(A0, 6)}$ です。`], [`$a = ${n(A0, 6)} + ${eps} = ${n(a, 5)}$. The circle no longer passes through $\\zeta = 1$, so the map has no sharp edge to make.`, `$a = ${n(A0, 6)} + ${eps} = ${n(a, 5)}$ です。円はもう $\\zeta = 1$ を通らないので、写像が作る鋭い縁はありません。`]],
@@ -192,7 +192,7 @@
           q: [`A circulation-control section has circle radius $a = ${a}$ and chord $c = ${c}$ (with $U = 1$). At $\\alpha = ${al}^\\circ$, where must the rear stagnation point $\\theta_s$ sit for $C_L = ${CL}$? In degrees, two decimals.`, `循環制御翼の円の半径は $a = ${a}$、翼弦は $c = ${c}$（$U = 1$）です。$\\alpha = ${al}^\\circ$ で $C_L = ${CL}$ にするには、後方よどみ点 $\\theta_s$ をどこに置けばよいですか。度で、小数第二位まで答えてください。`],
           a: { type: 'num', v: ths, tol: 0.006, unit: ['°', '°'] },
           hint: ['$C_L = 2\\Gamma/c = 8\\pi a\\sin(\\alpha - \\theta_s)/c$.', '$C_L = 2\\Gamma/c = 8\\pi a\\sin(\\alpha - \\theta_s)/c$ です。'],
-          sol: [[`$\\sin(\\alpha - \\theta_s) = C_Lc/(8\\pi a) = ${n(s, 5)}$, so $\\alpha - \\theta_s = ${n(Math.asin(s) / DEG, 4)}^\\circ$.`, `$\\sin(\\alpha - \\theta_s) = C_Lc/(8\\pi a) = ${n(s, 5)}$ なので $\\alpha - \\theta_s = ${n(Math.asin(s) / DEG, 4)}^\\circ$ です。`], [`$\\theta_s = ${n(ths, 4)}^\\circ$: below the centre, on the underside of the rounded edge, where the jet must hold on to get there.`, `$\\theta_s = ${n(ths, 4)}^\\circ$ です。中心より下、丸い縁の下面側で、噴流はそこまで張りついていなければなりません。`]],
+          sol: [[`$\\sin(\\alpha - \\theta_s) = C_Lc/(8\\pi a) = ${n(s, 5)}$, so $\\alpha - \\theta_s = ${n(Math.asin(s) / DEG, 4)}^\\circ$.`, `$\\sin(\\alpha - \\theta_s) = C_Lc/(8\\pi a) = ${n(s, 5)}$ なので $\\alpha - \\theta_s = ${n(Math.asin(s) / DEG, 4)}^\\circ$ です。`], [`$\\theta_s = ${n(ths, 4)}^\\circ$: below the center, on the underside of the rounded edge, where the jet must hold on to get there.`, `$\\theta_s = ${n(ths, 4)}^\\circ$ です。中心より下、丸い縁の下面側で、噴流はそこまで張りついていなければなりません。`]],
         };
       }
       if (form === 1) {
@@ -247,9 +247,9 @@
           sol: [[`$q_\\infty = \\tfrac12 \\times 0.41 \\times ${V}^2 = ${n(q, 4)}$ Pa.`, `$q_\\infty = \\tfrac12 \\times 0.41 \\times ${V}^2 = ${n(q, 4)}$ Pa です。`], [`$\\dot m = ${n(us / 1000, 4)} \\times ${n(q, 4)} \\times ${S}/300 = ${n(md, 4)}$ kg/s, air taken from the engine that no longer makes thrust.`, `$\\dot m = ${n(us / 1000, 4)} \\times ${n(q, 4)} \\times ${S}/300 = ${n(md, 4)}$ kg/s です。エンジンから取り出した空気で、その分は推力を生みません。`]],
         };
       }
-      const opts = [['The upper-surface slots: spoiling lift behind the centre of gravity raises the nose', '上面のスロット：重心より後ろで揚力を減らすと機首が上がる'], ['The lower-surface slots: more lift lifts the nose', '下面のスロット：揚力が増えれば機首が上がる'], ['Upper and lower slots equally', '上面と下面のスロットを同じだけ'], ['The tip drag effectors', '翼端の抗力用の効果器']];
+      const opts = [['The upper-surface slots: spoiling lift behind the center of gravity raises the nose', '上面のスロット：重心より後ろで揚力を減らすと機首が上がる'], ['The lower-surface slots: more lift lifts the nose', '下面のスロット：揚力が増えれば機首が上がる'], ['Upper and lower slots equally', '上面と下面のスロットを同じだけ'], ['The tip drag effectors', '翼端の抗力用の効果器']];
       return {
-        q: [`On this tailless aircraft every trailing-edge slot lies behind the centre of gravity. Which effectors should blow for a pure nose-up command?`, `この尾翼なし機では、後縁のスロットはすべて重心より後ろにあります。純粋な機首上げの指令では、どの効果器を吹けばよいですか。`],
+        q: [`On this tailless aircraft every trailing-edge slot lies behind the center of gravity. Which effectors should blow for a pure nose-up command?`, `この尾翼なし機では、後縁のスロットはすべて重心より後ろにあります。純粋な機首上げの指令では、どの効果器を吹けばよいですか。`],
         a: { type: 'choice', opts, v: 0 },
         hint: ['Pitching moment is $\\sum(x_i - x_{cg})\\,\\Delta C_{L,i}$ with $x_i - x_{cg} < 0$.', 'ピッチングモーメントは $\\sum(x_i - x_{cg})\\,\\Delta C_{L,i}$ で、$x_i - x_{cg} < 0$ です。'],
         sol: [['Behind the c.g. the lever arm is negative, so a positive (nose-up) moment needs $\\Delta C_L < 0$ there.', '重心より後ろでは腕の長さが負なので、正（機首上げ）のモーメントにはそこで $\\Delta C_L < 0$ が必要です。'], ['Upper-surface blowing spoils lift, so the upper slots blow, symmetrically on both wings so that no roll appears.', '上面の吹き出しは揚力を減らすので、上面のスロットを、ロールが出ないよう左右対称に吹きます。']],
@@ -298,7 +298,7 @@
           q: [`Two effectors share one moment equation $${p}u_1 + ${q}u_2 = m$. Ignoring bounds, write the minimum-norm $u_1$ as a function of $m$.`, `二つの効果器が一本のモーメントの式 $${p}u_1 + ${q}u_2 = m$ を分け合います。上下限を無視して、最小ノルムの $u_1$ を $m$ の関数として書いてください。`],
           a: { type: 'expr', v: `${p}*m/${s}`, vars: ['m'], dom: { m: [-1, 1] }, lhs: ['$u_1(m) =$', '$u_1(m) =$'] },
           hint: ['$u^\\ast = B^{\\mathsf T}(BB^{\\mathsf T})^{-1}m$ with $B = (' + p + ',\\ ' + q + ')$.', '$B = (' + p + ',\\ ' + q + ')$ として $u^\\ast = B^{\\mathsf T}(BB^{\\mathsf T})^{-1}m$ です。'],
-          sol: [[`$BB^{\\mathsf T} = ${p}^2 + ${q}^2 = ${s}$, so $u^\\ast = (${p}, ${q})\\,m/${s}$.`, `$BB^{\\mathsf T} = ${p}^2 + ${q}^2 = ${s}$ なので $u^\\ast = (${p}, ${q})\\,m/${s}$ です。`], [`$u_1 = ${p}m/${s}$. It is linear in $m$, which is why the unbounded allocator is just a matrix; the bounds are what make it a programme.`, `$u_1 = ${p}m/${s}$ です。$m$ について線形なので、上下限のない割り当て器はただの行列です。計画問題にするのは上下限です。`]],
+          sol: [[`$BB^{\\mathsf T} = ${p}^2 + ${q}^2 = ${s}$, so $u^\\ast = (${p}, ${q})\\,m/${s}$.`, `$BB^{\\mathsf T} = ${p}^2 + ${q}^2 = ${s}$ なので $u^\\ast = (${p}, ${q})\\,m/${s}$ です。`], [`$u_1 = ${p}m/${s}$. It is linear in $m$, which is why the unbounded allocator is just a matrix; the bounds are what make it a program.`, `$u_1 = ${p}m/${s}$ です。$m$ について線形なので、上下限のない割り当て器はただの行列です。計画問題にするのは上下限です。`]],
         };
       }
       if (form === 1) {
@@ -316,7 +316,7 @@
         q: [`An aircraft has $${nE}$ effectors and the allocator must meet $${rows}$ independent equations (${rows === 3 ? 'roll, pitch, yaw' : 'roll, pitch, yaw and lift'}), with $B$ of full rank. How many dimensions does the family of exact, unbounded solutions have?`, `機体に $${nE}$ 個の効果器があり、割り当て器は $${rows}$ 本の独立な式（${rows === 3 ? 'ロール、ピッチ、ヨー' : 'ロール、ピッチ、ヨー、揚力'}）を満たさなければなりません。$B$ はフルランクです。上下限なしの厳密解の族は何次元ですか。`],
         a: { type: 'int', v: nE - rows },
         hint: ['Solutions differ by vectors in the null space of $B$.', '解どうしの差は $B$ の零空間のベクトルです。'],
-        sol: [[`By rank–nullity, $\\dim\\ker B = ${nE} - ${rows}$.`, `階数・退化次数の定理より $\\dim\\ker B = ${nE} - ${rows}$ です。`], [`So the exact solutions form a ${nE - rows}-dimensional affine family, and the allocator uses that freedom to minimise $\\|u\\|^2$ and keep every jet inside its bounds.`, `したがって厳密解は ${nE - rows} 次元のアフィンな族をなし、割り当て器はその自由度を使って $\\|u\\|^2$ を最小にし、すべての噴流を上下限内に保ちます。`]],
+        sol: [[`By rank–nullity, $\\dim\\ker B = ${nE} - ${rows}$.`, `階数・退化次数の定理より $\\dim\\ker B = ${nE} - ${rows}$ です。`], [`So the exact solutions form a ${nE - rows}-dimensional affine family, and the allocator uses that freedom to minimize $\\|u\\|^2$ and keep every jet inside its bounds.`, `したがって厳密解は ${nE - rows} 次元のアフィンな族をなし、割り当て器はその自由度を使って $\\|u\\|^2$ を最小にし、すべての噴流を上下限内に保ちます。`]],
       };
     },
   ];

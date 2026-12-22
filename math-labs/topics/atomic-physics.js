@@ -167,7 +167,7 @@
     const { n, l, m, ph, R, psi } = o;
     let pmax = 0; for (let i = 0; i < 90; i++) for (let j = 0; j < 90; j++) pmax = Math.max(pmax, Math.abs(psi(-R + 2 * R * (i + 0.5) / 90, -R + 2 * R * (j + 0.5) / 90)));
     const azi = m === 0 ? 1 : m > 0 ? Math.cos(m * ph) : Math.sin(-m * ph), dead = Math.abs(azi) < 1e-6;
-    L.h('p', 'lab-cap', col, big ? T('A slice through the atom containing the z axis. Colour shows the sign of ψ (orange positive, blue negative), stronger where |ψ| is larger. Dashed lines are nodes. Drag the gold probe.', 'z 軸を含む平面で原子を切った断面です。色は ψ の符号（橙が正、青が負）を表し、|ψ| が大きいほど濃くなります。点線は節です。金色の探針をドラッグしてください。')
+    L.h('p', 'lab-cap', col, big ? T('A slice through the atom containing the z axis. Color shows the sign of ψ (orange positive, blue negative), stronger where |ψ| is larger. Dashed lines are nodes. Drag the gold probe.', 'z 軸を含む平面で原子を切った断面です。色は ψ の符号（橙が正、青が負）を表し、|ψ| が大きいほど濃くなります。点線は節です。金色の探針をドラッグしてください。')
       : T('The same slice flat, with its nodes dashed. Drag the gold probe here or on the plane in 3D.', '同じ断面を平面で示し、節を点線で描いています。金色の探針はここでも 3D の面上でもドラッグできます。'));
     const f = L.fig(col, { x: [-R, R], y: [-R, R], equal: true, maxH: big ? 470 : 300, grid: false, xlabel: T('distance from the z axis (Bohr radii)', 'z 軸からの距離（ボーア半径）'), ylabel: 'z' });
     if (!dead && pmax > 0) f.raster((s, z) => { const q = psi(s, z) / pmax; return Math.sign(q) * Math.pow(Math.abs(q), 0.55); }, { cmap: 'div', res: 3 });
@@ -382,7 +382,7 @@
       const keep = (c) => pol === 0 || (pol === 1 ? c.dm === 0 : c.dm !== 0);
       const comps = lines.map((ln) => { const cs = components(ln), mx = Math.max(...cs.map((c) => c.strength)); return { ln, cs: cs.map((c) => ({ ...c, rel: c.strength / mx })) }; });
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('Sublevels split by gⱼ mⱼ μʙ B. Splittings are exaggerated and the energy gaps are not to scale. Levels of a deselected line are greyed.', '副準位は gⱼ mⱼ μʙ B だけ分裂します。分裂は誇張してあり、準位間隔は縮尺どおりではありません。選んでいない線の準位は灰色です。'));
+      L.h('p', 'lab-cap', c1, T('Sublevels split by gⱼ mⱼ μʙ B. Splittings are exaggerated and the energy gaps are not to scale. Levels of a deselected line are grayed.', '副準位は gⱼ mⱼ μʙ B だけ分裂します。分裂は誇張してあり、準位間隔は縮尺どおりではありません。選んでいない線の準位は灰色です。'));
       const f = L.fig(c1, { x: [0, 10], y: [0, 10], aspect: 0.95, maxH: 440, axes: false, grid: false });
       const Y0 = { P32: 8.5, P12: 6.5, S12: 1.6 }, K = 0.3, DX = { P32: 0.35, P12: -0.35, S12: 0 }, xm = (m, lv = 'S12') => 5.6 + 1.6 * m + DX[lv];
       const pos = (lv, m) => [xm(m, lv), Y0[lv] + K * lande(LEVELS[lv]) * m * B];

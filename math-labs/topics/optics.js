@@ -152,7 +152,7 @@
     st.anim?.stop(); st.anim = null;
     ctx.host.replaceChildren();
     st.frame = L.h('div', '', ctx.host);
-    st.cap1 = L.h('p', 'lab-cap', st.frame, T('The beam in 3D: the electric field at each point along it, drawn as a vector from the axis. It oscillates in the plane each filter lets through and shrinks at each filter. Drag the gold handle on the analyser to turn it, or drag elsewhere to turn the view.', '3D のビームです。ビーム上の各点の電場を、軸から伸びるベクトルで描いています。電場は各フィルターが通す面の中で振動し、フィルターごとに小さくなります。検光子の金色のハンドルをドラッグすると検光子が回り、それ以外の場所をドラッグすると視点が回ります。'));
+    st.cap1 = L.h('p', 'lab-cap', st.frame, T('The beam in 3D: the electric field at each point along it, drawn as a vector from the axis. It oscillates in the plane each filter lets through and shrinks at each filter. Drag the gold handle on the analyzer to turn it, or drag elsewhere to turn the view.', '3D のビームです。ビーム上の各点の電場を、軸から伸びるベクトルで描いています。電場は各フィルターが通す面の中で振動し、フィルターごとに小さくなります。検光子の金色のハンドルをドラッグすると検光子が回り、それ以外の場所をドラッグすると視点が回ります。'));
     st.v3 = L.h('div', '', st.frame);
     const row = L.h('div', 'lab-row', st.frame);
     st.cA = L.h('div', 'lab-col', row); st.cB = L.h('div', 'lab-col', row);
@@ -177,9 +177,9 @@
     xs.forEach((x, i) => {
       s.poly(L.seq(61, (j) => { const a = j / 60 * L.TAU; return proj(x, a, R); }), { c: P.tones[i], fo: 0.1, w: 1.4, layer: 'under' });
       s.seg(proj(x, P.plates[i], 0.86 * R), proj(x, P.plates[i] + Math.PI, 0.86 * R), { c: P.tones[i], w: 1.6, dash: '5 4', op: 0.85, layer: 'under' });
-      s.text(...proj(x, 0, R), [T('polariser', '偏光子'), P.three ? T('middle', '中間') : T('analyser', '検光子'), T('analyser', '検光子')][i], { dy: -8, small: true, c: P.tones[i] });
+      s.text(...proj(x, 0, R), [T('polarizer', '偏光子'), P.three ? T('middle', '中間') : T('analyzer', '検光子'), T('analyzer', '検光子')][i], { dy: -8, small: true, c: P.tones[i] });
     });
-    s.text(0.9, -1.55, T('unpolarised in', '非偏光'), { small: true, c: 'muted' });
+    s.text(0.9, -1.55, T('unpolarized in', '非偏光'), { small: true, c: 'muted' });
     const gap = 0.14;
     const segs = [[0.2, xs[0] - gap]].concat(xs.map((x, i) => [x + gap, i + 1 < xs.length ? xs[i + 1] - gap : 12]));
     st.wave2d = (ph) => {
@@ -197,7 +197,7 @@
       // looking along the beam, and Malus's law
       st.cA.replaceChildren(); st.cB.replaceChildren();
       L.h('p', 'lab-cap', st.cA, T('Looking along the beam: the field is projected onto each axis', 'ビームの方向から見る：電場は各軸へ射影されます'));
-      L.h('p', 'lab-cap', st.cB, T('Transmitted intensity against the analyser angle', '検光子の角度に対する透過強度'));
+      L.h('p', 'lab-cap', st.cB, T('Transmitted intensity against the analyzer angle', '検光子の角度に対する透過強度'));
       const b = L.fig(st.cA, { x: [-1.35, 1.35], y: [-1.25, 1.25], equal: true, maxH: 300, axes: false });
       b.circle(0, 0, 1.1, { c: 'muted', w: 1, fill: true, fo: 0.04 });
       const dir = (a) => [Math.sin(a), Math.cos(a)];
@@ -214,9 +214,9 @@
       const tipA = dir(th);
       b.text(prev[0] / 2, prev[1] / 2, three ? 'E₀cos²(θ/2)' : 'E₀cos θ', { math: true, dx: 10, dy: 14, anchor: 'start', c: 'c2' });
       const hp = [1.1 * tipA[0], 1.1 * tipA[1]];
-      b.handle(hp[0], hp[1], { c: 'c2', label: T('Analyser angle', '検光子の角度'), onDrag: (x, y) => { let d = Math.atan2(x, y) * 180 / Math.PI; if (d < 0) d += 180; ctx.set('angle', d); } });
+      b.handle(hp[0], hp[1], { c: 'c2', label: T('Analyzer angle', '検光子の角度'), onDrag: (x, y) => { let d = Math.atan2(x, y) * 180 / Math.PI; if (d < 0) d += 180; ctx.set('angle', d); } });
       b.text(hp[0], hp[1], `θ = ${Math.round(v.angle)}°`, Math.abs(hp[0]) > 0.75 ? { dy: hp[1] >= 0 ? -14 : 24, anchor: hp[0] > 0 ? 'end' : 'start', small: true } : { dx: hp[0] > 0 ? 14 : -14, dy: hp[1] > 0 ? -8 : 16, anchor: hp[0] > 0 ? 'start' : 'end', small: true });
-      const g = L.fig(st.cB, { x: [0, 180], y: [0, 1.22], aspect: 0.8, maxH: 300, xlabel: T('analyser angle θ (degrees)', '検光子の角度 θ（度）'), ylabel: 'I/I₀', ticksX: [0, 45, 90, 135, 180].map((t) => [t, String(t)]), ticksY: [0, 0.25, 0.5, 0.75, 1].map((t) => [t, String(t)]) });
+      const g = L.fig(st.cB, { x: [0, 180], y: [0, 1.22], aspect: 0.8, maxH: 300, xlabel: T('analyzer angle θ (degrees)', '検光子の角度 θ（度）'), ylabel: 'I/I₀', ticksX: [0, 45, 90, 135, 180].map((t) => [t, String(t)]), ticksY: [0, 0.25, 0.5, 0.75, 1].map((t) => [t, String(t)]) });
       g.line(L.sample(0, 180, 180, (x) => Math.abs(Math.cos(rad(x)))), { c: 'muted', w: 1.2, dash: '3 4' });
       g.line(L.sample(0, 180, 180, (x) => Math.cos(rad(x)) ** 2), { c: 'c2', w: three ? 1.6 : 2.6, op: three ? 0.5 : 1 });
       g.line(L.sample(0, 180, 180, (x) => Math.cos(rad(x / 2)) ** 4), { c: 'c3', w: three ? 2.6 : 1.6, op: three ? 1 : 0.5 });
@@ -226,7 +226,7 @@
       L.legend(st.leg, [{ c: 'c2', label: T('two filters: cos²θ', 'フィルター2枚: cos²θ') }, { c: 'c3', label: T('middle filter at θ/2: cos⁴(θ/2)', '中間に θ/2 のフィルター: cos⁴(θ/2)') }, { c: 'muted', dash: true, label: T('field amplitude |cos θ|', '電場振幅 |cos θ|') }]);
       ctx.readout([{ k: T('transmitted I', '透過強度 I'), v: fmt(Iout, 3), tone: 'key' }, { k: 'I/I₀', v: fmt(Iout / I0, 3) }].concat(three ? [{ k: T('without the middle filter', '中間フィルターなし'), v: fmt(I0 * Math.cos(th) ** 2, 3), tone: 'warn' }] : []),
         three ? T('Adding a filter can let more light through: at θ = 90° two crossed filters pass nothing, but a third at 45° between them passes I₀/4.', 'フィルターを足すと光が増えることがあります。θ = 90° の直交した2枚は光を通しませんが、間に 45° の3枚目を入れると I₀/4 が通ります。')
-          : T('Drag the gold handle to turn the analyser. The field amplitude is projected once, cos θ, and intensity is its square.', '金色のハンドルで検光子を回せます。電場振幅は一度射影されて cos θ 倍になり、強度はその二乗です。'));
+          : T('Drag the gold handle to turn the analyzer. The field amplitude is projected once, cos θ, and intensity is its square.', '金色のハンドルで検光子を回せます。電場振幅は一度射影されて cos θ 倍になり、強度はその二乗です。'));
       // the beam
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.46, maxH: 400, camera: narrowView() ? [-4.6, -13.4, 4.3] : [-2.5, -7.9, 2.7], target: [0.25, 0, 0], fov: 30,
@@ -245,7 +245,7 @@
           });
           st.hair = [0, 1, 2, 3].map((i) => S.lines([], { c: i ? 'c1' : 'muted', opacity: i ? 0.6 : 0.4 }));
           st.tip = [0, 1, 2, 3].map((i) => S.tube([[0, 0, 0], [0.01, 0, 0]], { c: i ? 'c1' : 'muted', r: i ? 0.022 : 0.012 }));
-          st.lu = S.label(T('unpolarised', '非偏光'), [-BEAM + 0.3, 0, -RF - 0.06], { small: true, c: 'muted', dy: 18 });
+          st.lu = S.label(T('unpolarized', '非偏光'), [-BEAM + 0.3, 0, -RF - 0.06], { small: true, c: 'muted', dy: 18 });
           st.lth = S.label('', [0, 0, 0], { small: true });
           st.h = S.handle([0, 0, RF], { r: 0.085, c: 'hl', plane: [[1, 0, 0], [0, 0, 0]], onDrag: (q) => {
             const x = filterX(st.v.middle > 0.5).at(-1);
@@ -265,7 +265,7 @@
             F.disc.position.x = x; F.rim.position.x = x; F.disc.material.color.copy(col); if (F.disc.material.transmission) F.disc.material.color.lerp(S.colour('#ffffff'), 0.72); F.rim.material.color.copy(col);
             F.axis.material.color.copy(col);
             F.axis.update([[x, -RF * u[1], -RF * u[2]], [x, RF * u[1], RF * u[2]]]);
-            F.lab.set([x, 0, -RF - 0.06], [T('polariser', '偏光子'), Q.three ? T('middle, θ/2', '中間、θ/2') : T('analyser', '検光子'), T('analyser', '検光子')][i]);
+            F.lab.set([x, 0, -RF - 0.06], [T('polarizer', '偏光子'), Q.three ? T('middle, θ/2', '中間、θ/2') : T('analyzer', '検光子'), T('analyzer', '検光子')][i]);
             F.lab.el.style.color = '#' + col.getHexString();
           });
           const xa = xs.at(-1), ua = dir3(Q.th);

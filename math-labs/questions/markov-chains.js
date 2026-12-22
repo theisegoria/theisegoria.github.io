@@ -295,7 +295,7 @@
           q: [`You play against an infinitely rich opponent, winning each round with probability $\\alpha = ${n(a)}$. Starting with ${i} units, what is the probability you are ever ruined? Four decimals.`, `無限の資金を持つ相手と勝負し、各ラウンドに確率 $\\alpha = ${n(a)}$ で勝ちます。${i} 単位から始めるとき、いつか破産する確率を小数第4位まで求めてください。`],
           a: { type: 'num', v: rr ** i, tol: 6e-5 },
           hint: ['Let $N \\to \\infty$ in $1 - h_i = (r^i - r^N)/(1 - r^N)$; here $r < 1$.', '$1 - h_i = (r^i - r^N)/(1 - r^N)$ で $N \\to \\infty$ とします。ここでは $r < 1$ です。'],
-          sol: [[`$r = ${n(1 - a)}/${n(a)} = ${n(rr, 5)} < 1$, so $r^N \\to 0$.`, `$r = ${n(1 - a)}/${n(a)} = ${n(rr, 5)} < 1$ なので $r^N \\to 0$ です。`], [`Ruin probability $r^{${i}} = ${n(rr ** i, 5)}$.`, `破産確率は $r^{${i}} = ${n(rr ** i, 5)}$ です。`], ['With a favourable edge you survive forever with positive probability; with a fair or unfavourable game ruin would be certain.', '有利なら確率は正のまま永遠に生き残れます。公平か不利なら破産は確実です。']],
+          sol: [[`$r = ${n(1 - a)}/${n(a)} = ${n(rr, 5)} < 1$, so $r^N \\to 0$.`, `$r = ${n(1 - a)}/${n(a)} = ${n(rr, 5)} < 1$ なので $r^N \\to 0$ です。`], [`Ruin probability $r^{${i}} = ${n(rr ** i, 5)}$.`, `破産確率は $r^{${i}} = ${n(rr ** i, 5)}$ です。`], ['With a favorable edge you survive forever with positive probability; with a fair or unfavourable game ruin would be certain.', '有利なら確率は正のまま永遠に生き残れます。公平か不利なら破産は確実です。']],
           set: { alpha: a, fortune: i, goal: 12 },
         };
       }

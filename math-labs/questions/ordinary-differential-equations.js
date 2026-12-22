@@ -31,7 +31,7 @@
           hint: ['Try $y = e^{rt}$: it turns the equation into $r^2 + pr + q = 0$.', '$y = e^{rt}$ を代入すると、方程式は $r^2 + pr + q = 0$ になります。'],
           sol: [[`Substituting $y = e^{rt}$ gives $${chp(p, q)} = 0$.`, `$y = e^{rt}$ を代入すると $${chp(p, q)} = 0$ です。`],
             [`It factors as $(r ${r1 < 0 ? '+' : '-'} ${Math.abs(r1)})(r ${r2 < 0 ? '+' : '-'} ${Math.abs(r2)}) = 0$, so $r = ${r1}$ or $r = ${r2}$.`, `因数分解すると $(r ${r1 < 0 ? '+' : '-'} ${Math.abs(r1)})(r ${r2 < 0 ? '+' : '-'} ${Math.abs(r2)}) = 0$ なので、$r = ${r1}$ または $r = ${r2}$ です。`],
-            [`The general solution is $c_1${ex(r1) || ''} + c_2${ex(r2) || ''}$; the larger root $${r1}$ sets the long-run behaviour.`, `一般解は $c_1${ex(r1) || ''} + c_2${ex(r2) || ''}$ で、長い時間の振る舞いを決めるのは大きいほうの根 $${r1}$ です。`]],
+            [`The general solution is $c_1${ex(r1) || ''} + c_2${ex(r2) || ''}$; the larger root $${r1}$ sets the long-run behavior.`, `一般解は $c_1${ex(r1) || ''} + c_2${ex(r2) || ''}$ で、長い時間の振る舞いを決めるのは大きいほうの根 $${r1}$ です。`]],
           set: { ...setR([r1, r2]), F: 0 },
         };
       }
@@ -312,7 +312,7 @@
         q: [`Every solution of $x' = ${mat([[a, b], [c, -a]])}x$ is periodic. Find the period. Three decimals.`, `$x' = ${mat([[a, b], [c, -a]])}x$ の解はどれも周期的です。周期を求めてください。小数第 3 位まで答えてください。`],
         a: { type: 'num', v: per, tol: 0.0015, show: Number.isInteger(Math.sqrt(det)) ? (det === 1 ? '2\\pi' : det === 4 ? '\\pi' : `\\frac{2\\pi}{${Math.sqrt(det)}}`) : `\\frac{2\\pi}{\\sqrt{${det}}}` },
         hint: ['The trace is $0$, so the eigenvalues are $\\pm i\\beta$ with $\\beta^2 = \\det A$.', 'トレースが $0$ なので、固有値は $\\pm i\\beta$ で、$\\beta^2 = \\det A$ です。'],
-        sol: [[`$\\tau = 0$ and $\\Delta = ${paren(a)}\\cdot${paren(-a)} - ${paren(b)}\\cdot${paren(c)} = ${det} > 0$, so the eigenvalues are $\\pm i\\sqrt{${det}}$: a centre.`, `$\\tau = 0$、$\\Delta = ${paren(a)}\\cdot${paren(-a)} - ${paren(b)}\\cdot${paren(c)} = ${det} > 0$ なので、固有値は $\\pm i\\sqrt{${det}}$ で、原点は中心です。`],
+        sol: [[`$\\tau = 0$ and $\\Delta = ${paren(a)}\\cdot${paren(-a)} - ${paren(b)}\\cdot${paren(c)} = ${det} > 0$, so the eigenvalues are $\\pm i\\sqrt{${det}}$: a center.`, `$\\tau = 0$、$\\Delta = ${paren(a)}\\cdot${paren(-a)} - ${paren(b)}\\cdot${paren(c)} = ${det} > 0$ なので、固有値は $\\pm i\\sqrt{${det}}$ で、原点は中心です。`],
           [`$e^{tA} = \\cos\\beta t\\,I + \\frac{\\sin\\beta t}{\\beta}A$ with $\\beta = \\sqrt{${det}}$ returns to $I$ first at $t = 2\\pi/\\beta = ${n(per, 4)}$.`, `$\\beta = \\sqrt{${det}}$ として $e^{tA} = \\cos\\beta t\\,I + \\frac{\\sin\\beta t}{\\beta}A$ は、$t = 2\\pi/\\beta = ${n(per, 4)}$ で初めて $I$ に戻ります。`]],
         set: inRange([[a, b], [c, -a]]) ? { a, b, c, d: -a } : undefined,
       };

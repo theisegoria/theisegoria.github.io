@@ -282,7 +282,7 @@
       } else {
         items.push({ k: tx`\(P(s_1)=1/\pi s_2\)`, v: fm(1 / (PI * sy), 4), tone: 'key' }, { k: tx`\(\int P\,dx_1\)`, v: '1', tone: 'good' }, { k: T(tx`\(G\) on the wall`, tx`壁の上の \(G\)`), v: '0', tone: 'good' });
       }
-      ctx.readout(items, mode === 0 ? T(tx`The wall absorbs heat: what remains is the probability that a Gaussian of standard deviation \(\sqrt{2t}=${fm(Math.sqrt(2 * t), 3)}\) centred at height \(s_2\) has not crossed it.`, tx`壁は熱を吸い取ります。残る熱は、高さ \(s_2\) を中心とする標準偏差 \(\sqrt{2t}=${fm(Math.sqrt(2 * t), 3)}\) のガウス分布が壁を越えていない確率です。`)
+      ctx.readout(items, mode === 0 ? T(tx`The wall absorbs heat: what remains is the probability that a Gaussian of standard deviation \(\sqrt{2t}=${fm(Math.sqrt(2 * t), 3)}\) centered at height \(s_2\) has not crossed it.`, tx`壁は熱を吸い取ります。残る熱は、高さ \(s_2\) を中心とする標準偏差 \(\sqrt{2t}=${fm(Math.sqrt(2 * t), 3)}\) のガウス分布が壁を越えていない確率です。`)
         : mode === 1 ? T('The insulated wall reflects: the image of the same sign supplies exactly the heat that would have crossed.', '断熱壁は熱を跳ね返します。同じ符号の鏡像が、越えていったはずの熱をちょうど補います。')
           : T(tx`The grounded wall carries the image charge: \(-\partial_{x_2}G\) at the wall is the Poisson kernel, the recipe for every boundary value problem in the half-plane.`, tx`接地された壁が鏡像の電荷を担います。壁での \(-\partial_{x_2}G\) がポアソン核で、半平面のあらゆる境界値問題の処方です。`));
 

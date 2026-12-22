@@ -9,7 +9,7 @@ L('phonon-chain','1. Waves on a chain of two kinds of atom','1. 2 種類の原�
  r'Only nearest neighbors interact and the springs are harmonic, so the waves never scatter one another; real crystals are anharmonic, which is what gives them a finite thermal conductivity. In three dimensions each branch comes in three polarizations, one longitudinal and two transverse. The displacements in the 3D view are along the chain, as in a longitudinal wave, and are drawn far larger than real thermal vibrations, which are a few percent of \(a\).',
  r'相互作用は最も近い隣どうしだけで、ばねは調和的なので、波どうしが散乱することはありません。実際の結晶は非調和で、それが有限の熱伝導率を生みます。3 次元では各分枝に 3 つの偏りがあり、縦波が 1 つ、横波が 2 つです。3D 表示の変位は縦波のように鎖に沿った向きで、実際の熱振動（\(a\) の数パーセント）よりずっと大きく描いています。',
  'At the edge of the Brillouin zone on the acoustic branch, which atoms move?','ブリルアンゾーンの端の音響分枝では、どの原子が動きますか？',
- r'Only the heavy ones. Neighbouring heavy atoms move in opposite directions, so each light atom between them feels equal and opposite forces and stays put, and the frequency is that of a heavy atom between two fixed springs, \(\sqrt{2C/M_2}\).',
+ r'Only the heavy ones. Neighboring heavy atoms move in opposite directions, so each light atom between them feels equal and opposite forces and stays put, and the frequency is that of a heavy atom between two fixed springs, \(\sqrt{2C/M_2}\).',
  r'重い原子だけです。隣り合う重い原子が逆向きに動くので、その間の軽い原子には大きさが等しく逆向きの力がはたらき、止まったままです。振動数は、固定された 2 本のばねの間の重い原子の振動数 \(\sqrt{2C/M_2}\) です。',
  [p('k',r'Wavenumber \(ka/\pi\)',r'波数 \(ka/\pi\)',0.2,1,0.005,0.5),p('mu',r'Mass ratio \(M_2/M_1\)',r'質量比 \(M_2/M_1\)',1,5,0.1,2),c('br','Branch','分枝',0,1,1,0,[['Acoustic','音響'],['Optical','光学']])]),
 L('einstein-debye','2. Einstein and Debye: the heat capacity of a solid','2. アインシュタインとデバイ：固体の比熱',

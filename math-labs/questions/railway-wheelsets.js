@@ -17,13 +17,13 @@
           q: [`A wheelset with treads of conicity $\\lambda = ${n(lam, 3)}$ is shifted $${n(y, 1)}$ mm sideways. By how much do the rolling radii of its two wheels differ? In mm.`, `円錐度 $\\lambda = ${n(lam, 3)}$ の踏面をもつ輪軸が、横に $${n(y, 1)}$ mm ずれています。2 つの車輪の転がり半径の差はいくらですか。mm で答えてください。`],
           a: { type: 'num', v: dr, rel: 0.005, unit: ['mm', 'mm'] },
           hint: ['One wheel rolls on $r_0 + \\lambda y$, the other on $r_0 - \\lambda y$.', '一方の車輪は $r_0 + \\lambda y$、もう一方は $r_0 - \\lambda y$ で転がります。'],
-          sol: [[`$r_L - r_R = 2\\lambda y = 2 \\times ${n(lam, 3)} \\times ${n(y, 1)} = ${n(dr, 3)}$ mm.`, `$r_L - r_R = 2\\lambda y = 2 \\times ${n(lam, 3)} \\times ${n(y, 1)} = ${n(dr, 3)}$ mm です。`], [`A fraction of a millimetre on a wheel of radius ${n(d / 2, 0)} mm is all the steering signal the wheelset needs.`, `半径 ${n(d / 2, 0)} mm の車輪で 1 mm にも満たない差ですが、輪軸が向きを変えるにはそれで十分です。`]],
+          sol: [[`$r_L - r_R = 2\\lambda y = 2 \\times ${n(lam, 3)} \\times ${n(y, 1)} = ${n(dr, 3)}$ mm.`, `$r_L - r_R = 2\\lambda y = 2 \\times ${n(lam, 3)} \\times ${n(y, 1)} = ${n(dr, 3)}$ mm です。`], [`A fraction of a millimeter on a wheel of radius ${n(d / 2, 0)} mm is all the steering signal the wheelset needs.`, `半径 ${n(d / 2, 0)} mm の車輪で 1 mm にも満たない差ですが、輪軸が向きを変えるにはそれで十分です。`]],
           set: { y, lam, d },
         };
       }
       const L = wl(r0, 0.75, lam);
       return {
-        q: [`Wheels of diameter $${d}$ mm with conicity $\\lambda = ${n(lam, 3)}$ run on track whose contact points are $2b = 1.5$ m apart. What is Klingel's wavelength? In metres.`, `直径 $${d}$ mm、円錐度 $\\lambda = ${n(lam, 3)}$ の車輪が、接触点の間隔 $2b = 1.5$ m の軌道を走ります。クリンゲル波長はいくらですか。m で答えてください。`],
+        q: [`Wheels of diameter $${d}$ mm with conicity $\\lambda = ${n(lam, 3)}$ run on track whose contact points are $2b = 1.5$ m apart. What is Klingel's wavelength? In meters.`, `直径 $${d}$ mm、円錐度 $\\lambda = ${n(lam, 3)}$ の車輪が、接触点の間隔 $2b = 1.5$ m の軌道を走ります。クリンゲル波長はいくらですか。m で答えてください。`],
         a: { type: 'num', v: L, rel: 0.005, unit: ['m', 'm'] },
         hint: ['$\\Lambda = 2\\pi\\sqrt{r_0 b/\\lambda}$ with $r_0$ half the diameter.', '$\\Lambda = 2\\pi\\sqrt{r_0 b/\\lambda}$ で、$r_0$ は直径の半分です。'],
         sol: [[`$r_0 b = ${n(r0, 3)} \\times 0.75 = ${n(r0 * 0.75, 4)}$ m².`, `$r_0 b = ${n(r0, 3)} \\times 0.75 = ${n(r0 * 0.75, 4)}$ m² です。`], [`$\\Lambda = 2\\pi\\sqrt{${n(r0 * 0.75, 4)}/${n(lam, 3)}} = ${n(L, 2)}$ m: the wheelset weaves once every ${n(L, 1)} m of track.`, `$\\Lambda = 2\\pi\\sqrt{${n(r0 * 0.75, 4)}/${n(lam, 3)}} = ${n(L, 2)}$ m で、輪軸は軌道 ${n(L, 1)} m ごとに 1 回蛇行します。`]],
@@ -35,9 +35,9 @@
       if (form === 0) {
         const y = r.step(1, 7, 0.5), R = (r0 * b) / (lam * y / 1000);
         return {
-          q: [`A wheelset ($r_0 = ${n(r0, 3)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) sits $${n(y, 1)}$ mm off centre. What radius of curve does it follow by rolling alone? In metres.`, `輪軸（$r_0 = ${n(r0, 3)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）が中心から $${n(y, 1)}$ mm ずれています。転がりだけで沿う曲線の半径はいくらですか。m で答えてください。`],
+          q: [`A wheelset ($r_0 = ${n(r0, 3)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) sits $${n(y, 1)}$ mm off center. What radius of curve does it follow by rolling alone? In meters.`, `輪軸（$r_0 = ${n(r0, 3)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）が中心から $${n(y, 1)}$ mm ずれています。転がりだけで沿う曲線の半径はいくらですか。m で答えてください。`],
           a: { type: 'num', v: R, rel: 0.005, unit: ['m', 'm'] },
-          hint: ['$R = r_0 b/(\\lambda y)$, with $y$ in metres.', '$R = r_0 b/(\\lambda y)$ で、$y$ は m で表します。'],
+          hint: ['$R = r_0 b/(\\lambda y)$, with $y$ in meters.', '$R = r_0 b/(\\lambda y)$ で、$y$ は m で表します。'],
           sol: [[`$\\lambda y = ${n(lam, 3)} \\times ${n(y / 1000, 4)} = ${sig(lam * y / 1000, 3)}$ m.`, `$\\lambda y = ${n(lam, 3)} \\times ${n(y / 1000, 4)} = ${sig(lam * y / 1000, 3)}$ m です。`], [`$R = ${n(r0 * b, 4)}/${sig(lam * y / 1000, 3)} = ${n(R, 0)}$ m. The more it shifts, the tighter the curve it rounds without slipping.`, `$R = ${n(r0 * b, 4)}/${sig(lam * y / 1000, 3)} = ${n(R, 0)}$ m です。ずれが大きいほど、すべらずに曲がれる曲線は急になります。`]],
           set: { y, lam, d },
         };
@@ -66,17 +66,17 @@
       if (form === 0) {
         const y0 = r.int(2, 6), k = Math.sqrt(lam / (r0 * b));
         return {
-          q: [`A wheelset ($r_0 = ${n(r0, 2)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) starts $${y0}$ mm off centre with no yaw. Rolling without slip, write its offset $y$ in mm as a function of the distance $x$ travelled in metres.`, `輪軸（$r_0 = ${n(r0, 2)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）が、ヨー角 0 で中心から $${y0}$ mm ずれた状態から走り始めます。すべりなしに転がるとき、ずれ $y$（mm）を走行距離 $x$（m）の関数として書いてください。`],
+          q: [`A wheelset ($r_0 = ${n(r0, 2)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) starts $${y0}$ mm off center with no yaw. Rolling without slip, write its offset $y$ in mm as a function of the distance $x$ traveled in meters.`, `輪軸（$r_0 = ${n(r0, 2)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）が、ヨー角 0 で中心から $${y0}$ mm ずれた状態から走り始めます。すべりなしに転がるとき、ずれ $y$（mm）を走行距離 $x$（m）の関数として書いてください。`],
           a: { type: 'expr', v: `${y0}*cos(${n(k, 6)}*x)`, vars: ['x'], dom: { x: [0.3, 9] }, lhs: ['$y(x) =$', '$y(x) =$'] },
           hint: ['Solve $y\'\' = -\\lambda y/(r_0 b)$ with $y(0) = y_0$, $y\'(0) = 0$.', '$y\'\' = -\\lambda y/(r_0 b)$ を $y(0) = y_0$、$y\'(0) = 0$ で解きます。'],
-          sol: [[`The wavenumber is $k = \\sqrt{\\lambda/(r_0 b)} = \\sqrt{${n(lam, 3)}/${n(r0 * b, 4)}} = ${n(k, 4)}$ per metre.`, `波数は $k = \\sqrt{\\lambda/(r_0 b)} = \\sqrt{${n(lam, 3)}/${n(r0 * b, 4)}} = ${n(k, 4)}$ m⁻¹ です。`], [`$y(x) = ${y0}\\cos(${n(k, 4)}x)$ mm, a sine wave of wavelength $2\\pi/k = ${n(TAU / k, 2)}$ m.`, `$y(x) = ${y0}\\cos(${n(k, 4)}x)$ mm で、波長 $2\\pi/k = ${n(TAU / k, 2)}$ m の正弦波です。`]],
+          sol: [[`The wavenumber is $k = \\sqrt{\\lambda/(r_0 b)} = \\sqrt{${n(lam, 3)}/${n(r0 * b, 4)}} = ${n(k, 4)}$ per meter.`, `波数は $k = \\sqrt{\\lambda/(r_0 b)} = \\sqrt{${n(lam, 3)}/${n(r0 * b, 4)}} = ${n(k, 4)}$ m⁻¹ です。`], [`$y(x) = ${y0}\\cos(${n(k, 4)}x)$ mm, a sine wave of wavelength $2\\pi/k = ${n(TAU / k, 2)}$ m.`, `$y(x) = ${y0}\\cos(${n(k, 4)}x)$ mm で、波長 $2\\pi/k = ${n(TAU / k, 2)}$ m の正弦波です。`]],
           set: { y: y0, lam, d: Math.round(r0 * 2000 / 10) * 10 },
         };
       }
       if (form === 1) {
         const c = r.step(5, 8, 0.5), R = (r0 * b) / (lam * c / 1000);
         return {
-          q: [`The flanges of a wheelset ($r_0 = ${n(r0, 2)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) touch the rail at $${n(c, 1)}$ mm of offset. What is the tightest curve it can round by rolling alone? In metres.`, `輪軸（$r_0 = ${n(r0, 2)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）のフランジは、ずれが $${n(c, 1)}$ mm になるとレールに当たります。転がりだけで曲がれる最も急な曲線の半径はいくらですか。m で答えてください。`],
+          q: [`The flanges of a wheelset ($r_0 = ${n(r0, 2)}$ m, $b = 0.75$ m, $\\lambda = ${n(lam, 3)}$) touch the rail at $${n(c, 1)}$ mm of offset. What is the tightest curve it can round by rolling alone? In meters.`, `輪軸（$r_0 = ${n(r0, 2)}$ m、$b = 0.75$ m、$\\lambda = ${n(lam, 3)}$）のフランジは、ずれが $${n(c, 1)}$ mm になるとレールに当たります。転がりだけで曲がれる最も急な曲線の半径はいくらですか。m で答えてください。`],
           a: { type: 'num', v: R, rel: 0.005, unit: ['m', 'm'] },
           hint: ['The largest offset gives the smallest radius.', '最大のずれが最小の半径を与えます。'],
           sol: [[`$R_{min} = r_0 b/(\\lambda y_{max}) = ${n(r0 * b, 4)}/(${n(lam, 3)} \\times ${n(c / 1000, 4)})$.`, `$R_{min} = r_0 b/(\\lambda y_{max}) = ${n(r0 * b, 4)}/(${n(lam, 3)} \\times ${n(c / 1000, 4)})$ です。`], [`$R_{min} = ${n(R, 0)}$ m. Any tighter curve needs flange contact or a steering bogie.`, `$R_{min} = ${n(R, 0)}$ m です。それより急な曲線では、フランジの接触か操舵台車が必要です。`]],

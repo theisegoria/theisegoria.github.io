@@ -232,8 +232,8 @@
       const S0 = codeStats(code);
       const near = nearest(code.words, recv);
       st.cap1.textContent = n === 3
-        ? T('The cube {0,1}³: two words are joined by an edge when they differ in one bit, so distance is the number of edges on the shortest path. Each codeword (large) owns the words nearer to it than to any other; grey words are equally near two codewords. Drag the gold word, or flip its bits below.', '立方体 {0,1}³ です。二つの語は一ビットだけ違うとき辺で結ばれるので、距離は最短経路の辺の数です。各符号語（大きい球）は、他のどの符号語よりも自分に近い語を受け持ちます。灰色の語は二つの符号語から等距離です。金色の語をドラッグするか、下でビットを反転してください。')
-        : T('The 4-cube {0,1}⁴ drawn as a cube inside a cube: the first bit chooses inner or outer, and each corner of the inner cube is joined to the matching outer one. Each codeword (large) owns the words nearer to it than to any other; grey words are tied. Drag the gold word, or flip its bits below.', '4 次元立方体 {0,1}⁴ を、立方体の中の立方体として描いています。最初のビットが内側か外側かを選び、内側の各頂点は対応する外側の頂点と結ばれています。各符号語（大きい球）は、他のどの符号語よりも自分に近い語を受け持ちます。灰色の語は等距離です。金色の語をドラッグするか、下でビットを反転してください。');
+        ? T('The cube {0,1}³: two words are joined by an edge when they differ in one bit, so distance is the number of edges on the shortest path. Each codeword (large) owns the words nearer to it than to any other; gray words are equally near two codewords. Drag the gold word, or flip its bits below.', '立方体 {0,1}³ です。二つの語は一ビットだけ違うとき辺で結ばれるので、距離は最短経路の辺の数です。各符号語（大きい球）は、他のどの符号語よりも自分に近い語を受け持ちます。灰色の語は二つの符号語から等距離です。金色の語をドラッグするか、下でビットを反転してください。')
+        : T('The 4-cube {0,1}⁴ drawn as a cube inside a cube: the first bit chooses inner or outer, and each corner of the inner cube is joined to the matching outer one. Each codeword (large) owns the words nearer to it than to any other; gray words are tied. Drag the gold word, or flip its bits below.', '4 次元立方体 {0,1}⁴ を、立方体の中の立方体として描いています。最初のビットが内側か外側かを選び、内側の各頂点は対応する外側の頂点と結ばれています。各符号語（大きい球）は、他のどの符号語よりも自分に近い語を受け持ちます。灰色の語は等距離です。金色の語をドラッグするか、下でビットを反転してください。');
       const owner = (x) => { const r = nearest(code.words, x); return r.who.length === 1 ? r.who[0] : -1; };
       const draw2d = () => {
         st.v2.replaceChildren(); st.leg.replaceChildren(); st.flips.replaceChildren();
@@ -274,7 +274,7 @@
           { k: T('received → nearest codeword', '受信語 → 最も近い符号語'), v: bits(recv, n) + ' → ' + dec + T(` (distance ${near.d})`, `（距離 ${near.d}）`), tone: near.who.length === 1 ? undefined : 'warn' },
         ], S0.perfect ? T('A perfect code: the balls of radius t around the codewords fill the whole space with no word left over, so every received word decodes.', '完全符号です。符号語のまわりの半径 t の球が空間全体を余りなく埋めるので、どの受信語も復号できます。')
           : S0.t === 0 ? T('With d = 2 the balls of radius 0 are just the codewords: a single error is detected (the word is not a codeword) but cannot be placed.', 'd = 2 では半径 0 の球は符号語そのものです。1 個の誤りは検出できます（符号語でなくなる）が、どこかは分かりません。')
-            : T('The balls do not fill the space: the grey words lie at equal distance from two codewords, so a decoder can only report the error.', '球は空間を埋めつくしません。灰色の語は二つの符号語から等距離なので、復号器は誤りを報告することしかできません。'));
+            : T('The balls do not fill the space: the gray words lie at equal distance from two codewords, so a decoder can only report the error.', '球は空間を埋めつくしません。灰色の語は二つの符号語から等距離なので、復号器は誤りを報告することしかできません。'));
       };
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.86, maxH: 470, camera: [4.2, -5.6, 3.3], target: [0, 0, 0], fov: 32,

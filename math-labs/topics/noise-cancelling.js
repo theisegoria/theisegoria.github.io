@@ -88,7 +88,7 @@
       a.area(S.map((q) => [q[0], Math.min(0, q[1])]), { c: 'c1', fo: 0.22, base: 0 }); a.area(S.map((q) => [q[0], Math.max(0, q[1])]), { c: 'c2', fo: 0.3, base: 0 });
       a.line(S, { c: stable ? 'c1' : 'c2', w: 2.8 });
       a.vline(lf(fx), { c: 'c4', dash: '4 3' }); a.text(lf(fx), 17, T('phase −180°', '位相 −180°'), { small: true, anchor: 'end', dx: -5 });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The same loop gain drawn as a point moving in the plane as frequency rises from 20 Hz (right) towards 20 kHz (spiralling in). The distance from the point \(-1\) is \(|1+L|\): outside the shaded circle the loop quietens, inside it amplifies, and if the curve passes to the left of \(-1\) the earbud howls.`, tx`同じループ利得を、周波数が 20 Hz（右）から 20 kHz（内側へ巻き込む）へ上がるにつれて平面上を動く点として描いたものです。点 \(-1\) からの距離が \(|1+L|\) です。色を付けた円の外ではループは騒音を減らし、内側では増やします。曲線が \(-1\) の左を通ると、イヤホンは発振して鳴り出します。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The same loop gain drawn as a point moving in the plane as frequency rises from 20 Hz (right) towards 20 kHz (spiraling in). The distance from the point \(-1\) is \(|1+L|\): outside the shaded circle the loop quietens, inside it amplifies, and if the curve passes to the left of \(-1\) the earbud howls.`, tx`同じループ利得を、周波数が 20 Hz（右）から 20 kHz（内側へ巻き込む）へ上がるにつれて平面上を動く点として描いたものです。点 \(-1\) からの距離が \(|1+L|\) です。色を付けた円の外ではループは騒音を減らし、内側では増やします。曲線が \(-1\) の左を通ると、イヤホンは発振して鳴り出します。`));
       const R = Math.max(2.5, Math.min(12, K * 1.08)), b = L.fig(c2, { x: [-R * 0.55, R], y: [-R * 0.9, R * 0.35], equal: true, aspect: 0.66, maxH: 340, xlabel: T('real part of L', 'L の実部'), ylabel: T('imaginary part', '虚部') });
       b.circle(-1, 0, 1, { c: 'c2', fill: 'c2', fo: 0.14, w: 1 });
       b.line(L.sample(lf(20), 4.3, 700, (x) => { const l = loop(10 ** x, K, tau); return [l.re, l.im]; }), { c: stable ? 'c1' : 'c2', w: 2.6 });
@@ -101,7 +101,7 @@
         { k: T('worst amplification', '最も増える量'), v: stable ? tx`\(+${fmt(Math.max(0, pk.db), 1)}\ \mathrm{dB}\ \text{at}\ ${fmt(pk.f, 0)}\ \mathrm{Hz}\)` : '—', tone: pk.db > 6 ? 'warn' : undefined },
         { k: T(tx`gain margin at \(${fmt(fx, 0)}\) Hz`, tx`\(${fmt(fx, 0)}\) Hz でのゲイン余裕`), v: tx`\(${fmt(gm, 1)}\ \mathrm{dB}\)`, tone: stable ? (gm > 6 ? 'good' : 'warn') : 'bad' },
         { k: T('state', '状態'), v: stable ? T('stable', '安定') : T('unstable: it howls', '不安定：発振して鳴る'), tone: stable ? 'good' : 'bad' },
-      ], T('Delay sets the ceiling. Each extra microsecond brings the −180° point down in frequency, where the loop gain is still large, so the gain must come down with it. This is why the feedback microphone sits within a few millimetres of the speaker, and why feedback cancels the rumble of an engine but not a voice.', '上限を決めるのは遅れです。遅れが 1 マイクロ秒増えるごとに、−180° の点はループ利得がまだ大きい低い周波数へ下がるので、利得も下げなければなりません。フィードバック用のマイクがスピーカーから数ミリメートル以内に置かれるのも、フィードバックがエンジンの低い音は消せても人の声は消せないのも、そのためです。'));
+      ], T('Delay sets the ceiling. Each extra microsecond brings the −180° point down in frequency, where the loop gain is still large, so the gain must come down with it. This is why the feedback microphone sits within a few millimeters of the speaker, and why feedback cancels the rumble of an engine but not a voice.', '上限を決めるのは遅れです。遅れが 1 マイクロ秒増えるごとに、−180° の点はループ利得がまだ大きい低い周波数へ下がるので、利得も下げなければなりません。フィードバック用のマイクがスピーカーから数ミリメートル以内に置かれるのも、フィードバックがエンジンの低い音は消せても人の声は消せないのも、そのためです。'));
     },
   };
 
@@ -168,13 +168,13 @@
       const b = L.fig(st.g3, { x: [lf(20), 4.2], y: [0, 85], aspect: 0.5, maxH: 250, xlabel: T('frequency (Hz)', '周波数（Hz）'), ylabel: T('level (dBA)', 'レベル（dBA）'), ticksX: FT });
       const lev = (worn, an) => L.sample(lf(20), 4.2, 240, (x) => { const f = 10 ** x; return clamp(SOURCES[src](f) + aWeight(f) - (worn ? earAttenuation(f, leak, an) : 0), 0, 85); });
       b.area(lev(false), { c: 'c2', fo: 0.14, base: 0 }); b.line(lev(false), { c: 'c2', w: 2.2 }); b.line(lev(true, false), { c: 'c3', w: 2 }); if (anc) b.line(lev(true, true), { c: 'c1', w: 2.8 });
-      st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c2', label: T('noise outside', '外の騒音') }, { c: 'c3', label: T('ear tip alone', 'イヤーピースだけ') }, { c: 'c1', label: T('with noise cancelling', 'ノイズキャンセリングあり') }]);
+      st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c2', label: T('noise outside', '外の騒音') }, { c: 'c3', label: T('ear tip alone', 'イヤーピースだけ') }, { c: 'c1', label: T('with noise canceling', 'ノイズキャンセリングあり') }]);
       ctx.readout([
         { k: T('level outside', '外でのレベル'), v: tx`\(${fmt(out, 0)}\ \mathrm{dBA}\)` },
         { k: T('at the eardrum', '鼓膜でのレベル'), v: tx`\(${fmt(inn, 0)}\ \mathrm{dBA}\)`, tone: 'key' },
         { k: T('removed: tip, electronics', '消えた量：イヤーピース、電子回路'), v: tx`\(${fmt(out - tip, 1)},\ ${fmt(tip - inn, 1)}\ \mathrm{dB}\)`, tone: 'good' },
         { k: T('removed at 100 Hz, 1 kHz, 5 kHz', '100 Hz、1 kHz、5 kHz で消えた量'), v: tx`\(${fmt(earAttenuation(100, leak, anc), 0)},\ ${fmt(earAttenuation(1000, leak, anc), 0)},\ ${fmt(earAttenuation(5000, leak, anc), 0)}\ \mathrm{dB}\)` },
-      ], T('Ten decibels sounds about half as loud. Cancelling helps most where the noise is low and steady, as in an aircraft, and least with voices, whose energy sits where neither the tip nor the electronics is strong.', '10 デシベル下がると、およそ半分の大きさに聞こえます。ノイズキャンセリングが最も役に立つのは、飛行機の中のように騒音が低く一定のときです。話し声にはあまり効きません。声のエネルギーは、イヤーピースも電子回路も強くない帯域にあるからです。'));
+      ], T('Ten decibels sounds about half as loud. Canceling helps most where the noise is low and steady, as in an aircraft, and least with voices, whose energy sits where neither the tip nor the electronics is strong.', '10 デシベル下がると、およそ半分の大きさに聞こえます。ノイズキャンセリングが最も役に立つのは、飛行機の中のように騒音が低く一定のときです。話し声にはあまり効きません。声のエネルギーは、イヤーピースも電子回路も強くない帯域にあるからです。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.78, maxH: 540, camera: [-1.1, -7.9, 5.3], target: [0.45, 0, 2.3], fov: 30,
         label: T('3D cutaway of an earbud seated in the ear canal. Drag to rotate.', '外耳道に収まったイヤホンの 3D 断面。ドラッグで回転できます。'),

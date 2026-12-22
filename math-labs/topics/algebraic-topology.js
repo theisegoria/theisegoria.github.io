@@ -67,7 +67,7 @@
       matrix(c2, d1, VN, edges.map(ename), { hot: stage >= 1 && stage <= 5 ? stage - 1 : -1, maxH: 190 });
       L.h('p', 'lab-cap', c2, faces.length ? T(tx`\(\partial_2\): faces \(\to\) edges, rank ${r2}`, tx`\(\partial_2\)：面 \(\to\) 辺、階数 ${r2}`) : T(tx`\(\partial_2\): no faces yet, so \(\operatorname{rank}\partial_2=0\)`, tx`\(\partial_2\)：面はまだないので \(\operatorname{rank}\partial_2=0\)`));
       if (faces.length) matrix(c2, d2, edges.map(ename), faces.map(fname), { hot: stage >= 6 ? stage - 6 : -1, maxH: 230 });
-      L.legend(ctx.host, [{ kind: 'dot', c: 'c1', label: T('Vertices, coloured by component', '頂点（連結成分ごとに色分け）') }, { kind: 'fill', c: 'c3', label: T('Filled faces', '埋めた面') }].concat(cyc.length ? [{ c: 'hl', label: T('A cycle that bounds nothing', '何の境界でもない閉路') }] : []).concat(cyc.length > 1 ? [{ c: 'c4', label: T('A second independent cycle', '独立な2つ目の閉路') }] : []));
+      L.legend(ctx.host, [{ kind: 'dot', c: 'c1', label: T('Vertices, colored by component', '頂点（連結成分ごとに色分け）') }, { kind: 'fill', c: 'c3', label: T('Filled faces', '埋めた面') }].concat(cyc.length ? [{ c: 'hl', label: T('A cycle that bounds nothing', '何の境界でもない閉路') }] : []).concat(cyc.length > 1 ? [{ c: 'c4', label: T('A second independent cycle', '独立な2つ目の閉路') }] : []));
       const joinNote = T(tx`The edge joins two components, so \(\operatorname{rank}\partial_1\) grows and \(\beta_0\) drops.`, tx`辺が2つの成分をつなぐので \(\operatorname{rank}\partial_1\) が増え、\(\beta_0\) が減ります。`);
       ctx.readout([
         { k: tx`\(\beta_0=V-\operatorname{rank}\partial_1\)`, v: tx`\(4-${r1}=${b0}\)`, tone: 'key' },

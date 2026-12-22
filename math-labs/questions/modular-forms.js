@@ -209,7 +209,7 @@
         return {
           q: [`The lattice $\\Lambda$ has basis $\\omega_1 = ${show1}$, $\\omega_2 = ${show2}$. What is $j(\\Lambda)$?`, `格子 $\\Lambda$ の基底は $\\omega_1 = ${show1}$、$\\omega_2 = ${show2}$ です。$j(\\Lambda)$ はいくらですか。`],
           a: { type: 'int', v: T0.j },
-          hint: ['$j$ ignores both the scale and the choice of basis, so reduce $\\tau = \\omega_2/\\omega_1$ to $F$ and recognise the point. Useful values: $j(i) = 1728$, $j(\\rho) = 0$, $j(i\\sqrt2) = 20^3$, $j(2i) = 66^3$, $j\\bigl(\\tfrac{1+\\sqrt{-7}}{2}\\bigr) = -15^3$.', '$j$ はスケールにも基底の選び方にもよらないので、$\\tau = \\omega_2/\\omega_1$ を $F$ へ簡約して点を見分けます。役に立つ値は $j(i) = 1728$、$j(\\rho) = 0$、$j(i\\sqrt2) = 20^3$、$j(2i) = 66^3$、$j\\bigl(\\tfrac{1+\\sqrt{-7}}{2}\\bigr) = -15^3$ です。'],
+          hint: ['$j$ ignores both the scale and the choice of basis, so reduce $\\tau = \\omega_2/\\omega_1$ to $F$ and recognize the point. Useful values: $j(i) = 1728$, $j(\\rho) = 0$, $j(i\\sqrt2) = 20^3$, $j(2i) = 66^3$, $j\\bigl(\\tfrac{1+\\sqrt{-7}}{2}\\bigr) = -15^3$.', '$j$ はスケールにも基底の選び方にもよらないので、$\\tau = \\omega_2/\\omega_1$ を $F$ へ簡約して点を見分けます。役に立つ値は $j(i) = 1728$、$j(\\rho) = 0$、$j(i\\sqrt2) = 20^3$、$j(2i) = 66^3$、$j\\bigl(\\tfrac{1+\\sqrt{-7}}{2}\\bigr) = -15^3$ です。'],
           sol: [[`$\\tau = \\omega_2/\\omega_1 = ${cTeX(tz, 4)}$, and the common factor $${cTeX(lam)}$ cancels.`, `$\\tau = \\omega_2/\\omega_1 = ${cTeX(tz, 4)}$ で、共通因子 $${cTeX(lam)}$ は約分されます。`],
             [`$\\tau = \\dfrac{${G[0]}\\tau_0 ${G[1] < 0 ? '-' : '+'} ${Math.abs(G[1])}}{${G[2]}\\tau_0 + ${G[3]}}$ with $\\tau_0 = ${T0.tex}$, a matrix of determinant $1$, so $\\tau$ reduces to $\\tau_0$.`, `$\\tau_0 = ${T0.tex}$ として $\\tau = \\dfrac{${G[0]}\\tau_0 ${G[1] < 0 ? '-' : '+'} ${Math.abs(G[1])}}{${G[2]}\\tau_0 + ${G[3]}}$ で、行列式は $1$ なので $\\tau$ は $\\tau_0$ に簡約されます。`],
             [`Hence $j(\\Lambda) = j(${T0.tex}) = ${T0.j}$, the same for every basis and every scaling of this lattice.`, `よって $j(\\Lambda) = j(${T0.tex}) = ${T0.j}$ で、この格子のどの基底、どの拡大でも同じです。`]],
@@ -323,7 +323,7 @@
           a: { type: 'num', v, rel: 0.003 },
           hint: [`$S$ maps $iy$ to $i/y$, and $${FT[f]}(-1/\\tau) = \\tau^{${k}}${FT[f]}(\\tau)$.`, `$S$ は $iy$ を $i/y$ に移し、$${FT[f]}(-1/\\tau) = \\tau^{${k}}${FT[f]}(\\tau)$ です。`],
           sol: [[`$-1/(${n(y)}i) = i/${n(y)}$, so $${FT[f]}(i/${n(y)}) = (${n(y)}i)^{${k}}\\,${FT[f]}(${n(y)}i)$.`, `$-1/(${n(y)}i) = i/${n(y)}$ なので、$${FT[f]}(i/${n(y)}) = (${n(y)}i)^{${k}}\\,${FT[f]}(${n(y)}i)$ です。`],
-            [`$i^{${k}} = ${sg}$ and $${n(y)}^{${k}} = ${n(y ** k, 4)}$, so the value is $${n(v, 5)}$. Near the real axis the forms grow like $(\\operatorname{Im}\\tau)^{-k}$, which is exactly what the domain colouring shows there.`, `$i^{${k}} = ${sg}$、$${n(y)}^{${k}} = ${n(y ** k, 4)}$ なので、値は $${n(v, 5)}$ です。実軸の近くでは形式は $(\\operatorname{Im}\\tau)^{-k}$ のように大きくなり、領域彩色でもちょうどそう見えます。`]],
+            [`$i^{${k}} = ${sg}$ and $${n(y)}^{${k}} = ${n(y ** k, 4)}$, so the value is $${n(v, 5)}$. Near the real axis the forms grow like $(\\operatorname{Im}\\tau)^{-k}$, which is exactly what the domain coloring shows there.`, `$i^{${k}} = ${sg}$、$${n(y)}^{${k}} = ${n(y ** k, 4)}$ なので、値は $${n(v, 5)}$ です。実軸の近くでは形式は $(\\operatorname{Im}\\tau)^{-k}$ のように大きくなり、領域彩色でもちょうどそう見えます。`]],
           set: { fn: f, view: 0, tx: 0, ty: y },
         };
       }

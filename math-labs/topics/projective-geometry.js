@@ -200,12 +200,12 @@
           f.text(p[0] + sg * 0.34 * nx, p[1] + sg * 0.34 * ny - 0.09, name, { math: true, c: col });
         }
         st.tg = f.group('over');
-        L.legend(st.leg, [{ c: 'c1', label: T('line ℓ₁ = AB', '直線 ℓ₁ = AB') }, { c: 'c3', label: T('line ℓ₂ through C', 'C を通る直線 ℓ₂') }, { kind: 'dot', c: 'hl', label: T('P = ℓ₁ ∩ ℓ₂', 'P = ℓ₁ ∩ ℓ₂') }, { kind: 'dot', c: 'c4', label: T('a traveller on ℓ₁', 'ℓ₁ 上の旅人') }]);
+        L.legend(st.leg, [{ c: 'c1', label: T('line ℓ₁ = AB', '直線 ℓ₁ = AB') }, { c: 'c3', label: T('line ℓ₂ through C', 'C を通る直線 ℓ₂') }, { kind: 'dot', c: 'hl', label: T('P = ℓ₁ ∩ ℓ₂', 'P = ℓ₁ ∩ ℓ₂') }, { kind: 'dot', c: 'c4', label: T('a traveler on ℓ₁', 'ℓ₁ 上の旅人') }]);
         readout();
       };
 
       if (!st.anim) {
-        st.anim = L.animator(st.bar, (dt, t) => { st.psi = (0.5 * t) % PI; st.drawTrav?.(st.psi); }, { initialT: 1.5, playLabel: T('Send the traveller round the line', '旅人を直線に沿って走らせる') });
+        st.anim = L.animator(st.bar, (dt, t) => { st.psi = (0.5 * t) % PI; st.drawTrav?.(st.psi); }, { initialT: 1.5, playLabel: T('Send the traveler round the line', '旅人を直線に沿って走らせる') });
       }
       const upd3 = (S) => {
         // chart lines and the two planes through O that contain them

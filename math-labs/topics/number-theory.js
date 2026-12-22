@@ -290,7 +290,7 @@
         { k: tx`\(\prod (${a}u) \bmod ${n}\)`, v: String(prodA), tone: prodA === prod ? 'good' : 'warn' },
         { k: tx`\(${a}^{\varphi(${n})} \bmod ${n}\)`, v: String(aphi), tone: aphi === 1 % n ? 'key' : 'warn' },
         { k: tx`\(\operatorname{ord}(${a})\)`, v: cop ? String(o) : T('undefined', '定義されない') },
-      ], cop ? T(tx`Multiplying by \(${a}\) only reorders the units, so \(\prod(${a}u)=${a}^{${f0}}\prod u\) equals \(\prod u\); cancelling the unit \(\prod u\) gives \(${a}^{${f0}}\equiv1\). There are \(${cyc.length}\) cycles of length \(${o}\), the cosets of the powers of \(${a}\).`, tx`\(${a}\) を掛けても単数の順序が入れ替わるだけなので、\(\prod(${a}u)=${a}^{${f0}}\prod u\) は \(\prod u\) に等しくなります。単数 \(\prod u\) で割ると \(${a}^{${f0}}\equiv1\) です。長さ \(${o}\) の巡回が \(${cyc.length}\) 個あり、これは \(${a}\) のべきの剰余類です。`)
+      ], cop ? T(tx`Multiplying by \(${a}\) only reorders the units, so \(\prod(${a}u)=${a}^{${f0}}\prod u\) equals \(\prod u\); canceling the unit \(\prod u\) gives \(${a}^{${f0}}\equiv1\). There are \(${cyc.length}\) cycles of length \(${o}\), the cosets of the powers of \(${a}\).`, tx`\(${a}\) を掛けても単数の順序が入れ替わるだけなので、\(\prod(${a}u)=${a}^{${f0}}\prod u\) は \(\prod u\) に等しくなります。単数 \(\prod u\) で割ると \(${a}^{${f0}}\equiv1\) です。長さ \(${o}\) の巡回が \(${cyc.length}\) 個あり、これは \(${a}\) のべきの剰余類です。`)
         : T(tx`\(\gcd(${a},${n})=${gcd(a, n)}\ne1\): the map is not a permutation of the units and \(${a}^k\) never returns to \(1\).`, tx`\(\gcd(${a},${n})=${gcd(a, n)}\ne1\) なので、写像は単数の置換ではなく、\(${a}^k\) が \(1\) に戻ることはありません。`));
     },
   };

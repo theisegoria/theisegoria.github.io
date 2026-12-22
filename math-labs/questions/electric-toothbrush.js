@@ -13,7 +13,7 @@
         a: { type: 'num', v: 2 * f * 60, rel: 0.005 }, hint: ['Two strokes per cycle.', '1 周期に 2 ストロークです。'],
         sol: [[`$2\\times${f} = ${2 * f}$ strokes a second.`, `毎秒 $2\\times${f} = ${2 * f}$ ストロークです。`], [`$${2 * f}\\times60 = ${2 * f * 60}$ a minute.`, `1 分間では $${2 * f}\\times60 = ${2 * f * 60}$ ストロークです。`]], set: { f },
       } : {
-        q: [`A brush head swings $${n(th, 1)}^\\circ$ each way about its shaft. How far does a bristle tip $${rt}$ mm from the axis sweep from one extreme to the other, in millimetres?`, `ブラシヘッドが、軸の周りに片側 $${n(th, 1)}^\\circ$ ずつ振れます。軸から $${rt}$ mm の毛先は、端から端まで何ミリメートル動きますか。`],
+        q: [`A brush head swings $${n(th, 1)}^\\circ$ each way about its shaft. How far does a bristle tip $${rt}$ mm from the axis sweep from one extreme to the other, in millimeters?`, `ブラシヘッドが、軸の周りに片側 $${n(th, 1)}^\\circ$ ずつ振れます。軸から $${rt}$ mm の毛先は、端から端まで何ミリメートル動きますか。`],
         a: { type: 'num', v: 2 * rt * (th * Math.PI / 180), rel: 0.02, unit: ['mm', 'mm（ミリメートル）'] }, hint: ['Arc length is radius times angle in radians; the full sweep is twice the amplitude.', '弧の長さは、半径掛けるラジアンで表した角度です。端から端までは振幅の 2 倍です。'],
         sol: [[`$${n(th, 1)}^\\circ = ${n(th * Math.PI / 180, 4)}$ rad.`, `$${n(th, 1)}^\\circ = ${n(th * Math.PI / 180, 4)}$ rad です。`], [`$2\\times${rt}\\times${n(th * Math.PI / 180, 4)} = ${n(2 * rt * (th * Math.PI / 180), 2)}$ mm.`, `$2\\times${rt}\\times${n(th * Math.PI / 180, 4)} = ${n(2 * rt * (th * Math.PI / 180), 2)}$ mm です。`]],
       };

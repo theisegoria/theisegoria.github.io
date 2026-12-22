@@ -161,7 +161,7 @@
       const w = r.pick([0.4, 0.6, 0.8, 1, 1, 1.2, 1.5, 1.8, 2]);
       return {
         q: [`In rock-paper-scissors with win payoff $w = ${n(w)}$ (a loss costs 1), what happens to orbits near the interior equilibrium $(\\tfrac13, \\tfrac13, \\tfrac13)$?`, `勝ちの利得 $w = ${n(w)}$（負けの損失は 1）のじゃんけんで、内部の平衡点 $(\\tfrac13, \\tfrac13, \\tfrac13)$ の近くの軌道はどうなりますか。`],
-        a: { type: 'choice', opts: [['They spiral in: a stable spiral', '内側へ渦を巻く（安定な渦状点）'], ['They are closed loops: a neutral centre', '閉じた輪になる（中立な中心）'], ['They spiral out: an unstable spiral', '外側へ渦を巻く（不安定な渦状点）']], v: w > 1 ? 0 : w < 1 ? 2 : 1, fixed: true },
+        a: { type: 'choice', opts: [['They spiral in: a stable spiral', '内側へ渦を巻く（安定な渦状点）'], ['They are closed loops: a neutral center', '閉じた輪になる（中立な中心）'], ['They spiral out: an unstable spiral', '外側へ渦を巻く（不安定な渦状点）']], v: w > 1 ? 0 : w < 1 ? 2 : 1, fixed: true },
         hint: ['Compare what a win gains with what a loss costs.', '勝ちで得るものと負けで失うものを比べます。'],
         sol: [[`The eigenvalues there are $\\tfrac{1 - w}{6} \\pm i\\tfrac{w + 1}{2\\sqrt3}$, with real part $${n((1 - w) / 6, 4)}$.`, `そこでの固有値は $\\tfrac{1 - w}{6} \\pm i\\tfrac{w + 1}{2\\sqrt3}$ で、実部は $${n((1 - w) / 6, 4)}$ です。`], [w > 1 ? 'Negative real part: the orbits spiral in to one third each.' : w < 1 ? 'Positive real part: the orbits spiral outwards towards the boundary cycle.' : 'Zero real part, and the product $x_Rx_Px_S$ is conserved exactly, so the orbits close.', w > 1 ? '実部が負なので、軌道は三分の一ずつの点へ渦を巻いて入ります。' : w < 1 ? '実部が正なので、軌道は境界のサイクルへ向かって外へ渦を巻きます。' : '実部が 0 で、積 $x_Rx_Px_S$ が厳密に保存されるので、軌道は閉じます。']],
         set: { w },
@@ -182,7 +182,7 @@
       if (form === 1) {
         const w = r.step(0.2, 2, 0.1), re = (1 - w) / 6, im = (w + 1) / (2 * Math.sqrt(3));
         return {
-          q: [`Linearize the rock-paper-scissors replicator dynamics with $w = ${n(w)}$ at the centre. Give the real and imaginary parts of the eigenvalues $\\mu \\pm i\\nu$ ($\\nu > 0$).`, `$w = ${n(w)}$ のじゃんけんのレプリケーター動学を中心で線形化します。固有値 $\\mu \\pm i\\nu$（$\\nu > 0$）の実部と虚部を求めてください。`],
+          q: [`Linearize the rock-paper-scissors replicator dynamics with $w = ${n(w)}$ at the center. Give the real and imaginary parts of the eigenvalues $\\mu \\pm i\\nu$ ($\\nu > 0$).`, `$w = ${n(w)}$ のじゃんけんのレプリケーター動学を中心で線形化します。固有値 $\\mu \\pm i\\nu$（$\\nu > 0$）の実部と虚部を求めてください。`],
           a: { type: 'tuple', v: [re, im], labels: ['$\\mu$', '$\\nu$'], tol: 2e-4 },
           hint: ['The formula above the figure gives $\\mu = (1 - w)/6$ and $\\nu = (w + 1)/(2\\sqrt3)$; derive them if you can from the Jacobian in coordinates $(x_R, x_P)$.', '$\\mu = (1 - w)/6$、$\\nu = (w + 1)/(2\\sqrt3)$ です。できれば座標 $(x_R, x_P)$ でのヤコビ行列から導いてください。'],
           sol: [[`$\\mu = (1 - ${n(w)})/6 = ${n(re, 4)}$ and $\\nu = (${n(w)} + 1)/(2\\sqrt3) = ${n(im, 4)}$.`, `$\\mu = (1 - ${n(w)})/6 = ${n(re, 4)}$、$\\nu = (${n(w)} + 1)/(2\\sqrt3) = ${n(im, 4)}$ です。`], [`The orbits turn with period about $2\\pi/\\nu = ${n(2 * PI / im, 3)}$ and ${re < 0 ? 'decay' : re > 0 ? 'grow' : 'neither grow nor decay'} by a factor $e^{2\\pi\\mu/\\nu} = ${n(Math.exp(2 * PI * re / im), 3)}$ per turn.`, `軌道は周期およそ $2\\pi/\\nu = ${n(2 * PI / im, 3)}$ で回り、一回りごとに $e^{2\\pi\\mu/\\nu} = ${n(Math.exp(2 * PI * re / im), 3)}$ 倍に${re < 0 ? '減衰します' : re > 0 ? '増大します' : 'なり、増えも減りもしません'}。`]],
@@ -206,16 +206,16 @@
           q: [`Rock-paper-scissors with $w = ${n(w)}$. Along the line $x_R = x_P = a$, $x_S = 1 - 2a$, write $\\frac{d}{dt}\\log(x_Rx_Px_S)$ as a function of $a$, in factored form if you can.`, `$w = ${n(w)}$ のじゃんけんで、直線 $x_R = x_P = a$、$x_S = 1 - 2a$ に沿った $\\frac{d}{dt}\\log(x_Rx_Px_S)$ を $a$ の式で書いてください（できれば因数分解した形で）。`],
           a: { type: 'expr', v: `${n(w - 1, 6)}*(1-3*a)^2`, vars: ['a'], dom: { a: [0.05, 0.45] }, lhs: ['$\\frac{d}{dt}\\log V =$', '$\\frac{d}{dt}\\log V =$'] },
           hint: ['Start from $(w - 1)\\big(1 - 3(x_Rx_P + x_Px_S + x_Sx_R)\\big)$.', '$(w - 1)\\big(1 - 3(x_Rx_P + x_Px_S + x_Sx_R)\\big)$ から始めます。'],
-          sol: [['$x_Rx_P + x_Px_S + x_Sx_R = a^2 + 2a(1 - 2a) = 2a - 3a^2$.', '$x_Rx_P + x_Px_S + x_Sx_R = a^2 + 2a(1 - 2a) = 2a - 3a^2$ です。'], [`$1 - 3(2a - 3a^2) = 1 - 6a + 9a^2 = (1 - 3a)^2$, so the rate is $${n(w - 1)}\\,(1 - 3a)^2$.`, `$1 - 3(2a - 3a^2) = 1 - 6a + 9a^2 = (1 - 3a)^2$ なので、速さは $${n(w - 1)}\\,(1 - 3a)^2$ です。`], [w === 1 ? 'With $w = 1$ it vanishes identically: the product is conserved.' : 'A perfect square: it vanishes only at the centre $a = \\tfrac13$, and elsewhere has the sign of $w - 1$, which is why $x_Rx_Px_S$ is a Lyapunov function.', w === 1 ? '$w = 1$ では恒等的に 0 で、積は保存されます。' : '完全平方なので中心 $a = \\tfrac13$ でのみ 0 になり、それ以外では $w - 1$ の符号をもちます。$x_Rx_Px_S$ がリャプノフ関数になるのはこのためです。']],
+          sol: [['$x_Rx_P + x_Px_S + x_Sx_R = a^2 + 2a(1 - 2a) = 2a - 3a^2$.', '$x_Rx_P + x_Px_S + x_Sx_R = a^2 + 2a(1 - 2a) = 2a - 3a^2$ です。'], [`$1 - 3(2a - 3a^2) = 1 - 6a + 9a^2 = (1 - 3a)^2$, so the rate is $${n(w - 1)}\\,(1 - 3a)^2$.`, `$1 - 3(2a - 3a^2) = 1 - 6a + 9a^2 = (1 - 3a)^2$ なので、速さは $${n(w - 1)}\\,(1 - 3a)^2$ です。`], [w === 1 ? 'With $w = 1$ it vanishes identically: the product is conserved.' : 'A perfect square: it vanishes only at the center $a = \\tfrac13$, and elsewhere has the sign of $w - 1$, which is why $x_Rx_Px_S$ is a Lyapunov function.', w === 1 ? '$w = 1$ では恒等的に 0 で、積は保存されます。' : '完全平方なので中心 $a = \\tfrac13$ でのみ 0 になり、それ以外では $w - 1$ の符号をもちます。$x_Rx_Px_S$ がリャプノフ関数になるのはこのためです。']],
           set: { w },
         };
       }
       if (form === 1) {
         const T = r.pick([8, 10, 12, 14, 16, 18]), w = 4 * Math.sqrt(3) * PI / T - 1;
         return {
-          q: [`Near the centre, the rock-paper-scissors cycle should take time $T = ${T}$ per turn. What win payoff $w$ does that require?`, `中心の近くで、じゃんけんのサイクルの一回りにかかる時間を $T = ${T}$ にしたいとします。必要な勝ちの利得 $w$ はいくつですか。`],
+          q: [`Near the center, the rock-paper-scissors cycle should take time $T = ${T}$ per turn. What win payoff $w$ does that require?`, `中心の近くで、じゃんけんのサイクルの一回りにかかる時間を $T = ${T}$ にしたいとします。必要な勝ちの利得 $w$ はいくつですか。`],
           a: { type: 'num', v: w, tol: 2e-3 },
-          hint: ['The period near the centre is $2\\pi/\\nu$ with $\\nu = (w + 1)/(2\\sqrt3)$.', '中心付近の周期は $2\\pi/\\nu$、$\\nu = (w + 1)/(2\\sqrt3)$ です。'],
+          hint: ['The period near the center is $2\\pi/\\nu$ with $\\nu = (w + 1)/(2\\sqrt3)$.', '中心付近の周期は $2\\pi/\\nu$、$\\nu = (w + 1)/(2\\sqrt3)$ です。'],
           sol: [[`$\\dfrac{2\\pi\\cdot 2\\sqrt3}{w + 1} = ${T}$ gives $w + 1 = \\dfrac{4\\sqrt3\\pi}{${T}} = ${n(w + 1, 4)}$.`, `$\\dfrac{2\\pi\\cdot 2\\sqrt3}{w + 1} = ${T}$ より $w + 1 = \\dfrac{4\\sqrt3\\pi}{${T}} = ${n(w + 1, 4)}$ です。`], [`$w = ${n(w, 4)}$: ${w > 1 ? 'the cycles also decay, since $w > 1$' : w < 1 ? 'the cycles also grow, since $w < 1$' : 'neutral cycles'}. Faster rotation needs a bigger stake on each encounter.`, `$w = ${n(w, 4)}$ で、${w > 1 ? '$w > 1$ なのでサイクルは減衰もします' : w < 1 ? '$w < 1$ なのでサイクルは増大もします' : 'サイクルは中立です'}。速く回るには、一回の出会いの賭け金を大きくする必要があります。`]],
           set: { w: Math.round(w * 20) / 20 },
         };

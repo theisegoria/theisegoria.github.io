@@ -95,13 +95,13 @@
           { k: 'nᵢ', v: sci(nii) + ' cm⁻³' },
           { k: 'n, p', v: `${sci(c.n)}, ${sci(c.p)}`, tone: 'good' },
           { k: T('E_F above Eᵥ', 'Eᵥ からの E_F'), v: `${fmt(EF, 4)} eV` },
-          { k: T('dopants ionised', 'イオン化したドーパント'), v: `${fmt(100 * c.ion, 3)}%` },
+          { k: T('dopants ionized', 'イオン化したドーパント'), v: `${fmt(100 * c.ion, 3)}%` },
           { k: 'np / nᵢ²', v: fmt((c.n * c.p) / (nii * nii), 4) },
         ], maj < 0.5 * dop
-          ? T(`Freeze-out: at ${fmt(Tk, 3)} K there is too little thermal energy to empty the ${ptype ? 'acceptor' : 'donor'} level ${fmt(1000 * ED, 2)} meV from the band, so only ${fmt(100 * c.ion, 3)}% of the dopants are ionised and the Fermi level sits between that level and the band edge.`, `凍結領域です。${fmt(Tk, 3)} K ではバンドから ${fmt(1000 * ED, 2)} meV の${ptype ? 'アクセプタ' : 'ドナー'}準位を空にするだけの熱エネルギーがなく、イオン化したドーパントは ${fmt(100 * c.ion, 3)}% だけで、フェルミ準位はその準位とバンド端の間にあります。`)
+          ? T(`Freeze-out: at ${fmt(Tk, 3)} K there is too little thermal energy to empty the ${ptype ? 'acceptor' : 'donor'} level ${fmt(1000 * ED, 2)} meV from the band, so only ${fmt(100 * c.ion, 3)}% of the dopants are ionized and the Fermi level sits between that level and the band edge.`, `凍結領域です。${fmt(Tk, 3)} K ではバンドから ${fmt(1000 * ED, 2)} meV の${ptype ? 'アクセプタ' : 'ドナー'}準位を空にするだけの熱エネルギーがなく、イオン化したドーパントは ${fmt(100 * c.ion, 3)}% だけで、フェルミ準位はその準位とバンド端の間にあります。`)
           : nii > 0.3 * dop
             ? T(`Intrinsic regime: nᵢ = ${sci(nii)} has caught up with the doping, electrons and holes both come mainly from across the gap, and the Fermi level slides back towards midgap. Silicon devices stop working here.`, `真性領域です。nᵢ = ${sci(nii)} がドーピングに追いつき、電子も正孔も主にギャップを越えて生まれ、フェルミ準位はギャップ中央へ戻っていきます。シリコンのデバイスはここで機能しなくなります。`)
-            : T(`Extrinsic plateau: every ${ptype ? 'acceptor' : 'donor'} is ionised, so the ${ptype ? 'hole' : 'electron'} density equals the doping over hundreds of kelvin, while the minority density ${sci(ptype ? c.n : c.p)} follows from np = nᵢ².`, `外因性の平坦部です。すべての${ptype ? 'アクセプタ' : 'ドナー'}がイオン化しているので、${ptype ? '正孔' : '電子'}密度は数百ケルビンにわたってドーピングに等しく、少数キャリア密度 ${sci(ptype ? c.n : c.p)} は np = nᵢ² から決まります。`));
+            : T(`Extrinsic plateau: every ${ptype ? 'acceptor' : 'donor'} is ionized, so the ${ptype ? 'hole' : 'electron'} density equals the doping over hundreds of kelvin, while the minority density ${sci(ptype ? c.n : c.p)} follows from np = nᵢ².`, `外因性の平坦部です。すべての${ptype ? 'アクセプタ' : 'ドナー'}がイオン化しているので、${ptype ? '正孔' : '電子'}密度は数百ケルビンにわたってドーピングに等しく、少数キャリア密度 ${sci(ptype ? c.n : c.p)} は np = nᵢ² から決まります。`));
       };
       st.anim = L.animator(ctx.host, (dt, t, lb) => { const Tk = Math.min(Tsel, 20 + 160 * t); draw(Tk); lb.textContent = `T = ${fmt(Tk, 3)} K`; return Tk < Tsel; }, { autoplay: false, initialT: 100, once: true, playLabel: T('Play: warm up from 20 K', '再生：20 K から温める') });
     },
@@ -130,7 +130,7 @@
       if (Math.abs(V) > 0.01) { const xm = Math.min(J.xn * um * 0.6, (xr - J.xn * um) * 0.2 + J.xn * um); f.arrow([xm, 0], [xm, -V], { c: 'ink', w: 1.2 }); f.text(xm, -V / 2, `qV = ${fmt(V, 3)} eV`, { small: true, anchor: 'start', dx: 6 }); }
       f.handle(xl + 0.12 * (-J.xp * um - xl) + 0.0001, Ec(xl + 0.1 * (-J.xp * um - xl)), { c: 'hl', r: 8, axis: 'y', label: T('Bias: drag the p side', 'バイアス：p 側をドラッグ'), bounds: [xl, xr, J.EcN + J.Vbi - 0.6, J.EcN + J.Vbi + 3], onDrag: (_, y) => ctx.set('V', Math.round((J.Vbi - (y - J.EcN)) * 100) / 100) });
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('Space charge ρ / q: ionised acceptors (−N_A) on the p side, donors (+N_D) on the n side, equal and opposite in total.', '空間電荷 ρ / q です。p 側のイオン化したアクセプタ（−N_A）と n 側のドナー（+N_D）で、総量は等しく逆符号です。'));
+      L.h('p', 'lab-cap', c1, T('Space charge ρ / q: ionized acceptors (−N_A) on the p side, donors (+N_D) on the n side, equal and opposite in total.', '空間電荷 ρ / q です。p 側のイオン化したアクセプタ（−N_A）と n 側のドナー（+N_D）で、総量は等しく逆符号です。'));
       const ek = Math.floor(Math.log10(Math.max(Na, Nd))), sc = Math.pow(10, -ek), rmax = Math.max(Na, Nd) * sc * 1.2;
       const gc = L.fig(c1, { x: [xl, xr], y: [-rmax, rmax], aspect: 0.62, xlabel: 'x, μm', ylabel: `ρ / q, 10${supE(ek)} cm⁻³`, maxH: 260 });
       gc.rect(-J.xp * um, -Na * sc, J.xp * um, Na * sc, { fill: 'c2', fo: 0.5, c: 'c2', w: 1.2 }); gc.rect(0, 0, J.xn * um, Nd * sc, { fill: 'c1', fo: 0.5, c: 'c1', w: 1.2 }); gc.hline(0, { c: 'muted', w: 1, dash: false });

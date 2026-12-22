@@ -98,7 +98,7 @@
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
         L.h('p', 'lab-cap', st.c1, T('Longitude–latitude map. Drag the handle to vary the path between the two cities.', '経度・緯度の地図。ハンドルをドラッグして2都市間の経路を変えます。'));
         st.map = L.h('div', '', st.c1);
-        st.cap2 = L.h('p', 'lab-cap', st.c2, T('The same paths on the globe, with the plane of the great circle through the centre. Drag the gold point along its meridian, or drag elsewhere to turn the globe.', '同じ経路を地球儀上に表示し、中心を通る大円の平面も示します。金色の点は子午線に沿ってドラッグでき、それ以外の場所をドラッグすると地球儀が回ります。'));
+        st.cap2 = L.h('p', 'lab-cap', st.c2, T('The same paths on the globe, with the plane of the great circle through the center. Drag the gold point along its meridian, or drag elsewhere to turn the globe.', '同じ経路を地球儀上に表示し、中心を通る大円の平面も示します。金色の点は子午線に沿ってドラッグでき、それ以外の場所をドラッグすると地球儀が回ります。'));
         st.v3 = L.h('div', '', st.c2);
         st.lcap = L.h('p', 'lab-cap', st.frame, T('Length of the trial path as the pull varies: it is stationary, and smallest, at the great circle.', '引き寄せ量を変えたときの試行経路の長さ。大円で停留し、最小になります。'));
         st.len = L.h('div', '', st.frame);
@@ -123,7 +123,7 @@
         const lf = fig(st.len, { x: [0, Math.max(smax, 1.2)], y: [ymin - pad, ymax + pad], aspect: 0.3, minH: 170, maxH: 220, xlabel: T(tx`pull toward the great circle (\(0\): parallel, \(1\): great circle)`, tx`大円への引き寄せ（\(0\)：緯線、\(1\)：大円）`), ylabel: T('length', '長さ') });
         lf.line(Ls_, { c: 'ink', w: 2 });
         lf.dot(0, Lpar, { c: 'c2', r: 5.5 }); lf.dot(1, Lgc, { c: 'c1', r: 6 }); lf.dot(s, Ls, { c: 'hl', r: 7 });
-        L.legend(st.leg, [{ c: 'c2', dash: true, label: T('Parallel of latitude: straight on the map', '緯線：地図上では直線') }, { c: 'c1', label: T('Great circle: the geodesic', '大円：測地線') }, { c: 'hl', label: T('Trial path', '試行経路') }, { c: 'muted', label: T('Other paths in the family', '族の他の経路') }].concat(st.flat ? [] : [{ kind: 'fill', c: 'c1', label: T('Plane of the great circle, through the centre', '中心を通る大円の平面') }]));
+        L.legend(st.leg, [{ c: 'c2', dash: true, label: T('Parallel of latitude: straight on the map', '緯線：地図上では直線') }, { c: 'c1', label: T('Great circle: the geodesic', '大円：測地線') }, { c: 'hl', label: T('Trial path', '試行経路') }, { c: 'muted', label: T('Other paths in the family', '族の他の経路') }].concat(st.flat ? [] : [{ kind: 'fill', c: 'c1', label: T('Plane of the great circle, through the center', '中心を通る大円の平面') }]));
         const km = (x) => `${fmt(x, 4)} (${Math.round(x * 6371).toLocaleString('en-US')} km)`;
         ctx.readout([
           { k: T('parallel', '緯線'), v: km(Lpar) },

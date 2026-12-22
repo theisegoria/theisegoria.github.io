@@ -254,7 +254,7 @@
           q: [`A symmetric ring of ${N} equal beads. What is the frequency $\\omega_q/\\omega_0$ of the wave with $q = ${q}$? Give four decimals.`, `${N} 個の等しいビーズの対称な環で、$q = ${q}$ の波の振動数 $\\omega_q/\\omega_0$ はいくつですか（小数第4位まで）。`],
           a: { type: 'num', v: w, tol: 2e-4 },
           hint: ['$\\omega_q = 2\\omega_0\\,|\\sin(\\pi q/n)|$.', '$\\omega_q = 2\\omega_0\\,|\\sin(\\pi q/n)|$ です。'],
-          sol: [[`$2\\sin(\\pi\\cdot${q}/${N}) = 2\\sin ${n(180 * q / N, 3)}^\\circ = ${n(w, 5)}$.`, `$2\\sin(\\pi\\cdot${q}/${N}) = 2\\sin ${n(180 * q / N, 3)}^\\circ = ${n(w, 5)}$ です。`], [2 * q === N ? 'This is the zigzag mode, neighbours moving oppositely: the highest frequency, $2\\omega_0$, and it has no partner.' : `The wave $q = ${N - q}$, its mirror image, has the same frequency.`, 2 * q === N ? 'これは隣どうしが逆向きに動くジグザグのモードで、最高の振動数 $2\\omega_0$ をもち、相手はいません。' : `その鏡像である $q = ${N - q}$ の波も同じ振動数をもちます。`]],
+          sol: [[`$2\\sin(\\pi\\cdot${q}/${N}) = 2\\sin ${n(180 * q / N, 3)}^\\circ = ${n(w, 5)}$.`, `$2\\sin(\\pi\\cdot${q}/${N}) = 2\\sin ${n(180 * q / N, 3)}^\\circ = ${n(w, 5)}$ です。`], [2 * q === N ? 'This is the zigzag mode, neighbors moving oppositely: the highest frequency, $2\\omega_0$, and it has no partner.' : `The wave $q = ${N - q}$, its mirror image, has the same frequency.`, 2 * q === N ? 'これは隣どうしが逆向きに動くジグザグのモードで、最高の振動数 $2\\omega_0$ をもち、相手はいません。' : `その鏡像である $q = ${N - q}$ の波も同じ振動数をもちます。`]],
           set: { n: N, m: modeIndex(N, q), mu: 1 },
         };
       }

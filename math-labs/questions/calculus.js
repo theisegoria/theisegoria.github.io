@@ -124,7 +124,7 @@
         return {
           q: [t`For $f(x) = \sin\frac1x$ at $a = 0$ with the candidate $L = ${L}$, a $\delta$ exists exactly when $\varepsilon$ is greater than some threshold. What is the threshold?`, t`$f(x) = \sin\frac1x$ を $a = 0$、候補 $L = ${L}$ で考えます。$\delta$ が存在するのは、$\varepsilon$ がある閾値より大きいときに限ります。その閾値はいくらですか。`],
           a: { type: 'num', v: th },
-          hint: ['Every neighbourhood of $0$ contains points where $\\sin\\frac1x = 1$ and points where it equals $-1$.', '$0$ のどんな近傍にも、$\\sin\\frac1x = 1$ となる点と $-1$ となる点があります。'],
+          hint: ['Every neighborhood of $0$ contains points where $\\sin\\frac1x = 1$ and points where it equals $-1$.', '$0$ のどんな近傍にも、$\\sin\\frac1x = 1$ となる点と $-1$ となる点があります。'],
           sol: [[t`In every interval $(0, \delta)$, $\sin\frac1x$ takes the values $1$ and $-1$ (at $x = \frac{1}{(2k + 1/2)\pi}$ and $x = \frac{1}{(2k + 3/2)\pi}$).`, t`どんな区間 $(0, \delta)$ でも、$\sin\frac1x$ は値 $1$ と $-1$ をとります（$x = \frac{1}{(2k + 1/2)\pi}$ と $x = \frac{1}{(2k + 3/2)\pi}$ で）。`],
             [t`The band must contain both: $L + \varepsilon > 1$ and $L - \varepsilon < -1$, that is $\varepsilon > 1 + |L| = ${n(th, 2)}$. Then every $\delta$ works, since $|\sin\frac1x - L| \le 1 + |L|$ everywhere.`, t`帯は両方を含まなければならないので、$L + \varepsilon > 1$ かつ $L - \varepsilon < -1$、つまり $\varepsilon > 1 + |L| = ${n(th, 2)}$ です。このとき $|\sin\frac1x - L| \le 1 + |L|$ がどこでも成り立つので、どの $\delta$ でもかまいません。`],
             ['Since this works only for large $\\varepsilon$, never for every $\\varepsilon > 0$, the limit does not exist.', 'これは大きな $\\varepsilon$ でしか成り立たず、すべての $\\varepsilon > 0$ では成り立たないので、極限は存在しません。']],

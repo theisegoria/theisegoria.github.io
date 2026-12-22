@@ -139,7 +139,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The flow in its plane, coloured by vorticity, with the vorticity vectors standing on it. Those threading the loop C (orange) add up to the circulation. Drag the loop; drag elsewhere to turn the view.', '平面内の流れを渦度で色分けし、その上に渦度ベクトルを立てています。ループ C（橙）を貫くベクトルの合計が循環です。ループはドラッグでき、それ以外の場所をドラッグすると視点が回ります。'));
+        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The flow in its plane, colored by vorticity, with the vorticity vectors standing on it. Those threading the loop C (orange) add up to the circulation. Drag the loop; drag elsewhere to turn the view.', '平面内の流れを渦度で色分けし、その上に渦度ベクトルを立てています。ループ C（橙）を貫くベクトルの合計が循環です。ループはドラッグでき、それ以外の場所をドラッグすると視点が回ります。'));
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c2, T('Profiles against radius r', '半径 r に対する分布'));
         st.g2 = L.h('div', '', st.c2);
@@ -155,7 +155,7 @@
       let flat2d = null;
       const drawFlat = () => {
         st.v3.replaceChildren();
-        st.cap1.textContent = T('Velocity field, vorticity (colour) and the loop C. Crosses are paddle wheels carried by the flow.', '速度場、渦度（色）、ループ C。十字は流れに運ばれる水車です。');
+        st.cap1.textContent = T('Velocity field, vorticity (color) and the loop C. Crosses are paddle wheels carried by the flow.', '速度場、渦度（色）、ループ C。十字は流れに運ばれる水車です。');
         const f = L.fig(st.v3, { x: [-2.2, 2.2], y: [-2.2, 2.2], equal: true, maxH: 440, grid: false });
         if (prof !== 1 && Math.abs(Om) > 1e-9) f.raster((x, y) => om(Math.hypot(x, y)) / 4 * 0.9, { cmap: 'div' });
         [0.3, 0.6, 1.0, 1.4, 1.8].forEach((r) => f.circle(0, 0, r, { c: 'muted', w: 0.8, op: 0.45, layer: 'under' }));
@@ -167,7 +167,7 @@
         f.arrow(pa, [pa[0] - 0.02 * Math.sin(ta), pa[1] + 0.02 * Math.cos(ta)], { c: 'c2', w: 2.8 });
         const cLab = f.text(cx + (rho + 0.06) * 0.72, cy - (rho + 0.06) * 0.72, 'C', { math: true, dx: 9, dy: 13, c: 'c2' });
         if (prof !== 1) cLab.style.stroke = 'none';
-        f.handle(cx, cy, { c: 'c2', r: 7, label: T('Loop centre', 'ループの中心'), bounds: [-1.6, 1.6, -1.6, 1.6], onDrag: (x, y) => { st.c = [x, y]; ctx.redraw(); } });
+        f.handle(cx, cy, { c: 'c2', r: 7, label: T('Loop center', 'ループの中心'), bounds: [-1.6, 1.6, -1.6, 1.6], onDrag: (x, y) => { st.c = [x, y]; ctx.redraw(); } });
         f.layers.dyn = f.group('main');
         return f;
       };
@@ -182,7 +182,7 @@
         if (d0 < 1e-6 || prof === 0) g.vline(rho, { c: 'c2', dash: '4 3', w: 1.4 });
         L.legend(st.leg, [{ c: 'c1', label: T('speed u_θ(r)', '周方向速度 u_θ(r)') }, { c: 'c3', label: T('vorticity ω(r)', '渦度 ω(r)') }, { c: 'c2', label: T('loop C', 'ループ C') }, { kind: 'fill', c: 'pos', label: T('vorticity > 0', '渦度 > 0') }, { c: 'hl', label: T('paddle wheels', '水車') }].concat(st.flat ? [] : [{ c: 'c2', label: T('vorticity vectors threading C', 'C を貫く渦度ベクトル') }, { c: 'muted', label: T('vorticity vectors outside C', 'C の外の渦度ベクトル') }]));
         const inside = prof === 1 ? (d0 < rho ? T('The loop encloses the vortex line', 'ループが渦糸を囲んでいます') : T('The loop misses the vortex line, so Γ = 0', 'ループが渦糸を囲まないので Γ = 0')) : '';
-        ctx.readout([{ k: 'Γ = ∮u·dl', v: fmt(G, 3), tone: 'key' }, { k: '∬ω dA', v: fmt(flux, 3) }, { k: T('ω at the loop centre', 'ループ中心の ω'), v: prof === 1 ? (d0 < 1e-6 ? '∞' : '0') : fmt(om(d0), 3) }],
+        ctx.readout([{ k: 'Γ = ∮u·dl', v: fmt(G, 3), tone: 'key' }, { k: '∬ω dA', v: fmt(flux, 3) }, { k: T('ω at the loop center', 'ループ中心の ω'), v: prof === 1 ? (d0 < 1e-6 ? '∞' : '0') : fmt(om(d0), 3) }],
           (inside ? inside + T('. ', '。') : '') + T('Stokes: the circulation equals the vorticity flux through the loop. Vorticity is a vector perpendicular to the plane of the flow, so the flux counts the vectors that thread C. In the free vortex the paddle wheels orbit without turning.', 'ストークスの定理により、循環はループを貫く渦度の流束に等しくなります。渦度は流れの面に垂直なベクトルなので、流束は C を貫くベクトルを数えることになります。自由渦では水車は回転せずに周回します。'));
       };
       const startAnim = () => {

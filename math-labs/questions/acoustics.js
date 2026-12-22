@@ -16,7 +16,7 @@
         const L = r.pick([0.65, 0.648, 0.328, 0.5, 1]), T = r.pick([50, 60, 70, 80, 100]), mu = r.pick([0.4, 0.6, 1.2, 2.5, 5]);
         const f1 = Math.sqrt(T / (mu * 1e-3)) / (2 * L);
         return {
-          q: [`A string of vibrating length $${n(L)}$ m, tension $${T}$ N and mass $${n(mu)}$ g per metre. What is its fundamental frequency?`, `振動する長さ $${n(L)}$ m、張力 $${T}$ N、1メートルあたりの質量 $${n(mu)}$ g の弦があります。基本周波数はいくらですか。`],
+          q: [`A string of vibrating length $${n(L)}$ m, tension $${T}$ N and mass $${n(mu)}$ g per meter. What is its fundamental frequency?`, `振動する長さ $${n(L)}$ m、張力 $${T}$ N、1メートルあたりの質量 $${n(mu)}$ g の弦があります。基本周波数はいくらですか。`],
           a: { type: 'num', v: f1, rel: 0.01, unit: ['Hz', 'Hz'] },
           hint: ['Waves travel at $c = \\sqrt{T/\\mu}$, and the fundamental fits half a wavelength in $L$.', '波の速さは $c = \\sqrt{T/\\mu}$ で、基本振動では $L$ に半波長が入ります。'],
           sol: [[`$c = \\sqrt{${T}/${n(mu * 1e-3)}} = ${s3(Math.sqrt(T / (mu * 1e-3)))}$ m/s.`, `$c = \\sqrt{${T}/${n(mu * 1e-3)}} = ${s3(Math.sqrt(T / (mu * 1e-3)))}$ m/s です。`], [`$f_1 = c/2L = ${s3(f1)}$ Hz; the overtones are exactly $2f_1, 3f_1, \\dots$, which is why a string sounds a clear pitch.`, `$f_1 = c/2L = ${s3(f1)}$ Hz です。倍音はちょうど $2f_1, 3f_1, \\dots$ なので、弦ははっきりした音高を鳴らします。`]],

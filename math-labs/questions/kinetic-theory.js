@@ -17,7 +17,7 @@
       if (form === 0) {
         const v = Math.sqrt((3 * kB * T) / kg(g[2]));
         return {
-          q: [`What is the r.m.s. speed of ${g[0]} molecules ($M = ${g[2]}$ g/mol) at $${T}$ K? In m/s, to the nearest metre per second.`, `$${T}$ K の${g[1]}分子（$M = ${g[2]}$ g/mol）の 2 乗平均速さはいくらですか。m/s で、1 m/s の位まで答えてください。`],
+          q: [`What is the r.m.s. speed of ${g[0]} molecules ($M = ${g[2]}$ g/mol) at $${T}$ K? In m/s, to the nearest meter per second.`, `$${T}$ K の${g[1]}分子（$M = ${g[2]}$ g/mol）の 2 乗平均速さはいくらですか。m/s で、1 m/s の位まで答えてください。`],
           a: { type: 'num', v, tol: 0.6, unit: ['m/s', 'm/s'] },
           hint: ['$v_{\\rm rms} = \\sqrt{3kT/m}$ with $m$ the mass of one molecule.', '$v_{\\rm rms} = \\sqrt{3kT/m}$ で、$m$ は分子 1 個の質量です。'],
           sol: [[`$m = ${g[2]} \\times 1.6605 \\times 10^{-27} = ${sig(kg(g[2]), 4)}$ kg.`, `$m = ${g[2]} \\times 1.6605 \\times 10^{-27} = ${sig(kg(g[2]), 4)}$ kg です。`], [`$v_{\\rm rms} = \\sqrt{3 \\times 1.3806 \\times 10^{-23} \\times ${T}/${sig(kg(g[2]), 4)}} = ${n(v, 0)}$ m/s.`, `$v_{\\rm rms} = \\sqrt{3 \\times 1.3806 \\times 10^{-23} \\times ${T}/${sig(kg(g[2]), 4)}} = ${n(v, 0)}$ m/s です。`]],
@@ -98,7 +98,7 @@
       if (form === 0) {
         const lp = r.pick([5, 4, 3, 2, 0, -2, -4]), p = Math.pow(10, lp), T = r.step(200, 600, 10), nn = p / (kB * T);
         return {
-          q: [`How many gas molecules per cubic metre are there at $${sig(p, 3)}$ Pa and $${T}$ K? Give the answer to three significant figures (you may type it as, for example, 2.45e25).`, `$${sig(p, 3)}$ Pa、$${T}$ K の気体には、1 立方メートルあたり何個の分子がありますか。有効数字 3 桁で答えてください（たとえば 2.45e25 のように入力できます）。`],
+          q: [`How many gas molecules per cubic meter are there at $${sig(p, 3)}$ Pa and $${T}$ K? Give the answer to three significant figures (you may type it as, for example, 2.45e25).`, `$${sig(p, 3)}$ Pa、$${T}$ K の気体には、1 立方メートルあたり何個の分子がありますか。有効数字 3 桁で答えてください（たとえば 2.45e25 のように入力できます）。`],
           a: { type: 'num', v: nn, rel: 0.003 },
           hint: ['The ideal gas law per molecule: $p = nkT$.', '分子 1 個あたりの理想気体の法則は $p = nkT$ です。'],
           sol: [[`$n = p/kT = ${sig(p, 3)}/(1.3806 \\times 10^{-23} \\times ${T})$.`, `$n = p/kT = ${sig(p, 3)}/(1.3806 \\times 10^{-23} \\times ${T})$ です。`], [`$n = ${sig(nn, 3)}\\ \\mathrm{m^{-3}}$, whatever the gas.`, `$n = ${sig(nn, 3)}\\ \\mathrm{m^{-3}}$ で、気体の種類によりません。`]],
@@ -118,7 +118,7 @@
       if (form === 0) {
         const lp = r.pick([5, 4, 3, 2, 1, 0]), p = Math.pow(10, lp), lam = lamOf(g[3], p, T);
         return {
-          q: [`Treating ${g[0]} as hard spheres of diameter $${g[3]}$ nm, what is its mean free path at $${sig(p, 3)}$ Pa and $${T}$ K? In micrometres, three significant figures.`, `${g[1]}を直径 $${g[3]}$ nm の剛体球とすると、$${sig(p, 3)}$ Pa、$${T}$ K での平均自由行程はいくらですか。マイクロメートルで、有効数字 3 桁で答えてください。`],
+          q: [`Treating ${g[0]} as hard spheres of diameter $${g[3]}$ nm, what is its mean free path at $${sig(p, 3)}$ Pa and $${T}$ K? In micrometers, three significant figures.`, `${g[1]}を直径 $${g[3]}$ nm の剛体球とすると、$${sig(p, 3)}$ Pa、$${T}$ K での平均自由行程はいくらですか。マイクロメートルで、有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: lam * 1e6, rel: 0.003, unit: ['µm', 'µm'] },
           hint: ['$\\lambda = kT/(\\sqrt2\\pi d^2p)$.', '$\\lambda = kT/(\\sqrt2\\pi d^2p)$ です。'],
           sol: [[`$\\pi d^2 = \\pi \\times (${g[3]} \\times 10^{-9})^2 = ${sig(PI * (g[3] * 1e-9) ** 2, 4)}\\ \\mathrm{m^2}$.`, `$\\pi d^2 = \\pi \\times (${g[3]} \\times 10^{-9})^2 = ${sig(PI * (g[3] * 1e-9) ** 2, 4)}\\ \\mathrm{m^2}$ です。`], [`$\\lambda = 1.3806 \\times 10^{-23} \\times ${T}/(\\sqrt2 \\times ${sig(PI * (g[3] * 1e-9) ** 2, 4)} \\times ${sig(p, 3)}) = ${sig(lam * 1e6, 3)}\\ \\mu$m.`, `$\\lambda = 1.3806 \\times 10^{-23} \\times ${T}/(\\sqrt2 \\times ${sig(PI * (g[3] * 1e-9) ** 2, 4)} \\times ${sig(p, 3)}) = ${sig(lam * 1e6, 3)}\\ \\mu$m です。`]],

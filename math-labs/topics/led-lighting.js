@@ -77,7 +77,7 @@
         { k: T('electrons that make a photon', '光子を生む電子の割合'), v: tx`\(${fmt(100 * iqe(I), 0)}\,\%\)` },
         { k: T('blue light per electrical watt', '電力 1 W あたりの青い光'), v: tx`\(${fmt(100 * wpe(I, Tj), 0)}\,\%\)` },
         { k: T('kept through the phosphor; lumens per watt of light', '蛍光体を通って残る割合、光 1 W あたりのルーメン'), v: tx`\(${fmt(100 * q.conv, 0)}\,\%,\ ${fmt(q.ler, 0)}\ \mathrm{lm/W}\)` },
-        { k: T('white light, colour temperature', '白色光、色温度'), v: tx`\(${fmt(eff, 0)}\ \mathrm{lm/W},\ ${fmt(eff * V * I, 1)}\ \mathrm{lm},\ ${fmt(Math.round(q.cct / 50) * 50, 0)}\ \mathrm{K}\)`, tone: 'key' },
+        { k: T('white light, color temperature', '白色光、色温度'), v: tx`\(${fmt(eff, 0)}\ \mathrm{lm/W},\ ${fmt(eff * V * I, 1)}\ \mathrm{lm},\ ${fmt(Math.round(q.cct / 50) * 50, 0)}\ \mathrm{K}\)`, tone: 'key' },
       ], T('An incandescent lamp gives about 15 lumens per watt and a compact fluorescent about 60. The best possible white light, with no losses at all, would give roughly 300 to 350.', '白熱電球は 1 W あたり約 15 ルーメン、電球形蛍光灯は約 60 ルーメンです。損失がまったくない理想的な白色光なら、およそ 300 から 350 ルーメンになります。'));
     },
   };
@@ -87,7 +87,7 @@
     render(ctx, v) {
       const C = v.c * 1e-6, d = driver(v.mains, C, v.p, v.drv), m = MAINS[v.mains], ms = (t) => t * 1000;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`One half-cycle of the mains, \(${fmt(1000 / d.f2, 1)}\) ms. A bridge of four diodes flips the negative half so the voltage (grey) is always positive, and a capacitor (blue) is topped up at each peak and drained by the lamp in between. Current is drawn from the wall (red) only in the short burst while the capacitor is being refilled.`, tx`電源の半周期、\(${fmt(1000 / d.f2, 1)}\) ms です。4 個のダイオードのブリッジが負の半分を反転させるので、電圧（灰色）は常に正です。コンデンサー（青）は、山ごとに充電され、その間はランプに放電します。壁のコンセントから電流（赤）が流れるのは、コンデンサーが充電される短い間だけです。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`One half-cycle of the mains, \(${fmt(1000 / d.f2, 1)}\) ms. A bridge of four diodes flips the negative half so the voltage (gray) is always positive, and a capacitor (blue) is topped up at each peak and drained by the lamp in between. Current is drawn from the wall (red) only in the short burst while the capacitor is being refilled.`, tx`電源の半周期、\(${fmt(1000 / d.f2, 1)}\) ms です。4 個のダイオードのブリッジが負の半分を反転させるので、電圧（灰色）は常に正です。コンデンサー（青）は、山ごとに充電され、その間はランプに放電します。壁のコンセントから電流（赤）が流れるのは、コンデンサーが充電される短い間だけです。`));
       const a = L.fig(c1, { x: [0, 1000 / d.f2], y: [0, d.vpk * 1.12], aspect: 0.66, maxH: 330, xlabel: T('time (ms)', '時間（ms）'), ylabel: T('volts', '電圧（V）') });
       const imax = Math.max(...d.out.map((o) => o[4]), 1e-9);
       a.area(d.out.map((o) => [ms(o[0]), (o[4] / imax) * d.vpk * 0.45]), { c: 'c2', fo: 0.3, base: 0 });
@@ -157,7 +157,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       const P = v.p, Rsa = v.r, Ta = v.ta, th = thermal(P, Rsa, Ta), life = Math.min(th.lifeLed, th.lifeCap), lg = Math.log10;
-      L.setText(st.cap1, T(tx`A household LED bulb, cut open. Eighteen chips sit on an aluminium-cored board under a frosted dome. The board is clamped to an aluminium cone that carries their heat out to the shell, and inside the cone stands the driver: bridge rectifier, storage capacitor, inductor and controller. The cone is tinted by its temperature.`, tx`家庭用の LED 電球の断面です。18 個のチップが、つや消しのドームの下でアルミニウム基板に載っています。基板はアルミニウムの円錐に固定され、円錐がチップの熱を外側の殻へ運びます。円錐の内側には、ブリッジ整流器、平滑コンデンサー、インダクター、制御 IC からなる駆動回路が立っています。円錐は温度に応じて色を付けています。`));
+      L.setText(st.cap1, T(tx`A household LED bulb, cut open. Eighteen chips sit on an aluminum-cored board under a frosted dome. The board is clamped to an aluminum cone that carries their heat out to the shell, and inside the cone stands the driver: bridge rectifier, storage capacitor, inductor and controller. The cone is tinted by its temperature.`, tx`家庭用の LED 電球の断面です。18 個のチップが、つや消しのドームの下でアルミニウム基板に載っています。基板はアルミニウムの円錐に固定され、円錐がチップの熱を外側の殻へ運びます。円錐の内側には、ブリッジ整流器、平滑コンデンサー、インダクター、制御 IC からなる駆動回路が立っています。円錐は温度に応じて色を付けています。`));
       L.setText(st.cap2, T(tx`Temperature along the path the heat takes, from the room air to the light-emitting junction. About \(${fmt(100 * HEATFRAC, 0)}\) per cent of the power becomes heat, and nearly all of the temperature rise is in the last step, from the outside of the bulb to the air.`, tx`室内の空気から発光する接合部まで、熱が通る道に沿った温度です。電力の約 \(${fmt(100 * HEATFRAC, 0)}\) % が熱になり、温度上昇のほとんどは、電球の外側から空気へという最後の段階で生じます。`));
       st.g2.replaceChildren();
       const a = L.fig(st.g2, { x: [-0.25, 3.35], y: [0, 160], aspect: 0.5, maxH: 230, xlabel: '', ylabel: T('°C', '°C'), ticksX: [[0, T('air', '空気')], [1, T('heat sink', 'ヒートシンク')], [2, T('board', '基板')], [3, T('junction', '接合部')]] });

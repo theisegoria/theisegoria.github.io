@@ -173,7 +173,7 @@
       const len = v.len, dB = Math.round(v.scale) === 1, Dp = dipole(len), lam = 299.792458 / v.f;
       const rad = (th) => { const g = dipoleF(th, len) ** 2 / Dp.max; return dB ? Math.max(0, 1 + (10 * Math.log10(Math.max(g, 1e-9))) / 30) : g; };
       st.cur = { len, rad, Dp };
-      L.setText(st.cap1, T(tx`A centre-fed dipole: two aluminium rods, driven at the gap between them. The surface around it is the radiation pattern, its distance from the centre in each direction showing the power sent that way (${dB ? 'decibel scale, 30 dB from centre to rim' : 'linear scale'}); a quarter is cut away. Drag the gold tip to change the antenna’s length \(L\).`, tx`中央で給電するダイポールです。2 本のアルミニウムの棒を、その間のすき間で駆動します。周りの曲面は放射パターンで、各方向の中心からの距離が、その方向へ送られるパワーを表します（${dB ? 'デシベル目盛り、中心から縁まで 30 dB' : '線形目盛り'}）。4 分の 1 を切り取ってあります。金色の先端をドラッグすると、アンテナの長さ \(L\) を変えられます。`));
+      L.setText(st.cap1, T(tx`A center-fed dipole: two aluminum rods, driven at the gap between them. The surface around it is the radiation pattern, its distance from the center in each direction showing the power sent that way (${dB ? 'decibel scale, 30 dB from centre to rim' : 'linear scale'}); a quarter is cut away. Drag the gold tip to change the antenna’s length \(L\).`, tx`中央で給電するダイポールです。2 本のアルミニウムの棒を、その間のすき間で駆動します。周りの曲面は放射パターンで、各方向の中心からの距離が、その方向へ送られるパワーを表します（${dB ? 'デシベル目盛り、中心から縁まで 30 dB' : '線形目盛り'}）。4 分の 1 を切り取ってあります。金色の先端をドラッグすると、アンテナの長さ \(L\) を変えられます。`));
       L.setText(st.cap2, T(tx`The pattern in a plane containing the antenna (vertical). Short antennas give the doughnut \(\sin^2\theta\); past one wavelength the currents in different parts of the rod oppose each other and the pattern splits into lobes.`, tx`アンテナ（縦）を含む平面でのパターンです。短いアンテナはドーナツ形の \(\sin^2\theta\) を与えます。1 波長を超えると、棒の各部分の電流が互いに逆向きになり、パターンは複数のローブに分かれます。`));
       L.setText(st.cap3, T(tx`The standing wave of current on the rods, \(I(z)=I_0\sin k(L/2-|z|)\): zero at the open ends. Warm and cool mark opposite directions of flow.`, tx`棒の上の電流の定在波 \(I(z)=I_0\sin k(L/2-|z|)\) です。開いた端で 0 になります。暖色と寒色は、流れの向きが逆であることを表します。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();
@@ -241,7 +241,7 @@
       ctx.state.anim?.stop();
       const N = Math.round(v.n), d = v.d, th0 = v.steer * DEG, gl = gratingLobes(d, th0), hp = arrayHpbw(N, d, th0);
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(tx`${N} identical sources in a row (gold), seen from above, each fed with the same signal delayed by a fixed phase step from its neighbour. Warm and cool are crests and troughs of the summed wave. Where the delays make the wavelets line up, they add into a beam; the dashed line is the direction asked for.`, tx`上から見た、一列に並ぶ ${N} 個の同じ波源（金色）です。それぞれに、隣から一定の位相だけ遅らせた同じ信号を与えます。暖色と寒色は、足し合わせた波の山と谷です。遅れによって素元波がそろう方向で、波は足し合わさってビームになります。破線は指定した方向です。`));
+      L.h('p', 'lab-cap', c1, T(tx`${N} identical sources in a row (gold), seen from above, each fed with the same signal delayed by a fixed phase step from its neighbor. Warm and cool are crests and troughs of the summed wave. Where the delays make the wavelets line up, they add into a beam; the dashed line is the direction asked for.`, tx`上から見た、一列に並ぶ ${N} 個の同じ波源（金色）です。それぞれに、隣から一定の位相だけ遅らせた同じ信号を与えます。暖色と寒色は、足し合わせた波の山と谷です。遅れによって素元波がそろう方向で、波は足し合わさってビームになります。破線は指定した方向です。`));
       const XW = 9, YH = 11;
       const f = L.fig(c1, { x: [-XW, XW], y: [0, YH], equal: true, axes: false, grid: false, maxH: 460 });
       const amp = 0.62 / Math.sqrt(N);
@@ -265,7 +265,7 @@
       L.legend(ctx.host, [{ c: 'pos', kind: 'fill', label: T('crest', '山') }, { c: 'neg', kind: 'fill', label: T('trough', '谷') }, { c: 'c1', label: tx`\(|AF|^2\)` }, { c: 'c2', dash: true, label: T('grating lobe', 'グレーティングローブ') }]);
       const dphi = (((-360 * d * Math.sin(th0)) % 360) + 540) % 360 - 180, dmax = 1 / (1 + Math.abs(Math.sin(th0)));
       ctx.readout([
-        { k: T('phase step between neighbours', '隣どうしの位相差'), v: tx`\(${fmt(dphi, 1)}^\circ\)`, tone: 'key' },
+        { k: T('phase step between neighbors', '隣どうしの位相差'), v: tx`\(${fmt(dphi, 1)}^\circ\)`, tone: 'key' },
         { k: T(tx`aperture \(Nd\)`, tx`開口 \(Nd\)`), v: tx`\(${fmt(N * d, 2)}\,\lambda\)` },
         { k: T('half-power beamwidth', '半値幅'), v: tx`\(${fmt(hp / DEG, 1)}^\circ\)` },
         { k: T(tx`largest spacing with no grating lobe, \(1/(1+|\sin\theta_0|)\)`, tx`グレーティングローブの出ない最大の間隔 \(1/(1+|\sin\theta_0|)\)`), v: tx`\(${fmt(dmax, 3)}\,\lambda\)` },

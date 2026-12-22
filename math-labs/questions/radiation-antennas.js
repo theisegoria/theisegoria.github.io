@@ -32,7 +32,7 @@
       }
       const t = r.step(0.5, 20, 0.5), R = 0.299792458 * t;
       return {
-        q: [`A charge is stopped abruptly. How far has the kink in its field lines travelled $${n(t, 1)}$ ns later? In metres, three significant figures.`, `電荷を急に止めます。$${n(t, 1)}$ ns 後に、力線の折れ目はどこまで進んでいますか。m で、有効数字 3 桁で答えてください。`],
+        q: [`A charge is stopped abruptly. How far has the kink in its field lines traveled $${n(t, 1)}$ ns later? In meters, three significant figures.`, `電荷を急に止めます。$${n(t, 1)}$ ns 後に、力線の折れ目はどこまで進んでいますか。m で、有効数字 3 桁で答えてください。`],
         a: { type: 'num', v: R, rel: 0.005, unit: ['m', 'm'] },
         hint: ['The change spreads at $c = 0.2998$ m/ns.', '変化は $c = 0.2998$ m/ns で広がります。'],
         sol: [[`$R = ct = 0.2998 \\times ${n(t, 1)}$.`, `$R = ct = 0.2998 \\times ${n(t, 1)}$ です。`], [`$R = ${sig(R, 3)}$ m. Beyond that sphere the field still points at where the charge would have been.`, `$R = ${sig(R, 3)}$ m です。この球面の外では、場はまだ電荷がいたはずの位置を向いています。`]],
@@ -75,7 +75,7 @@
         q: ['A charge moving at speed $b$ (in units of $c$) is accelerated along its motion, radiating $\\propto \\sin^2\\theta/(1 - b\\cos\\theta)^5$. Write $\\cos\\theta_{\\max}$ as a function of $b$.', '速さ $b$（$c$ を単位とする）で動く電荷を運動の方向に加速すると、$\\propto \\sin^2\\theta/(1 - b\\cos\\theta)^5$ で放射します。$\\cos\\theta_{\\max}$ を $b$ の関数として書いてください。'],
         a: { type: 'expr', v: '(sqrt(1+15*b^2)-1)/(3*b)', vars: ['b'], dom: { b: [0.1, 0.9] }, lhs: ['$\\cos\\theta_{\\max} =$', '$\\cos\\theta_{\\max} =$'] },
         hint: ['Differentiate with respect to $\\cos\\theta$ and solve the quadratic.', '$\\cos\\theta$ で微分し、2 次方程式を解きます。'],
-        sol: [['With $x = \\cos\\theta$, maximise $(1 - x^2)(1 - bx)^{-5}$: the derivative vanishes when $-2x(1 - bx) + 5b(1 - x^2) = 0$.', '$x = \\cos\\theta$ として $(1 - x^2)(1 - bx)^{-5}$ を最大にします。導関数が 0 になるのは $-2x(1 - bx) + 5b(1 - x^2) = 0$ のときです。'], ['That is $3bx^2 + 2x - 5b = 0$, with the root $x = (\\sqrt{1 + 15b^2} - 1)/3b$ in $[0, 1]$.', 'これは $3bx^2 + 2x - 5b = 0$ で、$[0, 1]$ にある解は $x = (\\sqrt{1 + 15b^2} - 1)/3b$ です。'], ['As $b \\to 0$ it tends to 0 (broadside); as $b \\to 1$ it tends to 1 (straight ahead).', '$b \\to 0$ で 0（真横）、$b \\to 1$ で 1（正面）に近づきます。']],
+        sol: [['With $x = \\cos\\theta$, maximize $(1 - x^2)(1 - bx)^{-5}$: the derivative vanishes when $-2x(1 - bx) + 5b(1 - x^2) = 0$.', '$x = \\cos\\theta$ として $(1 - x^2)(1 - bx)^{-5}$ を最大にします。導関数が 0 になるのは $-2x(1 - bx) + 5b(1 - x^2) = 0$ のときです。'], ['That is $3bx^2 + 2x - 5b = 0$, with the root $x = (\\sqrt{1 + 15b^2} - 1)/3b$ in $[0, 1]$.', 'これは $3bx^2 + 2x - 5b = 0$ で、$[0, 1]$ にある解は $x = (\\sqrt{1 + 15b^2} - 1)/3b$ です。'], ['As $b \\to 0$ it tends to 0 (broadside); as $b \\to 1$ it tends to 1 (straight ahead).', '$b \\to 0$ で 0（真横）、$b \\to 1$ で 1（正面）に近づきます。']],
       };
       if (form === 1) {
         const F = r.pick([2, 3, 5, 8, 10, 20, 50, 100, 200, 1000]), b = Math.sqrt(1 - Math.pow(F, -1 / 3));
@@ -104,7 +104,7 @@
       if (form === 0) {
         const f = r.step(20, 1000, 10), Lm = C / f / 2;
         return {
-          q: [`How long is a half-wave dipole for $${f}$ MHz? In metres, three significant figures. Take $c = 299.8$ m per microsecond.`, `$${f}$ MHz 用の半波長ダイポールの長さはいくらですか。m で、有効数字 3 桁で答えてください。$c = 299.8$ m/μs とします。`],
+          q: [`How long is a half-wave dipole for $${f}$ MHz? In meters, three significant figures. Take $c = 299.8$ m per microsecond.`, `$${f}$ MHz 用の半波長ダイポールの長さはいくらですか。m で、有効数字 3 桁で答えてください。$c = 299.8$ m/μs とします。`],
           a: { type: 'num', v: Lm, rel: 0.004, unit: ['m', 'm'] },
           hint: ['$\\lambda = c/f$, and the antenna is half of that.', '$\\lambda = c/f$ で、アンテナはその半分です。'],
           sol: [[`$\\lambda = 299.8/${f} = ${sig(C / f, 4)}$ m.`, `$\\lambda = 299.8/${f} = ${sig(C / f, 4)}$ m です。`], [`$L = \\lambda/2 = ${sig(Lm, 3)}$ m.`, `$L = \\lambda/2 = ${sig(Lm, 3)}$ m です。`]],
@@ -144,7 +144,7 @@
       if (form === 1) {
         const Pt = r.pick([5, 10, 25, 50, 100, 500, 1000]), km = r.step(1, 30, 1), Dv = 1.641, S = (Pt * Dv) / (4 * PI * (km * 1000) ** 2);
         return {
-          q: [`A half-wave dipole ($D = 1.641$) radiates $${Pt}$ W. What is the power per square metre $PD/4\\pi r^2$ broadside at $${km}$ km? Three significant figures.`, `半波長ダイポール（$D = 1.641$）が $${Pt}$ W を放射しています。真横の方向 $${km}$ km での 1 平方メートルあたりのパワー $PD/4\\pi r^2$ はいくらですか。有効数字 3 桁で答えてください。`],
+          q: [`A half-wave dipole ($D = 1.641$) radiates $${Pt}$ W. What is the power per square meter $PD/4\\pi r^2$ broadside at $${km}$ km? Three significant figures.`, `半波長ダイポール（$D = 1.641$）が $${Pt}$ W を放射しています。真横の方向 $${km}$ km での 1 平方メートルあたりのパワー $PD/4\\pi r^2$ はいくらですか。有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: S, rel: 0.005, unit: ['W/m²', 'W/m²'] },
           hint: ['Spread the power over a sphere, then multiply by the directivity.', 'パワーを球面に広げてから、指向性を掛けます。'],
           sol: [[`The sphere has area $4\\pi(${km * 1000})^2 = ${sig(4 * PI * (km * 1000) ** 2, 4)}\\ \\mathrm{m^2}$.`, `球面の面積は $4\\pi(${km * 1000})^2 = ${sig(4 * PI * (km * 1000) ** 2, 4)}\\ \\mathrm{m^2}$ です。`], [`$S = ${Pt} \\times 1.641 / ${sig(4 * PI * (km * 1000) ** 2, 4)} = ${sig(S, 3)}\\ \\mathrm{W/m^2}$.`, `$S = ${Pt} \\times 1.641 / ${sig(4 * PI * (km * 1000) ** 2, 4)} = ${sig(S, 3)}\\ \\mathrm{W/m^2}$ です。`]],
@@ -197,7 +197,7 @@
       if (form === 0) {
         const d = r.step(0.3, 0.8, 0.05), s = r.nz(-12, 12) * 5, ph = -360 * d * Math.sin(s * DEG);
         return {
-          q: [`Sources $${n(d, 2)}\\lambda$ apart are to send their beam $${s}^\\circ$ from straight ahead. What phase step $-360^\\circ\\,(d/\\lambda)\\sin\\theta_0$ is needed between neighbours? In degrees, one decimal.`, `間隔 $${n(d, 2)}\\lambda$ の波源から、正面から $${s}^\\circ$ の方向へビームを出します。隣どうしに必要な位相差 $-360^\\circ\\,(d/\\lambda)\\sin\\theta_0$ はいくらですか。度で、小数第 1 位まで答えてください。`],
+          q: [`Sources $${n(d, 2)}\\lambda$ apart are to send their beam $${s}^\\circ$ from straight ahead. What phase step $-360^\\circ\\,(d/\\lambda)\\sin\\theta_0$ is needed between neighbors? In degrees, one decimal.`, `間隔 $${n(d, 2)}\\lambda$ の波源から、正面から $${s}^\\circ$ の方向へビームを出します。隣どうしに必要な位相差 $-360^\\circ\\,(d/\\lambda)\\sin\\theta_0$ はいくらですか。度で、小数第 1 位まで答えてください。`],
           a: { type: 'num', v: ph, tol: 0.06, unit: ['°', '°'] },
           hint: ['The extra path to the next source is $d\\sin\\theta_0$.', '隣の波源までの経路の差は $d\\sin\\theta_0$ です。'],
           sol: [[`$\\sin(${s}^\\circ) = ${n(Math.sin(s * DEG), 4)}$.`, `$\\sin(${s}^\\circ) = ${n(Math.sin(s * DEG), 4)}$ です。`], [`$\\Delta\\varphi = -360 \\times ${n(d, 2)} \\times ${n(Math.sin(s * DEG), 4)} = ${n(ph, 1)}^\\circ$: each source is fed that much ${ph < 0 ? 'later' : 'earlier'} than the one before.`, `$\\Delta\\varphi = -360 \\times ${n(d, 2)} \\times ${n(Math.sin(s * DEG), 4)} = ${n(ph, 1)}^\\circ$ で、各波源は一つ前よりそれだけ${ph < 0 ? '遅く' : '早く'}給電されます。`]],
@@ -206,7 +206,7 @@
       }
       const N = r.int(4, 16), g = r.pick([2.4, 3.5, 5.8, 10, 24, 28]), lam = 299.792458 / g, ap = N * 0.5 * lam;
       return {
-        q: [`An array of $${N}$ sources half a wavelength apart works at $${g}$ GHz. How long is its aperture $Nd$? In millimetres, three significant figures.`, `半波長間隔の $${N}$ 個の波源からなるアレイを $${g}$ GHz で使います。開口 $Nd$ の長さはいくらですか。mm で、有効数字 3 桁で答えてください。`],
+        q: [`An array of $${N}$ sources half a wavelength apart works at $${g}$ GHz. How long is its aperture $Nd$? In millimeters, three significant figures.`, `半波長間隔の $${N}$ 個の波源からなるアレイを $${g}$ GHz で使います。開口 $Nd$ の長さはいくらですか。mm で、有効数字 3 桁で答えてください。`],
         a: { type: 'num', v: ap, rel: 0.005, unit: ['mm', 'mm'] },
         hint: ['$\\lambda = 299.8/f$ mm with $f$ in GHz.', '$f$ を GHz として $\\lambda = 299.8/f$ mm です。'],
         sol: [[`$\\lambda = 299.8/${g} = ${sig(lam, 4)}$ mm, so $d = ${sig(lam / 2, 4)}$ mm.`, `$\\lambda = 299.8/${g} = ${sig(lam, 4)}$ mm なので、$d = ${sig(lam / 2, 4)}$ mm です。`], [`$Nd = ${N} \\times ${sig(lam / 2, 4)} = ${sig(ap, 3)}$ mm.`, `$Nd = ${N} \\times ${sig(lam / 2, 4)} = ${sig(ap, 3)}$ mm です。`]],
@@ -230,7 +230,7 @@
         q: [`Sources $${n(d, 2)}\\lambda$ apart are steered to $+${s}^\\circ$. At what angle is the grating lobe with $\\sin\\theta_g = \\sin\\theta_0 - \\lambda/d$? In degrees, one decimal.`, `間隔 $${n(d, 2)}\\lambda$ の波源を $+${s}^\\circ$ に向けます。$\\sin\\theta_g = \\sin\\theta_0 - \\lambda/d$ のグレーティングローブは何度に現れますか。度で、小数第 1 位まで答えてください。`],
         a: { type: 'num', v: g, tol: 0.06, unit: ['°', '°'] },
         hint: ['Compute the sine first, then invert it.', 'まず正弦を計算し、それから逆正弦をとります。'],
-        sol: [[`$\\sin\\theta_g = ${n(Math.sin(s * DEG), 4)} - ${n(1 / d, 4)} = ${n(sg, 4)}$.`, `$\\sin\\theta_g = ${n(Math.sin(s * DEG), 4)} - ${n(1 / d, 4)} = ${n(sg, 4)}$ です。`], [`$\\theta_g = ${n(g, 1)}^\\circ$: in that direction each wavelet is exactly one wavelength late on its neighbour, so they add just as well as in the wanted beam.`, `$\\theta_g = ${n(g, 1)}^\\circ$ です。その方向では、各素元波が隣よりちょうど 1 波長遅れるので、望みのビームと同じようにそろって足し合わさります。`]],
+        sol: [[`$\\sin\\theta_g = ${n(Math.sin(s * DEG), 4)} - ${n(1 / d, 4)} = ${n(sg, 4)}$.`, `$\\sin\\theta_g = ${n(Math.sin(s * DEG), 4)} - ${n(1 / d, 4)} = ${n(sg, 4)}$ です。`], [`$\\theta_g = ${n(g, 1)}^\\circ$: in that direction each wavelet is exactly one wavelength late on its neighbor, so they add just as well as in the wanted beam.`, `$\\theta_g = ${n(g, 1)}^\\circ$ です。その方向では、各素元波が隣よりちょうど 1 波長遅れるので、望みのビームと同じようにそろって足し合わさります。`]],
         set: { d, steer: s },
       };
     },
@@ -254,7 +254,7 @@
       }
       const dmm = r.step(5, 60, 5), s = r.int(1, 12) * 5, dt = (dmm * Math.sin(s * DEG)) / 0.299792458;
       return {
-        q: [`Sources $${dmm}$ mm apart steer to $${s}^\\circ$ using true time delays rather than phase. What delay is needed between neighbours? In picoseconds, three significant figures.`, `間隔 $${dmm}$ mm の波源を、位相ではなく実際の時間の遅れを使って $${s}^\\circ$ に向けます。隣どうしに必要な遅れはいくらですか。ps で、有効数字 3 桁で答えてください。`],
+        q: [`Sources $${dmm}$ mm apart steer to $${s}^\\circ$ using true time delays rather than phase. What delay is needed between neighbors? In picoseconds, three significant figures.`, `間隔 $${dmm}$ mm の波源を、位相ではなく実際の時間の遅れを使って $${s}^\\circ$ に向けます。隣どうしに必要な遅れはいくらですか。ps で、有効数字 3 桁で答えてください。`],
         a: { type: 'num', v: dt, rel: 0.005, unit: ['ps', 'ps'] },
         hint: ['The extra path $d\\sin\\theta_0$ is covered at $c = 0.2998$ mm/ps.', '経路の差 $d\\sin\\theta_0$ を $c = 0.2998$ mm/ps で進みます。'],
         sol: [[`The extra path is $${dmm} \\times ${n(Math.sin(s * DEG), 4)} = ${sig(dmm * Math.sin(s * DEG), 4)}$ mm.`, `経路の差は $${dmm} \\times ${n(Math.sin(s * DEG), 4)} = ${sig(dmm * Math.sin(s * DEG), 4)}$ mm です。`], [`$\\Delta t = ${sig(dmm * Math.sin(s * DEG), 4)}/0.2998 = ${sig(dt, 3)}$ ps. A delay steers every frequency to the same angle, whereas a fixed phase step is right at only one frequency.`, `$\\Delta t = ${sig(dmm * Math.sin(s * DEG), 4)}/0.2998 = ${sig(dt, 3)}$ ps です。時間の遅れはすべての周波数を同じ角度へ向けますが、一定の位相差が正しいのは一つの周波数だけです。`]],

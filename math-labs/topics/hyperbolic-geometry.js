@@ -289,7 +289,7 @@
     render(ctx, v) {
       const p = Math.round(v.p), q = Math.round(v.q), a = inDisc(v.ax, v.ay, 0.9);
       const G = tiling(p, q);
-      L.h('p', 'lab-cap', ctx.host, T('Every tile is the same regular polygon, and q of them meet at every corner. Drag the gold centre: the whole tiling moves by an isometry of the disc and every tile stays congruent.', 'どのタイルも同じ正多角形で、各頂点に q 枚が集まります。金色の中心をドラッグすると、タイリング全体が円板の等長変換で動き、どのタイルも合同なままです。'));
+      L.h('p', 'lab-cap', ctx.host, T('Every tile is the same regular polygon, and q of them meet at every corner. Drag the gold center: the whole tiling moves by an isometry of the disc and every tile stays congruent.', 'どのタイルも同じ正多角形で、各頂点に q 枚が集まります。金色の中心をドラッグすると、タイリング全体が円板の等長変換で動き、どのタイルも合同なままです。'));
       const f = L.fig(ctx.host, { x: [-1.04, 1.04], y: [-1.04, 1.04], equal: true, axes: false, grid: false, maxH: 540 });
       const col = L.colours(), mix = (x, y, t) => [0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t);
       if (!G.hyper) {
@@ -318,10 +318,10 @@
       // outline of the tile that started at the centre, carried by the isometry z -> (z + a)/(1 + conj(a) z)
       const verts = L.seq(p, (k) => fromOrigin(a, [G.rv * Math.cos((2 * k + 1) * PI / p), G.rv * Math.sin((2 * k + 1) * PI / p)]));
       f.poly(verts.flatMap((z, k) => segment(z, verts[(k + 1) % p], 40)), { c: 'hl', fill: false, fo: 0, w: 3 });
-      f.handle(a[0], a[1], { c: 'hl', label: T('Centre of the highlighted tile', '強調したタイルの中心'), bounds: [-0.9, 0.9, -0.9, 0.9], onDrag: (x, y) => { const [nx, ny] = inDisc(x, y, 0.9); ctx.set('ax', nx, true); ctx.set('ay', ny, true); ctx.redraw(); } });
-      L.legend(ctx.host, [{ kind: 'fill', c: 'c1', label: T('the two tones: mirror images of one triangle', '二つの濃淡：一つの三角形の鏡像') }, { c: 'hl', label: T('the tile that started at the centre', '中心にあったタイル') }]);
+      f.handle(a[0], a[1], { c: 'hl', label: T('Center of the highlighted tile', '強調したタイルの中心'), bounds: [-0.9, 0.9, -0.9, 0.9], onDrag: (x, y) => { const [nx, ny] = inDisc(x, y, 0.9); ctx.set('ax', nx, true); ctx.set('ay', ny, true); ctx.redraw(); } });
+      L.legend(ctx.host, [{ kind: 'fill', c: 'c1', label: T('the two tones: mirror images of one triangle', '二つの濃淡：一つの三角形の鏡像') }, { c: 'hl', label: T('the tile that started at the center', '中心にあったタイル') }]);
       const eu = (p - 2) * 180 / p;
-      ctx.readout([{ k: T('corner angle 2π/q', '頂点の角 2π/q'), v: `${fmt(360 / q, 1)}°`, tone: 'key' }, { k: T('flat regular polygon', '平面の正多角形'), v: `${fmt(eu, 1)}°` }, { k: T('tile area (p − 2)π − 2πp/q', 'タイルの面積 (p − 2)π − 2πp/q'), v: fmt(G.area, 4) }, { k: T('centre to corner', '中心から頂点まで'), v: fmt(2 * Math.atanh(G.rv), 3) }, { k: T('shift d(0, a)', '移動量 d(0, a)'), v: fmt(dist([0, 0], a), 3) }],
+      ctx.readout([{ k: T('corner angle 2π/q', '頂点の角 2π/q'), v: `${fmt(360 / q, 1)}°`, tone: 'key' }, { k: T('flat regular polygon', '平面の正多角形'), v: `${fmt(eu, 1)}°` }, { k: T('tile area (p − 2)π − 2πp/q', 'タイルの面積 (p − 2)π − 2πp/q'), v: fmt(G.area, 4) }, { k: T('center to corner', '中心から頂点まで'), v: fmt(2 * Math.atanh(G.rv), 3) }, { k: T('shift d(0, a)', '移動量 d(0, a)'), v: fmt(dist([0, 0], a), 3) }],
         T(`A flat regular ${p}-gon has ${fmt(eu, 1)}° corners, too wide for ${q} to fit round a point. In the hyperbolic plane a larger polygon has smaller angles, so it can be grown until its corners are exactly 360°/${q}. Tiles near the rim look tiny only because the picture shrinks distances there.`, `平面の正 ${p} 角形の角は ${fmt(eu, 1)}° で、${q} 枚を一点のまわりに収めるには広すぎます。双曲平面では多角形を大きくするほど角が小さくなるので、角がちょうど 360°/${q} になるまで大きくできます。縁の近くのタイルが小さく見えるのは、この図がそこで距離を縮めて描いているからにすぎません。`));
     },
   };

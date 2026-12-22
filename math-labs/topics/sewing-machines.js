@@ -104,16 +104,16 @@
       const zk = -v.t * dp, up = [], lo = []; for (let k = 0; k <= n; k++) { const x = k * v.ls; up.push([x - v.ls * 0.06, Math.max(0, zk) + 0.0], [x, zk], [x + v.ls * 0.06, Math.max(0, zk)]); lo.push([x - v.ls * 0.06, Math.min(-v.t, zk)], [x, zk], [x + v.ls * 0.06, Math.min(-v.t, zk)]); }
       a.line(up.map((q) => [q[0], Math.max(q[1], zk)]), { c: 'c2', w: 2.6 }); a.line(lo, { c: 'c1', w: 2.6 }); for (let k = 0; k <= n; k++) a.dot(k * v.ls, zk, { c: 'ink', r: 3 });
       a.handle(3 * v.ls, zk, { c: 'hl', axis: 'y', bounds: [0, W, -v.t * 1.15, v.t * 0.15], label: T('where the threads lock', '糸が交わる位置'), onDrag: (x, y) => { const want = clamp(-y / v.t, -0.15, 1.15), r = (want - 0.5) / 1.5, tb = v.tb, tu = clamp((tb * (1 - r)) / (1 + r), 0.2, 3); ctx.set('tu', Math.round(tu * 20) / 20); } });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Thread used in each metre of seam against the length of the stitch, for this thickness of cloth. Each stitch uses one stitch length along the surface plus the trip down to the crossing and back. Short stitches in thick cloth spend most of their thread going in and out. The two threads share the total according to where the crossing lies.`, tx`この厚さの布で、縫い目 1 m あたりに使う糸の長さを、1 針の長さに対して描いています。1 針ごとに、表面に沿った 1 針分の長さと、交わる点まで下りて戻る分を使います。厚い布を細かく縫うと、糸のほとんどが出入りに使われます。二本の糸は、交わる点の位置に応じて、合計を分け合います。`));
-      const b = L.fig(c2, { x: [1, 6], y: [1, 5], aspect: 0.6, maxH: 300, xlabel: T('stitch length (mm)', '1 針の長さ（mm）'), ylabel: T('thread per metre of seam (m)', '縫い目 1 m あたりの糸（m）') });
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Thread used in each meter of seam against the length of the stitch, for this thickness of cloth. Each stitch uses one stitch length along the surface plus the trip down to the crossing and back. Short stitches in thick cloth spend most of their thread going in and out. The two threads share the total according to where the crossing lies.`, tx`この厚さの布で、縫い目 1 m あたりに使う糸の長さを、1 針の長さに対して描いています。1 針ごとに、表面に沿った 1 針分の長さと、交わる点まで下りて戻る分を使います。厚い布を細かく縫うと、糸のほとんどが出入りに使われます。二本の糸は、交わる点の位置に応じて、合計を分け合います。`));
+      const b = L.fig(c2, { x: [1, 6], y: [1, 5], aspect: 0.6, maxH: 300, xlabel: T('stitch length (mm)', '1 針の長さ（mm）'), ylabel: T('thread per meter of seam (m)', '縫い目 1 m あたりの糸（m）') });
       b.line(L.sample(1, 6, 60, (q) => Math.min(5, threadUse(q, v.t, dp).top / q)), { c: 'c2', w: 2.6 }); b.line(L.sample(1, 6, 60, (q) => Math.min(5, threadUse(q, v.t, dp).bob / q)), { c: 'c1', w: 2.6 }); b.dot(v.ls, Math.min(5, use.top / v.ls), { c: 'hl', r: 6 });
       L.legend(ctx.host, [{ c: 'c2', label: T('upper thread', '上糸') }, { c: 'c1', label: T('lower thread', '下糸') }, { c: 'c3', label: T('two layers of cloth', '二枚の布') }]);
       ctx.readout([
         { k: T('threads lock at', '糸が交わる位置'), v: dp <= 0.02 ? T('on the top surface', '上の表面') : dp >= 0.98 ? T('on the underside', '裏側の表面') : tx`\(${fmt(dp * 100, 0)}\ \%\ \text{${T('of the way down', '（上からの深さ）')}}\)`, tone: dp < 0.2 || dp > 0.8 ? 'warn' : 'good' },
         { k: T('upper thread per stitch', '1 針あたりの上糸'), v: tx`\(${fmt(use.top, 2)}\ \mathrm{mm}\)` },
         { k: T('lower thread per stitch', '1 針あたりの下糸'), v: tx`\(${fmt(use.bob, 2)}\ \mathrm{mm}\)` },
-        { k: T('thread in a metre of seam', '縫い目 1 m の糸'), v: tx`\(${fmt((use.top + use.bob) / v.ls, 2)}\ \mathrm{m}\)`, tone: 'key' },
-        { k: T('stitches in a metre', '1 m あたりの針数'), v: tx`\(${fmt(1000 / v.ls, 0)}\)` },
+        { k: T('thread in a meter of seam', '縫い目 1 m の糸'), v: tx`\(${fmt((use.top + use.bob) / v.ls, 2)}\ \mathrm{m}\)`, tone: 'key' },
+        { k: T('stitches in a meter', '1 m あたりの針数'), v: tx`\(${fmt(1000 / v.ls, 0)}\)` },
       ], T(dp < 0.2 ? 'The upper thread is too tight: it lies straight along the top and drags the lower thread up into view.' : dp > 0.8 ? 'The upper thread is too slack: it is pulled through to the underside, where it shows as loops.' : 'Balanced. Each surface shows only its own thread, and a pull on the seam is shared by both.', dp < 0.2 ? '上糸が強すぎます。上糸は表面にまっすぐ横たわり、下糸を見える位置まで引き上げます。' : dp > 0.8 ? '上糸が弱すぎます。上糸は裏側まで引き出され、輪になって見えます。' : 'つり合っています。それぞれの面には、その面の糸だけが見え、縫い目を引く力は両方の糸が分け合います。'));
     },
   };

@@ -158,7 +158,7 @@
         const k = r.int(1, 6), kk = k + r.int(1, 4);
         const which = r.int(0, 1), N0 = which ? 3 ** k : 4 ** k, ratio = which ? 3 : 4;
         return {
-          q: [which ? `For the Sierpinski triangle, idealised boxes of side $2^{-${k}}$ number $3^{${k}} = ${N0}$. How many boxes of side $2^{-${kk}}$?` : `For the Koch curve, idealised boxes of side $3^{-${k}}$ number $4^{${k}} = ${N0}$. How many boxes of side $3^{-${kk}}$?`, which ? `シェルピンスキーの三角形で、理想化した一辺 $2^{-${k}}$ の箱の数は $3^{${k}} = ${N0}$ です。一辺 $2^{-${kk}}$ の箱はいくつですか。` : `コッホ曲線で、理想化した一辺 $3^{-${k}}$ の箱の数は $4^{${k}} = ${N0}$ です。一辺 $3^{-${kk}}$ の箱はいくつですか。`],
+          q: [which ? `For the Sierpinski triangle, idealized boxes of side $2^{-${k}}$ number $3^{${k}} = ${N0}$. How many boxes of side $2^{-${kk}}$?` : `For the Koch curve, idealized boxes of side $3^{-${k}}$ number $4^{${k}} = ${N0}$. How many boxes of side $3^{-${kk}}$?`, which ? `シェルピンスキーの三角形で、理想化した一辺 $2^{-${k}}$ の箱の数は $3^{${k}} = ${N0}$ です。一辺 $2^{-${kk}}$ の箱はいくつですか。` : `コッホ曲線で、理想化した一辺 $3^{-${k}}$ の箱の数は $4^{${k}} = ${N0}$ です。一辺 $3^{-${kk}}$ の箱はいくつですか。`],
           a: { type: 'int', v: ratio ** kk },
           sol: [[`Each finer level replaces every piece by ${ratio} copies at ${which ? 'half' : 'a third of'} the size, so the count multiplies by ${ratio} per level.`, `1段細かくするごとに各部分が${which ? '半分' : '3分の1'}の大きさの写し ${ratio} 個に置き換わるので、箱の数は1段ごとに ${ratio} 倍になります。`], [`$N = ${ratio}^{${kk}} = ${ratio ** kk}$, and $\\log N/\\log(1/\\varepsilon) = \\log ${ratio}/\\log ${which ? 2 : 3}$ exactly.`, `$N = ${ratio}^{${kk}} = ${ratio ** kk}$ で、$\\log N/\\log(1/\\varepsilon) = \\log ${ratio}/\\log ${which ? 2 : 3}$ がちょうど成り立ちます。`]],
           set: which ? { set: 1, k: Math.min(7, kk) } : undefined,
@@ -185,7 +185,7 @@
           q: [`Box counts at $\\varepsilon = 2^{-${ks[0]}}, 2^{-${ks[1]}}, 2^{-${ks[2]}}$ are $${Ns.join(',\\ ')}$. Find the least-squares slope of $\\log_2 N$ against $k$.`, `$\\varepsilon = 2^{-${ks[0]}}, 2^{-${ks[1]}}, 2^{-${ks[2]}}$ での箱の数は $${Ns.join(',\\ ')}$ です。$k$ に対する $\\log_2 N$ の最小二乗の傾きを求めてください。`],
           a: { type: 'num', v: slope, tol: 0.002 },
           hint: ['For three equally spaced $k$, the least-squares slope is (last − first)/2: the middle point does not affect it.', '等間隔の3点 $k$ では、最小二乗の傾きは（最後 − 最初）/2 で、中央の点は影響しません。'],
-          sol: [[`$\\log_2 N = ${pts.map((p) => n(p[1], 4)).join(',\\ ')}$.`, `$\\log_2 N = ${pts.map((p) => n(p[1], 4)).join(',\\ ')}$ です。`], [`With $k$ centred at ${ks[1]}, the slope is $\\dfrac{\\sum (k - ${ks[1]})\\log_2 N}{\\sum (k - ${ks[1]})^2} = \\dfrac{${n(pts[2][1], 4)} - ${n(pts[0][1], 4)}}{2} = ${n(slope, 4)}$.`, `$k$ の中心は ${ks[1]} なので、傾きは $\\dfrac{\\sum (k - ${ks[1]})\\log_2 N}{\\sum (k - ${ks[1]})^2} = \\dfrac{${n(pts[2][1], 4)} - ${n(pts[0][1], 4)}}{2} = ${n(slope, 4)}$ です。`], ['Box dimension is a limit, so real estimates come from a fitted slope over a range of scales, and the choice of range matters, as the fit toggle shows.', '箱数え次元は極限なので、実際の推定はあるスケールの範囲で当てはめた傾きから得ます。フィット範囲の切り替えが示すように、範囲の選び方が結果を左右します。']],
+          sol: [[`$\\log_2 N = ${pts.map((p) => n(p[1], 4)).join(',\\ ')}$.`, `$\\log_2 N = ${pts.map((p) => n(p[1], 4)).join(',\\ ')}$ です。`], [`With $k$ centered at ${ks[1]}, the slope is $\\dfrac{\\sum (k - ${ks[1]})\\log_2 N}{\\sum (k - ${ks[1]})^2} = \\dfrac{${n(pts[2][1], 4)} - ${n(pts[0][1], 4)}}{2} = ${n(slope, 4)}$.`, `$k$ の中心は ${ks[1]} なので、傾きは $\\dfrac{\\sum (k - ${ks[1]})\\log_2 N}{\\sum (k - ${ks[1]})^2} = \\dfrac{${n(pts[2][1], 4)} - ${n(pts[0][1], 4)}}{2} = ${n(slope, 4)}$ です。`], ['Box dimension is a limit, so real estimates come from a fitted slope over a range of scales, and the choice of range matters, as the fit toggle shows.', '箱数え次元は極限なので、実際の推定はあるスケールの範囲で当てはめた傾きから得ます。フィット範囲の切り替えが示すように、範囲の選び方が結果を左右します。']],
         };
       }
       if (form === 1) {
@@ -464,7 +464,7 @@
       return {
         q: [`Near the root $1$ of $z^3 - 1$, Newton's error obeys $e_{k+1} \\approx \\dfrac{p''(1)}{2p'(1)}e_k^2$. If $e_k = ${n(e)}$, estimate $e_{k+2}$.`, `$z^3 - 1$ の根 $1$ の近くで、ニュートン法の誤差は $e_{k+1} \\approx \\dfrac{p''(1)}{2p'(1)}e_k^2$ に従います。$e_k = ${n(e)}$ のとき $e_{k+2}$ を見積もってください。`],
         a: { type: 'num', v: e2, rel: 0.01 },
-        sol: [['$p\'(1) = 3$ and $p\'\'(1) = 6$, so the constant is $6/6 = 1$ and $e_{k+1} \\approx e_k^2$.', '$p\'(1) = 3$、$p\'\'(1) = 6$ なので定数は $6/6 = 1$ で、$e_{k+1} \\approx e_k^2$ です。'], [`$e_{k+1} \\approx ${n(e1)}$ and $e_{k+2} \\approx ${n(e2)}$.`, `$e_{k+1} \\approx ${n(e1)}$、$e_{k+2} \\approx ${n(e2)}$ です。`], ['Quadratic convergence: the number of correct digits doubles every step, which is why the basins look flat-coloured deep inside.', '2次収束では、正しい桁数が毎歩2倍になります。吸引域の奥深くがほぼ一色に見えるのはこのためです。']],
+        sol: [['$p\'(1) = 3$ and $p\'\'(1) = 6$, so the constant is $6/6 = 1$ and $e_{k+1} \\approx e_k^2$.', '$p\'(1) = 3$、$p\'\'(1) = 6$ なので定数は $6/6 = 1$ で、$e_{k+1} \\approx e_k^2$ です。'], [`$e_{k+1} \\approx ${n(e1)}$ and $e_{k+2} \\approx ${n(e2)}$.`, `$e_{k+1} \\approx ${n(e1)}$、$e_{k+2} \\approx ${n(e2)}$ です。`], ['Quadratic convergence: the number of correct digits doubles every step, which is why the basins look flat-colored deep inside.', '2次収束では、正しい桁数が毎歩2倍になります。吸引域の奥深くがほぼ一色に見えるのはこのためです。']],
       };
     },
     (r) => {

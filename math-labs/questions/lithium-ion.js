@@ -73,7 +73,7 @@
     (r) => {
       const tc = r.step(40, 110, 10), ta = Math.round(1.1 * tc), p = 2 * tc + 15 + 2 * ta + 10 + 32;
       return {
-        q: [`One turn of a jelly roll contains an aluminium foil ($15$ µm) coated on both sides with $${tc}$ µm of cathode, a copper foil ($10$ µm) coated on both sides with $${ta}$ µm of graphite, and two separators of $16$ µm. How thick is one turn, in millimetres?`, `巻回体の 1 周分は、両面に $${tc}$ µm の正極材を塗ったアルミニウム箔（$15$ µm）、両面に $${ta}$ µm の黒鉛を塗った銅箔（$10$ µm）、$16$ µm のセパレーター 2 枚からなります。1 周分の厚さは何ミリメートルですか。`],
+        q: [`One turn of a jelly roll contains an aluminum foil ($15$ µm) coated on both sides with $${tc}$ µm of cathode, a copper foil ($10$ µm) coated on both sides with $${ta}$ µm of graphite, and two separators of $16$ µm. How thick is one turn, in millimeters?`, `巻回体の 1 周分は、両面に $${tc}$ µm の正極材を塗ったアルミニウム箔（$15$ µm）、両面に $${ta}$ µm の黒鉛を塗った銅箔（$10$ µm）、$16$ µm のセパレーター 2 枚からなります。1 周分の厚さは何ミリメートルですか。`],
         a: { type: 'num', v: p / 1000, rel: 0.005, unit: MMU }, hint: ['Each coating appears twice, and so does the separator.', '塗布はそれぞれ 2 回、セパレーターも 2 回現れます。'],
         sol: [[`$2\\times${tc} + 15 + 2\\times${ta} + 10 + 2\\times16 = ${p}$ µm.`, `$2\\times${tc} + 15 + 2\\times${ta} + 10 + 2\\times16 = ${p}$ µm です。`], [`That is $${n(p / 1000, 3)}$ mm, of which only $${2 * tc + 2 * ta}$ µm stores energy.`, `これは $${n(p / 1000, 3)}$ mm で、そのうちエネルギーを蓄えるのは $${2 * tc + 2 * ta}$ µm だけです。`]], set: { tc },
       };
@@ -81,7 +81,7 @@
     (r) => {
       const p = r.step(0.2, 0.55, 0.01), ro = r.pick([8.6, 10.0, 12.5, 22.0]), ri = r.pick([1.5, 2.0, 2.5]), len = (Math.PI * (ro * ro - ri * ri)) / p;
       return {
-        q: [`A strip $${n(p, 2)}$ mm thick is wound into a spiral from an inner radius of $${n(ri, 1)}$ mm to an outer radius of $${n(ro, 1)}$ mm. How long is the strip, in millimetres?`, `厚さ $${n(p, 2)}$ mm の帯を、内側の半径 $${n(ri, 1)}$ mm から外側の半径 $${n(ro, 1)}$ mm まで渦巻き状に巻きます。帯の長さは何ミリメートルですか。`],
+        q: [`A strip $${n(p, 2)}$ mm thick is wound into a spiral from an inner radius of $${n(ri, 1)}$ mm to an outer radius of $${n(ro, 1)}$ mm. How long is the strip, in millimeters?`, `厚さ $${n(p, 2)}$ mm の帯を、内側の半径 $${n(ri, 1)}$ mm から外側の半径 $${n(ro, 1)}$ mm まで渦巻き状に巻きます。帯の長さは何ミリメートルですか。`],
         a: { type: 'num', v: len, rel: 0.01, unit: MMU }, hint: ['The strip, seen end on, fills the ring: length times thickness equals the ring’s area.', '帯を端から見ると輪を埋めています。長さ掛ける厚さが、輪の面積に等しくなります。'],
         sol: [[`Area of the ring: $\\pi(${n(ro, 1)}^2 - ${n(ri, 1)}^2) = ${n(Math.PI * (ro * ro - ri * ri), 1)}$ mm².`, `輪の面積は $\\pi(${n(ro, 1)}^2 - ${n(ri, 1)}^2) = ${n(Math.PI * (ro * ro - ri * ri), 1)}$ mm² です。`], [`$\\ell = ${n(Math.PI * (ro * ro - ri * ri), 1)}/${n(p, 2)} = ${n(len, 0)}$ mm, in $${n((ro - ri) / p, 1)}$ turns.`, `$\\ell = ${n(Math.PI * (ro * ro - ri * ri), 1)}/${n(p, 2)} = ${n(len, 0)}$ mm で、$${n((ro - ri) / p, 1)}$ 周です。`]],
       };
@@ -89,8 +89,8 @@
     (r) => {
       const tc = r.step(40, 110, 10), len = r.step(400, 1000, 50), w = r.pick([58, 60, 65]), cv = r.pick([550, 587, 620]), cap = (2 * (len / 10) * (w / 10) * tc * 1e-4 * cv) / 1000;
       return {
-        q: [`A cathode strip $${len}$ mm long and $${w}$ mm wide is coated on both sides to a thickness of $${tc}$ µm with a material that stores $${cv}$ mAh per cubic centimetre of coating. What is the capacity of the cell, in ampere-hours?`, `長さ $${len}$ mm、幅 $${w}$ mm の正極の帯の両面に、塗布層 1 立方センチメートルあたり $${cv}$ mAh を蓄える材料を $${tc}$ µm の厚さで塗ります。セルの容量は何アンペア時ですか。`],
-        a: { type: 'num', v: cap, rel: 0.02, unit: AH }, hint: ['Work in centimetres: volume of coating $= 2\\,\\ell\\,w\\,t$.', 'センチメートルで計算します。塗布層の体積は $2\\,\\ell\\,w\\,t$ です。'],
+        q: [`A cathode strip $${len}$ mm long and $${w}$ mm wide is coated on both sides to a thickness of $${tc}$ µm with a material that stores $${cv}$ mAh per cubic centimeter of coating. What is the capacity of the cell, in ampere-hours?`, `長さ $${len}$ mm、幅 $${w}$ mm の正極の帯の両面に、塗布層 1 立方センチメートルあたり $${cv}$ mAh を蓄える材料を $${tc}$ µm の厚さで塗ります。セルの容量は何アンペア時ですか。`],
+        a: { type: 'num', v: cap, rel: 0.02, unit: AH }, hint: ['Work in centimeters: volume of coating $= 2\\,\\ell\\,w\\,t$.', 'センチメートルで計算します。塗布層の体積は $2\\,\\ell\\,w\\,t$ です。'],
         sol: [[`Coated area: $2\\times${n(len / 10, 1)}\\times${n(w / 10, 1)} = ${n(2 * (len / 10) * (w / 10), 0)}$ cm²; volume: $\\times\\,${n(tc * 1e-4, 4)}$ cm $= ${n(2 * (len / 10) * (w / 10) * tc * 1e-4, 2)}$ cm³.`, `塗布面積は $2\\times${n(len / 10, 1)}\\times${n(w / 10, 1)} = ${n(2 * (len / 10) * (w / 10), 0)}$ cm²、体積はこれに $${n(tc * 1e-4, 4)}$ cm を掛けて $${n(2 * (len / 10) * (w / 10) * tc * 1e-4, 2)}$ cm³ です。`], [`$${n(2 * (len / 10) * (w / 10) * tc * 1e-4, 2)}\\times${cv} = ${n(cap * 1000, 0)}$ mAh $= ${n(cap, 2)}$ Ah.`, `$${n(2 * (len / 10) * (w / 10) * tc * 1e-4, 2)}\\times${cv} = ${n(cap * 1000, 0)}$ mAh $= ${n(cap, 2)}$ Ah です。`]], set: { tc },
       };
     },

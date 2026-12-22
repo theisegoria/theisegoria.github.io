@@ -62,7 +62,7 @@
     render(ctx, v) {
       const Z = v.Z, N = v.N, A = Z + N, r = semf(A, Z), ok = bound(A, Z);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('Every nucleus the liquid-drop formula binds, coloured by binding energy per nucleon, between the drip lines where one more neutron or proton would no longer be held. The dark curve is the valley of stability; dashed lines mark the magic numbers the formula knows nothing about. Drag the gold point to choose a nucleus.', '液滴の式が束縛するすべての原子核を、核子あたりの結合エネルギーで色分けしています。外側はドリップ線で、そこを越えると中性子や陽子をもう一つ保てません。濃い色の曲線は安定の谷で、破線はこの式が何も知らない魔法数です。金色の点をドラッグして原子核を選んでください。'));
+      L.h('p', 'lab-cap', c1, T('Every nucleus the liquid-drop formula binds, colored by binding energy per nucleon, between the drip lines where one more neutron or proton would no longer be held. The dark curve is the valley of stability; dashed lines mark the magic numbers the formula knows nothing about. Drag the gold point to choose a nucleus.', '液滴の式が束縛するすべての原子核を、核子あたりの結合エネルギーで色分けしています。外側はドリップ線で、そこを越えると中性子や陽子をもう一つ保てません。濃い色の曲線は安定の谷で、破線はこの式が何も知らない魔法数です。金色の点をドラッグして原子核を選んでください。'));
       const f = L.fig(c1, { x: [0, 165], y: [0, 112], equal: true, xlabel: T('neutrons N', '中性子数 N'), ylabel: T('protons Z', '陽子数 Z'), maxH: 420 });
       const cl = L.colours();
       f.raster((x, y) => { const n = Math.round(x), z = Math.round(y), a = n + z; if (z < 1 || !bound(a, z)) return cl.plate; const ba = B(a, z) / a, t = clamp((ba - 6.5) / 2.3, 0, 1); return L.cmaps.warm(0.18 + 0.82 * t); }, { res: 2 });
@@ -104,8 +104,8 @@
       ], !ok
         ? T('Outside the drip lines the last neutron or proton is not bound at all and drips off in about the time it takes to cross the nucleus.', 'ドリップ線の外では最後の中性子または陽子がまったく束縛されず、原子核を横切るほどの時間で抜け落ちます。')
         : qa !== null && qa > 0 && A > 140
-          ? T(`Q_α = ${fmt(qa, 2)} MeV is positive, so this nucleus could lower its energy by emitting an alpha particle; whether it does so in microseconds or billions of years is decided by tunnelling, in the third experiment.`, `Q_α = ${fmt(qa, 2)} MeV は正なので、この原子核はアルファ粒子を出してエネルギーを下げられます。それがマイクロ秒で起こるか数十億年かかるかはトンネル効果で決まり、三つ目の実験で扱います。`)
-          : T('The surface term penalises light nuclei, which have a large fraction of nucleons on the surface, and the Coulomb term heavy ones, whose protons all repel: B/A peaks near iron and nickel, which is why fusion releases energy below them and fission above.', '表面項は表面にある核子の割合が大きい軽い原子核を罰し、クーロン項は陽子がすべて反発し合う重い原子核を罰します。B/A は鉄とニッケルの近くで最大になり、だからそれより軽い所では核融合が、重い所では核分裂がエネルギーを放出します。'));
+          ? T(`Q_α = ${fmt(qa, 2)} MeV is positive, so this nucleus could lower its energy by emitting an alpha particle; whether it does so in microseconds or billions of years is decided by tunneling, in the third experiment.`, `Q_α = ${fmt(qa, 2)} MeV は正なので、この原子核はアルファ粒子を出してエネルギーを下げられます。それがマイクロ秒で起こるか数十億年かかるかはトンネル効果で決まり、三つ目の実験で扱います。`)
+          : T('The surface term penalizes light nuclei, which have a large fraction of nucleons on the surface, and the Coulomb term heavy ones, whose protons all repel: B/A peaks near iron and nickel, which is why fusion releases energy below them and fission above.', '表面項は表面にある核子の割合が大きい軽い原子核を罰し、クーロン項は陽子がすべて反発し合う重い原子核を罰します。B/A は鉄とニッケルの近くで最大になり、だからそれより軽い所では核融合が、重い所では核分裂がエネルギーを放出します。'));
     },
   };
 
@@ -182,7 +182,7 @@
       f.text(a.R + 2, Math.min(32, Vc(a.R)), `${fmt(Vc(a.R), 1)} MeV`, { small: true, c: 'ink', anchor: 'start', dy: 4 });
       f.handle(Math.min(rmax - 4, a.b + 6), Q, { c: 'hl', r: 7, axis: 'y', label: 'Q', bounds: [0, rmax, 3.8, 9.2], onDrag: (x, y) => ctx.set('Q', Math.round(clamp(y, 3.8, 9.2) * 1000) / 1000) });
       // Geiger–Nuttall
-      L.h('p', 'lab-cap', c2, T('Half-life against Q on a log scale (the Geiger–Nuttall law). Lines: the tunnelling model for each element; dots: measured ground-state alpha emitters. Drag the gold point.', '対数目盛での Q に対する半減期（ガイガー・ヌッタルの法則）です。線は各元素についてのトンネル効果のモデル、点は測定された基底状態のアルファ崩壊核です。金色の点をドラッグしてください。'));
+      L.h('p', 'lab-cap', c2, T('Half-life against Q on a log scale (the Geiger–Nuttall law). Lines: the tunneling model for each element; dots: measured ground-state alpha emitters. Drag the gold point.', '対数目盛での Q に対する半減期（ガイガー・ヌッタルの法則）です。線は各元素についてのトンネル効果のモデル、点は測定された基底状態のアルファ崩壊核です。金色の点をドラッグしてください。'));
       const yr = (s) => Math.log10(s);
       const g = L.fig(c2, { x: [3.8, 9.2], y: [-8, 19], aspect: 0.9, xlabel: 'Q (MeV)', ylabel: T('log₁₀ t½ (s)', 'log₁₀ t½（s）'), maxH: 400, ticksY: [-6, -3, 0, 3, 6, 9, 12, 15, 18].map((e) => [e, String(e).replace('-', '−')]) });
       [[Math.log10(60), T('1 minute', '1 分')], [Math.log10(DAY), T('1 day', '1 日')], [Math.log10(YEAR), T('1 year', '1 年')], [Math.log10(1e6 * YEAR), T('a million years', '100 万年')], [Math.log10(1e9 * YEAR), T('a billion years', '10 億年')]].forEach(([y, lab]) => { g.hline(y, { c: 'muted', w: 0.8, dash: '2 4', layer: 'under' }); g.text(9.15, y, lab, { small: true, c: 'muted', anchor: 'end', dy: -4 }); });

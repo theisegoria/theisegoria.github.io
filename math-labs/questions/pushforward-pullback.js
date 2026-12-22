@@ -57,7 +57,7 @@
           q: [`Let $\\varphi(u, v) = (${a}u${b ? ` + ${b === 1 ? '' : b}v` : ''},\\ ${c === 1 ? '' : c}v)$ on the unit square. Compute $\\int_{\\varphi([0,1]^2)} ${fname}\\,dx\\,dy$ by pulling back.`, `単位正方形上で $\\varphi(u, v) = (${a}u${b ? ` + ${b === 1 ? '' : b}v` : ''},\\ ${c === 1 ? '' : c}v)$ とします。引き戻して $\\int_{\\varphi([0,1]^2)} ${fname}\\,dx\\,dy$ を計算してください。`],
           a: { type: 'num', v: val, show: fsel ? frac(fsel === 1 ? det * (a + b) : det * c, 2) : String(det) },
           hint: ['Replace $f$ by $f\\circ\\varphi$ and $dx\\,dy$ by $|\\det D\\varphi|\\,du\\,dv$.', '$f$ を $f\\circ\\varphi$ に、$dx\\,dy$ を $|\\det D\\varphi|\\,du\\,dv$ に置き換えます。'],
-          sol: [[`$\\det D\\varphi = ${a}\\cdot${c} = ${det}$, constant.`, `$\\det D\\varphi = ${a}\\cdot${c} = ${det}$ で一定です。`], [fsel === 0 ? `$\\int ${det}\\,du\\,dv = ${det}$: the area.` : `$\\int_0^1\\!\\int_0^1 ${fsel === 1 ? `(${a}u${b ? ` + ${b}v` : ''})` : `${c}v`}\\cdot ${det}\\,du\\,dv = ${det}\\cdot ${frac(fsel === 1 ? a + b : c, 2)} = ${n(val, 4)}$.`, fsel === 0 ? `$\\int ${det}\\,du\\,dv = ${det}$ で、これは面積です。` : `$\\int_0^1\\!\\int_0^1 ${fsel === 1 ? `(${a}u${b ? ` + ${b}v` : ''})` : `${c}v`}\\cdot ${det}\\,du\\,dv = ${det}\\cdot ${frac(fsel === 1 ? a + b : c, 2)} = ${n(val, 4)}$ です。`], [fsel ? `Divided by the area $${det}$ this is $${n(val / det, 4)}$, the ${fname} coordinate of the parallelogram's centre.` : 'With $f = 1$ the pullback just measures area.', fsel ? `面積 $${det}$ で割ると $${n(val / det, 4)}$ で、平行四辺形の中心の ${fname} 座標です。` : '$f = 1$ では引き戻しは面積を測るだけです。']],
+          sol: [[`$\\det D\\varphi = ${a}\\cdot${c} = ${det}$, constant.`, `$\\det D\\varphi = ${a}\\cdot${c} = ${det}$ で一定です。`], [fsel === 0 ? `$\\int ${det}\\,du\\,dv = ${det}$: the area.` : `$\\int_0^1\\!\\int_0^1 ${fsel === 1 ? `(${a}u${b ? ` + ${b}v` : ''})` : `${c}v`}\\cdot ${det}\\,du\\,dv = ${det}\\cdot ${frac(fsel === 1 ? a + b : c, 2)} = ${n(val, 4)}$.`, fsel === 0 ? `$\\int ${det}\\,du\\,dv = ${det}$ で、これは面積です。` : `$\\int_0^1\\!\\int_0^1 ${fsel === 1 ? `(${a}u${b ? ` + ${b}v` : ''})` : `${c}v`}\\cdot ${det}\\,du\\,dv = ${det}\\cdot ${frac(fsel === 1 ? a + b : c, 2)} = ${n(val, 4)}$ です。`], [fsel ? `Divided by the area $${det}$ this is $${n(val / det, 4)}$, the ${fname} coordinate of the parallelogram's center.` : 'With $f = 1$ the pullback just measures area.', fsel ? `面積 $${det}$ で割ると $${n(val / det, 4)}$ で、平行四辺形の中心の ${fname} 座標です。` : '$f = 1$ では引き戻しは面積を測るだけです。']],
         };
       }
       const maps = [['uv', 'u + v', 'v - u', 'v-u'], ['u^2', 'v', '2u', '2*u'], ['u + v^2', 'v', '1', '1'], ['u\\cos v', 'u\\sin v', 'u', 'u'], ['e^u\\cos v', 'e^u\\sin v', 'e^{2u}', 'exp(2*u)'], ['u - v', 'uv', 'u + v', 'u+v']];
@@ -219,7 +219,7 @@
           q: [`What is $|\\nabla F|$ for $F = ${V[0]}$ at the point $(${x}, ${y})$?`, `$F = ${V[0]}$ の点 $(${x}, ${y})$ における $|\\nabla F|$ はいくつですか。`],
           a: { type: 'num', v: V[1], show: V[2] },
           hint: ['Differentiate in $x$ and in $y$, then take the length.', '$x$ と $y$ で微分し、その長さをとります。'],
-          sol: [[`$\\nabla F = ${V[3]}$${k === 2 ? ` $= (${y}, ${x})$` : ''}.`, `$\\nabla F = ${V[3]}$${k === 2 ? ` $= (${y}, ${x})$` : ''} です。`], [`$|\\nabla F| = ${V[2]}${k === 2 ? ` = ${n(V[1], 4)}` : ''}$. The shell between the fibres $F = c$ and $F = c + \\delta$ has width $\\delta/|\\nabla F|$ here.`, `$|\\nabla F| = ${V[2]}${k === 2 ? ` = ${n(V[1], 4)}` : ''}$ です。ここでファイバー $F = c$ と $F = c + \\delta$ にはさまれた殻の幅は $\\delta/|\\nabla F|$ です。`]],
+          sol: [[`$\\nabla F = ${V[3]}$${k === 2 ? ` $= (${y}, ${x})$` : ''}.`, `$\\nabla F = ${V[3]}$${k === 2 ? ` $= (${y}, ${x})$` : ''} です。`], [`$|\\nabla F| = ${V[2]}${k === 2 ? ` = ${n(V[1], 4)}` : ''}$. The shell between the fibers $F = c$ and $F = c + \\delta$ has width $\\delta/|\\nabla F|$ here.`, `$|\\nabla F| = ${V[2]}${k === 2 ? ` = ${n(V[1], 4)}` : ''}$ です。ここでファイバー $F = c$ と $F = c + \\delta$ にはさまれた殻の幅は $\\delta/|\\nabla F|$ です。`]],
           set: { map: [1, 2, 3][k] },
         };
       }
@@ -228,17 +228,17 @@
         return {
           q: [`$p$ is the standard Gaussian on the plane and $F(x, y) = x$. Using the coarea formula, what is the density $q(${c})$? Give four decimals.`, `$p$ は平面上の標準ガウス分布で、$F(x, y) = x$ です。余面積公式を使うと、密度 $q(${c})$ はいくつですか（小数第4位まで）。`],
           a: { type: 'num', v: phi(c), tol: 6e-5 },
-          hint: ['The fibre $x = c$ is a vertical line with $|\\nabla F| = 1$; integrate $p$ along it.', 'ファイバー $x = c$ は $|\\nabla F| = 1$ の鉛直線です。それに沿って $p$ を積分します。'],
-          sol: [[`$q(c) = \\int_{-\\infty}^{\\infty}\\tfrac{1}{2\\pi}e^{-(c^2 + y^2)/2}\\,dy = \\tfrac{1}{\\sqrt{2\\pi}}e^{-c^2/2}$.`, `$q(c) = \\int_{-\\infty}^{\\infty}\\tfrac{1}{2\\pi}e^{-(c^2 + y^2)/2}\\,dy = \\tfrac{1}{\\sqrt{2\\pi}}e^{-c^2/2}$ です。`], [`$q(${c}) = ${n(phi(c), 5)}$: the marginal of the plane density, the simplest case of integrating along fibres.`, `$q(${c}) = ${n(phi(c), 5)}$ です。平面の密度の周辺分布で、ファイバーに沿った積分の最も簡単な例です。`]],
+          hint: ['The fiber $x = c$ is a vertical line with $|\\nabla F| = 1$; integrate $p$ along it.', 'ファイバー $x = c$ は $|\\nabla F| = 1$ の鉛直線です。それに沿って $p$ を積分します。'],
+          sol: [[`$q(c) = \\int_{-\\infty}^{\\infty}\\tfrac{1}{2\\pi}e^{-(c^2 + y^2)/2}\\,dy = \\tfrac{1}{\\sqrt{2\\pi}}e^{-c^2/2}$.`, `$q(c) = \\int_{-\\infty}^{\\infty}\\tfrac{1}{2\\pi}e^{-(c^2 + y^2)/2}\\,dy = \\tfrac{1}{\\sqrt{2\\pi}}e^{-c^2/2}$ です。`], [`$q(${c}) = ${n(phi(c), 5)}$: the marginal of the plane density, the simplest case of integrating along fibers.`, `$q(${c}) = ${n(phi(c), 5)}$ です。平面の密度の周辺分布で、ファイバーに沿った積分の最も簡単な例です。`]],
           set: { map: 0, dist: 0, r: 0 },
         };
       }
       const c = r.pick([0.25, 0.5, 1, 1.5, 2, 2.5, 3]), q = c * Math.exp(-c * c / 2);
       return {
-        q: [`For the standard Gaussian and $F = \\sqrt{x^2 + y^2}$, the fibre is a circle of length $2\\pi c$ on which $p = e^{-c^2/2}/2\\pi$. What is $q(${c})$? Give four decimals.`, `標準ガウス分布と $F = \\sqrt{x^2 + y^2}$ では、ファイバーは長さ $2\\pi c$ の円で、その上で $p = e^{-c^2/2}/2\\pi$ です。$q(${c})$ はいくつですか（小数第4位まで）。`],
+        q: [`For the standard Gaussian and $F = \\sqrt{x^2 + y^2}$, the fiber is a circle of length $2\\pi c$ on which $p = e^{-c^2/2}/2\\pi$. What is $q(${c})$? Give four decimals.`, `標準ガウス分布と $F = \\sqrt{x^2 + y^2}$ では、ファイバーは長さ $2\\pi c$ の円で、その上で $p = e^{-c^2/2}/2\\pi$ です。$q(${c})$ はいくつですか（小数第4位まで）。`],
         a: { type: 'num', v: q, tol: 6e-5 },
-        hint: ['$|\\nabla F| = 1$, so $q(c)$ is $p$ times the length of the fibre.', '$|\\nabla F| = 1$ なので、$q(c)$ は $p$ にファイバーの長さを掛けたものです。'],
-        sol: [[`$q(c) = 2\\pi c\\cdot\\tfrac{e^{-c^2/2}}{2\\pi} = c\\,e^{-c^2/2}$.`, `$q(c) = 2\\pi c\\cdot\\tfrac{e^{-c^2/2}}{2\\pi} = c\\,e^{-c^2/2}$ です。`], [`$q(${c}) = ${n(q, 5)}$, the Rayleigh density. It peaks at $c = 1$ and vanishes at $0$ although $p$ is largest there: the fibres near the origin are short.`, `$q(${c}) = ${n(q, 5)}$ で、レイリー分布の密度です。$c = 1$ で最大になり、$p$ が最大の $0$ では 0 になります。原点近くのファイバーは短いからです。`]],
+        hint: ['$|\\nabla F| = 1$, so $q(c)$ is $p$ times the length of the fiber.', '$|\\nabla F| = 1$ なので、$q(c)$ は $p$ にファイバーの長さを掛けたものです。'],
+        sol: [[`$q(c) = 2\\pi c\\cdot\\tfrac{e^{-c^2/2}}{2\\pi} = c\\,e^{-c^2/2}$.`, `$q(c) = 2\\pi c\\cdot\\tfrac{e^{-c^2/2}}{2\\pi} = c\\,e^{-c^2/2}$ です。`], [`$q(${c}) = ${n(q, 5)}$, the Rayleigh density. It peaks at $c = 1$ and vanishes at $0$ although $p$ is largest there: the fibers near the origin are short.`, `$q(${c}) = ${n(q, 5)}$ で、レイリー分布の密度です。$c = 1$ で最大になり、$p$ が最大の $0$ では 0 になります。原点近くのファイバーは短いからです。`]],
         set: { map: 2, dist: 0, r: 0 },
       };
     },
@@ -249,7 +249,7 @@
         return {
           q: [`$X, Y$ are independent and uniform on $[-1, 1]$, so $p = \\tfrac14$ on the square. What is the density of $X + Y$ at $c = ${c}$?`, `$X, Y$ は独立で $[-1, 1]$ 上の一様分布なので、正方形上で $p = \\tfrac14$ です。$X + Y$ の $c = ${c}$ における密度はいくつですか。`],
           a: { type: 'num', v: q, show: frac(2 * 4 - Math.abs(c) * 4, 16) },
-          hint: ['The fibre $x + y = c$ inside the square has length $\\sqrt2(2 - |c|)$, and $|\\nabla F| = \\sqrt2$.', '正方形の中のファイバー $x + y = c$ の長さは $\\sqrt2(2 - |c|)$ で、$|\\nabla F| = \\sqrt2$ です。'],
+          hint: ['The fiber $x + y = c$ inside the square has length $\\sqrt2(2 - |c|)$, and $|\\nabla F| = \\sqrt2$.', '正方形の中のファイバー $x + y = c$ の長さは $\\sqrt2(2 - |c|)$ で、$|\\nabla F| = \\sqrt2$ です。'],
           sol: [[`$q(c) = \\tfrac14\\cdot\\sqrt2(2 - |c|)/\\sqrt2 = (2 - |c|)/4$: the two factors of $\\sqrt2$ cancel.`, `$q(c) = \\tfrac14\\cdot\\sqrt2(2 - |c|)/\\sqrt2 = (2 - |c|)/4$ で、2つの $\\sqrt2$ は打ち消し合います。`], [`$q(${c}) = ${n(q, 4)}$: the triangular density of a sum of two uniforms, a convolution.`, `$q(${c}) = ${n(q, 4)}$ です。2つの一様分布の和の三角形の密度で、畳み込みです。`]],
           set: { map: 1, dist: 1 },
         };
@@ -269,7 +269,7 @@
         q: [`$p$ is uniform on the square $[-1, 1]^2$ (so $p = \\tfrac14$) and $F = \\sqrt{x^2 + y^2}$. What is $q(${c})$?`, `$p$ は正方形 $[-1, 1]^2$ 上の一様分布（$p = \\tfrac14$）で、$F = \\sqrt{x^2 + y^2}$ です。$q(${c})$ はいくつですか。`],
         a: { type: 'num', v: q, tol: 1e-4 },
         hint: ['For $c \\le 1$ the whole circle of radius $c$ lies in the square.', '$c \\le 1$ では半径 $c$ の円全体が正方形の中にあります。'],
-        sol: [[`$q(c) = \\tfrac14\\cdot 2\\pi c/1 = \\tfrac{\\pi c}{2}$ for $c \\le 1$.`, `$c \\le 1$ では $q(c) = \\tfrac14\\cdot 2\\pi c/1 = \\tfrac{\\pi c}{2}$ です。`], [`$q(${c}) = ${n(q, 4)}$: the density of the distance from the centre grows linearly until the circle reaches the sides of the square.`, `$q(${c}) = ${n(q, 4)}$ です。中心からの距離の密度は、円が正方形の辺に届くまで直線的に増えます。`]],
+        sol: [[`$q(c) = \\tfrac14\\cdot 2\\pi c/1 = \\tfrac{\\pi c}{2}$ for $c \\le 1$.`, `$c \\le 1$ では $q(c) = \\tfrac14\\cdot 2\\pi c/1 = \\tfrac{\\pi c}{2}$ です。`], [`$q(${c}) = ${n(q, 4)}$: the density of the distance from the center grows linearly until the circle reaches the sides of the square.`, `$q(${c}) = ${n(q, 4)}$ です。中心からの距離の密度は、円が正方形の辺に届くまで直線的に増えます。`]],
         set: { map: 2, dist: 1 },
       };
     },
@@ -277,14 +277,14 @@
       const form = r.int(0, 2);
       if (form === 0) {
         const k = r.int(0, 2), V = [
-          { d: 'the standard Gaussian', dj: '標準ガウス分布', F: '\\sqrt{x^2 + y^2}', v: 'c*exp(-c^2/2)', tex: 'c\\,e^{-c^2/2}', dom: [0.1, 3], st: { map: 2, dist: 0, r: 0 }, why: ['The fibre is a circle of length $2\\pi c$, $|\\nabla F| = 1$, and $p = e^{-c^2/2}/2\\pi$ on it.', 'ファイバーは長さ $2\\pi c$ の円で、$|\\nabla F| = 1$、その上で $p = e^{-c^2/2}/2\\pi$ です。'] },
+          { d: 'the standard Gaussian', dj: '標準ガウス分布', F: '\\sqrt{x^2 + y^2}', v: 'c*exp(-c^2/2)', tex: 'c\\,e^{-c^2/2}', dom: [0.1, 3], st: { map: 2, dist: 0, r: 0 }, why: ['The fiber is a circle of length $2\\pi c$, $|\\nabla F| = 1$, and $p = e^{-c^2/2}/2\\pi$ on it.', 'ファイバーは長さ $2\\pi c$ の円で、$|\\nabla F| = 1$、その上で $p = e^{-c^2/2}/2\\pi$ です。'] },
           { d: 'the uniform density on $[-1, 1]^2$', dj: '$[-1, 1]^2$ 上の一様分布', F: 'x + y', v: '(2-c)/4', tex: '\\tfrac{2 - c}{4}', dom: [0.1, 1.9], st: { map: 1, dist: 1 }, why: ['The segment of $x + y = c$ in the square has length $\\sqrt2(2 - c)$ for $0 \\le c \\le 2$, and $|\\nabla F| = \\sqrt2$.', '正方形の中の $x + y = c$ の線分の長さは $0 \\le c \\le 2$ で $\\sqrt2(2 - c)$、$|\\nabla F| = \\sqrt2$ です。'] },
           { d: 'the uniform density on $[-1, 1]^2$', dj: '$[-1, 1]^2$ 上の一様分布', F: 'xy', v: '-ln(c)/2', tex: '-\\tfrac12\\ln c', dom: [0.05, 0.95], st: { map: 3, dist: 1 }, why: ['On the branch $x = e^s$, $y = c e^{-s}$ the weight $d\\ell/|\\nabla F|$ is exactly $ds$; inside the square $s$ runs over $[\\ln c, 0]$, and there are two branches.', '枝 $x = e^s$、$y = c e^{-s}$ 上では重み $d\\ell/|\\nabla F|$ はちょうど $ds$ です。正方形の中では $s$ は $[\\ln c, 0]$ を動き、枝は2本あります。'] },
         ][k];
         return {
           q: [`For ${V.d} and $F = ${V.F}$, write $q(c)$ for $0 < c < ${k === 0 ? '\\infty' : k === 1 ? '2' : '1'}$.`, `${V.dj}と $F = ${V.F}$ について、$0 < c < ${k === 0 ? '\\infty' : k === 1 ? '2' : '1'}$ での $q(c)$ を書いてください。`],
           a: { type: 'expr', v: V.v, vars: ['c'], dom: { c: V.dom }, lhs: ['$q(c) =$', '$q(c) =$'] },
-          hint: ['$q(c) = \\int_{F = c} p/|\\nabla F|\\,d\\ell$: find the fibre, its length element and the gradient.', '$q(c) = \\int_{F = c} p/|\\nabla F|\\,d\\ell$ です。ファイバー、その長さの要素、勾配を求めます。'],
+          hint: ['$q(c) = \\int_{F = c} p/|\\nabla F|\\,d\\ell$: find the fiber, its length element and the gradient.', '$q(c) = \\int_{F = c} p/|\\nabla F|\\,d\\ell$ です。ファイバー、その長さの要素、勾配を求めます。'],
           sol: [V.why, [`So $q(c) = ${V.tex}$.${k === 2 ? ' It has a logarithmic spike at $c = 0$, where the fibre runs through the critical point of $F$, yet $\\int_0^1 -\\ln c\\,dc = 1$ is finite.' : ''}`, `よって $q(c) = ${V.tex}$ です。${k === 2 ? 'ファイバーが $F$ の臨界点を通る $c = 0$ で対数的に尖りますが、$\\int_0^1 -\\ln c\\,dc = 1$ は有限です。' : ''}`]],
           set: V.st,
         };

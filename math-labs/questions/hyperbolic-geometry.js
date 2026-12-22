@@ -20,7 +20,7 @@
         const d = Math.log((1 + x) / (1 - x)), sgn = r.sign(), axis = r.int(0, 1);
         const Qp = axis ? [0, sgn * x] : [sgn * x, 0];
         return {
-          q: [`In the Poincaré disc, how far is the point $${pt(Qp)}$ from the centre $0$, in hyperbolic length?`, `ポアンカレ円板で、点 $${pt(Qp)}$ は中心 $0$ から双曲的な長さでどれだけ離れていますか。`],
+          q: [`In the Poincaré disc, how far is the point $${pt(Qp)}$ from the center $0$, in hyperbolic length?`, `ポアンカレ円板で、点 $${pt(Qp)}$ は中心 $0$ から双曲的な長さでどれだけ離れていますか。`],
           a: { type: 'num', v: d, show: `\\ln ${ratio.includes('/') ? '\\tfrac32' : ratio}` },
           hint: ['Along a diameter, $ds = 2\\,dr/(1 - r^2)$; integrate from $0$.', '直径に沿っては $ds = 2\\,dr/(1 - r^2)$ です。$0$ から積分してください。'],
           sol: [[`$d = \\int_0^{${n(x)}} \\dfrac{2\\,dr}{1 - r^2} = \\ln\\dfrac{1 + ${n(x)}}{1 - ${n(x)}} = \\ln ${ratio.includes('/') ? '\\tfrac32' : ratio} = ${n(d, 4)}$.`, `$d = \\int_0^{${n(x)}} \\dfrac{2\\,dr}{1 - r^2} = \\ln\\dfrac{1 + ${n(x)}}{1 - ${n(x)}} = \\ln ${ratio.includes('/') ? '\\tfrac32' : ratio} = ${n(d, 4)}$ です。`], [`The Euclidean radius is only ${n(x)}, but the hyperbolic distance is ${n(d / x, 3)} times larger: lengths near the rim are drawn ever smaller.`, `ユークリッド的な半径は ${n(x)} にすぎませんが、双曲距離はその ${n(d / x, 3)} 倍です。縁に近いほど長さが小さく描かれるからです。`]],
@@ -41,7 +41,7 @@
       }
       const [d, show, x] = r.pick([[Math.log(3), '\\ln 3', 0.5], [Math.log(9), '\\ln 9', 0.8], [Math.log(4), '\\ln 4', 0.6], [Math.log(19), '\\ln 19', 0.9], [1, '1', Math.tanh(0.5)], [2, '2', Math.tanh(1)]]);
       return {
-        q: [`At what Euclidean distance from the centre of the Poincaré disc is a point whose hyperbolic distance from the centre is $${show}$? Give three decimals.`, `ポアンカレ円板の中心からの双曲距離が $${show}$ である点は、中心からユークリッド距離でどれだけのところにありますか。小数第3位まで答えてください。`],
+        q: [`At what Euclidean distance from the center of the Poincaré disc is a point whose hyperbolic distance from the center is $${show}$? Give three decimals.`, `ポアンカレ円板の中心からの双曲距離が $${show}$ である点は、中心からユークリッド距離でどれだけのところにありますか。小数第3位まで答えてください。`],
         a: { type: 'num', v: x, tol: 6e-4 },
         hint: ['Invert $d = 2\\,\\operatorname{artanh} r$.', '$d = 2\\,\\operatorname{artanh} r$ を逆に解きます。'],
         sol: [[`$r = \\tanh(d/2) = \\dfrac{e^d - 1}{e^d + 1}$.`, `$r = \\tanh(d/2) = \\dfrac{e^d - 1}{e^d + 1}$ です。`], [`With $d = ${show}$: $r = ${n(x, 4)}$. However large $d$ grows, $r$ stays below $1$: the rim is infinitely far away.`, `$d = ${show}$ では $r = ${n(x, 4)}$ です。$d$ をいくら大きくしても $r$ は $1$ 未満で、縁は無限に遠くにあります。`]],
@@ -73,7 +73,7 @@
         return {
           q: [`Find the hyperbolic distance between $${pt(A)}$ and $${pt(B)}$. Give an exact value or four decimals.`, `$${pt(A)}$ と $${pt(B)}$ の双曲距離を求めてください。厳密値か小数第4位までの値で答えてください。`],
           a: { type: 'num', v: d, tol: 6e-5, show: `2\\ln ${lr}` },
-          hint: ['Both points lie on a diameter, symmetric about the centre: add the two distances from $0$.', '二点は中心に関して対称に直径上にあります。$0$ からの距離を足してください。'],
+          hint: ['Both points lie on a diameter, symmetric about the center: add the two distances from $0$.', '二点は中心に関して対称に直径上にあります。$0$ からの距離を足してください。'],
           sol: [[`Each point is at distance $\\ln\\dfrac{1 + ${n(a)}}{1 - ${n(a)}} = \\ln ${lr}$ from $0$, and the diameter is a geodesic through $0$.`, `どちらの点も $0$ から距離 $\\ln\\dfrac{1 + ${n(a)}}{1 - ${n(a)}} = \\ln ${lr}$ にあり、直径は $0$ を通る測地線です。`], [`$d = 2\\ln ${lr} = ${n(d, 4)}$, against a Euclidean distance of ${n(2 * a)}.`, `$d = 2\\ln ${lr} = ${n(d, 4)}$ で、ユークリッド距離 ${n(2 * a)} に対する値です。`]],
           set: { px: A[0], py: A[1], qx: B[0], qy: B[1] },
         };
@@ -118,7 +118,7 @@
       const k = r.int(0, 2);
       if (k === 0) {
         return {
-          q: ['Write the hyperbolic distance $d(r)$ from the centre of the Poincaré disc to a point at Euclidean radius $r$.', 'ポアンカレ円板の中心から、ユークリッド半径 $r$ の点までの双曲距離 $d(r)$ を式で表してください。'],
+          q: ['Write the hyperbolic distance $d(r)$ from the center of the Poincaré disc to a point at Euclidean radius $r$.', 'ポアンカレ円板の中心から、ユークリッド半径 $r$ の点までの双曲距離 $d(r)$ を式で表してください。'],
           a: { type: 'expr', v: 'ln((1+r)/(1-r))', vars: ['r'], dom: { r: [0.05, 0.9] }, lhs: ['$d(r) =$', '$d(r) =$'] },
           hint: ['Integrate the metric $2\\,dr/(1 - r^2)$ along the radius.', '計量 $2\\,dr/(1 - r^2)$ を半径に沿って積分します。'],
           sol: [['Partial fractions: $\\dfrac{2}{1 - r^2} = \\dfrac{1}{1 - r} + \\dfrac{1}{1 + r}$.', '部分分数分解すると $\\dfrac{2}{1 - r^2} = \\dfrac{1}{1 - r} + \\dfrac{1}{1 + r}$ です。'], ['$d(r) = \\ln\\dfrac{1 + r}{1 - r} = 2\\,\\operatorname{artanh} r$, which diverges as $r \\to 1$: the boundary circle is at infinite distance.', '$d(r) = \\ln\\dfrac{1 + r}{1 - r} = 2\\,\\operatorname{artanh} r$ で、$r \\to 1$ で発散します。境界の円は無限に遠いのです。']],
@@ -138,7 +138,7 @@
         q: ['Near the point at Euclidean radius $r$, a short Euclidean segment of length $\\varepsilon$ has hyperbolic length $\\lambda(r)\\,\\varepsilon$. Find the scale factor $\\lambda(r)$.', 'ユークリッド半径 $r$ の点の近くで、長さ $\\varepsilon$ の短いユークリッド線分の双曲的な長さは $\\lambda(r)\\,\\varepsilon$ です。倍率 $\\lambda(r)$ を求めてください。'],
         a: { type: 'expr', v: '2/(1-r^2)', vars: ['r'], dom: { r: [0.05, 0.9] }, lhs: ['$\\lambda(r) =$', '$\\lambda(r) =$'] },
         hint: ['Differentiate $d(r) = \\ln\\frac{1 + r}{1 - r}$, and remember the model is conformal, so the factor is the same in every direction.', '$d(r) = \\ln\\frac{1 + r}{1 - r}$ を微分します。このモデルは等角なので倍率はどの方向にも同じです。'],
-        sol: [['$\\dfrac{d}{dr}\\ln\\dfrac{1 + r}{1 - r} = \\dfrac{1}{1 + r} + \\dfrac{1}{1 - r} = \\dfrac{2}{1 - r^2}$.', '$\\dfrac{d}{dr}\\ln\\dfrac{1 + r}{1 - r} = \\dfrac{1}{1 + r} + \\dfrac{1}{1 - r} = \\dfrac{2}{1 - r^2}$ です。'], ['Because the metric $ds = 2|dz|/(1 - |z|^2)$ is a multiple of the Euclidean one, the factor $\\lambda = 2/(1 - r^2)$ holds in every direction. It is $2$ at the centre and grows without bound at the rim, which is why the 0.5 tick marks crowd together there.', '計量 $ds = 2|dz|/(1 - |z|^2)$ はユークリッド計量の定数倍なので、倍率 $\\lambda = 2/(1 - r^2)$ はどの方向にも成り立ちます。中心で $2$、縁で限りなく大きくなるので、0.5 ごとの目盛りが縁で詰まって見えます。']],
+        sol: [['$\\dfrac{d}{dr}\\ln\\dfrac{1 + r}{1 - r} = \\dfrac{1}{1 + r} + \\dfrac{1}{1 - r} = \\dfrac{2}{1 - r^2}$.', '$\\dfrac{d}{dr}\\ln\\dfrac{1 + r}{1 - r} = \\dfrac{1}{1 + r} + \\dfrac{1}{1 - r} = \\dfrac{2}{1 - r^2}$ です。'], ['Because the metric $ds = 2|dz|/(1 - |z|^2)$ is a multiple of the Euclidean one, the factor $\\lambda = 2/(1 - r^2)$ holds in every direction. It is $2$ at the center and grows without bound at the rim, which is why the 0.5 tick marks crowd together there.', '計量 $ds = 2|dz|/(1 - |z|^2)$ はユークリッド計量の定数倍なので、倍率 $\\lambda = 2/(1 - r^2)$ はどの方向にも成り立ちます。中心で $2$、縁で限りなく大きくなるので、0.5 ごとの目盛りが縁で詰まって見えます。']],
       };
     },
   ];
@@ -192,7 +192,7 @@
         return {
           q: [`The triangle has vertices $A = (0, 0)$, $B = (${n(b)}, 0)$, $C = (0, ${n(c)})$ in the Poincaré disc. Find its area to three decimals.`, `ポアンカレ円板の三角形の頂点が $A = (0, 0)$、$B = (${n(b)}, 0)$、$C = (0, ${n(c)})$ です。面積を小数第3位まで求めてください。`],
           a: { type: 'num', v: area, tol: 6e-4 },
-          hint: ['The angle at the centre is a Euclidean right angle. For a hyperbolic right triangle, $\\tan B = \\tanh(\\text{opposite leg})/\\sinh(\\text{adjacent leg})$.', '中心での角はユークリッド的にも直角です。双曲直角三角形では $\\tan B = \\tanh(\\text{対辺})/\\sinh(\\text{隣辺})$ です。'],
+          hint: ['The angle at the center is a Euclidean right angle. For a hyperbolic right triangle, $\\tan B = \\tanh(\\text{opposite leg})/\\sinh(\\text{adjacent leg})$.', '中心での角はユークリッド的にも直角です。双曲直角三角形では $\\tan B = \\tanh(\\text{対辺})/\\sinh(\\text{隣辺})$ です。'],
           sol: [[`Legs: $|AB| = 2\\,\\operatorname{artanh} ${n(b)} = ${n(lb, 4)}$ and $|AC| = 2\\,\\operatorname{artanh} ${n(c)} = ${n(lc, 4)}$; the angle at $A$ is $90^\\circ$.`, `脚の長さは $|AB| = 2\\,\\operatorname{artanh} ${n(b)} = ${n(lb, 4)}$、$|AC| = 2\\,\\operatorname{artanh} ${n(c)} = ${n(lc, 4)}$ で、$A$ の角は $90^\\circ$ です。`], [`$\\tan B = \\tanh ${n(lc, 4)}/\\sinh ${n(lb, 4)}$ gives $B = ${n(B * DEG, 3)}^\\circ$; likewise $C = ${n(C * DEG, 3)}^\\circ$.`, `$\\tan B = \\tanh ${n(lc, 4)}/\\sinh ${n(lb, 4)}$ より $B = ${n(B * DEG, 3)}^\\circ$、同様に $C = ${n(C * DEG, 3)}^\\circ$ です。`], [`Area $= \\pi - \\tfrac{\\pi}{2} - B - C = ${n(area, 4)}$, which the readout's integral confirms.`, `面積 $= \\pi - \\tfrac{\\pi}{2} - B - C = ${n(area, 4)}$ で、読み取り欄の積分でも確かめられます。`]],
           set: { ax: 0, ay: 0, bx: b, by: 0, cx: 0, cy: c },
         };
@@ -223,7 +223,7 @@
           q: ['The triangle with vertices $0$, $(r, 0)$ and $(0, r)$ in the Poincaré disc: write its area as a function of $r$.', 'ポアンカレ円板で頂点が $0$、$(r, 0)$、$(0, r)$ の三角形の面積を、$r$ の式で表してください。'],
           a: { type: 'expr', v: 'pi/2 - 2*arctan((1-r^2)/(1+r^2))', vars: ['r'], dom: { r: [0.1, 0.9] }, lhs: ['$\\text{Area}(r) =$', '$\\text{Area}(r) =$'] },
           hint: ['Both legs have length $\\ell = 2\\,\\operatorname{artanh} r$, so $\\tanh\\ell = 2r/(1 + r^2)$ and $\\sinh\\ell = 2r/(1 - r^2)$.', '両脚の長さは $\\ell = 2\\,\\operatorname{artanh} r$ なので、$\\tanh\\ell = 2r/(1 + r^2)$、$\\sinh\\ell = 2r/(1 - r^2)$ です。'],
-          sol: [['The right angle is at $0$; each base angle $B$ satisfies $\\tan B = \\tanh\\ell/\\sinh\\ell = (1 - r^2)/(1 + r^2)$.', '直角は $0$ にあり、底角 $B$ は $\\tan B = \\tanh\\ell/\\sinh\\ell = (1 - r^2)/(1 + r^2)$ を満たします。'], ['Area $= \\pi - \\tfrac{\\pi}{2} - 2B = \\tfrac{\\pi}{2} - 2\\arctan\\dfrac{1 - r^2}{1 + r^2}$.', '面積 $= \\pi - \\tfrac{\\pi}{2} - 2B = \\tfrac{\\pi}{2} - 2\\arctan\\dfrac{1 - r^2}{1 + r^2}$ です。'], ['As $r \\to 0$ the area vanishes like $2r^2$, four times the Euclidean $r^2/2$ because the metric is doubled at the centre; as $r \\to 1$ the base angles close to $0$ and the area tends to $\\pi/2$.', '$r \\to 0$ では面積は $2r^2$ のように消えます。中心で計量が2倍なのでユークリッドの $r^2/2$ の4倍です。$r \\to 1$ では底角が $0$ に閉じ、面積は $\\pi/2$ に近づきます。']],
+          sol: [['The right angle is at $0$; each base angle $B$ satisfies $\\tan B = \\tanh\\ell/\\sinh\\ell = (1 - r^2)/(1 + r^2)$.', '直角は $0$ にあり、底角 $B$ は $\\tan B = \\tanh\\ell/\\sinh\\ell = (1 - r^2)/(1 + r^2)$ を満たします。'], ['Area $= \\pi - \\tfrac{\\pi}{2} - 2B = \\tfrac{\\pi}{2} - 2\\arctan\\dfrac{1 - r^2}{1 + r^2}$.', '面積 $= \\pi - \\tfrac{\\pi}{2} - 2B = \\tfrac{\\pi}{2} - 2\\arctan\\dfrac{1 - r^2}{1 + r^2}$ です。'], ['As $r \\to 0$ the area vanishes like $2r^2$, four times the Euclidean $r^2/2$ because the metric is doubled at the center; as $r \\to 1$ the base angles close to $0$ and the area tends to $\\pi/2$.', '$r \\to 0$ では面積は $2r^2$ のように消えます。中心で計量が2倍なのでユークリッドの $r^2/2$ の4倍です。$r \\to 1$ では底角が $0$ に閉じ、面積は $\\pi/2$ に近づきます。']],
           set: { ax: 0, ay: 0, bx: 0.6, by: 0, cx: 0, cy: 0.6 },
         };
       }
@@ -302,10 +302,10 @@
       if (form === 1) {
         const c = 1 / (Math.tan(PI / p) * Math.tan(PI / q)), R = Math.acosh(c);
         return {
-          q: [`Find the hyperbolic distance from the centre of a tile of $\\{${p}, ${q}\\}$ to one of its corners. Give three decimals.`, `$\\{${p}, ${q}\\}$ のタイルの中心から頂点までの双曲距離を、小数第3位まで求めてください。`],
+          q: [`Find the hyperbolic distance from the center of a tile of $\\{${p}, ${q}\\}$ to one of its corners. Give three decimals.`, `$\\{${p}, ${q}\\}$ のタイルの中心から頂点までの双曲距離を、小数第3位まで求めてください。`],
           a: { type: 'num', v: R, tol: 6e-4 },
-          hint: ['Split the tile into $2p$ right triangles with angles $\\pi/p$ at the centre and $\\pi/q$ at the corner; for a right triangle, $\\cosh(\\text{hypotenuse}) = \\cot A \\cot B$.', 'タイルを、中心の角 $\\pi/p$、頂点の角 $\\pi/q$ の直角三角形 $2p$ 個に分けます。直角三角形では $\\cosh(\\text{斜辺}) = \\cot A \\cot B$ です。'],
-          sol: [[`$\\cosh R = \\cot(\\pi/${p})\\cot(\\pi/${q}) = ${n(1 / Math.tan(PI / p), 5)} \\times ${n(1 / Math.tan(PI / q), 5)} = ${n(c, 5)}$.`, `$\\cosh R = \\cot(\\pi/${p})\\cot(\\pi/${q}) = ${n(1 / Math.tan(PI / p), 5)} \\times ${n(1 / Math.tan(PI / q), 5)} = ${n(c, 5)}$ です。`], [`$R = \\operatorname{arcosh} ${n(c, 5)} = ${n(R, 4)}$, the readout's centre-to-corner distance. In the disc picture the corner sits at Euclidean radius $\\tanh(R/2) = ${n(Math.tanh(R / 2), 4)}$.`, `$R = \\operatorname{arcosh} ${n(c, 5)} = ${n(R, 4)}$ で、読み取り欄の「中心から頂点まで」の値です。円板の図では頂点はユークリッド半径 $\\tanh(R/2) = ${n(Math.tanh(R / 2), 4)}$ にあります。`]],
+          hint: ['Split the tile into $2p$ right triangles with angles $\\pi/p$ at the center and $\\pi/q$ at the corner; for a right triangle, $\\cosh(\\text{hypotenuse}) = \\cot A \\cot B$.', 'タイルを、中心の角 $\\pi/p$、頂点の角 $\\pi/q$ の直角三角形 $2p$ 個に分けます。直角三角形では $\\cosh(\\text{斜辺}) = \\cot A \\cot B$ です。'],
+          sol: [[`$\\cosh R = \\cot(\\pi/${p})\\cot(\\pi/${q}) = ${n(1 / Math.tan(PI / p), 5)} \\times ${n(1 / Math.tan(PI / q), 5)} = ${n(c, 5)}$.`, `$\\cosh R = \\cot(\\pi/${p})\\cot(\\pi/${q}) = ${n(1 / Math.tan(PI / p), 5)} \\times ${n(1 / Math.tan(PI / q), 5)} = ${n(c, 5)}$ です。`], [`$R = \\operatorname{arcosh} ${n(c, 5)} = ${n(R, 4)}$, the readout's center-to-corner distance. In the disc picture the corner sits at Euclidean radius $\\tanh(R/2) = ${n(Math.tanh(R / 2), 4)}$.`, `$R = \\operatorname{arcosh} ${n(c, 5)} = ${n(R, 4)}$ で、読み取り欄の「中心から頂点まで」の値です。円板の図では頂点はユークリッド半径 $\\tanh(R/2) = ${n(Math.tanh(R / 2), 4)}$ にあります。`]],
           set: { p, q },
         };
       }
@@ -337,8 +337,8 @@
         return {
           q: [`Find the hyperbolic length of one edge of a tile in $\\{${p}, ${q}\\}$. Give three decimals.`, `$\\{${p}, ${q}\\}$ のタイルの辺一本の双曲的な長さを、小数第3位まで求めてください。`],
           a: { type: 'num', v: e, tol: 6e-4 },
-          hint: ['In the right triangle with angles $\\pi/p$ (centre), $\\pi/q$ (corner), $\\pi/2$ (edge midpoint), $\\cos A = \\cosh a \\sin B$ for the side $a$ opposite $A$.', '角が $\\pi/p$（中心）、$\\pi/q$（頂点）、$\\pi/2$（辺の中点）の直角三角形で、角 $A$ の対辺 $a$ について $\\cos A = \\cosh a \\sin B$ が成り立ちます。'],
-          sol: [[`The half-edge lies opposite the centre angle $\\pi/${p}$: $\\cosh\\tfrac{e}{2} = \\dfrac{\\cos(\\pi/${p})}{\\sin(\\pi/${q})} = ${n(c, 5)}$.`, `辺の半分は中心の角 $\\pi/${p}$ の対辺なので $\\cosh\\tfrac{e}{2} = \\dfrac{\\cos(\\pi/${p})}{\\sin(\\pi/${q})} = ${n(c, 5)}$ です。`], [`$e = 2\\operatorname{arcosh} ${n(c, 5)} = ${n(e, 4)}$. Unlike in the plane, the edge length cannot be chosen: it is forced by $p$ and $q$.`, `$e = 2\\operatorname{arcosh} ${n(c, 5)} = ${n(e, 4)}$ です。平面と違い、辺の長さは自由に選べず、$p$ と $q$ で決まります。`]],
+          hint: ['In the right triangle with angles $\\pi/p$ (center), $\\pi/q$ (corner), $\\pi/2$ (edge midpoint), $\\cos A = \\cosh a \\sin B$ for the side $a$ opposite $A$.', '角が $\\pi/p$（中心）、$\\pi/q$（頂点）、$\\pi/2$（辺の中点）の直角三角形で、角 $A$ の対辺 $a$ について $\\cos A = \\cosh a \\sin B$ が成り立ちます。'],
+          sol: [[`The half-edge lies opposite the center angle $\\pi/${p}$: $\\cosh\\tfrac{e}{2} = \\dfrac{\\cos(\\pi/${p})}{\\sin(\\pi/${q})} = ${n(c, 5)}$.`, `辺の半分は中心の角 $\\pi/${p}$ の対辺なので $\\cosh\\tfrac{e}{2} = \\dfrac{\\cos(\\pi/${p})}{\\sin(\\pi/${q})} = ${n(c, 5)}$ です。`], [`$e = 2\\operatorname{arcosh} ${n(c, 5)} = ${n(e, 4)}$. Unlike in the plane, the edge length cannot be chosen: it is forced by $p$ and $q$.`, `$e = 2\\operatorname{arcosh} ${n(c, 5)} = ${n(e, 4)}$ です。平面と違い、辺の長さは自由に選べず、$p$ と $q$ で決まります。`]],
           set: { p, q },
         };
       }

@@ -209,7 +209,7 @@
         const dec = r.pick([
           ['Does a given program halt within 1000 steps on input 0?', '与えられたプログラムは入力 0 に対して 1000 ステップ以内に停止するか。', 'Simulate for 1000 steps and look: a bounded search always finishes.', '1000 ステップ模倣して見ればよい。有界な探索は必ず終わります。'],
           ['Does a given finite automaton accept at least one string?', '与えられた有限オートマトンは少なくとも一つの文字列を受理するか。', 'Search the finite state graph for a path from the start to an accepting state.', '有限の状態グラフで、開始状態から受理状態への道を探せばよい。'],
-          ['Is a given number the Gödel number of a well-formed formula?', '与えられた数は整論理式のゲーデル数か。', 'Factorise, decode the symbols and check the grammar: every step is a finite computation.', '素因数分解して記号を復号し、文法を確かめればよい。どの段階も有限の計算です。'],
+          ['Is a given number the Gödel number of a well-formed formula?', '与えられた数は整論理式のゲーデル数か。', 'Factorize, decode the symbols and check the grammar: every step is a finite computation.', '素因数分解して記号を復号し、文法を確かめればよい。どの段階も有限の計算です。'],
         ]);
         const und = r.sample([
           ['Does a given program ever print a 1 when started on a blank tape?', '与えられたプログラムは、空白のテープから始めていつか 1 を出力するか。'],
@@ -222,7 +222,7 @@
           q: ['Which of these problems is decidable?', '次の問題のうち、決定可能なものはどれですか。'],
           a: { type: 'choice', opts: [[dec[0], dec[1]], ...und], v: 0 },
           hint: ['A problem is decidable when some program always halts with the right answer. Look for one where the search is bounded.', '問題が決定可能とは、必ず停止して正しく答えるプログラムがあることです。探索が有界なものを探してください。'],
-          sol: [[dec[2], dec[3]], ['The other three ask about the unbounded behaviour of arbitrary programs. Each would let you decide halting, and by Rice\'s theorem no non-trivial property of the function a program computes is decidable.', 'ほかの三つは任意のプログラムの際限のない振る舞いを問うものです。どれも停止問題を判定することにつながり、ライスの定理によれば、プログラムが計算する関数の自明でない性質はどれも決定不能です。']],
+          sol: [[dec[2], dec[3]], ['The other three ask about the unbounded behavior of arbitrary programs. Each would let you decide halting, and by Rice\'s theorem no non-trivial property of the function a program computes is decidable.', 'ほかの三つは任意のプログラムの際限のない振る舞いを問うものです。どれも停止問題を判定することにつながり、ライスの定理によれば、プログラムが計算する関数の自明でない性質はどれも決定不能です。']],
         };
       }
       if (form === 1) return {
@@ -264,7 +264,7 @@
           q: [`With the codes $c(${TEXSYM[seq[0]]}) = ${CODES[seq[0]]}$${[...new Set(seq.slice(1))].filter((s) => s !== seq[0]).map((s) => `, $c(${TEXSYM[s]}) = ${CODES[s]}$`).join('')}, what is the Gödel number of the string $${fTeX(seq)}$?`, `記号の番号を $c(${TEXSYM[seq[0]]}) = ${CODES[seq[0]]}$${[...new Set(seq.slice(1))].filter((s) => s !== seq[0]).map((s) => `、$c(${TEXSYM[s]}) = ${CODES[s]}$`).join('')} とします。文字列 $${fTeX(seq)}$ のゲーデル数を求めてください。`],
           a: { type: 'int', v: Number(g) },
           hint: ['The $k$-th symbol contributes the $k$-th prime raised to its code.', '$k$ 番目の記号は、$k$ 番目の素数のその番号乗を寄与します。'],
-          sol: [[`$\\ulcorner ${fTeX(seq)} \\urcorner = ${factTeX(seq)}$.`, `$\\ulcorner ${fTeX(seq)} \\urcorner = ${factTeX(seq)}$ です。`], [`$= ${big(g)}$. Factorising gives back the exponents in order, and so the string.`, `$= ${big(g)}$ です。素因数分解すると指数が順に戻り、文字列が復元されます。`]],
+          sol: [[`$\\ulcorner ${fTeX(seq)} \\urcorner = ${factTeX(seq)}$.`, `$\\ulcorner ${fTeX(seq)} \\urcorner = ${factTeX(seq)}$ です。`], [`$= ${big(g)}$. Factorizing gives back the exponents in order, and so the string.`, `$= ${big(g)}$ です。素因数分解すると指数が順に戻り、文字列が復元されます。`]],
           set: pi >= 0 ? { formula: pi } : undefined,
         };
       }
@@ -285,7 +285,7 @@
       const opts = uniq.map((s) => [`$${fTeX(s.split(' '))}$`, `$${fTeX(s.split(' '))}$`]);
       if (opts.length < 2) opts.push([`$${fTeX(['¬', ...seq])}$`, `$${fTeX(['¬', ...seq])}$`]);
       return {
-        q: [`A Gödel number factorises as $${factTeX(seq)}$. Which string does it encode? (Codes: $\\neg 1$, $= 5$, $0\\ 6$, $S\\ 7$, $+\\ 11$, $\\times\\ 12$, $x\\ 13$, $y\\ 17$, $(\\ 8$, $)\\ 9$.)`, `あるゲーデル数は $${factTeX(seq)}$ と素因数分解されます。どの文字列を表していますか（番号：$\\neg 1$、$= 5$、$0\\ 6$、$S\\ 7$、$+\\ 11$、$\\times\\ 12$、$x\\ 13$、$y\\ 17$、$(\\ 8$、$)\\ 9$）。`],
+        q: [`A Gödel number factorizes as $${factTeX(seq)}$. Which string does it encode? (Codes: $\\neg 1$, $= 5$, $0\\ 6$, $S\\ 7$, $+\\ 11$, $\\times\\ 12$, $x\\ 13$, $y\\ 17$, $(\\ 8$, $)\\ 9$.)`, `あるゲーデル数は $${factTeX(seq)}$ と素因数分解されます。どの文字列を表していますか（番号：$\\neg 1$、$= 5$、$0\\ 6$、$S\\ 7$、$+\\ 11$、$\\times\\ 12$、$x\\ 13$、$y\\ 17$、$(\\ 8$、$)\\ 9$）。`],
         a: { type: 'choice', opts, v: 0 },
         hint: ['Read the exponents in the order of the primes $2, 3, 5, \\dots$', '素数 $2, 3, 5, \\dots$ の順に指数を読んでください。'],
         sol: [[`The exponents in prime order are ${seq.map((s) => CODES[s]).join(', ')}.`, `素数の順に並べた指数は ${seq.map((s) => CODES[s]).join(', ')} です。`], [`Decoding each gives $${fTeX(seq)}$. The order lives in which prime carries which exponent, so reading it backwards is a different string.`, `それぞれを復号すると $${fTeX(seq)}$ です。順序はどの素数がどの指数を担うかに表れているので、逆から読むと別の文字列になります。`]],
@@ -317,7 +317,7 @@
           q: [`Decode the Gödel number $${big(g)}$. (Codes: $\\neg 1$, $= 5$, $0\\ 6$, $S\\ 7$, $+\\ 11$, $\\times\\ 12$, $x\\ 13$, $y\\ 17$, $(\\ 8$, $)\\ 9$.)`, `ゲーデル数 $${big(g)}$ を復号してください（番号：$\\neg 1$、$= 5$、$0\\ 6$、$S\\ 7$、$+\\ 11$、$\\times\\ 12$、$x\\ 13$、$y\\ 17$、$(\\ 8$、$)\\ 9$）。`],
           a: { type: 'choice', opts, v: 0 },
           hint: ['Divide by 2 as often as you can, then by 3, then by 5, counting each time.', '2 で割れるだけ割り、次に 3、次に 5 で割って、それぞれの回数を数えてください。'],
-          sol: [[`$${big(g)} = ${factTeX(seq)}$.`, `$${big(g)} = ${factTeX(seq)}$ です。`], [`The exponents ${seq.map((s) => CODES[s]).join(', ')} decode to $${fTeX(seq)}$. Unique factorisation means no other string has this number.`, `指数 ${seq.map((s) => CODES[s]).join(', ')} を復号すると $${fTeX(seq)}$ です。素因数分解の一意性により、ほかの文字列がこの数をもつことはありません。`]],
+          sol: [[`$${big(g)} = ${factTeX(seq)}$.`, `$${big(g)} = ${factTeX(seq)}$ です。`], [`The exponents ${seq.map((s) => CODES[s]).join(', ')} decode to $${fTeX(seq)}$. Unique factorization means no other string has this number.`, `指数 ${seq.map((s) => CODES[s]).join(', ')} を復号すると $${fTeX(seq)}$ です。素因数分解の一意性により、ほかの文字列がこの数をもつことはありません。`]],
         };
       }
       const pi = r.int(0, 3), seq = PRESETS[pi], k = seq.length;
@@ -350,7 +350,7 @@
           q: ['Which of these numbers is not the Gödel number of any string of symbols? (Codes used: 1 to 13 and 17.)', '次の数のうち、どの記号列のゲーデル数でもないものはどれですか（使う番号は 1 から 13 と 17）。'],
           a: { type: 'choice', opts: [[`$${badTeX}$`, `$${badTeX}$`], ...uniqValid.map((t) => [`$${t}$`, `$${t}$`])], v: 0 },
           hint: ['A Gödel number uses the first $k$ primes with no gaps, and every exponent must be a code.', 'ゲーデル数は最初の $k$ 個の素数を抜けなく使い、指数はどれも記号の番号でなければなりません。'],
-          sol: [[bad === 0 ? `$${badTeX}$ skips the prime 3: symbol 2 would have code 0, which no symbol has.` : `$${badTeX}$ has exponent ${badTeX.match(/3\^\{(\d+)\}/)[1]} on the prime 3, and no symbol has that code.`, bad === 0 ? `$${badTeX}$ は素数 3 を飛ばしています。2 番目の記号の番号が 0 になりますが、番号 0 の記号はありません。` : `$${badTeX}$ では素数 3 の指数が ${badTeX.match(/3\^\{(\d+)\}/)[1]} ですが、その番号の記号はありません。`], ['The others decode symbol by symbol. So the set of Gödel numbers is itself decidable: factorise and check, which is the first step in making syntax arithmetical.', 'ほかの数は記号ごとに復号できます。したがってゲーデル数の集合そのものは決定可能で、素因数分解して確かめればよいのです。これが構文を算術化する第一歩です。']],
+          sol: [[bad === 0 ? `$${badTeX}$ skips the prime 3: symbol 2 would have code 0, which no symbol has.` : `$${badTeX}$ has exponent ${badTeX.match(/3\^\{(\d+)\}/)[1]} on the prime 3, and no symbol has that code.`, bad === 0 ? `$${badTeX}$ は素数 3 を飛ばしています。2 番目の記号の番号が 0 になりますが、番号 0 の記号はありません。` : `$${badTeX}$ では素数 3 の指数が ${badTeX.match(/3\^\{(\d+)\}/)[1]} ですが、その番号の記号はありません。`], ['The others decode symbol by symbol. So the set of Gödel numbers is itself decidable: factorize and check, which is the first step in making syntax arithmetical.', 'ほかの数は記号ごとに復号できます。したがってゲーデル数の集合そのものは決定可能で、素因数分解して確かめればよいのです。これが構文を算術化する第一歩です。']],
         };
       }
       const pi = r.int(0, 3), seq = PRESETS[pi], k = seq.length, g = god(seq), d = g.toString().length, t = r.pick([2, 3]);

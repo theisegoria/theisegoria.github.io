@@ -91,8 +91,8 @@
         return {
           q: [`A ${howe ? 'Howe' : 'Pratt'} truss carries a downward load at mid-span. In the panels next to the supports, are the diagonals in tension or compression?`, `${howe ? 'ハウ' : 'プラット'}トラスの中央に下向きの荷重がかかっています。支点に近いパネルの斜材は引張ですか、圧縮ですか。`],
           a: { type: 'choice', fixed: true, v: howe ? 1 : 0, opts: [['Tension', '引張'], ['Compression', '圧縮']] },
-          hint: ['A Pratt diagonal runs down toward the centre; a Howe diagonal runs up toward the centre. Which way must a bar slope to carry the shear by stretching?', 'プラットの斜材は中央に向かって下がり、ハウの斜材は中央に向かって上がります。引張でせん断力を受けるには、どちらへ傾く必要がありますか。'],
-          sol: [['Near the left support the shear is up and equal to the reaction. Cut the panel and the diagonal must push or pull on the left part to balance the reaction.', '左の支点の近くではせん断力は上向きで、反力に等しくなります。パネルを切ると、斜材は反力とつり合うよう、左の部分を押すか引くかしなければなりません。'], [howe ? 'A Howe diagonal rises toward the centre, so to lift the left part it must push: compression. The verticals of a Howe truss are the ties.' : 'A Pratt diagonal falls toward the centre, so to lift the left part it must pull: tension. That is why long Pratt diagonals could be thin rods or cables.', howe ? 'ハウの斜材は中央に向かって上がるので、左の部分を持ち上げるには押さなければならず、圧縮です。ハウの垂直材が引張材になります。' : 'プラットの斜材は中央に向かって下がるので、左の部分を持ち上げるには引かなければならず、引張です。だから長いプラットの斜材は細い棒やケーブルにできました。']],
+          hint: ['A Pratt diagonal runs down toward the center; a Howe diagonal runs up toward the center. Which way must a bar slope to carry the shear by stretching?', 'プラットの斜材は中央に向かって下がり、ハウの斜材は中央に向かって上がります。引張でせん断力を受けるには、どちらへ傾く必要がありますか。'],
+          sol: [['Near the left support the shear is up and equal to the reaction. Cut the panel and the diagonal must push or pull on the left part to balance the reaction.', '左の支点の近くではせん断力は上向きで、反力に等しくなります。パネルを切ると、斜材は反力とつり合うよう、左の部分を押すか引くかしなければなりません。'], [howe ? 'A Howe diagonal rises toward the center, so to lift the left part it must push: compression. The verticals of a Howe truss are the ties.' : 'A Pratt diagonal falls toward the center, so to lift the left part it must pull: tension. That is why long Pratt diagonals could be thin rods or cables.', howe ? 'ハウの斜材は中央に向かって上がるので、左の部分を持ち上げるには押さなければならず、圧縮です。ハウの垂直材が引張材になります。' : 'プラットの斜材は中央に向かって下がるので、左の部分を持ち上げるには引かなければならず、引張です。だから長いプラットの斜材は細い棒やケーブルにできました。']],
           set: { type: howe ? 1 : 0, n: 6, P: 100, x: 12 },
         };
       }
@@ -212,7 +212,7 @@
         return {
           q: [`A beam of span $${BL}$ m is fixed at the left end and simply supported at the right, and carries a uniform load of $${w}$ kN/m. Find the reaction at the simple support and the magnitude of the moment at the fixed end.`, `支間 $${BL}$ m のはりが左端で固定、右端で単純支持され、等分布荷重 $${w}$ kN/m を受けています。単純支持の反力と、固定端のモーメントの大きさを求めてください。`],
           a: { type: 'tuple', v: [Rp, Mf], labels: [['$R$ (kN)', '$R$（kN）'], ['$M_{\\rm fixed}$ (kN·m)', '$M_{\\rm fixed}$（kN·m）']], tol: 0.03 },
-          hint: ['Statics alone is not enough. Use compatibility: the tip deflection of the cantilever under the load must be cancelled by the prop force.', 'つり合いだけでは足りません。適合条件を使います。片持ちとしての荷重による先端のたわみを、支点の反力が打ち消さなければなりません。'],
+          hint: ['Statics alone is not enough. Use compatibility: the tip deflection of the cantilever under the load must be canceled by the prop force.', 'つり合いだけでは足りません。適合条件を使います。片持ちとしての荷重による先端のたわみを、支点の反力が打ち消さなければなりません。'],
           sol: [['Remove the prop: the cantilever sags $wL^4/(8EI)$ at the tip. A prop force $R$ lifts it by $RL^3/(3EI)$.', '支点を外すと、片持ちの先端は $wL^4/(8EI)$ だけ下がります。支点の力 $R$ はそれを $RL^3/(3EI)$ だけ持ち上げます。'], [`Setting them equal, $R = 3wL/8 = ${n(Rp, 4)}$ kN.`, `両者を等しくおくと $R = 3wL/8 = ${n(Rp, 4)}$ kN です。`], [`Moment at the wall: $wL^2/2 - RL = wL^2/8 = ${n(Mf, 4)}$ kN·m (hogging).`, `固定端のモーメント：$wL^2/2 - RL = wL^2/8 = ${n(Mf, 4)}$ kN·m（負のモーメント）です。`]],
           set: { sup: 3, P: 0, w },
         };
@@ -329,7 +329,7 @@
       if (form === 1) {
         const bc = r.pick([0, 1, 2]);
         return {
-          q: [`The steel tube in the figure ($EI = 55.5$ kN·m²) is ${BCN[bc][0]}. Write its first buckling load $P(L)$ in kN as a function of the length $L$ in metres.`, `図の鋼管（$EI = 55.5$ kN·m²）は${BCN[bc][1]}です。最初の座屈荷重 $P(L)$（kN）を、長さ $L$（m）の関数として書いてください。`],
+          q: [`The steel tube in the figure ($EI = 55.5$ kN·m²) is ${BCN[bc][0]}. Write its first buckling load $P(L)$ in kN as a function of the length $L$ in meters.`, `図の鋼管（$EI = 55.5$ kN·m²）は${BCN[bc][1]}です。最初の座屈荷重 $P(L)$（kN）を、長さ $L$（m）の関数として書いてください。`],
           a: { type: 'expr', v: `pi^2*55.5/(${KF[bc]}*L)^2`, vars: ['L'], dom: { L: [1, 6] }, lhs: ['$P(L) =$', '$P(L) =$'] },
           hint: ['$P = \\pi^2EI/(KL)^2$ with the $K$ of this support.', 'この支持の $K$ を使って $P = \\pi^2EI/(KL)^2$ です。'],
           sol: [[`For this support $K = ${n(KF[bc], 3)}$.`, `この支持では $K = ${n(KF[bc], 3)}$ です。`], [`$P(L) = \\pi^2 \\times 55.5/(${n(KF[bc], 3)}\\,L)^2$.`, `$P(L) = \\pi^2 \\times 55.5/(${n(KF[bc], 3)}\\,L)^2$ です。`], ['The $1/L^2$ law: a column is much weaker when long, and the end conditions only move the whole curve up or down by $1/K^2$.', '$1/L^2$ の法則です。柱は長いとずっと弱くなり、端の条件は曲線全体を $1/K^2$ だけ上下させるだけです。']],

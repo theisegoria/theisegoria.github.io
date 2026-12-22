@@ -14,7 +14,7 @@
         const [mat, dn] = r.pick([['quartz', 0.0091], ['mica', 0.0050], ['calcite', 0.172]]), lam = r.pick([0.532, 0.589, 0.633, 0.78, 1.064]), frac = r.pick([[4, 'quarter', '4 分の 1'], [2, 'half', '2 分の 1']]), d = lam / (frac[0] * dn);
         const ja = { quartz: '水晶', mica: '雲母', calcite: '方解石' }[mat];
         return {
-          q: [`How thick must a zero-order ${frac[1]}-wave plate of ${mat} ($\\Delta n = ${dn}$) be at $\\lambda = ${lam}\\ \\mu$m? In micrometres.`, `${ja}（$\\Delta n = ${dn}$）でできた 0 次の ${frac[2]} 波長板は、$\\lambda = ${lam}\\ \\mu$m で厚さがいくら必要ですか。マイクロメートルで答えてください。`],
+          q: [`How thick must a zero-order ${frac[1]}-wave plate of ${mat} ($\\Delta n = ${dn}$) be at $\\lambda = ${lam}\\ \\mu$m? In micrometers.`, `${ja}（$\\Delta n = ${dn}$）でできた 0 次の ${frac[2]} 波長板は、$\\lambda = ${lam}\\ \\mu$m で厚さがいくら必要ですか。マイクロメートルで答えてください。`],
           a: { type: 'num', v: d, rel: 0.005, unit: ['µm', 'µm'] },
           hint: ['The retardance $2\\pi\\,\\Delta n\\,d/\\lambda$ must equal the required fraction of $2\\pi$.', '位相差 $2\\pi\\,\\Delta n\\,d/\\lambda$ が、必要な $2\\pi$ の割合に等しくなるようにします。'],
           sol: [[`A ${frac[1]}-wave plate needs $\\Delta n\\,d = \\lambda/${frac[0]}$.`, `${frac[2]} 波長板では $\\Delta n\\,d = \\lambda/${frac[0]}$ が必要です。`], [`$d = ${lam}/(${frac[0]} \\times ${dn}) = ${n(d, 3)}\\ \\mu$m, ${d < 5 ? 'too thin to polish easily, which is why multi-order or compound plates are common' : 'a thin slice that has to be polished flat'}.`, `$d = ${lam}/(${frac[0]} \\times ${dn}) = ${n(d, 3)}\\ \\mu$m で、${d < 5 ? '磨くのが難しいほど薄いので、多次の板や貼り合わせの板がよく使われます' : '平らに磨き上げる必要のある薄い板です'}。`]],
@@ -167,7 +167,7 @@
           q: [`For ${mat} ($n_o = ${no}$, $n_e = ${ne}$), what is the largest possible walk-off angle? In degrees, two decimals.`, `${ja}（$n_o = ${no}$、$n_e = ${ne}$）で、ウォークオフ角が最大でいくらになりますか。度で、小数第 2 位まで答えてください。`],
           a: { type: 'num', v: rm / DEG, tol: 0.006, unit: ['°', '°'] },
           hint: ['Maximize $\\theta_r - \\theta$ with $\\tan\\theta_r = (n_o/n_e)^2\\tan\\theta$; it happens at $\\tan\\theta = n_e/n_o$.', '$\\tan\\theta_r = (n_o/n_e)^2\\tan\\theta$ のもとで $\\theta_r - \\theta$ を最大にします。最大は $\\tan\\theta = n_e/n_o$ で起きます。'],
-          sol: [[`At $\\tan\\theta = n_e/n_o$, $\\theta = ${n(tm / DEG, 2)}^\\circ$, and $\\tan\\rho_{\\max} = |n_o^2 - n_e^2|/(2n_on_e)$.`, `$\\tan\\theta = n_e/n_o$、つまり $\\theta = ${n(tm / DEG, 2)}^\\circ$ で、$\\tan\\rho_{\\max} = |n_o^2 - n_e^2|/(2n_on_e)$ です。`], [`$\\tan\\rho_{\\max} = ${n(Math.abs(no * no - ne * ne), 4)}/${n(2 * no * ne, 4)} = ${n(Math.tan(rm), 4)}$, so $\\rho_{\\max} = ${n(rm / DEG, 2)}^\\circ$.`, `$\\tan\\rho_{\\max} = ${n(Math.abs(no * no - ne * ne), 4)}/${n(2 * no * ne, 4)} = ${n(Math.tan(rm), 4)}$ なので、$\\rho_{\\max} = ${n(rm / DEG, 2)}^\\circ$ です。`], [rm / DEG > 2 ? 'A strongly birefringent crystal: a few millimetres separate the beams cleanly.' : 'Weakly birefringent: the beams barely separate, though the phase difference is still large enough for wave plates.', rm / DEG > 2 ? '複屈折が大きい結晶で、数ミリメートルの厚さでビームがはっきり分かれます。' : '複屈折が小さく、ビームはほとんど分かれませんが、位相差は波長板に使うには十分な大きさです。']],
+          sol: [[`At $\\tan\\theta = n_e/n_o$, $\\theta = ${n(tm / DEG, 2)}^\\circ$, and $\\tan\\rho_{\\max} = |n_o^2 - n_e^2|/(2n_on_e)$.`, `$\\tan\\theta = n_e/n_o$、つまり $\\theta = ${n(tm / DEG, 2)}^\\circ$ で、$\\tan\\rho_{\\max} = |n_o^2 - n_e^2|/(2n_on_e)$ です。`], [`$\\tan\\rho_{\\max} = ${n(Math.abs(no * no - ne * ne), 4)}/${n(2 * no * ne, 4)} = ${n(Math.tan(rm), 4)}$, so $\\rho_{\\max} = ${n(rm / DEG, 2)}^\\circ$.`, `$\\tan\\rho_{\\max} = ${n(Math.abs(no * no - ne * ne), 4)}/${n(2 * no * ne, 4)} = ${n(Math.tan(rm), 4)}$ なので、$\\rho_{\\max} = ${n(rm / DEG, 2)}^\\circ$ です。`], [rm / DEG > 2 ? 'A strongly birefringent crystal: a few millimeters separate the beams cleanly.' : 'Weakly birefringent: the beams barely separate, though the phase difference is still large enough for wave plates.', rm / DEG > 2 ? '複屈折が大きい結晶で、数ミリメートルの厚さでビームがはっきり分かれます。' : '複屈折が小さく、ビームはほとんど分かれませんが、位相差は波長板に使うには十分な大きさです。']],
         };
       }
       if (form === 1) {
@@ -198,15 +198,15 @@
       if (form === 0) {
         const d = r.step(5, 60, 0.5), N = (2 * d) / lam;
         return {
-          q: [`In a Michelson interferometer lit at $\\lambda = ${lam}\\ \\mu$m, the movable mirror is moved $${d}\\ \\mu$m. How many fringes pass the centre of the field? One decimal.`, `$\\lambda = ${lam}\\ \\mu$m の光で照らしたマイケルソン干渉計で、可動鏡を $${d}\\ \\mu$m 動かします。視野の中心を縞が何本通り過ぎますか。小数第 1 位まで答えてください。`],
+          q: [`In a Michelson interferometer lit at $\\lambda = ${lam}\\ \\mu$m, the movable mirror is moved $${d}\\ \\mu$m. How many fringes pass the center of the field? One decimal.`, `$\\lambda = ${lam}\\ \\mu$m の光で照らしたマイケルソン干渉計で、可動鏡を $${d}\\ \\mu$m 動かします。視野の中心を縞が何本通り過ぎますか。小数第 1 位まで答えてください。`],
           a: { type: 'num', v: N, tol: 0.06 },
           hint: ['The light goes to the mirror and back, so the path changes by twice the mirror travel.', '光は鏡まで行って戻るので、光路は鏡の移動の 2 倍だけ変わります。'],
-          sol: [[`$\\Delta = 2d = ${n(2 * d, 1)}\\ \\mu$m.`, `$\\Delta = 2d = ${n(2 * d, 1)}\\ \\mu$m です。`], [`One fringe per wavelength of path: $N = ${n(2 * d, 1)}/${lam} = ${n(N, 1)}$. Counting fringes is how the metre was once compared with a wavelength of light.`, `光路 1 波長ごとに 1 本なので、$N = ${n(2 * d, 1)}/${lam} = ${n(N, 1)}$ です。かつてメートルは、このように縞を数えて光の波長と比べられました。`]],
+          sol: [[`$\\Delta = 2d = ${n(2 * d, 1)}\\ \\mu$m.`, `$\\Delta = 2d = ${n(2 * d, 1)}\\ \\mu$m です。`], [`One fringe per wavelength of path: $N = ${n(2 * d, 1)}/${lam} = ${n(N, 1)}$. Counting fringes is how the meter was once compared with a wavelength of light.`, `光路 1 波長ごとに 1 本なので、$N = ${n(2 * d, 1)}/${lam} = ${n(N, 1)}$ です。かつてメートルは、このように縞を数えて光の波長と比べられました。`]],
         };
       }
       const N = r.int(20, 900), d = (N * lam) / 2;
       return {
-        q: [`While the mirror moves, $${N}$ fringes are counted with light of $\\lambda = ${lam}\\ \\mu$m. How far did the mirror move? In micrometres, two decimals.`, `鏡を動かす間に、$\\lambda = ${lam}\\ \\mu$m の光で縞が $${N}$ 本数えられました。鏡はどれだけ動きましたか。マイクロメートルで、小数第 2 位まで答えてください。`],
+        q: [`While the mirror moves, $${N}$ fringes are counted with light of $\\lambda = ${lam}\\ \\mu$m. How far did the mirror move? In micrometers, two decimals.`, `鏡を動かす間に、$\\lambda = ${lam}\\ \\mu$m の光で縞が $${N}$ 本数えられました。鏡はどれだけ動きましたか。マイクロメートルで、小数第 2 位まで答えてください。`],
         a: { type: 'num', v: d, tol: 0.006, unit: ['µm', 'µm'] },
         hint: ['Each fringe is one wavelength of path, half a wavelength of mirror travel.', '縞 1 本は光路で 1 波長、鏡の移動で半波長です。'],
         sol: [[`$d = N\\lambda/2 = ${N} \\times ${lam}/2$.`, `$d = N\\lambda/2 = ${N} \\times ${lam}/2$ です。`], [`$d = ${n(d, 2)}\\ \\mu$m, measured to a fraction of a wavelength without touching anything.`, `$d = ${n(d, 2)}\\ \\mu$m で、何にも触れずに波長以下の精度で測れます。`]],
@@ -217,9 +217,9 @@
       if (form === 0) {
         const [lam, dl, en, ja] = r.pick([[0.546, 10, 'a 10 nm interference filter', '10 nm 幅の干渉フィルター'], [0.65, 2, 'a 2 nm filter', '2 nm 幅のフィルター'], [0.85, 40, 'a near-infrared LED', '近赤外 LED'], [0.55, 100, 'white light', '白色光'], [1.55, 0.8, 'a telecom laser diode', '通信用レーザーダイオード'], [0.633, 0.002, 'a helium-neon laser', 'ヘリウムネオンレーザー']]), Lc = (lam * lam) / (dl * 1e-3);
         return {
-          q: [`Estimate the coherence length $\\lambda^2/\\Delta\\lambda$ of ${en} at $\\lambda = ${lam}\\ \\mu$m with $\\Delta\\lambda = ${dl}$ nm. In micrometres.`, `$\\lambda = ${lam}\\ \\mu$m、$\\Delta\\lambda = ${dl}$ nm の${ja}のコヒーレンス長 $\\lambda^2/\\Delta\\lambda$ を見積もってください。マイクロメートルで答えてください。`],
+          q: [`Estimate the coherence length $\\lambda^2/\\Delta\\lambda$ of ${en} at $\\lambda = ${lam}\\ \\mu$m with $\\Delta\\lambda = ${dl}$ nm. In micrometers.`, `$\\lambda = ${lam}\\ \\mu$m、$\\Delta\\lambda = ${dl}$ nm の${ja}のコヒーレンス長 $\\lambda^2/\\Delta\\lambda$ を見積もってください。マイクロメートルで答えてください。`],
           a: { type: 'num', v: Lc, rel: 0.005, unit: ['µm', 'µm'] },
-          hint: ['Put both lengths in micrometres: $\\Delta\\lambda = ' + dl / 1000 + '\\ \\mu$m.', '両方の長さをマイクロメートルにそろえます。$\\Delta\\lambda = ' + dl / 1000 + '\\ \\mu$m です。'],
+          hint: ['Put both lengths in micrometers: $\\Delta\\lambda = ' + dl / 1000 + '\\ \\mu$m.', '両方の長さをマイクロメートルにそろえます。$\\Delta\\lambda = ' + dl / 1000 + '\\ \\mu$m です。'],
           sol: [[`$L_c = ${lam}^2/${dl / 1000} = ${n(lam * lam, 4)}/${dl / 1000}$.`, `$L_c = ${lam}^2/${dl / 1000} = ${n(lam * lam, 4)}/${dl / 1000}$ です。`], [`$L_c = ${n(Lc, 1)}\\ \\mu$m${Lc > 1e4 ? `, that is ${n(Lc / 1e4, 1)} cm` : ''}: fringes survive only while the path difference stays well inside this.`, `$L_c = ${n(Lc, 1)}\\ \\mu$m${Lc > 1e4 ? `、つまり ${n(Lc / 1e4, 1)} cm` : ''} です。縞が残るのは、光路差がこれより十分小さい間だけです。`]],
           set: dl === 10 ? { src: 2 } : dl === 100 ? { src: 3 } : dl < 0.01 ? { src: 0 } : undefined,
         };
@@ -236,7 +236,7 @@
       }
       const [l1, l2, en, ja] = r.pick([[0.58900, 0.58959, 'the sodium D lines', 'ナトリウムの D 線'], [0.57696, 0.57907, 'the mercury yellow doublet', '水銀の黄色の二重線'], [0.76649, 0.76990, 'the potassium resonance lines', 'カリウムの共鳴線'], [0.85211, 0.89435, 'the caesium D lines', 'セシウムの D 線']]), per = (l1 * l2) / (l2 - l1), mir = per / 2;
       return {
-        q: [`How far must the mirror move between successive visibility minima for ${en}, at $${l1}$ and $${l2}\\ \\mu$m? In micrometres, to the nearest micrometre.`, `${ja}（$${l1}$ と $${l2}\\ \\mu$m）では、可視度が最小になる位置から次の最小の位置まで、鏡をどれだけ動かす必要がありますか。マイクロメートルで、1 の位まで答えてください。`],
+        q: [`How far must the mirror move between successive visibility minima for ${en}, at $${l1}$ and $${l2}\\ \\mu$m? In micrometers, to the nearest micrometer.`, `${ja}（$${l1}$ と $${l2}\\ \\mu$m）では、可視度が最小になる位置から次の最小の位置まで、鏡をどれだけ動かす必要がありますか。マイクロメートルで、1 の位まで答えてください。`],
         a: { type: 'num', v: mir, tol: 0.6, unit: ['µm', 'µm'] },
         hint: ['The two fringe patterns slip by one fringe when the path changes by $1/(\\sigma_1 - \\sigma_2) = \\lambda_1\\lambda_2/(\\lambda_2 - \\lambda_1)$.', '光路が $1/(\\sigma_1 - \\sigma_2) = \\lambda_1\\lambda_2/(\\lambda_2 - \\lambda_1)$ 変わると、2 組の縞は 1 本ずれます。'],
         sol: [[`Beat period in path: $${l1} \\times ${l2}/(${l2} - ${l1}) = ${n(per, 1)}\\ \\mu$m.`, `光路でのうなりの周期は $${l1} \\times ${l2}/(${l2} - ${l1}) = ${n(per, 1)}\\ \\mu$m です。`], [`The mirror moves half of that: $${n(mir, 0)}\\ \\mu$m. Michelson used exactly this to measure the splitting of spectral lines.`, `鏡の移動はその半分で、$${n(mir, 0)}\\ \\mu$m です。マイケルソンは、まさにこの方法でスペクトル線の分裂を測りました。`]],
@@ -265,7 +265,7 @@
       if (form === 1) {
         const Lc = r.pick([3.1, 10, 29.8, 80]), V = r.pick([0.1, 0.2, 0.3, 0.5, 0.7, 0.9]), D = Lc * Math.sqrt(Math.log(1 / V) / KG);
         return {
-          q: [`For a Gaussian source with $L_c = ${Lc}\\ \\mu$m, at what path difference has the visibility fallen to $${V}$? In micrometres, two decimals.`, `$L_c = ${Lc}\\ \\mu$m のガウス型光源で、可視度が $${V}$ まで下がるのは光路差がいくらのときですか。マイクロメートルで、小数第 2 位まで答えてください。`],
+          q: [`For a Gaussian source with $L_c = ${Lc}\\ \\mu$m, at what path difference has the visibility fallen to $${V}$? In micrometers, two decimals.`, `$L_c = ${Lc}\\ \\mu$m のガウス型光源で、可視度が $${V}$ まで下がるのは光路差がいくらのときですか。マイクロメートルで、小数第 2 位まで答えてください。`],
           a: { type: 'num', v: D, tol: 0.006, unit: ['µm', 'µm'] },
           hint: ['Take logarithms of $V = \\exp[-3.560(\\Delta/L_c)^2]$.', '$V = \\exp[-3.560(\\Delta/L_c)^2]$ の対数をとります。'],
           sol: [[`$(\\Delta/L_c)^2 = \\ln(1/V)/3.560 = ${n(Math.log(1 / V), 4)}/3.560 = ${n(Math.log(1 / V) / KG, 4)}$.`, `$(\\Delta/L_c)^2 = \\ln(1/V)/3.560 = ${n(Math.log(1 / V), 4)}/3.560 = ${n(Math.log(1 / V) / KG, 4)}$ です。`], [`$\\Delta = ${Lc} \\times ${n(Math.sqrt(Math.log(1 / V) / KG), 4)} = ${n(D, 2)}\\ \\mu$m.`, `$\\Delta = ${Lc} \\times ${n(Math.sqrt(Math.log(1 / V) / KG), 4)} = ${n(D, 2)}\\ \\mu$m です。`]],
@@ -274,7 +274,7 @@
       }
       const lam = r.pick([0.5, 0.6, 0.55, 0.65]), k = (2 / lam);
       return {
-        q: [`For perfectly monochromatic light of $\\lambda = ${lam}\\ \\mu$m, write the detector signal $I/\\bar I$ as a function of the mirror displacement $x = d$ in micrometres.`, `$\\lambda = ${lam}\\ \\mu$m の完全な単色光について、検出器の信号 $I/\\bar I$ を、マイクロメートル単位の鏡の変位 $x = d$ の関数として書いてください。`],
+        q: [`For perfectly monochromatic light of $\\lambda = ${lam}\\ \\mu$m, write the detector signal $I/\\bar I$ as a function of the mirror displacement $x = d$ in micrometers.`, `$\\lambda = ${lam}\\ \\mu$m の完全な単色光について、検出器の信号 $I/\\bar I$ を、マイクロメートル単位の鏡の変位 $x = d$ の関数として書いてください。`],
         a: { type: 'expr', v: `1+cos(4*pi*x/${lam})`, vars: ['x'], dom: { x: [0.05, 1.5] }, lhs: ['$I/\\bar I =$', '$I/\\bar I =$'] },
         hint: ['The path difference is twice the mirror displacement.', '光路差は鏡の変位の 2 倍です。'],
         sol: [[`$\\Delta = 2x$, so $I/\\bar I = 1 + \\cos(2\\pi\\Delta/\\lambda) = 1 + \\cos(4\\pi x/${lam})$.`, `$\\Delta = 2x$ なので $I/\\bar I = 1 + \\cos(2\\pi\\Delta/\\lambda) = 1 + \\cos(4\\pi x/${lam})$ です。`], [`That is $1 + \\cos(${n(2 * k, 4)}\\pi x)$: a fringe for every $${lam / 2}\\ \\mu$m of mirror travel, with visibility one for ever.`, `つまり $1 + \\cos(${n(2 * k, 4)}\\pi x)$ で、鏡が $${lam / 2}\\ \\mu$m 動くごとに縞が 1 本現れ、可視度はいつまでも 1 です。`]],

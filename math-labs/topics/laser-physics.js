@@ -119,9 +119,9 @@
     if (st.frame && st.frame.isConnected) return st;
     ctx.host.replaceChildren();
     st.frame = L.h('div', '', ctx.host);
-    st.cap1 = L.h('p', 'lab-cap', st.frame, T('The cavity: two concave mirrors (radius of curvature 1 m), the gain tube between them, and the beam of the mode nearest line centre, its width drawn about 150 times larger than its length. Bright bands mark the antinodes of the standing wave, drawn with 12 half-wavelengths; a real He–Ne cavity holds about a million. Drag the gold handle to move the right-hand mirror.', '共振器です。二枚の凹面鏡（曲率半径 1 m）、その間の利得管、そして線中心に最も近いモードのビームを示します。ビームの太さは長さの約 150 倍に拡大しています。明るい帯は定在波の腹で、半波長 12 個で描いています。実際のヘリウムネオン共振器にはおよそ百万個が入ります。金色のハンドルをドラッグすると右の鏡が動きます。'));
+    st.cap1 = L.h('p', 'lab-cap', st.frame, T('The cavity: two concave mirrors (radius of curvature 1 m), the gain tube between them, and the beam of the mode nearest line center, its width drawn about 150 times larger than its length. Bright bands mark the antinodes of the standing wave, drawn with 12 half-wavelengths; a real He–Ne cavity holds about a million. Drag the gold handle to move the right-hand mirror.', '共振器です。二枚の凹面鏡（曲率半径 1 m）、その間の利得管、そして線中心に最も近いモードのビームを示します。ビームの太さは長さの約 150 倍に拡大しています。明るい帯は定在波の腹で、半波長 12 個で描いています。実際のヘリウムネオン共振器にはおよそ百万個が入ります。金色のハンドルをドラッグすると右の鏡が動きます。'));
     st.v3 = L.h('div', '', st.frame);
-    st.cap2 = L.h('p', 'lab-cap', st.frame, T('The spectrum near 632.8 nm: Doppler-broadened gain per pass (orange), the loss it must beat (dashed), the cavity resonances (blue), and the modes that lase (gold). Frequencies are offsets from line centre.', '632.8 nm 付近のスペクトルです。ドップラー広がりをもつ一往路あたりの利得（橙）、それが上回るべき損失（破線）、共振器の共鳴（青）、そして発振するモード（金）を示します。周波数は線中心からのずれです。'));
+    st.cap2 = L.h('p', 'lab-cap', st.frame, T('The spectrum near 632.8 nm: Doppler-broadened gain per pass (orange), the loss it must beat (dashed), the cavity resonances (blue), and the modes that lase (gold). Frequencies are offsets from line center.', '632.8 nm 付近のスペクトルです。ドップラー広がりをもつ一往路あたりの利得（橙）、それが上回るべき損失（破線）、共振器の共鳴（青）、そして発振するモード（金）を示します。周波数は線中心からのずれです。'));
     st.d2 = L.h('div', '', st.frame);
     st.leg = L.h('div', '', st.frame);
     return st;
@@ -175,7 +175,7 @@
       ], !las.length
         ? T(`No mode lases: the peak gain ${fmt(100 * G0, 3)}% per pass is below the mirror loss ${fmt(100 * Gth, 3)}%. Raise the gain or the reflectivity.`, `発振するモードはありません。一往路あたりのピーク利得 ${fmt(100 * G0, 3)}% が鏡の損失 ${fmt(100 * Gth, 3)}% を下回っています。利得か反射率を上げてください。`)
         : las.length === 1
-          ? T('A single longitudinal mode: the cavity is short enough that only one resonance fits under the part of the gain curve above threshold. Nudge the mirror by a fraction of a wavelength and the comb slides, and the laser hops to the neighbouring mode.', '単一の縦モードです。共振器が十分短いので、利得曲線のうちしきい値を超える部分には共鳴が一つしか入りません。鏡を波長の何分の一か動かすと櫛が滑り、レーザーは隣のモードへ跳び移ります。')
+          ? T('A single longitudinal mode: the cavity is short enough that only one resonance fits under the part of the gain curve above threshold. Nudge the mirror by a fraction of a wavelength and the comb slides, and the laser hops to the neighboring mode.', '単一の縦モードです。共振器が十分短いので、利得曲線のうちしきい値を超える部分には共鳴が一つしか入りません。鏡を波長の何分の一か動かすと櫛が滑り、レーザーは隣のモードへ跳び移ります。')
           : T(`${las.length} modes lase at once. Each sees its own slice of atoms with the right Doppler shift, so in this inhomogeneously broadened gas they do not compete; lengthen the cavity and more resonances fit under the gain.`, `${las.length} 個のモードが同時に発振します。各モードはちょうどよいドップラーずれをもつ原子の一部だけを見るので、この不均一広がりの気体では互いに競合しません。共振器を長くすると、利得の下により多くの共鳴が入ります。`));
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.36, maxH: 330, camera: narrowView() ? [0.9, -15.5, 5.1] : [0.2, -5.5, 1.85], target: [0.15, 0, -0.05], fov: 29,
@@ -218,7 +218,7 @@
           st.lo.set([Math.min(2.9, x2 + 0.45), 0, wo + 0.05]);
           st.h.at([x2, 0, AP + 0.1]);
         },
-        fallback() { st.flat = true; st.cap1.textContent = T('The cavity: two mirrors, the gain tube between them, and the standing wave of the mode nearest line centre. Drag the right-hand mirror. The wave is drawn with 12 half-wavelengths; a real He–Ne cavity holds about a million.', '共振器です。二枚の鏡、その間の利得管、そして線中心に最も近いモードの定在波を示します。右の鏡をドラッグしてください。波は半波長 12 個で描いています。実際のヘリウムネオン共振器にはおよそ百万個が入ります。'); cavFlat(ctx, st, v, las, excess); },
+        fallback() { st.flat = true; st.cap1.textContent = T('The cavity: two mirrors, the gain tube between them, and the standing wave of the mode nearest line center. Drag the right-hand mirror. The wave is drawn with 12 half-wavelengths; a real He–Ne cavity holds about a million.', '共振器です。二枚の鏡、その間の利得管、そして線中心に最も近いモードの定在波を示します。右の鏡をドラッグしてください。波は半波長 12 個で描いています。実際のヘリウムネオン共振器にはおよそ百万個が入ります。'); cavFlat(ctx, st, v, las, excess); },
       });
     },
   };

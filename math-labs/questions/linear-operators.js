@@ -226,7 +226,7 @@
           a: { type: 'num', v: ask ? (s1 + s2) / 2 : gs, tol: 1e-6 },
           hint: ['The characteristic polynomial is $\\lambda^2 - (s_1+s_2)\\lambda + s_1s_2 + g^2$; look at its discriminant.', '特性多項式は $\\lambda^2 - (s_1+s_2)\\lambda + s_1s_2 + g^2$ です。判別式を見ます。'],
           sol: [[`The eigenvalues are $\\tfrac{s_1+s_2}{2} \\pm \\sqrt{\\left(\\tfrac{s_1-s_2}{2}\\right)^2 - g^2}$, here $${n((s1 + s2) / 2)} \\pm \\sqrt{${n(gs * gs)} - g^2}$.`, `固有値は $\\tfrac{s_1+s_2}{2} \\pm \\sqrt{\\left(\\tfrac{s_1-s_2}{2}\\right)^2 - g^2}$ で、ここでは $${n((s1 + s2) / 2)} \\pm \\sqrt{${n(gs * gs)} - g^2}$ です。`],
-            [`They collide at $g = ${n(gs)}$, at the value $${n((s1 + s2) / 2)}$. There $A$ is not diagonalisable: the two eigenvectors have merged into one, the same Jordan block as in the third experiment.`, `$g = ${n(gs)}$ で値 $${n((s1 + s2) / 2)}$ において衝突します。そこでは $A$ は対角化できません。二つの固有ベクトルが一つに合わさっていて、3 番目の実験と同じジョルダン細胞です。`]],
+            [`They collide at $g = ${n(gs)}$, at the value $${n((s1 + s2) / 2)}$. There $A$ is not diagonalizable: the two eigenvectors have merged into one, the same Jordan block as in the third experiment.`, `$g = ${n(gs)}$ で値 $${n((s1 + s2) / 2)}$ において衝突します。そこでは $A$ は対角化できません。二つの固有ベクトルが一つに合わさっていて、3 番目の実験と同じジョルダン細胞です。`]],
         };
       }
       if (form === 1) {
@@ -314,7 +314,7 @@
         return {
           q: [`For $A = ${Amat(lam, c, del)}$, compute $(e^{tA})_{12}$ at $t = ${t}$. Four decimals.`, `$A = ${Amat(lam, c, del)}$ について、$t = ${t}$ での $(e^{tA})_{12}$ を計算してください。小数第 4 位まで答えてください。`],
           a: { type: 'num', v, tol: 0.00015 },
-          hint: ['Diagonalise, or check that $c\\,(e^{\\lambda_2 t} - e^{\\lambda_1 t})/(\\lambda_2 - \\lambda_1)$ solves $x_{12}\' = \\lambda_1x_{12} + c\\,e^{\\lambda_2 t}$ with $x_{12}(0) = 0$.', '対角化するか、$c\\,(e^{\\lambda_2 t} - e^{\\lambda_1 t})/(\\lambda_2 - \\lambda_1)$ が $x_{12}(0) = 0$ で $x_{12}\' = \\lambda_1x_{12} + c\\,e^{\\lambda_2 t}$ を満たすことを確かめます。'],
+          hint: ['Diagonalize, or check that $c\\,(e^{\\lambda_2 t} - e^{\\lambda_1 t})/(\\lambda_2 - \\lambda_1)$ solves $x_{12}\' = \\lambda_1x_{12} + c\\,e^{\\lambda_2 t}$ with $x_{12}(0) = 0$.', '対角化するか、$c\\,(e^{\\lambda_2 t} - e^{\\lambda_1 t})/(\\lambda_2 - \\lambda_1)$ が $x_{12}(0) = 0$ で $x_{12}\' = \\lambda_1x_{12} + c\\,e^{\\lambda_2 t}$ を満たすことを確かめます。'],
           sol: [[`$(e^{tA})_{12} = c\\,\\dfrac{e^{(\\lambda+\\delta)t} - e^{\\lambda t}}{\\delta}$ with $\\lambda = ${n(lam)}$, $\\delta = ${n(del)}$, $c = ${n(c)}$.`, `$\\lambda = ${n(lam)}$、$\\delta = ${n(del)}$、$c = ${n(c)}$ として $(e^{tA})_{12} = c\\,\\dfrac{e^{(\\lambda+\\delta)t} - e^{\\lambda t}}{\\delta}$ です。`],
             [`$= ${n(c)} \\cdot \\dfrac{e^{${n((lam + del) * t)}} - e^{${n(lam * t)}}}{${n(del)}} = ${n(v, 4)}$.`, `$= ${n(c)} \\cdot \\dfrac{e^{${n((lam + del) * t)}} - e^{${n(lam * t)}}}{${n(del)}} = ${n(v, 4)}$ です。`],
             [`Compare the Jordan limit $c\\,t\\,e^{\\lambda t} = ${n(c * t * Math.exp(lam * t), 4)}$: the divided difference is close to the derivative when $\\delta t$ is small.`, `ジョルダンの極限 $c\\,t\\,e^{\\lambda t} = ${n(c * t * Math.exp(lam * t), 4)}$ と比べてください。$\\delta t$ が小さいとき、差分商は微分に近くなります。`]],
@@ -336,7 +336,7 @@
       }
       const c = r.pick([0.5, 1, 1.5, 2]), del = r.pick([-1, -0.5, -0.25, -0.1, 0.1, 0.25, 0.5, 1]), th = Math.atan2(Math.abs(del), c), k = 1 / Math.tan(th / 2);
       return {
-        q: [`$A = ${Amat(-0.4, c, del)}$ is diagonalised by $V$ whose columns are the unit eigenvectors. Find the condition number $\\kappa(V) = \\sigma_{\\max}/\\sigma_{\\min}$. Three decimals.`, `$A = ${Amat(-0.4, c, del)}$ は、単位固有ベクトルを列とする $V$ で対角化されます。条件数 $\\kappa(V) = \\sigma_{\\max}/\\sigma_{\\min}$ を求めてください。小数第 3 位まで答えてください。`],
+        q: [`$A = ${Amat(-0.4, c, del)}$ is diagonalized by $V$ whose columns are the unit eigenvectors. Find the condition number $\\kappa(V) = \\sigma_{\\max}/\\sigma_{\\min}$. Three decimals.`, `$A = ${Amat(-0.4, c, del)}$ は、単位固有ベクトルを列とする $V$ で対角化されます。条件数 $\\kappa(V) = \\sigma_{\\max}/\\sigma_{\\min}$ を求めてください。小数第 3 位まで答えてください。`],
         a: { type: 'num', v: k, tol: 0.0015 },
         hint: ['For two unit vectors at angle $\\theta$, $V^{\\mathsf T}V = \\begin{pmatrix}1&\\cos\\theta\\\\\\cos\\theta&1\\end{pmatrix}$.', '角 $\\theta$ をなす二つの単位ベクトルでは $V^{\\mathsf T}V = \\begin{pmatrix}1&\\cos\\theta\\\\\\cos\\theta&1\\end{pmatrix}$ です。'],
         sol: [[`The eigenvectors are $(1, 0)$ and $(${n(c)}, ${n(del)})$, at angle $\\theta = \\arctan(${n(Math.abs(del))}/${n(c)}) = ${n(th * 180 / Math.PI, 2)}^\\circ$.`, `固有ベクトルは $(1, 0)$ と $(${n(c)}, ${n(del)})$ で、なす角は $\\theta = \\arctan(${n(Math.abs(del))}/${n(c)}) = ${n(th * 180 / Math.PI, 2)}^\\circ$ です。`],

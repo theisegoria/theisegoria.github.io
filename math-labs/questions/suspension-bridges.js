@@ -59,10 +59,10 @@
       if (form === 1) {
         const extra = (8 / 3) * s * s * L;
         return {
-          q: [`Using the first two terms of $s = L(1 + \\tfrac83n^2 - \\cdots)$, how much longer than the span $${L}$ m is a parabolic cable with $n = ${n(s, 3)}$? In metres.`, `$s = L(1 + \\tfrac83n^2 - \\cdots)$ の最初の 2 項を使うと、$n = ${n(s, 3)}$ の放物線のケーブルは径間 $${L}$ m よりどれだけ長いですか。m で答えてください。`],
+          q: [`Using the first two terms of $s = L(1 + \\tfrac83n^2 - \\cdots)$, how much longer than the span $${L}$ m is a parabolic cable with $n = ${n(s, 3)}$? In meters.`, `$s = L(1 + \\tfrac83n^2 - \\cdots)$ の最初の 2 項を使うと、$n = ${n(s, 3)}$ の放物線のケーブルは径間 $${L}$ m よりどれだけ長いですか。m で答えてください。`],
           a: { type: 'num', v: extra, rel: 0.004, unit: ['m', 'm'] },
           hint: ['$s - L \\approx \\tfrac83n^2L$.', '$s - L \\approx \\tfrac83n^2L$ です。'],
-          sol: [[`$\\tfrac83\\times${n(s, 3)}^2\\times${L} = ${n(extra, 4)}$ m.`, `$\\tfrac83\\times${n(s, 3)}^2\\times${L} = ${n(extra, 4)}$ m です。`], ['The next term, $-\\tfrac{32}{5}n^4L$, changes this by well under a metre: the cable is only a few per cent longer than the span.', '次の項 $-\\tfrac{32}{5}n^4L$ による変化は 1 m よりずっと小さく、ケーブルは径間より数 % 長いだけです。']],
+          sol: [[`$\\tfrac83\\times${n(s, 3)}^2\\times${L} = ${n(extra, 4)}$ m.`, `$\\tfrac83\\times${n(s, 3)}^2\\times${L} = ${n(extra, 4)}$ m です。`], ['The next term, $-\\tfrac{32}{5}n^4L$, changes this by well under a meter: the cable is only a few per cent longer than the span.', '次の項 $-\\tfrac{32}{5}n^4L$ による変化は 1 m よりずっと小さく、ケーブルは径間より数 % 長いだけです。']],
           set: { L, n: s },
         };
       }
@@ -97,7 +97,7 @@
       if (form === 2) {
         const L = r.step(400, 2000, 10), s = rd(r.step(0.06, 0.16, 0.002)), f = s * L, gap = (f * s * s) / 3;
         return {
-          q: [`A cable of span $${L}$ m and sag ratio $${n(s, 3)}$ hangs under its own weight (a catenary). To leading order, by how much does it depart from the parabola with the same span and sag? In metres.`, `径間 $${L}$ m、サグ比 $${n(s, 3)}$ のケーブルが自重で垂れています（カテナリー）。最低次の近似で、同じ径間とサグの放物線からどれだけずれますか。m で答えてください。`],
+          q: [`A cable of span $${L}$ m and sag ratio $${n(s, 3)}$ hangs under its own weight (a catenary). To leading order, by how much does it depart from the parabola with the same span and sag? In meters.`, `径間 $${L}$ m、サグ比 $${n(s, 3)}$ のケーブルが自重で垂れています（カテナリー）。最低次の近似で、同じ径間とサグの放物線からどれだけずれますか。m で答えてください。`],
           a: { type: 'num', v: gap, rel: 0.02, unit: ['m', 'm'] },
           hint: ['Expand $\\cosh$ to $x^4$; the largest gap is about $fn^2/3$.', '$\\cosh$ を $x^4$ まで展開します。最大のずれは約 $fn^2/3$ です。'],
           sol: [['$a(\\cosh(x/a) - 1) = x^2/2a + x^4/24a^3 + \\cdots$; matching the sag leaves a quartic correction that peaks at $x^2 = L^2/8$.', '$a(\\cosh(x/a) - 1) = x^2/2a + x^4/24a^3 + \\cdots$ で、サグを合わせると 4 次の補正が残り、$x^2 = L^2/8$ で最大になります。'], [`Its size is $f n^2/3 = ${n(f, 2)}\\times${n(s, 3)}^2/3 = ${n(gap, 4)}$ m, only $${n((100 * s * s) / 3, 3)}\\%$ of the sag: the two curves agree to second order in $n$.`, `その大きさは $f n^2/3 = ${n(f, 2)}\\times${n(s, 3)}^2/3 = ${n(gap, 4)}$ m で、サグのわずか $${n((100 * s * s) / 3, 3)}\\%$ です。二つの曲線は $n$ の 2 次まで一致します。`]],
@@ -186,7 +186,7 @@
         };
       }
       if (form === 1) return {
-        q: ['Write the frequency in Hz of the first antisymmetric vertical mode as a function of the sag $f$ in metres ($g = 9.81$).', '最初の逆対称鉛直モードの振動数（Hz）を、サグ $f$（m）の関数として書いてください（$g = 9.81$）。'],
+        q: ['Write the frequency in Hz of the first antisymmetric vertical mode as a function of the sag $f$ in meters ($g = 9.81$).', '最初の逆対称鉛直モードの振動数（Hz）を、サグ $f$（m）の関数として書いてください（$g = 9.81$）。'],
         a: { type: 'expr', v: 'sqrt(9.81/(8*f))', vars: ['f'], dom: { f: [20, 250] }, lhs: ['$f_1 =$', '$f_1 =$'] },
         hint: ['$\\omega = 2\\pi c/L$ with $c^2 = gL^2/8f$.', '$c^2 = gL^2/8f$ として $\\omega = 2\\pi c/L$ です。'],
         sol: [['$f_1 = \\omega/2\\pi = c/L = \\sqrt{gL^2/8f}/L$.', '$f_1 = \\omega/2\\pi = c/L = \\sqrt{gL^2/8f}/L$ です。'], ['$f_1 = \\sqrt{9.81/(8f)}$: the span length and the mass drop out, just as for a pendulum, whose length here is $8f/4\\pi^2$.', '$f_1 = \\sqrt{9.81/(8f)}$ で、径間の長さと質量は消えます。振り子と同じで、その長さはここでは $8f/4\\pi^2$ です。']],

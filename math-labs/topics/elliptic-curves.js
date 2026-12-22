@@ -352,7 +352,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The torus ℂ/Λ, coloured by the value of ℘ (hue = argument). Re z runs round the axis and Im z round the tube; the blue and teal circles are the lines Im z = 0 and Im z = t/2, where ℘ is real. Drag u and v along them. The doughnut’s proportions are fixed for the picture; τ changes the colouring.', '℘ の値で色づけしたトーラス ℂ/Λ です（色相が偏角）。Re z は軸のまわりを、Im z は管のまわりを回ります。青と青緑の円は ℘ が実数になる直線 Im z = 0 と Im z = t/2 で、u と v をその上でドラッグできます。ドーナツの形は図のために固定しており、τ は色づけを変えます。'));
+        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The torus ℂ/Λ, colored by the value of ℘ (hue = argument). Re z runs round the axis and Im z round the tube; the blue and teal circles are the lines Im z = 0 and Im z = t/2, where ℘ is real. Drag u and v along them. The doughnut’s proportions are fixed for the picture; τ changes the coloring.', '℘ の値で色づけしたトーラス ℂ/Λ です（色相が偏角）。Re z は軸のまわりを、Im z は管のまわりを回ります。青と青緑の円は ℘ が実数になる直線 Im z = 0 と Im z = t/2 で、u と v をその上でドラッグできます。ドーナツの形は図のために固定しており、τ は色づけを変えます。'));
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c2, T('Its image under z ↦ (℘(z), ℘′(z)): the curve y² = 4x³ − g₂x − g₃', 'z ↦ (℘(z), ℘′(z)) による像：曲線 y² = 4x³ − g₂x − g₃'));
         st.g2 = L.h('div', '', st.c2);
@@ -362,7 +362,7 @@
         st.g2.replaceChildren(); st.leg.replaceChildren();
         if (st.flat) {
           st.v3.replaceChildren();
-          st.cap1.textContent = T('The plane coloured by the value of ℘ (hue = argument). The pattern repeats across the dashed period rectangle: this is the torus ℂ/Λ. Drag u and v along the two lines where ℘ is real.', '℘ の値で色づけした平面です（色相が偏角）。模様は点線の周期長方形ごとに繰り返し、これがトーラス ℂ/Λ です。℘ が実数になる二本の線に沿って u と v をドラッグしてください。');
+          st.cap1.textContent = T('The plane colored by the value of ℘ (hue = argument). The pattern repeats across the dashed period rectangle: this is the torus ℂ/Λ. Drag u and v along the two lines where ℘ is real.', '℘ の値で色づけした平面です（色相が偏角）。模様は点線の周期長方形ごとに繰り返し、これがトーラス ℂ/Λ です。℘ が実数になる二本の線に沿って u と v をドラッグしてください。');
           latticeFlat(ctx, st.v3, d);
         }
         latticeCurve(st.g2, d);
@@ -372,7 +372,7 @@
       const d0 = latticeData(v);
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.8, maxH: 470, camera: [-4.95, 2.85, 3.7], target: [0, 0, -0.2], fov: 34,
-        label: T('3D torus coloured by the Weierstrass ℘ function. Drag to rotate.', 'ワイエルシュトラスの ℘ 関数で色づけした 3D のトーラス。ドラッグで回転できます。'),
+        label: T('3D torus colored by the Weierstrass ℘ function. Drag to rotate.', 'ワイエルシュトラスの ℘ 関数で色づけした 3D のトーラス。ドラッグで回転できます。'),
         init(S) {
           st.flat = false;
           const ink = S.colour('ink').clone(), plate = S.colour('plate');

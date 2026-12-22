@@ -371,7 +371,7 @@
           fa.text(xc, -env[ip], T('envelope peak', '包絡線の頂点'), { anchor: 'middle', dy: 16, small: true, c: 'c2', layer: 'over' });
         }
         const xg = vg * t;
-        if (xg > XR - 1) fa.text((XL + XR) / 2, 0.55, T(tx`The packet has left the frame: its centre is now at \(x=v_gt=${fmt(xg, 1)}\).`, tx`波束は図の外に出ました。中心はいま \(x=v_gt=${fmt(xg, 1)}\) にあります。`), { anchor: 'middle', small: true, c: 'muted', layer: 'over' });
+        if (xg > XR - 1) fa.text((XL + XR) / 2, 0.55, T(tx`The packet has left the frame: its center is now at \(x=v_gt=${fmt(xg, 1)}\).`, tx`波束は図の外に出ました。中心はいま \(x=v_gt=${fmt(xg, 1)}\) にあります。`), { anchor: 'middle', small: true, c: 'muted', layer: 'over' });
         fa.text(XR, 1.22, tx`\(t=${fmt(t, 1)}\)`, { anchor: 'end', dx: -6, dy: 14, small: true, c: 'muted', layer: 'over' });
         fb.clear('over');
         fb.hline(t, { c: 'ink', w: 1, op: 0.7, layer: 'over' });
@@ -500,7 +500,7 @@
         ], v.r0 > rMax + 1e-9
           ? T(tx`A mallet of width \(w=${fmt(w, 2)}a\) must land at least \(2.5w\) inside the hoop, so the strike is made at \(r_0=${fmt(rMax, 2)}a\).`, tx`幅 \(w=${fmt(w, 2)}a\) のマレットはフープから \(2.5w\) 以上内側に当てる必要があるので、\(r_0=${fmt(rMax, 2)}a\) で打っています。`)
           : r0 < 0.005
-          ? T(tx`Struck at the centre, every mode with \(m\ge1\) has a nodal diameter through the strike point, so only the axisymmetric modes \((0,n)\) ring.`, tx`中心を打つと、\(m\ge1\) のモードはすべて打点を通る節直径をもつので、軸対称なモード \((0,n)\) だけが鳴ります。`)
+          ? T(tx`Struck at the center, every mode with \(m\ge1\) has a nodal diameter through the strike point, so only the axisymmetric modes \((0,n)\) ring.`, tx`中心を打つと、\(m\ge1\) のモードはすべて打点を通る節直径をもつので、軸対称なモード \((0,n)\) だけが鳴ります。`)
           : T(tx`Each mode keeps the energy the strike gave it for ever (there is no damping here), so the total stays fixed while the shape of the head changes without repeating.`, tx`各モードは打撃で受け取ったエネルギーをずっと保ちます（ここでは減衰はありません）。そのため合計は一定のまま、ヘッドの形は繰り返すことなく変わり続けます。`));
       }
       L.setText(st.cap1, single
@@ -581,7 +581,7 @@
           } else {
             f.handle(st.r0 * Math.cos(st.th0), st.r0 * Math.sin(st.th0), { c: 'hl', label: T('strike point', '打点'), bounds: [-st.rMax, st.rMax, -st.rMax, st.rMax], onDrag: (x, y) => { st.th0 = Math.atan2(y, x); ctx.set('r0', clamp(Math.round(Math.hypot(x, y) * 100) / 100, 0, st.rMax)); } });
           }
-          L.h('p', 'lab-cap', st.v3, T('The drumhead seen from above at one moment, coloured by displacement.', 'ある瞬間のドラムヘッドを上から見た図で、変位で色分けしています。'));
+          L.h('p', 'lab-cap', st.v3, T('The drumhead seen from above at one moment, colored by displacement.', 'ある瞬間のドラムヘッドを上から見た図で、変位で色分けしています。'));
         },
       });
     },

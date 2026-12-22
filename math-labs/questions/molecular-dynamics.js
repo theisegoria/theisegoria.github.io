@@ -196,7 +196,7 @@
       return {
         q: [`With second-order differences on $N = ${N}$ points, the mode $k = ${k}$ travels at $\\tilde k/k = ${n(kt / k, 5)}$ of the true speed. After the wave has gone round the $2\\pi$ domain $${turns}$ time${turns > 1 ? 's' : ''}, how far behind the exact wave is this mode? In units of length.`, `$N = ${N}$ 点の 2 次の差分では、モード $k = ${k}$ は真の速さの $\\tilde k/k = ${n(kt / k, 5)}$ 倍で進みます。波が長さ $2\\pi$ の領域を $${turns}$ 周したとき、このモードは厳密な波からどれだけ遅れていますか。長さの単位で答えてください。`],
         a: { type: 'num', v: lag, rel: 0.01 },
-        hint: ['The distance travelled is $2\\pi$ times the number of turns; the lag is that times $1 - \\tilde k/k$.', '進んだ距離は周回数の $2\\pi$ 倍で、遅れはそれに $1 - \\tilde k/k$ を掛けたものです。'],
+        hint: ['The distance traveled is $2\\pi$ times the number of turns; the lag is that times $1 - \\tilde k/k$.', '進んだ距離は周回数の $2\\pi$ 倍で、遅れはそれに $1 - \\tilde k/k$ を掛けたものです。'],
         sol: [[`Distance $2\\pi\\times${turns} = ${n(2 * PI * turns, 3)}$, and $1 - \\tilde k/k = ${sig(1 - kt / k, 4)}$.`, `距離は $2\\pi\\times${turns} = ${n(2 * PI * turns, 3)}$、$1 - \\tilde k/k = ${sig(1 - kt / k, 4)}$ です。`], [`The lag is $${n(lag, 4)}$, ${lag > 2 * PI / k / 4 ? 'more than a quarter wavelength, enough to wreck the pulse shape' : 'a small but steadily growing phase error'}.`, `遅れは $${n(lag, 4)}$ で、${lag > 2 * PI / k / 4 ? '4 分の 1 波長を超え、パルスの形を壊すのに十分です' : '小さいものの、着実に大きくなる位相の誤差です'}。`]],
         set: { N, tt: turns },
       };

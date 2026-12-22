@@ -119,7 +119,7 @@
     render(ctx, v) {
       const st = frameIG(ctx), a0 = ALPHAS[v.alpha] * DEG, M = mesh(v.z1, v.z2, a0, v.da);
       st.phi ??= 0;
-      st.cap1.textContent = T('The two gears, the driver (blue) turning clockwise seen from above. The gold band is the plane of action between the tip circles: every contact line lies on it. Drag the gold knob on the driven shaft to pull the centres apart.', '二つの歯車で、上から見て駆動歯車（青）が時計回りに回ります。金色の帯は歯先円の間の作用面で、すべての接触線がその上にあります。被動軸の上の金色のつまみをドラッグして中心を引き離してください。');
+      st.cap1.textContent = T('The two gears, the driver (blue) turning clockwise seen from above. The gold band is the plane of action between the tip circles: every contact line lies on it. Drag the gold knob on the driven shaft to pull the centers apart.', '二つの歯車で、上から見て駆動歯車（青）が時計回りに回ります。金色の帯は歯先円の間の作用面で、すべての接触線がその上にあります。被動軸の上の金色のつまみをドラッグして中心を引き離してください。');
       st.cap2.textContent = T('Close-up of the mesh, seen along the axes: the line of action (gold between the tip circles) and the points of contact on it.', '軸の方向から見たかみ合い部の拡大図です。作用線（歯先円の間は金色）とその上の接触点を示します。');
       const rp1 = M.g1.rb / Math.cos(M.ap), rp2 = M.g2.rb / Math.cos(M.ap);
       const P0 = [rp1, 0], zw = 3.2;
@@ -151,14 +151,14 @@
       const nNow = pose(st.phi);
       ctx.readout([
         { k: T('ratio ω₁/ω₂', '速度比 ω₁/ω₂'), v: `${v.z2}/${v.z1} = ${fmt(v.z2 / v.z1, 4)}`, tone: 'key' },
-        { k: T('centre distance', '中心距離'), v: `${fmt(M.a, 2)} m` },
+        { k: T('center distance', '中心距離'), v: `${fmt(M.a, 2)} m` },
         { k: T('operating pressure angle α′', '運転圧力角 α′'), v: `${fmt(M.ap / DEG, 2)}°` },
         { k: T('contact ratio ε', 'かみ合い率 ε'), v: fmt(M.eps, 3), tone: M.eps < 1.2 ? 'warn' : 'good' },
         { k: T('pairs in contact now', '現在接している歯の組'), v: String(nNow) },
         { k: T('backlash ≈ 2Δa tan α′', 'バックラッシュ ≈ 2Δa tan α′'), v: `${fmt(M.backlash, 3)} m` },
       ], v.da > 0
-        ? T(`The centres are ${fmt(v.da, 2)} modules apart from standard. The line of action has tilted to ${fmt(M.ap / DEG, 1)}° and shortened, so fewer pairs overlap (ε = ${fmt(M.eps, 2)}), and the teeth have play; but the base circles are untouched, so the ratio is still exactly ${v.z2}/${v.z1}.`, `中心は標準より ${fmt(v.da, 2)} モジュール離れています。作用線は ${fmt(M.ap / DEG, 1)}° に傾いて短くなり、重なる組は減り（ε = ${fmt(M.eps, 2)}）、歯には遊びが生じます。しかし基礎円は変わらないので、比はなお正確に ${v.z2}/${v.z1} です。`)
-        : T(`At the standard centre distance the pitch circles roll on each other at P. Every contact lies on the gold segment, and a new pair engages before the old one leaves, ${fmt(M.eps, 2)} pairs on average.`, `標準の中心距離ではピッチ円どうしが P で転がり合います。すべての接触は金色の線分上にあり、古い組が離れる前に新しい組がかみ合い始めます。平均 ${fmt(M.eps, 2)} 組です。`));
+        ? T(`The centers are ${fmt(v.da, 2)} modules apart from standard. The line of action has tilted to ${fmt(M.ap / DEG, 1)}° and shortened, so fewer pairs overlap (ε = ${fmt(M.eps, 2)}), and the teeth have play; but the base circles are untouched, so the ratio is still exactly ${v.z2}/${v.z1}.`, `中心は標準より ${fmt(v.da, 2)} モジュール離れています。作用線は ${fmt(M.ap / DEG, 1)}° に傾いて短くなり、重なる組は減り（ε = ${fmt(M.eps, 2)}）、歯には遊びが生じます。しかし基礎円は変わらないので、比はなお正確に ${v.z2}/${v.z1} です。`)
+        : T(`At the standard center distance the pitch circles roll on each other at P. Every contact lies on the gold segment, and a new pair engages before the old one leaves, ${fmt(M.eps, 2)} pairs on average.`, `標準の中心距離ではピッチ円どうしが P で転がり合います。すべての接触は金色の線分上にあり、古い組が離れる前に新しい組がかみ合い始めます。平均 ${fmt(M.eps, 2)} 組です。`));
       if (!st.anim) st.anim = L.animator(st.bar, (dt, t, lab) => { st.phi += dt * 0.25; st.pose(st.phi); lab.textContent = T(`driver turned ${fmt((st.phi / DEG) % 360, 0)}°`, `駆動歯車の回転 ${fmt((st.phi / DEG) % 360, 0)}°`); }, { autoplay: false, initialT: 0, playLabel: T('Turn the gears', '歯車を回す') });
       const key = `${v.z1},${v.z2},${v.alpha}`, zTop = GW / 2 + 2.6;
       const build = (S) => {
@@ -276,10 +276,10 @@
         { k: T('escape wheel', 'がんぎ車'), v: `${fmt(60 * R.esc, 2)} rpm` },
         { k: T('fourth wheel period', '四番車の周期'), v: `${fmt(R.T4, 3)} s`, tone: okS ? 'good' : 'warn' },
         { k: T('seconds hand error', '秒針の誤差'), v: okS ? T('none', 'なし') : `${fmt(secErr, 0)} s/day`, tone: okS ? 'good' : 'warn' },
-        { k: T('centre wheel period', '二番車の周期'), v: `${fmt(R.Tc / 60, 3)} min`, tone: Math.abs(minErr) < 1e-6 ? 'good' : 'warn' },
+        { k: T('center wheel period', '二番車の周期'), v: `${fmt(R.Tc / 60, 3)} min`, tone: Math.abs(minErr) < 1e-6 ? 'good' : 'warn' },
         { k: T('power reserve', 'パワーリザーブ'), v: `${fmt(reserve, 1)} h` },
       ], okS
-        ? T(`z_esc·z₄/(f·p_esc) = ${v.ze}·${v.z4}/(${fmt(fq, 1)}·${v.pe}) = 60 exactly: the seconds hand turns once a minute, and with the fixed 60 : 1 of the centre and third meshes, the minute hand once an hour.`, `z_esc·z₄/(f·p_esc) = ${v.ze}·${v.z4}/(${fmt(fq, 1)}·${v.pe}) = 60 ちょうどです。秒針は毎分一回転し、二番と三番のかみ合いの固定された 60 : 1 と合わせて、分針は毎時一回転します。`)
+        ? T(`z_esc·z₄/(f·p_esc) = ${v.ze}·${v.z4}/(${fmt(fq, 1)}·${v.pe}) = 60 exactly: the seconds hand turns once a minute, and with the fixed 60 : 1 of the center and third meshes, the minute hand once an hour.`, `z_esc·z₄/(f·p_esc) = ${v.ze}·${v.z4}/(${fmt(fq, 1)}·${v.pe}) = 60 ちょうどです。秒針は毎分一回転し、二番と三番のかみ合いの固定された 60 : 1 と合わせて、分針は毎時一回転します。`)
         : T(`The fourth wheel takes ${fmt(R.T4, 2)} s per turn, not 60, so the seconds and minute hands are wrong by ${fmt(secErr, 0)} s a day. No regulator adjustment can fix a tooth count: try changing the fourth wheel so that z_esc·z₄ = 60·f·p_esc = ${fmt(60 * fq * v.pe, 0)}.`, `四番車は一回転に 60 秒ではなく ${fmt(R.T4, 2)} 秒かかるので、秒針と分針は一日に ${fmt(secErr, 0)} 秒ずれます。歯数は緩急の調整では直せません。z_esc·z₄ = 60·f·p_esc = ${fmt(60 * fq * v.pe, 0)} となるよう四番車を変えてみてください。`));
       ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => { draw(t * sp); lab.textContent = T(`${fmt(t * sp / 60, 1)} min of watch time`, `時計の時間で ${fmt(t * sp / 60, 1)} 分`); }, { autoplay: false, initialT: 0, playLabel: T('Run the train', '輪列を動かす') });
     },
@@ -311,7 +311,7 @@
       const psi = L.seq(n, (j) => (TAU * j) / n);
       const planet0 = psi.map((ps) => { const ds = mod(ps, TAU / zs); return ps + Math.PI - (ds * S0.r) / Pg.r + Math.PI / zp; });
       const ring0 = (() => { const ps = psi[0], dp = mod(planet0[0] - ps, TAU / zp); return ps + (dp * Pg.r) / Rg.r; })();
-      st.cap1.textContent = tour ? T('Tourbillon: the cage (gold) turns, carrying the escape pinion (orange) round the fixed wheel (grey) and the balance with it.', 'トゥールビヨン：かご（金）が回り、がんぎかな（オレンジ）を固定車（灰）の周りに運び、てんぷも一緒に運びます。') : T('Sun (blue), planets (teal) on the gold carrier, ring (violet). The fixed member is drawn in grey, like the frame it is bolted to.', '太陽（青）、金色のキャリアに載った遊星（青緑）、内歯車（紫）です。固定した部材は、それを留めた枠と同じ灰色で描いています。');
+      st.cap1.textContent = tour ? T('Tourbillon: the cage (gold) turns, carrying the escape pinion (orange) round the fixed wheel (gray) and the balance with it.', 'トゥールビヨン：かご（金）が回り、がんぎかな（オレンジ）を固定車（灰）の周りに運び、てんぷも一緒に運びます。') : T('Sun (blue), planets (teal) on the gold carrier, ring (violet). The fixed member is drawn in gray, like the frame it is bolted to.', '太陽（青）、金色のキャリアに載った遊星（青緑）、内歯車（紫）です。固定した部材は、それを留めた枠と同じ灰色で描いています。');
       st.cap2.textContent = T('Velocity diagram along the radius through one planet: tangential speed against radius. Across the planet the speed is a straight line.', '一つの遊星を通る半径に沿った速度線図です。半径に対する接線方向の速さで、遊星を横切る速さは直線になります。');
       // right: velocity diagram
       st.g2.replaceChildren(); st.leg.replaceChildren();

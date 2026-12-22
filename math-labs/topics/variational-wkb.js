@@ -125,7 +125,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       L.setText(st.cap1, T(tx`The energy \(E(a,b)=\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle\) of the trial function \(\psi=e^{-ax^2/2-bx^4/4}\) as a landscape over the two parameters; height is measured up from the exact ground-state energy \(E_0\), the glass floor, and the surface is cut flat \(60\%\) above it. However you drag the gold point, the surface never goes through the floor. The orange edge \(b=0\) is the Gaussian family; the teal dot is the best two-parameter guess.`, tx`試行関数 \(\psi=e^{-ax^2/2-bx^4/4}\) のエネルギー \(E(a,b)=\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle\) を、2 つのパラメーターの上の地形として描いています。高さは厳密な基底エネルギー \(E_0\)（ガラスの床）から測り、それより \(60\%\) 上で平らに切っています。金色の点をどうドラッグしても、曲面が床を突き抜けることはありません。オレンジの縁 \(b=0\) がガウス関数の族、青緑の点が 2 パラメーターでの最良の推測です。`));
-      L.setText(st.cap2, T(tx`The trial density \(|\psi|^2\) (orange) against the exact ground state (blue) in the potential (grey). The energy is far less sensitive than the wavefunction: a guess that is visibly wrong can still give \(E\) to a fraction of a percent, because the error in \(E\) is second order in the error in \(\psi\).`, tx`ポテンシャル（灰色）の中で、試行密度 \(|\psi|^2\)（オレンジ）と厳密な基底状態（青）を比べています。エネルギーは波動関数よりはるかに鈍感です。\(E\) の誤差は \(\psi\) の誤差の 2 次なので、目に見えて間違った推測でも、\(E\) は 1% 未満の精度で得られることがあります。`));
+      L.setText(st.cap2, T(tx`The trial density \(|\psi|^2\) (orange) against the exact ground state (blue) in the potential (gray). The energy is far less sensitive than the wavefunction: a guess that is visibly wrong can still give \(E\) to a fraction of a percent, because the error in \(E\) is second order in the error in \(\psi\).`, tx`ポテンシャル（灰色）の中で、試行密度 \(|\psi|^2\)（オレンジ）と厳密な基底状態（青）を比べています。エネルギーは波動関数よりはるかに鈍感です。\(E\) の誤差は \(\psi\) の誤差の 2 次なので、目に見えて間違った推測でも、\(E\) は 1% 未満の精度で得られることがあります。`));
       // densities
       st.g2.replaceChildren();
       const Xr = mode === 2 ? 4.5 : 3, G = ex.G, Vf = POT[mode](lam);
@@ -240,7 +240,7 @@
       if (x1 > 0) f.seg([-x1, 0.5], [x1, 0.5], { c: 'c2', w: 3, layer: 'main' });
       f.handle(0, W.V0, { c: 'hl', axis: 'y', bounds: [0, 0, 0.6, 2.4], label: tx`\(V_0\)`, onDrag: (x, y) => ctx.set('a', clamp(Math.round(Math.sqrt(8 * y) * 20) / 20, 2.6, 4.2)) });
       const scaleD = (Ytop * 0.55) / rmax;
-      L.h('p', 'lab-cap', c2, T(tx`The probability density over one full tunnelling period, time running up: the particle drains from one well to the other and back. The gold line is the moment drawn on the left.`, tx`1 周期の間の確率密度で、時間は上向きに進みます。粒子は一方の井戸から他方へ流れ出し、また戻ります。金色の線は、左の図に描いている時刻です。`));
+      L.h('p', 'lab-cap', c2, T(tx`The probability density over one full tunneling period, time running up: the particle drains from one well to the other and back. The gold line is the moment drawn on the left.`, tx`1 周期の間の確率密度で、時間は上向きに進みます。粒子は一方の井戸から他方へ流れ出し、また戻ります。金色の線は、左の図に描いている時刻です。`));
       const g = L.fig(c2, { x: [-xr, xr], y: [0, 1], aspect: 0.9, maxH: 380, xlabel: tx`\(x\)`, ylabel: tx`\(t/T\)` });
       g.raster((x, y) => { const u = (x + G.X) / G.h - 1, i = clamp(Math.round(u), 0, G.N - 1); return Math.min(1, rho(i, y * Tt) / rmax); }, { cmap: 'seq', res: 4 });
       const draw = (t) => {
@@ -257,8 +257,8 @@
         { k: T(tx`splitting \(\Delta E\), exact`, tx`分裂 \(\Delta E\)、厳密`), v: fmt(W.dE, 4), tone: 'key' },
         { k: T(tx`WKB \(\dfrac{\hbar\omega}{\pi}e^{-S}\), ratio`, tx`WKB \(\dfrac{\hbar\omega}{\pi}e^{-S}\)、比`), v: tx`\(${fmt(W.landau, 4)},\ ${fmt(W.landau / W.dE, 3)}\)` },
         { k: T(tx`barrier action \(S=\int|p|\,dx/\hbar\)`, tx`障壁の作用 \(S=\int|p|\,dx/\hbar\)`), v: fmt(barrierAction(a, (W.E0 + W.E1) / 2), 3) },
-        { k: T(tx`tunnelling period \(2\pi/\Delta E\)`, tx`トンネルの周期 \(2\pi/\Delta E\)`), v: tx`\(${fmt(Tt, 0)}\ \omega^{-1}=${fmt(Tt / TAU, 0)}\)` + T(' oscillations', ' 振動周期') },
-      ], T(tx`The splitting is exponentially small in the barrier action: raising the barrier from \(V_0=0.85\) to \(2.2\) slows the tunnelling by a factor of about 700. In the ammonia molecule the nitrogen tunnels through the plane of the hydrogens this way, with \(\Delta E/h=23.8\) GHz, the line of the first maser.`, tx`分裂は障壁の作用について指数関数的に小さくなります。障壁を \(V_0=0.85\) から \(2.2\) に上げると、トンネルはおよそ 700 倍遅くなります。アンモニア分子では、窒素がこのように水素原子の平面をトンネルして通り抜け、\(\Delta E/h=23.8\) GHz となります。最初のメーザーの線です。`));
+        { k: T(tx`tunneling period \(2\pi/\Delta E\)`, tx`トンネルの周期 \(2\pi/\Delta E\)`), v: tx`\(${fmt(Tt, 0)}\ \omega^{-1}=${fmt(Tt / TAU, 0)}\)` + T(' oscillations', ' 振動周期') },
+      ], T(tx`The splitting is exponentially small in the barrier action: raising the barrier from \(V_0=0.85\) to \(2.2\) slows the tunneling by a factor of about 700. In the ammonia molecule the nitrogen tunnels through the plane of the hydrogens this way, with \(\Delta E/h=23.8\) GHz, the line of the first maser.`, tx`分裂は障壁の作用について指数関数的に小さくなります。障壁を \(V_0=0.85\) から \(2.2\) に上げると、トンネルはおよそ 700 倍遅くなります。アンモニア分子では、窒素がこのように水素原子の平面をトンネルして通り抜け、\(\Delta E/h=23.8\) GHz となります。最初のメーザーの線です。`));
     },
   };
 })();

@@ -111,8 +111,8 @@
           { k: 'h₊', v: fmt(r.hp, 3), tone: 'key' }, { k: 'h×', v: fmt(r.hx, 3) },
           { k: T('ΔLₓ/L', 'ΔLₓ/L'), v: fmt(s.x, 3) }, { k: T('ΔL_y/L', 'ΔL_y/L'), v: fmt(s.y, 3) },
           { k: T('area change', '面積の変化'), v: fmt((1 + 0.5 * r.hp) * (1 - 0.5 * r.hp) - 0.25 * r.hx * r.hx - 1, 3) },
-        ], mode === 1 ? T('Circular polarisation: the stretch axis turns at half the wave frequency, and the ring never passes through a circle. An L-shaped detector sees only the h₊ part along its own arms.', '円偏光では伸びる軸が波の振動数の半分で回り、輪は円の形を一度も通りません。L 字型検出器は自分の腕に沿った h₊ 成分だけを感じます。')
-          : Math.abs(Math.cos(2 * psi)) < 1e-9 ? T('Pure × polarisation along these axes: both arms keep their length to first order, so this detector records nothing.', 'この軸に対して純粋な × 偏光なので、二本の腕の長さは一次では変わらず、この検出器は何も記録しません。')
+        ], mode === 1 ? T('Circular polarization: the stretch axis turns at half the wave frequency, and the ring never passes through a circle. An L-shaped detector sees only the h₊ part along its own arms.', '円偏光では伸びる軸が波の振動数の半分で回り、輪は円の形を一度も通りません。L 字型検出器は自分の腕に沿った h₊ 成分だけを感じます。')
+          : Math.abs(Math.cos(2 * psi)) < 1e-9 ? T('Pure × polarization along these axes: both arms keep their length to first order, so this detector records nothing.', 'この軸に対して純粋な × 偏光なので、二本の腕の長さは一次では変わらず、この検出器は何も記録しません。')
             : T('The deformation is traceless: what one axis gains the perpendicular axis loses, so the enclosed area changes only at second order in h. Real strains are around 10⁻²¹.', '変形はトレースがゼロで、一方の軸が伸びた分だけ直交する軸が縮むので、囲む面積は h の二次でしか変わりません。実際のひずみは 10⁻²¹ 程度です。'));
       };
       if (!st.anim) {
@@ -259,7 +259,7 @@
             st.b1.scale.setScalar(live ? 1.2 + 1.6 * m1 / Mt : 3.1); st.b2.visible = live;
             const tr = (sgn, mm) => L.seq(60, (i) => { const tt = Math.max(tauI, tau) + i * 6; const aa = sepOfTau(tt, nu), pp = orbPhaseOfTau(tt, nu) - PHI0; return [sgn * aa * mm / Mt * Math.cos(pp), sgn * aa * mm / Mt * Math.sin(pp), 3]; });
             if (live) { st.trail1.update(tr(1, m2)); st.trail2.update(tr(-1, m1)); } else { st.trail1.update([[0, 0, 3], [0, 0, 3.01]]); st.trail2.update([[0, 0, 3], [0, 0, 3.01]]); }
-            st.blab.set([0, 0, 9], live ? T(`separation ${fmt(a, 1)} GM/c²`, `間隔 ${fmt(a, 1)} GM/c²`) : T('merged (not modelled)', '合体（モデル外）'));
+            st.blab.set([0, 0, 9], live ? T(`separation ${fmt(a, 1)} GM/c²`, `間隔 ${fmt(a, 1)} GM/c²`) : T('merged (not modeled)', '合体（モデル外）'));
           };
           st.draw3d(st.tg ?? tgOf(st.anim?.t ?? 0));
         },
@@ -275,7 +275,7 @@
   D['gw-antenna'] = {
     three: true,
     render(ctx, v) {
-      const st = frame(ctx, [T('The detector at the centre, its response drawn as a surface: the distance from the centre in each direction is how strongly a wave from there moves the arms. Drag the gold source around the sky.', '中央に検出器があり、その応答を面で表しています。各方向での中心からの距離が、その方向から来た波が腕をどれだけ動かすかです。金色の波源を空でドラッグしてください。'), T('The whole sky unrolled: response against azimuth φ and angle θ from the zenith.', '空全体を広げた図。方位角 φ と天頂からの角 θ に対する応答。')], { wide: true });
+      const st = frame(ctx, [T('The detector at the center, its response drawn as a surface: the distance from the center in each direction is how strongly a wave from there moves the arms. Drag the gold source around the sky.', '中央に検出器があり、その応答を面で表しています。各方向での中心からの距離が、その方向から来た波が腕をどれだけ動かすかです。金色の波源を空でドラッグしてください。'), T('The whole sky unrolled: response against azimuth φ and angle θ from the zenith.', '空全体を広げた図。方位角 φ と天頂からの角 θ に対する応答。')], { wide: true });
       const th = rad(v.theta), ph = rad(v.phi), ps = rad(v.psi), mode = Math.round(v.mode ?? 2);
       const F = (a, b) => (mode === 0 ? Fplus(a, b, ps) : mode === 1 ? Fcross(a, b, ps) : Frms(a, b));
       const fp = Fplus(th, ph, ps), fx = Fcross(th, ph, ps), fr = Frms(th, ph);
@@ -285,7 +285,7 @@
         g.raster((x, y) => (mode === 2 ? F(rad(y), rad(x)) : F(rad(y), rad(x))), { cmap: mode === 2 ? 'seq' : 'div', res: 3 });
         for (const p0 of [45, 135, 225, 315]) g.dot(p0, 90, { c: 'ink', r: 3.5, hollow: true });
         g.handle(v.phi, v.theta, { c: 'hl', label: T('source', '波源'), onDrag: (x, y) => { ctx.set('phi', L.clamp(x, 0, 360), true); ctx.set('theta', L.clamp(y, 0, 180)); } });
-        L.legend(st.leg, mode === 2 ? [{ kind: 'fill', c: 'c1', label: T('√(F₊² + F×²): response averaged over polarisation', '√(F₊² + F×²)：偏光で平均した応答') }, { kind: 'dot', c: 'ink', label: T('blind spots: in the plane, between the arms', '死角：腕のあいだの水平面内') }]
+        L.legend(st.leg, mode === 2 ? [{ kind: 'fill', c: 'c1', label: T('√(F₊² + F×²): response averaged over polarization', '√(F₊² + F×²)：偏光で平均した応答') }, { kind: 'dot', c: 'ink', label: T('blind spots: in the plane, between the arms', '死角：腕のあいだの水平面内') }]
           : [{ kind: 'fill', c: 'pos', label: T(mode === 0 ? 'F₊ > 0' : 'F× > 0', mode === 0 ? 'F₊ > 0' : 'F× > 0') }, { kind: 'fill', c: 'neg', label: T(mode === 0 ? 'F₊ < 0 (arms respond with opposite sign)' : 'F× < 0', mode === 0 ? 'F₊ < 0（腕が逆符号で応答）' : 'F× < 0') }]);
         ctx.readout([
           { k: 'F₊', v: fmt(fp, 3), tone: mode === 0 ? 'key' : undefined }, { k: 'F×', v: fmt(fx, 3), tone: mode === 1 ? 'key' : undefined },

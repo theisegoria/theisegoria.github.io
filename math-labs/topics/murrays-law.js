@@ -93,7 +93,7 @@
       const rs = rOpt(Q, mu, b), rsm = rs * 1e3, P = (x) => seg(x * 1e-3, Q, mu, b), Ps = P(rsm), Pc = P(v.r);
       const mW = 1e3, xmax = Math.max(2.4 * rsm, v.r * 1.15), ymax = Ps.total * mW * 3.2;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('Power needed per metre of vessel against its radius. A narrow vessel is expensive to push blood through; a wide one is expensive to fill. Drag the gold point along the total.', '血管 1 m あたりに必要な電力を半径に対して描いています。細い血管は血液を押し流すのが高くつき、太い血管は満たしておくのが高くつきます。金色の点を合計の曲線に沿ってドラッグしてください。'));
+      L.h('p', 'lab-cap', c1, T('Power needed per meter of vessel against its radius. A narrow vessel is expensive to push blood through; a wide one is expensive to fill. Drag the gold point along the total.', '血管 1 m あたりに必要な電力を半径に対して描いています。細い血管は血液を押し流すのが高くつき、太い血管は満たしておくのが高くつきます。金色の点を合計の曲線に沿ってドラッグしてください。'));
       const f = L.fig(c1, { x: [0, xmax], y: [0, ymax], aspect: 0.72, maxH: 380, xlabel: T('radius r (mm)', '半径 r（mm）'), ylabel: T('power per length (mW/m)', '長さあたりの電力（mW/m）') });
       const x0 = Math.max(0.02, xmax / 400);
       const crv = (key) => L.sample(x0, xmax, 320, (x) => [x, Math.min(ymax * 1.5, P(x)[key] * mW)]);
@@ -166,7 +166,7 @@
       const E = bifState(v), B = E.B, [lo, hi] = costRange(B, E.Cs);
       const zOf = (C) => VZ0 + VZH * Math.min(1.25, (C - lo) / (hi - lo));
       st.cap1.textContent = T('A parent vessel splits into two. Each tube is drawn at its radius, and below it hangs the cost of the whole junction, Σ wᵢ·lengthᵢ, as a bowl over every place the branch point could sit. Drag the gold junction: it costs least at the bottom of the bowl, the ring.', '親の血管が二本に分かれます。管はそれぞれの半径で描いてあり、その下には分岐点の置き場所ごとの分岐全体の費用 Σ wᵢ・長さᵢ を、お椀の形にして吊るしています。金色の分岐点をドラッグしてください。費用はお椀の底、輪の位置で最小になります。');
-      st.cap2.textContent = T('The vessels pull on the junction like weighted strings. Left: each pull points along its vessel with strength w, the cost per metre, and the gold arrow is their sum. Right: the same pulls laid head to tail. They close into a triangle only at the optimum; the gold gap is the force that still slides the junction downhill.', '血管は、おもりの付いた糸のように分岐点を引っ張ります。左：それぞれの力は自分の血管の向きを向き、大きさは 1 m あたりの費用 w です。金色の矢印はその和です。右：同じ力を順につないだものです。最適点でだけ三角形が閉じ、金色の隙間は分岐点をまだ坂の下へ滑らせる力です。');
+      st.cap2.textContent = T('The vessels pull on the junction like weighted strings. Left: each pull points along its vessel with strength w, the cost per meter, and the gold arrow is their sum. Right: the same pulls laid head to tail. They close into a triangle only at the optimum; the gold gap is the force that still slides the junction downhill.', '血管は、おもりの付いた糸のように分岐点を引っ張ります。左：それぞれの力は自分の血管の向きを向き、大きさは 1 m あたりの費用 w です。金色の矢印はその和です。右：同じ力を順につないだものです。最適点でだけ三角形が閉じ、金色の隙間は分岐点をまだ坂の下へ滑らせる力です。');
       const draw2d = () => {
         st.g2.replaceChildren();
         const pl = pull(E.J, B), wmax = Math.max(...B.w), u = (q) => [(1.1 * q[0]) / wmax, (1.1 * q[1]) / wmax];
@@ -192,11 +192,11 @@
         const extra = (E.C / E.Cs - 1) * 100;
         ctx.readout([
           { k: T('daughter radii r₁/r₀, r₂/r₀ (rule r ∝ Q^(1/k))', '娘の半径 r₁/r₀、r₂/r₀（規則 r ∝ Q^(1/k)）'), v: `${fmt(B.r[1] / B.r[0], 3)}, ${fmt(B.r[2] / B.r[0], 3)}; r₁³ + r₂³ = ${fmt((B.r[1] ** 3 + B.r[2] ** 3) / B.r[0] ** 3, 3)} r₀³` },
-          { k: T('cost per metre w₀ : w₁ : w₂', '1 m あたりの費用 w₀ : w₁ : w₂'), v: `1 : ${fmt(B.w[1] / B.w[0], 3)} : ${fmt(B.w[2] / B.w[0], 3)}` },
+          { k: T('cost per meter w₀ : w₁ : w₂', '1 m あたりの費用 w₀ : w₁ : w₂'), v: `1 : ${fmt(B.w[1] / B.w[0], 3)} : ${fmt(B.w[2] / B.w[0], 3)}` },
           { k: T('your junction: angles θ₁, θ₂; extra cost', 'あなたの分岐点：角 θ₁、θ₂、余分な費用'), v: `${fmt(E.ang[0], 3)}°, ${fmt(E.ang[1], 3)}°; +${fmt(Math.max(0, extra), 2)}%` },
           { k: T('optimal junction: θ₁, θ₂', '最適な分岐点：θ₁、θ₂'), v: E.F.vertex < 0 ? `${fmt(E.angS[0], 3)}°, ${fmt(E.angS[1], 3)}°` : T('at a vessel end (no branch angle)', '血管の端（分岐角なし）'), tone: 'key' },
           { k: T("Murray's formula cos θ₁ = (r₀⁴ + r₁⁴ − r₂⁴)/(2r₀²r₁²)", 'マレーの式 cos θ₁ = (r₀⁴ + r₁⁴ − r₂⁴)/(2r₀²r₁²)'), v: E.mur.ok ? `${fmt(E.mur.th1, 3)}°, ${fmt(E.mur.th2, 3)}°` : T('no real angle', '実数の角なし'), tone: Math.abs(v.k - 3) < 1e-9 ? 'good' : undefined },
-        ], Math.abs(v.k - 3) < 1e-9 ? T("With radii obeying the cube law each vessel's cost per metre is (3/2)bπr², so the pulls go as r² and the balance point reproduces Murray's angle formula exactly. A symmetric split gives 37.5° on each side.", '半径が三乗則に従うと、各血管の 1 m あたりの費用は (3/2)bπr² なので、引く力は r² に比例し、釣り合いの点はマレーの角の式をそのまま再現します。対称な分岐では片側 37.5° です。')
+        ], Math.abs(v.k - 3) < 1e-9 ? T("With radii obeying the cube law each vessel's cost per meter is (3/2)bπr², so the pulls go as r² and the balance point reproduces Murray's angle formula exactly. A symmetric split gives 37.5° on each side.", '半径が三乗則に従うと、各血管の 1 m あたりの費用は (3/2)bπr² なので、引く力は r² に比例し、釣り合いの点はマレーの角の式をそのまま再現します。対称な分岐では片側 37.5° です。')
           : T("Off the cube law the radii are no longer optimal, the pulls are no longer proportional to r², and Murray's formula, which assumes optimal vessels, stops predicting where the junction should sit.", '三乗則から外れると半径は最適でなくなり、引く力も r² に比例しなくなります。最適な血管を仮定するマレーの式は、分岐点のあるべき位置を予言しなくなります。'));
       };
       L.legend(st.leg, [{ c: 'c2', label: T('parent', '親') }, { c: 'c1', label: T('daughter 1 (share s)', '娘 1（割合 s）') }, { c: 'c3', label: T('daughter 2 (share 1 − s)', '娘 2（割合 1 − s）') }, { kind: 'dot', c: 'hl', label: T('junction you place', 'あなたの置く分岐点') }, { kind: 'fill', c: 'c3', label: T('cost bowl: deeper teal is cheaper', '費用のお椀：濃い青緑ほど安い') }]);

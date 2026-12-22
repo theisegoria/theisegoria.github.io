@@ -347,7 +347,7 @@
       };
       st.anim = L.animator(ah, (dt, t, lab) => { const Wl = Math.min(Wmax, t * 0.9); draw(Wl); lab.textContent = `W ≤ ${fmt(Wl, 2)}`; return Wl < Wmax; }, { once: true, initialT: Wmax / 0.9 + 1, autoplay: false });
       if (mode === 0) f.handle(0, envelope(vv, 1, 0), { c: 'hl', r: 7, axis: 'y', bounds: [0, 0, 0.18, 1.28], label: T('apex of the envelope: drag to change the speed', '包絡線の頂点：ドラッグで速さを変える'), onDrag: (X, Y) => ctx.set('v', Math.round(clamp(Math.sqrt(2 * Y), 0.6, 1.6) * 20) / 20) });
-      else f.handle(0, yc, { c: 'hl', r: 7, axis: 'y', bounds: [0, 0, -1, 1], label: T('centre of the potential', 'ポテンシャルの中心'), onDrag: (X, Y) => ctx.set('yc', Math.round(clamp(Y, -1, 1) * 20) / 20) });
+      else f.handle(0, yc, { c: 'hl', r: 7, axis: 'y', bounds: [0, 0, -1, 1], label: T('center of the potential', 'ポテンシャルの中心'), onDrag: (X, Y) => ctx.set('yc', Math.round(clamp(Y, -1, 1) * 20) / 20) });
       L.legend(leg, [{ c: 'c1', label: T('rays (trajectories)', '光線（軌道）') }, { c: 'c2', label: T(tx`fronts \(W=\) const`, tx`波面 \(W=\) 一定`) }, ...(mode === 0 ? [{ c: 'c4', dash: true, label: T('envelope of the rays (caustic)', '光線の包絡線（火面）') }] : [])]);
       // the measured angle between rays and fronts, away from folds where neighbouring rays meet
       const cs = []; orthogonality(fr, (p) => (mode === 0 ? Math.abs(p[1] - envelope(vv, 1, p[0])) < 0.12 : false), cs); cs.sort((a, b) => a - b);

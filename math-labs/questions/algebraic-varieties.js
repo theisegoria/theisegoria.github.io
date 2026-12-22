@@ -332,10 +332,10 @@
         const rad = r.pick([0.5, 1, 1.5]), kindOf = r.int(0, 3);
         const d = kindOf === 0 ? 2 + rad : kindOf === 1 ? 2 - rad : kindOf === 2 ? r.pick([1.5, 2]) : 3, cnt = Math.abs(d - (2 + rad)) < 1e-9 || Math.abs(d - Math.abs(2 - rad)) < 1e-9 ? 1 : d < 2 + rad && d > Math.abs(2 - rad) ? 2 : 0;
         return {
-          q: [`In how many different real points does the circle with centre $(${n(d)}, 0)$ and radius $${n(rad)}$ meet the circle $x^2 + y^2 = 4$?`, `中心 $(${n(d)}, 0)$、半径 $${n(rad)}$ の円は、円 $x^2 + y^2 = 4$ と異なる実点何個で交わりますか。`],
+          q: [`In how many different real points does the circle with center $(${n(d)}, 0)$ and radius $${n(rad)}$ meet the circle $x^2 + y^2 = 4$?`, `中心 $(${n(d)}, 0)$、半径 $${n(rad)}$ の円は、円 $x^2 + y^2 = 4$ と異なる実点何個で交わりますか。`],
           a: { type: 'int', v: cnt },
-          hint: ['Compare the distance between the centres with the sum and the difference of the radii.', '中心間の距離を、半径の和と差と比べます。'],
-          sol: [[`The centres are $${n(d)}$ apart; the radii are $2$ and $${n(rad)}$, with sum $${n(2 + rad)}$ and difference $${n(Math.abs(2 - rad))}$.`, `中心間の距離は $${n(d)}$、半径は $2$ と $${n(rad)}$ で、和は $${n(2 + rad)}$、差は $${n(Math.abs(2 - rad))}$ です。`],
+          hint: ['Compare the distance between the centers with the sum and the difference of the radii.', '中心間の距離を、半径の和と差と比べます。'],
+          sol: [[`The centers are $${n(d)}$ apart; the radii are $2$ and $${n(rad)}$, with sum $${n(2 + rad)}$ and difference $${n(Math.abs(2 - rad))}$.`, `中心間の距離は $${n(d)}$、半径は $2$ と $${n(rad)}$ で、和は $${n(2 + rad)}$、差は $${n(Math.abs(2 - rad))}$ です。`],
             [cnt === 2 ? 'The distance is strictly between them, so the circles cross in two real points.' : cnt === 1 ? 'The distance equals one of them, so the circles are tangent: one real point, of multiplicity 2.' : 'The distance is outside that range, so there is no real intersection: the two affine intersections are a complex-conjugate pair.',
               cnt === 2 ? '距離はその二つの値の間にあるので、二つの円は二つの実点で交わります。' : cnt === 1 ? '距離がその一方に等しいので、二つの円は接しています。実点は一つで、重複度は 2 です。' : '距離はその範囲の外にあるので、実交点はありません。アフィン平面の二つの交点は複素共役な対です。'],
             ['Either way the total is $2 \\cdot 2 = 4$: the other two intersections are the circular points $(1 : \\pm i : 0)$ at infinity, which lie on every circle.', 'どの場合も合計は $2 \\cdot 2 = 4$ です。残りの二つは無限遠の点 $(1 : \\pm i : 0)$ で、これはすべての円の上にあります。']],
@@ -372,7 +372,7 @@
           q: ['Put the line $(x, y) = (\\tau, m\\tau)$ through the node into $y^2 = x^2(x + 1)$. The resulting polynomial in $\\tau$ has the double root $\\tau = 0$ and one more root. Give that root as an expression in $m$.', '結節点を通る直線 $(x, y) = (\\tau, m\\tau)$ を $y^2 = x^2(x + 1)$ に代入します。得られる $\\tau$ の多項式は、重根 $\\tau = 0$ ともう一つの根をもちます。その根を $m$ の式で表してください。'],
           a: { type: 'expr', v: 'm^2-1', vars: ['m'], lhs: ['\\tau', '\\tau'] },
           hint: ['Divide $m^2\\tau^2 = \\tau^2(\\tau + 1)$ by $\\tau^2$.', '$m^2\\tau^2 = \\tau^2(\\tau + 1)$ を $\\tau^2$ で割ります。'],
-          sol: [['$m^2\\tau^2 - \\tau^2(\\tau + 1) = \\tau^2\\,(m^2 - 1 - \\tau)$.', '$m^2\\tau^2 - \\tau^2(\\tau + 1) = \\tau^2\\,(m^2 - 1 - \\tau)$ です。'], ['The remaining root is $\\tau = m^2 - 1$.', '残りの根は $\\tau = m^2 - 1$ です。'], ['So every point of the curve is $(m^2 - 1,\\ m(m^2 - 1))$ for one slope $m$: projecting from the node parametrises the nodal cubic by rational functions. For $m = \\pm 1$ the third point falls back into the node, and the line is tangent to a branch.', 'したがって、曲線上のどの点も、ある傾き $m$ によって $(m^2 - 1,\\ m(m^2 - 1))$ と書けます。結節点からの射影によって、結節 3 次曲線が有理関数でパラメータ表示されます。$m = \\pm 1$ では三つめの点が結節点に戻り、直線は枝の一方に接します。']],
+          sol: [['$m^2\\tau^2 - \\tau^2(\\tau + 1) = \\tau^2\\,(m^2 - 1 - \\tau)$.', '$m^2\\tau^2 - \\tau^2(\\tau + 1) = \\tau^2\\,(m^2 - 1 - \\tau)$ です。'], ['The remaining root is $\\tau = m^2 - 1$.', '残りの根は $\\tau = m^2 - 1$ です。'], ['So every point of the curve is $(m^2 - 1,\\ m(m^2 - 1))$ for one slope $m$: projecting from the node parametrizes the nodal cubic by rational functions. For $m = \\pm 1$ the third point falls back into the node, and the line is tangent to a branch.', 'したがって、曲線上のどの点も、ある傾き $m$ によって $(m^2 - 1,\\ m(m^2 - 1))$ と書けます。結節点からの射影によって、結節 3 次曲線が有理関数でパラメータ表示されます。$m = \\pm 1$ では三つめの点が結節点に戻り、直線は枝の一方に接します。']],
         } : {
           q: ['The line $y = c$ meets the circle $x^2 + y^2 = 4$ in two points whose $x$ coordinates are $\\pm x_0$. For $|c| < 2$ give $x_0 > 0$ as an expression in $c$.', '直線 $y = c$ は円 $x^2 + y^2 = 4$ と、$x$ 座標が $\\pm x_0$ である 2 点で交わります。$|c| < 2$ のとき、$x_0 > 0$ を $c$ の式で表してください。'],
           a: { type: 'expr', v: 'sqrt(4-c^2)', vars: ['c'], dom: { c: [-1.8, 1.8] }, lhs: ['x_0', 'x_0'] },
@@ -392,7 +392,7 @@
         q: ask === 0 ? [`Take ${c.en}. Of their $${c.tot}$ intersections in the complex projective plane, how many lie on the line at infinity?`, `${c.ja}を考えます。複素射影平面での $${c.tot}$ 個の交点のうち、無限遠直線上にあるものはいくつですか。`]
           : [`Take ${c.en}. At most how many of their intersections can lie in the affine plane (real or complex)?`, `${c.ja}を考えます。交点のうち、アフィン平面にあるもの（実でも複素でも）は最大でいくつですか。`],
         a: { type: 'int', v: ask === 0 ? c.inf : c.tot - c.inf },
-        hint: ['Homogenise both equations and set $Z = 0$ to find each curve\'s points at infinity.', '両方の方程式を斉次化して $Z = 0$ とおき、それぞれの曲線の無限遠点を求めます。'],
+        hint: ['Homogenize both equations and set $Z = 0$ to find each curve\'s points at infinity.', '両方の方程式を斉次化して $Z = 0$ とおき、それぞれの曲線の無限遠点を求めます。'],
         sol: [[`The total is $${c.tot}$ by Bézout.`, `ベズーの定理により、合計は $${c.tot}$ です。`], c.why,
           [`So $${c.inf}$ of the intersections are at infinity and $${c.tot - c.inf}$ are in the affine plane.`, `したがって、交点のうち $${c.inf}$ 個が無限遠に、$${c.tot - c.inf}$ 個がアフィン平面にあります。`]],
         set: c.inf === 2 && c.tot === 4 ? { kind: 1, cb: 2, px: 1.5, py: 0, rad: 1.5 } : c.tot === 2 && c.inf === 2 ? { kind: 0, cb: 1, px: 0, py: 0, ang: 0 } : c.tot === 2 ? { kind: 0, cb: 0, px: 1, py: 0, ang: 90 } : undefined,

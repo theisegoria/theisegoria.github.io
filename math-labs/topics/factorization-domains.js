@@ -474,7 +474,7 @@
       const u = [clamp(Math.round(v.ua), -3, 3), clamp(Math.round(v.ub), -3, 3)], sd = sideDivisor(R, u), Nu = sd.N;
       ctx.host.replaceChildren();
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The lattice \(${R.tex}\) colored by residue class modulo \(u\): blue is the class of \(0\), the ideal \((u)\), whose cell (dashed) has \(N(u)\) times the area of a cell of the ring; teal marks classes that contain a unit; grey rings are the other classes. Drag \(u\).`, tx`剰余類で色分けした格子 \(${R.tex}\) です。法は \(u\) です。青は \(0\) の類、つまりイデアル \((u)\) で、その基本領域（破線）の面積は環の基本領域の \(N(u)\) 倍です。青緑は単元を含む類、灰色の輪はそれ以外の類です。\(u\) をドラッグしてください。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The lattice \(${R.tex}\) colored by residue class modulo \(u\): blue is the class of \(0\), the ideal \((u)\), whose cell (dashed) has \(N(u)\) times the area of a cell of the ring; teal marks classes that contain a unit; gray rings are the other classes. Drag \(u\).`, tx`剰余類で色分けした格子 \(${R.tex}\) です。法は \(u\) です。青は \(0\) の類、つまりイデアル \((u)\) で、その基本領域（破線）の面積は環の基本領域の \(N(u)\) 倍です。青緑は単元を含む類、灰色の輪はそれ以外の類です。\(u\) をドラッグしてください。`));
       const Yw = Math.max(2.7, 1.25 * R.h + 0.5), win = { x: [-3.4, 3.4], y: [-Yw, Yw] };
       const f = L.fig(L.h('div', '', c1), { x: win.x, y: win.y, equal: true, maxH: 470, axes: false, grid: false });
       f.hline(0, { c: 'muted', w: 0.8, dash: false, op: 0.5 }); f.vline(0, { c: 'muted', w: 0.8, dash: false, op: 0.5 });

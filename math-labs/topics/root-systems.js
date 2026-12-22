@@ -396,7 +396,7 @@
       ], R.onMirror ? T('The direction t lies on a mirror, so it is not generic: it would not decide the sign of one root. The figure uses a direction a hair to one side.', '方向 t が鏡の上にあるので一般の位置ではなく、あるルートの符号を決められません。図ではわずかに片側へずらした方向を使っています。')
         : stab === R.order ? T('The point is the origin, fixed by every reflection: its orbit is one point.', '点は原点で、すべての鏡映で動きません。軌道は 1 点です。')
           : stab > 1 ? T(tx`The point lies on a mirror, so the reflection in that mirror fixes it and the orbit has only \(|W|/2\) points: they sit at the corners of a regular polygon with half as many sides.`, tx`点が鏡の上にあるので、その鏡での鏡映が点を動かさず、軌道は \(|W|/2\) 点だけになります。辺の数が半分の正多角形の頂点に並びます。`)
-            : T(tx`A point inside a chamber has trivial stabiliser, so its orbit has exactly one point in each of the \(|W|\) chambers. The ratio \(|\alpha_2|^2/|\alpha_1|^2=${fmt(ratio, 3)}\) equals \(a_{12}/a_{21}\) whenever these are not zero.`, tx`部屋の内部の点は固定部分群が自明なので、軌道は \(|W|\) 個の部屋のそれぞれにちょうど 1 点ずつあります。比 \(|\alpha_2|^2/|\alpha_1|^2=${fmt(ratio, 3)}\) は、0 でないかぎり \(a_{12}/a_{21}\) に等しくなります。`));
+            : T(tx`A point inside a chamber has trivial stabilizer, so its orbit has exactly one point in each of the \(|W|\) chambers. The ratio \(|\alpha_2|^2/|\alpha_1|^2=${fmt(ratio, 3)}\) equals \(a_{12}/a_{21}\) whenever these are not zero.`, tx`部屋の内部の点は固定部分群が自明なので、軌道は \(|W|\) 個の部屋のそれぞれにちょうど 1 点ずつあります。比 \(|\alpha_2|^2/|\alpha_1|^2=${fmt(ratio, 3)}\) は、0 でないかぎり \(a_{12}/a_{21}\) に等しくなります。`));
     },
   };
 
@@ -428,7 +428,7 @@
       const gi = clamp(Math.round(v.grp), 0, 2), b = bNorm(v), G = group3(gi), W = wythoff(gi, b), code = ringCode(b), name = POLY[G.key][code];
       st.cur = { gi, b, W };
       L.setText(st.cap1, T(tx`The reflection group \(${G.tex}\) of order ${G.order}: its ${G.mirrors.length} mirror planes meet the sphere in great circles that cut it into ${G.order} congruent triangles. The gold triangle is the fundamental chamber. The orbit of the gold seed is the vertex set of the polyhedron; drag the seed inside the chamber, or drag elsewhere to turn the view.`, tx`位数 ${G.order} の鏡映群 \(${G.tex}\) です。${G.mirrors.length} 枚の鏡映面が球面と大円で交わり、球面を ${G.order} 個の合同な三角形に分けます。金色の三角形が基本部屋です。金色の種の点の軌道が多面体の頂点集合になります。種の点を部屋の中でドラッグするか、それ以外の場所をドラッグして視点を回してください。`));
-      L.setText(st.cap2, T(tx`The Coxeter diagram, with a ring on each node whose mirror does not contain the seed, and the seed's place in the chamber (drawn as a flat triangle, not to scale). Corner \(k\) has only node \(k\) ringed; each face colour comes from one pair of mirrors.`, tx`コクセター図形です。種の点を含まない鏡に対応する頂点に輪をつけています。下は部屋の中での種の点の位置です（平らな三角形として描いた模式図で、縮尺は正確ではありません）。角 \(k\) では頂点 \(k\) だけに輪がつきます。面の色はそれぞれ一組の鏡から来ます。`));
+      L.setText(st.cap2, T(tx`The Coxeter diagram, with a ring on each node whose mirror does not contain the seed, and the seed's place in the chamber (drawn as a flat triangle, not to scale). Corner \(k\) has only node \(k\) ringed; each face color comes from one pair of mirrors.`, tx`コクセター図形です。種の点を含まない鏡に対応する頂点に輪をつけています。下は部屋の中での種の点の位置です（平らな三角形として描いた模式図で、縮尺は正確ではありません）。角 \(k\) では頂点 \(k\) だけに輪がつきます。面の色はそれぞれ一組の鏡から来ます。`));
 
       // the side panel: Coxeter diagram and the parameter triangle
       const drawSide = () => {
@@ -469,9 +469,9 @@
         { k: T(tx`vertices \(V=|W|/|W_J|\)`, tx`頂点 \(V=|W|/|W_J|\)`), v: tx`\(${W.V}=${G.order}/${stab}\)` },
         { k: T('edges, faces', '辺、面'), v: tx`\(E=${W.E}\), \(F=${W.F}\)` + T(` (${facesTxt})`, `（${facesTxt}）`) },
         { k: tx`\(V-E+F\)`, v: tx`\(${W.V - W.E + W.F}\)`, tone: 'good' },
-      ], J.length === 2 ? T(tx`The seed sits at a corner of the chamber, on two mirrors: one ring, and a regular polyhedron. Its stabiliser is the dihedral group of those two mirrors, of order \(${stab}\).`, tx`種の点は部屋の角にあり、二枚の鏡の上にあります。輪は一つで、正多面体になります。固定部分群はその二枚の鏡が生成する二面体群で、位数は \(${stab}\) です。`)
+      ], J.length === 2 ? T(tx`The seed sits at a corner of the chamber, on two mirrors: one ring, and a regular polyhedron. Its stabilizer is the dihedral group of those two mirrors, of order \(${stab}\).`, tx`種の点は部屋の角にあり、二枚の鏡の上にあります。輪は一つで、正多面体になります。固定部分群はその二枚の鏡が生成する二面体群で、位数は \(${stab}\) です。`)
         : J.length === 1 ? T(tx`The seed is on one mirror, so that reflection fixes it and \(V=|W|/2\). Moving it off the mirror would split every vertex in two and open new faces: that is the truncation.`, tx`種の点は一枚の鏡の上にあるので、その鏡映が点を固定し \(V=|W|/2\) です。鏡から離すとすべての頂点が二つに割れて新しい面が開きます。これが切頂です。`)
-          : T(tx`A seed inside the chamber has trivial stabiliser: one vertex per chamber, \(V=|W|=${G.order}\), and every face type appears. With all \(b_k\) equal the edges have equal length and the polyhedron is Archimedean.`, tx`部屋の内部の種の点は固定部分群が自明で、部屋ごとに頂点が一つ、\(V=|W|=${G.order}\) となり、すべての種類の面が現れます。\(b_k\) をすべて等しくすると辺の長さがそろい、アルキメデスの立体になります。`));
+          : T(tx`A seed inside the chamber has trivial stabilizer: one vertex per chamber, \(V=|W|=${G.order}\), and every face type appears. With all \(b_k\) equal the edges have equal length and the polyhedron is Archimedean.`, tx`部屋の内部の種の点は固定部分群が自明で、部屋ごとに頂点が一つ、\(V=|W|=${G.order}\) となり、すべての種類の面が現れます。\(b_k\) をすべて等しくすると辺の長さがそろい、アルキメデスの立体になります。`));
 
       const drawFlat = () => {
         st.v3.replaceChildren();

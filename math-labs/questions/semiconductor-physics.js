@@ -22,7 +22,7 @@
         const e = dop(r), N = 10 ** e, pType = r.chance(0.4);
         const minority = NI * NI / N;
         return {
-          q: [`Silicon at 300 K ($n_i = ${e10(NI)}\\ \\text{cm}^{-3}$) is doped with $${pow10(e)}\\ \\text{cm}^{-3}$ ${pType ? 'boron' : 'phosphorus'}, all ionised. What is the ${pType ? 'electron' : 'hole'} density?`, `300 K のシリコン（$n_i = ${e10(NI)}\\ \\text{cm}^{-3}$）に${pType ? 'ホウ素' : 'リン'}を $${pow10(e)}\\ \\text{cm}^{-3}$ ドープし、すべて電離しているとします。${pType ? '電子' : '正孔'}の密度はいくらですか。`],
+          q: [`Silicon at 300 K ($n_i = ${e10(NI)}\\ \\text{cm}^{-3}$) is doped with $${pow10(e)}\\ \\text{cm}^{-3}$ ${pType ? 'boron' : 'phosphorus'}, all ionized. What is the ${pType ? 'electron' : 'hole'} density?`, `300 K のシリコン（$n_i = ${e10(NI)}\\ \\text{cm}^{-3}$）に${pType ? 'ホウ素' : 'リン'}を $${pow10(e)}\\ \\text{cm}^{-3}$ ドープし、すべて電離しているとします。${pType ? '電子' : '正孔'}の密度はいくらですか。`],
           a: { type: 'num', v: minority, rel: 0.01, unit: ['cm⁻³', 'cm⁻³'] },
           hint: ['The product $np = n_i^2$ does not depend on doping.', '積 $np = n_i^2$ はドーピングによりません。'],
           sol: [[`The majority density is the doping: ${pType ? '$p' : '$n'} \\approx ${pow10(e)}$.`, `多数キャリアの密度はドーピング量で ${pType ? '$p' : '$n'} \\approx ${pow10(e)}$ です。`], [`${pType ? '$n' : '$p'} = n_i^2/${pow10(e)} = ${e10(minority)}\\ \\text{cm}^{-3}$.`, `${pType ? '$n' : '$p'} = n_i^2/${pow10(e)} = ${e10(minority)}\\ \\text{cm}^{-3}$ です。`], ['Doping raises one carrier and suppresses the other by the same factor: the minority carriers are what a diode\'s reverse current is made of.', 'ドーピングは一方のキャリアを増やし、他方を同じ割合だけ減らします。ダイオードの逆方向電流をつくるのはこの少数キャリアです。']],
@@ -35,7 +35,7 @@
           q: [`Silicon doped with ${d[0]} is which type?`, `${d[1]}をドープしたシリコンはどちらの型ですか。`],
           a: { type: 'choice', opts: [['n-type: the dopant donates an electron', 'n 型：ドーパントが電子を与える'], ['p-type: the dopant accepts an electron, leaving a hole', 'p 型：ドーパントが電子を受け取り、正孔を残す']], v: d[2], fixed: true },
           hint: ['Silicon is in group 14. Count the dopant\'s valence electrons.', 'シリコンは 14 族です。ドーパントの価電子を数えてください。'],
-          sol: [[d[2] ? `${d[0][0].toUpperCase() + d[0].slice(1)} is in group 13: three valence electrons, one short of the four bonds.` : `${d[0][0].toUpperCase() + d[0].slice(1)} is in group 15: five valence electrons, one more than the four bonds need.`, d[2] ? `${d[1]}は 13 族で価電子は 3 個、四つの結合には 1 個足りません。` : `${d[1]}は 15 族で価電子は 5 個、四つの結合に必要な数より 1 個多くなります。`], [d[2] ? 'It grabs an electron from a neighbouring bond, leaving a mobile hole: p-type.' : 'The spare electron is bound by only about 45 meV and is freed at room temperature: n-type.', d[2] ? '隣の結合から電子を奪い、動ける正孔を残すので p 型です。' : '余分な電子は約 45 meV でしか束縛されず、室温で自由になるので n 型です。']],
+          sol: [[d[2] ? `${d[0][0].toUpperCase() + d[0].slice(1)} is in group 13: three valence electrons, one short of the four bonds.` : `${d[0][0].toUpperCase() + d[0].slice(1)} is in group 15: five valence electrons, one more than the four bonds need.`, d[2] ? `${d[1]}は 13 族で価電子は 3 個、四つの結合には 1 個足りません。` : `${d[1]}は 15 族で価電子は 5 個、四つの結合に必要な数より 1 個多くなります。`], [d[2] ? 'It grabs an electron from a neighboring bond, leaving a mobile hole: p-type.' : 'The spare electron is bound by only about 45 meV and is freed at room temperature: n-type.', d[2] ? '隣の結合から電子を奪い、動ける正孔を残すので p 型です。' : '余分な電子は約 45 meV でしか束縛されず、室温で自由になるので n 型です。']],
           set: { type: d[2] },
         };
       }
@@ -53,7 +53,7 @@
         const pType = form === 1, e = dop(r), N = 10 ** e;
         const d = KB * 300 * Math.log((pType ? Nv(300) : Nc(300)) / N);
         return {
-          q: [pType ? `Silicon at 300 K with $${pow10(e)}\\ \\text{cm}^{-3}$ boron, fully ionised: how far above the valence band edge is the Fermi level? ($N_v = 3.10 \\times 10^{19}\\ \\text{cm}^{-3}$.)` : `Silicon at 300 K with $${pow10(e)}\\ \\text{cm}^{-3}$ phosphorus, fully ionised: how far below the conduction band edge is the Fermi level? ($N_c = 2.86 \\times 10^{19}\\ \\text{cm}^{-3}$.)`, pType ? `ホウ素 $${pow10(e)}\\ \\text{cm}^{-3}$ をドープして完全に電離した 300 K のシリコンで、フェルミ準位は価電子帯の端からどれだけ上にありますか（$N_v = 3.10 \\times 10^{19}\\ \\text{cm}^{-3}$）。` : `リン $${pow10(e)}\\ \\text{cm}^{-3}$ をドープして完全に電離した 300 K のシリコンで、フェルミ準位は伝導帯の端からどれだけ下にありますか（$N_c = 2.86 \\times 10^{19}\\ \\text{cm}^{-3}$）。`],
+          q: [pType ? `Silicon at 300 K with $${pow10(e)}\\ \\text{cm}^{-3}$ boron, fully ionized: how far above the valence band edge is the Fermi level? ($N_v = 3.10 \\times 10^{19}\\ \\text{cm}^{-3}$.)` : `Silicon at 300 K with $${pow10(e)}\\ \\text{cm}^{-3}$ phosphorus, fully ionized: how far below the conduction band edge is the Fermi level? ($N_c = 2.86 \\times 10^{19}\\ \\text{cm}^{-3}$.)`, pType ? `ホウ素 $${pow10(e)}\\ \\text{cm}^{-3}$ をドープして完全に電離した 300 K のシリコンで、フェルミ準位は価電子帯の端からどれだけ上にありますか（$N_v = 3.10 \\times 10^{19}\\ \\text{cm}^{-3}$）。` : `リン $${pow10(e)}\\ \\text{cm}^{-3}$ をドープして完全に電離した 300 K のシリコンで、フェルミ準位は伝導帯の端からどれだけ下にありますか（$N_c = 2.86 \\times 10^{19}\\ \\text{cm}^{-3}$）。`],
           a: { type: 'num', v: d, tol: 0.002, unit: ['eV', 'eV'] },
           hint: [pType ? 'Invert $p = N_v e^{-(E_F - E_v)/kT}$.' : 'Invert $n = N_c e^{-(E_c - E_F)/kT}$.', pType ? '$p = N_v e^{-(E_F - E_v)/kT}$ を逆に解いてください。' : '$n = N_c e^{-(E_c - E_F)/kT}$ を逆に解いてください。'],
           sol: [[`${pType ? '$E_F - E_v' : '$E_c - E_F'} = kT\\ln(${pType ? 'N_v/p' : 'N_c/n'}) = 0.02585 \\times \\ln(${e10((pType ? Nv(300) : Nc(300)) / N)})$.`, `${pType ? '$E_F - E_v' : '$E_c - E_F'} = kT\\ln(${pType ? 'N_v/p' : 'N_c/n'}) = 0.02585 \\times \\ln(${e10((pType ? Nv(300) : Nc(300)) / N)})$ です。`], [`$= ${n(d, 4)}$ eV.`, `$= ${n(d, 4)}$ eV です。`], [`Each tenfold increase in doping moves $E_F$ by $kT\\ln 10 = 59.5$ meV towards the band edge${e >= 18 ? '; at this doping the Boltzmann approximation is getting shaky, since $E_F$ is within a few $kT$ of the band' : ''}.`, `ドーピングが 10 倍になるごとに $E_F$ はバンド端に向かって $kT\\ln 10 = 59.5$ meV 動きます${e >= 18 ? '。このドーピングでは $E_F$ がバンドから数 $kT$ 以内にあり、ボルツマン近似が怪しくなります' : ''}。`]],
@@ -87,7 +87,7 @@
         const T = r.pick([500, 550, 600, 650, 700]), e = r.pick([14, 14.5, 15, 15.5, 16]), N = 10 ** e, v = ni(T);
         const nn = N / 2 + Math.sqrt(N * N / 4 + v * v);
         return {
-          q: [`At $${T}$ K silicon has $n_i = ${e10(v)}\\ \\text{cm}^{-3}$. With $N_D = ${pow10(e)}\\ \\text{cm}^{-3}$ donors, all ionised, what is the electron density?`, `$${T}$ K のシリコンは $n_i = ${e10(v)}\\ \\text{cm}^{-3}$ です。ドナー $N_D = ${pow10(e)}\\ \\text{cm}^{-3}$ がすべて電離しているとき、電子密度はいくらですか。`],
+          q: [`At $${T}$ K silicon has $n_i = ${e10(v)}\\ \\text{cm}^{-3}$. With $N_D = ${pow10(e)}\\ \\text{cm}^{-3}$ donors, all ionized, what is the electron density?`, `$${T}$ K のシリコンは $n_i = ${e10(v)}\\ \\text{cm}^{-3}$ です。ドナー $N_D = ${pow10(e)}\\ \\text{cm}^{-3}$ がすべて電離しているとき、電子密度はいくらですか。`],
           a: { type: 'num', v: nn, rel: 0.01, unit: ['cm⁻³', 'cm⁻³'] },
           hint: ['Combine $n = p + N_D$ with $np = n_i^2$: a quadratic in $n$.', '$n = p + N_D$ と $np = n_i^2$ を組み合わせると $n$ の二次方程式になります。'],
           sol: [['$n^2 - N_Dn - n_i^2 = 0$, so $n = \\tfrac12N_D + \\sqrt{\\tfrac14N_D^2 + n_i^2}$.', '$n^2 - N_Dn - n_i^2 = 0$ なので $n = \\tfrac12N_D + \\sqrt{\\tfrac14N_D^2 + n_i^2}$ です。'], [`$n = ${e10(N / 2)} + ${e10(Math.sqrt(N * N / 4 + v * v))} = ${e10(nn)}\\ \\text{cm}^{-3}$.`, `$n = ${e10(N / 2)} + ${e10(Math.sqrt(N * N / 4 + v * v))} = ${e10(nn)}\\ \\text{cm}^{-3}$ です。`], [v > N ? 'Above $N_D$: thermally generated pairs swamp the doping, and the sample is effectively intrinsic.' : `${n(nn / N, 3)} times the doping: the intrinsic pairs are starting to matter.`, v > N ? '$N_D$ を上回り、熱で生じた対がドーピングを圧倒しています。試料は実質的に真性です。' : `ドーピングの ${n(nn / N, 3)} 倍で、真性の対が効き始めています。`]],
@@ -95,7 +95,7 @@
         };
       }
       return {
-        q: ['A donor-doped sample has all donors ionised. Write $n/N_D$ as a function of $r = n_i/N_D$.', 'ドナーをドープした試料で、ドナーはすべて電離しています。$n/N_D$ を $r = n_i/N_D$ の式で表してください。'],
+        q: ['A donor-doped sample has all donors ionized. Write $n/N_D$ as a function of $r = n_i/N_D$.', 'ドナーをドープした試料で、ドナーはすべて電離しています。$n/N_D$ を $r = n_i/N_D$ の式で表してください。'],
         a: { type: 'expr', v: '1/2+sqrt(1/4+r^2)', vars: ['r'], dom: { r: [0.02, 3] }, lhs: ['$n/N_D =$', '$n/N_D =$'] },
         hint: ['Neutrality $n = p + N_D$ and $np = n_i^2$; divide through by $N_D^2$.', '中性条件 $n = p + N_D$ と $np = n_i^2$ を使い、$N_D^2$ で割ってください。'],
         sol: [['With $x = n/N_D$: $x^2 - x - r^2 = 0$.', '$x = n/N_D$ とおくと $x^2 - x - r^2 = 0$ です。'], ['$x = \\tfrac12 + \\sqrt{\\tfrac14 + r^2}$ (the positive root).', '正の根をとって $x = \\tfrac12 + \\sqrt{\\tfrac14 + r^2}$ です。'], ['For $r \\ll 1$ this is 1 (extrinsic: $n = N_D$); for $r \\gg 1$ it is about $r$ (intrinsic: $n = n_i$). The crossover at $r \\approx 1$ is the plateau\'s end in the figure.', '$r \\ll 1$ では 1（外因性、$n = N_D$）、$r \\gg 1$ ではほぼ $r$（真性、$n = n_i$）です。$r \\approx 1$ での移り変わりが、図の平坦部の終わりです。']],
@@ -130,7 +130,7 @@
           q: [`In a junction with $N_A = ${pow10(la)}$ and $N_D = ${pow10(ld)}\\ \\text{cm}^{-3}$ the depletion region reaches $x_n = ${xn}\\ \\mu\\text{m}$ into the n side. How far does it reach into the p side?`, `$N_A = ${pow10(la)}$、$N_D = ${pow10(ld)}\\ \\text{cm}^{-3}$ の接合で、空乏層は n 側に $x_n = ${xn}\\ \\mu\\text{m}$ 広がっています。p 側にはどれだけ広がっていますか。`],
           a: { type: 'num', v: xn * Nd / Na, rel: 0.005, unit: ['μm', 'μm'] },
           hint: ['The total charge on the two sides must cancel.', '両側の全電荷は打ち消し合わなければなりません。'],
-          sol: [['$N_Ax_p = N_Dx_n$: the negative charge of the ionised acceptors balances the positive charge of the ionised donors.', '$N_Ax_p = N_Dx_n$ です。電離したアクセプターの負電荷が、電離したドナーの正電荷とつり合います。'], [`$x_p = ${xn} \\times ${e10(Nd / Na)} = ${n(xn * Nd / Na, 4)}\\ \\mu\\text{m}$.`, `$x_p = ${xn} \\times ${e10(Nd / Na)} = ${n(xn * Nd / Na, 4)}\\ \\mu\\text{m}$ です。`], ['The depletion region extends furthest into the more lightly doped side.', '空乏層はドーピングの薄い側に最も深く広がります。']],
+          sol: [['$N_Ax_p = N_Dx_n$: the negative charge of the ionized acceptors balances the positive charge of the ionized donors.', '$N_Ax_p = N_Dx_n$ です。電離したアクセプターの負電荷が、電離したドナーの正電荷とつり合います。'], [`$x_p = ${xn} \\times ${e10(Nd / Na)} = ${n(xn * Nd / Na, 4)}\\ \\mu\\text{m}$.`, `$x_p = ${xn} \\times ${e10(Nd / Na)} = ${n(xn * Nd / Na, 4)}\\ \\mu\\text{m}$ です。`], ['The depletion region extends furthest into the more lightly doped side.', '空乏層はドーピングの薄い側に最も深く広がります。']],
           set: { lna: la, lnd: ld },
         };
       }
@@ -295,7 +295,7 @@
         return {
           q: [`A cell at $${T}$ K with ideality $n = ${nid}$ and $I_{ph} = ${Iph}$ mA has $V_{oc} = ${n(Vo, 4)}$ V. Find its maximum output power in mW.`, `$${T}$ K、理想係数 $n = ${nid}$、$I_{ph} = ${Iph}$ mA の電池の開放電圧は $V_{oc} = ${n(Vo, 4)}$ V です。最大出力を mW で求めてください。`],
           a: { type: 'num', v: m.P * 1000, rel: 0.01, unit: ['mW', 'mW'] },
-          hint: ['Maximise $P = V\\left(I_{ph} - I_s(e^{qV/nkT} - 1)\\right)$; the optimum sits a few $nkT/q$ below $V_{oc}$, so try values there.', '$P = V\\left(I_{ph} - I_s(e^{qV/nkT} - 1)\\right)$ を最大にします。最適点は $V_{oc}$ より $nkT/q$ の数倍だけ低い所にあるので、そのあたりの値を試してください。'],
+          hint: ['Maximize $P = V\\left(I_{ph} - I_s(e^{qV/nkT} - 1)\\right)$; the optimum sits a few $nkT/q$ below $V_{oc}$, so try values there.', '$P = V\\left(I_{ph} - I_s(e^{qV/nkT} - 1)\\right)$ を最大にします。最適点は $V_{oc}$ より $nkT/q$ の数倍だけ低い所にあるので、そのあたりの値を試してください。'],
           sol: [[`$dP/dV = 0$ gives $V_m = ${n(m.V, 4)}$ V, where the cell still delivers $I_m = ${n(m.I * 1000, 4)}$ mA.`, `$dP/dV = 0$ より $V_m = ${n(m.V, 4)}$ V で、そのとき電池はまだ $I_m = ${n(m.I * 1000, 4)}$ mA を供給します。`], [`$P_{\\max} = V_mI_m = ${n(m.P * 1000, 4)}$ mW.`, `$P_{\\max} = V_mI_m = ${n(m.P * 1000, 4)}$ mW です。`], [`Fill factor $P_{\\max}/(V_{oc}I_{sc}) = ${n(FF, 3)}$: the squarer the knee of the curve, the closer to 1.`, `曲線因子は $P_{\\max}/(V_{oc}I_{sc}) = ${n(FF, 3)}$ で、曲線の肩が角ばっているほど 1 に近づきます。`]],
           set: { T, nid, Iph, ...vKey(m.V), scale: 0 },
         };

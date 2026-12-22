@@ -186,7 +186,7 @@
       /* --- left column: the pendulum on its stand --- */
       const cap1 = () => L.setText(st.cap1, st.flat
         ? T(tx`Side view. Drag the gold knob below the bob to set the amplitude \(\theta_0\).`, tx`横から見た図です。おもりの下の金色のつまみをドラッグして振幅 \(\theta_0\) を決めてください。`)
-        : T(tx`A pendulum on a ${HP} m laboratory stand, drawn to scale in metres: a steel pivot, a thin rod of length \(L\), a solid brass bob of mass \(m\). The gold arc is the amplitude \(\theta_0\). Drag the gold knob below the bob to pull it aside; Play releases it.`,
+        : T(tx`A pendulum on a ${HP} m laboratory stand, drawn to scale in meters: a steel pivot, a thin rod of length \(L\), a solid brass bob of mass \(m\). The gold arc is the amplitude \(\theta_0\). Drag the gold knob below the bob to pull it aside; Play releases it.`,
           tx`高さ ${HP} m の実験用スタンドに吊るした振り子を、メートル単位の実寸で描いています。鋼のピボット、長さ \(L\) の細い棒、質量 \(m\) の中身の詰まった真鍮のおもりです。金色の弧が振幅 \(\theta_0\) です。おもりの下の金色のつまみをドラッグして引き寄せ、再生で放してください。`));
       cap1();
       const setTh = (deg, side) => { st.side = side; ctx.set('th0', clamp(Math.round(deg), 5, 170)); };

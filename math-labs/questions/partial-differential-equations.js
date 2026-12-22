@@ -66,7 +66,7 @@
         const rr = r.pick([0.1, 0.2, 0.25, 0.4, 0.5]), a = r.int(1, 9) / 10, b = r.int(1, 9) / 10, c = r.int(1, 9) / 10;
         const out = b + rr * (a - 2 * b + c);
         return {
-          q: [`One explicit step with $r = ${n(rr)}$: neighbouring grid values are $u_{i-1} = ${n(a)}$, $u_i = ${n(b)}$, $u_{i+1} = ${n(c)}$. What is $u_i$ after the step?`, `$r = ${n(rr)}$ で陽的差分法を1ステップ進めます。隣り合う格子の値は $u_{i-1} = ${n(a)}$、$u_i = ${n(b)}$、$u_{i+1} = ${n(c)}$ です。ステップ後の $u_i$ はいくつですか。`],
+          q: [`One explicit step with $r = ${n(rr)}$: neighboring grid values are $u_{i-1} = ${n(a)}$, $u_i = ${n(b)}$, $u_{i+1} = ${n(c)}$. What is $u_i$ after the step?`, `$r = ${n(rr)}$ で陽的差分法を1ステップ進めます。隣り合う格子の値は $u_{i-1} = ${n(a)}$、$u_i = ${n(b)}$、$u_{i+1} = ${n(c)}$ です。ステップ後の $u_i$ はいくつですか。`],
           a: { type: 'num', v: out, tol: 1e-6 + Math.abs(out) * 1e-4 },
           sol: [[`The discrete curvature is $u_{i-1} - 2u_i + u_{i+1} = ${n(a)} - ${n(2 * b)} + ${n(c)} = ${n(a - 2 * b + c)}$.`, `離散的な曲率は $u_{i-1} - 2u_i + u_{i+1} = ${n(a)} - ${n(2 * b)} + ${n(c)} = ${n(a - 2 * b + c)}$ です。`], [`$u_i \\leftarrow ${n(b)} + ${n(rr)}\\cdot(${n(a - 2 * b + c)}) = ${n(out)}$.`, `$u_i \\leftarrow ${n(b)} + ${n(rr)}\\cdot(${n(a - 2 * b + c)}) = ${n(out)}$ です。`], [`${a - 2 * b + c < 0 ? 'The point sits above the average of its neighbours, so it cools.' : a - 2 * b + c > 0 ? 'The point sits below the average of its neighbours, so it warms.' : 'The point equals the average of its neighbours, so it does not change.'}`, `${a - 2 * b + c < 0 ? 'この点は隣の平均より高いので冷えます。' : a - 2 * b + c > 0 ? 'この点は隣の平均より低いので温まります。' : 'この点は隣の平均に等しいので変わりません。'}`]],
         };
@@ -176,10 +176,10 @@
       do { c = r.step(0.5, 2, 0.1); t = r.int(1, 30); free = r.int(0, 1); let p = 3 + c * t; p = ((p % 20) + 20) % 20; sign = 1; if (p > 10) { p = 20 - p; sign = free ? 1 : -1; } pos = p; } while (pos < 0.8 || pos > 9.2 || Math.abs(pos - (((3 - c * t) % 20 + 20) % 20 > 10 ? 20 - ((3 - c * t) % 20 + 20) % 20 : ((3 - c * t) % 20 + 20) % 20)) < 1.5);
       const raw = 3 + c * t, bounces = Math.floor(raw / 10);
       return {
-        q: [`In the figure the pulse starts centred at $x = 3$ on a string of length 10 with ${free ? 'free' : 'fixed'} ends and $c = ${n(c)}$. Where is the centre of the half that set off to the right at $t = ${t}$?`, `図ではパルスが長さ 10 の弦の $x = 3$ を中心に出発し、端は${free ? '自由端' : '固定端'}、$c = ${n(c)}$ です。右へ出発した半分の中心は $t = ${t}$ でどこにありますか。`],
+        q: [`In the figure the pulse starts centered at $x = 3$ on a string of length 10 with ${free ? 'free' : 'fixed'} ends and $c = ${n(c)}$. Where is the center of the half that set off to the right at $t = ${t}$?`, `図ではパルスが長さ 10 の弦の $x = 3$ を中心に出発し、端は${free ? '自由端' : '固定端'}、$c = ${n(c)}$ です。右へ出発した半分の中心は $t = ${t}$ でどこにありますか。`],
         a: { type: 'num', v: pos, tol: 0.01 },
-        hint: ['Unfold the reflections: move the centre to $3 + ct$ on a line, then fold back into $[0, 10]$ with period 20.', '反射を展開して考えます。中心を直線上で $3 + ct$ まで動かし、周期 20 で $[0, 10]$ に折り返してください。'],
-        sol: [[`Unfolded, the centre is at $3 + ${n(c)}\\cdot${t} = ${n(raw)}$, after ${bounces} reflection${bounces === 1 ? '' : 's'}.`, `展開した直線上では中心は $3 + ${n(c)}\\cdot${t} = ${n(raw)}$ にあり、${bounces} 回反射しています。`], [`Folding back into the string gives $x = ${n(pos)}$.`, `弦の上に折り返すと $x = ${n(pos)}$ です。`], [free ? 'Free ends keep the sign, so it is still an upward bump there.' : `Each fixed end flips the sign, so after ${bounces} reflection${bounces === 1 ? '' : 's'} it is ${sign > 0 ? 'upright' : 'upside down'}.`, free ? '自由端では符号が保たれるので、そこにはまだ上向きの山があります。' : `固定端ごとに符号が反転するので、${bounces} 回の反射の後では${sign > 0 ? '上向き' : '下向き'}です。`]],
+        hint: ['Unfold the reflections: move the center to $3 + ct$ on a line, then fold back into $[0, 10]$ with period 20.', '反射を展開して考えます。中心を直線上で $3 + ct$ まで動かし、周期 20 で $[0, 10]$ に折り返してください。'],
+        sol: [[`Unfolded, the center is at $3 + ${n(c)}\\cdot${t} = ${n(raw)}$, after ${bounces} reflection${bounces === 1 ? '' : 's'}.`, `展開した直線上では中心は $3 + ${n(c)}\\cdot${t} = ${n(raw)}$ にあり、${bounces} 回反射しています。`], [`Folding back into the string gives $x = ${n(pos)}$.`, `弦の上に折り返すと $x = ${n(pos)}$ です。`], [free ? 'Free ends keep the sign, so it is still an upward bump there.' : `Each fixed end flips the sign, so after ${bounces} reflection${bounces === 1 ? '' : 's'} it is ${sign > 0 ? 'upright' : 'upside down'}.`, free ? '自由端では符号が保たれるので、そこにはまだ上向きの山があります。' : `固定端ごとに符号が反転するので、${bounces} 回の反射の後では${sign > 0 ? '上向き' : '下向き'}です。`]],
         set: { c, time: t, ends: free },
       };
     },
@@ -193,7 +193,7 @@
           q: [`An infinite string with $c = ${n(c)}$ starts flat, $u(x, 0) = 0$, with velocity $u_t(x, 0) = ${terms([[a, `\\cos ${k === 1 ? '' : k}x`]])}$. Find $u(x, t)$.`, `波速 $c = ${n(c)}$ の無限に長い弦が平らな状態 $u(x, 0) = 0$ から、速度 $u_t(x, 0) = ${terms([[a, `\\cos ${k === 1 ? '' : k}x`]])}$ で動き始めます。$u(x, t)$ を求めてください。`],
           a: { type: 'expr', v, vars: ['x', 't'], dom: { x: [-2, 2], t: [0.1, 1.5] }, lhs: ['$u(x, t) =$', '$u(x, t) =$'] },
           hint: ['d\'Alembert with initial velocity $g$: $u = \\frac{1}{2c}\\int_{x-ct}^{x+ct} g(s)\\,ds$.', '初速度 $g$ に対するダランベールの公式は $u = \\frac{1}{2c}\\int_{x-ct}^{x+ct} g(s)\\,ds$ です。'],
-          sol: [[`$\\int_{x-ct}^{x+ct} ${n(a)}\\cos(${k}s)\\,ds = \\tfrac{${n(a)}}{${k}}[\\sin(${k}(x + ct)) - \\sin(${k}(x - ct))] = \\tfrac{${n(2 * a)}}{${k}}\\sin(${k}x)\\sin(${n(k * c)}t)$.`, `$\\int_{x-ct}^{x+ct} ${n(a)}\\cos(${k}s)\\,ds = \\tfrac{${n(a)}}{${k}}[\\sin(${k}(x + ct)) - \\sin(${k}(x - ct))] = \\tfrac{${n(2 * a)}}{${k}}\\sin(${k}x)\\sin(${n(k * c)}t)$ です。`], [`Dividing by $2c = ${n(2 * c)}$: $u = ${n(amp, 4)}\\sin(${k}x)\\sin(${n(k * c)}t)$.`, `$2c = ${n(2 * c)}$ で割ると $u = ${n(amp, 4)}\\sin(${k}x)\\sin(${n(k * c)}t)$ です。`], ['Two travelling waves have combined into a standing wave: nodes where $\\sin(kx) = 0$ never move, and every point oscillates at angular frequency $kc$.', '2つの進行波が合わさって定常波になっています。$\\sin(kx) = 0$ となる節は動かず、各点は角振動数 $kc$ で振動します。']],
+          sol: [[`$\\int_{x-ct}^{x+ct} ${n(a)}\\cos(${k}s)\\,ds = \\tfrac{${n(a)}}{${k}}[\\sin(${k}(x + ct)) - \\sin(${k}(x - ct))] = \\tfrac{${n(2 * a)}}{${k}}\\sin(${k}x)\\sin(${n(k * c)}t)$.`, `$\\int_{x-ct}^{x+ct} ${n(a)}\\cos(${k}s)\\,ds = \\tfrac{${n(a)}}{${k}}[\\sin(${k}(x + ct)) - \\sin(${k}(x - ct))] = \\tfrac{${n(2 * a)}}{${k}}\\sin(${k}x)\\sin(${n(k * c)}t)$ です。`], [`Dividing by $2c = ${n(2 * c)}$: $u = ${n(amp, 4)}\\sin(${k}x)\\sin(${n(k * c)}t)$.`, `$2c = ${n(2 * c)}$ で割ると $u = ${n(amp, 4)}\\sin(${k}x)\\sin(${n(k * c)}t)$ です。`], ['Two traveling waves have combined into a standing wave: nodes where $\\sin(kx) = 0$ never move, and every point oscillates at angular frequency $kc$.', '2つの進行波が合わさって定常波になっています。$\\sin(kx) = 0$ となる節は動かず、各点は角振動数 $kc$ で振動します。']],
         };
       }
       if (form === 1) {
@@ -202,7 +202,7 @@
         return {
           q: [`On the figure's string (length 10, fixed ends), what wave speed $c$ makes the motion repeat with period $${n(T)}$?`, `図の弦（長さ 10、固定端）で、運動が周期 $${n(T)}$ で繰り返すのは波速 $c$ がいくつのときですか。`],
           a: { type: 'num', v: c },
-          sol: [[`The motion repeats when each half has travelled $2L = 20$, so $T = 20/c$.`, `それぞれの半分が $2L = 20$ 進むと運動が繰り返すので、$T = 20/c$ です。`], [`$c = 20/${n(T)} = ${n(c)}$. Set it and scrub to $t = ${n(T)}$: the string is back in its starting shape.`, `$c = 20/${n(T)} = ${n(c)}$ です。これに設定して $t = ${n(T)}$ まで動かすと、弦は最初の形に戻っています。`]],
+          sol: [[`The motion repeats when each half has traveled $2L = 20$, so $T = 20/c$.`, `それぞれの半分が $2L = 20$ 進むと運動が繰り返すので、$T = 20/c$ です。`], [`$c = 20/${n(T)} = ${n(c)}$. Set it and scrub to $t = ${n(T)}$: the string is back in its starting shape.`, `$c = 20/${n(T)} = ${n(c)}$ です。これに設定して $t = ${n(T)}$ まで動かすと、弦は最初の形に戻っています。`]],
           set: { c, time: T, ends: 0 },
         };
       }
@@ -227,9 +227,9 @@
         const vals = [r.int(-9, 9) / 10, r.int(-9, 9) / 10, r.int(-9, 9) / 10, r.int(-9, 9) / 10];
         const m = vals.reduce((s, x) => s + x, 0) / 4;
         return {
-          q: [`On the relaxation grid, a free point's four neighbours hold $${vals.map((x) => n(x)).join(',\\ ')}$. What value does relaxation converge to at the point?`, `緩和法の格子で、ある自由な点の隣接4点の値が $${vals.map((x) => n(x)).join(',\\ ')}$ です。緩和法が収束したとき、その点の値はいくつですか。`],
+          q: [`On the relaxation grid, a free point's four neighbors hold $${vals.map((x) => n(x)).join(',\\ ')}$. What value does relaxation converge to at the point?`, `緩和法の格子で、ある自由な点の隣接4点の値が $${vals.map((x) => n(x)).join(',\\ ')}$ です。緩和法が収束したとき、その点の値はいくつですか。`],
           a: { type: 'num', v: m },
-          sol: [['The discrete Laplace equation $V_{i-1,j} + V_{i+1,j} + V_{i,j-1} + V_{i,j+1} - 4V_{i,j} = 0$ says each value is the average of its neighbours.', '離散ラプラス方程式 $V_{i-1,j} + V_{i+1,j} + V_{i,j-1} + V_{i,j+1} - 4V_{i,j} = 0$ は、各値が隣接点の平均であることを表します。'], [`$V = (${vals.map((x) => n(x)).join(' + ')})/4 = ${n(m)}$, which is what the readout's neighbour-mean check confirms at P.`, `$V = (${vals.map((x) => n(x)).join(' + ')})/4 = ${n(m)}$ です。読み取り欄の P での隣接平均の確認はこのことを示しています。`]],
+          sol: [['The discrete Laplace equation $V_{i-1,j} + V_{i+1,j} + V_{i,j-1} + V_{i,j+1} - 4V_{i,j} = 0$ says each value is the average of its neighbors.', '離散ラプラス方程式 $V_{i-1,j} + V_{i+1,j} + V_{i,j-1} + V_{i,j+1} - 4V_{i,j} = 0$ は、各値が隣接点の平均であることを表します。'], [`$V = (${vals.map((x) => n(x)).join(' + ')})/4 = ${n(m)}$, which is what the readout's neighbor-mean check confirms at P.`, `$V = (${vals.map((x) => n(x)).join(' + ')})/4 = ${n(m)}$ です。読み取り欄の P での隣接平均の確認はこのことを示しています。`]],
         };
       }
       if (form === 1) {
@@ -242,7 +242,7 @@
       }
       return {
         q: ['$V$ solves Laplace\'s equation inside a closed region. Where can $V$ reach its largest value?', '閉じた領域の内部で $V$ がラプラス方程式を満たします。$V$ が最大値をとりうるのはどこですか。'],
-        a: { type: 'choice', opts: [['Only on the boundary (here, an electrode or a wall)', '境界上だけ（ここでは電極か壁）'], ['At a point inside where $\\nabla V = 0$', '内部の $\\nabla V = 0$ となる点'], ['Anywhere: it depends on the boundary values', 'どこでもよい（境界値しだい）'], ['At the centre of the region', '領域の中心']], v: 0 },
+        a: { type: 'choice', opts: [['Only on the boundary (here, an electrode or a wall)', '境界上だけ（ここでは電極か壁）'], ['At a point inside where $\\nabla V = 0$', '内部の $\\nabla V = 0$ となる点'], ['Anywhere: it depends on the boundary values', 'どこでもよい（境界値しだい）'], ['At the center of the region', '領域の中心']], v: 0 },
         hint: ['Use the mean-value property: could a point be larger than the average around it?', '平均値の性質を使います。ある点がまわりの平均より大きくなれるでしょうか。'],
         sol: [['Each value is the average over any circle around it, so an interior maximum would force $V$ to be constant near it.', '各値はそのまわりのどの円の上の平均にも等しいので、内部に最大値があれば、その近くで $V$ は定数になってしまいます。'], ['So the maximum (and minimum) lie on the boundary. A point where $\\nabla V = 0$ inside is a saddle, as between two positive electrodes.', 'したがって最大値（と最小値）は境界上にあります。内部で $\\nabla V = 0$ となる点は鞍点で、2つの正の電極の間がその例です。']],
         set: { left: 1, right: 1 },
@@ -262,10 +262,10 @@
         const a = r.pick([1, 2, 3]), b = r.pick([1, 2]), V0 = r.pick([1, 5, 10, 100]);
         const x = a / 2, y = b / 2, V = V0 * Math.sin(PI * x / a) * Math.sinh(PI * y / a) / Math.sinh(PI * b / a);
         return {
-          q: [`In the rectangle $0 \\le x \\le ${a}$, $0 \\le y \\le ${b}$ three sides are grounded and the top is held at $V = ${V0}\\sin(\\pi x/${a === 1 ? 1 : a})$. Find $V$ at the centre.`, `長方形 $0 \\le x \\le ${a}$、$0 \\le y \\le ${b}$ の3辺を接地し、上の辺を $V = ${V0}\\sin(\\pi x/${a === 1 ? 1 : a})$ に保ちます。中心での $V$ を求めてください。`],
+          q: [`In the rectangle $0 \\le x \\le ${a}$, $0 \\le y \\le ${b}$ three sides are grounded and the top is held at $V = ${V0}\\sin(\\pi x/${a === 1 ? 1 : a})$. Find $V$ at the center.`, `長方形 $0 \\le x \\le ${a}$、$0 \\le y \\le ${b}$ の3辺を接地し、上の辺を $V = ${V0}\\sin(\\pi x/${a === 1 ? 1 : a})$ に保ちます。中心での $V$ を求めてください。`],
           a: { type: 'num', v: V, rel: 0.003 },
           hint: ['Try $V = A\\sin(\\pi x/a)\\sinh(\\pi y/a)$: it is harmonic and vanishes on three sides.', '$V = A\\sin(\\pi x/a)\\sinh(\\pi y/a)$ を試してください。調和関数で、3辺で 0 になります。'],
-          sol: [[`Matching the top edge: $A = ${V0}/\\sinh(\\pi\\cdot${b}/${a}) = ${n(V0 / Math.sinh(PI * b / a), 4)}$.`, `上の辺に合わせると $A = ${V0}/\\sinh(\\pi\\cdot${b}/${a}) = ${n(V0 / Math.sinh(PI * b / a), 4)}$ です。`], [`At $(${n(x)}, ${n(y)})$: $V = A\\cdot 1\\cdot\\sinh(\\pi\\cdot${n(y)}/${a}) = ${n(V, 4)}$.`, `$(${n(x)}, ${n(y)})$ では $V = A\\cdot 1\\cdot\\sinh(\\pi\\cdot${n(y)}/${a}) = ${n(V, 4)}$ です。`], ['The centre gets well under half the top value: the influence of a boundary wiggle dies off exponentially with distance from it.', '中心の値は上の辺の値の半分を大きく下回ります。境界の凹凸の影響は、境界からの距離とともに指数関数的に弱まります。']],
+          sol: [[`Matching the top edge: $A = ${V0}/\\sinh(\\pi\\cdot${b}/${a}) = ${n(V0 / Math.sinh(PI * b / a), 4)}$.`, `上の辺に合わせると $A = ${V0}/\\sinh(\\pi\\cdot${b}/${a}) = ${n(V0 / Math.sinh(PI * b / a), 4)}$ です。`], [`At $(${n(x)}, ${n(y)})$: $V = A\\cdot 1\\cdot\\sinh(\\pi\\cdot${n(y)}/${a}) = ${n(V, 4)}$.`, `$(${n(x)}, ${n(y)})$ では $V = A\\cdot 1\\cdot\\sinh(\\pi\\cdot${n(y)}/${a}) = ${n(V, 4)}$ です。`], ['The center gets well under half the top value: the influence of a boundary wiggle dies off exponentially with distance from it.', '中心の値は上の辺の値の半分を大きく下回ります。境界の凹凸の影響は、境界からの距離とともに指数関数的に弱まります。']],
         };
       }
       const a = r.step(-1, 1, 0.1), b = r.step(-1, 1, 0.1);

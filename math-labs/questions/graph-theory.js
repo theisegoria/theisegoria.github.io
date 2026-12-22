@@ -77,7 +77,7 @@
         const du = r.int(2, 12), w = r.int(1, 9), dv = r.chance(0.3) ? Infinity : r.int(du + 1, du + 12);
         const res = Math.min(dv, du + w), dvs = dv === Infinity ? '\\infty' : String(dv);
         return {
-          q: [`Dijkstra's algorithm has just settled $u$ with $d(u) = ${du}$. Its unsettled neighbour $v$ carries the label $d(v) = ${dvs}$, and the edge $u$–$v$ has weight $${w}$. What is $d(v)$ after the edge is relaxed?`, `ダイクストラ法でちょうど $u$ が $d(u) = ${du}$ で確定しました。未確定の隣 $v$ のラベルは $d(v) = ${dvs}$ で、辺 $u$–$v$ の重みは $${w}$ です。この辺を緩和した後の $d(v)$ はいくつですか。`],
+          q: [`Dijkstra's algorithm has just settled $u$ with $d(u) = ${du}$. Its unsettled neighbor $v$ carries the label $d(v) = ${dvs}$, and the edge $u$–$v$ has weight $${w}$. What is $d(v)$ after the edge is relaxed?`, `ダイクストラ法でちょうど $u$ が $d(u) = ${du}$ で確定しました。未確定の隣 $v$ のラベルは $d(v) = ${dvs}$ で、辺 $u$–$v$ の重みは $${w}$ です。この辺を緩和した後の $d(v)$ はいくつですか。`],
           a: { type: 'int', v: res },
           hint: ['Relaxing keeps the smaller of the old label and the route through $u$.', '緩和では、古いラベルと $u$ を経由する経路の長さのうち小さい方を残します。'],
           sol: [[`The route through $u$ has length $d(u) + w = ${du} + ${w} = ${du + w}$.`, `$u$ を経由する経路の長さは $d(u) + w = ${du} + ${w} = ${du + w}$ です。`], [`$\\min(${dvs},\\ ${du + w}) = ${res}$${res === du + w && dv !== du + w ? ', so the label improves and $u$ becomes the predecessor of $v$' : ', so the label stays as it was'}.`, `$\\min(${dvs},\\ ${du + w}) = ${res}$ なので、${res === du + w && dv !== du + w ? 'ラベルは改善され、$u$ が $v$ の直前の頂点になります' : 'ラベルはそのままです'}。`], ['A label is only ever lowered, and it becomes final once its node is settled.', 'ラベルは下がることしかなく、そのノードが確定した時点で最終値になります。']],
@@ -165,7 +165,7 @@
         q: [`An undirected graph has the weighted edges ${edgeList(E, GN)}. How many different shortest routes are there from $S$ to $T$?`, `無向グラフの重み付きの辺は ${edgeList(E, GN)} です。$S$ から $T$ への最短経路は何通りありますか。`],
         a: { type: 'int', v: cnt[5] },
         hint: ['Alongside each label, keep a count: when a route ties the label, add the counts; when it beats the label, replace the count.', '各ラベルと一緒に個数を記録します。経路がラベルと同点なら個数を足し、ラベルを下回るなら個数を置き換えます。'],
-        sol: [[`Final labels: ${order.map((i) => `$d(${GN[i]}) = ${d[i]}$`).join(', ')}.`, `最終ラベルは ${order.map((i) => `$d(${GN[i]}) = ${d[i]}$`).join('、')} です。`], [`Counts of shortest routes, in settling order: ${order.map((i) => `${GN[i]}: ${cnt[i]}`).join(', ')}. Each count is the sum over the neighbours $u$ with $d(u) + w = d(v)$.`, `確定の順に最短経路の個数は ${order.map((i) => `${GN[i]}: ${cnt[i]}`).join('、')} です。各個数は $d(u) + w = d(v)$ を満たす隣 $u$ の個数の和です。`], [`So there are $${cnt[5]}$ shortest routes of length $${d[5]}$ to $T$: the shortest distance is unique, the shortest route need not be.`, `したがって $T$ への長さ $${d[5]}$ の最短経路は $${cnt[5]}$ 通りです。最短距離は一つでも、最短経路は一つとは限りません。`]],
+        sol: [[`Final labels: ${order.map((i) => `$d(${GN[i]}) = ${d[i]}$`).join(', ')}.`, `最終ラベルは ${order.map((i) => `$d(${GN[i]}) = ${d[i]}$`).join('、')} です。`], [`Counts of shortest routes, in settling order: ${order.map((i) => `${GN[i]}: ${cnt[i]}`).join(', ')}. Each count is the sum over the neighbors $u$ with $d(u) + w = d(v)$.`, `確定の順に最短経路の個数は ${order.map((i) => `${GN[i]}: ${cnt[i]}`).join('、')} です。各個数は $d(u) + w = d(v)$ を満たす隣 $u$ の個数の和です。`], [`So there are $${cnt[5]}$ shortest routes of length $${d[5]}$ to $T$: the shortest distance is unique, the shortest route need not be.`, `したがって $T$ への長さ $${d[5]}$ の最短経路は $${cnt[5]}$ 通りです。最短距離は一つでも、最短経路は一つとは限りません。`]],
       };
     },
   ];
@@ -301,7 +301,7 @@
         a: { type: 'expr', v: F.v, vars: ['n'], dom: { n: F.dom }, lhs: ['$\\tau =$', '$\\tau =$'] },
         hint: ['Use the matrix-tree theorem, or check small cases and guess: count the trees for $n = 2, 3, 4$.', '行列木定理を使うか、$n = 2, 3, 4$ の場合を数えて形を推測します。'],
         sol: F.g === 'K_n'
-          ? [['The Laplacian of $K_n$ is $nI - J$. Its eigenvalues are $0$ once and $n$ with multiplicity $n - 1$.', '$K_n$ のラプラシアンは $nI - J$ で、固有値は $0$ が一回、$n$ が $n - 1$ 回です。'], ['The matrix-tree theorem in eigenvalue form gives $\\tau = \\tfrac1n\\prod_{\\lambda\\ne0}\\lambda = \\tfrac1n n^{n-1} = n^{n-2}$.', '固有値による行列木定理から $\\tau = \\tfrac1n\\prod_{\\lambda\\ne0}\\lambda = \\tfrac1n n^{n-1} = n^{n-2}$ です。'], ['This is Cayley\'s formula: $3$ trees on 3 labelled vertices, $16$ on 4, $125$ on 5. It counts labelled trees, so the same shape is counted once for each labelling.', 'これがケイリーの公式で、ラベル付き頂点 3 個で $3$、4 個で $16$、5 個で $125$ です。ラベル付きの木を数えるので、同じ形でもラベルの付け方ごとに数えます。']]
+          ? [['The Laplacian of $K_n$ is $nI - J$. Its eigenvalues are $0$ once and $n$ with multiplicity $n - 1$.', '$K_n$ のラプラシアンは $nI - J$ で、固有値は $0$ が一回、$n$ が $n - 1$ 回です。'], ['The matrix-tree theorem in eigenvalue form gives $\\tau = \\tfrac1n\\prod_{\\lambda\\ne0}\\lambda = \\tfrac1n n^{n-1} = n^{n-2}$.', '固有値による行列木定理から $\\tau = \\tfrac1n\\prod_{\\lambda\\ne0}\\lambda = \\tfrac1n n^{n-1} = n^{n-2}$ です。'], ['This is Cayley\'s formula: $3$ trees on 3 labeled vertices, $16$ on 4, $125$ on 5. It counts labeled trees, so the same shape is counted once for each labeling.', 'これがケイリーの公式で、ラベル付き頂点 3 個で $3$、4 個で $16$、5 個で $125$ です。ラベル付きの木を数えるので、同じ形でもラベルの付け方ごとに数えます。']]
           : [[`The Laplacian of $K_{${m},n}$ has eigenvalues $0$, $${m} + n$ once, $n$ with multiplicity $${m - 1}$ and $${m}$ with multiplicity $n - 1$.`, `$K_{${m},n}$ のラプラシアンの固有値は $0$、$${m} + n$ が一回、$n$ が $${m - 1}$ 回、$${m}$ が $n - 1$ 回です。`], [`$\\tau = \\dfrac{1}{${m} + n}(${m} + n)\\,n^{${m - 1}}\\,${m}^{n-1} = ${F.tex}$.`, `$\\tau = \\dfrac{1}{${m} + n}(${m} + n)\\,n^{${m - 1}}\\,${m}^{n-1} = ${F.tex}$ です。`], [m === 1 ? 'Check: $K_{1,n}$ is a star, already a tree, and the formula gives $1$.' : `Check: $K_{2,2}$ is a 4-cycle with $4$ spanning trees, and the formula gives $2\\cdot2 = 4$.`, m === 1 ? '確認：$K_{1,n}$ は星形ですでに木であり、式も $1$ を与えます。' : '確認：$K_{2,2}$ は全域木が $4$ 個の 4 閉路で、式も $2\\cdot2 = 4$ を与えます。']],
       };
     },
@@ -360,12 +360,12 @@
       const k = r.int(3, 12), who = r.int(0, 1), N = k + 1;
       const v = who ? 1 : k / (2 * k - 1);
       return {
-        q: [`A star has one centre joined to $${k}$ leaves. What is the closeness centrality $C_C = (n-1)/\\sum_u d(u, v)$ of ${who ? 'the centre' : 'a leaf'}?`, `星形グラフは中心一つが $${k}$ 個の葉とつながったものです。${who ? '中心' : '葉の一つ'}の近接中心性 $C_C = (n-1)/\\sum_u d(u, v)$ はいくつですか。`],
+        q: [`A star has one center joined to $${k}$ leaves. What is the closeness centrality $C_C = (n-1)/\\sum_u d(u, v)$ of ${who ? 'the centre' : 'a leaf'}?`, `星形グラフは中心一つが $${k}$ 個の葉とつながったものです。${who ? '中心' : '葉の一つ'}の近接中心性 $C_C = (n-1)/\\sum_u d(u, v)$ はいくつですか。`],
         a: { type: 'num', v, show: who ? '1' : frac(k, 2 * k - 1) },
         hint: ['List the distances from the node to every other node.', 'そのノードからほかのすべてのノードへの距離を書き出します。'],
         sol: who
-          ? [[`The centre is at distance $1$ from all $${k}$ leaves, so $\\sum d = ${k}$ and $n - 1 = ${k}$.`, `中心は $${k}$ 個の葉すべてから距離 $1$ なので $\\sum d = ${k}$、$n - 1 = ${k}$ です。`], ['$C_C = 1$, the largest value possible: the centre is one step from everyone.', '$C_C = 1$ で、とり得る最大値です。中心は誰からも一歩です。']]
-          : [[`A leaf is $1$ from the centre and $2$ from each of the other $${k - 1}$ leaves: $\\sum d = 1 + 2\\cdot${k - 1} = ${2 * k - 1}$.`, `葉は中心から $1$、ほかの $${k - 1}$ 個の葉からそれぞれ $2$ なので $\\sum d = 1 + 2\\cdot${k - 1} = ${2 * k - 1}$ です。`], [`$C_C = ${N - 1}/${2 * k - 1} = ${n(v, 4)}$, which tends to $1/2$ as the star grows: every leaf is two steps from almost everyone.`, `$C_C = ${N - 1}/${2 * k - 1} = ${n(v, 4)}$ で、星が大きくなると $1/2$ に近づきます。どの葉もほとんど全員から二歩です。`]],
+          ? [[`The center is at distance $1$ from all $${k}$ leaves, so $\\sum d = ${k}$ and $n - 1 = ${k}$.`, `中心は $${k}$ 個の葉すべてから距離 $1$ なので $\\sum d = ${k}$、$n - 1 = ${k}$ です。`], ['$C_C = 1$, the largest value possible: the center is one step from everyone.', '$C_C = 1$ で、とり得る最大値です。中心は誰からも一歩です。']]
+          : [[`A leaf is $1$ from the center and $2$ from each of the other $${k - 1}$ leaves: $\\sum d = 1 + 2\\cdot${k - 1} = ${2 * k - 1}$.`, `葉は中心から $1$、ほかの $${k - 1}$ 個の葉からそれぞれ $2$ なので $\\sum d = 1 + 2\\cdot${k - 1} = ${2 * k - 1}$ です。`], [`$C_C = ${N - 1}/${2 * k - 1} = ${n(v, 4)}$, which tends to $1/2$ as the star grows: every leaf is two steps from almost everyone.`, `$C_C = ${N - 1}/${2 * k - 1} = ${n(v, 4)}$ で、星が大きくなると $1/2$ に近づきます。どの葉もほとんど全員から二歩です。`]],
       };
     },
     (r) => {
@@ -421,7 +421,7 @@
       }
       const which = r.int(0, 2);
       const F = [
-        { v: 'n*(n-1)/2', en: 'the centre of a star with $n$ leaves', ja: '$n$ 個の葉をもつ星形グラフの中心', dom: [2, 9], sol: [['Every pair of leaves is joined only through the centre, by a path of length 2.', '葉の組はすべて、中心を通る長さ 2 の道でしか結ばれていません。'], ['There are $\\binom n2 = n(n-1)/2$ such pairs, each contributing $1$.', 'そうした組は $\\binom n2 = n(n-1)/2$ 個で、それぞれ $1$ を与えます。']] },
+        { v: 'n*(n-1)/2', en: 'the center of a star with $n$ leaves', ja: '$n$ 個の葉をもつ星形グラフの中心', dom: [2, 9], sol: [['Every pair of leaves is joined only through the center, by a path of length 2.', '葉の組はすべて、中心を通る長さ 2 の道でしか結ばれていません。'], ['There are $\\binom n2 = n(n-1)/2$ such pairs, each contributing $1$.', 'そうした組は $\\binom n2 = n(n-1)/2$ 個で、それぞれ $1$ を与えます。']] },
         { v: 'm^2', en: 'a vertex $x$ joined to every vertex of two disjoint complete graphs $K_m$ (and to nothing else)', ja: '互いに交わらない二つの完全グラフ $K_m$ のすべての頂点とつながる頂点 $x$（ほかとはつながらない）', dom: [1, 8], vn: 'm', sol: [['Two vertices in the same $K_m$ are adjacent, so they contribute nothing.', '同じ $K_m$ の二頂点は隣接しているので何も与えません。'], ['A vertex in one clique and a vertex in the other are joined only by the path through $x$, and there are $m\\cdot m$ such pairs, so the betweenness is $m^2$.', '別々の完全グラフの二頂点は $x$ を通る道でしか結ばれず、そうした組は $m\\cdot m$ 個なので、媒介中心性は $m^2$ です。']] },
         { v: '(m-1)^2/4', en: 'the middle vertex of the path $P_m$ ($m$ odd)', ja: '道 $P_m$（$m$ は奇数）の中央の頂点', dom: [3, 11], vn: 'm', sol: [['The middle vertex has $(m-1)/2$ vertices on each side.', '中央の頂点の両側にはそれぞれ $(m-1)/2$ 個の頂点があります。'], ['Every pair with one vertex on each side has its unique shortest path through it: $\\left(\\tfrac{m-1}{2}\\right)^2$.', '両側に一つずつ頂点をもつ組の最短経路はただ一つで、そこを通るので $\\left(\\tfrac{m-1}{2}\\right)^2$ です。']] },
       ][which];

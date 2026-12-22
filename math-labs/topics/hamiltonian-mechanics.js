@@ -89,7 +89,7 @@
       // initial disc (dashed) and its draggable centre
       const disc = L.seq(121, (i) => [v.q0 + v.radius * Math.cos(TAU * i / 120), v.p0 + v.radius * Math.sin(TAU * i / 120)]);
       f.line(disc, { c: 'ink', w: 1.4, dash: '4 3', layer: 'under' });
-      f.handle(v.q0, v.p0, { c: 'ink', r: 7, label: T('Centre of the initial disc', '初期円板の中心'), bounds: [-3, 3, -2.5, 2.5], onDrag: (x, y) => { ctx.set('q0', x, true); ctx.set('p0', y, true); ctx.redraw(); } });
+      f.handle(v.q0, v.p0, { c: 'ink', r: 7, label: T('Center of the initial disc', '初期円板の中心'), bounds: [-3, 3, -2.5, 2.5], onDrag: (x, y) => { ctx.set('q0', x, true); ctx.set('p0', y, true); ctx.redraw(); } });
       const wrapQ = (q) => ((q + PI) % TAU + TAU) % TAU - PI;
       const drawAt = (t) => {
         f.clear('main');
@@ -99,7 +99,7 @@
         let qmin = Infinity, qmax = -Infinity; pts.forEach(([q]) => { qmin = Math.min(qmin, q); qmax = Math.max(qmax, q); });
         for (let s = -3; s <= 3; s++) { const sh = s * TAU - base; if (qmax + sh < -PI - 0.1 || qmin + sh > PI + 0.1) continue; f.poly(pts.map(([q, p]) => [q + sh, p]), { c: 'hl', fo: 0.55, w: 1.6 }); }
         const area = shoelace(pts);
-        ctx.readout([{ k: 't', v: fmt(k * 0.1, 1) }, { k: T('area now', '現在の面積'), v: fmt(area, 4), tone: 'key' }, { k: T('initial area πr²', '初期面積 πr²'), v: fmt(PI * v.radius * v.radius, 4) }, { k: T('ratio', '比'), v: fmt(area / st.area0, 4), tone: Math.abs(area / st.area0 - 1) < 0.01 ? 'good' : 'warn' }, { k: T('energy of centre', '中心のエネルギー'), v: fmt(H(v.q0, v.p0), 3) }],
+        ctx.readout([{ k: 't', v: fmt(k * 0.1, 1) }, { k: T('area now', '現在の面積'), v: fmt(area, 4), tone: 'key' }, { k: T('initial area πr²', '初期面積 πr²'), v: fmt(PI * v.radius * v.radius, 4) }, { k: T('ratio', '比'), v: fmt(area / st.area0, 4), tone: Math.abs(area / st.area0 - 1) < 0.01 ? 'good' : 'warn' }, { k: T('energy of center', '中心のエネルギー'), v: fmt(H(v.q0, v.p0), 3) }],
           H(v.q0, v.p0) > 1 ? T('Above the separatrix the states rotate over the top, and the blob winds round the cylinder: it leaves on the right and returns on the left.', 'セパラトリクスより上では状態は頂点を越えて回り、塊は円柱に巻きつきます。右から出て左から戻ります。') : T('The disc is sheared, not squeezed: inner orbits are faster than outer ones, so it spirals into a filament of the same area.', '円板は押し潰されずにせん断されます。内側の軌道ほど速いので、同じ面積の糸へと巻き込まれます。'));
       };
       drawAt(v.t);
@@ -130,7 +130,7 @@
       const g = L.fig(c2, { x: [0, v.orbits], y: [sl(-1), sl(30)], aspect: 0.85, maxH: 420, xlabel: T('time (orbits)', '時間（周回数）'), ticksY });
       runs.forEach((r) => g.line(r.errs.map(([t, x]) => [t / TAU, Number.isFinite(x) ? sl(x) : NaN]), { c: r.c, w: r.m === 'leapfrog' ? 1.2 : 2, op: 0.9 }));
       g.hover((x) => { const t = x * TAU; const vals = runs.map((r) => { const k = r.errs.findIndex((q) => q[0] >= t); return k < 0 ? null : r.errs[k][1]; }); return { x, text: `${fmt(x, 1)}: E ${fmt(vals[0] ?? NaN, 2)}, R ${fmt(vals[1] ?? NaN, 2)}, L ${fmt(vals[2] ?? NaN, 2)}` }; });
-      L.legend(ctx.host, runs.map((r) => ({ c: r.c, label: r.name })).concat([{ c: 'ink', dash: true, label: T('exact orbit', '厳密な軌道') }, { kind: 'dot', c: 'hl', label: T('the attracting centre', '引力の中心') }]));
+      L.legend(ctx.host, runs.map((r) => ({ c: r.c, label: r.name })).concat([{ c: 'ink', dash: true, label: T('exact orbit', '厳密な軌道') }, { kind: 'dot', c: 'hl', label: T('the attracting center', '引力の中心') }]));
       const sci = (x) => (Math.abs(x) < 1e-12 ? '0' : Math.abs(x) >= 0.01 ? fmt(x, 3) : fmt(Number(x.toPrecision(2)), 6));
       const out = runs.map((r) => ({ k: r.name, v: sci(r.final), tone: r.m === 'leapfrog' ? 'good' : r.m === 'euler' ? 'warn' : undefined }));
       const lfMax = Math.max(...runs[2].errs.map((x) => Math.abs(x[1])));
@@ -151,7 +151,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        L.h('p', 'lab-cap', st.c1, T('The orbit drawn on the landscape z = V(x, y), so height is potential energy and the colour marks the ripple: n warm ridges and n cool valleys. The particle moves in the plane; the landscape only shows where V is high. The orange arrow is the angular momentum L. Drag to turn the view.', '軌道を地形 z = V(x, y) の上に描いています。高さが位置エネルギーで、色がうねりを示します。暖色が n 本の尾根、寒色が n 本の谷です。粒子は平面内を動き、地形は V の高いところを示すだけです。橙の矢印は角運動量 L です。ドラッグで視点を回せます。'));
+        L.h('p', 'lab-cap', st.c1, T('The orbit drawn on the landscape z = V(x, y), so height is potential energy and the color marks the ripple: n warm ridges and n cool valleys. The particle moves in the plane; the landscape only shows where V is high. The orange arrow is the angular momentum L. Drag to turn the view.', '軌道を地形 z = V(x, y) の上に描いています。高さが位置エネルギーで、色がうねりを示します。暖色が n 本の尾根、寒色が n 本の谷です。粒子は平面内を動き、地形は V の高いところを示すだけです。橙の矢印は角運動量 L です。ドラッグで視点を回せます。'));
         st.v3 = L.h('div', '', st.c1);
         st.bar = L.h('div', '', st.frame);
         st.leg = L.h('div', '', st.frame);

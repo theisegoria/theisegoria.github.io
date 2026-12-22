@@ -258,7 +258,7 @@
         { k: T('vol K, vol K°, product', 'vol K、vol K°、積'), v: `${fmt(V1, 4)},  ${fmt(V2, 4)},  ${fmt(M, 4)}` },
         { k: T('where the product sits between 32/3 and (4π/3)²', '積が 32/3 と (4π/3)² の間のどこにあるか'), v: `${fmt(frac * 100, 3)}%` },
         { k: T('point y on K° (so |y|q = 1)', 'K° 上の点 y（|y|q = 1）'), v: `(${fmt(E.y[0], 3)}, ${fmt(E.y[1], 3)}, ${fmt(E.y[2], 3)}),  |y|q = ${fmt(E.h, 4)}` },
-        { k: T('tangent plane ⟨x, y⟩ = 1: distance from the centre 1/|y|, touching K at x*', '接平面 ⟨x, y⟩ = 1：中心からの距離 1/|y|、接点 x*'), v: `${fmt(E.dist, 4)};  x* = (${fmt(E.x[0], 3)}, ${fmt(E.x[1], 3)}, ${fmt(E.x[2], 3)})` },
+        { k: T('tangent plane ⟨x, y⟩ = 1: distance from the center 1/|y|, touching K at x*', '接平面 ⟨x, y⟩ = 1：中心からの距離 1/|y|、接点 x*'), v: `${fmt(E.dist, 4)};  x* = (${fmt(E.x[0], 3)}, ${fmt(E.x[1], 3)}, ${fmt(E.x[2], 3)})` },
         { k: T('checks: |x*|p, ⟨x*, y⟩', '確認：|x*|p、⟨x*, y⟩'), v: `${fmt(E.nx, 4)},  ${fmt(E.pair, 4)}`, tone: Math.abs(E.nx - 1) < 1e-6 && Math.abs(E.pair - 1) < 1e-6 ? 'good' : undefined },
       ], T('The support function of K in the direction y is the norm of y in the polar, h_K(y) = |y|q, which equals 1 exactly on the surface of K°: this is why points of K° are the tangent planes of K. The contact point x* is where the planes of K sit on it; at the cube’s corners and the octahedron’s edges it jumps.', 'K の y 方向の支持関数は極のノルム h_K(y) = |y|q に等しく、K° の表面ではちょうど 1 になります。K° の点が K の接平面になるのはそのためです。接点 x* は平面が K に触れる場所で、立方体の頂点や正八面体の辺のところでは飛びます。'));
       const key = String(s);

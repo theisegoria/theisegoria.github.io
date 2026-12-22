@@ -135,7 +135,7 @@
       const P = [st.P.P00, st.P.P10, [v.x11, v.y11], st.P.P01], Bm = bilinear(P), f = INTEGRANDS[v.fn];
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       // right first: the plane, where the corners are dragged
-      L.h('p', 'lab-cap', c1, Tr('Upstairs: the unit square, coloured by the pulled-back integrand (f∘φ)·det Dφ. Warm where φ keeps orientation, cool where it reverses it.', '上の空間：単位正方形を、引き戻した被積分関数 (f∘φ)·det Dφ で色づけています。φ が向きを保つところは暖色、反転させるところは寒色です。'));
+      L.h('p', 'lab-cap', c1, Tr('Upstairs: the unit square, colored by the pulled-back integrand (f∘φ)·det Dφ. Warm where φ keeps orientation, cool where it reverses it.', '上の空間：単位正方形を、引き戻した被積分関数 (f∘φ)·det Dφ で色づけています。φ が向きを保つところは暖色、反転させるところは寒色です。'));
       const g = L.fig(c1, { x: [-0.08, 1.08], y: [-0.08, 1.08], equal: true, xlabel: 'u', ylabel: 'v', maxH: 380, ticksX: [[0, '0'], [0.5, '½'], [1, '1']], ticksY: [[0, '0'], [0.5, '½'], [1, '1']] });
       let S = 1e-9; for (let i = 0; i <= 20; i++) for (let k = 0; k <= 20; k++) { const y = Bm.map(i / 20, k / 20); S = Math.max(S, Math.abs(f(y[0], y[1]) * Bm.jac(i / 20, k / 20))); }
       g.raster((u, w) => (u < 0 || u > 1 || w < 0 || w > 1 ? 0 : (() => { const y = Bm.map(u, w); return 0.85 * f(y[0], y[1]) * Bm.jac(u, w) / S; })()), { cmap: 'div' });
@@ -226,7 +226,7 @@
       let run = []; const flush = () => { if (run.length > 1) rf.line(run, { c: 'c1', w: 2.4 }); run = []; };
       st.curve.forEach(([d, y]) => { if (d > dmax) { if (run.length) run.push([dmax, y]); flush(); } else run.push([d, y]); }); flush();
       caustics(a).forEach((x) => { const y = Tf(x); rf.hline(y, { c: 'c4', w: 1.1, dash: '3 3' }); rf.text(dmax, y, Tr('fold: T′ = 0', '折り目：T′ = 0'), { small: true, c: 'c4', anchor: 'end', dy: -5, layer: 'main' }); });
-      rf.handle(dmax * 0.82, c, { c: 'hl', axis: 'y', label: Tr('Centre of the window B', '窓 B の中心'), bounds: [0, dmax, w / 2, 1 - w / 2], onDrag: (x, y) => { st.c = Math.round(y * 200) / 200; ctx.redraw(); } });
+      rf.handle(dmax * 0.82, c, { c: 'hl', axis: 'y', label: Tr('Center of the window B', '窓 B の中心'), bounds: [0, dmax, w / 2, 1 - w / 2], onDrag: (x, y) => { st.c = Math.round(y * 200) / 200; ctx.redraw(); } });
       rf.text(dmax * 0.82, c, 'B', { math: true, c: 'hl', dx: 14, dy: 4, anchor: 'start', layer: 'main' });
       // particles: each rises from x to the graph, then runs across to its height y = T(x)
       const DUR = 5, parts = st.parts, NP = parts.length;
@@ -278,7 +278,7 @@
       }
       const c = clamp(st.c, lo, hi), qc = coarea(map, p, c, kind), dband = (hi - lo) / 36;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, Tr('The density p on the plane, the fibres F = const, and the thin shell c ≤ F ≤ c + δ. Where |∇F| is small the shell is wide and collects more mass.', '平面上の密度 p、ファイバー F = 一定、そして薄い殻 c ≤ F ≤ c + δ です。|∇F| が小さいところでは殻が広くなり、より多くの質量を集めます。'));
+      L.h('p', 'lab-cap', c1, Tr('The density p on the plane, the fibers F = const, and the thin shell c ≤ F ≤ c + δ. Where |∇F| is small the shell is wide and collects more mass.', '平面上の密度 p、ファイバー F = 一定、そして薄い殻 c ≤ F ≤ c + δ です。|∇F| が小さいところでは殻が広くなり、より多くの質量を集めます。'));
       const Wd = kind === 1 ? 1.5 : 3.2, f = L.fig(c1, { x: [-Wd, Wd], y: [-Wd, Wd], equal: true, xlabel: 'x', ylabel: 'y', maxH: 400 });
       const pm = kind === 1 ? 0.25 : 1 / (TAU * Math.sqrt(1 - r * r)), col = L.colours();
       f.raster((x, y) => { const base = L.cmaps.seq(0.8 * p(x, y) / pm), Fv = M.F(x, y); return Fv >= c && Fv <= c + dband ? mixc(base, col.hl, 0.85) : base; }, { res: 2 });
@@ -302,8 +302,8 @@
       st.hist.dens.forEach((d, i) => g.rect(lo + i * bw, 0, bw, Math.min(d, qmax), { c: 'muted', fill: 'muted', fo: 0.3, w: 0.5, op: 0.6, layer: 'under' }));
       g.line(st.curve.map(([cc, q]) => [cc, Math.min(q, qmax)]), { c: 'c1', w: 2.6 });
       g.vline(c, { c: 'hl', w: 1.2, op: 0.7, dash: '3 3', layer: 'under' });
-      g.handle(c, Math.min(qc, qmax), { c: 'hl', axis: 'x', label: Tr('Level c of the fibre', 'ファイバーの水準 c'), bounds: [lo, hi, 0, qmax], onDrag: (x) => { st.c = Math.round(x * 100) / 100; ctx.redraw(); } });
-      L.legend(ctx.host, [{ c: 'c1', kind: 'fill', label: Tr('density p', '密度 p') }, { c: 'hl', label: Tr('fibre F = c and its shell', 'ファイバー F = c とその殻') }, { c: 'muted', kind: 'fill', label: Tr('mass per bin, counted on the plane', '平面で数えた区間ごとの質量') }, { c: 'c1', label: Tr('q(c) = ∫ p / |∇F| over F = c', 'F = c 上の ∫ p / |∇F|') }]);
+      g.handle(c, Math.min(qc, qmax), { c: 'hl', axis: 'x', label: Tr('Level c of the fiber', 'ファイバーの水準 c'), bounds: [lo, hi, 0, qmax], onDrag: (x) => { st.c = Math.round(x * 100) / 100; ctx.redraw(); } });
+      L.legend(ctx.host, [{ c: 'c1', kind: 'fill', label: Tr('density p', '密度 p') }, { c: 'hl', label: Tr('fiber F = c and its shell', 'ファイバー F = c とその殻') }, { c: 'muted', kind: 'fill', label: Tr('mass per bin, counted on the plane', '平面で数えた区間ごとの質量') }, { c: 'c1', label: Tr('q(c) = ∫ p / |∇F| over F = c', 'F = c 上の ∫ p / |∇F|') }]);
       const b = Math.floor((c - lo) / bw), hb = b >= 0 && b < bins ? st.hist.dens[b] : 0;
       const grad = ['1', '√2', '1', '√(x² + y²)'][map];
       ctx.readout([
@@ -313,9 +313,9 @@
         { k: '∫ q(c) dc', v: fmt(st.tot, 4) },
         { k: Tr('∫ c q(c) dc and ∫ F p dA', '∫ c q(c) dc と ∫ F p dA'), v: `${fmt(st.mean, 3)}, ${fmt(st.EF, 3)}` },
       ], [
-        Tr('Projection: the fibres are vertical lines with |∇F| = 1, so q is the marginal density ∫ p(c, y) dy.', '射影：ファイバーは |∇F| = 1 の鉛直線なので、q は周辺密度 ∫ p(c, y) dy です。'),
+        Tr('Projection: the fibers are vertical lines with |∇F| = 1, so q is the marginal density ∫ p(c, y) dy.', '射影：ファイバーは |∇F| = 1 の鉛直線なので、q は周辺密度 ∫ p(c, y) dy です。'),
         Tr('Sum: along x + y = c, |∇F| = √2 exactly cancels the √2 in arc length, leaving the convolution ∫ p(t, c − t) dt. For two uniforms that is a triangle.', '和：x + y = c に沿って |∇F| = √2 が弧長の √2 をちょうど打ち消し、畳み込み ∫ p(t, c − t) dt が残ります。一様分布二つなら三角形になります。'),
-        Tr('Radius: the fibre is a circle of length 2πc, so even a density peaked at the origin pushes forward to one that vanishes there, c·exp(−c²/2) for the standard Gaussian.', '半径：ファイバーは長さ 2πc の円なので、原点で最大の密度でも、押し出すと原点で 0 になります。標準ガウス分布では c·exp(−c²/2) です。'),
+        Tr('Radius: the fiber is a circle of length 2πc, so even a density peaked at the origin pushes forward to one that vanishes there, c·exp(−c²/2) for the standard Gaussian.', '半径：ファイバーは長さ 2πc の円なので、原点で最大の密度でも、押し出すと原点で 0 になります。標準ガウス分布では c·exp(−c²/2) です。'),
         Tr('Product: near c = 0 the hyperbolas xy = c hug the axes, where |∇F| is tiny, so the shells are wide and q has a logarithmic spike: K₀(|c|)/π for independent Gaussians.', '積：c = 0 の近くでは双曲線 xy = c が座標軸に沿い、そこでは |∇F| がとても小さいので殻が広くなり、q は対数的に尖ります。独立なガウス分布では K₀(|c|)/π です。'),
       ][map]);
     },

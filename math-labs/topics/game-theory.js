@@ -115,9 +115,9 @@
       ], [
         T('Defecting is better for each player whatever the other does, so (Defect, Defect) is the only equilibrium, though both would get 3 instead of 1 by cooperating. Equilibrium is about no one wanting to switch alone, not about the best joint outcome.', '相手が何をしても各プレイヤーにとって裏切る方が良いので、均衡は (裏切り, 裏切り) だけです。協力すれば二人とも 1 ではなく 3 を得られるのにです。均衡とは一人だけ変えたい人がいないことであり、全体として最良の結果のことではありません。'),
         T('Two pure equilibria: both hunt stag (better for both) or both hunt hare (safe). The mixed equilibrium at p = q = 3/4 is the knife edge between their basins: start above and right of it and the drift carries you to the stag equilibrium.', '純粋均衡は二つです。二人とも鹿を狩る（両者にとってより良い）か、二人とも兎を狩る（安全）かです。p = q = 3/4 の混合均衡は二つの流域の境目で、その右上から始めると流れは鹿の均衡へ運んでくれます。'),
-        T('Both prefer to be together but disagree on where. Two pure equilibria, and a mixed one at p = 3/5, q = 2/5 where each player randomises so as to make the other indifferent, which gives both less than either pure outcome.', '二人とも一緒にいたいのですが、場所で意見が分かれます。純粋均衡は二つあり、混合均衡は p = 3/5、q = 2/5 です。そこでは各プレイヤーが相手を無差別にするように確率を混ぜ、どちらの純粋な結果よりも二人とも少ない利得になります。'),
+        T('Both prefer to be together but disagree on where. Two pure equilibria, and a mixed one at p = 3/5, q = 2/5 where each player randomizes so as to make the other indifferent, which gives both less than either pure outcome.', '二人とも一緒にいたいのですが、場所で意見が分かれます。純粋均衡は二つあり、混合均衡は p = 3/5、q = 2/5 です。そこでは各プレイヤーが相手を無差別にするように確率を混ぜ、どちらの純粋な結果よりも二人とも少ない利得になります。'),
         T('Each wants the other to swerve. The pure equilibria are the two asymmetric outcomes, and the mixed one has each going straight only one time in ten, because a crash costs ten times what swerving does.', 'どちらも相手によけてほしいのです。純粋均衡は二つの非対称な結果で、混合均衡では各プレイヤーは十回に一回だけ直進します。衝突の損失はよけた損失の十倍だからです。'),
-        T('No pure equilibrium at all: every cell has an arrow leaving it, and the drift circles the centre. The only equilibrium is for both to randomise 50:50, which is Nash’s theorem at work: every finite game has at least one equilibrium in mixed strategies.', '純粋均衡はまったくありません。どのマスからも矢印が出ていて、流れは中心のまわりを回ります。唯一の均衡は二人とも 50:50 で混ぜることで、これがナッシュの定理です。有限のゲームには混合戦略で少なくとも一つの均衡があります。'),
+        T('No pure equilibrium at all: every cell has an arrow leaving it, and the drift circles the center. The only equilibrium is for both to randomize 50:50, which is Nash’s theorem at work: every finite game has at least one equilibrium in mixed strategies.', '純粋均衡はまったくありません。どのマスからも矢印が出ていて、流れは中心のまわりを回ります。唯一の均衡は二人とも 50:50 で混ぜることで、これがナッシュの定理です。有限のゲームには混合戦略で少なくとも一つの均衡があります。'),
       ][v.game]);
     },
   };
@@ -153,9 +153,9 @@
       const ev = centreEig(w);
       ctx.readout([
         { k: T('win payoff w', '勝ちの利得 w'), v: fmt(w, 2), tone: 'key' },
-        { k: T('eigenvalues at the centre', '中心での固有値'), v: `${fmt(ev.re, 3)} ± ${fmt(ev.im, 3)}i` },
-        { k: T('centre is', '中心は'), v: w > 1 ? T('stable spiral', '安定な渦状点') : w < 1 ? T('unstable spiral', '不安定な渦状点') : T('a neutral centre', '中立な中心'), tone: w > 1 ? 'good' : w < 1 ? 'warn' : undefined },
-        { k: T('rotation period near the centre', '中心付近の回転周期'), v: fmt((2 * Math.PI) / ev.im, 3) },
+        { k: T('eigenvalues at the center', '中心での固有値'), v: `${fmt(ev.re, 3)} ± ${fmt(ev.im, 3)}i` },
+        { k: T('center is', '中心は'), v: w > 1 ? T('stable spiral', '安定な渦状点') : w < 1 ? T('unstable spiral', '不安定な渦状点') : T('a neutral center', '中立な中心'), tone: w > 1 ? 'good' : w < 1 ? 'warn' : undefined },
+        { k: T('rotation period near the center', '中心付近の回転周期'), v: fmt((2 * Math.PI) / ev.im, 3) },
       ], w > 1
         ? T('A win is worth more than a loss costs, so mixed populations do better on average: every orbit spirals in to one third each, and the product of the shares is a Lyapunov function that only grows.', '勝ちの価値が負けの損失より大きいので、混ざった集団の方が平均的に得をします。どの軌道も三分の一ずつの点へ渦を巻いて入り、割合の積は増えるだけのリャプノフ関数です。')
         : w < 1 ? T('A loss costs more than a win gains, so the orbits spiral outwards and spend ever longer near the corners: the population cycles rock → paper → scissors with booms and crashes that grow without limit, approaching the heteroclinic cycle on the boundary.', '負けの損失が勝ちの利得より大きいので、軌道は外へ渦を巻き、頂点の近くにますます長くとどまります。集団はグー → パー → チョキと循環し、好況と崩壊は限りなく大きくなり、境界上のヘテロクリニック・サイクルに近づきます。')
@@ -199,7 +199,7 @@
         { k: T('optimal p*', '最適な p*'), v: fmt(sol.p, 4), tone: 'good' },
         { k: T('value v', '値 v'), v: fmt(sol.v, 4), tone: 'good' },
       ], v.game === 2
-        ? T(`The envelope peaks at an end: ${T(...G.rows[0])} beats ${T(...G.rows[1])} against every column, and Column’s best answer is the pure column ${T(...G.cols[1])}. The value is a saddle point of the table, the smallest entry in its row and the largest in its column, so neither player needs to randomise.`, `包絡線は端で最大になります。「${T(...G.rows[0])}」はどの列に対しても「${T(...G.rows[1])}」に勝ち、列の最良の答えは純粋戦略「${T(...G.cols[1])}」です。値は表の鞍点で、その行で最小、その列で最大の要素なので、どちらのプレイヤーも確率を混ぜる必要がありません。`)
+        ? T(`The envelope peaks at an end: ${T(...G.rows[0])} beats ${T(...G.rows[1])} against every column, and Column’s best answer is the pure column ${T(...G.cols[1])}. The value is a saddle point of the table, the smallest entry in its row and the largest in its column, so neither player needs to randomize.`, `包絡線は端で最大になります。「${T(...G.rows[0])}」はどの列に対しても「${T(...G.rows[1])}」に勝ち、列の最良の答えは純粋戦略「${T(...G.cols[1])}」です。値は表の鞍点で、その行で最小、その列で最大の要素なので、どちらのプレイヤーも確率を混ぜる必要がありません。`)
         : T(`The top of the envelope is where two lines cross, so Row’s best p* = ${fmt(sol.p, 4)} leaves Column indifferent between them. Von Neumann’s minimax theorem says max over p of min over columns equals min over Column’s mixes of max over p; here both equal ${fmt(sol.v, 4)}, and the two sides are a pair of dual linear programs.`, `包絡線の頂上は二本の直線が交わる所で、行の最良の p* = ${fmt(sol.p, 4)} は列にとってその二つを無差別にします。フォン・ノイマンのミニマックス定理によれば、p についての列についての最小の最大は、列の混合についての p についての最大の最小に等しく、ここではどちらも ${fmt(sol.v, 4)} です。両者は互いに双対な一組の線形計画です。`));
     },
   };

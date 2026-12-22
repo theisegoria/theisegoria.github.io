@@ -44,7 +44,7 @@
       }
       const c = r.pick([0.5, 1, 2, 3, 4]), a = Math.cbrt(6 * c), E = (3 * a) / 8;
       return {
-        q: [`For $V = ${c}x^4$ the Gaussian energy is $a/4 + 3\\cdot${c}/(4a^2)$. Minimise it over $a$: what is the best upper bound on $E_0$? Four decimals.`, `$V = ${c}x^4$ では、ガウス関数のエネルギーは $a/4 + 3\\cdot${c}/(4a^2)$ です。$a$ について最小化すると、$E_0$ の最良の上界はいくらですか。小数第 4 位まで答えてください。`],
+        q: [`For $V = ${c}x^4$ the Gaussian energy is $a/4 + 3\\cdot${c}/(4a^2)$. Minimize it over $a$: what is the best upper bound on $E_0$? Four decimals.`, `$V = ${c}x^4$ では、ガウス関数のエネルギーは $a/4 + 3\\cdot${c}/(4a^2)$ です。$a$ について最小化すると、$E_0$ の最良の上界はいくらですか。小数第 4 位まで答えてください。`],
         a: { type: 'num', v: E, tol: 6e-5 },
         hint: ['Set the derivative to zero: $a^3 = 6c$.', '導関数を 0 とおくと $a^3 = 6c$ です。'],
         sol: [[`$\\tfrac14 - \\tfrac{3c}{2a^3} = 0$ gives $a = (6\\times${c})^{1/3} = ${n(a, 4)}$.`, `$\\tfrac14 - \\tfrac{3c}{2a^3} = 0$ から $a = (6\\times${c})^{1/3} = ${n(a, 4)}$ です。`], [`Then the potential term is half the kinetic, $E = 3a/8 = ${n(E, 4)}$, about 2% above the exact value.`, `このとき位置エネルギーの項は運動エネルギーの半分で、$E = 3a/8 = ${n(E, 4)}$ です。厳密な値より約 2% 上です。`]],
@@ -66,7 +66,7 @@
       if (form === 1) {
         const lam = r.step(0.1, 2, 0.05), a = aOpt(lam);
         return {
-          q: [`For $\\lambda = ${n(lam, 2)}$, find the width $a$ that minimises $E(a) = a/4 + 1/4a + 3\\lambda/4a^2$. Three decimals.`, `$\\lambda = ${n(lam, 2)}$ のとき、$E(a) = a/4 + 1/4a + 3\\lambda/4a^2$ を最小にする幅 $a$ を求めてください。小数第 3 位まで答えてください。`],
+          q: [`For $\\lambda = ${n(lam, 2)}$, find the width $a$ that minimizes $E(a) = a/4 + 1/4a + 3\\lambda/4a^2$. Three decimals.`, `$\\lambda = ${n(lam, 2)}$ のとき、$E(a) = a/4 + 1/4a + 3\\lambda/4a^2$ を最小にする幅 $a$ を求めてください。小数第 3 位まで答えてください。`],
           a: { type: 'num', v: a, tol: 6e-4 },
           hint: ['Solve $\\tfrac14 - \\tfrac1{4a^2} - \\tfrac{3\\lambda}{2a^3} = 0$, i.e. $a^3 - a - 6\\lambda = 0$.', '$\\tfrac14 - \\tfrac1{4a^2} - \\tfrac{3\\lambda}{2a^3} = 0$、つまり $a^3 - a - 6\\lambda = 0$ を解きます。'],
           sol: [[`Multiply by $4a^3$: $a^3 - a - ${n(6 * lam, 2)} = 0$.`, `$4a^3$ を掛けると $a^3 - a - ${n(6 * lam, 2)} = 0$ です。`], [`Its positive root is $a = ${n(a, 3)}$, giving $E = ${n(gE(a, lam), 4)}$, the best Gaussian bound.`, `その正の根は $a = ${n(a, 3)}$ で、最良のガウス関数の上界 $E = ${n(gE(a, lam), 4)}$ を与えます。`]],
@@ -203,16 +203,16 @@
           q: [`What barrier action $S$ gives a splitting $\\Delta E = ${dE}\\,\\hbar\\omega$ by the WKB estimate $(\\hbar\\omega/\\pi)e^{-S}$? Three decimals.`, `WKB の見積もり $(\\hbar\\omega/\\pi)e^{-S}$ で分裂 $\\Delta E = ${dE}\\,\\hbar\\omega$ を与える障壁の作用 $S$ はいくらですか。小数第 3 位まで答えてください。`],
           a: { type: 'num', v: S, tol: 6e-4 },
           hint: ['Take logarithms: $S = -\\ln(\\pi\\Delta E/\\hbar\\omega)$.', '対数をとると $S = -\\ln(\\pi\\Delta E/\\hbar\\omega)$ です。'],
-          sol: [[`$\\pi\\Delta E = ${n(PI * dE, 7)}$.`, `$\\pi\\Delta E = ${n(PI * dE, 7)}$ です。`], [`$S = ${n(S, 3)}$: the tunnelling rate depends on the barrier only through this one number.`, `$S = ${n(S, 3)}$ です。トンネル率は、障壁にこの一つの数を通してのみ依存します。`]],
+          sol: [[`$\\pi\\Delta E = ${n(PI * dE, 7)}$.`, `$\\pi\\Delta E = ${n(PI * dE, 7)}$ です。`], [`$S = ${n(S, 3)}$: the tunneling rate depends on the barrier only through this one number.`, `$S = ${n(S, 3)}$ です。トンネル率は、障壁にこの一つの数を通してのみ依存します。`]],
         };
       }
       if (form === 1) {
         const dS = r.step(0.5, 6, 0.5), fct = Math.exp(dS);
         return {
-          q: [`Raising a barrier increases its action $S$ by $${n(dS, 1)}$. By what factor does the tunnelling period grow? Three significant figures.`, `障壁を高くすると、その作用 $S$ が $${n(dS, 1)}$ 増えます。トンネルの周期は何倍になりますか。有効数字 3 桁で答えてください。`],
+          q: [`Raising a barrier increases its action $S$ by $${n(dS, 1)}$. By what factor does the tunneling period grow? Three significant figures.`, `障壁を高くすると、その作用 $S$ が $${n(dS, 1)}$ 増えます。トンネルの周期は何倍になりますか。有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: fct, rel: 0.003 },
           hint: ['The period is $2\\pi\\hbar/\\Delta E$ and $\\Delta E \\propto e^{-S}$.', '周期は $2\\pi\\hbar/\\Delta E$ で、$\\Delta E \\propto e^{-S}$ です。'],
-          sol: [['The period is proportional to $e^{S}$.', '周期は $e^{S}$ に比例します。'], [`Factor $e^{${n(dS, 1)}} = ${n(fct, 3)}$, which is why tunnelling times range from femtoseconds to the age of the universe.`, `倍率は $e^{${n(dS, 1)}} = ${n(fct, 3)}$ です。トンネルの時間がフェムト秒から宇宙の年齢まで広がるのはそのためです。`]],
+          sol: [['The period is proportional to $e^{S}$.', '周期は $e^{S}$ に比例します。'], [`Factor $e^{${n(dS, 1)}} = ${n(fct, 3)}$, which is why tunneling times range from femtoseconds to the age of the universe.`, `倍率は $e^{${n(dS, 1)}} = ${n(fct, 3)}$ です。トンネルの時間がフェムト秒から宇宙の年齢まで広がるのはそのためです。`]],
         };
       }
       const dE = r.pick([0.01, 0.0135, 0.02, 0.05]);

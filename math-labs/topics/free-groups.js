@@ -346,7 +346,7 @@
       for (let x = 0; x < 4; x++) { const b = L.h('button', 'lab-sym', keys); b.type = 'button'; L.setText(b, `\\(${letterTeX(x)}\\)`); b.setAttribute('aria-label', T(`append ${['a', 'a inverse', 'b', 'b inverse'][x]}`, `${['a', 'a の逆元', 'b', 'b の逆元'][x]}を付け加える`)); b.addEventListener('click', () => { if (st.word.length < 24) { st.word = st.word.concat([x]); ctx.redraw(); } }); }
       const ub = L.h('button', 'lab-sym is-wide', keys, T('undo', '取り消し')); ub.type = 'button'; ub.addEventListener('click', () => { st.word = st.word.slice(0, -1); ctx.redraw(); });
       const cb = L.h('button', 'lab-sym is-wide', keys, T('empty word', '空の語')); cb.type = 'button'; cb.addEventListener('click', () => { st.word = []; ctx.redraw(); });
-      L.legend(leg, [{ c: 'c1', label: T(tx`edges \(g\to ga\)`, tx`辺 \(g\to ga\)`) }, { c: 'c2', label: T(tx`edges \(g\to gb\)`, tx`辺 \(g\to gb\)`) }, { c: 'hl', label: T('the reduced word: a geodesic', '既約語：測地線') }, { c: 'c4', dash: true, label: T('cancelled pairs: spurs walked out and back', '打ち消された組：往復した枝') }]);
+      L.legend(leg, [{ c: 'c1', label: T(tx`edges \(g\to ga\)`, tx`辺 \(g\to ga\)`) }, { c: 'c2', label: T(tx`edges \(g\to gb\)`, tx`辺 \(g\to gb\)`) }, { c: 'hl', label: T('the reduced word: a geodesic', '既約語：測地線') }, { c: 'c4', dash: true, label: T('canceled pairs: spurs walked out and back', '打ち消された組：往復した枝') }]);
 
       const steps = reductionSteps(w), K = steps.length - 1;
       st.anim = L.animator(ah, (dt, tt, lab) => {
@@ -367,7 +367,7 @@
       const inFirst = first >= 0 && inRegion(end, first, t);
       ctx.readout([
         { k: T(tx`length \(|w|\), reduced length`, tx`長さ \(|w|\)、既約な長さ`), v: `\\(${w.length},\\ ${r.length}\\)` },
-        { k: T('cancelled pairs', '打ち消された組'), v: `\\(${red.pairs.length}\\)` },
+        { k: T('canceled pairs', '打ち消された組'), v: `\\(${red.pairs.length}\\)` },
         { k: tx`\(t=\tanh(\ell/2)\)`, v: `\\(${fmt(t, 3)}\\)`, tone: ok ? 'good' : 'warn' },
         { k: T('ping-pong regions', 'ピンポン領域'), v: ok ? T('disjoint', '互いに素') : T('overlapping', '重なっている'), tone: ok ? 'good' : 'warn' },
         { k: tx`\(d(0,\,w\cdot 0)\)`, v: `\\(${fmt(dist, 3)}\\le ${r.length}\\ell=${fmt(r.length * ell, 3)}\\)`, tone: 'key' },

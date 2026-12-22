@@ -62,11 +62,11 @@
         let x0, y0; do { x0 = r2(r.step(-2.5, 2.5, 0.05)); y0 = r2(r.step(-2.5, 2.5, 0.05)); } while (Math.abs(swirl(x0, y0)) < 0.05);
         const h = 0.2, dv = swirl(x0, y0), est = dv * h * h, rr = x0 * x0 + y0 * y0;
         return {
-          q: [`In the swirling source $\\mathbf F = e^{-r^2/4}(x - y,\\ x + y)$, whose divergence is $e^{-r^2/4}(2 - r^2/2)$, use the divergence to estimate the net outflow per unit time from a square of side $h = 0.2$ centred at $(${n(x0)}, ${n(y0)})$. Four decimals.`, `渦を巻くわき出し $\\mathbf F = e^{-r^2/4}(x - y,\\ x + y)$ の発散は $e^{-r^2/4}(2 - r^2/2)$ です。発散を使って、$(${n(x0)}, ${n(y0)})$ を中心とする一辺 $h = 0.2$ の正方形からの単位時間あたりの正味の流出を見積もってください。小数第 4 位まで答えてください。`],
+          q: [`In the swirling source $\\mathbf F = e^{-r^2/4}(x - y,\\ x + y)$, whose divergence is $e^{-r^2/4}(2 - r^2/2)$, use the divergence to estimate the net outflow per unit time from a square of side $h = 0.2$ centered at $(${n(x0)}, ${n(y0)})$. Four decimals.`, `渦を巻くわき出し $\\mathbf F = e^{-r^2/4}(x - y,\\ x + y)$ の発散は $e^{-r^2/4}(2 - r^2/2)$ です。発散を使って、$(${n(x0)}, ${n(y0)})$ を中心とする一辺 $h = 0.2$ の正方形からの単位時間あたりの正味の流出を見積もってください。小数第 4 位まで答えてください。`],
           a: { type: 'num', v: est, tol: 0.0003 },
           hint: ['Divergence is outflow per unit area, so outflow is about divergence times area.', '発散は単位面積あたりの流出なので、流出はおよそ発散と面積の積です。'],
           sol: [[`$r^2 = ${n(rr, 4)}$, so $\\nabla\\cdot\\mathbf F = e^{-${n(rr / 4, 4)}}(2 - ${n(rr / 2, 4)}) = ${n(dv, 4)}$.`, `$r^2 = ${n(rr, 4)}$ なので $\\nabla\\cdot\\mathbf F = e^{-${n(rr / 4, 4)}}(2 - ${n(rr / 2, 4)}) = ${n(dv, 4)}$ です。`],
-            [`Outflow $\\approx ${n(dv, 4)} \\times 0.2^2 = ${n(est, 4)}$; the error is of order $h^4$, because the box average of the divergence differs from its centre value by order $h^2$.`, `流出 $\\approx ${n(dv, 4)} \\times 0.2^2 = ${n(est, 4)}$ です。正方形での発散の平均は中心での値と $h^2$ 程度しか違わないので、誤差は $h^4$ 程度です。`]],
+            [`Outflow $\\approx ${n(dv, 4)} \\times 0.2^2 = ${n(est, 4)}$; the error is of order $h^4$, because the box average of the divergence differs from its center value by order $h^2$.`, `流出 $\\approx ${n(dv, 4)} \\times 0.2^2 = ${n(est, 4)}$ です。正方形での発散の平均は中心での値と $h^2$ 程度しか違わないので、誤差は $h^4$ 程度です。`]],
           set: { field: 0, show: 0, px: x0, py: y0, h: 0.2 },
         };
       }
@@ -159,7 +159,7 @@
         const a = r.int(-3, 3), b = r.nz(-3, 3), c = r.nz(-3, 3), d = r.int(-3, 3), flux = r.int(0, 1), sq = r.int(0, 1), R = r.pick([1, 1.5, 2, 3]);
         const A = sq ? R * R : PI * R * R, k = flux ? a + d : c - b, v = k * A, Pt = terms([[a, 'x'], [b, 'y']]), Qt = terms([[c, 'x'], [d, 'y']]);
         return {
-          q: [`Find the ${flux ? 'outward flux' : 'anticlockwise circulation'} of $\\mathbf F = (${Pt},\\ ${Qt})$ ${flux ? 'through' : 'round'} ${sq ? `a square of side $${n(R)}$` : `the circle of radius $${n(R)}$`} centred at the origin.`, `$\\mathbf F = (${Pt},\\ ${Qt})$ の、原点を中心とする${sq ? `一辺 $${n(R)}$ の正方形` : `半径 $${n(R)}$ の円`}${flux ? 'を通る外向きの流束' : 'を反時計回りに一周する循環'}を求めてください。`],
+          q: [`Find the ${flux ? 'outward flux' : 'anticlockwise circulation'} of $\\mathbf F = (${Pt},\\ ${Qt})$ ${flux ? 'through' : 'round'} ${sq ? `a square of side $${n(R)}$` : `the circle of radius $${n(R)}$`} centered at the origin.`, `$\\mathbf F = (${Pt},\\ ${Qt})$ の、原点を中心とする${sq ? `一辺 $${n(R)}$ の正方形` : `半径 $${n(R)}$ の円`}${flux ? 'を通る外向きの流束' : 'を反時計回りに一周する循環'}を求めてください。`],
           a: { type: 'num', v, tol: Math.abs(v) < 1e-9 ? 0.001 : undefined, show: sq ? n(v) : k === 0 ? '0' : pis(k * R * R) },
           hint: [flux ? 'Only the divergence $P_x + Q_y$ matters.' : 'Only the curl $Q_x - P_y$ matters.', flux ? '効くのは発散 $P_x + Q_y$ だけです。' : '効くのは回転 $Q_x - P_y$ だけです。'],
           sol: [[flux ? `$\\nabla\\cdot\\mathbf F = ${a} + ${par(d)} = ${k}$.` : `$\\nabla\\times\\mathbf F = ${c} - ${par(b)} = ${k}$.`, flux ? `$\\nabla\\cdot\\mathbf F = ${a} + ${par(d)} = ${k}$ です。` : `$\\nabla\\times\\mathbf F = ${c} - ${par(b)} = ${k}$ です。`],
@@ -175,7 +175,7 @@
           hint: ['Turn it into a double integral and use polar coordinates: $x^2 + y^2 = r^2$, $dA = r\\,dr\\,d\\theta$.', '二重積分に直し、極座標を使います。$x^2 + y^2 = r^2$、$dA = r\\,dr\\,d\\theta$ です。'],
           sol: [[`The ${flux ? 'divergence' : 'curl'} is $${n(3 * k)}(x^2 + y^2) = ${n(3 * k)}r^2$.`, `${flux ? '発散' : '回転'}は $${n(3 * k)}(x^2 + y^2) = ${n(3 * k)}r^2$ です。`],
             [`$\\int_0^{2\\pi}\\!\\int_0^{${n(R)}} ${n(3 * k)}r^2\\,r\\,dr\\,d\\theta = 2\\pi\\cdot ${n(3 * k)}\\cdot\\frac{${n(R)}^4}{4} = ${n(3 * k * R ** 4 / 2)}\\pi \\approx ${n(v, 3)}$.`, `$\\int_0^{2\\pi}\\!\\int_0^{${n(R)}} ${n(3 * k)}r^2\\,r\\,dr\\,d\\theta = 2\\pi\\cdot ${n(3 * k)}\\cdot\\frac{${n(R)}^4}{4} = ${n(3 * k * R ** 4 / 2)}\\pi \\approx ${n(v, 3)}$ です。`],
-            [`It grows like $R^4$, not $R^2$, because the ${flux ? 'divergence' : 'curl'} is zero at the centre and grows outward: the ratio to the area tends to $0$, the value at the centre.`, `$R^2$ ではなく $R^4$ に比例して増えます。${flux ? '発散' : '回転'}は中心で 0 で、外に向かって大きくなるからです。面積との比は中心での値 $0$ に近づきます。`]],
+            [`It grows like $R^4$, not $R^2$, because the ${flux ? 'divergence' : 'curl'} is zero at the center and grows outward: the ratio to the area tends to $0$, the value at the center.`, `$R^2$ ではなく $R^4$ に比例して増えます。${flux ? '発散' : '回転'}は中心で 0 で、外に向かって大きくなるからです。面積との比は中心での値 $0$ に近づきます。`]],
         };
       }
       const xs = [[0, PI / 2], [0, PI], [PI / 2, PI], [-PI / 2, PI / 2]], names = [['0', '\\pi/2'], ['0', '\\pi'], ['\\pi/2', '\\pi'], ['-\\pi/2', '\\pi/2']];
@@ -197,10 +197,10 @@
         do { a = r2(r.step(-2, 2, 0.05)); b = r2(r.step(-2, 2, 0.05)); d = Math.hypot(a, b); } while (Math.abs(d - R) < 0.2);
         const inside = d < R, v = inside ? 2 * PI : 0;
         return {
-          q: [`For the point vortex $\\mathbf F = (-y,\\ x)/(x^2 + y^2)$, find the anticlockwise circulation round the circle of radius $${n(R)}$ centred at $(${n(a)}, ${n(b)})$.`, `点渦 $\\mathbf F = (-y,\\ x)/(x^2 + y^2)$ について、$(${n(a)}, ${n(b)})$ を中心とする半径 $${n(R)}$ の円を反時計回りに一周する循環を求めてください。`],
+          q: [`For the point vortex $\\mathbf F = (-y,\\ x)/(x^2 + y^2)$, find the anticlockwise circulation round the circle of radius $${n(R)}$ centered at $(${n(a)}, ${n(b)})$.`, `点渦 $\\mathbf F = (-y,\\ x)/(x^2 + y^2)$ について、$(${n(a)}, ${n(b)})$ を中心とする半径 $${n(R)}$ の円を反時計回りに一周する循環を求めてください。`],
           a: { type: 'num', v, tol: 0.002, show: inside ? '2\\pi' : '0' },
           hint: ['The curl is $0$ wherever the field is defined. What matters is whether the loop goes round the origin.', '回転は場が定義される所ではどこでも $0$ です。重要なのは、ループが原点を囲むかどうかです。'],
-          sol: [[`The centre is at distance $${n(d, 3)}$ from the origin, ${inside ? 'less' : 'more'} than the radius $${n(R)}$, so the origin is ${inside ? 'inside' : 'outside'} the loop.`, `中心と原点の距離は $${n(d, 3)}$ で、半径 $${n(R)}$ より${inside ? '小さい' : '大きい'}ので、原点はループの${inside ? '内側' : '外側'}にあります。`],
+          sol: [[`The center is at distance $${n(d, 3)}$ from the origin, ${inside ? 'less' : 'more'} than the radius $${n(R)}$, so the origin is ${inside ? 'inside' : 'outside'} the loop.`, `中心と原点の距離は $${n(d, 3)}$ で、半径 $${n(R)}$ より${inside ? '小さい' : '大きい'}ので、原点はループの${inside ? '内側' : '外側'}にあります。`],
             [inside ? `The field is $\\nabla\\theta$, and $\\theta$ increases by $2\\pi$ once round the origin, so the circulation is $2\\pi$. Green's theorem fails here because $\\mathbf F$ is not defined at a point inside the loop.` : 'With no singularity inside, Green applies and the circulation is the integral of a zero curl: $0$.', inside ? '場は $\\nabla\\theta$ で、原点を一周すると $\\theta$ は $2\\pi$ 増えるので、循環は $2\\pi$ です。ループの内側の一点で $\\mathbf F$ が定義されないので、ここではグリーンの定理は成り立ちません。' : '内側に特異点がないのでグリーンの定理が使え、循環は 0 である回転の積分、つまり $0$ です。']],
           set: { field: 4, form: 0, shape: 0, cx: a, cy: b, R },
         };
@@ -240,10 +240,10 @@
         do { cx = r2(r.step(-1.5, 1.5, 0.05)); cy = r2(r.step(-1, 1, 0.05)); R = r2(r.step(0.6, 2.4, 0.05)); d1 = Math.hypot(cx - SRC[0][0], cy - SRC[0][1]); d2 = Math.hypot(cx - SRC[1][0], cy - SRC[1][1]); } while (Math.abs(d1 / R - 1) < 0.15 || Math.abs(d2 / R - 1) < 0.15);
         const in1 = d1 < R, in2 = d2 < R, v = (in1 ? q1 : 0) + (in2 ? q2 : 0);
         return {
-          q: [`Point sources $q_1 = ${n(q1)}$ at $(-1, 0, 0)$ and $q_2 = ${n(q2)}$ at $(1.1, -0.35, 0)$ make the field $\\mathbf F = \\sum q_i(\\mathbf r - \\mathbf r_i)/(4\\pi|\\mathbf r - \\mathbf r_i|^3)$. What is the outward flux through the sphere of radius $${n(R)}$ centred at $(${n(cx)}, ${n(cy)}, 0)$?`, `点 $(-1, 0, 0)$ の点源 $q_1 = ${n(q1)}$ と点 $(1.1, -0.35, 0)$ の点源 $q_2 = ${n(q2)}$ が場 $\\mathbf F = \\sum q_i(\\mathbf r - \\mathbf r_i)/(4\\pi|\\mathbf r - \\mathbf r_i|^3)$ を作ります。$(${n(cx)}, ${n(cy)}, 0)$ を中心とする半径 $${n(R)}$ の球面を通る外向きの流束はいくらですか。`],
+          q: [`Point sources $q_1 = ${n(q1)}$ at $(-1, 0, 0)$ and $q_2 = ${n(q2)}$ at $(1.1, -0.35, 0)$ make the field $\\mathbf F = \\sum q_i(\\mathbf r - \\mathbf r_i)/(4\\pi|\\mathbf r - \\mathbf r_i|^3)$. What is the outward flux through the sphere of radius $${n(R)}$ centered at $(${n(cx)}, ${n(cy)}, 0)$?`, `点 $(-1, 0, 0)$ の点源 $q_1 = ${n(q1)}$ と点 $(1.1, -0.35, 0)$ の点源 $q_2 = ${n(q2)}$ が場 $\\mathbf F = \\sum q_i(\\mathbf r - \\mathbf r_i)/(4\\pi|\\mathbf r - \\mathbf r_i|^3)$ を作ります。$(${n(cx)}, ${n(cy)}, 0)$ を中心とする半径 $${n(R)}$ の球面を通る外向きの流束はいくらですか。`],
           a: { type: 'num', v, tol: 0.001 },
-          hint: ['Only the sources inside count: compare each distance from the centre with the radius.', '数えるのは内側の点源だけです。中心からの距離を半径と比べます。'],
-          sol: [[`Distances from the centre: $${n(d1, 3)}$ to $q_1$ and $${n(d2, 3)}$ to $q_2$; so $q_1$ is ${in1 ? 'inside' : 'outside'} and $q_2$ is ${in2 ? 'inside' : 'outside'}.`, `中心からの距離は $q_1$ まで $${n(d1, 3)}$、$q_2$ まで $${n(d2, 3)}$ なので、$q_1$ は${in1 ? '内側' : '外側'}、$q_2$ は${in2 ? '内側' : '外側'}にあります。`],
+          hint: ['Only the sources inside count: compare each distance from the center with the radius.', '数えるのは内側の点源だけです。中心からの距離を半径と比べます。'],
+          sol: [[`Distances from the center: $${n(d1, 3)}$ to $q_1$ and $${n(d2, 3)}$ to $q_2$; so $q_1$ is ${in1 ? 'inside' : 'outside'} and $q_2$ is ${in2 ? 'inside' : 'outside'}.`, `中心からの距離は $q_1$ まで $${n(d1, 3)}$、$q_2$ まで $${n(d2, 3)}$ なので、$q_1$ は${in1 ? '内側' : '外側'}、$q_2$ は${in2 ? '内側' : '外側'}にあります。`],
             [`Flux $= ${n(v)}$, the enclosed source strength; the outside source sends in exactly as much as it takes out.`, `流束は囲まれた源の強さ $${n(v)}$ です。外側の点源は、入れるのとちょうど同じだけ出していきます。`]],
           set: { shape: 0, R, cx, cy, q1, q2, wind: 0 },
         };
@@ -260,7 +260,7 @@
       }
       const q = r.pick([1, 2, 3, 4, 6]), R = r.pick([0.5, 1, 2, 3]), which = r.int(0, 1), mag = q / (4 * PI * R * R);
       return {
-        q: [which ? `A point source of strength $${q}$ sits at the centre of a sphere of radius $${R}$, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is $|\\mathbf F|$ on the sphere? Three significant figures.` : `A point source of strength $${q}$ sits at the centre of a sphere of radius $${R}$, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the outward flux through the sphere?`, which ? `強さ $${q}$ の点源が半径 $${R}$ の球の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。球面上での $|\\mathbf F|$ はいくらですか。有効数字 3 桁で答えてください。` : `強さ $${q}$ の点源が半径 $${R}$ の球の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。球面を通る外向きの流束はいくらですか。`],
+        q: [which ? `A point source of strength $${q}$ sits at the center of a sphere of radius $${R}$, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is $|\\mathbf F|$ on the sphere? Three significant figures.` : `A point source of strength $${q}$ sits at the center of a sphere of radius $${R}$, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the outward flux through the sphere?`, which ? `強さ $${q}$ の点源が半径 $${R}$ の球の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。球面上での $|\\mathbf F|$ はいくらですか。有効数字 3 桁で答えてください。` : `強さ $${q}$ の点源が半径 $${R}$ の球の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。球面を通る外向きの流束はいくらですか。`],
         a: { type: 'num', v: which ? mag : q, rel: 0.005 },
         hint: ['On the sphere the field is normal and of constant size.', '球面上で場は法線方向を向き、大きさは一定です。'],
         sol: [[`$|\\mathbf F| = ${q}/(4\\pi\\cdot${R}^2) = ${n(mag, 4)}$ everywhere on the sphere.`, `球面上のどこでも $|\\mathbf F| = ${q}/(4\\pi\\cdot${R}^2) = ${n(mag, 4)}$ です。`], [`Flux $= |\\mathbf F|\\times 4\\pi R^2 = ${q}$, the same for every radius: the $1/r^2$ fall-off exactly balances the $r^2$ growth of the area.`, `流束 $= |\\mathbf F|\\times 4\\pi R^2 = ${q}$ で、どの半径でも同じです。$1/r^2$ の減り方が面積の $r^2$ の増え方とちょうど釣り合います。`]],
@@ -288,11 +288,11 @@
       }
       const q = r.pick([1, 2, 3, 4, 6, 12]), corner = r.int(0, 1), v = corner ? q / 8 : q / 6;
       return {
-        q: [corner ? `A point charge $q = ${q}$ sits at a corner of a cube, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the flux through the three faces of the cube that do not touch the charge?` : `A point charge $q = ${q}$ sits at the centre of a cube, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the flux through one face?`, corner ? `点電荷 $q = ${q}$ が立方体の一つの角にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。電荷に接していない三つの面を通る流束はいくらですか。` : `点電荷 $q = ${q}$ が立方体の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。一つの面を通る流束はいくらですか。`],
+        q: [corner ? `A point charge $q = ${q}$ sits at a corner of a cube, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the flux through the three faces of the cube that do not touch the charge?` : `A point charge $q = ${q}$ sits at the center of a cube, with $\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$. What is the flux through one face?`, corner ? `点電荷 $q = ${q}$ が立方体の一つの角にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。電荷に接していない三つの面を通る流束はいくらですか。` : `点電荷 $q = ${q}$ が立方体の中心にあり、$\\mathbf F = q\\,\\hat{\\mathbf r}/(4\\pi r^2)$ です。一つの面を通る流束はいくらですか。`],
         a: { type: 'num', v, show: corner ? `${q}/8` : `${q}/6` },
-        hint: [corner ? 'Eight such cubes around the corner make one big cube with the charge at its centre.' : 'The total is $q$, shared by symmetry.', corner ? '角のまわりにこのような立方体を八つ並べると、電荷を中心とする大きな立方体になります。' : '合計は $q$ で、対称性から等分されます。'],
-        sol: corner ? [[`The eight cubes round the corner form a cube centred on the charge, with total flux $${q}$; each small cube takes $${q}/8$.`, `角のまわりの八つの立方体は電荷を中心とする立方体をなし、流束の合計は $${q}$ です。小さな立方体はそれぞれ $${q}/8$ を受けもちます。`], [`The three faces touching the charge lie along field lines, so $\\mathbf F\\cdot\\mathbf n = 0$ there and all $${n(v)}$ leaves through the far faces.`, `電荷に接する三つの面は力線に沿っているので、そこでは $\\mathbf F\\cdot\\mathbf n = 0$ であり、$${n(v)}$ はすべて遠い側の面から出ていきます。`]]
-          : [[`Gauss: the total outward flux is $${q}$.`, `ガウスの法則により、外向きの流束の合計は $${q}$ です。`], [`The six faces are alike as seen from the centre, so each carries $${q}/6 = ${n(v, 4)}$, without any integral being done.`, `中心から見て六つの面は同等なので、積分をしなくても、それぞれ $${q}/6 = ${n(v, 4)}$ を受けもちます。`]],
+        hint: [corner ? 'Eight such cubes around the corner make one big cube with the charge at its center.' : 'The total is $q$, shared by symmetry.', corner ? '角のまわりにこのような立方体を八つ並べると、電荷を中心とする大きな立方体になります。' : '合計は $q$ で、対称性から等分されます。'],
+        sol: corner ? [[`The eight cubes round the corner form a cube centered on the charge, with total flux $${q}$; each small cube takes $${q}/8$.`, `角のまわりの八つの立方体は電荷を中心とする立方体をなし、流束の合計は $${q}$ です。小さな立方体はそれぞれ $${q}/8$ を受けもちます。`], [`The three faces touching the charge lie along field lines, so $\\mathbf F\\cdot\\mathbf n = 0$ there and all $${n(v)}$ leaves through the far faces.`, `電荷に接する三つの面は力線に沿っているので、そこでは $\\mathbf F\\cdot\\mathbf n = 0$ であり、$${n(v)}$ はすべて遠い側の面から出ていきます。`]]
+          : [[`Gauss: the total outward flux is $${q}$.`, `ガウスの法則により、外向きの流束の合計は $${q}$ です。`], [`The six faces are alike as seen from the center, so each carries $${q}/6 = ${n(v, 4)}$, without any integral being done.`, `中心から見て六つの面は同等なので、積分をしなくても、それぞれ $${q}/6 = ${n(v, 4)}$ を受けもちます。`]],
       };
     },
     (r) => {
@@ -300,11 +300,11 @@
       if (form === 0) {
         const Qc = r.pick([1, 2, 3, 4]), a = r.pick([1, 2, 3]), inside = r.int(0, 1);
         return {
-          q: [`A ball of radius $${a}$ carries source strength $Q = ${Qc}$ spread uniformly, and $\\nabla\\cdot\\mathbf F$ is the source density. Using spheres about the centre, write the field strength $|\\mathbf F|$ at distance $r$ ${inside ? `inside the ball ($r < ${a}$)` : `outside the ball ($r > ${a}$)`}.`, `半径 $${a}$ の球に強さ $Q = ${Qc}$ の源が一様に分布し、$\\nabla\\cdot\\mathbf F$ はその密度です。中心のまわりの球面を使って、距離 $r$ での場の強さ $|\\mathbf F|$ を${inside ? `球の内側（$r < ${a}$）` : `球の外側（$r > ${a}$）`}について書いてください。`],
+          q: [`A ball of radius $${a}$ carries source strength $Q = ${Qc}$ spread uniformly, and $\\nabla\\cdot\\mathbf F$ is the source density. Using spheres about the center, write the field strength $|\\mathbf F|$ at distance $r$ ${inside ? `inside the ball ($r < ${a}$)` : `outside the ball ($r > ${a}$)`}.`, `半径 $${a}$ の球に強さ $Q = ${Qc}$ の源が一様に分布し、$\\nabla\\cdot\\mathbf F$ はその密度です。中心のまわりの球面を使って、距離 $r$ での場の強さ $|\\mathbf F|$ を${inside ? `球の内側（$r < ${a}$）` : `球の外側（$r > ${a}$）`}について書いてください。`],
           a: { type: 'expr', v: inside ? `${Qc}*r/(4*pi*${a ** 3})` : `${Qc}/(4*pi*r^2)`, vars: ['r'], dom: { r: inside ? [0.1 * a, 0.95 * a] : [1.05 * a, 3 * a] }, lhs: ['$|\\mathbf F| =$', '$|\\mathbf F| =$'] },
           hint: ['By symmetry $\\mathbf F$ is radial with constant size on each sphere, so the flux is $4\\pi r^2|\\mathbf F|$; set it equal to the enclosed strength.', '対称性から $\\mathbf F$ は放射状で、各球面上で大きさは一定です。流束は $4\\pi r^2|\\mathbf F|$ なので、これを囲まれた源の強さに等しくおきます。'],
           sol: [[inside ? `A sphere of radius $r$ encloses $${Qc}\\,(r/${a})^3$.` : `A sphere of radius $r > ${a}$ encloses all of $${Qc}$.`, inside ? `半径 $r$ の球面は $${Qc}\\,(r/${a})^3$ を囲みます。` : `半径 $r > ${a}$ の球面は $${Qc}$ のすべてを囲みます。`],
-            [inside ? `$4\\pi r^2|\\mathbf F| = ${Qc}r^3/${a ** 3}$ gives $|\\mathbf F| = ${Qc}r/(4\\pi\\cdot${a ** 3})$, growing linearly from zero at the centre.` : `$4\\pi r^2|\\mathbf F| = ${Qc}$ gives $|\\mathbf F| = ${Qc}/(4\\pi r^2)$, as if all the source sat at the centre.`, inside ? `$4\\pi r^2|\\mathbf F| = ${Qc}r^3/${a ** 3}$ より $|\\mathbf F| = ${Qc}r/(4\\pi\\cdot${a ** 3})$ で、中心の 0 から直線的に増えます。` : `$4\\pi r^2|\\mathbf F| = ${Qc}$ より $|\\mathbf F| = ${Qc}/(4\\pi r^2)$ で、源がすべて中心にあるかのようにふるまいます。`]],
+            [inside ? `$4\\pi r^2|\\mathbf F| = ${Qc}r^3/${a ** 3}$ gives $|\\mathbf F| = ${Qc}r/(4\\pi\\cdot${a ** 3})$, growing linearly from zero at the center.` : `$4\\pi r^2|\\mathbf F| = ${Qc}$ gives $|\\mathbf F| = ${Qc}/(4\\pi r^2)$, as if all the source sat at the center.`, inside ? `$4\\pi r^2|\\mathbf F| = ${Qc}r^3/${a ** 3}$ より $|\\mathbf F| = ${Qc}r/(4\\pi\\cdot${a ** 3})$ で、中心の 0 から直線的に増えます。` : `$4\\pi r^2|\\mathbf F| = ${Qc}$ より $|\\mathbf F| = ${Qc}/(4\\pi r^2)$ で、源がすべて中心にあるかのようにふるまいます。`]],
         };
       }
       if (form === 1) {
@@ -312,7 +312,7 @@
         if (q2 < -2 || q2 > 2) q2 = Math.max(-2, Math.min(2, q2));
         const tgt = q1 + q2;
         return {
-          q: [`In the experiment, $q_1 = ${n(q1)}$ and the sphere of radius $2$ centred at $(0.05, -0.15, 0)$ encloses both sources. What must $q_2$ be for the outward flux to equal $${n(tgt)}$?`, `実験で $q_1 = ${n(q1)}$ とし、$(0.05, -0.15, 0)$ を中心とする半径 $2$ の球面が両方の点源を囲んでいます。外向きの流束が $${n(tgt)}$ になるには、$q_2$ をいくらにすればよいですか。`],
+          q: [`In the experiment, $q_1 = ${n(q1)}$ and the sphere of radius $2$ centered at $(0.05, -0.15, 0)$ encloses both sources. What must $q_2$ be for the outward flux to equal $${n(tgt)}$?`, `実験で $q_1 = ${n(q1)}$ とし、$(0.05, -0.15, 0)$ を中心とする半径 $2$ の球面が両方の点源を囲んでいます。外向きの流束が $${n(tgt)}$ になるには、$q_2$ をいくらにすればよいですか。`],
           a: { type: 'num', v: q2, tol: 0.001 },
           hint: ['The flux is the sum of the enclosed strengths.', '流束は囲まれた源の強さの和です。'],
           sol: [[`$\\Phi = q_1 + q_2$, so $q_2 = ${n(tgt)} - ${par(q1)}$.`, `$\\Phi = q_1 + q_2$ なので $q_2 = ${n(tgt)} - ${par(q1)}$ です。`], [`$q_2 = ${n(q2)}$${tgt === 0 ? ': with equal and opposite sources inside, the flux vanishes although the field on the sphere does not' : ''}.`, `$q_2 = ${n(q2)}$ です${tgt === 0 ? '。大きさが等しく符号が逆の源が内側にあると、球面上の場は 0 でないのに流束は 0 になります' : ''}。`]],
@@ -324,7 +324,7 @@
         : which === 1 ? [['It stays the same', '変わらない'], ['It halves', '半分になる'], ['It falls to a quarter', '4 分の 1 になる'], ['It doubles', '2 倍になる']]
           : [['It stays the same', '変わらない'], ['It changes by the strength of the sources it passed', '通り過ぎた源の強さだけ変わる'], ['It changes in proportion to the distance moved', '動かした距離に比例して変わる'], ['It becomes zero', '0 になる']];
       const prompt = which === 0 ? ['The outward flux of a field with point sources through a closed surface is zero. Which statement must be true?', '点源のある場の、閉曲面を通る外向きの流束が 0 です。必ず正しいのはどれですか。']
-        : which === 1 ? ['A sphere centred on a single point source is doubled in radius. What happens to the outward flux?', '一つの点源を中心とする球面の半径を 2 倍にします。外向きの流束はどうなりますか。']
+        : which === 1 ? ['A sphere centered on a single point source is doubled in radius. What happens to the outward flux?', '一つの点源を中心とする球面の半径を 2 倍にします。外向きの流束はどうなりますか。']
           : ['A closed surface is slid through a field whose only sources are points, without ever touching or crossing one. What happens to the flux?', '源が点だけである場の中で、閉曲面を点源に触れたりまたいだりせずに滑らせます。流束はどうなりますか。'];
       const sol = which === 0 ? [['By the divergence theorem the flux is the total source strength inside.', '発散定理により、流束は内側の源の強さの合計です。'], ['A source of $+1$ and a sink of $-1$ inside give zero flux, so sources may be present and the field need not vanish: only the sum is forced to be zero.', '内側に $+1$ のわき出しと $-1$ の吸い込みがあれば流束は 0 になります。源があってもよく、場が 0 である必要もありません。0 になるのは和だけです。']]
         : which === 1 ? [['$|\\mathbf F|$ falls to a quarter while the area grows fourfold.', '$|\\mathbf F|$ は 4 分の 1 になり、面積は 4 倍になります。'], ['The product, the flux, is unchanged: it equals the enclosed strength, which has not changed.', 'その積である流束は変わりません。流束は囲まれた源の強さに等しく、それは変わっていないからです。']]

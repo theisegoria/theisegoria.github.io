@@ -40,7 +40,7 @@
       }
       const m = r.pick([1, 1.5, 2, 2.5, 3]), z1 = r.int(12, 40), z2 = r.int(12, 60);
       return {
-        q: [`Two standard gears of module $${n(m)}$ mm have $${z1}$ and $${z2}$ teeth. At what centre distance should their axles be placed, in mm?`, `モジュール $${n(m)}$ mm の二つの標準歯車の歯数は $${z1}$ と $${z2}$ です。軸の中心距離を何 mm にすればよいですか。`],
+        q: [`Two standard gears of module $${n(m)}$ mm have $${z1}$ and $${z2}$ teeth. At what center distance should their axles be placed, in mm?`, `モジュール $${n(m)}$ mm の二つの標準歯車の歯数は $${z1}$ と $${z2}$ です。軸の中心距離を何 mm にすればよいですか。`],
         a: { type: 'num', v: m * (z1 + z2) / 2, tol: 0.001, unit: ['mm', 'mm'] },
         hint: ['At the standard distance the pitch circles just touch.', '標準の中心距離ではピッチ円どうしがちょうど接します。'],
         sol: [[`Pitch radii $${n(m)} \\times ${z1}/2 = ${n(m * z1 / 2)}$ and $${n(m)} \\times ${z2}/2 = ${n(m * z2 / 2)}$ mm.`, `ピッチ円半径は $${n(m)} \\times ${z1}/2 = ${n(m * z1 / 2)}$ と $${n(m)} \\times ${z2}/2 = ${n(m * z2 / 2)}$ mm です。`], [`$a = m(z_1 + z_2)/2 = ${n(m * (z1 + z2) / 2)}$ mm. Place them farther apart and they still mesh at the same ratio, only with backlash and a larger pressure angle.`, `$a = m(z_1 + z_2)/2 = ${n(m * (z1 + z2) / 2)}$ mm です。これより離しても同じ比でかみ合いますが、バックラッシュが生じ圧力角が大きくなります。`]],
@@ -52,7 +52,7 @@
       if (form === 0) {
         const M = mesh(z1, z2, a0);
         return {
-          q: [`Two standard gears of module 1 with $z_1 = ${z1}$, $z_2 = ${z2}$ and pressure angle $${a0}^\\circ$ run at the standard centre distance. What is their contact ratio $\\varepsilon$?`, `モジュール 1、$z_1 = ${z1}$、$z_2 = ${z2}$、圧力角 $${a0}^\\circ$ の二つの標準歯車が標準の中心距離でかみ合っています。かみ合い率 $\\varepsilon$ はいくつですか。`],
+          q: [`Two standard gears of module 1 with $z_1 = ${z1}$, $z_2 = ${z2}$ and pressure angle $${a0}^\\circ$ run at the standard center distance. What is their contact ratio $\\varepsilon$?`, `モジュール 1、$z_1 = ${z1}$、$z_2 = ${z2}$、圧力角 $${a0}^\\circ$ の二つの標準歯車が標準の中心距離でかみ合っています。かみ合い率 $\\varepsilon$ はいくつですか。`],
           a: { type: 'num', v: M.eps, tol: 0.004 },
           hint: ['Length of contact along the line of action, $\\sqrt{r_{a1}^2 - r_{b1}^2} + \\sqrt{r_{a2}^2 - r_{b2}^2} - a\\sin\\alpha$, divided by the base pitch $\\pi m\\cos\\alpha$.', '作用線に沿った接触の長さ $\\sqrt{r_{a1}^2 - r_{b1}^2} + \\sqrt{r_{a2}^2 - r_{b2}^2} - a\\sin\\alpha$ を基礎ピッチ $\\pi m\\cos\\alpha$ で割ります。'],
           sol: [[`Base radii $r_{b} = r\\cos ${a0}^\\circ$: $${n(M.rb1, 4)}$ and $${n(M.rb2, 4)}$; tip radii $${n(M.ra1)}$ and $${n(M.ra2)}$; $a = ${n(M.a)}$.`, `基礎円半径 $r_{b} = r\\cos ${a0}^\\circ$ は $${n(M.rb1, 4)}$ と $${n(M.rb2, 4)}$、歯先円半径は $${n(M.ra1)}$ と $${n(M.ra2)}$、$a = ${n(M.a)}$ です。`], [`Length of contact $${n(M.s1, 4)} + ${n(M.s2, 4)} - ${n(M.a)}\\sin ${a0}^\\circ = ${n(M.s1 + M.s2 - M.a * Math.sin(M.ap), 4)}$; base pitch $\\pi\\cos ${a0}^\\circ = ${n(M.pb, 4)}$.`, `接触の長さは $${n(M.s1, 4)} + ${n(M.s2, 4)} - ${n(M.a)}\\sin ${a0}^\\circ = ${n(M.s1 + M.s2 - M.a * Math.sin(M.ap), 4)}$、基礎ピッチは $\\pi\\cos ${a0}^\\circ = ${n(M.pb, 4)}$ です。`], [`$\\varepsilon = ${n(M.eps, 3)}$: on average ${n(M.eps, 2)} pairs of teeth share the load, so a new pair always engages before the old one lets go.`, `$\\varepsilon = ${n(M.eps, 3)}$ です。平均 ${n(M.eps, 2)} 組の歯が荷重を分担するので、古い組が離れる前に必ず新しい組がかみ合います。`]],
@@ -83,7 +83,7 @@
       if (form === 0) {
         const ai = r.int(0, 2), a0 = ALPHAS[ai], z1 = r.int(14, 40), z2 = r.int(20, 60), da = r.step(0.1, 0.6, 0.02), M0 = mesh(z1, z2, a0), M = mesh(z1, z2, a0, da);
         return {
-          q: [`Module-1 gears with $${z1}$ and $${z2}$ teeth ($\\alpha_0 = ${a0}^\\circ$) have contact ratio $${n(M0.eps, 3)}$ at the standard distance. What does it become when the centres are pulled $${n(da)}$ mm apart?`, `モジュール 1、歯数 $${z1}$ と $${z2}$（$\\alpha_0 = ${a0}^\\circ$）の歯車の、標準の中心距離でのかみ合い率は $${n(M0.eps, 3)}$ です。中心を $${n(da)}$ mm 離すといくつになりますか。`],
+          q: [`Module-1 gears with $${z1}$ and $${z2}$ teeth ($\\alpha_0 = ${a0}^\\circ$) have contact ratio $${n(M0.eps, 3)}$ at the standard distance. What does it become when the centers are pulled $${n(da)}$ mm apart?`, `モジュール 1、歯数 $${z1}$ と $${z2}$（$\\alpha_0 = ${a0}^\\circ$）の歯車の、標準の中心距離でのかみ合い率は $${n(M0.eps, 3)}$ です。中心を $${n(da)}$ mm 離すといくつになりますか。`],
           a: { type: 'num', v: M.eps, tol: 0.004 },
           hint: ['The tip and base circles stay; only $a$ and the operating angle $\\alpha\'$ change in the term $a\\sin\\alpha\'$. The base pitch is unchanged.', '歯先円と基礎円は変わらず、$a\\sin\\alpha\'$ の項の $a$ と運転圧力角 $\\alpha\'$ だけが変わります。基礎ピッチも変わりません。'],
           sol: [[`$\\cos\\alpha' = ${n(M.ad)}\\cos ${a0}^\\circ/${n(M.a)}$ gives $\\alpha' = ${n(M.ap / DEG, 3)}^\\circ$ and $a'\\sin\\alpha' = ${n(M.a * Math.sin(M.ap), 4)}$, up from $${n(M0.a * Math.sin(M0.ap), 4)}$.`, `$\\cos\\alpha' = ${n(M.ad)}\\cos ${a0}^\\circ/${n(M.a)}$ から $\\alpha' = ${n(M.ap / DEG, 3)}^\\circ$、$a'\\sin\\alpha' = ${n(M.a * Math.sin(M.ap), 4)}$ で、$${n(M0.a * Math.sin(M0.ap), 4)}$ から増えています。`], [`$\\varepsilon = (${n(M.s1, 4)} + ${n(M.s2, 4)} - ${n(M.a * Math.sin(M.ap), 4)})/${n(M.pb, 4)} = ${n(M.eps, 3)}$.`, `$\\varepsilon = (${n(M.s1, 4)} + ${n(M.s2, 4)} - ${n(M.a * Math.sin(M.ap), 4)})/${n(M.pb, 4)} = ${n(M.eps, 3)}$ です。`], [M.eps < 1.2 ? 'Below about 1.2 the mesh becomes rough: for part of each cycle a single pair carries everything, and any tooth error shows up as noise.' : 'The overlap shrinks because the tips meet the line of action later and leave it earlier, but there is still margin above 1.', M.eps < 1.2 ? '約 1.2 を下回るとかみ合いは粗くなります。各周期の一部で一組の歯がすべてを担い、歯の誤差が騒音として現れます。' : '歯先が作用線に入るのが遅く、出るのが早くなるので重なりは減りますが、1 を上回る余裕はまだあります。']],
@@ -106,14 +106,14 @@
         return {
           q: [`Design a standard spur pair of module $${n(m)}$ mm with speed ratio $\\omega_1/\\omega_2 = ${frac(z2, z1)}$ for shafts exactly $${n(a)}$ mm apart. How many teeth must each gear have?`, `モジュール $${n(m)}$ mm、速度比 $\\omega_1/\\omega_2 = ${frac(z2, z1)}$ の標準平歯車の組を、ちょうど $${n(a)}$ mm 離れた軸に設計します。それぞれの歯数はいくつですか。`],
           a: { type: 'tuple', v: [z1, z2], labels: ['$z_1$', '$z_2$'], tol: 0.01 },
-          hint: ['The centre distance fixes $z_1 + z_2 = 2a/m$; the ratio fixes $z_2/z_1$.', '中心距離から $z_1 + z_2 = 2a/m$、比から $z_2/z_1$ が決まります。'],
-          sol: [[`$z_1 + z_2 = 2 \\times ${n(a)}/${n(m)} = ${z1 + z2}$.`, `$z_1 + z_2 = 2 \\times ${n(a)}/${n(m)} = ${z1 + z2}$ です。`], [`With $z_2 = ${frac(z2, z1)}\\,z_1$: $z_1(1 + ${frac(z2, z1)}) = ${z1 + z2}$, so $z_1 = ${z1}$ and $z_2 = ${z2}$.`, `$z_2 = ${frac(z2, z1)}\\,z_1$ とすると $z_1(1 + ${frac(z2, z1)}) = ${z1 + z2}$ なので $z_1 = ${z1}$、$z_2 = ${z2}$ です。`], ['Both counts must be whole numbers, which is why designers juggle module, ratio and centre distance together, or shift the profiles to fit an awkward distance.', 'どちらの歯数も整数でなければならないので、設計者はモジュール、比、中心距離を一緒に調整するか、半端な距離に合わせて転位します。']],
+          hint: ['The center distance fixes $z_1 + z_2 = 2a/m$; the ratio fixes $z_2/z_1$.', '中心距離から $z_1 + z_2 = 2a/m$、比から $z_2/z_1$ が決まります。'],
+          sol: [[`$z_1 + z_2 = 2 \\times ${n(a)}/${n(m)} = ${z1 + z2}$.`, `$z_1 + z_2 = 2 \\times ${n(a)}/${n(m)} = ${z1 + z2}$ です。`], [`With $z_2 = ${frac(z2, z1)}\\,z_1$: $z_1(1 + ${frac(z2, z1)}) = ${z1 + z2}$, so $z_1 = ${z1}$ and $z_2 = ${z2}$.`, `$z_2 = ${frac(z2, z1)}\\,z_1$ とすると $z_1(1 + ${frac(z2, z1)}) = ${z1 + z2}$ なので $z_1 = ${z1}$、$z_2 = ${z2}$ です。`], ['Both counts must be whole numbers, which is why designers juggle module, ratio and center distance together, or shift the profiles to fit an awkward distance.', 'どちらの歯数も整数でなければならないので、設計者はモジュール、比、中心距離を一緒に調整するか、半端な距離に合わせて転位します。']],
           set: { z1, z2 },
         };
       }
       const rb = r.pick([6, 8, 9, 10, 12, 15]);
       return {
-        q: [`The involute of a base circle of radius $r_b = ${rb}$ is $x = r_b(\\cos t + t\\sin t)$, $y = r_b(\\sin t - t\\cos t)$, where $t$ is the roll angle. Write the distance $r(t)$ of the involute point from the centre.`, `半径 $r_b = ${rb}$ の基礎円のインボリュートは、ころがり角 $t$ を使って $x = r_b(\\cos t + t\\sin t)$、$y = r_b(\\sin t - t\\cos t)$ です。インボリュート上の点の中心からの距離 $r(t)$ を書いてください。`],
+        q: [`The involute of a base circle of radius $r_b = ${rb}$ is $x = r_b(\\cos t + t\\sin t)$, $y = r_b(\\sin t - t\\cos t)$, where $t$ is the roll angle. Write the distance $r(t)$ of the involute point from the center.`, `半径 $r_b = ${rb}$ の基礎円のインボリュートは、ころがり角 $t$ を使って $x = r_b(\\cos t + t\\sin t)$、$y = r_b(\\sin t - t\\cos t)$ です。インボリュート上の点の中心からの距離 $r(t)$ を書いてください。`],
         a: { type: 'expr', v: `${rb}*sqrt(1+t^2)`, vars: ['t'], lhs: ['$r(t) =$', '$r(t) =$'] },
         hint: ['The point is the end of a taut string: a radius $r_b$ to the tangent point, plus an unwound length $r_b t$ at right angles.', '点は張った糸の端です。接点までの半径 $r_b$ と、それに直角にほどけた長さ $r_b t$ からなります。'],
         sol: [['$x^2 + y^2 = r_b^2\\big[(\\cos t + t\\sin t)^2 + (\\sin t - t\\cos t)^2\\big] = r_b^2(1 + t^2)$: the cross terms cancel.', '$x^2 + y^2 = r_b^2\\big[(\\cos t + t\\sin t)^2 + (\\sin t - t\\cos t)^2\\big] = r_b^2(1 + t^2)$ で、交差項は打ち消し合います。'], [`So $r(t) = ${rb}\\sqrt{1 + t^2}$: Pythagoras on the radius and the unwound string. Inverting it, the flank reaches radius $R$ at roll angle $\\sqrt{R^2/r_b^2 - 1}$, which is how the tooth thickness at any radius is computed.`, `したがって $r(t) = ${rb}\\sqrt{1 + t^2}$ で、半径とほどけた糸にピタゴラスの定理を使ったものです。逆に解くと、歯面はころがり角 $\\sqrt{R^2/r_b^2 - 1}$ で半径 $R$ に達し、任意の半径での歯厚はこうして計算します。`]],
@@ -150,10 +150,10 @@
       }
       const zb = r.pick([72, 78, 80, 84, 90, 96]), p = r.pick([10, 12, 14]), Tb = zb / p;
       return {
-        q: [`The centre wheel turns once an hour. Its pinion of ${p} leaves is driven by the mainspring barrel, which has ${zb} teeth. How long does the barrel take to turn once, in hours?`, `二番車は 1 時間に一回転します。その ${p} 葉のかなを、歯数 ${zb} の香箱が駆動します。香箱が一回転するのに何時間かかりますか。`],
+        q: [`The center wheel turns once an hour. Its pinion of ${p} leaves is driven by the mainspring barrel, which has ${zb} teeth. How long does the barrel take to turn once, in hours?`, `二番車は 1 時間に一回転します。その ${p} 葉のかなを、歯数 ${zb} の香箱が駆動します。香箱が一回転するのに何時間かかりますか。`],
         a: { type: 'num', v: Tb, rel: 0.002, unit: ['h', '時間'] },
         hint: ['Down the train every mesh divides the speed by teeth over leaves.', '輪列を遡る向きには、各かみ合いで速さが歯数を葉数で割った分だけ遅くなります。'],
-        sol: [[`The barrel turns $${p}/${zb}$ as fast as the centre pinion.`, `香箱は二番かなの $${p}/${zb}$ の速さで回ります。`], [`One turn takes $${zb}/${p} = ${n(Tb, 3)}$ h. A mainspring that unwinds about six or seven turns therefore lasts about two days.`, `一回転に $${zb}/${p} = ${n(Tb, 3)}$ 時間かかります。ほぼ六、七回転ほどける主ぜんまいは、したがって二日ほどもちます。`]],
+        sol: [[`The barrel turns $${p}/${zb}$ as fast as the center pinion.`, `香箱は二番かなの $${p}/${zb}$ の速さで回ります。`], [`One turn takes $${zb}/${p} = ${n(Tb, 3)}$ h. A mainspring that unwinds about six or seven turns therefore lasts about two days.`, `一回転に $${zb}/${p} = ${n(Tb, 3)}$ 時間かかります。ほぼ六、七回転ほどける主ぜんまいは、したがって二日ほどもちます。`]],
       };
     },
     (r) => {
@@ -180,7 +180,7 @@
       }
       const turns = r.step(4, 10, 0.5), zb = r.pick([78, 84, 90]), Tb = zb / 12, res = turns * Tb;
       return {
-        q: [`The centre wheel turns once an hour, its 12-leaf pinion driven by a barrel of ${zb} teeth. The mainspring gives $${n(turns)}$ turns of the barrel from fully wound to stopped. What is the power reserve, in hours?`, `二番車は毎時一回転し、その 12 葉のかなを歯数 ${zb} の香箱が駆動します。主ぜんまいは全巻きから止まるまでに香箱を $${n(turns)}$ 回転させます。パワーリザーブは何時間ですか。`],
+        q: [`The center wheel turns once an hour, its 12-leaf pinion driven by a barrel of ${zb} teeth. The mainspring gives $${n(turns)}$ turns of the barrel from fully wound to stopped. What is the power reserve, in hours?`, `二番車は毎時一回転し、その 12 葉のかなを歯数 ${zb} の香箱が駆動します。主ぜんまいは全巻きから止まるまでに香箱を $${n(turns)}$ 回転させます。パワーリザーブは何時間ですか。`],
         a: { type: 'num', v: res, rel: 0.002, unit: ['h', '時間'] },
         hint: ['Find the barrel’s period first.', 'まず香箱の周期を求めます。'],
         sol: [[`Barrel period $${zb}/12 = ${n(Tb, 3)}$ h.`, `香箱の周期は $${zb}/12 = ${n(Tb, 3)}$ 時間です。`], [`Reserve $= ${n(turns)} \\times ${n(Tb, 3)} = ${n(res, 3)}$ h. More turns need a longer, thinner spring, or a second barrel.`, `パワーリザーブ $= ${n(turns)} \\times ${n(Tb, 3)} = ${n(res, 3)}$ 時間です。回転数を増やすには、より長く薄いばねか二つ目の香箱が必要です。`]],
@@ -216,7 +216,7 @@
         q: [`In a correctly geared ${V.toLocaleString('en-US')} vph watch, how many beats does the balance make while the minute hand goes once round the dial?`, `正しく歯車が組まれた ${V.toLocaleString('en-US')} vph の時計で、分針が文字盤を一周する間に、てんぷは何回刻みますか。`],
         a: { type: 'int', v: V },
         hint: ['How long does the minute hand take to go round?', '分針が一周するのにどれだけかかるでしょうか。'],
-        sol: [['The centre wheel carries the minute hand and turns once an hour.', '二番車が分針を運び、1 時間に一回転します。'], [`So the answer is the beats per hour, $${vt(V)}$: the vph figure is literally the number of tics and tocs per turn of the minute hand.`, `したがって答えは 1 時間あたりの刻みの数 $${vt(V)}$ です。vph の数値は、文字どおり分針一周あたりのチクとタクの数なのです。`]],
+        sol: [['The center wheel carries the minute hand and turns once an hour.', '二番車が分針を運び、1 時間に一回転します。'], [`So the answer is the beats per hour, $${vt(V)}$: the vph figure is literally the number of tics and tocs per turn of the minute hand.`, `したがって答えは 1 時間あたりの刻みの数 $${vt(V)}$ です。vph の数値は、文字どおり分針一周あたりのチクとタクの数なのです。`]],
         set: { vph: i },
       };
     },

@@ -92,7 +92,7 @@
         return {
           q: [`What is the smallest $n$ for which Stirling's formula, without corrections, is within $${p}\\%$ of $n!$?`, `補正なしのスターリングの公式が $n!$ との差 $${p}\\%$ 以内に入る最小の $n$ はいくつですか。`],
           a: { type: 'int', v: m },
-          hint: ['The relative error is close to $1/12n$; check the neighbours exactly.', '相対誤差は $1/12n$ に近い値です。近くの値は正確に確かめます。'],
+          hint: ['The relative error is close to $1/12n$; check the neighbors exactly.', '相対誤差は $1/12n$ に近い値です。近くの値は正確に確かめます。'],
           sol: [[`$1/12n<${p / 100}$ suggests $n>${n(100 / (12 * p), 4)}$.`, `$1/12n<${p / 100}$ から $n>${n(100 / (12 * p), 4)}$ と見当がつきます。`], [`Exactly: at $n=${m}$ the error is $${n(-relErr(m) * 100, 3)}\\%$${m > 1 ? `, while at $n=${m - 1}$ it is $${n(-relErr(m - 1) * 100, 3)}\\%$` : ''}. So $n=${m}$.`, `正確には、$n=${m}$ で誤差は $${n(-relErr(m) * 100, 3)}\\%$${m > 1 ? `、$n=${m - 1}$ では $${n(-relErr(m - 1) * 100, 3)}\\%$` : ''} です。したがって $n=${m}$ です。`]],
           set: { n: Math.min(100, m), K: 0 },
         };

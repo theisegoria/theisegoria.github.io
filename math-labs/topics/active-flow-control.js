@@ -330,7 +330,7 @@
         { k: T(`blowing on ${S_WING} m² at ${v.V} m/s: ṁ, P = ½ṁV_j²`, `${S_WING} m²・${v.V} m/s での吹き出し：ṁ、P = ½ṁV_j²`), v: fmt(B.mdot, 3) + ' kg/s, ' + fmt(B.P / 1000, 3) + ' kW' },
         { k: T('extra lift, and power per kN of it', '増えた揚力と 1 kN あたりの動力'), v: fmt(dL / 1000, 3) + ' kN, ' + (dL > 1 ? fmt(B.P / dL, 3) + ' kW/kN' : '−') },
       ], cmMatch !== null && cmMatch <= CMX && cmMatch > 0 ? T(`A jet turned through ${tau}° matches a plain flap of chord fraction ${E} turned the same way at Cμ = ${fmt(cmMatch, 3)}; above that the jet flap wins. A slower, thicker jet with the same Cμ costs less power, since P = ½ Cμ q∞ S V_j.`, `${tau}° 曲げた噴流は、Cμ = ${fmt(cmMatch, 3)} で、同じ角度だけ曲げた翼弦比 ${E} の普通のフラップに追いつき、それより上ではジェットフラップが上回ります。P = ½ Cμ q∞ S V_j なので、同じ Cμ なら遅く厚い噴流のほうが動力は少なくて済みます。`)
-        : T('Thin-aerofoil theory: valid for small angles and attached flow. Doubling the jet speed at the same Cμ halves the mass flow but doubles the power.', '薄翼理論なので、角度が小さく流れが付着している範囲で成り立ちます。同じ Cμ で噴流速度を二倍にすると、質量流量は半分になりますが動力は二倍になります。'));
+        : T('Thin-airfoil theory: valid for small angles and attached flow. Doubling the jet speed at the same Cμ halves the mass flow but doubles the power.', '薄翼理論なので、角度が小さく流れが付着している範囲で成り立ちます。同じ Cμ で噴流速度を二倍にすると、質量流量は半分になりますが動力は二倍になります。'));
     },
   };
 
@@ -389,7 +389,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        L.h('p', 'lab-cap', st.c1, T('A circulation-control wing. A thin jet (orange) leaves the glowing slot and clings to the rounded trailing edge, the Coanda surface, before it lets go. Where it lets go is the rear stagnation point of the outer flow, and that, not a sharp edge, fixes the circulation. The wing is coloured by pressure, blue for suction, and the smoke moves along exact potential-flow streamlines at the true local speed: it races over the suction side and whips round the Coanda edge. Drag the gold point round the edge.', '循環制御翼です。薄い噴流（橙）が光るスロットから出て、丸い後縁、つまりコアンダ面に沿って回り込み、やがて離れます。離れる点が外側の流れの後方よどみ点で、鋭い縁ではなくこの点が循環を決めます。翼は圧力で塗り分けていて、青が吸い込みです。煙は厳密なポテンシャル流の流線に沿って本当の局所速度で動きます。吸い込み側では速く走り、コアンダ面の縁を勢いよく回り込みます。金色の点を縁に沿ってドラッグしてください。'));
+        L.h('p', 'lab-cap', st.c1, T('A circulation-control wing. A thin jet (orange) leaves the glowing slot and clings to the rounded trailing edge, the Coanda surface, before it lets go. Where it lets go is the rear stagnation point of the outer flow, and that, not a sharp edge, fixes the circulation. The wing is colored by pressure, blue for suction, and the smoke moves along exact potential-flow streamlines at the true local speed: it races over the suction side and whips round the Coanda edge. Drag the gold point round the edge.', '循環制御翼です。薄い噴流（橙）が光るスロットから出て、丸い後縁、つまりコアンダ面に沿って回り込み、やがて離れます。離れる点が外側の流れの後方よどみ点で、鋭い縁ではなくこの点が循環を決めます。翼は圧力で塗り分けていて、青が吸い込みです。煙は厳密なポテンシャル流の流線に沿って本当の局所速度で動きます。吸い込み側では速く走り、コアンダ面の縁を勢いよく回り込みます。金色の点を縁に沿ってドラッグしてください。'));
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c2, T('The same section, flat: pressure shading, streamlines and the jet. Moving the stagnation point round the edge to the lower side raises the circulation, and every streamline ahead of the wing bends up to meet it.', '同じ断面を平面で見ています。圧力の濃淡、流線、噴流です。よどみ点を縁に沿って下面側へ動かすと循環が増え、翼の前方の流線もすべてそれに合わせて上へ曲がります。'));
         st.p2 = L.h('div', '', st.c2);

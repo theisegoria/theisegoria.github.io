@@ -64,7 +64,7 @@
       }
       const Qm = r.step(0.5, 5, 0.5), mu = r.step(3, 4, 0.5), rm = r.step(0.8, 2.5, 0.1), Pp = (8 * mu * 1e-3 * (Qm * 1e-6) ** 2) / (PI * (rm * 1e-3) ** 4) * 1e3;
       return {
-        q: [`What power per metre of vessel does it take to push $${n(Qm, 1)}$ mL/s of blood ($\\mu = ${n(mu, 1)}$ mPa·s) through a vessel of radius $${n(rm, 1)}$ mm? In mW/m.`, `血液（$\\mu = ${n(mu, 1)}$ mPa·s）$${n(Qm, 1)}$ mL/s を半径 $${n(rm, 1)}$ mm の血管に押し通すのに、血管 1 m あたりどれだけの電力が要りますか。mW/m で答えてください。`],
+        q: [`What power per meter of vessel does it take to push $${n(Qm, 1)}$ mL/s of blood ($\\mu = ${n(mu, 1)}$ mPa·s) through a vessel of radius $${n(rm, 1)}$ mm? In mW/m.`, `血液（$\\mu = ${n(mu, 1)}$ mPa·s）$${n(Qm, 1)}$ mL/s を半径 $${n(rm, 1)}$ mm の血管に押し通すのに、血管 1 m あたりどれだけの電力が要りますか。mW/m で答えてください。`],
         a: { type: 'num', v: Pp, rel: 0.005, unit: ['mW/m', 'mW/m'] },
         hint: ['Power is pressure drop times flow, and Poiseuille gives $\\Delta p/l = 8\\mu Q/(\\pi r^4)$.', '電力は圧力降下と流量の積で、ポアズイユの法則から $\\Delta p/l = 8\\mu Q/(\\pi r^4)$ です。'],
         sol: [[`$P/l = 8\\mu Q^2/(\\pi r^4) = 8(${n(mu * 1e-3, 4)})(${sig(Qm * 1e-6, 3)})^2/(\\pi(${sig(rm * 1e-3, 3)})^4)$.`, `$P/l = 8\\mu Q^2/(\\pi r^4) = 8(${n(mu * 1e-3, 4)})(${sig(Qm * 1e-6, 3)})^2/(\\pi(${sig(rm * 1e-3, 3)})^4)$ です。`], [`$P/l = ${sig(Pp * 1e-3, 4)}$ W/m $= ${n(Pp, 3)}$ mW/m. Halve the radius and this grows sixteenfold.`, `$P/l = ${sig(Pp * 1e-3, 4)}$ W/m $= ${n(Pp, 3)}$ mW/m です。半径を半分にすると 16 倍になります。`]],
@@ -128,7 +128,7 @@
       return {
         q: [`Every vessel has its Murray radius, and daughter 1 takes a share $s = ${n(s, 2)}$ of the flow. How strongly does it pull on the junction, as a fraction $w_1/w_0$ of the parent’s pull?`, `どの血管もマレーの半径をもち、娘 1 は流量の割合 $s = ${n(s, 2)}$ を受け持ちます。娘 1 が分岐点を引く力は、親の引く力の何倍 $w_1/w_0$ ですか。`],
         a: { type: 'num', v: w, rel: 0.004, show: `${n(s, 2)}^{2/3}` },
-        hint: ['An optimal vessel costs $\\frac32 b\\pi r^2$ per metre, and $r \\propto Q^{1/3}$.', '最適な血管の 1 m あたりの費用は $\\frac32 b\\pi r^2$ で、$r \\propto Q^{1/3}$ です。'],
+        hint: ['An optimal vessel costs $\\frac32 b\\pi r^2$ per meter, and $r \\propto Q^{1/3}$.', '最適な血管の 1 m あたりの費用は $\\frac32 b\\pi r^2$ で、$r \\propto Q^{1/3}$ です。'],
         sol: [[`$w \\propto r^2$ and $r_1/r_0 = s^{1/3}$, so $w_1/w_0 = s^{2/3}$.`, `$w \\propto r^2$ で $r_1/r_0 = s^{1/3}$ なので、$w_1/w_0 = s^{2/3}$ です。`], [`$w_1/w_0 = ${n(s, 2)}^{2/3} = ${n(w, 4)}$. The two daughters together pull harder than the parent, which is why the junction needs an angle to balance them.`, `$w_1/w_0 = ${n(s, 2)}^{2/3} = ${n(w, 4)}$ です。二本の娘を合わせると親より強く引くので、釣り合うには角度が必要です。`]],
         set: { s, k: 3 },
       };

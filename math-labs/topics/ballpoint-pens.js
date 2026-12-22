@@ -61,9 +61,9 @@
       ctx.readout([
         { k: T('width of the line', '線の幅'), v: tx`\(${fmt(w, 2)}\ \mathrm{mm}\)`, tone: 'key' },
         { k: T('thickness of the ink film', 'インクの膜の厚さ'), v: tx`\(${fmt(film(d), 2)}\ \mu\mathrm{m}\)` },
-        { k: T('ink used per metre', '1 m あたりのインク'), v: tx`\(${fmt(inkPerMetre(d), 0)}\ \mu\mathrm{g}\)` },
+        { k: T('ink used per meter', '1 m あたりのインク'), v: tx`\(${fmt(inkPerMetre(d), 0)}\ \mu\mathrm{g}\)` },
         { k: T('writes, on 0.4 g', '0.4 g で書ける距離'), v: tx`\(${fmt(len / 1000, 1)}\ \mathrm{km}\)`, tone: 'good' },
-        { k: T('ball turns, per metre', '1 m あたりのボールの回転'), v: tx`\(${fmt(turnsPerMetre(d), 0)}\)` },
+        { k: T('ball turns, per meter', '1 m あたりのボールの回転'), v: tx`\(${fmt(turnsPerMetre(d), 0)}\)` },
         { k: T('ball speed at ' + fmt(v.v, 0) + ' cm/s', '毎秒 ' + fmt(v.v, 0) + ' cm でのボールの回転数'), v: tx`\(${fmt(ballRpm(v.v / 100, d), 0)}\ \mathrm{rpm}\)` },
       ], T('Over the life of the pen the ball turns hundreds of thousands of times in its socket, sealed and lubricated by nothing but the ink.', 'ペンを使い切るまでに、ボールは受け座の中で数十万回回ります。密封も潤滑も、インクだけで行われます。'));
       L.view3d(ctx, v, {
@@ -93,7 +93,7 @@
       if (s1 > 0) a.line(L.sample(-3, 2, 30, (q) => clamp(Math.log10(supply(v.r, 10 ** q, v.tilt, v.dp)), -4, 5)), { c: 'c1', w: 2.8 });
       a.text(-2.9, -3.5, T('water', '水'), { small: true, anchor: 'start' }); a.text(1, -3.5, T('ballpoint paste', 'ボールペンのインク'), { small: true, anchor: 'middle' });
       a.handle(v.lmu, s1 > 0 ? clamp(Math.log10(sup), -4, 5) : -4, { c: 'hl', axis: 'x', bounds: [-3, 2, -4, 5], label: T('viscosity', '粘度'), onDrag: (x) => ctx.set('lmu', clamp(Math.round(x * 10) / 10, -3, 2)) });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`How fast the ink column moves along the tube against the tilt of the pen. Point-down it is drawn toward the ball. Past horizontal it slides the other way, and after a few seconds the ball runs dry. Gas pressure behind the ink (grey, 2.4 bar) overwhelms gravity, which is how a pen is made to write upside down.`, tx`インクの柱が管に沿って動く速さを、ペンの傾きに対して描いています。先端が下を向いているときは、ボールのほうへ引かれます。水平を超えると逆向きに滑り、数秒でボールが乾きます。インクの後ろに気体の圧力（灰色、2.4 bar）をかけると、重力をはるかに上回ります。逆さまでも書けるペンは、こうして作られます。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`How fast the ink column moves along the tube against the tilt of the pen. Point-down it is drawn toward the ball. Past horizontal it slides the other way, and after a few seconds the ball runs dry. Gas pressure behind the ink (gray, 2.4 bar) overwhelms gravity, which is how a pen is made to write upside down.`, tx`インクの柱が管に沿って動く速さを、ペンの傾きに対して描いています。先端が下を向いているときは、ボールのほうへ引かれます。水平を超えると逆向きに滑り、数秒でボールが乾きます。インクの後ろに気体の圧力（灰色、2.4 bar）をかけると、重力をはるかに上回ります。逆さまでも書けるペンは、こうして作られます。`));
       const b = L.fig(c2, { x: [0, 180], y: [-0.2, 0.3], aspect: 0.7, maxH: 350, xlabel: T('tilt from point-down (degrees)', '先端を真下にした向きからの傾き（度）'), ylabel: T('ink moves toward the ball (mm/s)', 'インクがボールへ進む速さ（mm/s）') });
       b.hline(0, { c: 'muted', dash: '4 4' }); b.line(L.sample(0, 180, 90, (q) => clamp(creep(v.r, mu, q, 2.4), -0.2, 0.3)), { c: 'muted', w: 1.4 }); b.line(L.sample(0, 180, 90, (q) => clamp(creep(v.r, mu, q, v.dp), -0.2, 0.3)), { c: 'c1', w: 2.8 }); b.dot(v.tilt, clamp(cr, -0.2, 0.3), { c: 'hl', r: 6 });
       L.legend(ctx.host, [{ c: 'c1', label: T('what the tube can deliver', '管が送れる量') }, { c: 'c2', dash: true, label: T('what writing uses', '書くときに使う量') }, { c: 'muted', label: T('with 2.4 bar of gas behind the ink', 'インクの後ろに 2.4 bar の気体がある場合') }]);
@@ -117,7 +117,7 @@
       a.hline(-3, { c: 'muted', dash: '4 4' }); a.line([[-2, Math.log10(v.K)], [6, Math.log10(v.K)]].map((q) => [q[0], clamp(q[1], -3, 3)]), { c: 'muted', w: 1.3 }); a.line(L.sample(-2, 6, 40, (q) => clamp(Math.log10(visc(10 ** q, v.K, v.n)), -3, 3)), { c: 'c1', w: 2.8 });
       a.vline(Math.log10(rate), { c: 'c2', dash: '4 3' });
       a.handle(Math.log10(rate), clamp(Math.log10(mu), -3, 3), { c: 'hl', axis: 'y', bounds: [-2, 6, -3, 3], label: T('thinning', '薄まり方'), onDrag: (x, y) => ctx.set('n', clamp(Math.round((1 + (y - Math.log10(v.K)) / Math.log10(rate)) * 20) / 20, 0.2, 1)) });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Drag of the ink on the ball against writing speed, for this ink (blue) and for one of the same resting thickness that does not thin (grey). Without thinning the pen would take more force to push than the hand presses down with. With it, the drag barely changes with speed.`, tx`インクがボールに及ぼす抵抗を、書く速さに対して描いています。青はこのインク、灰色は、静止時の濃さが同じで薄まらないインクです。薄まらなければ、ペンを押し進めるのに、手が押し付ける力より大きな力が必要になります。薄まるインクでは、抵抗は速さによってほとんど変わりません。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Drag of the ink on the ball against writing speed, for this ink (blue) and for one of the same resting thickness that does not thin (gray). Without thinning the pen would take more force to push than the hand presses down with. With it, the drag barely changes with speed.`, tx`インクがボールに及ぼす抵抗を、書く速さに対して描いています。青はこのインク、灰色は、静止時の濃さが同じで薄まらないインクです。薄まらなければ、ペンを押し進めるのに、手が押し付ける力より大きな力が必要になります。薄まるインクでは、抵抗は速さによってほとんど変わりません。`));
       const b = L.fig(c2, { x: [0, 30], y: [0, 0.5], aspect: 0.7, maxH: 350, xlabel: T('writing speed (cm/s)', '書く速さ（cm/s）'), ylabel: T('drag on the ball (N)', 'ボールにかかる抵抗（N）') });
       b.line(L.sample(0, 30, 60, (q) => Math.min(0.5, drag(q / 100, v.gap, v.K, 1))), { c: 'muted', w: 1.4 }); b.line(L.sample(0, 30, 60, (q) => Math.min(0.5, drag(q / 100, v.gap, v.K, v.n))), { c: 'c1', w: 2.8 }); b.dot(v.v, Math.min(0.5, F), { c: 'hl', r: 6 });
       L.legend(ctx.host, [{ c: 'c1', label: T('this ink', 'このインク') }, { c: 'muted', label: T('ink that does not thin; water', '薄まらないインク、水') }, { c: 'c2', dash: true, label: T('shear rate in the gap', 'すき間でのずり速度') }]);

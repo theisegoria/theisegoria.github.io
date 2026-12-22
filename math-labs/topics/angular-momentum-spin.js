@@ -551,7 +551,7 @@
       // the block of the table with this M
       const rows = []; for (let a = Math.min(j1, Mt + j2); a >= Math.max(-j1, Mt - j2) - 1e-9; a -= 1) rows.push([a, Mt - a]);
       const cols = Jok, nr = rows.length, nc = cols.length;
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The Clebsch–Gordan coefficients \(\langle j_1 m_1\, j_2 m_2|J\,M\rangle\) for \(M=${half(Mt)}\), exactly. Each column is a coupled state written in product states, each row a product state written in coupled states; both have unit length, because the table is an orthogonal matrix. Colour shows the sign, depth the square.`, tx`\(M=${half(Mt)}\) のクレブシュ–ゴルダン係数 \(\langle j_1 m_1\, j_2 m_2|J\,M\rangle\) の厳密な値です。各列は結合状態を積状態で書いたもの、各行は積状態を結合状態で書いたもので、表が直交行列なのでどちらも長さ 1 です。色が符号を、濃さが 2 乗を表します。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The Clebsch–Gordan coefficients \(\langle j_1 m_1\, j_2 m_2|J\,M\rangle\) for \(M=${half(Mt)}\), exactly. Each column is a coupled state written in product states, each row a product state written in coupled states; both have unit length, because the table is an orthogonal matrix. Color shows the sign, depth the square.`, tx`\(M=${half(Mt)}\) のクレブシュ–ゴルダン係数 \(\langle j_1 m_1\, j_2 m_2|J\,M\rangle\) の厳密な値です。各列は結合状態を積状態で書いたもの、各行は積状態を結合状態で書いたもので、表が直交行列なのでどちらも長さ 1 です。色が符号を、濃さが 2 乗を表します。`));
       // the table as HTML, so that the exact values are typeset at full size
       const col = L.colours(), rgba = (c, a) => `rgba(${c.map((x) => Math.round(x)).join(',')},${a.toFixed(3)})`;
       const wrap = L.h('div', '', c2); wrap.style.overflowX = 'auto';

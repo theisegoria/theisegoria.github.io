@@ -20,16 +20,16 @@
     (r) => {
       const form = r.int(0, 2), rule = r.chance(0.5) ? r.pick(FAMOUS) : r.int(1, 254);
       if (form === 0) return {
-        q: [`A rule sends the neighbourhoods $111, 110, 101, 100, 011, 010, 001, 000$ to $${outputs(rule).split('').join(', ')}$ in that order. What is its Wolfram rule number?`, `あるルールは近傍 $111, 110, 101, 100, 011, 010, 001, 000$ をこの順に $${outputs(rule).split('').join(', ')}$ に写します。ウルフラムのルール番号はいくつですか。`],
+        q: [`A rule sends the neighborhoods $111, 110, 101, 100, 011, 010, 001, 000$ to $${outputs(rule).split('').join(', ')}$ in that order. What is its Wolfram rule number?`, `あるルールは近傍 $111, 110, 101, 100, 011, 010, 001, 000$ をこの順に $${outputs(rule).split('').join(', ')}$ に写します。ウルフラムのルール番号はいくつですか。`],
         a: { type: 'int', v: rule },
         hint: ['Read the eight outputs as a binary number, $111$ first.', '八つの出力を、$111$ を先頭にした二進数として読んでください。'],
-        sol: [[`$${outputs(rule)}_2 = ${[7, 6, 5, 4, 3, 2, 1, 0].filter((k) => bit(rule, k)).map((k) => 2 ** k).join(' + ') || '0'} = ${rule}$.`, `$${outputs(rule)}_2 = ${[7, 6, 5, 4, 3, 2, 1, 0].filter((k) => bit(rule, k)).map((k) => 2 ** k).join(' + ') || '0'} = ${rule}$ です。`], ['The output for neighbourhood $abc$ is the bit worth $2^{4a+2b+c}$, so the rule number is the rule table written as a number.', '近傍 $abc$ の出力は $2^{4a+2b+c}$ の位の桁なので、ルール番号はルール表をそのまま数として書いたものです。']],
+        sol: [[`$${outputs(rule)}_2 = ${[7, 6, 5, 4, 3, 2, 1, 0].filter((k) => bit(rule, k)).map((k) => 2 ** k).join(' + ') || '0'} = ${rule}$.`, `$${outputs(rule)}_2 = ${[7, 6, 5, 4, 3, 2, 1, 0].filter((k) => bit(rule, k)).map((k) => 2 ** k).join(' + ') || '0'} = ${rule}$ です。`], ['The output for neighborhood $abc$ is the bit worth $2^{4a+2b+c}$, so the rule number is the rule table written as a number.', '近傍 $abc$ の出力は $2^{4a+2b+c}$ の位の桁なので、ルール番号はルール表をそのまま数として書いたものです。']],
         set: { rule },
       };
       if (form === 1) {
         const k = r.int(0, 7), nb = NB[7 - k];
         return {
-          q: [`Under rule ${rule}, what does a cell become if it and its neighbours read $${nb}$?`, `ルール ${rule} で、セルとその両隣が $${nb}$ のとき、セルは次に何になりますか。`],
+          q: [`Under rule ${rule}, what does a cell become if it and its neighbors read $${nb}$?`, `ルール ${rule} で、セルとその両隣が $${nb}$ のとき、セルは次に何になりますか。`],
           a: { type: 'int', v: bit(rule, k) },
           hint: [`Write ${rule} in binary and find the bit worth $2^{${k}}$.`, `${rule} を二進数で書き、$2^{${k}}$ の位の桁を探してください。`],
           sol: [[`$${rule} = ${outputs(rule)}_2$, listing the outputs for $111$ down to $000$.`, `$${rule} = ${outputs(rule)}_2$ で、これは $111$ から $000$ までの出力を並べたものです。`], [`$${nb}$ is $${k}$ in binary, so the output is bit ${k} (counting from the right, from 0): ${bit(rule, k)}.`, `$${nb}$ は二進で $${k}$ なので、出力は右から数えて第 ${k} 桁（0 から数えます）の ${bit(rule, k)} です。`]],
@@ -37,7 +37,7 @@
         };
       }
       return {
-        q: [`For how many of the eight neighbourhoods does rule ${rule} output 1?`, `ルール ${rule} が 1 を出力する近傍は、八つのうちいくつですか。`],
+        q: [`For how many of the eight neighborhoods does rule ${rule} output 1?`, `ルール ${rule} が 1 を出力する近傍は、八つのうちいくつですか。`],
         a: { type: 'int', v: popcount(rule) },
         hint: ['Count the 1 bits of the rule number.', 'ルール番号の二進表示の 1 を数えてください。'],
         sol: [[`$${rule} = ${outputs(rule)}_2$ has ${popcount(rule)} ones.`, `$${rule} = ${outputs(rule)}_2$ には 1 が ${popcount(rule)} 個あります。`], [`So Langton's $\\lambda = ${popcount(rule)}/8$. ${popcount(rule) === 4 ? 'Balanced rules like this include most of the interesting ones, though $\\lambda$ alone does not decide the behaviour.' : popcount(rule) < 4 ? 'Low $\\lambda$ tends to let patterns die out, though not always.' : 'High $\\lambda$ tends to fill the row, though not always.'}`, `よってラングトンの $\\lambda = ${popcount(rule)}/8$ です。${popcount(rule) === 4 ? 'このような均衡したルールには興味深いものが多く含まれますが、$\\lambda$ だけで振る舞いが決まるわけではありません。' : popcount(rule) < 4 ? '$\\lambda$ が小さいとパターンは消えやすい傾向がありますが、いつもではありません。' : '$\\lambda$ が大きいと行は埋まりやすい傾向がありますが、いつもではありません。'}`]],
@@ -50,10 +50,10 @@
         const rule = r.pick(FAMOUS); let row; do { row = Array.from({ length: 8 }, () => (r.chance(0.45) ? 1 : 0)); } while (row.every((x) => !x));
         const next = stepRow(row, rule);
         return {
-          q: [`A ring of 8 cells reads $${rowTeX(row)}$ (the ends are neighbours). After one step of rule ${rule}, how many cells are 1?`, `8 個のセルの環が $${rowTeX(row)}$ となっています（両端は隣どうしです）。ルール ${rule} で一ステップ進めると、1 のセルはいくつになりますか。`],
+          q: [`A ring of 8 cells reads $${rowTeX(row)}$ (the ends are neighbors). After one step of rule ${rule}, how many cells are 1?`, `8 個のセルの環が $${rowTeX(row)}$ となっています（両端は隣どうしです）。ルール ${rule} で一ステップ進めると、1 のセルはいくつになりますか。`],
           a: { type: 'int', v: next.reduce((s, x) => s + x, 0) },
           hint: [`Rule ${rule} is $${outputs(rule)}_2$: the outputs for $111, 110, \\dots, 000$. Remember to wrap around at the ends.`, `ルール ${rule} は $${outputs(rule)}_2$ で、$111, 110, \\dots, 000$ に対する出力です。両端で折り返すのを忘れないでください。`],
-          sol: [[`The neighbourhoods are ${row.map((_, i) => `$${row[(i + 7) % 8]}${row[i]}${row[(i + 1) % 8]}$`).join(', ')}.`, `近傍は ${row.map((_, i) => `$${row[(i + 7) % 8]}${row[i]}${row[(i + 1) % 8]}$`).join('、')} です。`], [`Looking each up gives the next row $${rowTeX(next)}$, with ${next.reduce((s, x) => s + x, 0)} ones.`, `それぞれを表で引くと次の行は $${rowTeX(next)}$ で、1 は ${next.reduce((s, x) => s + x, 0)} 個です。`]],
+          sol: [[`The neighborhoods are ${row.map((_, i) => `$${row[(i + 7) % 8]}${row[i]}${row[(i + 1) % 8]}$`).join(', ')}.`, `近傍は ${row.map((_, i) => `$${row[(i + 7) % 8]}${row[i]}${row[(i + 1) % 8]}$`).join('、')} です。`], [`Looking each up gives the next row $${rowTeX(next)}$, with ${next.reduce((s, x) => s + x, 0)} ones.`, `それぞれを表で引くと次の行は $${rowTeX(next)}$ で、1 は ${next.reduce((s, x) => s + x, 0)} 個です。`]],
           set: { rule, init: 1 },
         };
       }
@@ -69,7 +69,7 @@
       }
       const rule = r.int(1, 254), which = r.int(0, 1), ans = which ? complement(rule) : mirror(rule);
       return {
-        q: [which ? `What is the rule number of the complement of rule ${rule} (swap 0 and 1 in inputs and outputs)?` : `What is the rule number of the mirror image of rule ${rule} (swap the left and right neighbours)?`, which ? `ルール ${rule} の補ルール（入力と出力の 0 と 1 を入れ替えたもの）の番号はいくつですか。` : `ルール ${rule} の鏡像（左右の隣を入れ替えたもの）のルール番号はいくつですか。`],
+        q: [which ? `What is the rule number of the complement of rule ${rule} (swap 0 and 1 in inputs and outputs)?` : `What is the rule number of the mirror image of rule ${rule} (swap the left and right neighbors)?`, which ? `ルール ${rule} の補ルール（入力と出力の 0 と 1 を入れ替えたもの）の番号はいくつですか。` : `ルール ${rule} の鏡像（左右の隣を入れ替えたもの）のルール番号はいくつですか。`],
         a: { type: 'int', v: ans },
         hint: [which ? 'The new output for $abc$ is $1 - f(\\bar a\\bar b\\bar c)$.' : 'The new output for $abc$ is the old output for $cba$.', which ? '$abc$ に対する新しい出力は $1 - f(\\bar a\\bar b\\bar c)$ です。' : '$abc$ に対する新しい出力は、$cba$ に対する元の出力です。'],
         sol: [[`Rule ${rule}: outputs $${outputs(rule)}$ for $111, \\dots, 000$.`, `ルール ${rule} の出力は $111, \\dots, 000$ に対して $${outputs(rule)}$ です。`], [which ? `Complementing reverses the list and flips every bit: $${outputs(ans)}$.` : `Only $110 \\leftrightarrow 011$ and $100 \\leftrightarrow 001$ swap; the palindromes stay: $${outputs(ans)}$.`, which ? '補をとると並びが逆になり、すべての桁が反転します。$' + outputs(ans) + '$ です。' : `入れ替わるのは $110 \\leftrightarrow 011$ と $100 \\leftrightarrow 001$ だけで、回文の近傍はそのままです。$${outputs(ans)}$ です。`], [`That is rule ${ans}${ans === rule ? ', the rule itself: it is symmetric under this operation' : ''}. Its diagram is the same as rule ${rule}'s ${which ? 'with black and white swapped' : 'flipped left to right'}.`, `これはルール ${ans} です${ans === rule ? '（ルール自身で、この操作について対称です）' : ''}。その図はルール ${rule} の図を${which ? '白黒反転' : '左右反転'}したものです。`]],
@@ -85,17 +85,17 @@
           q: [`Count the elementary rules up to ${ask[0]}: how many classes are there?`, `${ask[1]}で移り合うものを同じとみなすと、基本ルールはいくつの類に分かれますか。`],
           a: { type: 'int', v: ask[3] },
           hint: ['Burnside: the number of orbits is the average number of rules fixed by each symmetry.', 'バーンサイドの補題：軌道の数は、各対称性が固定するルールの数の平均です。'],
-          sol: [['The identity fixes all 256 rules. Reflection fixes a rule when the outputs for $110, 011$ agree and those for $100, 001$ agree: $2^6 = 64$. Complementation pairs the 8 neighbourhoods into 4 and fixes $2^4 = 16$; so does the product.', '恒等変換は 256 個のルールすべてを固定します。鏡映がルールを固定するのは $110, 011$ の出力が等しく、$100, 001$ の出力も等しいときで $2^6 = 64$ 個です。補をとる操作は 8 個の近傍を 4 組に分け、$2^4 = 16$ 個を固定します。両方の合成も同じく 16 個です。'], [`Averaging over the ${ask[2]} group elements: ${ask[4]}.`, `${ask[2]} 個の群の元で平均すると ${ask[4]} です。`]],
+          sol: [['The identity fixes all 256 rules. Reflection fixes a rule when the outputs for $110, 011$ agree and those for $100, 001$ agree: $2^6 = 64$. Complementation pairs the 8 neighborhoods into 4 and fixes $2^4 = 16$; so does the product.', '恒等変換は 256 個のルールすべてを固定します。鏡映がルールを固定するのは $110, 011$ の出力が等しく、$100, 001$ の出力も等しいときで $2^6 = 64$ 個です。補をとる操作は 8 個の近傍を 4 組に分け、$2^4 = 16$ 個を固定します。両方の合成も同じく 16 個です。'], [`Averaging over the ${ask[2]} group elements: ${ask[4]}.`, `${ask[2]} 個の群の元で平均すると ${ask[4]} です。`]],
         };
       }
       if (form === 1) {
         const v = r.pick([[2, 2, false], [3, 1, false], [2, 1, true], [2, 2, true], [3, 1, true], [4, 1, true]]);
         const [k, rad, tot] = v, inputs = tot ? (k - 1) * (2 * rad + 1) + 1 : k ** (2 * rad + 1), count = k ** inputs;
         return {
-          q: [tot ? `How many totalistic rules are there with ${k} states and radius ${rad} (the new state depends only on the sum of the ${2 * rad + 1} cells)?` : `How many rules are there with ${k} states and radius ${rad} (neighbourhoods of ${2 * rad + 1} cells)?`, tot ? `状態が ${k} 個、半径 ${rad} の総和型ルール（新しい状態が ${2 * rad + 1} 個のセルの和だけで決まるもの）はいくつありますか。` : `状態が ${k} 個、半径 ${rad}（${2 * rad + 1} 個のセルの近傍）のルールはいくつありますか。`],
+          q: [tot ? `How many totalistic rules are there with ${k} states and radius ${rad} (the new state depends only on the sum of the ${2 * rad + 1} cells)?` : `How many rules are there with ${k} states and radius ${rad} (neighborhoods of ${2 * rad + 1} cells)?`, tot ? `状態が ${k} 個、半径 ${rad} の総和型ルール（新しい状態が ${2 * rad + 1} 個のセルの和だけで決まるもの）はいくつありますか。` : `状態が ${k} 個、半径 ${rad}（${2 * rad + 1} 個のセルの近傍）のルールはいくつありますか。`],
           a: { type: 'int', v: count },
           hint: ['Count the possible inputs first; a rule chooses one output for each.', 'まず入力の種類を数えます。ルールはそれぞれに出力を一つ選びます。'],
-          sol: [[tot ? `The sum of ${2 * rad + 1} cells with values ${k === 2 ? '0 or 1' : `$0, \\dots, ${k - 1}$`} takes ${inputs} values.` : `There are $${k}^{${2 * rad + 1}} = ${inputs}$ neighbourhoods.`, tot ? `値が ${k === 2 ? '0 か 1' : `$0, \\dots, ${k - 1}$`} の ${2 * rad + 1} 個のセルの和は ${inputs} 通りの値をとります。` : `近傍は $${k}^{${2 * rad + 1}} = ${inputs}$ 通りです。`], [`Each gets one of ${k} outputs: $${k}^{${inputs}} = ${commas(count)}$ rules.`, `それぞれに ${k} 通りの出力があるので、ルールは $${k}^{${inputs}} = ${commas(count)}$ 個です。`], [tot ? 'Totalistic rules are a tiny, symmetric corner of the space, which is why they were the first to be surveyed.' : 'Even small enlargements of the neighbourhood make exhaustive search hopeless; the 256 elementary rules are special because they can all be looked at.', tot ? '総和型ルールは空間のごく小さな対称な一角で、最初に網羅的に調べられたのはそのためです。' : '近傍を少し広げるだけで総当たりは絶望的になります。256 個の基本ルールが特別なのは、すべてを見ることができるからです。']],
+          sol: [[tot ? `The sum of ${2 * rad + 1} cells with values ${k === 2 ? '0 or 1' : `$0, \\dots, ${k - 1}$`} takes ${inputs} values.` : `There are $${k}^{${2 * rad + 1}} = ${inputs}$ neighborhoods.`, tot ? `値が ${k === 2 ? '0 か 1' : `$0, \\dots, ${k - 1}$`} の ${2 * rad + 1} 個のセルの和は ${inputs} 通りの値をとります。` : `近傍は $${k}^{${2 * rad + 1}} = ${inputs}$ 通りです。`], [`Each gets one of ${k} outputs: $${k}^{${inputs}} = ${commas(count)}$ rules.`, `それぞれに ${k} 通りの出力があるので、ルールは $${k}^{${inputs}} = ${commas(count)}$ 個です。`], [tot ? 'Totalistic rules are a tiny, symmetric corner of the space, which is why they were the first to be surveyed.' : 'Even small enlargements of the neighborhood make exhaustive search hopeless; the 256 elementary rules are special because they can all be looked at.', tot ? '総和型ルールは空間のごく小さな対称な一角で、最初に網羅的に調べられたのはそのためです。' : '近傍を少し広げるだけで総当たりは絶望的になります。256 個の基本ルールが特別なのは、すべてを見ることができるからです。']],
         };
       }
       const k = r.int(2, 6), T = 2 ** k;
@@ -140,9 +140,9 @@
         const ri = r.pick([0, 0, 1, 2, 3]), rule = RULES[ri], alive = r.chance(0.5), k = r.int(0, 8);
         const lives = alive ? rule.S.includes(k) : rule.B.includes(k);
         return {
-          q: [`Under ${rule.en} (${rule.name}), a ${alive ? 'live' : 'dead'} cell has ${k} live neighbour${k === 1 ? '' : 's'}. Is it alive in the next generation?`, `${rule.ja}（${rule.name}）で、${alive ? '生きた' : '死んだ'}セルの生きた隣接セルが ${k} 個です。次の世代でこのセルは生きていますか。`],
+          q: [`Under ${rule.en} (${rule.name}), a ${alive ? 'live' : 'dead'} cell has ${k} live neighbor${k === 1 ? '' : 's'}. Is it alive in the next generation?`, `${rule.ja}（${rule.name}）で、${alive ? '生きた' : '死んだ'}セルの生きた隣接セルが ${k} 個です。次の世代でこのセルは生きていますか。`],
           a: { type: 'choice', opts: [['Alive', '生きている'], ['Dead', '死んでいる']], v: lives ? 0 : 1, fixed: true },
-          hint: ['B lists the neighbour counts at which a dead cell is born; S those at which a live cell survives.', 'B は死んだセルが誕生する隣接数、S は生きたセルが生き残る隣接数の一覧です。'],
+          hint: ['B lists the neighbor counts at which a dead cell is born; S those at which a live cell survives.', 'B は死んだセルが誕生する隣接数、S は生きたセルが生き残る隣接数の一覧です。'],
           sol: [[alive ? `A live cell survives when its count is in S = {${rule.S.join(', ') || '∅'}}.` : `A dead cell is born when its count is in B = {${rule.B.join(', ')}}.`, alive ? `生きたセルは、隣接数が S = {${rule.S.join(', ') || '∅'}} に入るとき生き残ります。` : `死んだセルは、隣接数が B = {${rule.B.join(', ')}} に入るとき誕生します。`], [`${k} ${lives ? 'is' : 'is not'} in that set, so the cell is ${lives ? 'alive' : 'dead'}.`, `${k} はその集合に${lives ? '入っている' : '入っていない'}ので、セルは${lives ? '生きています' : '死んでいます'}。`]],
           set: { rule: ri },
         };
@@ -151,10 +151,10 @@
       const k = cells.reduce((s, x, i) => s + (i === 4 ? 0 : x), 0), rows = [0, 1, 2].map((j) => cells.slice(3 * j, 3 * j + 3).map((x) => (x ? 'O' : '.')).join(''));
       const next = cells[4] ? [2, 3].includes(k) : k === 3;
       return {
-        q: [`How many live neighbours does the centre cell have here? $${patTeX(rows)}$`, `この図で中央のセルの生きた隣接セルはいくつですか。$${patTeX(rows)}$`],
+        q: [`How many live neighbors does the center cell have here? $${patTeX(rows)}$`, `この図で中央のセルの生きた隣接セルはいくつですか。$${patTeX(rows)}$`],
         a: { type: 'int', v: k },
-        hint: ['Count all eight surrounding cells, diagonals included, but not the centre itself.', '斜めも含めた周りの八つのセルを数えます。中央そのものは数えません。'],
-        sol: [[`${k} of the eight surrounding cells are live.`, `周りの八つのセルのうち ${k} 個が生きています。`], [`The centre is ${cells[4] ? 'live' : 'dead'}, so under Life it ${next ? (cells[4] ? 'survives' : 'is born') : (cells[4] ? 'dies' : 'stays dead')} in the next generation.`, `中央は${cells[4] ? '生きている' : '死んでいる'}ので、ライフでは次の世代に${next ? (cells[4] ? '生き残ります' : '誕生します') : (cells[4] ? '死にます' : '死んだままです')}。`]],
+        hint: ['Count all eight surrounding cells, diagonals included, but not the center itself.', '斜めも含めた周りの八つのセルを数えます。中央そのものは数えません。'],
+        sol: [[`${k} of the eight surrounding cells are live.`, `周りの八つのセルのうち ${k} 個が生きています。`], [`The center is ${cells[4] ? 'live' : 'dead'}, so under Life it ${next ? (cells[4] ? 'survives' : 'is born') : (cells[4] ? 'dies' : 'stays dead')} in the next generation.`, `中央は${cells[4] ? '生きている' : '死んでいる'}ので、ライフでは次の世代に${next ? (cells[4] ? '生き残ります' : '誕生します') : (cells[4] ? '死にます' : '死んだままです')}。`]],
       };
     },
     (r) => {
@@ -169,8 +169,8 @@
         return {
           q: [`Under Life (B3/S23), how many cells are alive one generation after this pattern (on an otherwise empty plane)? $${patTeX(rows)}$`, `ライフ（B3/S23）で、何もない平面に置いたこのパターンの一世代後に生きているセルはいくつですか。$${patTeX(rows)}$`],
           a: { type: 'int', v: pop(g1) },
-          hint: ['Check every live cell for survival (2 or 3 neighbours), then every dead cell next to the pattern for birth (exactly 3).', '生きたセルはすべて生存（隣接 2 か 3）を、パターンに接する死んだセルはすべて誕生（ちょうど 3）を確かめてください。'],
-          sol: [[`Of the ${pop(g0)} live cells, ${deaths} ${deaths === 1 ? 'dies' : 'die'} and ${pop(g0) - deaths} ${pop(g0) - deaths === 1 ? 'survives' : 'survive'}.`, `${pop(g0)} 個の生きたセルのうち ${deaths} 個が死に、${pop(g0) - deaths} 個が生き残ります。`], [`${births} dead cell${births === 1 ? ' has' : 's have'} exactly three live neighbours and ${births === 1 ? 'is' : 'are'} born, so the population becomes ${pop(g0) - deaths} + ${births} = ${pop(g1)}.`, `ちょうど三つの生きた隣接セルをもつ死んだセルが ${births} 個あって誕生するので、個体数は ${pop(g0) - deaths} + ${births} = ${pop(g1)} になります。`]],
+          hint: ['Check every live cell for survival (2 or 3 neighbors), then every dead cell next to the pattern for birth (exactly 3).', '生きたセルはすべて生存（隣接 2 か 3）を、パターンに接する死んだセルはすべて誕生（ちょうど 3）を確かめてください。'],
+          sol: [[`Of the ${pop(g0)} live cells, ${deaths} ${deaths === 1 ? 'dies' : 'die'} and ${pop(g0) - deaths} ${pop(g0) - deaths === 1 ? 'survives' : 'survive'}.`, `${pop(g0)} 個の生きたセルのうち ${deaths} 個が死に、${pop(g0) - deaths} 個が生き残ります。`], [`${births} dead cell${births === 1 ? ' has' : 's have'} exactly three live neighbors and ${births === 1 ? 'is' : 'are'} born, so the population becomes ${pop(g0) - deaths} + ${births} = ${pop(g1)}.`, `ちょうど三つの生きた隣接セルをもつ死んだセルが ${births} 個あって誕生するので、個体数は ${pop(g0) - deaths} + ${births} = ${pop(g1)} になります。`]],
         };
       }
       if (form === 1) {
@@ -201,7 +201,7 @@
           q: [`What is the period of this Life pattern (1 for a still life)? $${patTeX(rows)}$`, `このライフのパターンの周期はいくつですか（固定物体なら 1）。$${patTeX(rows)}$`],
           a: { type: 'int', v: p },
           hint: ['Apply the rule to every cell, and repeat until the original pattern comes back.', 'すべてのセルに規則を適用し、元のパターンが戻ってくるまで繰り返してください。'],
-          sol: [[`This is the ${en}.`, `これは${ja}です。`], [p === 1 ? 'Every live cell has 2 or 3 live neighbours and no dead cell has exactly 3, so nothing changes: a still life, period 1.' : `It returns to itself after ${p} generations and not before, so its period is ${p}.`, p === 1 ? '生きたセルはどれも生きた隣接セルが 2 か 3 で、ちょうど 3 の死んだセルはないので、何も変わりません。固定物体で、周期は 1 です。' : `${p} 世代後に初めて元に戻るので、周期は ${p} です。`], [p === 15 ? 'Period 15 is long for so few cells: the pentadecathlon passes through fifteen different shapes in between.' : 'Still lifes, oscillators and gliders are the debris that random soups leave behind.', p === 15 ? 'この少ないセル数で周期 15 は長く、ペンタデカスロンはその間に十五の異なる形を経ます。' : '固定物体、振動子、グライダーは、ランダムなスープが後に残す残骸です。']],
+          sol: [[`This is the ${en}.`, `これは${ja}です。`], [p === 1 ? 'Every live cell has 2 or 3 live neighbors and no dead cell has exactly 3, so nothing changes: a still life, period 1.' : `It returns to itself after ${p} generations and not before, so its period is ${p}.`, p === 1 ? '生きたセルはどれも生きた隣接セルが 2 か 3 で、ちょうど 3 の死んだセルはないので、何も変わりません。固定物体で、周期は 1 です。' : `${p} 世代後に初めて元に戻るので、周期は ${p} です。`], [p === 15 ? 'Period 15 is long for so few cells: the pentadecathlon passes through fifteen different shapes in between.' : 'Still lifes, oscillators and gliders are the debris that random soups leave behind.', p === 15 ? 'この少ないセル数で周期 15 は長く、ペンタデカスロンはその間に十五の異なる形を経ます。' : '固定物体、振動子、グライダーは、ランダムなスープが後に残す残骸です。']],
         };
       }
       if (form === 1) {
@@ -297,7 +297,7 @@
       }
       if (form === 1) return {
         q: ['You are shown the grid, the ant\'s cell and its heading after some step. Can you recover the configuration one step earlier?', 'あるステップのあとの格子、アリのいるセル、向きが示されています。一ステップ前の状態を復元できますか。'],
-        a: { type: 'choice', opts: [['Yes: step back against the heading, flip that cell back, and its restored colour tells which way the ant had turned.', 'できる。向きと逆に一歩戻ってそのセルを元に反転させれば、戻した色からアリがどちらに曲がったかがわかる。'], ['No: two different grids can lead to the same grid in one step.', 'できない。異なる二つの格子が一ステップで同じ格子になりうる。'], ['Only if the ant is on the highway.', 'アリが高速道路の上にいるときだけできる。'], ['Only by running the whole history again from the start.', '最初から全履歴をやり直すことでしかできない。']], v: 0 },
+        a: { type: 'choice', opts: [['Yes: step back against the heading, flip that cell back, and its restored color tells which way the ant had turned.', 'できる。向きと逆に一歩戻ってそのセルを元に反転させれば、戻した色からアリがどちらに曲がったかがわかる。'], ['No: two different grids can lead to the same grid in one step.', 'できない。異なる二つの格子が一ステップで同じ格子になりうる。'], ['Only if the ant is on the highway.', 'アリが高速道路の上にいるときだけできる。'], ['Only by running the whole history again from the start.', '最初から全履歴をやり直すことでしかできない。']], v: 0 },
         hint: ['The ant moved forward from the cell it just changed.', 'アリは、変えたばかりのセルから前に進みました。'],
         sol: [['The previous cell is one step behind the ant. Undo its flip: if it is now black it was white, so the ant turned right there (and vice versa).', '直前のセルはアリの一歩後ろです。その反転を元に戻します。今が黒なら元は白で、アリはそこで右に曲がったことになります（逆も同様です）。'], ['Undoing that turn gives the old heading. So the map is a bijection on configurations, and this reversibility is the key to the proof that the ant cannot stay in a bounded region.', 'その曲がりを戻すと元の向きがわかります。したがってこの写像は状態の全単射で、この可逆性が、アリが有界な領域にとどまれないことの証明の鍵になります。']],
       };
@@ -340,7 +340,7 @@
       let row; do { row = Array.from({ length: 10 }, () => (r.chance(0.5) ? 1 : 0)); } while (row.every((x) => x) || row.every((x) => !x));
       const s = step184(row);
       return {
-        q: [`On a ring of 10 cells (cars move right; the last cell's right neighbour is the first), the cars are at $${roadTeX(row)}$. How many cars move in the next step?`, `10 セルの環（車は右へ進み、最後のセルの右隣は最初のセル）で、車が $${roadTeX(row)}$ にあります。次のステップで動く車は何台ですか。`],
+        q: [`On a ring of 10 cells (cars move right; the last cell's right neighbor is the first), the cars are at $${roadTeX(row)}$. How many cars move in the next step?`, `10 セルの環（車は右へ進み、最後のセルの右隣は最初のセル）で、車が $${roadTeX(row)}$ にあります。次のステップで動く車は何台ですか。`],
         a: { type: 'int', v: s.moved },
         hint: ['A car moves exactly when the cell ahead is empty: count the pairs $1\\,0$, including the one that wraps round.', '車が動くのは前のセルが空いているときに限ります。折り返しも含めて $1\\,0$ の組を数えてください。'],
         sol: [[`The pairs (car, empty) are where a car sits directly behind a gap; there are ${s.moved}.`, `（車, 空き）の組は、車のすぐ前が空いている所で、${s.moved} 個あります。`], [`The next row is $${roadTeX(s.row)}$. The number of cars is unchanged: rule 184 conserves them.`, `次の行は $${roadTeX(s.row)}$ です。車の数は変わりません。ルール 184 は車の数を保存します。`]],

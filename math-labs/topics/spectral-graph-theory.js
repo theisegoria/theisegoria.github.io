@@ -173,7 +173,7 @@
       const k = clamp(Math.round(v.k), 1, G.n - 1), u = E.vec[k], lam = Math.max(0, E.val[k]), umax = Math.max(...u.map(Math.abs));
       st.cur = { G, u, lam, umax, amp: v.amp };
       L.setText(st.cap1, T(tx`Equal beads joined by identical springs, each bead free to move up and down. Every motion is a sum of normal modes, and mode \(k\) is an eigenvector \(u_k\) of the graph Laplacian: all beads swing in step at angular frequency \(\omega_k=\sqrt{\lambda_k}\) (in units of \(\sqrt{\kappa/m}\)). Warm beads are up when cool beads are down.`, tx`同じ質量のビーズを同じばねでつなぎ、各ビーズは上下にだけ動きます。どんな運動も基準振動の和で、モード \(k\) はグラフ・ラプラシアンの固有ベクトル \(u_k\) です。すべてのビーズが角振動数 \(\omega_k=\sqrt{\lambda_k}\)（単位は \(\sqrt{\kappa/m}\)）でそろって揺れます。暖色のビーズが上のとき、寒色のビーズは下にあります。`));
-      L.setText(st.cap2, T(tx`The spectrum \(0=\lambda_0\le\lambda_1\le\dots\) of \(L=D-A\). Drag the gold point to choose a mode. Low modes vary slowly across the graph; high modes flip sign between neighbours.`, tx`\(L=D-A\) のスペクトル \(0=\lambda_0\le\lambda_1\le\dots\) です。金色の点をドラッグしてモードを選んでください。低いモードはグラフの上でゆっくり変化し、高いモードは隣どうしで符号が入れ替わります。`));
+      L.setText(st.cap2, T(tx`The spectrum \(0=\lambda_0\le\lambda_1\le\dots\) of \(L=D-A\). Drag the gold point to choose a mode. Low modes vary slowly across the graph; high modes flip sign between neighbors.`, tx`\(L=D-A\) のスペクトル \(0=\lambda_0\le\lambda_1\le\dots\) です。金色の点をドラッグしてモードを選んでください。低いモードはグラフの上でゆっくり変化し、高いモードは隣どうしで符号が入れ替わります。`));
       L.setText(st.cap3, T(tx`The eigenvector as a function on the nodes, \(u_k(i)\), in the order the nodes are numbered.`, tx`固有ベクトルを頂点の上の関数 \(u_k(i)\) として、頂点の番号順に描いています。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();
       const top = Math.max(4.2, E.val[G.n - 1] * 1.08);
@@ -240,7 +240,7 @@
       const flip = !inS[0], side = (i) => (inS[i] !== flip);
       const wrong = L_seq(n, (i) => side(i) !== (i < m)).filter(Boolean).length, mis = Math.min(wrong, n - wrong);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(tx`Two planted communities of ${m} nodes (left and right circles). Colour is the side each node gets from the sweep cut of the Fiedler vector; orange edges are the ones the cut severs. A gold ring marks a node placed on the wrong side.`, tx`${m} 頂点ずつの 2 つのコミュニティ（左右の円）を仕込んであります。色は、フィードラー・ベクトルの掃引カットが各頂点に割り当てた側で、オレンジの辺はカットが切る辺です。金色の輪は、間違った側に入った頂点です。`));
+      L.h('p', 'lab-cap', c1, T(tx`Two planted communities of ${m} nodes (left and right circles). Color is the side each node gets from the sweep cut of the Fiedler vector; orange edges are the ones the cut severs. A gold ring marks a node placed on the wrong side.`, tx`${m} 頂点ずつの 2 つのコミュニティ（左右の円）を仕込んであります。色は、フィードラー・ベクトルの掃引カットが各頂点に割り当てた側で、オレンジの辺はカットが切る辺です。金色の輪は、間違った側に入った頂点です。`));
       const f = L.fig(c1, { x: [-3.1, 3.1], y: [-1.6, 1.6], equal: true, axes: false, grid: false, maxH: 330 });
       for (const [i, j] of G.edges) if (side(i) === side(j)) f.seg(G.pos[i], G.pos[j], { c: 'muted', w: 1, op: 0.55, layer: 'under' });
       for (const [i, j] of G.edges) if (side(i) !== side(j)) f.seg(G.pos[i], G.pos[j], { c: 'c2', w: 2 });
@@ -261,7 +261,7 @@
       L.legend(ctx.host, [{ c: 'c1', kind: 'dot', label: T('one side of the cut', 'カットの一方の側') }, { c: 'c3', kind: 'dot', label: T('the other side', 'もう一方の側') }, { c: 'c2', label: T('cut edges; best sweep cut', '切られる辺、最良の掃引カット') }, { c: 'c3', dash: true, label: tx`\(\nu_2/2\)` }, { c: 'c4', dash: true, label: tx`\(\sqrt{2\nu_2}\)` }]);
       const okC = F.best.phi >= lo - 1e-9 && F.best.phi <= up + 1e-9;
       ctx.readout([
-        { k: T(tx`\(\nu_2\) of the normalised Laplacian`, tx`正規化ラプラシアンの \(\nu_2\)`), v: fmt(F.nu2, 4), tone: 'key' },
+        { k: T(tx`\(\nu_2\) of the normalized Laplacian`, tx`正規化ラプラシアンの \(\nu_2\)`), v: fmt(F.nu2, 4), tone: 'key' },
         { k: T(tx`this cut: edges cut, \(\operatorname{vol}S\), \(\operatorname{vol}\bar S\)`, tx`このカット：切る辺の数、\(\operatorname{vol}S\)、\(\operatorname{vol}\bar S\)`), v: `${sw.cut}, ${sw.volS}, ${sw.volT}` },
         { k: T(tx`conductance \(\phi(S)\)`, tx`コンダクタンス \(\phi(S)\)`), v: fmt(sw.phi, 4) },
         { k: T(tx`Cheeger: \(\nu_2/2\le\phi_{\rm best}\le\sqrt{2\nu_2}\)`, tx`チーガー：\(\nu_2/2\le\phi_{\rm best}\le\sqrt{2\nu_2}\)`), v: tx`\(${fmt(lo, 3)}\le ${fmt(F.best.phi, 3)}\le ${fmt(up, 3)}\)`, tone: okC ? 'good' : 'warn' },
@@ -308,7 +308,7 @@
       const gi = clamp(Math.round(v.graph), 0, 3), Dd = drawingData(gi), G = Dd.G, E = Dd.E, s = v.s;
       const cols = mixFrame(Dd, s), en = hallEnergy(G, cols);
       st.cur = { Dd, s, gi };
-      L.setText(st.cap1, T(tx`Only the list of edges is known. At \(s=0\) the nodes sit at random; at \(s=1\) node \(i\) is placed at \(\bigl(u_1(i),u_2(i),u_3(i)\bigr)\), the three lowest non-constant eigenvectors of the Laplacian. Among all placements with centred, orthonormal coordinates this one makes the sum of squared edge lengths smallest, and the shape of the graph appears.`, tx`分かっているのは辺のリストだけです。\(s=0\) では頂点はでたらめな位置にあり、\(s=1\) では頂点 \(i\) を \(\bigl(u_1(i),u_2(i),u_3(i)\bigr)\)、つまりラプラシアンの定数でない最小の 3 つの固有ベクトルの値に置きます。重心が原点にあり座標が正規直交であるすべての配置の中で、これが辺の長さの 2 乗の和を最小にし、グラフの形が現れます。`));
+      L.setText(st.cap1, T(tx`Only the list of edges is known. At \(s=0\) the nodes sit at random; at \(s=1\) node \(i\) is placed at \(\bigl(u_1(i),u_2(i),u_3(i)\bigr)\), the three lowest non-constant eigenvectors of the Laplacian. Among all placements with centered, orthonormal coordinates this one makes the sum of squared edge lengths smallest, and the shape of the graph appears.`, tx`分かっているのは辺のリストだけです。\(s=0\) では頂点はでたらめな位置にあり、\(s=1\) では頂点 \(i\) を \(\bigl(u_1(i),u_2(i),u_3(i)\bigr)\)、つまりラプラシアンの定数でない最小の 3 つの固有ベクトルの値に置きます。重心が原点にあり座標が正規直交であるすべての配置の中で、これが辺の長さの 2 乗の和を最小にし、グラフの形が現れます。`));
       L.setText(st.cap2, T(tx`The lowest part of the spectrum. The three gold eigenvalues are the ones whose eigenvectors serve as \(x\), \(y\), \(z\).`, tx`スペクトルの低い部分です。金色の 3 つの固有値に対応する固有ベクトルを \(x\)、\(y\)、\(z\) として使います。`));
       L.setText(st.cap3, T(tx`The energy \(\sum_{i\sim j}\lVert x_i-x_j\rVert^2\) of the current placement against its minimum \(\lambda_1+\lambda_2+\lambda_3\). Drag the gold point to slide between the scramble and the spectral drawing.`, tx`現在の配置のエネルギー \(\sum_{i\sim j}\lVert x_i-x_j\rVert^2\) と、その最小値 \(\lambda_1+\lambda_2+\lambda_3\) です。金色の点をドラッグすると、でたらめな配置とスペクトル描画の間を行き来できます。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();

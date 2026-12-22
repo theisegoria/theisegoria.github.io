@@ -79,7 +79,7 @@
         return {
           q: [`A room of ${dimTxt(R)} has $T_{60} = ${n(T)}$ s. Estimate its Schroeder frequency.`, `${dimTxt(R)} の部屋の $T_{60}$ は $${n(T)}$ s です。シュレーダー周波数を見積もってください。`],
           a: { type: 'num', v: fS, rel: 0.01, unit: ['Hz', 'Hz'] },
-          hint: ['$f_S \\approx 2000\\sqrt{T_{60}/V}$ with $V$ in cubic metres.', '$V$ を立方メートルとして $f_S \\approx 2000\\sqrt{T_{60}/V}$ です。'],
+          hint: ['$f_S \\approx 2000\\sqrt{T_{60}/V}$ with $V$ in cubic meters.', '$V$ を立方メートルとして $f_S \\approx 2000\\sqrt{T_{60}/V}$ です。'],
           sol: [[`$V = ${n(V, 4)}\\ \\mathrm{m^3}$.`, `$V = ${n(V, 4)}\\ \\mathrm{m^3}$ です。`], [`$f_S = 2000\\sqrt{${n(T)}/${n(V, 4)}} = ${s3(fS)}$ Hz.`, `$f_S = 2000\\sqrt{${n(T)}/${n(V, 4)}} = ${s3(fS)}$ Hz です。`], ['Below it, individual modes decide the bass and seat position matters most; above it, modes overlap and the room behaves statistically.', 'それより下では個々のモードが低音を決め、座る位置が最も重要です。それより上ではモードが重なり合い、部屋は統計的にふるまいます。']],
           set: T === 0.4 ? { L: R[0], W: R[1], H: R[2] } : undefined,
         };
@@ -124,19 +124,19 @@
       if (form === 2) {
         const W = r.pick([3, 3.5, 4, 4.5, 5]), m = r.pick([[1, 1], [2, 1], [1, 2]]);
         return {
-          q: [`A room is $${n(W)}$ m wide. Write the frequency of mode $(${m[0]}, ${m[1]}, 0)$ as a function of the length $L$ in metres ($c = 343$ m/s).`, `幅 $${n(W)}$ m の部屋があります。モード $(${m[0]}, ${m[1]}, 0)$ の周波数を、長さ $L$（メートル）の関数として書いてください（$c = 343$ m/s）。`],
+          q: [`A room is $${n(W)}$ m wide. Write the frequency of mode $(${m[0]}, ${m[1]}, 0)$ as a function of the length $L$ in meters ($c = 343$ m/s).`, `幅 $${n(W)}$ m の部屋があります。モード $(${m[0]}, ${m[1]}, 0)$ の周波数を、長さ $L$（メートル）の関数として書いてください（$c = 343$ m/s）。`],
           a: { type: 'expr', v: `171.5*sqrt((${m[0]}/L)^2+(${m[1]}/${W})^2)`, vars: ['L'], dom: { L: [3, 8] }, lhs: [`$f_{${m[0]}${m[1]}0}(L) =$`, `$f_{${m[0]}${m[1]}0}(L) =$`] },
           hint: ['Put $n_z = 0$ in the mode formula; the height drops out.', 'モードの式で $n_z = 0$ とおくと、高さは消えます。'],
           sol: [[`$f = \\dfrac{343}{2}\\sqrt{\\left(\\dfrac{${m[0]}}{L}\\right)^2 + \\left(\\dfrac{${m[1]}}{${n(W)}}\\right)^2}$.`, `$f = \\dfrac{343}{2}\\sqrt{\\left(\\dfrac{${m[0]}}{L}\\right)^2 + \\left(\\dfrac{${m[1]}}{${n(W)}}\\right)^2}$ です。`], [`As $L \\to \\infty$ it tends to the axial mode $(0, ${m[1]}, 0)$ at $${s3(C * m[1] / (2 * W))}$ Hz: a tangential mode is never lower than either of its axial parts.`, `$L \\to \\infty$ で軸モード $(0, ${m[1]}, 0)$ の $${s3(C * m[1] / (2 * W))}$ Hz に近づきます。接線モードは、それを構成するどちらの軸モードよりも低くなることはありません。`]],
           set: { W, nx: m[0], ny: m[1], nz: 0 },
         };
       }
-      const opts = [['all three vanish at the centre: odd modes have a node there', '中央では三つとも消える。奇数のモードはそこに節をもつから'], ['$(1, 0, 0)$ and $(0, 1, 0)$ vanish, but $(2, 0, 0)$ is at full strength', '$(1, 0, 0)$ と $(0, 1, 0)$ は消えるが、$(2, 0, 0)$ は最大の強さになる'], ['none vanish: the centre is far from every wall, so every mode is weak there equally', 'どれも消えない。中央はどの壁からも遠いので、どのモードも同じように弱い'], ['only $(2, 0, 0)$ vanishes', '$(2, 0, 0)$ だけが消える']];
+      const opts = [['all three vanish at the center: odd modes have a node there', '中央では三つとも消える。奇数のモードはそこに節をもつから'], ['$(1, 0, 0)$ and $(0, 1, 0)$ vanish, but $(2, 0, 0)$ is at full strength', '$(1, 0, 0)$ と $(0, 1, 0)$ は消えるが、$(2, 0, 0)$ は最大の強さになる'], ['none vanish: the center is far from every wall, so every mode is weak there equally', 'どれも消えない。中央はどの壁からも遠いので、どのモードも同じように弱い'], ['only $(2, 0, 0)$ vanishes', '$(2, 0, 0)$ だけが消える']];
       return {
-        q: ['A listener sits at the exact centre of the floor plan. What happens to modes $(1, 0, 0)$, $(0, 1, 0)$ and $(2, 0, 0)$ there?', '聴き手が平面図のちょうど中央に座ります。そこでモード $(1, 0, 0)$、$(0, 1, 0)$、$(2, 0, 0)$ はどうなりますか。'],
+        q: ['A listener sits at the exact center of the floor plan. What happens to modes $(1, 0, 0)$, $(0, 1, 0)$ and $(2, 0, 0)$ there?', '聴き手が平面図のちょうど中央に座ります。そこでモード $(1, 0, 0)$、$(0, 1, 0)$、$(2, 0, 0)$ はどうなりますか。'],
         a: { type: 'choice', opts, v: 1 },
         hint: ['Evaluate $\\cos(n\\pi/2)$ for $n = 1$ and $n = 2$.', '$n = 1$ と $n = 2$ について $\\cos(n\\pi/2)$ を計算してください。'],
-        sol: [['At the centre $x/L = y/W = \\tfrac12$, and $\\cos(\\pi/2) = 0$ but $\\cos(\\pi) = -1$.', '中央では $x/L = y/W = \\tfrac12$ で、$\\cos(\\pi/2) = 0$ ですが $\\cos(\\pi) = -1$ です。'], ['So every mode with an odd index in that direction is silent and every even one is at full amplitude: the centre trades the lowest modes for a loud second harmonic.', 'そのため、その方向の番号が奇数のモードはすべて無音で、偶数のモードは最大振幅になります。中央は最も低いモードを消す代わりに、二倍のモードを大きくするのです。']],
+        sol: [['At the center $x/L = y/W = \\tfrac12$, and $\\cos(\\pi/2) = 0$ but $\\cos(\\pi) = -1$.', '中央では $x/L = y/W = \\tfrac12$ で、$\\cos(\\pi/2) = 0$ ですが $\\cos(\\pi) = -1$ です。'], ['So every mode with an odd index in that direction is silent and every even one is at full amplitude: the center trades the lowest modes for a loud second harmonic.', 'そのため、その方向の番号が奇数のモードはすべて無音で、偶数のモードは最大振幅になります。中央は最も低いモードを消す代わりに、二倍のモードを大きくするのです。']],
         set: { nx: 2, ny: 0, nz: 0, lx: 0.5, ly: 0.5 },
       };
     },
@@ -233,7 +233,7 @@
         const V = r.pick([60, 150, 250, 400, 800]), T1 = r.pick([1.2, 1.5, 1.8, 2, 2.5]), T2 = r.pick([0.4, 0.5, 0.6, 0.8].filter((x) => x < T1));
         const dA = 0.1611 * V * (1 / T2 - 1 / T1);
         return {
-          q: [`A $${V}\\ \\mathrm{m^3}$ room has $T_{60} = ${T1}$ s. How many square metres of perfect absorption must be added to bring it to $${T2}$ s?`, `$${V}\\ \\mathrm{m^3}$ の部屋の $T_{60}$ は $${T1}$ s です。これを $${T2}$ s にするには、完全な吸音面を何平方メートル加える必要がありますか。`],
+          q: [`A $${V}\\ \\mathrm{m^3}$ room has $T_{60} = ${T1}$ s. How many square meters of perfect absorption must be added to bring it to $${T2}$ s?`, `$${V}\\ \\mathrm{m^3}$ の部屋の $T_{60}$ は $${T1}$ s です。これを $${T2}$ s にするには、完全な吸音面を何平方メートル加える必要がありますか。`],
           a: { type: 'num', v: dA, rel: 0.01, unit: ['m²', 'm²'] },
           hint: ['Find $A$ before and after from $A = 0.161V/T$; subtract.', '$A = 0.161V/T$ から前後の $A$ を求めて差をとります。'],
           sol: [[`$A_1 = 0.161\\times${V}/${T1} = ${n(0.1611 * V / T1, 4)}\\ \\mathrm{m^2}$, $A_2 = 0.161\\times${V}/${T2} = ${n(0.1611 * V / T2, 4)}\\ \\mathrm{m^2}$.`, `$A_1 = 0.161\\times${V}/${T1} = ${n(0.1611 * V / T1, 4)}\\ \\mathrm{m^2}$、$A_2 = 0.161\\times${V}/${T2} = ${n(0.1611 * V / T2, 4)}\\ \\mathrm{m^2}$ です。`], [`$\\Delta A = ${s3(dA)}\\ \\mathrm{m^2}$; a panel with $\\alpha = 0.8$ would need $${s3(dA / 0.8)}\\ \\mathrm{m^2}$.`, `$\\Delta A = ${s3(dA)}\\ \\mathrm{m^2}$ です。$\\alpha = 0.8$ のパネルなら $${s3(dA / 0.8)}\\ \\mathrm{m^2}$ 必要です。`], ['Halving a long decay costs as much absorption as the room already has: treatment pays off fastest in a bare room.', '長い減衰を半分にするには、部屋がすでにもっているのと同じだけの吸音が要ります。むき出しの部屋ほど対策の効果がすぐ現れます。']],
@@ -292,7 +292,7 @@
           q: [`A reflection travels $${D}$ m further than the direct sound. How many milliseconds later does it arrive?`, `反射音は直接音より $${D}$ m 長く進みます。何ミリ秒遅れて届きますか。`],
           a: { type: 'num', v: t, rel: 0.01, unit: ['ms', 'ms'] },
           hint: ['Divide by the speed of sound, $343$ m/s.', '音速 $343$ m/s で割ります。'],
-          sol: [[`$\\tau = ${D}/343 = ${sig(D / C, 3)}$ s $= ${s3(t)}$ ms.`, `$\\tau = ${D}/343 = ${sig(D / C, 3)}$ s $= ${s3(t)}$ ms です。`], ['Far too short to hear as an echo: the ear fuses it with the direct sound and hears it as colouration.', 'エコーとして聞き分けるには短すぎます。耳は直接音と融合させ、音色の変化として聞きます。']],
+          sol: [[`$\\tau = ${D}/343 = ${sig(D / C, 3)}$ s $= ${s3(t)}$ ms.`, `$\\tau = ${D}/343 = ${sig(D / C, 3)}$ s $= ${s3(t)}$ ms です。`], ['Far too short to hear as an echo: the ear fuses it with the direct sound and hears it as coloration.', 'エコーとして聞き分けるには短すぎます。耳は直接音と融合させ、音色の変化として聞きます。']],
         };
       }
       const D = r.pick([0.2, 0.25, 0.4, 0.5, 0.7, 1, 1.4, 2]), f = C / (2 * D);
@@ -341,7 +341,7 @@
           q: [`A loudspeaker faces straight out from the wall behind it, and the listener sits on its axis ($d = 0$), $${b}$ m from that wall. How close to the wall must the speaker be for the first notch to be at $${f}$ Hz or higher?`, `スピーカーは後ろの壁から真正面を向き、聴き手はその軸上（$d = 0$）、壁から $${b}$ m に座ります。最初の落ち込みを $${f}$ Hz 以上にするには、スピーカーを壁からどれだけ近づける必要がありますか。`],
           a: { type: 'num', v: a, unit: ['m', 'm'] },
           hint: ['With $d = 0$ the paths are $b - a$ and $b + a$, so $\\Delta = 2a$ exactly.', '$d = 0$ では経路は $b - a$ と $b + a$ なので、ちょうど $\\Delta = 2a$ です。'],
-          sol: [[`$f_1 = c/(2\\Delta) = c/(4a)$.`, `$f_1 = c/(2\\Delta) = c/(4a)$ です。`], [`$a \\le 343/(4\\times${f}) = ${n(a, 4)}$ m, about ${n(a * 100, 0)} cm.`, `$a \\le 343/(4\\times${f}) = ${n(a, 4)}$ m、約 ${n(a * 100, 0)} cm です。`], ['That is why speakers meant to stand near a wall are designed for it, and why pulling a speaker a metre out puts a notch in the low bass.', '壁際に置く前提のスピーカーがそのように設計され、またスピーカーを壁から 1 m 離すと低音域に落ち込みができるのはこのためです。']],
+          sol: [[`$f_1 = c/(2\\Delta) = c/(4a)$.`, `$f_1 = c/(2\\Delta) = c/(4a)$ です。`], [`$a \\le 343/(4\\times${f}) = ${n(a, 4)}$ m, about ${n(a * 100, 0)} cm.`, `$a \\le 343/(4\\times${f}) = ${n(a, 4)}$ m、約 ${n(a * 100, 0)} cm です。`], ['That is why speakers meant to stand near a wall are designed for it, and why pulling a speaker a meter out puts a notch in the low bass.', '壁際に置く前提のスピーカーがそのように設計され、またスピーカーを壁から 1 m 離すと低音域に落ち込みができるのはこのためです。']],
           set: { surf: 1, a: snap(a, 0.01, 0.05, 2.5), b, d: 0, lf: lfOf(f, 1.5, 3) },
         };
       }
@@ -366,10 +366,10 @@
       }
       const opts = [['no: both copies are boosted equally and still cancel', 'いいえ。二つの複製が同じだけ持ち上げられ、やはり打ち消し合うから'], ['yes, with about 20 dB of boost', 'はい。約 20 dB 持ち上げれば埋まる'], ['yes, if the boost is narrow enough', 'はい。持ち上げる帯域が十分狭ければ埋まる'], ['only if the reflection coefficient is exactly 1', '反射係数がちょうど 1 のときだけ埋まる']];
       return {
-        q: ['A listener measures a deep notch from a floor reflection. Can an equaliser in front of the amplifier fill it in?', '聴き手が床の反射による深い落ち込みを測定しました。アンプの前に置いたイコライザーでそれを埋められますか。'],
+        q: ['A listener measures a deep notch from a floor reflection. Can an equalizer in front of the amplifier fill it in?', '聴き手が床の反射による深い落ち込みを測定しました。アンプの前に置いたイコライザーでそれを埋められますか。'],
         a: { type: 'choice', opts, v: 0 },
         hint: ['The notch is a cancellation between two copies of the same signal.', '落ち込みは、同じ信号の二つの複製の打ち消し合いです。'],
-        sol: [['An equaliser changes the signal before it splits into the direct and reflected copies, so it scales both by the same factor.', 'イコライザーは信号が直接音と反射音に分かれる前に働くので、両方を同じ倍率で変えます。'], ['$1 + g\\,(r_1/r_2)e^{-j2\\pi f\\Delta/c}$ is unchanged by any gain in front: only moving the speaker, the listener or the surface, or absorbing the reflection, can move or fill the notch.', '$1 + g\\,(r_1/r_2)e^{-j2\\pi f\\Delta/c}$ は前段のどんな利得でも変わりません。落ち込みを動かしたり埋めたりできるのは、スピーカー、聴き手、面を動かすか、反射を吸音することだけです。']],
+        sol: [['An equalizer changes the signal before it splits into the direct and reflected copies, so it scales both by the same factor.', 'イコライザーは信号が直接音と反射音に分かれる前に働くので、両方を同じ倍率で変えます。'], ['$1 + g\\,(r_1/r_2)e^{-j2\\pi f\\Delta/c}$ is unchanged by any gain in front: only moving the speaker, the listener or the surface, or absorbing the reflection, can move or fill the notch.', '$1 + g\\,(r_1/r_2)e^{-j2\\pi f\\Delta/c}$ は前段のどんな利得でも変わりません。落ち込みを動かしたり埋めたりできるのは、スピーカー、聴き手、面を動かすか、反射を吸音することだけです。']],
         set: { surf: 0, g: 0.9 },
       };
     },

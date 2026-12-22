@@ -94,7 +94,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The unit cube (grey edges) and its image, the parallelepiped spanned by the columns Ae₁, Ae₂, Ae₃. Drag the three tips; drag elsewhere to turn the view.', '単位立方体（灰色の辺）とその像、列 Ae₁, Ae₂, Ae₃ が張る平行六面体です。三つの先端をドラッグでき、それ以外の場所をドラッグすると視点が回ります。'));
+        st.cap1 = L.h('p', 'lab-cap', st.c1, T('The unit cube (gray edges) and its image, the parallelepiped spanned by the columns Ae₁, Ae₂, Ae₃. Drag the three tips; drag elsewhere to turn the view.', '単位立方体（灰色の辺）とその像、列 Ae₁, Ae₂, Ae₃ が張る平行六面体です。三つの先端をドラッグでき、それ以外の場所をドラッグすると視点が回ります。'));
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c2, T('The floor face from above: the 2 × 2 block sends the unit square to the parallelogram spanned by Ae₁ and Ae₂, of area |ad|.', '上から見た底面です。2 × 2 の区画が単位正方形を Ae₁ と Ae₂ の張る平行四辺形に移し、その面積は |ad| です。'));
         st.g2 = L.h('div', '', st.c2);
@@ -196,7 +196,7 @@
         fallback() {
           st.flat = true; st.shape3d = null;
           st.v3.replaceChildren();
-          st.cap1.textContent = T('The unit cube (grey dashed edges) and its image, the parallelepiped spanned by Ae₁, Ae₂, Ae₃, in a fixed oblique view.', '単位立方体（灰色の破線）とその像、Ae₁, Ae₂, Ae₃ の張る平行六面体を、固定した斜めの視点から描いています。');
+          st.cap1.textContent = T('The unit cube (gray dashed edges) and its image, the parallelepiped spanned by Ae₁, Ae₂, Ae₃, in a fixed oblique view.', '単位立方体（灰色の破線）とその像、Ae₁, Ae₂, Ae₃ の張る平行六面体を、固定した斜めの視点から描いています。');
           const O = ortho([3.9, -4.4, 3.1], [0.35, 0.35, 0.45]), C = detCols(v), Pc = corners(C), U = corners([[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
           const ax = [[2.2, 0, 0], [0, 2.2, 0], [0, 0, 2.2]];
           const f = orthoFig(st.v3, [...Pc, ...U, ...ax, [-0.6, 0, 0], [0, -0.6, 0]], O);

@@ -170,7 +170,7 @@
       const cnt = [0, 0, 0, 0]; for (let a = 1; a < n; a++) cnt[cls[a]]++;
       const ph = phi(n), r = rho(n, c), rp = r.found ? r.d : fs[0], shape = rhoShape(rp, c);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`Every base \(1\le a<n\), in rows. Gold: strong liars, which pass Miller–Rabin although \(n\) is composite. Orange: Fermat liars, \(a^{n-1}\equiv1\), that Miller–Rabin still catches. Blue: Fermat witnesses. Grey: bases sharing a factor with \(n\).`, tx`すべての底 \(1\le a<n\) を行に並べています。金：\(n\) が合成数なのにミラー・ラビン判定を通ってしまう強い偽証者です。オレンジ：\(a^{n-1}\equiv1\) となるフェルマーの偽証者で、ミラー・ラビン判定では見抜かれるものです。青：フェルマーの証人です。灰：\(n\) と共通の因数をもつ底です。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`Every base \(1\le a<n\), in rows. Gold: strong liars, which pass Miller–Rabin although \(n\) is composite. Orange: Fermat liars, \(a^{n-1}\equiv1\), that Miller–Rabin still catches. Blue: Fermat witnesses. Gray: bases sharing a factor with \(n\).`, tx`すべての底 \(1\le a<n\) を行に並べています。金：\(n\) が合成数なのにミラー・ラビン判定を通ってしまう強い偽証者です。オレンジ：\(a^{n-1}\equiv1\) となるフェルマーの偽証者で、ミラー・ラビン判定では見抜かれるものです。青：フェルマーの証人です。灰：\(n\) と共通の因数をもつ底です。`));
       const W = Math.ceil(Math.sqrt(n)), H = Math.ceil(n / W);
       const f = L.fig(c1, { x: [0, W], y: [0, H], equal: true, axes: false, grid: false, maxH: 330 });
       const col = L.colours(), pal = [col.muted, col.c1, col.c2, col.hl];

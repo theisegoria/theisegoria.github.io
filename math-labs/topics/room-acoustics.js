@@ -127,7 +127,7 @@
         st.v3.replaceChildren();
         const vv = st.v, nn = [vv.nx, vv.ny, vv.nz], ok = nn.some((k) => k > 0), fm = modeFreq(vv.L, vv.W, vv.H, ...nn);
         st.cap1.textContent = ok
-          ? T(`Floor plan, ${fmt(vv.L, 2)} × ${fmt(vv.W, 2)} m, coloured by the pressure of mode (${nn.join(', ')}) at ${hz(fm)}, at ear height. The speaker is in the bottom-left corner; drag the listener.`, `${fmt(vv.L, 2)} × ${fmt(vv.W, 2)} m の平面図を、${hz(fm)} のモード (${nn.join(', ')}) の耳の高さでの圧力で色分けしています。スピーカーは左下の隅にあります。聴き手をドラッグしてください。`)
+          ? T(`Floor plan, ${fmt(vv.L, 2)} × ${fmt(vv.W, 2)} m, colored by the pressure of mode (${nn.join(', ')}) at ${hz(fm)}, at ear height. The speaker is in the bottom-left corner; drag the listener.`, `${fmt(vv.L, 2)} × ${fmt(vv.W, 2)} m の平面図を、${hz(fm)} のモード (${nn.join(', ')}) の耳の高さでの圧力で色分けしています。スピーカーは左下の隅にあります。聴き手をドラッグしてください。`)
           : T('Choose a mode with at least one index above zero.', '少なくとも一つの番号が 0 より大きいモードを選んでください。');
         const pf = L.fig(st.v3, { x: [0, vv.L], y: [0, vv.W], equal: true, maxH: 340, xlabel: T('length (m)', '長さ（m）'), ylabel: T('width (m)', '幅（m）') });
         st.paint2d = (ph) => pf.raster((x, y) => (ok ? modeShape(nn, vv.L, vv.W, vv.H, x, y, EAR) * Math.cos(ph) : 0), { cmap: 'div', res: 3 });
@@ -312,7 +312,7 @@
         { k: T('notch depth, peak height', '落ち込みの深さ、山の高さ'), v: `${sgn(dB(1 - ratio), 1)} dB, ${sgn(dB(1 + ratio), 1)} dB` },
         { k: T(`at ${hz(f)}`, `${hz(f)} で`), v: `${sgn(Hf, 1)} dB` },
       ], wall && a < 0.35
-        ? T(`With the speaker ${fmt(a * 100, 0)} cm from the wall the first notch is at ${hz(ns[0])}, above most of the bass, and everything below it is lifted by up to ${fmt(dB(1 + ratio), 1)} dB. This is the boundary gain a “wall” equaliser setting cuts back.`, `スピーカーが壁から ${fmt(a * 100, 0)} cm では最初の落ち込みは ${hz(ns[0])} で、低音の大部分より上にあり、それより下はすべて最大 ${fmt(dB(1 + ratio), 1)} dB 持ち上がります。これが「壁」のイコライザー設定で削る境界による増強です。`)
+        ? T(`With the speaker ${fmt(a * 100, 0)} cm from the wall the first notch is at ${hz(ns[0])}, above most of the bass, and everything below it is lifted by up to ${fmt(dB(1 + ratio), 1)} dB. This is the boundary gain a “wall” equalizer setting cuts back.`, `スピーカーが壁から ${fmt(a * 100, 0)} cm では最初の落ち込みは ${hz(ns[0])} で、低音の大部分より上にあり、それより下はすべて最大 ${fmt(dB(1 + ratio), 1)} dB 持ち上がります。これが「壁」のイコライザー設定で削る境界による増強です。`)
         : T('Notches sit at odd multiples of the first one, evenly spaced in frequency, so on the logarithmic axis they crowd together towards the treble. Moving the speaker changes Δ and slides the whole comb; a smaller Δ pushes the first notch higher.', '落ち込みは最初のものの奇数倍にあり、周波数に対して等間隔です。そのため対数軸では高音に向かって詰まって見えます。スピーカーを動かすと Δ が変わり、くし全体がずれます。Δ が小さいほど最初の落ち込みは高くなります。'));
       ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => { paint(TAU * 0.6 * t); lab.textContent = T(`slowed from ${hz(f)}`, `${hz(f)} から遅くして表示`); }, { autoplay: !L.reduced(), initialT: 0 });
     },

@@ -302,8 +302,8 @@
       }
       const a = v.a, n = v.n, ai = Math.round((a - 2) / 0.2), ni = Math.round((n - 10) / 5), hMode = v.h, m = Math.round(a * n);
       const ready = job.done >= NA * NN, pct = Math.round((100 * job.done) / (NA * NN));
-      L.setText(st.cap1, T(tx`Random 3-SAT formulas with \(n\) variables and \(m=\alpha n\) clauses, ${TRIALS} per grid point (the dots), each solved by a real DPLL search in your browser${ready ? '' : ` (${pct}% done)`}. Height: ${hMode === 0 ? 'the fraction that are satisfiable' : 'the median number of search nodes (log scale)'}; colour: the median search cost. The sheet joins the ${NA}\(\times\)${NN} estimates smoothly and passes through each one; the scatter is sampling noise. The teal line is where half the formulas are satisfiable: it drifts toward the orange sheet \(\alpha_c\approx4.267\) as \(n\) grows. Drag the gold marker.`, tx`変数 \(n\) 個、節 \(m=\alpha n\) 個のランダム 3-SAT 論理式を格子点（点）ごとに ${TRIALS} 個ずつ作り、ブラウザの中で本物の DPLL 探索で解いています${ready ? '' : `（${pct}% 完了）`}。高さは${hMode === 0 ? '充足可能な割合' : '探索ノード数の中央値（対数目盛）'}、色は探索コストの中央値です。曲面は ${NA}\(\times\)${NN} 個の推定値をなめらかにつなぎ、すべての点を通ります。でこぼこは標本のばらつきです。青緑の線は論理式の半分が充足可能になる位置で、\(n\) が大きくなるとオレンジの面 \(\alpha_c\approx4.267\) に近づいていきます。金色の印をドラッグしてください。`));
-      L.setText(st.cap2, T(tx`Fraction satisfiable against \(\alpha\) for every \(n\) (grey), with \(n=${n}\) in blue. The drop sharpens as \(n\) grows; the teal dots are the 50% points, from \(n=10\) on the right to \(n=50\), still above \(4.267\) at these small sizes.`, tx`すべての \(n\) について、充足可能な割合を \(\alpha\) に対して描いています（灰色）。\(n=${n}\) を青で示します。\(n\) が大きくなるほど落ち込みは急になります。青緑の点は 50% の点で、右端の \(n=10\) から \(n=50\) へと並び、この程度の小さな大きさではまだ \(4.267\) より上にあります。`));
+      L.setText(st.cap1, T(tx`Random 3-SAT formulas with \(n\) variables and \(m=\alpha n\) clauses, ${TRIALS} per grid point (the dots), each solved by a real DPLL search in your browser${ready ? '' : ` (${pct}% done)`}. Height: ${hMode === 0 ? 'the fraction that are satisfiable' : 'the median number of search nodes (log scale)'}; color: the median search cost. The sheet joins the ${NA}\(\times\)${NN} estimates smoothly and passes through each one; the scatter is sampling noise. The teal line is where half the formulas are satisfiable: it drifts toward the orange sheet \(\alpha_c\approx4.267\) as \(n\) grows. Drag the gold marker.`, tx`変数 \(n\) 個、節 \(m=\alpha n\) 個のランダム 3-SAT 論理式を格子点（点）ごとに ${TRIALS} 個ずつ作り、ブラウザの中で本物の DPLL 探索で解いています${ready ? '' : `（${pct}% 完了）`}。高さは${hMode === 0 ? '充足可能な割合' : '探索ノード数の中央値（対数目盛）'}、色は探索コストの中央値です。曲面は ${NA}\(\times\)${NN} 個の推定値をなめらかにつなぎ、すべての点を通ります。でこぼこは標本のばらつきです。青緑の線は論理式の半分が充足可能になる位置で、\(n\) が大きくなるとオレンジの面 \(\alpha_c\approx4.267\) に近づいていきます。金色の印をドラッグしてください。`));
+      L.setText(st.cap2, T(tx`Fraction satisfiable against \(\alpha\) for every \(n\) (gray), with \(n=${n}\) in blue. The drop sharpens as \(n\) grows; the teal dots are the 50% points, from \(n=10\) on the right to \(n=50\), still above \(4.267\) at these small sizes.`, tx`すべての \(n\) について、充足可能な割合を \(\alpha\) に対して描いています（灰色）。\(n=${n}\) を青で示します。\(n\) が大きくなるほど落ち込みは急になります。青緑の点は 50% の点で、右端の \(n=10\) から \(n=50\) へと並び、この程度の小さな大きさではまだ \(4.267\) より上にあります。`));
       L.setText(st.cap3, T(tx`Median DPLL search nodes against \(\alpha\) (log scale). Easy on both sides, hardest near the threshold, and the peak grows quickly with \(n\).`, tx`DPLL の探索ノード数の中央値を \(\alpha\) に対して描いています（対数目盛）。両側では易しく、しきい値の近くで最も難しくなり、その山は \(n\) とともに急速に高くなります。`));
       st.g2.replaceChildren(); st.g3.replaceChildren();
       const g = L.fig(st.g2, { x: [2, 7], y: [0, 1.04], aspect: 0.52, maxH: 230, xlabel: tx`\(\alpha=m/n\)`, ticksY: [[0, '0'], [0.5, '0.5'], [1, '1']] });
@@ -344,7 +344,7 @@
       const costBar = (S) => {
         if (st.barFor === S) return; st.barFor = S; st.bar.replaceChildren();
         const w = L.h('div', '', st.bar); w.style.cssText = 'display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 12px;margin:0 4px 12px;font-size:.8rem;color:var(--lab-muted)';
-        L.setText(L.h('span', '', w), T('surface colour: median search nodes (log scale)', '曲面の色：探索ノード数の中央値（対数目盛）'));
+        L.setText(L.h('span', '', w), T('surface color: median search nodes (log scale)', '曲面の色：探索ノード数の中央値（対数目盛）'));
         const box = L.h('div', '', w); box.style.cssText = 'position:relative;flex:1 1 190px;min-width:170px;max-width:300px;height:30px;margin:3px 8px 0';
         const stops = L.seq(17, (i) => '#' + ramp(S, i / 16).getHexString());
         const strip = L.h('div', '', box); strip.style.cssText = `height:11px;border-radius:3px;box-shadow:0 0 0 1px var(--lab-grid);background:linear-gradient(90deg,${stops.join(',')})`;
@@ -519,7 +519,7 @@
       const cap1 = L.h('p', 'lab-cap', c1), g1 = L.h('div', '', c1), tools = L.h('div', 'lab-syms', c1);
       const cap2 = L.h('p', 'lab-cap', c2), g2 = L.h('div', '', c2);
       const nCl = cnf.cl.length;
-      L.setText(cap2, T(tx`The same question as a SAT formula: \(3n=${3 * G.n}\) variables \(x_{v,c}\) (“vertex \(v\) has colour \(c\)”) and \(4n+3m=${nCl}\) clauses, one square each. Teal: satisfied; orange: violated${v.mode === 1 ? '; grey: not yet decided' : ''}. Every clash on the left is a violated edge clause on the right.`, tx`同じ問いを SAT の論理式にしたものです。変数は \(3n=${3 * G.n}\) 個の \(x_{v,c}\)（「頂点 \(v\) の色は \(c\)」）、節は \(4n+3m=${nCl}\) 個で、一つの節を一つの四角で表します。青緑は充足、オレンジは違反${v.mode === 1 ? '、灰色はまだ決まっていない節' : ''}です。左の衝突一つひとつが、右の違反した辺の節に対応します。`));
+      L.setText(cap2, T(tx`The same question as a SAT formula: \(3n=${3 * G.n}\) variables \(x_{v,c}\) (“vertex \(v\) has color \(c\)”) and \(4n+3m=${nCl}\) clauses, one square each. Teal: satisfied; orange: violated${v.mode === 1 ? '; grey: not yet decided' : ''}. Every clash on the left is a violated edge clause on the right.`, tx`同じ問いを SAT の論理式にしたものです。変数は \(3n=${3 * G.n}\) 個の \(x_{v,c}\)（「頂点 \(v\) の色は \(c\)」）、節は \(4n+3m=${nCl}\) 個で、一つの節を一つの四角で表します。青緑は充足、オレンジは違反${v.mode === 1 ? '、灰色はまだ決まっていない節' : ''}です。左の衝突一つひとつが、右の違反した辺の節に対応します。`));
       const drawGraph = (col, partial, interactive, stuck = -1) => {
         g1.replaceChildren();
         const ys = G.pos.map((q) => q[1]), f = L.fig(g1, { x: [-1.15, 1.15], y: [Math.min(...ys) - 0.15, Math.max(...ys) + 0.15], equal: true, axes: false, maxH: 380 });
@@ -529,14 +529,14 @@
         G.pos.forEach((p, i) => {
           const c = col[i], d = c ? f.dot(p[0], p[1], { c: COLS[c], r }) : f.dot(p[0], p[1], { c: 'muted', r, hollow: true });
           if (i === stuck) f.dot(p[0], p[1], { c: 'c2', r: r + 5, hollow: true });
-          if (interactive) clickable(f, d, () => { st.cols[gi][i] = (st.cols[gi][i] + 1) % 4; ctx.redraw(); }, T(`vertex ${i + 1}: change colour`, `頂点 ${i + 1}：色を変える`));
+          if (interactive) clickable(f, d, () => { st.cols[gi][i] = (st.cols[gi][i] + 1) % 4; ctx.redraw(); }, T(`vertex ${i + 1}: change color`, `頂点 ${i + 1}：色を変える`));
         });
         return bad.size;
       };
       const drawCNF = (col, partial) => {
         g2.replaceChildren();
         const states = clauseStates(cnf, col, partial), per = 15, s = 100 / per, gap = 0.16 * s;
-        const groups = [['alo', T(tx`at least one colour: \(x_{v1}\lor x_{v2}\lor x_{v3}\)`, tx`少なくとも一色：\(x_{v1}\lor x_{v2}\lor x_{v3}\)`)], ['amo', T(tx`at most one: \(\lnot x_{v1}\lor\lnot x_{v2}\), …`, tx`高々一色：\(\lnot x_{v1}\lor\lnot x_{v2}\) など`)], ['edge', T(tx`each edge \(uv\), colour \(c\): \(\lnot x_{uc}\lor\lnot x_{vc}\)`, tx`各辺 \(uv\) と色 \(c\)：\(\lnot x_{uc}\lor\lnot x_{vc}\)`)]];
+        const groups = [['alo', T(tx`at least one color: \(x_{v1}\lor x_{v2}\lor x_{v3}\)`, tx`少なくとも一色：\(x_{v1}\lor x_{v2}\lor x_{v3}\)`)], ['amo', T(tx`at most one: \(\lnot x_{v1}\lor\lnot x_{v2}\), …`, tx`高々一色：\(\lnot x_{v1}\lor\lnot x_{v2}\) など`)], ['edge', T(tx`each edge \(uv\), color \(c\): \(\lnot x_{uc}\lor\lnot x_{vc}\)`, tx`各辺 \(uv\) と色 \(c\)：\(\lnot x_{uc}\lor\lnot x_{vc}\)`)]];
         const rows = groups.map(([k]) => Math.ceil(cnf.kind.filter((q) => q[0] === k).length / per));
         const H = rows.reduce((A, B) => A + B, 0) * s + groups.length * 9 + 2;
         const f = L.stage(g2, { w: 100, h: H, maxH: 400 });
@@ -557,20 +557,20 @@
       const pow3 = 3 ** G.n;
       if (v.mode === 0) {
         const col = st.cols[gi];
-        L.setText(cap1, T(tx`The ${G.name[0]}: \(n=${G.n}\) vertices, \(m=${G.E.length}\) edges. Click a vertex to cycle its colour. A proper 3-colouring is a certificate: anyone can check it with \(m\) edge comparisons, while finding one may mean searching \(3^n\) colourings.`, tx`${G.name[1]}：頂点 \(n=${G.n}\) 個、辺 \(m=${G.E.length}\) 本です。頂点をクリックすると色が順に変わります。正しい 3 彩色は証明書です。誰でも \(m\) 回の辺の比較で確かめられますが、見つけるには \(3^n\) 通りの彩色を探す必要があるかもしれません。`));
+        L.setText(cap1, T(tx`The ${G.name[0]}: \(n=${G.n}\) vertices, \(m=${G.E.length}\) edges. Click a vertex to cycle its color. A proper 3-coloring is a certificate: anyone can check it with \(m\) edge comparisons, while finding one may mean searching \(3^n\) colorings.`, tx`${G.name[1]}：頂点 \(n=${G.n}\) 個、辺 \(m=${G.E.length}\) 本です。頂点をクリックすると色が順に変わります。正しい 3 彩色は証明書です。誰でも \(m\) 回の辺の比較で確かめられますが、見つけるには \(3^n\) 通りの彩色を探す必要があるかもしれません。`));
         const clash = drawGraph(col, false, true), badCl = drawCNF(col, false), unc = col.filter((c) => !c).length;
         const b1 = L.h('button', 'lab-sym is-wide', tools, T('clear', '消す')); b1.type = 'button'; b1.addEventListener('click', () => { st.cols[gi] = new Int8Array(G.n); ctx.redraw(); });
         const ok = clash === 0 && unc === 0;
-        L.legend(ctx.host, [{ c: 'c1', kind: 'dot', label: T('colour 1', '色 1') }, { c: 'hl', kind: 'dot', label: T('colour 2', '色 2') }, { c: 'c4', kind: 'dot', label: T('colour 3', '色 3') }, { c: 'c2', label: T('clash: both ends the same colour', '衝突：両端が同じ色') }, { c: 'c3', kind: 'fill', label: T('satisfied clause', '充足された節') }]);
+        L.legend(ctx.host, [{ c: 'c1', kind: 'dot', label: T('colour 1', '色 1') }, { c: 'hl', kind: 'dot', label: T('colour 2', '色 2') }, { c: 'c4', kind: 'dot', label: T('colour 3', '色 3') }, { c: 'c2', label: T('clash: both ends the same color', '衝突：両端が同じ色') }, { c: 'c3', kind: 'fill', label: T('satisfied clause', '充足された節') }]);
         ctx.readout([
-          { k: T('verdict on your colouring', 'あなたの彩色の判定'), v: ok ? T('certificate accepted: a proper 3-colouring', '証明書を受理：正しい 3 彩色') : T(`${clash} clash${clash === 1 ? '' : 'es'}, ${unc} uncoloured`, `衝突 ${clash} 本、未彩色 ${unc} 個`), tone: ok ? 'good' : 'warn' },
+          { k: T('verdict on your coloring', 'あなたの彩色の判定'), v: ok ? T('certificate accepted: a proper 3-colouring', '証明書を受理：正しい 3 彩色') : T(`${clash} clash${clash === 1 ? '' : 'es'}, ${unc} uncoloured`, `衝突 ${clash} 本、未彩色 ${unc} 個`), tone: ok ? 'good' : 'warn' },
           { k: T('violated clauses', '違反した節'), v: tx`\(${badCl}\ /\ ${nCl}\)` },
           { k: T('cost to verify, size of the search space', '検証のコスト、探索空間の大きさ'), v: T(tx`\(m=${G.E.length}\) checks, \(3^{${G.n}}=${sci(pow3)}\) colourings`, tx`\(m=${G.E.length}\) 回の確認、\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`), tone: 'key' },
-          { k: T('proper 3-colourings that exist; DPLL on the formula', '存在する正しい 3 彩色の数、論理式への DPLL'), v: T(tx`\(${sci(P3)}\); ${dp.sat ? 'satisfiable' : 'unsatisfiable'} in ${dp.nodes} nodes`, tx`\(${sci(P3)}\)、${dp.nodes} ノードで${dp.sat ? '充足可能' : '充足不能'}`) },
-        ], P3 === 0 ? T('This graph has no proper 3-colouring, and no colouring you try can prove that: a “no” answer has no short certificate in general. That asymmetry between yes and no is the question NP versus coNP.', 'このグラフには正しい 3 彩色がありません。どんな彩色を試してもそれを証明することはできません。一般に「いいえ」の答えには短い証明書がありません。この「はい」と「いいえ」の非対称が、NP 対 coNP の問題です。') : T('The reduction is a translation: colourings become assignments, clashes become violated clauses, and the formula is satisfiable exactly when the graph is 3-colourable. Any fast SAT algorithm would therefore colour graphs fast.', '帰着は翻訳です。彩色は割り当てに、衝突は違反した節に移り、論理式が充足可能であるのはグラフが 3 彩色可能なときに限ります。したがって SAT の速いアルゴリズムがあれば、グラフも速く彩色できます。'));
+          { k: T('proper 3-colorings that exist; DPLL on the formula', '存在する正しい 3 彩色の数、論理式への DPLL'), v: T(tx`\(${sci(P3)}\); ${dp.sat ? 'satisfiable' : 'unsatisfiable'} in ${dp.nodes} nodes`, tx`\(${sci(P3)}\)、${dp.nodes} ノードで${dp.sat ? '充足可能' : '充足不能'}`) },
+        ], P3 === 0 ? T('This graph has no proper 3-coloring, and no coloring you try can prove that: a “no” answer has no short certificate in general. That asymmetry between yes and no is the question NP versus coNP.', 'このグラフには正しい 3 彩色がありません。どんな彩色を試してもそれを証明することはできません。一般に「いいえ」の答えには短い証明書がありません。この「はい」と「いいえ」の非対称が、NP 対 coNP の問題です。') : T('The reduction is a translation: colorings become assignments, clashes become violated clauses, and the formula is satisfiable exactly when the graph is 3-colorable. Any fast SAT algorithm would therefore color graphs fast.', '帰着は翻訳です。彩色は割り当てに、衝突は違反した節に移り、論理式が充足可能であるのはグラフが 3 彩色可能なときに限ります。したがって SAT の速いアルゴリズムがあれば、グラフも速く彩色できます。'));
       } else {
         const col = new Int8Array(G.n), rate = Math.max(8, tr.ev.length / 14); let k = 0;
-        L.setText(cap1, T(tx`Backtracking search on the ${G.name[0]} (\(n=${G.n}\), \(m=${G.E.length}\)): colour the vertices one by one in breadth-first order, try colours 1, 2, 3, and back up when every colour clashes. Press Play to watch it.`, tx`${G.name[1]}（\(n=${G.n}\)、\(m=${G.E.length}\)）でのバックトラック探索です。幅優先の順に頂点を一つずつ彩色し、色 1、2、3 を試し、どの色も衝突するときは後戻りします。再生を押すと様子が見られます。`));
+        L.setText(cap1, T(tx`Backtracking search on the ${G.name[0]} (\(n=${G.n}\), \(m=${G.E.length}\)): color the vertices one by one in breadth-first order, try colors 1, 2, 3, and back up when every color clashes. Press Play to watch it.`, tx`${G.name[1]}（\(n=${G.n}\)、\(m=${G.E.length}\)）でのバックトラック探索です。幅優先の順に頂点を一つずつ彩色し、色 1、2、3 を試し、どの色も衝突するときは後戻りします。再生を押すと様子が見られます。`));
         L.legend(ctx.host, [{ c: 'c1', kind: 'dot', label: T('colour 1', '色 1') }, { c: 'hl', kind: 'dot', label: T('colour 2', '色 2') }, { c: 'c4', kind: 'dot', label: T('colour 3', '色 3') }, { c: 'c2', label: T('clash being tried', '試している衝突') }, { c: 'muted', kind: 'fill', label: T('undecided clause', '未決定の節') }]);
         const show = (idx) => {
           if (idx < k) { col.fill(0); k = 0; }
@@ -579,10 +579,10 @@
           const fg = drawGraph(shown, true, false, fail ? tr.best.stuck : -1); drawCNF(shown, true); void fg;
           const tried = tr.ev.slice(0, idx).filter((e) => e[1] > 0).length, done = idx >= tr.ev.length;
           ctx.readout([
-            { k: T('colours tried so far', 'これまでに試した色'), v: tx`\(${tried}\ /\ ${tr.nodes}\)`, tone: 'key' },
-            { k: T('result', '結果'), v: done ? (tr.found ? T('a proper 3-colouring found', '正しい 3 彩色が見つかった') : T(`search exhausted: not 3-colourable. Shown: the deepest partial colouring, ${tr.best.col.filter((c) => c).length} of ${G.n} vertices; the ringed vertex clashes in every colour`, `探索を尽くした：3 彩色不能。図は最も深く進んだ部分彩色（${G.n} 頂点中 ${tr.best.col.filter((c) => c).length} 個）で、輪で囲んだ頂点はどの色でも衝突します`)) : T('searching', '探索中'), tone: done ? (tr.found ? 'good' : 'warn') : undefined },
+            { k: T('colors tried so far', 'これまでに試した色'), v: tx`\(${tried}\ /\ ${tr.nodes}\)`, tone: 'key' },
+            { k: T('result', '結果'), v: done ? (tr.found ? T('a proper 3-coloring found', '正しい 3 彩色が見つかった') : T(`search exhausted: not 3-colorable. Shown: the deepest partial coloring, ${tr.best.col.filter((c) => c).length} of ${G.n} vertices; the ringed vertex clashes in every color`, `探索を尽くした：3 彩色不能。図は最も深く進んだ部分彩色（${G.n} 頂点中 ${tr.best.col.filter((c) => c).length} 個）で、輪で囲んだ頂点はどの色でも衝突します`)) : T('searching', '探索中'), tone: done ? (tr.found ? 'good' : 'warn') : undefined },
             { k: T('blind enumeration would try', 'しらみつぶしなら'), v: T(tx`\(3^{${G.n}}=${sci(pow3)}\) colourings`, tx`\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`) },
-          ], T('Pruning at the first clash makes the search far smaller than 3ⁿ on these graphs, but no known method avoids exponential growth on every graph: 3-colouring is NP-complete.', '最初の衝突で枝を刈るので、これらのグラフでは探索は 3ⁿ よりはるかに小さくなります。しかし、どんなグラフでも指数的な増大を避けられる方法は知られていません。3 彩色は NP 完全です。').replace(/3ⁿ/g, tx`\(3^n\)`));
+          ], T('Pruning at the first clash makes the search far smaller than 3ⁿ on these graphs, but no known method avoids exponential growth on every graph: 3-coloring is NP-complete.', '最初の衝突で枝を刈るので、これらのグラフでは探索は 3ⁿ よりはるかに小さくなります。しかし、どんなグラフでも指数的な増大を避けられる方法は知られていません。3 彩色は NP 完全です。').replace(/3ⁿ/g, tx`\(3^n\)`));
         };
         st.anim = L.animator(ctx.host, (dt, t, lab) => {
           const idx = Math.min(tr.ev.length, Math.floor(t * rate));

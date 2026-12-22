@@ -150,7 +150,7 @@
       const R = picardRun(mode, y0, Tm, K), LT = R.L * Tm, N = R.ts.length - 1;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.setText(L.h('p', 'lab-cap', c1), [
-        T(tx`For \(y'=y\), \(y(0)=y_0\) the iterates are the Taylor polynomials \(\varphi_k(t)=y_0\sum_{j\le k}t^j/j!\) of the solution \(y_0e^t\) (dashed). Grey: earlier iterates. Orange: the gap between \(\varphi_k\) and the solution, with its largest value, the sup-norm distance. Drag the gold point to change \(y_0\) and the orange one to change \(T\).`,
+        T(tx`For \(y'=y\), \(y(0)=y_0\) the iterates are the Taylor polynomials \(\varphi_k(t)=y_0\sum_{j\le k}t^j/j!\) of the solution \(y_0e^t\) (dashed). Gray: earlier iterates. Orange: the gap between \(\varphi_k\) and the solution, with its largest value, the sup-norm distance. Drag the gold point to change \(y_0\) and the orange one to change \(T\).`,
           tx`\(y'=y\)、\(y(0)=y_0\) では、反復は解 \(y_0e^t\)（破線）のテイラー多項式 \(\varphi_k(t)=y_0\sum_{j\le k}t^j/j!\) になります。灰色はそれ以前の反復です。オレンジは \(\varphi_k\) と解のすき間で、その最大値が上限ノルムでの距離です。金色の点で \(y_0\) を、オレンジの点で \(T\) を変えられます。`),
         T(tx`For \(y'=-2ty\) the iterates are the Taylor polynomials of \(y_0e^{-t^2}\) (dashed). The Lipschitz constant on \([0,T]\) is \(L=2T\), so on a long interval the early iterates overshoot far off the figure before the factorial in the error bound wins. Drag the gold point to change \(y_0\) and the orange one to change \(T\).`,
           tx`\(y'=-2ty\) では、反復は \(y_0e^{-t^2}\)（破線）のテイラー多項式になります。\([0,T]\) でのリプシッツ定数は \(L=2T\) なので、長い区間では初めのうちの反復が図の外まで大きく行き過ぎ、その後で誤差の上界の階乗が勝ちます。金色の点で \(y_0\) を、オレンジの点で \(T\) を変えられます。`),
@@ -374,7 +374,7 @@
       f.handle(-2.6, B, { c: 'c3', axis: 'y', bounds: [-2.6, -2.6, 0.5, 4], label: T('band half-width B', '帯の半幅 B'), onDrag: (x, y) => ctx.set('B', clamp(Math.round(y * 10) / 10, 0.5, 4)) });
 
       // right: the separation against Gronwall's bound
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The gap \(|y_b(t)-y_a(t)|\) for \(t\ge0\) on a logarithmic scale (blue) against Grönwall's bound \(|y_b(0)-y_a(0)|e^{Lt}\) (orange, dashed). The bound is valid up to \(\tau\), the first time a solution leaves the band; beyond it (grey) the constant \(L\) no longer applies.`,
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The gap \(|y_b(t)-y_a(t)|\) for \(t\ge0\) on a logarithmic scale (blue) against Grönwall's bound \(|y_b(0)-y_a(0)|e^{Lt}\) (orange, dashed). The bound is valid up to \(\tau\), the first time a solution leaves the band; beyond it (gray) the constant \(L\) no longer applies.`,
         tx`\(t\ge0\) でのずれ \(|y_b(t)-y_a(t)|\)（青）を対数目盛で、グロンウォールの上界 \(|y_b(0)-y_a(0)|e^{Lt}\)（オレンジの破線）と比べます。上界が成り立つのは、どちらかの解が帯を出る最初の時刻 \(\tau\) までです。その先（灰色）では定数 \(L\) は使えません。`));
       const tEnd = Math.min(3, la[1], lb[1]);
       let rd = null;

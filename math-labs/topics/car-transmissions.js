@@ -70,7 +70,7 @@
         { k: T('difference', '差'), v: tx`\(${fmt(rpm(Math.abs(wR - wL)), 0)}\ \mathrm{rpm}\ (${fmt((100 * Math.abs(wR - wL)) / (2 * wc), 0)}\ \%)\)` },
         { k: T('small gears turn on their pin at', '小さな歯車が軸の上で回る速さ'), v: tx`\(${fmt(rpm(Math.abs(spiderSpin(wR, wL))), 0)}\ \mathrm{rpm}\)` },
         { k: T('torque to each wheel', 'それぞれの車輪へのトルク'), v: T(ice ? 'only what the ice can take' : 'half each', ice ? '氷が受けられる分だけ' : '半分ずつ'), tone: ice ? 'warn' : 'good' },
-      ], T(ice ? 'With one wheel on ice the cage turns but the gripping wheel does not. The spinning wheel takes all the motion, and because the two torques are always equal, the wheel with grip gets no more push than the ice can resist.' : 'The differential splits torque equally whatever the speeds. That is what lets a car corner without scrubbing a tyre, and also what strands it when one wheel loses grip.', ice ? '片方の車輪が氷の上にあると、かごは回っても、グリップしている車輪は回りません。空転する車輪がすべての動きを受け持ちます。二つのトルクは常に等しいので、グリップしている車輪には、氷が支えられる以上の力は伝わりません。' : 'デフは、回転数にかかわらず、トルクを等しく分けます。そのおかげで、車はタイヤを引きずらずに曲がれます。同時に、片方の車輪がグリップを失うと動けなくなる原因でもあります。'));
+      ], T(ice ? 'With one wheel on ice the cage turns but the gripping wheel does not. The spinning wheel takes all the motion, and because the two torques are always equal, the wheel with grip gets no more push than the ice can resist.' : 'The differential splits torque equally whatever the speeds. That is what lets a car corner without scrubbing a tire, and also what strands it when one wheel loses grip.', ice ? '片方の車輪が氷の上にあると、かごは回っても、グリップしている車輪は回りません。空転する車輪がすべての動きを受け持ちます。二つのトルクは常に等しいので、グリップしている車輪には、氷が支えられる以上の力は伝わりません。' : 'デフは、回転数にかかわらず、トルクを等しく分けます。そのおかげで、車はタイヤを引きずらずに曲がれます。同時に、片方の車輪がグリップを失うと動けなくなる原因でもあります。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.8, maxH: 540, camera: [9, -18.5, 10], target: [0, 0, -0.2], fov: 30,
         label: T('3D open differential turning two wheels. Drag to rotate.', '二つの車輪を回すオープンデフの 3D 表示。ドラッグで回転できます。'),
@@ -93,7 +93,7 @@
     render(ctx, v) {
       const gi = clamp(Math.round(v.gear), 1, 5) - 1, man = accel('manual', v.fd, v.ts), dct = accel('dct', v.fd, v.ts), vt = topSpeed(v.fd);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`Push at the driven wheels against road speed in each of five gears, with the force that air and tyres resist with (dashed). An engine gives much the same torque at any speed, so a low gear, which turns the wheels slowly, multiplies it into a large push over a short range of speed, and each higher gear trades push for range. The car stops gaining speed where push meets resistance. Drag the gold point to change gear.`, tx`駆動輪を押す力を、5 段それぞれについて、速度に対して描いています。破線は、空気とタイヤの抵抗です。エンジンのトルクは、どの回転数でもほぼ同じです。車輪をゆっくり回す低いギアは、トルクを大きな力に変えますが、使える速度の範囲は狭くなります。ギアを上げるごとに、力と引き換えに範囲が広がります。押す力と抵抗が等しくなるところで、車はそれ以上加速しません。金色の点をドラッグして、ギアを変えてください。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`Push at the driven wheels against road speed in each of five gears, with the force that air and tires resist with (dashed). An engine gives much the same torque at any speed, so a low gear, which turns the wheels slowly, multiplies it into a large push over a short range of speed, and each higher gear trades push for range. The car stops gaining speed where push meets resistance. Drag the gold point to change gear.`, tx`駆動輪を押す力を、5 段それぞれについて、速度に対して描いています。破線は、空気とタイヤの抵抗です。エンジンのトルクは、どの回転数でもほぼ同じです。車輪をゆっくり回す低いギアは、トルクを大きな力に変えますが、使える速度の範囲は狭くなります。ギアを上げるごとに、力と引き換えに範囲が広がります。押す力と抵抗が等しくなるところで、車はそれ以上加速しません。金色の点をドラッグして、ギアを変えてください。`));
       const a = L.fig(c1, { x: [0, 220], y: [0, 9], aspect: 0.7, maxH: 350, xlabel: T('road speed (km/h)', '速度（km/h）'), ylabel: T('push at the wheels (kN)', '車輪を押す力（kN）') });
       a.hline(FLIM / 1000, { c: 'muted', dash: '2 4' }); a.line(L.sample(0, 220, 80, (q) => resist(q / 3.6) / 1000), { c: 'c2', w: 2, dash: '5 4' });
       GEARS.forEach((g, i) => a.line(L.sample(IDLE, RED, 40, (r) => 0).map((_, k) => { const r = IDLE + ((RED - IDLE) * k) / 39; return [speedAt(r, g, v.fd) * 3.6, force(r, g, v.fd) / 1000]; }).filter((q) => q[0] <= 220), { c: i === gi ? 'c1' : 'muted', w: i === gi ? 2.8 : 1.4 }));
@@ -109,7 +109,7 @@
         { k: T('engine speed at 100 km/h in fifth', '5 速、時速 100 km での回転数'), v: tx`\(${fmt(rpmAt(100 / 3.6, GEARS[4], v.fd), 0)}\ \mathrm{rpm}\)` },
         { k: T('0 to 100 km/h: single, dual clutch', '時速 0 から 100 km：クラッチ一つ、デュアル'), v: tx`\(${fmt(man.t, 1)},\ ${fmt(dct.t, 1)}\ \mathrm{s}\)`, tone: 'good' },
         { k: T('top speed', '最高速度'), v: tx`\(${fmt(vt * 3.6, 0)}\ \mathrm{km/h}\)` },
-      ], T('In first gear the engine could push harder than the tyres can grip, so the start is limited by the road, not the gearbox.', '1 速では、エンジンはタイヤがグリップできる以上の力を出せるので、発進を制限するのは変速機ではなく路面です。'));
+      ], T('In first gear the engine could push harder than the tires can grip, so the start is limited by the road, not the gearbox.', '1 速では、エンジンはタイヤがグリップできる以上の力を出せるので、発進を制限するのは変速機ではなく路面です。'));
     },
   };
 

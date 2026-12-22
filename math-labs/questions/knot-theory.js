@@ -81,7 +81,7 @@
       return {
         q: [`Under ${MOVES[move][0]}, which of these can change: the crossing count, the writhe, the determinant, the number of tricolourings?`, `${MOVES[move][1]} で変わりうるのはどれですか。交点の数、ライズ、行列式、三彩色の数のうちから選んでください。`],
         a: { type: 'choice', opts, v },
-        hint: ['The determinant and the colouring count are knot invariants; the other two are read off the diagram.', '行列式と彩色の数は結び目の不変量です。他の二つは図から読み取る量です。'],
+        hint: ['The determinant and the coloring count are knot invariants; the other two are read off the diagram.', '行列式と彩色の数は結び目の不変量です。他の二つは図から読み取る量です。'],
         sol: [[['R1 adds one crossing of sign $\\pm1$: both the count and the writhe move.', 'R2 adds a $+$ and a $-$ crossing: the count rises by two, the writhe stays.', 'R3 keeps every crossing and its sign.'][move], ['R1 は符号 $\\pm1$ の交点を一つ加えるので、数とライズの両方が動きます。', 'R2 は $+$ と $-$ の交点を一つずつ加えるので、数は 2 増え、ライズは変わりません。', 'R3 はすべての交点とその符号を保ちます。'][move]], ['The determinant and the tricolourings never change under any move; that is what makes them invariants, and the readout shows them flat throughout.', '行列式と三彩色の数はどの移動でも変わりません。それが不変量であるということで、読み取り欄でも移動の間ずっと一定です。']],
         set: { move },
       };
@@ -113,7 +113,7 @@
         q: [`A diagram of ${k === 1 ? 'the trefoil' : 'the figure-eight knot'} has ${tri} tricolourings. You apply an R1 move, then an R2 move. How many tricolourings does the new diagram have?`, `${k === 1 ? '三葉結び目' : '8の字結び目'}の図は三彩色を ${tri} 通りもちます。R1 移動、続いて R2 移動を行うと、新しい図の三彩色は何通りですか。`],
         a: { type: 'int', v: tri },
         hint: ['R1 creates one new arc. At the kink\'s crossing the over-arc and one under-arc are the same arc; what does the rule force on the other?', 'R1 は新しい弧を一つ作ります。ねじりの交点では上側の弧と下側の弧の一方が同じ弧です。規則はもう一方に何を強いるでしょうか。'],
-        sol: [['At the R1 crossing, $2a \\equiv a + b$ forces the new arc $b$ to have the colour $a$: each old colouring extends in exactly one way.', 'R1 の交点では $2a \\equiv a + b$ から新しい弧 $b$ の色は $a$ に決まり、古い彩色はちょうど一通りに延びます。'], [`For R2 the two new crossings force the middle arc's colour in the same way, so the count stays ${tri}. The number of colourings is an invariant, which is how tricolourability tells the trefoil (9) from the unknot (3).`, `R2 でも二つの新しい交点が真ん中の弧の色を同様に決めるので、数は ${tri} のままです。彩色の数は不変量で、三葉結び目（9）と自明な結び目（3）を区別できるのはこのためです。`]],
+        sol: [['At the R1 crossing, $2a \\equiv a + b$ forces the new arc $b$ to have the color $a$: each old coloring extends in exactly one way.', 'R1 の交点では $2a \\equiv a + b$ から新しい弧 $b$ の色は $a$ に決まり、古い彩色はちょうど一通りに延びます。'], [`For R2 the two new crossings force the middle arc's color in the same way, so the count stays ${tri}. The number of colorings is an invariant, which is how tricolourability tells the trefoil (9) from the unknot (3).`, `R2 でも二つの新しい交点が真ん中の弧の色を同様に決めるので、数は ${tri} のままです。彩色の数は不変量で、三葉結び目（9）と自明な結び目（3）を区別できるのはこのためです。`]],
         set: { move: 0 },
       };
     },
@@ -127,10 +127,10 @@
       if (form === 0) {
         const k = r.int(0, 4), m = r.int(3, 7), [en, ja, D] = KN[k], g = gcd(m, D);
         return {
-          q: [`${en[0].toUpperCase() + en.slice(1)} has determinant $${D}$. Is it nontrivially $${m}$-colourable?`, `${ja}の行列式は $${D}$ です。非自明に $${m}$-彩色できますか。`],
+          q: [`${en[0].toUpperCase() + en.slice(1)} has determinant $${D}$. Is it nontrivially $${m}$-colorable?`, `${ja}の行列式は $${D}$ です。非自明に $${m}$-彩色できますか。`],
           a: { type: 'choice', opts: [['yes', 'はい'], ['no', 'いいえ']], v: g > 1 ? 0 : 1, fixed: true },
-          hint: ['A knot is nontrivially $n$-colourable exactly when $\\gcd(n, \\det K) > 1$.', '結び目が非自明に $n$-彩色できるのは、ちょうど $\\gcd(n, \\det K) > 1$ のときです。'],
-          sol: [[`$\\gcd(${m}, ${D}) = ${g}$.`, `$\\gcd(${m}, ${D}) = ${g}$ です。`], [g > 1 ? `Since it exceeds $1$, the colouring equations mod $${m}$ have solutions beyond the constants.` : `Since it is $1$, the colouring matrix is invertible mod $${m}$ after removing one row and column, and only the constant colourings survive.`, g > 1 ? `$1$ より大きいので、mod $${m}$ の彩色方程式には定数以外の解があります。` : `$1$ なので、行と列を一つずつ除いた彩色行列は mod $${m}$ で可逆になり、定数の彩色しか残りません。`]],
+          hint: ['A knot is nontrivially $n$-colorable exactly when $\\gcd(n, \\det K) > 1$.', '結び目が非自明に $n$-彩色できるのは、ちょうど $\\gcd(n, \\det K) > 1$ のときです。'],
+          sol: [[`$\\gcd(${m}, ${D}) = ${g}$.`, `$\\gcd(${m}, ${D}) = ${g}$ です。`], [g > 1 ? `Since it exceeds $1$, the coloring equations mod $${m}$ have solutions beyond the constants.` : `Since it is $1$, the coloring matrix is invertible mod $${m}$ after removing one row and column, and only the constant colorings survive.`, g > 1 ? `$1$ より大きいので、mod $${m}$ の彩色方程式には定数以外の解があります。` : `$1$ なので、行と列を一つずつ除いた彩色行列は mod $${m}$ で可逆になり、定数の彩色しか残りません。`]],
           set: { knot: k, n: m },
         };
       }
@@ -140,16 +140,16 @@
           q: [`How many tricolourings, trivial ones included, does ${en} have?`, `${ja}の三彩色は、自明なものも含めて何通りありますか。`],
           a: { type: 'int', v: t },
           hint: [`Its determinant is $${D}$; is it divisible by $3$?`, `行列式は $${D}$ です。$3$ で割り切れますか。`],
-          sol: [['There are always the $3$ constant colourings.', '定数の彩色がいつも $3$ 通りあります。'], [D % 3 === 0 ? `Since $3 \\mid ${D}$, there are nontrivial ones too, and the total is $3 \\cdot 3 = 9$.` : `Since $3 \\nmid ${D}$, those are all: $3$ in total.`, D % 3 === 0 ? `$3 \\mid ${D}$ なので非自明なものもあり、合計は $3 \\cdot 3 = 9$ です。` : `$3 \\nmid ${D}$ なのでそれで全部で、合計 $3$ 通りです。`]],
+          sol: [['There are always the $3$ constant colorings.', '定数の彩色がいつも $3$ 通りあります。'], [D % 3 === 0 ? `Since $3 \\mid ${D}$, there are nontrivial ones too, and the total is $3 \\cdot 3 = 9$.` : `Since $3 \\nmid ${D}$, those are all: $3$ in total.`, D % 3 === 0 ? `$3 \\mid ${D}$ なので非自明なものもあり、合計は $3 \\cdot 3 = 9$ です。` : `$3 \\nmid ${D}$ なのでそれで全部で、合計 $3$ 通りです。`]],
           set: { knot: k, n: 3 },
         };
       }
       const m = r.int(3, 7), a = r.int(0, m - 1), b = r.int(0, m - 1), c = (((2 * a - b) % m) + m) % m;
       return {
-        q: [`In a colouring with $${m}$ colours (mod $${m}$), a crossing has over-arc colour $${a}$ and incoming under-arc colour $${b}$. What colour, from $0$ to $${m - 1}$, must the outgoing under-arc have?`, `$${m}$-彩色で、ある交点の上側の弧の色が $${a}$、入ってくる下側の弧の色が $${b}$ です。出ていく下側の弧の色は（$0$ から $${m - 1}$ のうち）何でなければなりませんか。`],
+        q: [`In a coloring with $${m}$ colors (mod $${m}$), a crossing has over-arc color $${a}$ and incoming under-arc color $${b}$. What color, from $0$ to $${m - 1}$, must the outgoing under-arc have?`, `$${m}$-彩色で、ある交点の上側の弧の色が $${a}$、入ってくる下側の弧の色が $${b}$ です。出ていく下側の弧の色は（$0$ から $${m - 1}$ のうち）何でなければなりませんか。`],
         a: { type: 'int', v: c },
         hint: ['The rule at each crossing is $2 \\cdot \\text{over} \\equiv \\text{in} + \\text{out} \\pmod n$.', '各交点の規則は $2 \\cdot \\text{上} \\equiv \\text{入} + \\text{出} \\pmod n$ です。'],
-        sol: [[`$\\text{out} \\equiv 2\\cdot${a} - ${b} = ${2 * a - b} \\equiv ${c} \\pmod{${m}}$.`, `$\\text{出} \\equiv 2\\cdot${a} - ${b} = ${2 * a - b} \\equiv ${c} \\pmod{${m}}$ です。`], [m === 3 ? 'For $n = 3$ this is the familiar rule: all three colours equal, or all three different.' : 'The over-arc colour is the average of the two under-arc colours, mod $n$: the colours are reflected through it.', m === 3 ? '$n = 3$ では、三色がすべて同じかすべて異なるというおなじみの規則になります。' : '上側の弧の色は、mod $n$ で二本の下側の弧の色の平均です。色がそこを中心に反転されます。']],
+        sol: [[`$\\text{out} \\equiv 2\\cdot${a} - ${b} = ${2 * a - b} \\equiv ${c} \\pmod{${m}}$.`, `$\\text{出} \\equiv 2\\cdot${a} - ${b} = ${2 * a - b} \\equiv ${c} \\pmod{${m}}$ です。`], [m === 3 ? 'For $n = 3$ this is the familiar rule: all three colors equal, or all three different.' : 'The over-arc color is the average of the two under-arc colors, mod $n$: the colors are reflected through it.', m === 3 ? '$n = 3$ では、三色がすべて同じかすべて異なるというおなじみの規則になります。' : '上側の弧の色は、mod $n$ で二本の下側の弧の色の平均です。色がそこを中心に反転されます。']],
       };
     },
     (r) => {
@@ -157,10 +157,10 @@
       if (form === 0) {
         const k = r.int(0, 4), m = r.int(3, 7), [en, ja, D] = KN[k], g = gcd(m, D), cnt = m * g;
         return {
-          q: [`${en[0].toUpperCase() + en.slice(1)} is a two-bridge knot with determinant $${D}$, so its colourings mod $n$ number $n\\cdot\\gcd(n, \\det K)$. How many $${m}$-colourings does it have, trivial ones included?`, `${ja}は行列式 $${D}$ の2橋結び目なので、mod $n$ の彩色の数は $n\\cdot\\gcd(n, \\det K)$ です。$${m}$-彩色は、自明なものも含めて何通りありますか。`],
+          q: [`${en[0].toUpperCase() + en.slice(1)} is a two-bridge knot with determinant $${D}$, so its colorings mod $n$ number $n\\cdot\\gcd(n, \\det K)$. How many $${m}$-colorings does it have, trivial ones included?`, `${ja}は行列式 $${D}$ の2橋結び目なので、mod $n$ の彩色の数は $n\\cdot\\gcd(n, \\det K)$ です。$${m}$-彩色は、自明なものも含めて何通りありますか。`],
           a: { type: 'int', v: cnt },
-          hint: ['Count the constant colourings first, then multiply by how many solutions one free arc has.', 'まず定数の彩色を数え、自由な弧一本の解の個数を掛けます。'],
-          sol: [[`$\\gcd(${m}, ${D}) = ${g}$.`, `$\\gcd(${m}, ${D}) = ${g}$ です。`], [`$${m} \\cdot ${g} = ${cnt}$: the $${m}$ constant colourings${g > 1 ? `, each with $${g}$ ways to fill in the rest` : ', and nothing else'}. The readout's brute-force count agrees.`, `$${m} \\cdot ${g} = ${cnt}$ で、定数の彩色 $${m}$ 通り${g > 1 ? `のそれぞれに残りの埋め方が $${g}$ 通りあります` : 'だけです'}。読み取り欄の総当たりの数と一致します。`]],
+          hint: ['Count the constant colorings first, then multiply by how many solutions one free arc has.', 'まず定数の彩色を数え、自由な弧一本の解の個数を掛けます。'],
+          sol: [[`$\\gcd(${m}, ${D}) = ${g}$.`, `$\\gcd(${m}, ${D}) = ${g}$ です。`], [`$${m} \\cdot ${g} = ${cnt}$: the $${m}$ constant colorings${g > 1 ? `, each with $${g}$ ways to fill in the rest` : ', and nothing else'}. The readout's brute-force count agrees.`, `$${m} \\cdot ${g} = ${cnt}$ で、定数の彩色 $${m}$ 通り${g > 1 ? `のそれぞれに残りの埋め方が $${g}$ 通りあります` : 'だけです'}。読み取り欄の総当たりの数と一致します。`]],
           set: { knot: k, n: m },
         };
       }
@@ -168,17 +168,17 @@
         const q = r.pick([3, 5, 7, 9]), sz = q - 1;
         const M = Array.from({ length: sz }, (_, i) => Array.from({ length: sz }, (_, j) => (i === j ? 2 : Math.abs(i - j) === 1 ? -1 : 0)));
         return {
-          q: [`Deleting a row and a column from the colouring matrix of the $(2, ${q})$ torus knot leaves $${mat(M)}$. What is the determinant of the knot?`, `$(2, ${q})$ トーラス結び目の彩色行列から行と列を一つずつ除くと $${mat(M)}$ になります。この結び目の行列式はいくつですか。`],
+          q: [`Deleting a row and a column from the coloring matrix of the $(2, ${q})$ torus knot leaves $${mat(M)}$. What is the determinant of the knot?`, `$(2, ${q})$ トーラス結び目の彩色行列から行と列を一つずつ除くと $${mat(M)}$ になります。この結び目の行列式はいくつですか。`],
           a: { type: 'int', v: q },
           hint: ['Expand along the first row: $D_m = 2D_{m-1} - D_{m-2}$ with $D_1 = 2$, $D_2 = 3$.', '第1行で展開すると $D_m = 2D_{m-1} - D_{m-2}$、$D_1 = 2$、$D_2 = 3$ です。'],
-          sol: [[`The recurrence gives $D_m = m + 1$, so this $${sz}\\times${sz}$ matrix has determinant $${q}$.`, `漸化式から $D_m = m + 1$ となり、この $${sz}\\times${sz}$ 行列の行列式は $${q}$ です。`], [`$\\det T(2, ${q}) = ${q}$. Its prime factors $p$ are exactly the $p$ for which it is $p$-colourable${q === 9 ? ': here only $3$' : ''}.`, `$\\det T(2, ${q}) = ${q}$ です。その素因数 $p$ が、ちょうど $p$-彩色できる $p$ です${q === 9 ? '（ここでは $3$ だけ）' : ''}。`]],
+          sol: [[`The recurrence gives $D_m = m + 1$, so this $${sz}\\times${sz}$ matrix has determinant $${q}$.`, `漸化式から $D_m = m + 1$ となり、この $${sz}\\times${sz}$ 行列の行列式は $${q}$ です。`], [`$\\det T(2, ${q}) = ${q}$. Its prime factors $p$ are exactly the $p$ for which it is $p$-colorable${q === 9 ? ': here only $3$' : ''}.`, `$\\det T(2, ${q}) = ${q}$ です。その素因数 $p$ が、ちょうど $p$-彩色できる $p$ です${q === 9 ? '（ここでは $3$ だけ）' : ''}。`]],
           set: q === 3 ? { knot: 1 } : q === 5 ? { knot: 3 } : undefined,
         };
       }
       const nt = r.int(1, 6), D = 2 * nt + 1, p = smallestFactor(D);
       const names = ['', 'the trefoil', 'the figure-eight', '$5_2$', 'the stevedore $6_1$', '$7_2$', '$8_1$'], namesJ = ['', '三葉結び目', '8の字結び目', '$5_2$', 'ステベドア結び目 $6_1$', '$7_2$', '$8_1$'];
       return {
-        q: [`The twist knot with ${nt} half-twist${nt > 1 ? 's' : ''} (${names[nt]}) has determinant $2n + 1$, where $n$ is the number of half-twists. What is the smallest $m \\ge 3$ for which it is nontrivially $m$-colourable?`, `半ひねり ${nt} 回のツイスト結び目（${namesJ[nt]}）の行列式は、半ひねりの回数を $n$ として $2n + 1$ です。非自明に $m$-彩色できる最小の $m \\ge 3$ はいくつですか。`],
+        q: [`The twist knot with ${nt} half-twist${nt > 1 ? 's' : ''} (${names[nt]}) has determinant $2n + 1$, where $n$ is the number of half-twists. What is the smallest $m \\ge 3$ for which it is nontrivially $m$-colorable?`, `半ひねり ${nt} 回のツイスト結び目（${namesJ[nt]}）の行列式は、半ひねりの回数を $n$ として $2n + 1$ です。非自明に $m$-彩色できる最小の $m \\ge 3$ はいくつですか。`],
         a: { type: 'int', v: p },
         hint: ['You need $\\gcd(m, \\det K) > 1$.', '$\\gcd(m, \\det K) > 1$ が必要です。'],
         sol: [[`$\\det K = 2\\cdot${nt} + 1 = ${D}$.`, `$\\det K = 2\\cdot${nt} + 1 = ${D}$ です。`], [`The smallest $m \\ge 3$ sharing a factor with $${D}$ is $${p}$.${D === 5 ? ' So the figure-eight, invisible to tricolouring, is caught by five colours.' : ''}`, `$${D}$ と共通の因数をもつ最小の $m \\ge 3$ は $${p}$ です。${D === 5 ? '三彩色では見分けられない8の字結び目も、5色なら捉えられます。' : ''}`]],
@@ -191,10 +191,10 @@
         const a = r.int(1, 4), b = r.int(1, 4), A = KN[a], B = KN[b];
         const tri = 3 * gcd(3, A[2]) * gcd(3, B[2]);
         return {
-          q: [`The connected sum of ${A[0]} and ${B[0]}: its determinant is the product of theirs, and its colourings come from colouring the two pieces with a matching colour where they join. How many tricolourings does it have?`, `${A[1]}と${B[1]}の連結和の行列式は二つの積で、彩色は二つの部分をつなぎ目で色が合うように塗ることで得られます。この連結和の三彩色は何通りありますか。`],
+          q: [`The connected sum of ${A[0]} and ${B[0]}: its determinant is the product of theirs, and its colorings come from coloring the two pieces with a matching color where they join. How many tricolourings does it have?`, `${A[1]}と${B[1]}の連結和の行列式は二つの積で、彩色は二つの部分をつなぎ目で色が合うように塗ることで得られます。この連結和の三彩色は何通りありますか。`],
           a: { type: 'int', v: tri },
-          hint: ['Fix the colour of the joining arc; each piece then has $\\gcd(3, \\det)$ ways to finish.', 'つなぎ目の弧の色を固定すると、各部分には仕上げ方が $\\gcd(3, \\det)$ 通りあります。'],
-          sol: [[`The joining arc has $3$ colours; given it, ${A[0]} can be finished in $\\gcd(3, ${A[2]}) = ${gcd(3, A[2])}$ ways and ${B[0]} in $${gcd(3, B[2])}$.`, `つなぎ目の弧の色は $3$ 通りで、それを決めると${A[1]}の仕上げ方は $\\gcd(3, ${A[2]}) = ${gcd(3, A[2])}$ 通り、${B[1]}は $${gcd(3, B[2])}$ 通りです。`], [`Total $3\\cdot${gcd(3, A[2])}\\cdot${gcd(3, B[2])} = ${tri}$, with determinant $${A[2] * B[2]}$. ${tri === 27 ? 'Twenty-seven tricolourings prove the sum is not the trefoil, which has nine.' : 'The count multiplies, so knotting adds up visibly.'}`, `合計 $3\\cdot${gcd(3, A[2])}\\cdot${gcd(3, B[2])} = ${tri}$ 通りで、行列式は $${A[2] * B[2]}$ です。${tri === 27 ? '三彩色が 27 通りあるので、9 通りの三葉結び目とは違うことがわかります。' : '数が掛け算で増えるので、結び目の複雑さが目に見えて積み上がります。'}`]],
+          hint: ['Fix the color of the joining arc; each piece then has $\\gcd(3, \\det)$ ways to finish.', 'つなぎ目の弧の色を固定すると、各部分には仕上げ方が $\\gcd(3, \\det)$ 通りあります。'],
+          sol: [[`The joining arc has $3$ colors; given it, ${A[0]} can be finished in $\\gcd(3, ${A[2]}) = ${gcd(3, A[2])}$ ways and ${B[0]} in $${gcd(3, B[2])}$.`, `つなぎ目の弧の色は $3$ 通りで、それを決めると${A[1]}の仕上げ方は $\\gcd(3, ${A[2]}) = ${gcd(3, A[2])}$ 通り、${B[1]}は $${gcd(3, B[2])}$ 通りです。`], [`Total $3\\cdot${gcd(3, A[2])}\\cdot${gcd(3, B[2])} = ${tri}$, with determinant $${A[2] * B[2]}$. ${tri === 27 ? 'Twenty-seven tricolourings prove the sum is not the trefoil, which has nine.' : 'The count multiplies, so knotting adds up visibly.'}`, `合計 $3\\cdot${gcd(3, A[2])}\\cdot${gcd(3, B[2])} = ${tri}$ 通りで、行列式は $${A[2] * B[2]}$ です。${tri === 27 ? '三彩色が 27 通りあるので、9 通りの三葉結び目とは違うことがわかります。' : '数が掛け算で増えるので、結び目の複雑さが目に見えて積み上がります。'}`]],
         };
       }
       if (form === 1) {
@@ -211,10 +211,10 @@
       const L = [['$5_2$', 7], ['$6_2$', 11], ['$6_3$', 13], ['$7_1$', 7], ['$7_4$', 15], ['$8_{19}$', 3], ['$4_1 \\# 4_1$', 25], ['$3_1 \\# 4_1$', 15], ['$9_1$', 9], ['$8_{18}$', 45]];
       const [nm, D] = r.pick(L), p = smallestFactor(D);
       return {
-        q: [`The knot ${nm} has determinant $${D}$. What is the smallest $n \\ge 3$ for which it has a nontrivial $n$-colouring?`, `結び目 ${nm} の行列式は $${D}$ です。非自明な $n$-彩色をもつ最小の $n \\ge 3$ はいくつですか。`],
+        q: [`The knot ${nm} has determinant $${D}$. What is the smallest $n \\ge 3$ for which it has a nontrivial $n$-coloring?`, `結び目 ${nm} の行列式は $${D}$ です。非自明な $n$-彩色をもつ最小の $n \\ge 3$ はいくつですか。`],
         a: { type: 'int', v: p },
         hint: ['Look for the smallest factor of the determinant; knot determinants are always odd.', '行列式の最小の因数を探してください。結び目の行列式はいつも奇数です。'],
-        sol: [[`Nontrivial $n$-colourings exist exactly when $\\gcd(n, ${D}) > 1$.`, `非自明な $n$-彩色が存在するのは、ちょうど $\\gcd(n, ${D}) > 1$ のときです。`], [`The smallest such $n$ is $${p}$${p === D ? `, since $${D}$ is prime` : ''}. ${p === 3 ? 'So it is tricolourable.' : 'So tricolourability alone cannot tell it from the unknot.'}`, `そのような最小の $n$ は $${p}$ です${p === D ? `（$${D}$ は素数）` : ''}。${p === 3 ? 'したがって三彩色できます。' : 'したがって三彩色だけでは自明な結び目と区別できません。'}`]],
+        sol: [[`Nontrivial $n$-colorings exist exactly when $\\gcd(n, ${D}) > 1$.`, `非自明な $n$-彩色が存在するのは、ちょうど $\\gcd(n, ${D}) > 1$ のときです。`], [`The smallest such $n$ is $${p}$${p === D ? `, since $${D}$ is prime` : ''}. ${p === 3 ? 'So it is tricolourable.' : 'So tricolourability alone cannot tell it from the unknot.'}`, `そのような最小の $n$ は $${p}$ です${p === D ? `（$${D}$ は素数）` : ''}。${p === 3 ? 'したがって三彩色できます。' : 'したがって三彩色だけでは自明な結び目と区別できません。'}`]],
       };
     },
   ];
@@ -249,7 +249,7 @@
         q: [`What is the genus of the torus knot $T(${p}, ${q})$?`, `トーラス結び目 $T(${p}, ${q})$ の種数はいくつですか。`],
         a: { type: 'int', v: g },
         hint: ['$g = (p - 1)(q - 1)/2$.', '$g = (p - 1)(q - 1)/2$ です。'],
-        sol: [[`$g = (${p} - 1)(${q} - 1)/2 = ${g}$.`, `$g = (${p} - 1)(${q} - 1)/2 = ${g}$ です。`], [`The knot bounds an orientable surface (its fibre) with ${g} handle${g === 1 ? '' : 's'}, and no surface with fewer. For torus knots the unknotting number is the same, $${g}$.`, `この結び目はハンドル ${g} 個の向き付け可能な曲面（ファイバー）の境界になり、それより少ない曲面はありません。トーラス結び目では結び目解消数も同じ $${g}$ です。`]],
+        sol: [[`$g = (${p} - 1)(${q} - 1)/2 = ${g}$.`, `$g = (${p} - 1)(${q} - 1)/2 = ${g}$ です。`], [`The knot bounds an orientable surface (its fiber) with ${g} handle${g === 1 ? '' : 's'}, and no surface with fewer. For torus knots the unknotting number is the same, $${g}$.`, `この結び目はハンドル ${g} 個の向き付け可能な曲面（ファイバー）の境界になり、それより少ない曲面はありません。トーラス結び目では結び目解消数も同じ $${g}$ です。`]],
         set: { p, q },
       };
     },
@@ -258,7 +258,7 @@
       if (form === 0) {
         const q = r.pick([3, 5, 7, 9]), c = alexander(2, q);
         return {
-          q: [`Find the Alexander polynomial of $T(2, ${q})$, normalised so that its lowest term is a constant.`, `$T(2, ${q})$ のアレクサンダー多項式を、最低次の項が定数になるように正規化して求めてください。`],
+          q: [`Find the Alexander polynomial of $T(2, ${q})$, normalized so that its lowest term is a constant.`, `$T(2, ${q})$ のアレクサンダー多項式を、最低次の項が定数になるように正規化して求めてください。`],
           a: { type: 'expr', v: polyExpr(c), vars: ['t'], dom: { t: [0.4, 1.8] }, lhs: ['$\\Delta(t) =$', '$\\Delta(t) =$'] },
           hint: ['$\\Delta_{T(p,q)}(t) = \\dfrac{(t^{pq} - 1)(t - 1)}{(t^p - 1)(t^q - 1)}$.', '$\\Delta_{T(p,q)}(t) = \\dfrac{(t^{pq} - 1)(t - 1)}{(t^p - 1)(t^q - 1)}$ です。'],
           sol: [[`With $p = 2$: $\\dfrac{(t^{${2 * q}} - 1)(t - 1)}{(t^2 - 1)(t^{${q}} - 1)} = \\dfrac{t^{${q}} + 1}{t + 1}$.`, `$p = 2$ では $\\dfrac{(t^{${2 * q}} - 1)(t - 1)}{(t^2 - 1)(t^{${q}} - 1)} = \\dfrac{t^{${q}} + 1}{t + 1}$ です。`], [`$\\Delta(t) = ${polyTeX(c)}$: alternating signs, degree $${q - 1} = 2g$, and $\\Delta(1) = 1$ as for every knot.`, `$\\Delta(t) = ${polyTeX(c)}$ です。符号が交互に並び、次数は $${q - 1} = 2g$ で、どの結び目とも同じく $\\Delta(1) = 1$ です。`]],
@@ -271,7 +271,7 @@
           q: [`The Alexander polynomial of $T(${p}, ${q})$ is $${polyTeX(c)}$. What is the knot's determinant?`, `$T(${p}, ${q})$ のアレクサンダー多項式は $${polyTeX(c)}$ です。この結び目の行列式はいくつですか。`],
           a: { type: 'int', v: det },
           hint: ['$\\det K = |\\Delta(-1)|$.', '$\\det K = |\\Delta(-1)|$ です。'],
-          sol: [[`Substitute $t = -1$: $\\Delta(-1) = ${evalPoly(c, -1)}$.`, `$t = -1$ を代入すると $\\Delta(-1) = ${evalPoly(c, -1)}$ です。`], [`$\\det = ${det}$. ${det === 1 ? 'Determinant $1$: no colouring argument can tell this knot from the unknot, though the Alexander polynomial itself can.' : `It is nontrivially $n$-colourable exactly for the $n$ sharing a factor with $${det}$.`}`, `$\\det = ${det}$ です。${det === 1 ? '行列式が $1$ なので彩色ではこの結び目を自明な結び目と区別できませんが、アレクサンダー多項式そのものなら区別できます。' : `非自明に $n$-彩色できるのは、$${det}$ と共通の因数をもつ $n$ のときです。`}`]],
+          sol: [[`Substitute $t = -1$: $\\Delta(-1) = ${evalPoly(c, -1)}$.`, `$t = -1$ を代入すると $\\Delta(-1) = ${evalPoly(c, -1)}$ です。`], [`$\\det = ${det}$. ${det === 1 ? 'Determinant $1$: no coloring argument can tell this knot from the unknot, though the Alexander polynomial itself can.' : `It is nontrivially $n$-colourable exactly for the $n$ sharing a factor with $${det}$.`}`, `$\\det = ${det}$ です。${det === 1 ? '行列式が $1$ なので彩色ではこの結び目を自明な結び目と区別できませんが、アレクサンダー多項式そのものなら区別できます。' : `非自明に $n$-彩色できるのは、$${det}$ と共通の因数をもつ $n$ のときです。`}`]],
           set: { p, q },
         };
       }
@@ -289,10 +289,10 @@
       if (form === 0) {
         const [p, q] = r.pick([[3, 4], [3, 5], [2, 7], [2, 9], [3, 7], [4, 5]]), c = alexander(p, q);
         return {
-          q: [`Find the Alexander polynomial of $T(${p}, ${q})$, normalised so that its lowest term is a constant.`, `$T(${p}, ${q})$ のアレクサンダー多項式を、最低次の項が定数になるように正規化して求めてください。`],
+          q: [`Find the Alexander polynomial of $T(${p}, ${q})$, normalized so that its lowest term is a constant.`, `$T(${p}, ${q})$ のアレクサンダー多項式を、最低次の項が定数になるように正規化して求めてください。`],
           a: { type: 'expr', v: polyExpr(c), vars: ['t'], dom: { t: [0.4, 1.8] }, lhs: ['$\\Delta(t) =$', '$\\Delta(t) =$'] },
           hint: ['Divide $(t^{pq} - 1)(t - 1)$ by $(t^p - 1)(t^q - 1)$; the roots of $\\Delta$ are the $pq$-th roots of unity that are neither $p$-th nor $q$-th roots.', '$(t^{pq} - 1)(t - 1)$ を $(t^p - 1)(t^q - 1)$ で割ります。$\\Delta$ の根は、$p$ 乗根でも $q$ 乗根でもない $1$ の $pq$ 乗根です。'],
-          sol: [[`$\\Delta(t) = \\dfrac{(t^{${p * q}} - 1)(t - 1)}{(t^{${p}} - 1)(t^{${q}} - 1)}$, a polynomial of degree $${p * q} + 1 - ${p} - ${q} = ${(p - 1) * (q - 1)}$.`, `$\\Delta(t) = \\dfrac{(t^{${p * q}} - 1)(t - 1)}{(t^{${p}} - 1)(t^{${q}} - 1)}$ は次数 $${p * q} + 1 - ${p} - ${q} = ${(p - 1) * (q - 1)}$ の多項式です。`], [`Carrying out the division: $\\Delta(t) = ${polyTeX(c)}$.`, `割り算を実行すると $\\Delta(t) = ${polyTeX(c)}$ です。`], [`Its degree $${(p - 1) * (q - 1)}$ is twice the genus, and its coefficients are all $0$ or $\\pm1$: torus knots are fibred, so $\\Delta$ is monic.`, `次数 $${(p - 1) * (q - 1)}$ は種数の2倍で、係数はすべて $0$ か $\\pm1$ です。トーラス結び目はファイバー結び目なので $\\Delta$ はモニックです。`]],
+          sol: [[`$\\Delta(t) = \\dfrac{(t^{${p * q}} - 1)(t - 1)}{(t^{${p}} - 1)(t^{${q}} - 1)}$, a polynomial of degree $${p * q} + 1 - ${p} - ${q} = ${(p - 1) * (q - 1)}$.`, `$\\Delta(t) = \\dfrac{(t^{${p * q}} - 1)(t - 1)}{(t^{${p}} - 1)(t^{${q}} - 1)}$ は次数 $${p * q} + 1 - ${p} - ${q} = ${(p - 1) * (q - 1)}$ の多項式です。`], [`Carrying out the division: $\\Delta(t) = ${polyTeX(c)}$.`, `割り算を実行すると $\\Delta(t) = ${polyTeX(c)}$ です。`], [`Its degree $${(p - 1) * (q - 1)}$ is twice the genus, and its coefficients are all $0$ or $\\pm1$: torus knots are fibered, so $\\Delta$ is monic.`, `次数 $${(p - 1) * (q - 1)}$ は種数の2倍で、係数はすべて $0$ か $\\pm1$ です。トーラス結び目はファイバー結び目なので $\\Delta$ はモニックです。`]],
           set: { p, q },
         };
       }

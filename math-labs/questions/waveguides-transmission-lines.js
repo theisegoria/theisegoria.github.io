@@ -133,7 +133,7 @@
         q: [`A $${f}$ GHz signal enters WR-90 below the $\\mathrm{TE_{10}}$ cutoff of 6.557 GHz. Over what length (mm) does its field fall by the factor $e$?`, `$${f}$ GHz の信号が、$\\mathrm{TE_{10}}$ のしゃ断周波数 6.557 GHz より下で WR-90 に入ります。場が $1/e$ になる長さは何 mm ですか。`],
         a: { type: 'num', v: L, unit: ['mm', 'mm'] },
         hint: ['Below cutoff $\\beta$ is imaginary: $\\alpha = (2\\pi/c)\\sqrt{f_c^2 - f^2}$.', 'しゃ断より下では $\\beta$ が虚数になり、$\\alpha = (2\\pi/c)\\sqrt{f_c^2 - f^2}$ です。'],
-        sol: [[`$\\alpha = (2\\pi/c)\\sqrt{6.557^2 - ${f}^2}\\times10^9 = ${n(alpha, 2)}$ per metre.`, `$\\alpha = (2\\pi/c)\\sqrt{6.557^2 - ${f}^2}\\times10^9 = ${n(alpha, 2)}$ m$^{-1}$ です。`], [`$1/\\alpha = ${n(L, 2)}$ mm: a few centimetres of guide is an excellent filter below cutoff, which is how a microwave oven's door mesh works.`, `$1/\\alpha = ${n(L, 2)}$ mm です。数センチの導波管はしゃ断より下の優れたフィルターになり、電子レンジの扉の網の仕組みもこれです。`]],
+        sol: [[`$\\alpha = (2\\pi/c)\\sqrt{6.557^2 - ${f}^2}\\times10^9 = ${n(alpha, 2)}$ per meter.`, `$\\alpha = (2\\pi/c)\\sqrt{6.557^2 - ${f}^2}\\times10^9 = ${n(alpha, 2)}$ m$^{-1}$ です。`], [`$1/\\alpha = ${n(L, 2)}$ mm: a few centimeters of guide is an excellent filter below cutoff, which is how a microwave oven's door mesh works.`, `$1/\\alpha = ${n(L, 2)}$ mm です。数センチの導波管はしゃ断より下の優れたフィルターになり、電子レンジの扉の網の仕組みもこれです。`]],
         set: { mode: 0, f },
       };
     },

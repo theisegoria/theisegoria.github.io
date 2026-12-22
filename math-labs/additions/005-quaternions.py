@@ -13,7 +13,7 @@ L('quat-sandwich','1. A rotation is a sandwich','1. 回転はサンドイッチ'
  r'Because it does not keep v pure: the part of v along n acquires the real part \(-\sin\tfrac\theta2\,(\mathbf n\cdot v)\). Left multiplication is a rotation of four-dimensional space. Only the combination with \(q^*\) on the right cancels the real part and leaves a rotation of the 3D vectors.',
  r'v が純粋なままでいないからです。v の n 方向の成分が実部 \(-\sin\tfrac\theta2\,(\mathbf n\cdot v)\) を持ってしまいます。左からの掛け算は四次元空間の回転です。右から \(q^*\) を掛ける組み合わせだけが実部を打ち消し、三次元ベクトルの回転を残します。',
  [p('th','Rotation angle θ (degrees)','回転角 θ（度）',0,360,1,120),p('naz','Axis n: azimuth','軸 n：方位角',-180,180,1,30),p('nel','Axis n: elevation','軸 n：仰角',-90,90,1,55),p('vaz','Vector v: azimuth','ベクトル v：方位角',-180,180,1,-40),p('vel','Vector v: elevation','ベクトル v：仰角',-90,90,1,10)]),
-L('slerp','2. Travelling between orientations','2. 姿勢から姿勢への移動',
+L('slerp','2. Traveling between orientations','2. 姿勢から姿勢への移動',
  r'Unit quaternions fill the 3-sphere in four dimensions, and every orientation appears there twice, as q and −q. The shortest way from one orientation to another is an arc of a great circle on that sphere, traversed at constant speed: slerp. Averaging the components and rescaling (nlerp) follows the same arc at uneven speed; averaging Euler angles takes a different, longer route. Watch the tick marks, placed at equal steps of t.',
  r'単位四元数は四次元の 3 次元球面を埋め尽くし、どの姿勢も q と −q の二回ずつ現れます。ある姿勢から別の姿勢への最短の道は、その球面上の大円の弧を一定の速さで進むことで、これが slerp です。成分を平均してから長さを直す方法（nlerp）は同じ弧を不均一な速さで進み、オイラー角を平均する方法は別の長い道を通ります。t の等間隔に打った目盛りに注目してください。',
  r'\operatorname{slerp}(q_A,q_B;t)=\frac{\sin((1-t)\varphi)}{\sin\varphi}\,q_A+\frac{\sin(t\varphi)}{\sin\varphi}\,q_B,\qquad \cos\varphi=q_A\cdot q_B,\qquad \Omega=2\varphi',

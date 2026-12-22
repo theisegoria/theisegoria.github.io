@@ -61,7 +61,7 @@
           q: [`For $F = ${Ftex(F)}$, find the Green–Lagrange strain $E = \\tfrac12(F^{\\mathsf T}F - I)$: give $E_{11}$, $E_{12}$, $E_{22}$.`, `$F = ${Ftex(F)}$ について、グリーン・ラグランジュひずみ $E = \\tfrac12(F^{\\mathsf T}F - I)$ の $E_{11}$、$E_{12}$、$E_{22}$ を求めてください。`],
           a: { type: 'tuple', v: E, labels: ['$E_{11}$', '$E_{12}$', '$E_{22}$'], tol: 1e-4 },
           hint: ['$C = F^{\\mathsf T}F$ has the squared lengths of the two columns of $F$ on its diagonal and their dot product off it.', '$C = F^{\\mathsf T}F$ の対角には $F$ の二つの列の長さの二乗が、非対角にはそれらの内積が並びます。'],
-          sol: [[`$C = F^{\\mathsf T}F = ${mat([[c[0][0], c[0][1]], [c[1][0], c[1][1]]])}$.`, `$C = F^{\\mathsf T}F = ${mat([[c[0][0], c[0][1]], [c[1][0], c[1][1]]])}$ です。`], [`$E = \\tfrac12(C - I)$: $E_{11} = ${n(E[0])}$, $E_{12} = ${n(E[1])}$, $E_{22} = ${n(E[2])}$.`, `$E = \\tfrac12(C - I)$ より $E_{11} = ${n(E[0])}$、$E_{12} = ${n(E[1])}$、$E_{22} = ${n(E[2])}$ です。`], ['$E_{11}$ says how a fibre along $x$ changed length, $\\tfrac12(\\ell^2 - 1)$, and $E_{12}$ how the right angle between the two fibres closed.', '$E_{11}$ は $x$ 方向の繊維の長さの変化 $\\tfrac12(\\ell^2 - 1)$ を、$E_{12}$ は二本の繊維の間の直角がどれだけ閉じたかを表します。']],
+          sol: [[`$C = F^{\\mathsf T}F = ${mat([[c[0][0], c[0][1]], [c[1][0], c[1][1]]])}$.`, `$C = F^{\\mathsf T}F = ${mat([[c[0][0], c[0][1]], [c[1][0], c[1][1]]])}$ です。`], [`$E = \\tfrac12(C - I)$: $E_{11} = ${n(E[0])}$, $E_{12} = ${n(E[1])}$, $E_{22} = ${n(E[2])}$.`, `$E = \\tfrac12(C - I)$ より $E_{11} = ${n(E[0])}$、$E_{12} = ${n(E[1])}$、$E_{22} = ${n(E[2])}$ です。`], ['$E_{11}$ says how a fiber along $x$ changed length, $\\tfrac12(\\ell^2 - 1)$, and $E_{12}$ how the right angle between the two fibers closed.', '$E_{11}$ は $x$ 方向の繊維の長さの変化 $\\tfrac12(\\ell^2 - 1)$ を、$E_{12}$ は二本の繊維の間の直角がどれだけ閉じたかを表します。']],
           set: setF(F),
         };
       }
@@ -141,7 +141,7 @@
         };
       }
       const k = r.int(0, 3);
-      const ch = [['its depth is doubled', '高さを二倍にする', 0], ['its width is doubled', '幅を二倍にする', 1], ['its length is doubled (same load at the tip)', '長さを二倍にする（同じ荷重を先端に）', 2], ['it is made of aluminium ($E$ one third of steel)', 'アルミニウム（$E$ が鋼の三分の一）で作る', 3]][k];
+      const ch = [['its depth is doubled', '高さを二倍にする', 0], ['its width is doubled', '幅を二倍にする', 1], ['its length is doubled (same load at the tip)', '長さを二倍にする（同じ荷重を先端に）', 2], ['it is made of aluminum ($E$ one third of steel)', 'アルミニウム（$E$ が鋼の三分の一）で作る', 3]][k];
       const opts = [['$\\tfrac18$ as much', '$\\tfrac18$ 倍'], ['$\\tfrac12$ as much', '$\\tfrac12$ 倍'], ['8 times as much', '8 倍'], ['3 times as much', '3 倍'], ['$\\tfrac14$ as much', '$\\tfrac14$ 倍'], ['2 times as much', '2 倍']];
       const ans = [0, 1, 2, 3][k], pick = [[0, 4, 1], [1, 0, 4], [2, 5, 4], [3, 1, 2]][k];
       return {
@@ -158,10 +158,10 @@
         const Pk = r.step(1, 10, 0.5), qk = r.step(1, 10, 0.5);
         const d = pt ? Pk * 1e3 * Lb ** 3 / (48 * EI) * 1e3 : 5 * qk * 1e3 * Lb ** 4 / (384 * EI) * 1e3;
         return {
-          q: [pt ? `The lab's steel bar ($EI = 144$ kN·m², 1 m) rests on simple supports with $P = ${n(Pk)}$ kN at mid-span. How far does the centre deflect, in mm?` : `The lab's steel bar ($EI = 144$ kN·m², 1 m) rests on simple supports under a uniform load $q = ${n(qk)}$ kN/m. How far does the centre deflect, in mm?`, pt ? `この実験の鋼の棒（$EI = 144$ kN·m²、1 m）を単純支持し、中央に $P = ${n(Pk)}$ kN をかけます。中央のたわみは何 mm ですか。` : `この実験の鋼の棒（$EI = 144$ kN·m²、1 m）を単純支持し、一様な分布荷重 $q = ${n(qk)}$ kN/m をかけます。中央のたわみは何 mm ですか。`],
+          q: [pt ? `The lab's steel bar ($EI = 144$ kN·m², 1 m) rests on simple supports with $P = ${n(Pk)}$ kN at mid-span. How far does the center deflect, in mm?` : `The lab's steel bar ($EI = 144$ kN·m², 1 m) rests on simple supports under a uniform load $q = ${n(qk)}$ kN/m. How far does the center deflect, in mm?`, pt ? `この実験の鋼の棒（$EI = 144$ kN·m²、1 m）を単純支持し、中央に $P = ${n(Pk)}$ kN をかけます。中央のたわみは何 mm ですか。` : `この実験の鋼の棒（$EI = 144$ kN·m²、1 m）を単純支持し、一様な分布荷重 $q = ${n(qk)}$ kN/m をかけます。中央のたわみは何 mm ですか。`],
           a: { type: 'num', v: d, unit: ['mm', 'mm'] },
           hint: [pt ? 'Central point load: $\\delta = PL^3/48EI$.' : 'Uniform load: $\\delta = 5qL^4/384EI$.', pt ? '中央の集中荷重では $\\delta = PL^3/48EI$ です。' : '一様な分布荷重では $\\delta = 5qL^4/384EI$ です。'],
-          sol: [[pt ? `$\\delta = \\dfrac{${n(Pk)}}{48\\times 144}$ m $= ${n(d, 4)}$ mm.` : `$\\delta = \\dfrac{5\\times ${n(qk)}}{384\\times 144}$ m $= ${n(d, 4)}$ mm.`, pt ? `$\\delta = \\dfrac{${n(Pk)}}{48\\times 144}$ m $= ${n(d, 4)}$ mm です。` : `$\\delta = \\dfrac{5\\times ${n(qk)}}{384\\times 144}$ m $= ${n(d, 4)}$ mm です。`], [pt ? 'Sixteen times less than the same load at the tip of a cantilever of the same length: supporting both ends matters enormously.' : 'The same total load concentrated at the centre would give $PL^3/48EI$, 1.6 times as much: spreading a load helps.', pt ? '同じ長さの片持ちはりの先端に同じ荷重をかける場合の十六分の一です。両端を支えることの効果は絶大です。' : '同じ合計の荷重を中央に集中させると $PL^3/48EI$ で 1.6 倍になります。荷重を分散させると有利です。']],
+          sol: [[pt ? `$\\delta = \\dfrac{${n(Pk)}}{48\\times 144}$ m $= ${n(d, 4)}$ mm.` : `$\\delta = \\dfrac{5\\times ${n(qk)}}{384\\times 144}$ m $= ${n(d, 4)}$ mm.`, pt ? `$\\delta = \\dfrac{${n(Pk)}}{48\\times 144}$ m $= ${n(d, 4)}$ mm です。` : `$\\delta = \\dfrac{5\\times ${n(qk)}}{384\\times 144}$ m $= ${n(d, 4)}$ mm です。`], [pt ? 'Sixteen times less than the same load at the tip of a cantilever of the same length: supporting both ends matters enormously.' : 'The same total load concentrated at the center would give $PL^3/48EI$, 1.6 times as much: spreading a load helps.', pt ? '同じ長さの片持ちはりの先端に同じ荷重をかける場合の十六分の一です。両端を支えることの効果は絶大です。' : '同じ合計の荷重を中央に集中させると $PL^3/48EI$ で 1.6 倍になります。荷重を分散させると有利です。']],
           set: pt ? { sup: 1, P: Pk, a: 0.5, q: 0 } : { sup: 1, P: 0, q: qk },
         };
       }
@@ -170,7 +170,7 @@
         return {
           q: [`The lab's cantilever (section 40 × 60 mm, $I = 7.2\\times 10^{-7}$ m⁴) carries $P = ${n(Pk)}$ kN at $a = ${n(a)}$ m from the wall. What is the largest bending stress, in MPa?`, `この実験の片持ちはり（断面 40 × 60 mm、$I = 7.2\\times 10^{-7}$ m⁴）の、壁から $a = ${n(a)}$ m の位置に $P = ${n(Pk)}$ kN をかけます。最大の曲げ応力は何 MPa ですか。`],
           a: { type: 'num', v: s, unit: ['MPa', 'MPa'] },
-          hint: ['The moment is largest at the wall, $M = Pa$, and the stress is largest at the outer fibre, $c = h/2$.', 'モーメントは壁で最大で $M = Pa$、応力は最も外側の繊維 $c = h/2$ で最大です。'],
+          hint: ['The moment is largest at the wall, $M = Pa$, and the stress is largest at the outer fiber, $c = h/2$.', 'モーメントは壁で最大で $M = Pa$、応力は最も外側の繊維 $c = h/2$ で最大です。'],
           sol: [[`$M = ${n(Pk)}\\times ${n(a)} = ${n(M / 1e3, 4)}$ kN·m.`, `$M = ${n(Pk)}\\times ${n(a)} = ${n(M / 1e3, 4)}$ kN·m です。`], [`$\\sigma = Mc/I = ${n(M, 5)}\\times 0.03/7.2\\times 10^{-7} = ${n(s, 4)}$ MPa.`, `$\\sigma = Mc/I = ${n(M, 5)}\\times 0.03/7.2\\times 10^{-7} = ${n(s, 4)}$ MPa です。`], [s > 250 ? 'That exceeds the 250 MPa yield stress: the bar would bend permanently.' : `That is ${n(250 / s, 3)} times below the 250 MPa yield stress: tension along the top at the wall, compression along the bottom.`, s > 250 ? '降伏応力 250 MPa を超えるので、棒は永久に曲がってしまいます。' : `降伏応力 250 MPa の ${n(250 / s, 3)} 分の一です。壁のところで上面が引張、下面が圧縮です。`]],
           set: { sup: 0, P: Pk, a, q: 0 },
         };
@@ -268,7 +268,7 @@
         };
       }
       if (form === 1) {
-        const secs = [['an aluminium tube ($E = 70$ GPa) with outer diameter 40 mm and inner diameter 34 mm', '外径 40 mm、内径 34 mm のアルミニウム管（$E = 70$ GPa）', 70e9, PI * (0.04 ** 4 - 0.034 ** 4) / 64], ['a pine dowel ($E = 10$ GPa) of diameter 25 mm', '直径 25 mm の松の丸棒（$E = 10$ GPa）', 10e9, PI * 0.025 ** 4 / 64], ['a 30 mm square steel bar ($E = 200$ GPa)', '一辺 30 mm の正方形断面の鋼の棒（$E = 200$ GPa）', 200e9, 0.03 ** 4 / 12], ['a steel tube ($E = 200$ GPa) with outer diameter 48 mm and wall 3 mm (scaffold pole)', '外径 48 mm、肉厚 3 mm の鋼管（$E = 200$ GPa、足場用）', 200e9, PI * (0.048 ** 4 - 0.042 ** 4) / 64]];
+        const secs = [['an aluminum tube ($E = 70$ GPa) with outer diameter 40 mm and inner diameter 34 mm', '外径 40 mm、内径 34 mm のアルミニウム管（$E = 70$ GPa）', 70e9, PI * (0.04 ** 4 - 0.034 ** 4) / 64], ['a pine dowel ($E = 10$ GPa) of diameter 25 mm', '直径 25 mm の松の丸棒（$E = 10$ GPa）', 10e9, PI * 0.025 ** 4 / 64], ['a 30 mm square steel bar ($E = 200$ GPa)', '一辺 30 mm の正方形断面の鋼の棒（$E = 200$ GPa）', 200e9, 0.03 ** 4 / 12], ['a steel tube ($E = 200$ GPa) with outer diameter 48 mm and wall 3 mm (scaffold pole)', '外径 48 mm、肉厚 3 mm の鋼管（$E = 200$ GPa、足場用）', 200e9, PI * (0.048 ** 4 - 0.042 ** 4) / 64]];
         const [en, ja, Em, Im] = r.pick(secs), Lc = r.pick([1, 1.5, 2, 2.5, 3]), P = PI ** 2 * Em * Im / Lc ** 2 / 1e3;
         return {
           q: [`A strut ${Lc} m long, pinned at both ends, is made of ${en}. What is its Euler buckling load, in kN?`, `両端ピンで長さ ${Lc} m の支柱を、${ja}で作ります。オイラーの座屈荷重は何 kN ですか。`],
@@ -279,7 +279,7 @@
       }
       const k = r.int(0, 2), sy = r.pick([250, 350, 450]), lam = PI * Math.sqrt(COL.E / (sy * 1e6)), Lc = lam * COL.r / BC[k].K;
       return {
-        q: [`For the lab's 20 mm steel rod ($r = 5$ mm, $E = 200$ GPa) ${BC[k].en}, at what length does the Euler stress equal a yield stress of ${sy} MPa? Give metres.`, `この実験の直径 20 mm の鋼の棒（$r = 5$ mm、$E = 200$ GPa）が${BC[k].ja}のとき、オイラー応力が降伏応力 ${sy} MPa に等しくなる長さは何 m ですか。`],
+        q: [`For the lab's 20 mm steel rod ($r = 5$ mm, $E = 200$ GPa) ${BC[k].en}, at what length does the Euler stress equal a yield stress of ${sy} MPa? Give meters.`, `この実験の直径 20 mm の鋼の棒（$r = 5$ mm、$E = 200$ GPa）が${BC[k].ja}のとき、オイラー応力が降伏応力 ${sy} MPa に等しくなる長さは何 m ですか。`],
         a: { type: 'num', v: Lc, unit: ['m', 'm'] },
         hint: ['Set $\\pi^2E/(KL/r)^2 = \\sigma_y$ and solve for $L$.', '$\\pi^2E/(KL/r)^2 = \\sigma_y$ とおいて $L$ について解きます。'],
         sol: [[`$KL/r = \\pi\\sqrt{E/\\sigma_y} = \\pi\\sqrt{200\\,000/${sy}} = ${n(lam, 2)}$.`, `$KL/r = \\pi\\sqrt{E/\\sigma_y} = \\pi\\sqrt{200\\,000/${sy}} = ${n(lam, 2)}$ です。`], [`$L = ${n(lam, 2)}\\times 0.005/${BC[k].K} = ${n(Lc, 4)}$ m.`, `$L = ${n(lam, 2)}\\times 0.005/${BC[k].K} = ${n(Lc, 4)}$ m です。`], ['Shorter than this, the rod yields first; longer, it buckles first. In practice the Johnson parabola smooths the corner, because real rods are never perfectly straight.', 'これより短ければ棒は先に降伏し、長ければ先に座屈します。実際の棒は完全にまっすぐではないので、ジョンソンの放物線がこの角をなめらかにつなぎます。']],

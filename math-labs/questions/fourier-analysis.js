@@ -190,7 +190,7 @@
         return {
           q: [`$f$ is the unit pulse on $[-\\tfrac12, \\tfrac12]$ and $g(s) = 2s$ on $[0, 1]$ (zero elsewhere). Compute $(f * g)(${n(t)})$.`, `$f$ は $[-\\tfrac12, \\tfrac12]$ 上の単位パルス、$g(s) = 2s$（$[0, 1]$ 上、他では 0）です。$(f * g)(${n(t)})$ を計算してください。`],
           a: { type: 'num', v, tol: 1e-4 },
-          hint: ['$(f * g)(t) = \\int_{t-1/2}^{t+1/2} g(s)\\,ds$: integrate $g$ over a window of width $1$ centred at $t$.', '$(f * g)(t) = \\int_{t-1/2}^{t+1/2} g(s)\\,ds$ で、$t$ を中心とする幅 $1$ の窓で $g$ を積分します。'],
+          hint: ['$(f * g)(t) = \\int_{t-1/2}^{t+1/2} g(s)\\,ds$: integrate $g$ over a window of width $1$ centered at $t$.', '$(f * g)(t) = \\int_{t-1/2}^{t+1/2} g(s)\\,ds$ で、$t$ を中心とする幅 $1$ の窓で $g$ を積分します。'],
           sol: [[`The window $[${n(t - 0.5)}, ${n(t + 0.5)}]$ meets $[0, 1]$ in $[${n(lo)}, ${n(hi)}]$.`, `窓 $[${n(t - 0.5)}, ${n(t + 0.5)}]$ と $[0, 1]$ の共通部分は $[${n(lo)}, ${n(hi)}]$ です。`], [`$\\int_{${n(lo)}}^{${n(hi)}} 2s\\,ds = ${n(hi)}^2 - ${n(lo)}^2 = ${n(v, 5)}$.`, `$\\int_{${n(lo)}}^{${n(hi)}} 2s\\,ds = ${n(hi)}^2 - ${n(lo)}^2 = ${n(v, 5)}$ です。`], ['Sliding the window is the same as sliding the reflected ramp across the pulse: the shaded area in the figure.', '窓を動かすことは、反転した傾斜をパルスの上で動かすことと同じで、図の塗られた面積です。']],
           set: { t, shape: 1 },
         };

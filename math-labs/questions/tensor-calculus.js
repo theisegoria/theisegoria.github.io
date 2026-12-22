@@ -188,7 +188,7 @@
         return {
           q: [`On a sphere of radius $${R}$ km, a vector is transported round a circle whose radius measured along the surface is $${rho}$ km. Find the holonomy in degrees, three significant figures.`, `半径 $${R}$ km の球面で、面に沿って測った半径が $${rho}$ km の円に沿ってベクトルを運びます。ホロノミーを度で、有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: a / DEG, rel: 0.005, unit: ['°', '°'] },
-          hint: ['The circle is a circle of colatitude $\\theta_0 = \\rho/R$ about its centre, and the holonomy is $2\\pi(1 - \\cos\\theta_0)$, the area divided by $R^2$.', 'この円は中心のまわりの余緯度 $\\theta_0 = \\rho/R$ の円で、ホロノミーは $2\\pi(1 - \\cos\\theta_0)$、つまり面積を $R^2$ で割ったものです。'],
+          hint: ['The circle is a circle of colatitude $\\theta_0 = \\rho/R$ about its center, and the holonomy is $2\\pi(1 - \\cos\\theta_0)$, the area divided by $R^2$.', 'この円は中心のまわりの余緯度 $\\theta_0 = \\rho/R$ の円で、ホロノミーは $2\\pi(1 - \\cos\\theta_0)$、つまり面積を $R^2$ で割ったものです。'],
           sol: [[`$\\theta_0 = ${rho}/${R} = ${n(rho / R, 5)}$ rad.`, `$\\theta_0 = ${rho}/${R} = ${n(rho / R, 5)}$ rad です。`], [`$2\\pi(1 - \\cos\\theta_0) = ${sig(a, 4)}$ rad $= ${sig(a / DEG, 3)}^\\circ$, close to the flat estimate $\\pi\\rho^2/R^2 = ${sig(approx / DEG, 3)}^\\circ$: holonomy is Gaussian curvature $1/R^2$ times enclosed area.`, `$2\\pi(1 - \\cos\\theta_0) = ${sig(a, 4)}$ rad $= ${sig(a / DEG, 3)}^\\circ$ で、平らな近似 $\\pi\\rho^2/R^2 = ${sig(approx / DEG, 3)}^\\circ$ に近い値です。ホロノミーはガウス曲率 $1/R^2$ と囲む面積の積です。`]],
         };
       }

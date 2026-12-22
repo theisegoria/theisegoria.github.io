@@ -256,7 +256,7 @@
       const K = thr.filter((q) => q !== 0).length, wrec = idwt(unflatten(thr, c), h), frec = fourierKeep(noisy, K);
       const ew = rms(wrec, clean), ef = rms(frec, clean), en = rms(noisy, clean), lu = universalLambda(sigma, NT);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(`The noisy signal (dots), the truth (grey), and two reconstructions from the same ${K} numbers: the largest wavelet coefficients and the largest Fourier coefficients.`, `ノイズ入りの信号（点）、真の信号（灰色）、そして同じ ${K} 個の数からの二つの再構成です。最大のウェーブレット係数と最大のフーリエ係数を使います。`));
+      L.h('p', 'lab-cap', c1, T(`The noisy signal (dots), the truth (gray), and two reconstructions from the same ${K} numbers: the largest wavelet coefficients and the largest Fourier coefficients.`, `ノイズ入りの信号（点）、真の信号（灰色）、そして同じ ${K} 個の数からの二つの再構成です。最大のウェーブレット係数と最大のフーリエ係数を使います。`));
       let lo = Infinity, hi = -Infinity; for (const q of noisy) { lo = Math.min(lo, q); hi = Math.max(hi, q); }
       const pad = 0.08 * (hi - lo);
       const f = L.fig(c1, { x: [0, 1], y: [lo - pad, hi + pad], aspect: 0.72, xlabel: 't', ylabel: 'x(t)', maxH: 420 });

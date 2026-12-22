@@ -201,7 +201,7 @@
       const [v, g, gs] = r.pick(CLEAN.slice(0, 3)), T = r.pick([4, 5, 6, 8, 10, 12, 15, 20]);
       if (r.chance(0.5)) {
         return {
-          q: [`A twin flies out at $${n(v)}c$ and straight back; the trip takes $${T}$ years on Earth. How many years does the traveller age?`, `双子の一方が $${n(v)}c$ で出発してまっすぐ戻ってきます。地球では旅に $${T}$ 年かかります。旅行者は何年年を取りますか。`],
+          q: [`A twin flies out at $${n(v)}c$ and straight back; the trip takes $${T}$ years on Earth. How many years does the traveler age?`, `双子の一方が $${n(v)}c$ で出発してまっすぐ戻ってきます。地球では旅に $${T}$ 年かかります。旅行者は何年年を取りますか。`],
           a: { type: 'num', v: T / g, unit: ['yr', '年'] },
           hint: ['Both legs are at the same speed, so the whole trip is dilated by one factor $\\gamma$.', '往路も復路も同じ速さなので、旅全体が同じ $\\gamma$ で遅れます。'],
           sol: [[`$\\gamma = ${gs}$.`, `$\\gamma = ${gs}$ です。`], [`$\\tau = T/\\gamma = ${T}/${n(g, 4)} = ${n(T / g, 4)}$ years, younger than the home twin by $${n(T - T / g, 4)}$ years.`, `$\\tau = T/\\gamma = ${T}/${n(g, 4)} = ${n(T / g, 4)}$ 年で、地球側より $${n(T - T / g, 4)}$ 年若くなります。`]],
@@ -212,7 +212,7 @@
         q: [`A round trip at $${n(v)}c$ lasts $${T}$ years in the home frame. How far away, in light years, is the turnaround?`, `$${n(v)}c$ の往復旅行が地球の系で $${T}$ 年かかります。折り返し点は何光年先ですか。`],
         a: { type: 'num', v: v * T / 2, unit: ['ly', '光年'] },
         hint: ['The outbound leg takes half the home time.', '往路は地球の時間の半分かかります。'],
-        sol: [[`Outbound time $T/2 = ${n(T / 2)}$ years at $${n(v)}$ light years per year.`, `往路は $T/2 = ${n(T / 2)}$ 年で、1年に $${n(v)}$ 光年進みます。`], [`Distance $${n(v)} \\times ${n(T / 2)} = ${n(v * T / 2)}$ ly. In the traveller's frame this distance is contracted to $${n(v * T / 2 / g, 4)}$ ly, which is how the traveller covers it in less time.`, `距離は $${n(v)} \\times ${n(T / 2)} = ${n(v * T / 2)}$ 光年です。旅行者の系ではこの距離が $${n(v * T / 2 / g, 4)}$ 光年に縮むので、旅行者はより短い時間で到達します。`]],
+        sol: [[`Outbound time $T/2 = ${n(T / 2)}$ years at $${n(v)}$ light years per year.`, `往路は $T/2 = ${n(T / 2)}$ 年で、1年に $${n(v)}$ 光年進みます。`], [`Distance $${n(v)} \\times ${n(T / 2)} = ${n(v * T / 2)}$ ly. In the traveler's frame this distance is contracted to $${n(v * T / 2 / g, 4)}$ ly, which is how the traveler covers it in less time.`, `距離は $${n(v)} \\times ${n(T / 2)} = ${n(v * T / 2)}$ 光年です。旅行者の系ではこの距離が $${n(v * T / 2 / g, 4)}$ 光年に縮むので、旅行者はより短い時間で到達します。`]],
         set: { v, time: T },
       };
     },
@@ -221,9 +221,9 @@
       const v = r.pick([0.6, 0.8, 0.5, 0.9, 0.3]), T = r.pick([4, 6, 8, 10, 12, 16, 20]), g = gam(v);
       if (form === 0) {
         return {
-          q: [`Trip at $${n(v)}c$, $T = ${T}$ years in the home frame. At the turnaround the traveller switches frames. How many years of the home clock does the traveller's line of "now" skip?`, `$${n(v)}c$ の旅行で、地球の系での全行程は $T = ${T}$ 年です。折り返しで旅行者は慣性系を乗り換えます。旅行者の「今」の線は地球の時計の何年分を飛び越えますか。`],
+          q: [`Trip at $${n(v)}c$, $T = ${T}$ years in the home frame. At the turnaround the traveler switches frames. How many years of the home clock does the traveler's line of "now" skip?`, `$${n(v)}c$ の旅行で、地球の系での全行程は $T = ${T}$ 年です。折り返しで旅行者は慣性系を乗り換えます。旅行者の「今」の線は地球の時計の何年分を飛び越えますか。`],
           a: { type: 'num', v: v * v * T, unit: ['yr', '年'] },
-          hint: ['Just before turning, the traveller\'s "now" meets home at $t_1 = \\tfrac{T}{2}(1 - v^2)$; just after, at $t_2 = \\tfrac{T}{2}(1 + v^2)$.', '折り返す直前、旅行者の「今」は地球の $t_1 = \\tfrac{T}{2}(1 - v^2)$ を通り、直後には $t_2 = \\tfrac{T}{2}(1 + v^2)$ を通ります。'],
+          hint: ['Just before turning, the traveler\'s "now" meets home at $t_1 = \\tfrac{T}{2}(1 - v^2)$; just after, at $t_2 = \\tfrac{T}{2}(1 + v^2)$.', '折り返す直前、旅行者の「今」は地球の $t_1 = \\tfrac{T}{2}(1 - v^2)$ を通り、直後には $t_2 = \\tfrac{T}{2}(1 + v^2)$ を通ります。'],
           sol: [[`$t_1 = ${n(T / 2)}(1 - ${n(v * v)}) = ${n(T / 2 * (1 - v * v), 4)}$ and $t_2 = ${n(T / 2)}(1 + ${n(v * v)}) = ${n(T / 2 * (1 + v * v), 4)}$.`, `$t_1 = ${n(T / 2)}(1 - ${n(v * v)}) = ${n(T / 2 * (1 - v * v), 4)}$、$t_2 = ${n(T / 2)}(1 + ${n(v * v)}) = ${n(T / 2 * (1 + v * v), 4)}$ です。`], [`The jump is $t_2 - t_1 = v^2T = ${n(v * v * T, 4)}$ years.`, `飛びは $t_2 - t_1 = v^2T = ${n(v * v * T, 4)}$ 年です。`], [`Bookkeeping: $${n(T / 2 * (1 - v * v), 3)} + ${n(v * v * T, 3)} + ${n(T / 2 * (1 - v * v), 3)} = ${T}$. The slow-running home clock on each leg is made up by this jump.`, `収支：$${n(T / 2 * (1 - v * v), 3)} + ${n(v * v * T, 3)} + ${n(T / 2 * (1 - v * v), 3)} = ${T}$。各行程で遅れて見えた地球の時計の分が、この飛びで埋め合わされます。`]],
           set: { v, time: T },
         };
@@ -240,10 +240,10 @@
         };
       }
       return {
-        q: [`Trip at $${n(v)}c$, $T = ${T}$ years at home. On the outbound leg the traveller reckons the home clock runs slow. Just before turning, what does the traveller say the home clock reads?`, `$${n(v)}c$ で全行程 $T = ${T}$ 年の旅行です。往路の旅行者には地球の時計が遅れて見えます。折り返す直前、旅行者は地球の時計がいくつを示していると考えますか。`],
+        q: [`Trip at $${n(v)}c$, $T = ${T}$ years at home. On the outbound leg the traveler reckons the home clock runs slow. Just before turning, what does the traveler say the home clock reads?`, `$${n(v)}c$ で全行程 $T = ${T}$ 年の旅行です。往路の旅行者には地球の時計が遅れて見えます。折り返す直前、旅行者は地球の時計がいくつを示していると考えますか。`],
         a: { type: 'num', v: T / 2 * (1 - v * v), unit: ['yr', '年'] },
-        hint: ['The traveller has aged $T/(2\\gamma)$ by then, and sees the home clock slow by another factor $\\gamma$.', 'その時点で旅行者は $T/(2\\gamma)$ だけ年を取り、地球の時計はさらに $\\gamma$ 倍遅れて見えます。'],
-        sol: [[`Traveller's time at the turnaround: $${n(T / 2)}/${n(g, 4)} = ${n(T / 2 / g, 4)}$ years.`, `折り返しでの旅行者の時間：$${n(T / 2)}/${n(g, 4)} = ${n(T / 2 / g, 4)}$ 年です。`], [`Home clock in the traveller's frame: $${n(T / 2 / g, 4)}/${n(g, 4)} = \\tfrac{T}{2}(1 - v^2) = ${n(T / 2 * (1 - v * v), 4)}$ years.`, `旅行者の系での地球の時計：$${n(T / 2 / g, 4)}/${n(g, 4)} = \\tfrac{T}{2}(1 - v^2) = ${n(T / 2 * (1 - v * v), 4)}$ 年です。`], ['This is where the orange line of "now" meets the home worldline in the figure; it is less than half the trip.', '図で橙の「今」の線が地球の世界線と交わる点がこれで、全行程の半分より小さくなります。']],
+        hint: ['The traveler has aged $T/(2\\gamma)$ by then, and sees the home clock slow by another factor $\\gamma$.', 'その時点で旅行者は $T/(2\\gamma)$ だけ年を取り、地球の時計はさらに $\\gamma$ 倍遅れて見えます。'],
+        sol: [[`Traveler's time at the turnaround: $${n(T / 2)}/${n(g, 4)} = ${n(T / 2 / g, 4)}$ years.`, `折り返しでの旅行者の時間：$${n(T / 2)}/${n(g, 4)} = ${n(T / 2 / g, 4)}$ 年です。`], [`Home clock in the traveler's frame: $${n(T / 2 / g, 4)}/${n(g, 4)} = \\tfrac{T}{2}(1 - v^2) = ${n(T / 2 * (1 - v * v), 4)}$ years.`, `旅行者の系での地球の時計：$${n(T / 2 / g, 4)}/${n(g, 4)} = \\tfrac{T}{2}(1 - v^2) = ${n(T / 2 * (1 - v * v), 4)}$ 年です。`], ['This is where the orange line of "now" meets the home worldline in the figure; it is less than half the trip.', '図で橙の「今」の線が地球の世界線と交わる点がこれで、全行程の半分より小さくなります。']],
         set: { v, time: T },
       };
     },
@@ -252,7 +252,7 @@
       if (form === 0) {
         const f = r.pick([0.6, 0.8, 0.28, 0.5, 0.2]), v = Math.sqrt(1 - f * f);
         return {
-          q: [`At what speed must the traveller fly (out and back) to return having aged only $${n(f * 100)}\\%$ as much as the home twin? Give $v/c$.`, `往復して戻ったときに地球側の $${n(f * 100)}\\%$ しか年を取っていないためには、旅行者はどんな速さで飛べばよいですか。$v/c$ で答えてください。`],
+          q: [`At what speed must the traveler fly (out and back) to return having aged only $${n(f * 100)}\\%$ as much as the home twin? Give $v/c$.`, `往復して戻ったときに地球側の $${n(f * 100)}\\%$ しか年を取っていないためには、旅行者はどんな速さで飛べばよいですか。$v/c$ で答えてください。`],
           a: { type: 'num', v, tol: 5e-4 },
           hint: ['The ratio of ages is $1/\\gamma = \\sqrt{1 - v^2/c^2}$.', '年齢の比は $1/\\gamma = \\sqrt{1 - v^2/c^2}$ です。'],
           sol: [[`$\\sqrt{1 - v^2} = ${n(f)}$, so $v^2 = 1 - ${n(f * f)} = ${n(1 - f * f)}$.`, `$\\sqrt{1 - v^2} = ${n(f)}$ より $v^2 = 1 - ${n(f * f)} = ${n(1 - f * f)}$ です。`], [`$v = ${n(v, 4)}c$. The answer does not depend on how long the trip is, only on the ratio.`, `$v = ${n(v, 4)}c$ です。答えは旅の長さに依らず、比だけで決まります。`]],
@@ -263,7 +263,7 @@
         const D = r.pick([3, 4, 5, 6, 8]), tau = r.pick([6, 8, 10, 4]);
         const v = 2 * D / Math.sqrt(tau * tau + 4 * D * D), T = 2 * D / v;
         return {
-          q: [`A traveller wants to reach a beacon $${D}$ light years away and come straight back, ageing exactly $${tau}$ years. At what constant speed $v/c$ must the ship fly?`, `旅行者が $${D}$ 光年先の標識まで行ってすぐ戻り、ちょうど $${tau}$ 年だけ年を取りたいと考えています。船は一定のどんな速さ $v/c$ で飛べばよいですか。`],
+          q: [`A traveler wants to reach a beacon $${D}$ light years away and come straight back, ageing exactly $${tau}$ years. At what constant speed $v/c$ must the ship fly?`, `旅行者が $${D}$ 光年先の標識まで行ってすぐ戻り、ちょうど $${tau}$ 年だけ年を取りたいと考えています。船は一定のどんな速さ $v/c$ で飛べばよいですか。`],
           a: { type: 'num', v, tol: 5e-4 },
           hint: ['Proper time is $\\tau = (2D/v)\\sqrt{1 - v^2}$. Square it and solve for $v$.', '固有時は $\\tau = (2D/v)\\sqrt{1 - v^2}$ です。2乗して $v$ について解きます。'],
           sol: [[`$\\tau^2 v^2 = 4D^2(1 - v^2)$ gives $v = \\dfrac{2D}{\\sqrt{\\tau^2 + 4D^2}}$.`, `$\\tau^2 v^2 = 4D^2(1 - v^2)$ から $v = \\dfrac{2D}{\\sqrt{\\tau^2 + 4D^2}}$ です。`], [`$v = \\dfrac{${2 * D}}{\\sqrt{${tau * tau} + ${4 * D * D}}} = ${n(v, 4)}c$; home time is then $${n(T, 4)}$ years.`, `$v = \\dfrac{${2 * D}}{\\sqrt{${tau * tau} + ${4 * D * D}}} = ${n(v, 4)}c$ で、地球の時間は $${n(T, 4)}$ 年になります。`], ['Geometrically, $\\tau^2 = T^2 - (2D)^2$ is the Minkowski length of the bent worldline: two legs, each a hyperbolic hypotenuse.', '幾何学的には $\\tau^2 = T^2 - (2D)^2$ は折れ曲がった世界線のミンコフスキー長さで、2本の辺がそれぞれ双曲的な斜辺になっています。']],
@@ -273,10 +273,10 @@
       const v = r.pick([0.6, 0.8]), T = r.pick([10, 20, 5]), g = gam(v);
       const kOut = Math.sqrt((1 - v) / (1 + v)), tauLeg = T / 2 / g, rec = tauLeg * kOut + tauLeg / kOut;
       return {
-        q: [`Trip at $${n(v)}c$, $T = ${T}$ years at home. The home twin sends a radio greeting on every birthday. How many greetings does the traveller receive during the whole trip, counting the reunion?`, `$${n(v)}c$ で全行程 $T = ${T}$ 年の旅行です。地球側は誕生日ごとに電波で挨拶を送ります。旅行者が旅の間に受け取る挨拶は、再会時の分も含めていくつですか。`],
+        q: [`Trip at $${n(v)}c$, $T = ${T}$ years at home. The home twin sends a radio greeting on every birthday. How many greetings does the traveler receive during the whole trip, counting the reunion?`, `$${n(v)}c$ で全行程 $T = ${T}$ 年の旅行です。地球側は誕生日ごとに電波で挨拶を送ります。旅行者が旅の間に受け取る挨拶は、再会時の分も含めていくつですか。`],
         a: { type: 'num', v: rec, tol: 0.01 },
-        hint: ['Use the Doppler factor $k = \\sqrt{(1 - v)/(1 + v)}$ for the rate received going away, and $1/k$ coming back, applied to the traveller\'s own time on each leg.', '遠ざかるときの受信率はドップラー因子 $k = \\sqrt{(1 - v)/(1 + v)}$、近づくときは $1/k$ です。各行程の旅行者自身の時間に掛けます。'],
-        sol: [[`Each leg lasts $${n(T / 2)}/\\gamma = ${n(tauLeg, 4)}$ years of traveller time; $k = ${n(kOut, 4)}$.`, `各行程は旅行者の時間で $${n(T / 2)}/\\gamma = ${n(tauLeg, 4)}$ 年で、$k = ${n(kOut, 4)}$ です。`], [`Received: $${n(tauLeg, 4)} \\times ${n(kOut, 4)} + ${n(tauLeg, 4)} / ${n(kOut, 4)} = ${n(tauLeg * kOut, 4)} + ${n(tauLeg / kOut, 4)} = ${n(rec, 4)}$.`, `受信数：$${n(tauLeg, 4)} \\times ${n(kOut, 4)} + ${n(tauLeg, 4)} / ${n(kOut, 4)} = ${n(tauLeg * kOut, 4)} + ${n(tauLeg / kOut, 4)} = ${n(rec, 4)}$ です。`], [`Exactly $T = ${T}$: every greeting sent is received, with no jump and no frame-switching argument needed. The asymmetry shows up as the traveller hearing the fast rate only after turning, at the halfway point of the traveller's own trip.`, `ちょうど $T = ${T}$ で、送った挨拶はすべて届きます。飛びや慣性系の乗り換えの議論は要りません。非対称性は、旅行者が自分の旅の中間で折り返して初めて速い受信率を聞く、という形で現れます。`]],
+        hint: ['Use the Doppler factor $k = \\sqrt{(1 - v)/(1 + v)}$ for the rate received going away, and $1/k$ coming back, applied to the traveler\'s own time on each leg.', '遠ざかるときの受信率はドップラー因子 $k = \\sqrt{(1 - v)/(1 + v)}$、近づくときは $1/k$ です。各行程の旅行者自身の時間に掛けます。'],
+        sol: [[`Each leg lasts $${n(T / 2)}/\\gamma = ${n(tauLeg, 4)}$ years of traveler time; $k = ${n(kOut, 4)}$.`, `各行程は旅行者の時間で $${n(T / 2)}/\\gamma = ${n(tauLeg, 4)}$ 年で、$k = ${n(kOut, 4)}$ です。`], [`Received: $${n(tauLeg, 4)} \\times ${n(kOut, 4)} + ${n(tauLeg, 4)} / ${n(kOut, 4)} = ${n(tauLeg * kOut, 4)} + ${n(tauLeg / kOut, 4)} = ${n(rec, 4)}$.`, `受信数：$${n(tauLeg, 4)} \\times ${n(kOut, 4)} + ${n(tauLeg, 4)} / ${n(kOut, 4)} = ${n(tauLeg * kOut, 4)} + ${n(tauLeg / kOut, 4)} = ${n(rec, 4)}$ です。`], [`Exactly $T = ${T}$: every greeting sent is received, with no jump and no frame-switching argument needed. The asymmetry shows up as the traveler hearing the fast rate only after turning, at the halfway point of the traveler's own trip.`, `ちょうど $T = ${T}$ で、送った挨拶はすべて届きます。飛びや慣性系の乗り換えの議論は要りません。非対称性は、旅行者が自分の旅の中間で折り返して初めて速い受信率を聞く、という形で現れます。`]],
         set: { v, time: T },
       };
     },

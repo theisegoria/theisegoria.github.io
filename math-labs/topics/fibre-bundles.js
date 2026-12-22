@@ -152,12 +152,12 @@
       const allZero = vals.every((y) => Math.abs(y) < 1e-12);
       st.cur = { k, eps, u, co, sec, zs, WB, vals, allZero };
       const twistEn = ['no twist', 'one half twist', 'two half twists', 'three half twists'][k], twistJa = ['ねじれなし', '半ひねり 1 回', '半ひねり 2 回', '半ひねり 3 回'][k];
-      L.setText(st.cap1, T(tx`The band in space with ${twistEn}. The core circle is the base \(S^1\) and every ruling is a piece of one fibre \(\mathbb R\); the strip is painted cream on one face and blue on the other${eps < 0 ? ', and the two colours meet at the seam because the band has only one side' : ''}. The gold curve is the section \(s\) and the orange dots are its zeros. Drag a gold point along its fibre; the last slider cuts the band at \(\varphi=0\) and unrolls it without stretching. Drag elsewhere to rotate.`, tx`${twistJa}の帯を空間に置いたものです。芯の円が底空間 \(S^1\) で、一本一本の線分がファイバー \(\mathbb R\) の一部です。帯の片面をクリーム色、もう片面を青に塗ってあります${eps < 0 ? '。この帯には面が一つしかないので、継ぎ目で二つの色が出会います' : ''}。金色の曲線が切断 \(s\)、オレンジの点がその零点です。金色の点をファイバーに沿ってドラッグしてください。最後のスライダーは帯を \(\varphi=0\) で切り、伸ばさずに広げます。それ以外の場所をドラッグすると回転します。`));
+      L.setText(st.cap1, T(tx`The band in space with ${twistEn}. The core circle is the base \(S^1\) and every ruling is a piece of one fiber \(\mathbb R\); the strip is painted cream on one face and blue on the other${eps < 0 ? ', and the two colours meet at the seam because the band has only one side' : ''}. The gold curve is the section \(s\) and the orange dots are its zeros. Drag a gold point along its fiber; the last slider cuts the band at \(\varphi=0\) and unrolls it without stretching. Drag elsewhere to rotate.`, tx`${twistJa}の帯を空間に置いたものです。芯の円が底空間 \(S^1\) で、一本一本の線分がファイバー \(\mathbb R\) の一部です。帯の片面をクリーム色、もう片面を青に塗ってあります${eps < 0 ? '。この帯には面が一つしかないので、継ぎ目で二つの色が出会います' : ''}。金色の曲線が切断 \(s\)、オレンジの点がその零点です。金色の点をファイバーに沿ってドラッグしてください。最後のスライダーは帯を \(\varphi=0\) で切り、伸ばさずに広げます。それ以外の場所をドラッグすると回転します。`));
       L.setText(st.cap2, T(tx`The same bundle cut at \(\varphi=0\): the strip \([0,2\pi]\times\mathbb R\) with its two edges glued so the arrows match. ${eps < 0 ? tx`The right edge is glued upside down, \((2\pi,t)\sim(0,-t)\), so \(s(2\pi)=-s(0)\) and the section must cross zero.` : tx`The edges are glued straight across, \((2\pi,t)\sim(0,t)\), so a section can avoid zero.`} Drag the four gold points; the hollow point is fixed by the gluing.`, tx`同じ束を \(\varphi=0\) で切ったものです。帯 \([0,2\pi]\times\mathbb R\) の両端を、矢印が合うように貼り合わせます。${eps < 0 ? tx`右端は上下を逆にして \((2\pi,t)\sim(0,-t)\) と貼られるので、\(s(2\pi)=-s(0)\) となり、切断は必ず 0 を横切ります。` : tx`両端はそのまま \((2\pi,t)\sim(0,t)\) と貼られるので、切断は 0 を避けられます。`}四つの金色の点をドラッグしてください。白抜きの点は貼り合わせで決まります。`));
 
       // the strip, cut open
       st.g2.replaceChildren();
-      const f = L.fig(st.g2, { x: [-0.42, TAU + 0.42], y: [-WB * 1.12, WB * 1.12], aspect: 0.62, maxH: 340, ticksX: PI_TICKS, xlabel: T(tx`base point \(\varphi\)`, tx`底空間の点 \(\varphi\)`), ylabel: T(tx`fibre coordinate \(t\)`, tx`ファイバー座標 \(t\)`) });
+      const f = L.fig(st.g2, { x: [-0.42, TAU + 0.42], y: [-WB * 1.12, WB * 1.12], aspect: 0.62, maxH: 340, ticksX: PI_TICKS, xlabel: T(tx`base point \(\varphi\)`, tx`底空間の点 \(\varphi\)`), ylabel: T(tx`fiber coordinate \(t\)`, tx`ファイバー座標 \(t\)`) });
       f.rect(0, -WB, TAU, 2 * WB, { c: 'c3', fill: true, fo: 0.07, nostroke: true, layer: 'under' });
       for (let j = 1; j < 24; j++) f.seg([(j / 24) * TAU, -WB], [(j / 24) * TAU, WB], { c: 'muted', w: 0.8, op: 0.45 });
       f.seg([0, -WB], [0, WB], { c: 'c3', w: 2.2 }); f.seg([TAU, -WB], [TAU, WB], { c: 'c3', w: 2.2 });
@@ -186,7 +186,7 @@
 
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.8, maxH: 520, camera: bandView(u).pos, target: bandView(u).tgt, fov: 34,
-        label: T('3D band, a line bundle over the circle, with a section. Drag the gold points along their fibres; drag elsewhere to rotate.', '円周上の直線束である帯と、その切断の 3D 図。金色の点をファイバーに沿ってドラッグし、それ以外の場所をドラッグすると回転します。'),
+        label: T('3D band, a line bundle over the circle, with a section. Drag the gold points along their fibers; drag elsewhere to rotate.', '円周上の直線束である帯と、その切断の 3D 図。金色の点をファイバーに沿ってドラッグし、それ以外の場所をドラッグすると回転します。'),
         init(S) {
           st.flat = false; st.S = S; st.userCam = false; st.viewU = st.cur.u;
           // the view backs off as the band is unrolled, until the reader turns the figure; Reset view hands it back
@@ -241,7 +241,7 @@
           fb.line(L.sample(0, TAU, 240, (p) => P2(p, 0)), { c: 'muted', w: 1.2, dash: '5 4' });
           fb.line(L.sample(0, TAU, 360, (p) => P2(p, c.sec(p))), { c: 'hl', w: 2.6 });
           for (const z of c.zs) { const q = P2(z, 0); fb.dot(q[0], q[1], { c: 'c2', r: 5 }); }
-          L.h('p', 'lab-cap', st.v3, T('The band seen from one direction, drawn flat; rulings are fibres.', '帯を一方向から見て平面に描いたものです。線分がファイバーです。'));
+          L.h('p', 'lab-cap', st.v3, T('The band seen from one direction, drawn flat; rulings are fibers.', '帯を一方向から見て平面に描いたものです。線分がファイバーです。'));
         },
       });
     },
@@ -274,8 +274,8 @@
       }
       const mode = Math.round(v.mode), th = v.th * DEG, ph = v.ph * DEG, list = hopfSet(mode, th, ph);
       st.cur = { mode, th, ph, list };
-      L.setText(st.cap1, T(tx`The 3-sphere \(S^3\subset\mathbb C^2\), stereographically projected into space from the point \((0,0,0,1)\). Each closed curve is one fibre of the Hopf map \(\pi:S^3\to S^2\), the circle \(\{(e^{it}z_1,e^{it}z_2)\}\) lying over a single point of the base sphere, and its colour is that point's colour on the map. The thin vertical axis is the fibre over the south pole: a circle through the point at infinity. ${mode === 0 ? 'Every pair of fibres is linked exactly once.' : mode === 1 ? 'The fibres over one circle of latitude fill a torus, each winding once round it each way.' : 'Three circles of latitude give three nested tori, filled by linked circles.'} Drag to rotate.`, tx`3 次元球面 \(S^3\subset\mathbb C^2\) を点 \((0,0,0,1)\) から空間へ立体射影したものです。閉じた曲線の一本一本がホップ写像 \(\pi:S^3\to S^2\) のファイバーで、底空間の球面の 1 点の上にある円 \(\{(e^{it}z_1,e^{it}z_2)\}\) です。色は右の地図でのその点の色です。細い縦の軸は南極の上のファイバーで、無限遠点を通る円です。${mode === 0 ? 'どの 2 本のファイバーもちょうど 1 回絡み合っています。' : mode === 1 ? '一つの緯度の円の上のファイバーはトーラスを埋め、どれもトーラスを縦横に 1 回ずつ巻きます。' : '三つの緯度の円から入れ子の三つのトーラスができ、絡み合う円で埋め尽くされます。'}ドラッグすると回転します。`));
-      L.setText(st.cap2, T(tx`The base sphere \(S^2\) as an equal-area map: longitude across, and up the axis \(\cos\theta\), so latitudes crowd toward the poles. Each dot is a point whose fibre is drawn. Drag the gold point \(A\). Beyond \(\theta=${HOPF_MAX}^\circ\) (the shaded band) the fibres pass too close to the projection point to draw.`, tx`底空間の球面 \(S^2\) を正積図法で描いたものです。横が経度、縦の軸は \(\cos\theta\) なので、緯線は極に近いほど詰まります。点の一つ一つが、ファイバーを描いている点です。金色の点 \(A\) をドラッグしてください。\(\theta=${HOPF_MAX}^\circ\) より南（色をつけた帯）では、ファイバーが射影の中心に近づきすぎるので描きません。`));
+      L.setText(st.cap1, T(tx`The 3-sphere \(S^3\subset\mathbb C^2\), stereographically projected into space from the point \((0,0,0,1)\). Each closed curve is one fiber of the Hopf map \(\pi:S^3\to S^2\), the circle \(\{(e^{it}z_1,e^{it}z_2)\}\) lying over a single point of the base sphere, and its color is that point's color on the map. The thin vertical axis is the fiber over the south pole: a circle through the point at infinity. ${mode === 0 ? 'Every pair of fibres is linked exactly once.' : mode === 1 ? 'The fibres over one circle of latitude fill a torus, each winding once round it each way.' : 'Three circles of latitude give three nested tori, filled by linked circles.'} Drag to rotate.`, tx`3 次元球面 \(S^3\subset\mathbb C^2\) を点 \((0,0,0,1)\) から空間へ立体射影したものです。閉じた曲線の一本一本がホップ写像 \(\pi:S^3\to S^2\) のファイバーで、底空間の球面の 1 点の上にある円 \(\{(e^{it}z_1,e^{it}z_2)\}\) です。色は右の地図でのその点の色です。細い縦の軸は南極の上のファイバーで、無限遠点を通る円です。${mode === 0 ? 'どの 2 本のファイバーもちょうど 1 回絡み合っています。' : mode === 1 ? '一つの緯度の円の上のファイバーはトーラスを埋め、どれもトーラスを縦横に 1 回ずつ巻きます。' : '三つの緯度の円から入れ子の三つのトーラスができ、絡み合う円で埋め尽くされます。'}ドラッグすると回転します。`));
+      L.setText(st.cap2, T(tx`The base sphere \(S^2\) as an equal-area map: longitude across, and up the axis \(\cos\theta\), so latitudes crowd toward the poles. Each dot is a point whose fiber is drawn. Drag the gold point \(A\). Beyond \(\theta=${HOPF_MAX}^\circ\) (the shaded band) the fibers pass too close to the projection point to draw.`, tx`底空間の球面 \(S^2\) を正積図法で描いたものです。横が経度、縦の軸は \(\cos\theta\) なので、緯線は極に近いほど詰まります。点の一つ一つが、ファイバーを描いている点です。金色の点 \(A\) をドラッグしてください。\(\theta=${HOPF_MAX}^\circ\) より南（色をつけた帯）では、ファイバーが射影の中心に近づきすぎるので描きません。`));
 
       // the base map
       st.g2.replaceChildren();
@@ -295,7 +295,7 @@
       // linking numbers and the torus
       const A = fibre(th, ph, 200), items = [];
       const lkWith = (t2, p2) => (angDist([th, ph], [t2, p2]) < 2 * DEG ? null : linking(A, fibre(t2, p2, 200)));
-      const showLk = (x) => (x === null ? T('same fibre', '同じファイバー') : tx`\(${fmt(x, 3)}\)`);
+      const showLk = (x) => (x === null ? T('same fiber', '同じファイバー') : tx`\(${fmt(x, 3)}\)`);
       items.push({ k: T(tx`base point \(A\)`, tx`底空間の点 \(A\)`), v: tx`\(\theta=${fmt(v.th, 0)}^\circ,\ \varphi=${fmt(v.ph, 0)}^\circ\)` });
       if (mode === 0) {
         items.push({ k: T(tx`Gauss linking integral, \(\pi^{-1}(A)\) with \(\pi^{-1}(N)\)`, tx`ガウスの絡み数積分、\(\pi^{-1}(A)\) と \(\pi^{-1}(N)\)`), v: showLk(lkWith(0, 0)), tone: 'key' });
@@ -304,22 +304,22 @@
       } else {
         const R = torusRadii(th);
         items.push({ k: T(tx`torus over the latitude of \(A\): \(R=1/\cos\tfrac\theta2,\ r=\tan\tfrac\theta2\)`, tx`\(A\) の緯度の上のトーラス：\(R=1/\cos\tfrac\theta2,\ r=\tan\tfrac\theta2\)`), v: tx`\(R=${fmt(R.R, 3)},\ r=${fmt(R.r, 3)}\)`, tone: 'key' });
-        items.push({ k: T(tx`Gauss linking integral with the next fibre on the torus`, tx`同じトーラスの隣のファイバーとのガウスの絡み数積分`), v: showLk(th < 2 * DEG ? null : linking(A, fibre(th, ph + TAU / (mode === 1 ? 16 : 10), 200))), tone: 'key' });
+        items.push({ k: T(tx`Gauss linking integral with the next fiber on the torus`, tx`同じトーラスの隣のファイバーとのガウスの絡み数積分`), v: showLk(th < 2 * DEG ? null : linking(A, fibre(th, ph + TAU / (mode === 1 ? 16 : 10), 200))), tone: 'key' });
       }
       { let e = 0; for (let i = 0; i < 24; i++) { const q = hopfMap(hopf4(th, ph, (i / 24) * TAU)), s = sph(th, ph); e = Math.max(e, Math.hypot(q[0] - s[0], q[1] - s[1], q[2] - s[2])); }
-        items.push({ k: T(tx`largest \(|\pi(p)-A|\) over the fibre`, tx`ファイバー上での \(|\pi(p)-A|\) の最大値`), v: tx`\(${e < 1e-13 ? '<10^{-13}' : e.toExponential(1).replace(/e(-?\d+)/, '\\times10^{$1}')}\)`, tone: 'good' }); }
+        items.push({ k: T(tx`largest \(|\pi(p)-A|\) over the fiber`, tx`ファイバー上での \(|\pi(p)-A|\) の最大値`), v: tx`\(${e < 1e-13 ? '<10^{-13}' : e.toExponential(1).replace(/e(-?\d+)/, '\\times10^{$1}')}\)`, tone: 'good' }); }
       ctx.readout(items, mode === 0
-        ? T(tx`Distinct fibres never meet, yet no two can be pulled apart: the linking number is \(1\) for every pair, which is why \(S^3\) is not \(S^2\times S^1\), where fibres would be unlinked.`, tx`異なるファイバーは決して交わりませんが、どの 2 本も引き離せません。どの組でも絡み数は \(1\) です。これが \(S^3\) が \(S^2\times S^1\) でない理由で、直積ならファイバーは絡みません。`)
+        ? T(tx`Distinct fibers never meet, yet no two can be pulled apart: the linking number is \(1\) for every pair, which is why \(S^3\) is not \(S^2\times S^1\), where fibers would be unlinked.`, tx`異なるファイバーは決して交わりませんが、どの 2 本も引き離せません。どの組でも絡み数は \(1\) です。これが \(S^3\) が \(S^2\times S^1\) でない理由で、直積ならファイバーは絡みません。`)
         : T(tx`At the equator, \(\theta=90^\circ\), the torus is the image of the Clifford torus with \(R=\sqrt2\) and \(r=1\). As \(A\) moves toward the north pole the torus shrinks onto the unit circle; toward the south pole it swells toward the axis.`, tx`赤道 \(\theta=90^\circ\) ではトーラスはクリフォード・トーラスの像で、\(R=\sqrt2\)、\(r=1\) です。\(A\) を北極に近づけるとトーラスは単位円に縮み、南極に近づけると軸に向かってふくらみます。`));
 
-      const legs = [{ c: 'hl', label: T(tx`fibre over \(A\)`, tx`\(A\) の上のファイバー`) }];
-      if (mode === 0) legs.push({ c: 'c1', label: T(tx`fibre over the north pole \(N\)`, tx`北極 \(N\) の上のファイバー`) }, { c: 'c3', label: T(tx`fibre over \(E\) on the equator`, tx`赤道上の \(E\) の上のファイバー`) });
-      legs.push({ c: 'muted', label: T('fibre over the south pole (the axis)', '南極の上のファイバー（軸）') });
+      const legs = [{ c: 'hl', label: T(tx`fiber over \(A\)`, tx`\(A\) の上のファイバー`) }];
+      if (mode === 0) legs.push({ c: 'c1', label: T(tx`fiber over the north pole \(N\)`, tx`北極 \(N\) の上のファイバー`) }, { c: 'c3', label: T(tx`fiber over \(E\) on the equator`, tx`赤道上の \(E\) の上のファイバー`) });
+      legs.push({ c: 'muted', label: T('fiber over the south pole (the axis)', '南極の上のファイバー（軸）') });
       st.leg.replaceChildren(); L.legend(st.leg, legs);
 
       L.view3d(ctx, v, {
         host: st.v3, aspect: 0.82, maxH: 560, camera: [7.4, -8.8, 5.6], target: [0, 0, 0.1], fov: 33,
-        label: T('3D picture of Hopf fibres in stereographically projected S3. Drag to rotate.', '立体射影した S3 の中のホップ・ファイバーの 3D 図。ドラッグで回転します。'),
+        label: T('3D picture of Hopf fibers in stereographically projected S3. Drag to rotate.', '立体射影した S3 の中のホップ・ファイバーの 3D 図。ドラッグで回転します。'),
         init(S) {
           st.flat = false; st.S = S;
           st.tubes = seq(30, () => S.tube([[0, 0, 0], [0, 0, 0.001]], { r: 0.042, c: 'c1', closed: true }));
@@ -347,7 +347,7 @@
           const fb = L.fig(st.v3, { x: [-5, 5], y: [-4, 4], equal: true, axes: false, grid: false, maxH: 460 });
           fb.seg(P2([0, 0, -5]), P2([0, 0, 5]), { c: 'muted', w: 1.2 });
           for (const F of c.list) { const ln = fb.line(fibre(F.th, F.ph, 160).map(P2), { c: F.tok || 'c1', w: F.main ? 3 : 1.8, closed: true }); if (!F.tok) ln.style.stroke = rgbCss(L.cmaps.phase(F.ph)); }
-          L.h('p', 'lab-cap', st.v3, T('The same fibres seen from one direction, drawn flat.', '同じファイバーを一方向から見て平面に描いたものです。'));
+          L.h('p', 'lab-cap', st.v3, T('The same fibers seen from one direction, drawn flat.', '同じファイバーを一方向から見て平面に描いたものです。'));
         },
       });
     },
@@ -369,7 +369,7 @@
       const Fr = capFrame(cth, cph), pts = capLoop(cth, cph, rho, N), g = gaugeFor(cth, rho), al = liftPhases(pts, g).map((a) => n * a);
       const Om = capSolidAngle(rho), hol = wrapPi(al[N]), want = wrapPi((n * Om) / 2);
       L.setText(cap1, T(tx`The base sphere as an equal-area map, so the area of the tinted cap on the map is its solid angle \(\Omega\). The orange loop is the cap's edge, run anticlockwise as seen from outside the sphere. Drag the blue point to move the cap and the gold point to change its angular radius \(\rho\); Play carries the lift round the loop.`, tx`底空間の球面を正積図法で描いたので、色をつけた帽子の地図上の面積がそのまま立体角 \(\Omega\) です。オレンジのループは帽子の縁で、球面の外から見て反時計回りにたどります。青い点をドラッグすると帽子が動き、金色の点をドラッグすると角半径 \(\rho\) が変わります。再生するとループに沿って持ち上げが進みます。`));
-      L.setText(cap2, T(tx`The fibre circle over the starting point, in ${TOTAL[n][0]}. The lift leaves from the teal point, moves only horizontally, never along a fibre, and returns turned by the holonomy \(\alpha\). Mid-way the angle is read against one fixed local section; only the final value is independent of that choice.`, tx`${TOTAL[n][1]}における、出発点の上のファイバーの円です。持ち上げは青緑の点から出発し、水平にだけ動いて、ファイバーに沿っては決して動かず、ホロノミー \(\alpha\) だけ回って戻ります。途中の角度は一つの局所切断を基準に読んだもので、その選び方によらないのは最後の値だけです。`));
+      L.setText(cap2, T(tx`The fiber circle over the starting point, in ${TOTAL[n][0]}. The lift leaves from the teal point, moves only horizontally, never along a fiber, and returns turned by the holonomy \(\alpha\). Mid-way the angle is read against one fixed local section; only the final value is independent of that choice.`, tx`${TOTAL[n][1]}における、出発点の上のファイバーの円です。持ち上げは青緑の点から出発し、水平にだけ動いて、ファイバーに沿っては決して動かず、ホロノミー \(\alpha\) だけ回って戻ります。途中の角度は一つの局所切断を基準に読んだもので、その選び方によらないのは最後の値だけです。`));
       L.setText(cap3, T(tx`Holonomy against the enclosed solid angle: the line is \(n\Omega/2\) reduced to \((-\pi,\pi]\), the dot the integrated lift. Drag the dot along the line.`, tx`ホロノミーと囲まれた立体角の関係です。線は \(n\Omega/2\) を \((-\pi,\pi]\) に直したもの、点は持ち上げを積分した値です。点を線に沿ってドラッグしてください。`));
 
       // the base map
@@ -380,8 +380,8 @@
       fm.line(breakWrap(mp, 'x'), { c: 'c2', w: 2.4 });
       for (const q of [0.125, 0.375, 0.625, 0.875]) { const i = Math.round(q * N), a = mp[i], b = mp[i + 4]; if (Math.abs(b[0] - a[0]) < PI && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-3) fm.arrow(a, b, { c: 'c2', w: 2.4, layer: 'main' }); }
       const ctrX = Math.abs(Math.sin(cth)) < 1e-9 ? 0 : wrapPi(cph);
-      fm.handle(ctrX, Math.cos(cth), { c: 'c1', label: T('centre of the cap', '帽子の中心'), onDrag: (x, y) => { ctx.set('cph', Math.round(x / DEG), true); ctx.set('cth', clamp(Math.round(Math.acos(clamp(y, -1, 1)) / DEG), 0, 180)); } });
-      fm.handle(mp[0][0], mp[0][1], { c: 'hl', label: T(tx`starting point, at angular distance \(\rho\) from the centre`, tx`出発点、中心からの角距離 \(\rho\)`), onDrag: (x, y) => { const s = Math.sqrt(Math.max(0, 1 - y * y)), q = [s * Math.cos(x), s * Math.sin(x), clamp(y, -1, 1)]; ctx.set('rho', clamp(Math.round(Math.acos(clamp(dot3(q, cc), -1, 1)) / DEG), 5, 175)); } });
+      fm.handle(ctrX, Math.cos(cth), { c: 'c1', label: T('center of the cap', '帽子の中心'), onDrag: (x, y) => { ctx.set('cph', Math.round(x / DEG), true); ctx.set('cth', clamp(Math.round(Math.acos(clamp(y, -1, 1)) / DEG), 0, 180)); } });
+      fm.handle(mp[0][0], mp[0][1], { c: 'hl', label: T(tx`starting point, at angular distance \(\rho\) from the center`, tx`出発点、中心からの角距離 \(\rho\)`), onDrag: (x, y) => { const s = Math.sqrt(Math.max(0, 1 - y * y)), q = [s * Math.cos(x), s * Math.sin(x), clamp(y, -1, 1)]; ctx.set('rho', clamp(Math.round(Math.acos(clamp(dot3(q, cc), -1, 1)) / DEG), 5, 175)); } });
 
       // the fibre over the starting point
       const fd = L.fig(g2, { x: [-1.55, 1.55], y: [-1.22, 1.22], equal: true, axes: false, grid: false, maxH: 250 });
@@ -420,7 +420,7 @@
         { k: T(tx`Chern number \(c_1=\tfrac1{2\pi}\int_{S^2}F\)`, tx`チャーン数 \(c_1=\tfrac1{2\pi}\int_{S^2}F\)`), v: tx`\(${n}\)`, tone: 'key' },
         { k: T('local section used for the running angle', '途中の角度に使った局所切断'), v: g > 0 ? T('north gauge (smooth away from the south pole)', '北のゲージ（南極以外で滑らか）') : T('south gauge (smooth away from the north pole)', '南のゲージ（北極以外で滑らか）') },
       ], n === 0 ? T('In the trivial bundle the horizontal lift never turns: there is no curvature, and every loop comes home with holonomy zero.', '自明束では水平な持ち上げは決して回りません。曲率がないので、どのループもホロノミー 0 で戻ります。')
-        : T(tx`Shrink the loop round the point opposite the centre and \(\Omega\to4\pi\): the holonomy tends to \(2\pi n\), no turn at all, as it must for a loop that shrinks to a point. That forces \(\tfrac1{2\pi}\int F\) to be a whole number${n === 2 ? tx`; with \(n=2\) the turn is \(\Omega\), the rotation a parallel transported tangent vector picks up` : n === 1 ? tx`; for a spin-\(\tfrac12\) state this \(\Omega/2\) is the Berry phase, up to the sign convention` : ''}.`, tx`ループを中心の反対側の点のまわりで縮めると \(\Omega\to4\pi\) となり、ホロノミーは \(2\pi n\)、つまり回転なしに近づきます。1 点に縮むループならそうでなければなりません。このことから \(\tfrac1{2\pi}\int F\) は整数でなければならないのです${n === 2 ? tx`。\(n=2\) では回転は \(\Omega\) で、接ベクトルを平行移動したときの回転と同じです` : n === 1 ? tx`。スピン \(\tfrac12\) の状態では、符号の約束を除いて、この \(\Omega/2\) がベリー位相です` : ''}。`));
+        : T(tx`Shrink the loop round the point opposite the center and \(\Omega\to4\pi\): the holonomy tends to \(2\pi n\), no turn at all, as it must for a loop that shrinks to a point. That forces \(\tfrac1{2\pi}\int F\) to be a whole number${n === 2 ? tx`; with \(n=2\) the turn is \(\Omega\), the rotation a parallel transported tangent vector picks up` : n === 1 ? tx`; for a spin-\(\tfrac12\) state this \(\Omega/2\) is the Berry phase, up to the sign convention` : ''}.`, tx`ループを中心の反対側の点のまわりで縮めると \(\Omega\to4\pi\) となり、ホロノミーは \(2\pi n\)、つまり回転なしに近づきます。1 点に縮むループならそうでなければなりません。このことから \(\tfrac1{2\pi}\int F\) は整数でなければならないのです${n === 2 ? tx`。\(n=2\) では回転は \(\Omega\) で、接ベクトルを平行移動したときの回転と同じです` : n === 1 ? tx`。スピン \(\tfrac12\) の状態では、符号の約束を除いて、この \(\Omega/2\) がベリー位相です` : ''}。`));
     },
   };
 })();

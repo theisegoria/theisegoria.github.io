@@ -10,7 +10,7 @@
     (r) => {
       const i = r.int(0, 3), dpi = DPI[i], form = r.int(0, 1);
       return form === 0 ? {
-        q: [`How far apart are neighbouring dots at $${dpi}$ dots per inch, in micrometres? (One inch is $25.4$ mm.)`, `$${dpi}$ dpi では、隣り合うドットの間隔は何マイクロメートルですか。（1 インチは $25.4$ mm です。）`],
+        q: [`How far apart are neighboring dots at $${dpi}$ dots per inch, in micrometers? (One inch is $25.4$ mm.)`, `$${dpi}$ dpi では、隣り合うドットの間隔は何マイクロメートルですか。（1 インチは $25.4$ mm です。）`],
         a: { type: 'num', v: 25400 / dpi, rel: 0.01, unit: UM }, hint: ['Divide the inch by the number of dots.', '1 インチをドットの数で割ります。'],
         sol: [[`$25\\,400\\ \\mu\\mathrm{m}/${dpi}$.`, `$25\\,400\\ \\mu\\mathrm{m}/${dpi}$ を計算します。`], [`$${n(25400 / dpi, 1)}$ µm; a human hair is about $70$ µm.`, `$${n(25400 / dpi, 1)}$ µm です。人の髪の毛は約 $70$ µm です。`]], set: { dpi: i },
       } : {
@@ -22,7 +22,7 @@
     (r) => {
       const V = r.pick([1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 20, 30]), d = Math.cbrt((6000 * V) / Math.PI);
       return {
-        q: [`What is the diameter, in micrometres, of a spherical ink drop of volume $${n(V, 1)}$ pL? ($1$ pL $= 1000\\ \\mu\\mathrm{m}^3$.)`, `体積 $${n(V, 1)}$ pL の球形のインクの液滴の直径は、何マイクロメートルですか。（$1$ pL $= 1000\\ \\mu\\mathrm{m}^3$）`],
+        q: [`What is the diameter, in micrometers, of a spherical ink drop of volume $${n(V, 1)}$ pL? ($1$ pL $= 1000\\ \\mu\\mathrm{m}^3$.)`, `体積 $${n(V, 1)}$ pL の球形のインクの液滴の直径は、何マイクロメートルですか。（$1$ pL $= 1000\\ \\mu\\mathrm{m}^3$）`],
         a: { type: 'num', v: d, rel: 0.01, unit: UM }, hint: ['$V = \\pi d^3/6$.', '$V = \\pi d^3/6$ です。'],
         sol: [[`$d^3 = 6V/\\pi = 6\\times${n(V * 1000, 0)}/\\pi = ${n((6000 * V) / Math.PI, 0)}\\ \\mu\\mathrm{m}^3$.`, `$d^3 = 6V/\\pi = 6\\times${n(V * 1000, 0)}/\\pi = ${n((6000 * V) / Math.PI, 0)}\\ \\mu\\mathrm{m}^3$ です。`], [`$d = ${n(d, 1)}$ µm.`, `$d = ${n(d, 1)}$ µm です。`]], set: { vol: V },
       };
@@ -31,12 +31,12 @@
       const form = r.int(0, 1);
       if (form === 0) { const i = r.int(0, 3), dpi = DPI[i], beta = r.pick([1.5, 1.8, 2, 2.2, 2.5]), need = (Math.SQRT2 * 25400) / dpi, dd = need / beta, V = (Math.PI * dd ** 3) / 6000; return {
         q: [`On paper where a drop spreads to $${n(beta, 1)}$ times its diameter, what is the smallest drop, in picolitres, whose dots leave no white on a $${dpi}$ dpi grid?`, `液滴が直径の $${n(beta, 1)}$ 倍に広がる紙の上で、$${dpi}$ dpi の格子に白を残さない最小の液滴は何ピコリットルですか。`],
-        a: { type: 'num', v: V, rel: 0.04, unit: ['pL', 'pL（ピコリットル）'] }, hint: ['The dot must reach the centre of the square between four grid points: $d_{\\rm dot} = \\sqrt2\\,p$.', 'ドットは、四つの格子点の間の正方形の中心に届かなければなりません。$d_{\\rm dot} = \\sqrt2\\,p$ です。'],
+        a: { type: 'num', v: V, rel: 0.04, unit: ['pL', 'pL（ピコリットル）'] }, hint: ['The dot must reach the center of the square between four grid points: $d_{\\rm dot} = \\sqrt2\\,p$.', 'ドットは、四つの格子点の間の正方形の中心に届かなければなりません。$d_{\\rm dot} = \\sqrt2\\,p$ です。'],
         sol: [[`$p = ${n(25400 / dpi, 1)}$ µm, so the dot must be $${n(need, 1)}$ µm and the drop $${n(dd, 1)}$ µm.`, `$p = ${n(25400 / dpi, 1)}$ µm なので、ドットは $${n(need, 1)}$ µm、液滴は $${n(dd, 1)}$ µm でなければなりません。`], [`$V = \\pi d^3/6 = ${n(V * 1000, 0)}\\ \\mu\\mathrm{m}^3 = ${n(V, 2)}$ pL.`, `$V = \\pi d^3/6 = ${n(V * 1000, 0)}\\ \\mu\\mathrm{m}^3 = ${n(V, 2)}$ pL です。`]], set: { dpi: i, beta },
       }; }
       const u = r.step(0.4, 1.5, 0.1), h = r.step(0.8, 2, 0.1), v = r.step(5, 12, 1), off = (u * h) / v * 1000;
       return {
-        q: [`A head moving at $${n(u, 1)}$ m/s fires drops at $${v}$ m/s across a $${n(h, 1)}$ mm gap. By how much do drops fired on the outward pass and on the return pass, from the same head position, miss each other on the paper? Answer in micrometres.`, `$${n(u, 1)}$ m/s で動くヘッドが、$${n(h, 1)}$ mm のすき間を隔てて $${v}$ m/s で液滴を打ちます。同じヘッドの位置から行きと戻りで打った液滴は、紙の上でどれだけずれますか。マイクロメートルで答えてください。`],
+        q: [`A head moving at $${n(u, 1)}$ m/s fires drops at $${v}$ m/s across a $${n(h, 1)}$ mm gap. By how much do drops fired on the outward pass and on the return pass, from the same head position, miss each other on the paper? Answer in micrometers.`, `$${n(u, 1)}$ m/s で動くヘッドが、$${n(h, 1)}$ mm のすき間を隔てて $${v}$ m/s で液滴を打ちます。同じヘッドの位置から行きと戻りで打った液滴は、紙の上でどれだけずれますか。マイクロメートルで答えてください。`],
         a: { type: 'num', v: 2 * off, rel: 0.02, unit: UM }, hint: ['Each drop drifts $uh/v$, in opposite directions on the two passes.', '液滴は $uh/v$ だけずれ、行きと戻りで逆向きになります。'],
         sol: [[`Flight time: $${n(h, 1)}\\ \\mathrm{mm}/${v}\\ \\mathrm{m/s} = ${n((h / v) * 1000, 0)}$ µs; drift: $${n(u, 1)}\\times${n((h / v) * 1000, 0)} = ${n(off, 0)}$ µm.`, `飛行時間は $${n(h, 1)}\\ \\mathrm{mm}/${v}\\ \\mathrm{m/s} = ${n((h / v) * 1000, 0)}$ µs、ずれは $${n(u, 1)}\\times${n((h / v) * 1000, 0)} = ${n(off, 0)}$ µm です。`], [`The two passes differ by twice that: $${n(2 * off, 0)}$ µm.`, `行きと戻りの差はその 2 倍で、$${n(2 * off, 0)}$ µm です。`]], set: { u, h, vd: v },
       };
@@ -63,7 +63,7 @@
     (r) => {
       const w = r.pick([25, 30, 35, 40, 50, 60]), pix = r.pick([21.2, 42.3, 84.7]), x = Math.SQRT2 * (pix / 2) / w, frac = (() => { const s = Math.sign(x), a = Math.abs(x), t = 1 / (1 + 0.3275911 * a); return s * (1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-a * a)); })();
       return {
-        q: [`A Gaussian laser spot of $1/e^2$ radius $${w}$ µm is switched on for one pixel $${n(pix, 1)}$ µm wide. The exposure at the centre of that pixel is the fraction $\\operatorname{erf}(\\sqrt2\\,(p/2)/w)$ of the full value. Given $\\operatorname{erf}(${n(x, 3)}) = ${n(frac, 3)}$, what percentage of full exposure does the centre of a single pixel receive?`, `$1/e^2$ 半径が $${w}$ µm のガウス型のレーザースポットを、幅 $${n(pix, 1)}$ µm の 1 画素の間だけ点灯させます。その画素の中心での露光量は、最大値の $\\operatorname{erf}(\\sqrt2\\,(p/2)/w)$ 倍です。$\\operatorname{erf}(${n(x, 3)}) = ${n(frac, 3)}$ として、1 画素の中心が受ける露光量は最大値の何パーセントですか。`],
+        q: [`A Gaussian laser spot of $1/e^2$ radius $${w}$ µm is switched on for one pixel $${n(pix, 1)}$ µm wide. The exposure at the center of that pixel is the fraction $\\operatorname{erf}(\\sqrt2\\,(p/2)/w)$ of the full value. Given $\\operatorname{erf}(${n(x, 3)}) = ${n(frac, 3)}$, what percentage of full exposure does the center of a single pixel receive?`, `$1/e^2$ 半径が $${w}$ µm のガウス型のレーザースポットを、幅 $${n(pix, 1)}$ µm の 1 画素の間だけ点灯させます。その画素の中心での露光量は、最大値の $\\operatorname{erf}(\\sqrt2\\,(p/2)/w)$ 倍です。$\\operatorname{erf}(${n(x, 3)}) = ${n(frac, 3)}$ として、1 画素の中心が受ける露光量は最大値の何パーセントですか。`],
         a: { type: 'num', v: 100 * frac, rel: 0.02, unit: ['%', '%（パーセント）'] }, hint: ['Check that the argument matches, then read off the value.', '引数が合っていることを確かめて、値を読み取ります。'],
         sol: [[`$\\sqrt2\\times${n(pix / 2, 2)}/${w} = ${n(x, 3)}$, the argument given.`, `$\\sqrt2\\times${n(pix / 2, 2)}/${w} = ${n(x, 3)}$ で、与えられた引数と一致します。`], [`$${n(100 * frac, 0)}$ %: ${frac < 0.75 ? 'a single pixel is under-exposed, so isolated dots print thin or not at all' : 'nearly the full exposure'}.`, `$${n(100 * frac, 0)}$ % です。${frac < 0.75 ? '1 画素だけでは露光が不足するので、孤立した点は細く印刷されるか、まったく印刷されません' : 'ほぼ最大の露光量です'}。`]], set: { w },
       };

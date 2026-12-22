@@ -238,7 +238,7 @@
       }
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       const capt = [T('The trefoil as the closed braid σ₁σ₂σ₁σ₂. Press Play: a kink grows on the outer strand until it crosses itself.', '閉じた組みひも σ₁σ₂σ₁σ₂ として描いた三葉結び目です。再生を押すと、外側のひもにねじりが育ち、やがて自分自身と交わります。'),
-        T('The trefoil as the closed braid σ₁σ₂σ₁σ₂. Press Play: the inner strand is pushed across its neighbour and two crossings of opposite sign appear.', '閉じた組みひも σ₁σ₂σ₁σ₂ として描いた三葉結び目です。再生を押すと、内側のひもが隣のひもを越えて押し込まれ、符号が逆の交点が二つ現れます。'),
+        T('The trefoil as the closed braid σ₁σ₂σ₁σ₂. Press Play: the inner strand is pushed across its neighbor and two crossings of opposite sign appear.', '閉じた組みひも σ₁σ₂σ₁σ₂ として描いた三葉結び目です。再生を押すと、内側のひもが隣のひもを越えて押し込まれ、符号が逆の交点が二つ現れます。'),
         T('The trefoil as the closed braid σ₁(σ₂σ₁σ₂). Press Play: the middle strand slides across the crossing of the other two, σ₂σ₁σ₂ becoming σ₁σ₂σ₁.', '閉じた組みひも σ₁(σ₂σ₁σ₂) として描いた三葉結び目です。再生を押すと、真ん中のひもが他の二本の交点を越えて滑り、σ₂σ₁σ₂ が σ₁σ₂σ₁ になります。')][move];
       L.h('p', 'lab-cap', c1, capt);
       const R = 3.15, f = L.fig(c1, { x: [-R, R], y: [-R, R], equal: true, axes: false, maxH: 460 });
@@ -289,13 +289,13 @@
       const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
       const x0 = Math.min(...xs) - 0.35, x1 = Math.max(...xs) + 0.35, y0 = Math.min(...ys) - 0.35, y1 = Math.max(...ys) + 0.35;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(`${KNOTS[k].sym}, ${KNOTS[k].name[0]}. Click an arc to change its colour. A crossing is marked ✓ when its three arcs are all alike or all different.`, `${KNOTS[k].sym}、${KNOTS[k].name[1]}です。弧をクリックすると色が変わります。三本の弧がすべて同じかすべて異なる交点に ✓ が付きます。`));
+      L.h('p', 'lab-cap', c1, T(`${KNOTS[k].sym}, ${KNOTS[k].name[0]}. Click an arc to change its color. A crossing is marked ✓ when its three arcs are all alike or all different.`, `${KNOTS[k].sym}、${KNOTS[k].name[1]}です。弧をクリックすると色が変わります。三本の弧がすべて同じかすべて異なる交点に ✓ が付きます。`));
       const f = L.fig(c1, { x: [x0, x1], y: [y0, y1], equal: true, axes: false, maxH: 420 });
       const pcs = pieces(P, dg, 0.13);
       pcs.forEach((pts, a) => {
         f.line(pts, { c: COL[col[a]], w: 4.2 });
         const hit = f.line(pts, { c: 'ink', w: 26, op: 0, layer: 'over' });
-        hit.style.cursor = 'pointer'; hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', T(`Arc ${a}: change colour`, `弧 ${a}：色を変える`));
+        hit.style.cursor = 'pointer'; hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', T(`Arc ${a}: change color`, `弧 ${a}：色を変える`));
         const cycle = () => { col[a] = (col[a] + 1) % 3; ctx.redraw(); };
         hit.addEventListener('click', cycle); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(); } });
         const mid = pts[Math.floor(pts.length / 4)];
@@ -305,7 +305,7 @@
       dg.X.forEach((c, i) => { const good = rowOK(dg.M[i], col, 3); if (good) sat++; f.text(c.x, c.y, good ? '✓' : '✗', { small: true, c: 'ink', dx: 0, dy: -9, layer: 'over' }); });
       const valid = sat === dg.n, trivial = col.every((c) => c === col[0]);
       // right: the colouring matrix
-      L.h('p', 'lab-cap', c2, T('The colouring matrix: one row per crossing (2 at the over-arc, −1 at the two under-arcs), one column per arc. A colouring is valid when every row sums to 0 mod 3 with the colours as 0, 1, 2. The determinant is any (n−1)×(n−1) minor.', '彩色行列です。行が交点（上側の弧に 2、下側の二本の弧に −1）、列が弧です。色を 0, 1, 2 とみなして各行の和が mod 3 で 0 になるとき、彩色は正しいものです。行列式は任意の (n−1)×(n−1) 小行列式です。'));
+      L.h('p', 'lab-cap', c2, T('The coloring matrix: one row per crossing (2 at the over-arc, −1 at the two under-arcs), one column per arc. A coloring is valid when every row sums to 0 mod 3 with the colors as 0, 1, 2. The determinant is any (n−1)×(n−1) minor.', '彩色行列です。行が交点（上側の弧に 2、下側の二本の弧に −1）、列が弧です。色を 0, 1, 2 とみなして各行の和が mod 3 で 0 になるとき、彩色は正しいものです。行列式は任意の (n−1)×(n−1) 小行列式です。'));
       const rows = Math.max(1, dg.n), cols = Math.max(1, m), W = cols + 2.6, H = rows + 1.6;
       const g = L.fig(c2, { x: [0, W], y: [0, H], equal: true, axes: false, maxH: 300 });
       for (let a = 0; a < cols; a++) { g.rect(a + 0.55, H - 1, 0.9, 0.45, { c: COL[col[a]], fill: COL[col[a]], fo: 0.85, nostroke: true }); g.text(a + 1, H - 0.72, 'a' + sub(a), { small: true, c: 'plate' }).style.stroke = 'none'; }
@@ -326,8 +326,8 @@
         { k: T('determinant', '行列式'), v: String(dg.det), tone: 'key' },
         { k: `gcd(${q}, det)`, v: String(gq) },
         { k: T(`nontrivially ${q}-colourable`, `非自明な ${q}-彩色が可能`), v: can ? T('yes', 'はい') : T('no', 'いいえ'), tone: can ? 'good' : undefined },
-        { k: T(`${q}-colourings (brute force)`, `${q}-彩色の数（総当たり）`), v: String(st.counts[q]) },
-      ], T(`A knot is nontrivially n-colourable exactly when gcd(n, det) > 1. Tricolourings always number 3·3ʲ for some j, the 3 trivial ones included, so ${KNOTS[k].sym} has ${dg.tri}: ${dg.tri === 3 ? 'only the trivial colourings' : 'six nontrivial ones on top of the trivial three'}.`, `結び目が非自明に n-彩色できるのは、ちょうど gcd(n, det) > 1 のときです。三彩色の数はつねに、自明な 3 通りを含めて 3·3ʲ の形になるので、${KNOTS[k].sym} では ${dg.tri} 通りです。${dg.tri === 3 ? '自明な彩色しかありません。' : '自明な 3 通りに加えて非自明なものが 6 通りあります。'}`));
+        { k: T(`${q}-colorings (brute force)`, `${q}-彩色の数（総当たり）`), v: String(st.counts[q]) },
+      ], T(`A knot is nontrivially n-colorable exactly when gcd(n, det) > 1. Tricolourings always number 3·3ʲ for some j, the 3 trivial ones included, so ${KNOTS[k].sym} has ${dg.tri}: ${dg.tri === 3 ? 'only the trivial colourings' : 'six nontrivial ones on top of the trivial three'}.`, `結び目が非自明に n-彩色できるのは、ちょうど gcd(n, det) > 1 のときです。三彩色の数はつねに、自明な 3 通りを含めて 3·3ʲ の形になるので、${KNOTS[k].sym} では ${dg.tri} 通りです。${dg.tri === 3 ? '自明な彩色しかありません。' : '自明な 3 通りに加えて非自明なものが 6 通りあります。'}`));
     },
   };
 
@@ -406,7 +406,7 @@
           });
           st.leg.replaceChildren();
           const legend = L.seq(Math.min(d, 4), (i) => ({ c: COL4[i], label: d === 1 ? T('the knot', '結び目') : T(`component ${i + 1}`, `成分 ${i + 1}`) }));
-          if (d > 4) legend.push({ c: 'muted', label: T('colours repeat beyond four components', '成分が四つを超えると色を繰り返します') });
+          if (d > 4) legend.push({ c: 'muted', label: T('colors repeat beyond four components', '成分が四つを超えると色を繰り返します') });
           legend.push({ c: 'ink', label: T('meridian φ = 0', '子午線 φ = 0') }, { c: 'ink', dash: true, label: T('longitude θ = 0 (outer equator)', '経線 θ = 0（外側の赤道）') }, { kind: 'dot', c: 'hl', label: T('the bead', '玉') });
           L.legend(st.leg, legend);
           const isKnot = d === 1, alex = alexander(p, q), same = (a, b) => (p === a && q === b) || (p === b && q === a);
@@ -416,7 +416,7 @@
             { k: T('components gcd(p, q)', '成分の数 gcd(p, q)'), v: String(d), tone: d > 1 ? 'warn' : undefined },
             { k: T('crossings as a braid on p strands, q(p−1)', 'p 本の組みひもとしての交点 q(p−1)'), v: String(q * (p - 1)) },
             { k: T('crossing number min(p(q−1), q(p−1))', '交点数 min(p(q−1), q(p−1))'), v: String(crossingNumber(p, q)), tone: 'good' },
-            { k: T('genus of the fibre surface', 'ファイバー曲面の種数'), v: fmt(genus(p, q), 0) },
+            { k: T('genus of the fiber surface', 'ファイバー曲面の種数'), v: fmt(genus(p, q), 0) },
             { k: T('unknotting number (p−1)(q−1)/2', '結び目解消数 (p−1)(q−1)/2'), v: isKnot ? fmt(unknotting(p, q), 0) : T('knots only', '結び目のみ') },
             { k: 'Δ(t)', v: polyString(alex) },
             { k: T('braid word', '組みひもの語'), v: braidWord(p, q) },

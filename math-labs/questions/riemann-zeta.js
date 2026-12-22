@@ -119,7 +119,7 @@
           q: [`Expand $\\prod_{p \\le ${ps[k - 1]}} (1 - p^{-s})^{-1}$ as a Dirichlet series $\\sum a_m m^{-s}$. How many $m \\le ${M}$ have $a_m \\ne 0$?`, `$\\prod_{p \\le ${ps[k - 1]}} (1 - p^{-s})^{-1}$ をディリクレ級数 $\\sum a_m m^{-s}$ に展開します。$a_m \\ne 0$ となる $m \\le ${M}$ はいくつありますか。`],
           a: { type: 'int', v: sm.length },
           hint: ['Multiplying the geometric series produces every $m = ' + ps.map((p, i) => `${p}^{e_${i + 1}}`).join('\\,') + '$ exactly once.', '幾何級数を掛け合わせると、$m = ' + ps.map((p, i) => `${p}^{e_${i + 1}}`).join('\\,') + '$ の形の数がちょうど 1 回ずつ現れます。'],
-          sol: [[`Each $m$ whose prime factors all lie in $\\{${ps.join(',')}\\}$ appears once, with $a_m = 1$, by unique factorisation; every other $m$ is absent.`, `素因数分解の一意性により、素因数がすべて $\\{${ps.join(',')}\\}$ に入る $m$ はそれぞれ 1 回だけ $a_m = 1$ で現れ、それ以外の $m$ は現れません。`],
+          sol: [[`Each $m$ whose prime factors all lie in $\\{${ps.join(',')}\\}$ appears once, with $a_m = 1$, by unique factorization; every other $m$ is absent.`, `素因数分解の一意性により、素因数がすべて $\\{${ps.join(',')}\\}$ に入る $m$ はそれぞれ 1 回だけ $a_m = 1$ で現れ、それ以外の $m$ は現れません。`],
             [`Up to $${M}$ these are $${sm.join(', ')}$: $${sm.length}$ numbers. Letting the list of primes grow to all primes recovers every $m$, which is Euler's product formula.`, `$${M}$ までのそれらは $${sm.join(', ')}$ の $${sm.length}$ 個です。素数の列をすべての素数まで伸ばすとすべての $m$ が現れ、これがオイラー積の公式です。`]],
           set: { np: k },
         };

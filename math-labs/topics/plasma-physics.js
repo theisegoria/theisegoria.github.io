@@ -86,7 +86,7 @@
           f.circle(cen[0], y0 + sgn * rL, rL, { c: 'muted', w: 1.2, dash: '4 4', op: 0.8 });
           f.dot(cen[0], cen[1], { c: 'c1', r: 3.5, layer: 'main' });
           const lx = cen[0] - Math.min(rL, 2);
-          f.text(lx, cen[1], T('guiding centre', '案内中心'), { small: true, anchor: 'end', dx: -6, dy: 4, c: 'c1', layer: 'main' });
+          f.text(lx, cen[1], T('guiding center', '案内中心'), { small: true, anchor: 'end', dx: -6, dy: 4, c: 'c1', layer: 'main' });
           f.seg([lx, cen[1]], [cen[0], cen[1]], { c: 'c1', w: 1, dash: '2 3', op: 0.7, layer: 'main' });
           const rr = Math.min(rL * 0.55, 1.1) / rL;
           const arc = L.sample(0.08 * TT, 0.3 * TT, 30, (t) => { const p = pos(t); return [cen[0] + rr * (p[0] - cen[0]), cen[1] + rr * (p[1] - cen[1])]; });
@@ -111,7 +111,7 @@
         g.dot(w, w, { c: 'hl', r: 6 });
         if (!straight && rL < yM) g.dot(w, rL, { c: 'hl', r: 6 });
         g.handle(w, 0, { c: 'hl', r: 7, axis: 'x', bounds: [-qM, qM, -yM, yM], snap: 0.05, label: T('Charge-to-mass ratio q/m', '電荷質量比 q/m'), onDrag: (x) => ctx.set('ratio', x) });
-        L.legend(st.leg, [{ c: 'c1', label: T('orbit of this particle; rₗ against q/m', 'この粒子の軌道・q/m に対する rₗ') }, { c: 'muted', dash: true, label: T('same particle with the opposite charge', '電荷の符号だけ逆の粒子') }, { c: 'c3', label: T('velocity v', '速度 v') }, { c: 'c2', label: T('force qv × B, toward the guiding centre; ω against q/m', '力 qv × B（案内中心向き）・q/m に対する ω') }, { kind: 'dot', c: 'hl', label: T('particle; current q/m', '粒子・現在の q/m') }]);
+        L.legend(st.leg, [{ c: 'c1', label: T('orbit of this particle; rₗ against q/m', 'この粒子の軌道・q/m に対する rₗ') }, { c: 'muted', dash: true, label: T('same particle with the opposite charge', '電荷の符号だけ逆の粒子') }, { c: 'c3', label: T('velocity v', '速度 v') }, { c: 'c2', label: T('force qv × B, toward the guiding center; ω against q/m', '力 qv × B（案内中心向き）・q/m に対する ω') }, { kind: 'dot', c: 'hl', label: T('particle; current q/m', '粒子・現在の q/m') }]);
         const pitch = straight ? Infinity : vpar * TT;
         ctx.readout([{ k: T('cyclotron frequency ω = qB/m', 'サイクロトロン角振動数 ω = qB/m'), v: fmt(w, 3) }, { k: T('Larmor radius v⊥/|ω|', 'ラーマー半径 v⊥/|ω|'), v: straight ? '∞' : fmt(rL, 3), tone: 'key' }, { k: T('period 2π/|ω|', '周期 2π/|ω|'), v: straight ? '∞' : fmt(TT, 3) }, { k: T('pitch v∥ · 2π/|ω|', 'ピッチ v∥ · 2π/|ω|'), v: straight ? '∞' : fmt(pitch, 3) }, { k: T('sense seen from +B', '+B 側から見た向き'), v: straight ? T('no turning', '曲がらない') : sgn > 0 ? T('clockwise', '時計回り') : T('counterclockwise', '反時計回り') }],
           T('B = 1, pointing up in the 3D view and out of the page in the plan. Positive charges circle clockwise seen from the tip of B, negative ones counterclockwise; the radius depends only on |q|/m and v⊥, the pitch on v∥, and the speed never changes.', 'B = 1 で、3D 図では上向き、平面図では紙面から手前向きです。B の先端側から見て正電荷は時計回り、負電荷は反時計回りに回ります。半径は |q|/m と v⊥ だけで、ピッチは v∥ で決まり、速さは変わりません。'));
@@ -165,7 +165,7 @@
           st.ghost = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'muted', opacity: 0.6 });
           st.shadow = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'c1', opacity: 0.45 });
           st.gc = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'c1', opacity: 0.8 });
-          st.gcLab = S.label(T('guiding centre', '案内中心'), [0, 0, 0], { small: true, c: 'c1', align: 'middle' });
+          st.gcLab = S.label(T('guiding center', '案内中心'), [0, 0, 0], { small: true, c: 'c1', align: 'middle' });
           st.ball = S.sphere([0, 0, 0], 0.11, { c: 'hl', glow: 0.3 });
           st.vArr = S.arrow([0, 0, 0], [0, 0, 1], { c: 'c3', r: 0.03 });
           st.fArr = S.arrow([0, 0, 0], [0, 0, 1], { c: 'c2', r: 0.03 });

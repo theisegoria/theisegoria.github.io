@@ -52,7 +52,7 @@
         return {
           q: [`Integrate $\\omega = -y\\,dx + x\\,dy$ ${intro[0]}. Give three decimals.`, `$\\omega = -y\\,dx + x\\,dy$ を${intro[1]}積分してください（小数第3位まで）。`],
           a: { type: 'num', v, tol: 0.0015 },
-          hint: ['Parametrise $x = 0.35 + r\\cos t$, $y = 0.2 + r\\sin t$ and pull $\\omega$ back to $dt$.', '$x = 0.35 + r\\cos t$、$y = 0.2 + r\\sin t$ とおき、$\\omega$ を $dt$ に引き戻します。'],
+          hint: ['Parametrize $x = 0.35 + r\\cos t$, $y = 0.2 + r\\sin t$ and pull $\\omega$ back to $dt$.', '$x = 0.35 + r\\cos t$、$y = 0.2 + r\\sin t$ とおき、$\\omega$ を $dt$ に引き戻します。'],
           sol: [[`$\\omega(\\dot\\gamma) = r^2 + r(0.35\\cos t + 0.2\\sin t)$ with $r = ${n(rad)}$.`, `$r = ${n(rad)}$ として $\\omega(\\dot\\gamma) = r^2 + r(0.35\\cos t + 0.2\\sin t)$ です。`], [`Integrate from $0$ to $\\Theta = ${n(Th, 4)}$: $r^2\\Theta + r\\big(0.35\\sin\\Theta + 0.2(1 - \\cos\\Theta)\\big) = ${n(v, 4)}$.`, `$0$ から $\\Theta = ${n(Th, 4)}$ まで積分すると $r^2\\Theta + r\\big(0.35\\sin\\Theta + 0.2(1 - \\cos\\Theta)\\big) = ${n(v, 4)}$ です。`], ['Over whole turns the center terms cancel and only $2\\pi r^2$ per turn remains, as Stokes predicts.', '整数周では中心に由来する項が打ち消し合い、ストークスの定理どおり1周あたり $2\\pi r^2$ だけが残ります。']],
           set: { field: 1, radius: rad, turns: tau },
         };
@@ -149,7 +149,7 @@
       if (form === 0) {
         const rad = r.step(0.2, 1.5, 0.1), o = r.pick([1, -1]), v = o * centred(rad);
         return {
-          q: [`Centre the disk at the origin with radius $${n(rad)}$ and ${o > 0 ? 'counterclockwise' : 'clockwise'} orientation. Find $\\oint_{\\partial S}\\omega$ for the lab's $\\omega$, to four decimals.`, `円板の中心を原点に、半径を $${n(rad)}$、向きを${o > 0 ? '反時計回り' : '時計回り'}にします。この実験の $\\omega$ について $\\oint_{\\partial S}\\omega$ を小数第4位まで求めてください。`],
+          q: [`Center the disk at the origin with radius $${n(rad)}$ and ${o > 0 ? 'counterclockwise' : 'clockwise'} orientation. Find $\\oint_{\\partial S}\\omega$ for the lab's $\\omega$, to four decimals.`, `円板の中心を原点に、半径を $${n(rad)}$、向きを${o > 0 ? '反時計回り' : '時計回り'}にします。この実験の $\\omega$ について $\\oint_{\\partial S}\\omega$ を小数第4位まで求めてください。`],
           a: { type: 'num', v, tol: 1e-4 },
           hint: ['Use $\\iint d\\omega$ in polar coordinates; the $0.8x$ term averages to zero over a centered disk.', '$\\iint d\\omega$ を極座標で計算します。$0.8x$ の項は中心をもつ円板上で平均が 0 です。'],
           sol: [['$\\iint_S (1 - \\rho^2 + 0.8\\rho\\cos\\phi)\\,\\rho\\,d\\rho\\,d\\phi = 2\\pi\\left(\\tfrac{r^2}{2} - \\tfrac{r^4}{4}\\right) = \\pi r^2 - \\tfrac{\\pi}{2}r^4$.', '$\\iint_S (1 - \\rho^2 + 0.8\\rho\\cos\\phi)\\,\\rho\\,d\\rho\\,d\\phi = 2\\pi\\left(\\tfrac{r^2}{2} - \\tfrac{r^4}{4}\\right) = \\pi r^2 - \\tfrac{\\pi}{2}r^4$ です。'], [`At $r = ${n(rad)}$: $${n(centred(rad), 5)}$${o < 0 ? ', and the clockwise orientation flips the sign' : ''}: $${n(v, 5)}$.`, `$r = ${n(rad)}$ では $${n(centred(rad), 5)}$${o < 0 ? ' で、時計回りの向きで符号が反転し' : ' で'}、$${n(v, 5)}$ です。`], ['The readout shows the boundary integral and the area integral agreeing to many digits; the two are computed separately.', '読み取り欄では、別々に計算した境界の積分と面積の積分が何桁も一致します。']],
@@ -162,7 +162,7 @@
           q: [`Find $\\oint (${terms([[a, 'y\\,dx'], [b, 'x\\,dy']])})$ counterclockwise around the circle of radius $${n(R)}$ centered at $(2, -1)$.`, `中心 $(2, -1)$、半径 $${n(R)}$ の円に沿って、反時計回りに $\\oint (${terms([[a, 'y\\,dx'], [b, 'x\\,dy']])})$ を求めてください。`],
           a: { type: 'num', v: (b - a) * PI * R * R, show: `${n((b - a) * R * R)}\\pi` },
           hint: ['$d\\omega$ is constant here, so the center does not matter.', 'ここでは $d\\omega$ が定数なので、中心の位置は関係ありません。'],
-          sol: [[`$d\\omega = (${b} - (${a}))\\,dx\\wedge dy = ${b - a}\\,dx\\wedge dy$.`, `$d\\omega = (${b} - (${a}))\\,dx\\wedge dy = ${b - a}\\,dx\\wedge dy$ です。`], [`$\\oint\\omega = ${b - a}\\cdot\\pi\\cdot${n(R * R)} = ${n((b - a) * R * R)}\\pi = ${n((b - a) * PI * R * R, 4)}$, found without parametrising the circle at all.`, `円をパラメータ表示せずに $\\oint\\omega = ${b - a}\\cdot\\pi\\cdot${n(R * R)} = ${n((b - a) * R * R)}\\pi = ${n((b - a) * PI * R * R, 4)}$ が得られます。`]],
+          sol: [[`$d\\omega = (${b} - (${a}))\\,dx\\wedge dy = ${b - a}\\,dx\\wedge dy$.`, `$d\\omega = (${b} - (${a}))\\,dx\\wedge dy = ${b - a}\\,dx\\wedge dy$ です。`], [`$\\oint\\omega = ${b - a}\\cdot\\pi\\cdot${n(R * R)} = ${n((b - a) * R * R)}\\pi = ${n((b - a) * PI * R * R, 4)}$, found without parametrizing the circle at all.`, `円をパラメータ表示せずに $\\oint\\omega = ${b - a}\\cdot\\pi\\cdot${n(R * R)} = ${n((b - a) * R * R)}\\pi = ${n((b - a) * PI * R * R, 4)}$ が得られます。`]],
         };
       }
       const a = r.int(1, 3), b = r.int(1, 3), num = a * b ** 3 - a ** 3 * b;
@@ -189,7 +189,7 @@
           q: ['With the disk centered at the origin, at which radius $r > 0$ does the circulation of the lab\'s $\\omega$ return to zero? Give three decimals.', '円板の中心を原点にするとき、この実験の $\\omega$ の循環がふたたび 0 になる半径 $r > 0$ はいくつですか。小数第3位まで答えてください。'],
           a: { type: 'num', v: Math.SQRT2, tol: 6e-4, show: '\\sqrt2' },
           hint: ['Solve $\\pi r^2 - \\tfrac{\\pi}{2}r^4 = 0$.', '$\\pi r^2 - \\tfrac{\\pi}{2}r^4 = 0$ を解きます。'],
-          sol: [['$\\pi r^2(1 - r^2/2) = 0$ gives $r^2 = 2$.', '$\\pi r^2(1 - r^2/2) = 0$ より $r^2 = 2$ です。'], ['$r = \\sqrt2 \\approx 1.414$: the positive $d\\omega$ in the middle is exactly cancelled by the negative ring outside the dashed circle, so the loop integral vanishes although $\\omega$ is nowhere zero on it.', '$r = \\sqrt2 \\approx 1.414$ です。中央の正の $d\\omega$ が破線の円の外の負の輪でちょうど打ち消され、$\\omega$ は経路上のどこでも 0 でないのに周回積分は 0 になります。']],
+          sol: [['$\\pi r^2(1 - r^2/2) = 0$ gives $r^2 = 2$.', '$\\pi r^2(1 - r^2/2) = 0$ より $r^2 = 2$ です。'], ['$r = \\sqrt2 \\approx 1.414$: the positive $d\\omega$ in the middle is exactly canceled by the negative ring outside the dashed circle, so the loop integral vanishes although $\\omega$ is nowhere zero on it.', '$r = \\sqrt2 \\approx 1.414$ です。中央の正の $d\\omega$ が破線の円の外の負の輪でちょうど打ち消され、$\\omega$ は経路上のどこでも 0 でないのに周回積分は 0 になります。']],
           set: { radius: 1.4, orientation: 1 },
         };
       }

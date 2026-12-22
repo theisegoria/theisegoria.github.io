@@ -292,7 +292,7 @@
         if (p.c) { const y = p.c > 0 ? up : -dn; fr.arrow([p.at, 0], [p.at, y], { c: 'c2', w: 3 }); fr.text(p.at, y, `\\(${p.c === 1 ? '' : num(p.c)}\\delta${p.at ? `_{${num(p.at)}}` : ''}\\)`, { anchor: 'start', dx: 8, dy: p.c > 0 ? 4 : 10, c: 'c2', layer: 'main' }); }
         if (p.d) { const e = 0.09, s = Math.sign(p.d); fr.arrow([p.at - e, 0], [p.at - e, s * (s > 0 ? up : dn)], { c: 'c2', w: 3 }); fr.arrow([p.at + e, 0], [p.at + e, -s * (s > 0 ? dn : up)], { c: 'c2', w: 3 }); fr.text(p.at + e, s * up * 0.9, `\\(${p.d === 1 ? '' : num(p.d)}\\delta'${p.at ? `_{${num(p.at)}}` : ''}\\)`, { anchor: 'start', dx: 8, dy: 4, c: 'c2', layer: 'main' }); }
       }
-      fr.handle(c, 1, { c: 'hl', axis: 'x', bounds: [-2, 2, 1, 1], label: T('centre of the test function', 'テスト関数の中心'), onDrag: (x) => ctx.set('c', Math.round(x * 20) / 20) });
+      fr.handle(c, 1, { c: 'hl', axis: 'x', bounds: [-2, 2, 1, 1], label: T('center of the test function', 'テスト関数の中心'), onDrag: (x) => ctx.set('c', Math.round(x * 20) / 20) });
       const side = c > 0 ? -1 : 1;
       fr.handle(c + side * w, 0, { c: 'c3', axis: 'x', bounds: side > 0 ? [c + 0.5, c + 2, 0, 0] : [c - 2, c - 0.5, 0, 0], label: T('half-width of the test function', 'テスト関数の半幅'), onDrag: (x) => ctx.set('w', Math.round(Math.abs(x - c) * 20) / 20) });
 

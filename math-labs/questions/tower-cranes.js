@@ -43,7 +43,7 @@
       }
       const m = r.step(2.2, 8, 0.1), rmax = MR / (m + MH);
       return {
-        q: [`With a rated moment of $177$ t m (load plus $0.85$ t of trolley and hook block), how far out can the trolley take $${n(m, 1)}$ t? In metres.`, `定格モーメントが $177$ t m（荷とトロリー、フックブロックの $0.85$ t を含む）のとき、トロリーは $${n(m, 1)}$ t をどこまで外に運べますか。m で答えてください。`],
+        q: [`With a rated moment of $177$ t m (load plus $0.85$ t of trolley and hook block), how far out can the trolley take $${n(m, 1)}$ t? In meters.`, `定格モーメントが $177$ t m（荷とトロリー、フックブロックの $0.85$ t を含む）のとき、トロリーは $${n(m, 1)}$ t をどこまで外に運べますか。m で答えてください。`],
         a: { type: 'num', v: Math.min(60, rmax), rel: 0.005, unit: ['m', 'm'] },
         hint: ['Solve $(m + 0.85)\\,r = 177$ for $r$.', '$(m + 0.85)\\,r = 177$ を $r$ について解きます。'],
         sol: [[`$r = 177/(${n(m, 1)} + 0.85) = ${n(rmax, 2)}$ m.`, `$r = 177/(${n(m, 1)} + 0.85) = ${n(rmax, 2)}$ m です。`], [rmax > 60 ? 'That is beyond the 60 m jib, so this load can go right to the tip.' : `Past $${n(rmax, 1)}$ m the moment limiter stops the trolley.`, rmax > 60 ? 'これは 60 m のジブより先なので、この荷は先端まで運べます。' : `$${n(rmax, 1)}$ m を超えると、モーメントリミッターがトロリーを止めます。`]],
@@ -64,7 +64,7 @@
       }
       const Mr = r.step(120, 220, 1), mh = r.pick([0.6, 0.75, 0.85, 1.0]), mmax = r.pick([5, 6, 8, 10]), r0 = Mr / (mmax + mh);
       return {
-        q: [`A crane's rated moment is $${Mr}$ t m including its $${n(mh, 2)}$ t trolley and hook block. Write the rated load in tonnes as a function of the radius $r$ in metres, beyond the radius where the $${mmax}$ t hoist limit stops applying.`, `あるクレーンの定格モーメントは、$${n(mh, 2)}$ t のトロリーとフックブロックを含めて $${Mr}$ t m です。$${mmax}$ t の巻上げの限度がはたらかなくなる半径より外側で、定格荷重（t）を半径 $r$（m）の関数として書いてください。`],
+        q: [`A crane's rated moment is $${Mr}$ t m including its $${n(mh, 2)}$ t trolley and hook block. Write the rated load in tonnes as a function of the radius $r$ in meters, beyond the radius where the $${mmax}$ t hoist limit stops applying.`, `あるクレーンの定格モーメントは、$${n(mh, 2)}$ t のトロリーとフックブロックを含めて $${Mr}$ t m です。$${mmax}$ t の巻上げの限度がはたらかなくなる半径より外側で、定格荷重（t）を半径 $r$（m）の関数として書いてください。`],
         a: { type: 'expr', v: `${Mr}/r-${mh}`, vars: ['r'], dom: { r: [Math.ceil(r0) + 1, 60] }, lhs: ['$m_{\\max}(r) =$', '$m_{\\max}(r) =$'] },
         hint: ['The load plus trolley and hook block, times $r$, equals the rated moment.', '荷とトロリーとフックブロックの和に $r$ を掛けると、定格モーメントになります。'],
         sol: [[`$(m_{\\max} + ${n(mh, 2)})\\,r = ${Mr}$.`, `$(m_{\\max} + ${n(mh, 2)})\\,r = ${Mr}$ です。`], [`$m_{\\max}(r) = ${Mr}/r - ${n(mh, 2)}$, a hyperbola; it meets the $${mmax}$ t cap at $r = ${Mr}/${n(mmax + mh, 2)} = ${n(r0, 1)}$ m.`, `$m_{\\max}(r) = ${Mr}/r - ${n(mh, 2)}$ で、双曲線です。$r = ${Mr}/${n(mmax + mh, 2)} = ${n(r0, 1)}$ m で $${mmax}$ t の上限と交わります。`]],
@@ -88,7 +88,7 @@
       }
       const Tp = r.step(5, 15, 0.1), l = G * (Tp / TAU) ** 2;
       return {
-        q: [`An operator times the hook's swing at $${n(Tp, 1)}$ s per cycle. How long is the rope? In metres.`, `オペレーターがフックの揺れを計ると、1 周期 $${n(Tp, 1)}$ s でした。ロープの長さは何 m ですか。`],
+        q: [`An operator times the hook's swing at $${n(Tp, 1)}$ s per cycle. How long is the rope? In meters.`, `オペレーターがフックの揺れを計ると、1 周期 $${n(Tp, 1)}$ s でした。ロープの長さは何 m ですか。`],
         a: { type: 'num', v: l, rel: 0.005, unit: ['m', 'm'] },
         hint: ['Invert $T = 2\\pi\\sqrt{\\ell/g}$.', '$T = 2\\pi\\sqrt{\\ell/g}$ を $\\ell$ について解きます。'],
         sol: [[`$\\ell = g\\,(T/2\\pi)^2 = 9.81 \\times (${n(Tp, 1)}/6.2832)^2$.`, `$\\ell = g\\,(T/2\\pi)^2 = 9.81 \\times (${n(Tp, 1)}/6.2832)^2$ です。`], [`$\\ell = ${n(l, 2)}$ m: a crane's control system can read the rope length from the hoist drum instead.`, `$\\ell = ${n(l, 2)}$ m です。クレーンの制御装置は、代わりに巻上げドラムからロープの長さを読み取れます。`]],
@@ -100,7 +100,7 @@
       if (form === 0) {
         const l = r.int(8, 60), v = r.step(0.4, 1.5, 0.05), ta = r.step(1, 8, 0.5), w = Math.sqrt(G / l), th = ((2 * v) / (G * ta)) * Math.abs(Math.sin((w * ta) / 2));
         return {
-          q: [`The trolley ramps from rest to $${n(v, 2)}$ m/s in $${n(ta, 1)}$ s with $${l}$ m of rope. How far does the hook then swing either side of the trolley, $\\ell\\theta$? In metres, two decimals.`, `ロープ $${l}$ m で、トロリーが静止から $${n(ta, 1)}$ s かけて $${n(v, 2)}$ m/s まで加速します。その後フックはトロリーの両側にどれだけ揺れますか（$\\ell\\theta$）。m で、小数第 2 位まで答えてください。`],
+          q: [`The trolley ramps from rest to $${n(v, 2)}$ m/s in $${n(ta, 1)}$ s with $${l}$ m of rope. How far does the hook then swing either side of the trolley, $\\ell\\theta$? In meters, two decimals.`, `ロープ $${l}$ m で、トロリーが静止から $${n(ta, 1)}$ s かけて $${n(v, 2)}$ m/s まで加速します。その後フックはトロリーの両側にどれだけ揺れますか（$\\ell\\theta$）。m で、小数第 2 位まで答えてください。`],
           a: { type: 'num', v: l * th, tol: 0.006, unit: ['m', 'm'] },
           hint: ['$\\theta = (2v/gt_a)\\,|\\sin(\\omega t_a/2)|$ with $\\omega = \\sqrt{g/\\ell}$.', '$\\omega = \\sqrt{g/\\ell}$ として $\\theta = (2v/gt_a)\\,|\\sin(\\omega t_a/2)|$ です。'],
           sol: [[`$\\omega = \\sqrt{9.81/${l}} = ${n(w, 4)}$ rad/s, so $\\omega t_a/2 = ${n((w * ta) / 2, 4)}$.`, `$\\omega = \\sqrt{9.81/${l}} = ${n(w, 4)}$ rad/s なので、$\\omega t_a/2 = ${n((w * ta) / 2, 4)}$ です。`], [`$\\theta = ${n((2 * v) / (G * ta), 4)} \\times ${n(Math.abs(Math.sin((w * ta) / 2)), 4)} = ${n(th, 4)}$ rad, so $\\ell\\theta = ${n(l * th, 2)}$ m.`, `$\\theta = ${n((2 * v) / (G * ta), 4)} \\times ${n(Math.abs(Math.sin((w * ta) / 2)), 4)} = ${n(th, 4)}$ rad なので、$\\ell\\theta = ${n(l * th, 2)}$ m です。`]],
@@ -195,7 +195,7 @@
       }
       const w = r.step(0.3, 1.5, 0.1), H = r.int(25, 60);
       return {
-        q: [`A uniform wind load of $${n(w, 1)}$ kN per metre acts on a mast $${H}$ m tall, with nothing at the top. Write the bending moment in kN m at height $z$ in metres.`, `高さ $${H}$ m のマストに、1 m あたり $${n(w, 1)}$ kN の一様な風荷重がかかり、頂部には何もありません。高さ $z$（m）での曲げモーメント（kN m）を書いてください。`],
+        q: [`A uniform wind load of $${n(w, 1)}$ kN per meter acts on a mast $${H}$ m tall, with nothing at the top. Write the bending moment in kN m at height $z$ in meters.`, `高さ $${H}$ m のマストに、1 m あたり $${n(w, 1)}$ kN の一様な風荷重がかかり、頂部には何もありません。高さ $z$（m）での曲げモーメント（kN m）を書いてください。`],
         a: { type: 'expr', v: `${w}*(${H}-z)^2/2`, vars: ['z'], dom: { z: [0.5, H - 1] }, lhs: ['$M(z) =$', '$M(z) =$'] },
         hint: ['The load above $z$ is $w(H - z)$, acting at its midpoint.', '$z$ より上の荷重は $w(H - z)$ で、その中点にはたらきます。'],
         sol: [[`Force above $z$: $${n(w, 1)}(${H} - z)$ kN, lever arm $(${H} - z)/2$.`, `$z$ より上の力は $${n(w, 1)}(${H} - z)$ kN、てこの腕は $(${H} - z)/2$ です。`], [`$M(z) = ${n(w / 2, 2)}\\,(${H} - z)^2$ kN m, growing with the square of the depth, $${n((w * H * H) / 2, 0)}$ kN m at the base.`, `$M(z) = ${n(w / 2, 2)}\\,(${H} - z)^2$ kN m で、深さの 2 乗で増え、根元では $${n((w * H * H) / 2, 0)}$ kN m です。`]],

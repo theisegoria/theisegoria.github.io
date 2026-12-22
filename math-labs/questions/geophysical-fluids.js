@@ -58,7 +58,7 @@
           q: [`An ocean current of $${U}$ m/s at latitude ${latTxt(lat)[0]} is left to itself. What is the radius of the inertial circle it swings round? Use $\\Omega = ${OMS}$; in km, three significant figures.`, `${latTxt(lat)[1]} の $${U}$ m/s の海流を放っておきます。それが回る慣性円の半径は何 km ですか。$\\Omega = ${OMS}$ を使い、有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: R, rel: 0.006, unit: ['km', 'km'] },
           hint: ['$R = U/f$ with $f = 2\\Omega\\sin\\varphi$.', '$f = 2\\Omega\\sin\\varphi$ として $R = U/f$ です。'],
-          sol: [[`$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$.`, `$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$ です。`], [`$R = ${U}/${sig(f, 4)} = ${sig(U / f, 4)}$ m $= ${sig(R, 3)}$ km: inertial oscillations in the ocean are a few kilometres across.`, `$R = ${U}/${sig(f, 4)} = ${sig(U / f, 4)}$ m $= ${sig(R, 3)}$ km です。海の慣性振動の大きさは数 km です。`]],
+          sol: [[`$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$.`, `$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$ です。`], [`$R = ${U}/${sig(f, 4)} = ${sig(U / f, 4)}$ m $= ${sig(R, 3)}$ km: inertial oscillations in the ocean are a few kilometers across.`, `$R = ${U}/${sig(f, 4)} = ${sig(U / f, 4)}$ m $= ${sig(R, 3)}$ km です。海の慣性振動の大きさは数 km です。`]],
         };
       }
       const lat = r.pick([15, 20, 30, 40, 45, 50, 60, 75, 90]), Th = (2 * PI) / fE(lat) / 3600;
@@ -86,7 +86,7 @@
           q: [`On a parabolic turntable turning anticlockwise at $\\Omega = ${Om}$ rad/s, a puck at radius $${r0}$ cm is given a velocity of $${n(U, 1)}$ cm/s relative to the table, straight against the rotation, so that it is at rest in the room. What is the radius of the circle it draws in the rotating frame? In cm.`, `$\\Omega = ${Om}$ rad/s で反時計回りに回る放物面のターンテーブルで、半径 $${r0}$ cm にあるパックに、テーブルに対して回転と逆向きに $${n(U, 1)}$ cm/s の速度を与え、部屋に対して静止させます。回転系でパックが描く円の半径は何 cm ですか。`],
           a: { type: 'num', v: r0 / 2, rel: 0.005, unit: ['cm', 'cm'] },
           hint: ['Every launch on the dish gives a circle of radius $U/f$ in the rotating frame.', '皿の上では、どう打ち出しても回転系では半径 $U/f$ の円になります。'],
-          sol: [[`Being at rest in the room needs $U = \\Omega r_0 = ${n(U, 1)}$ cm/s, as stated.`, `部屋に対して静止するには $U = \\Omega r_0 = ${n(U, 1)}$ cm/s が必要で、問題のとおりです。`], [`$R = U/f = \\Omega r_0/2\\Omega = r_0/2 = ${n(r0 / 2, 1)}$ cm. From the room the puck slides straight through the centre and back, $X = r_0\\cos\\Omega t$, and the table turning beneath it turns that line into a circle through the centre.`, `$R = U/f = \\Omega r_0/2\\Omega = r_0/2 = ${n(r0 / 2, 1)}$ cm です。部屋から見るとパックは $X = r_0\\cos\\Omega t$ で中心を通って往復し、その下でテーブルが回るので、この直線は中心を通る円になります。`]],
+          sol: [[`Being at rest in the room needs $U = \\Omega r_0 = ${n(U, 1)}$ cm/s, as stated.`, `部屋に対して静止するには $U = \\Omega r_0 = ${n(U, 1)}$ cm/s が必要で、問題のとおりです。`], [`$R = U/f = \\Omega r_0/2\\Omega = r_0/2 = ${n(r0 / 2, 1)}$ cm. From the room the puck slides straight through the center and back, $X = r_0\\cos\\Omega t$, and the table turning beneath it turns that line into a circle through the center.`, `$R = U/f = \\Omega r_0/2\\Omega = r_0/2 = ${n(r0 / 2, 1)}$ cm です。部屋から見るとパックは $X = r_0\\cos\\Omega t$ で中心を通って往復し、その下でテーブルが回るので、この直線は中心を通る円になります。`]],
           set: { dish: 0, Om, r0, U, alpha: 270 },
         };
       }
@@ -94,8 +94,8 @@
       return {
         q: [`Write the radius of the inertial circle at latitude $${lat}^\\circ$, in km, as a function of the current speed $U$ in m/s. Use $\\Omega = ${OMS}$.`, `緯度 $${lat}^\\circ$ での慣性円の半径（km）を、流れの速さ $U$（m/s）の関数として書いてください。$\\Omega = ${OMS}$ を使います。`],
         a: { type: 'expr', v: `${k}*U`, vars: ['U'], dom: { U: [0.1, 20] }, lhs: ['$R(U) =$', '$R(U) =$'] },
-        hint: ['$R = U/f$; convert metres to kilometres.', '$R = U/f$ で、メートルをキロメートルに直します。'],
-        sol: [[`$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$.`, `$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$ です。`], [`$R = U/f$ metres $= ${n(k, 3)}\\,U$ km: linear in the speed, so a faster current swings round a proportionally larger circle in the same time.`, `$R = U/f$ m $= ${n(k, 3)}\\,U$ km です。速さに比例するので、速い流れは同じ時間で比例して大きな円を回ります。`]],
+        hint: ['$R = U/f$; convert meters to kilometers.', '$R = U/f$ で、メートルをキロメートルに直します。'],
+        sol: [[`$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$.`, `$f = 2\\Omega\\sin ${lat}^\\circ = ${sig(f, 4)}\\ \\mathrm{s^{-1}}$ です。`], [`$R = U/f$ meters $= ${n(k, 3)}\\,U$ km: linear in the speed, so a faster current swings round a proportionally larger circle in the same time.`, `$R = U/f$ m $= ${n(k, 3)}\\,U$ km です。速さに比例するので、速い流れは同じ時間で比例して大きな円を回ります。`]],
       };
     },
   ];
@@ -141,7 +141,7 @@
         return {
           q: [`Isobars $${dp}$ hPa apart are $${dx}$ km apart at latitude $${lat}^\\circ$. With $\\rho = 1.2\\ \\mathrm{kg/m^3}$ and $\\Omega = ${OMS}$, what is the geostrophic wind speed? In m/s, three significant figures.`, `緯度 $${lat}^\\circ$ で、$${dp}$ hPa ごとの等圧線が $${dx}$ km 間隔で並んでいます。$\\rho = 1.2\\ \\mathrm{kg/m^3}$、$\\Omega = ${OMS}$ として、地衡風速はいくらですか。m/s で、有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: V, rel: 0.006, unit: ['m/s', 'm/s'] },
-          hint: ['$|\\mathbf u_g| = |\\nabla p|/\\rho f$, with the gradient in Pa per metre.', '$|\\mathbf u_g| = |\\nabla p|/\\rho f$ で、傾度は Pa 毎メートルで入れます。'],
+          hint: ['$|\\mathbf u_g| = |\\nabla p|/\\rho f$, with the gradient in Pa per meter.', '$|\\mathbf u_g| = |\\nabla p|/\\rho f$ で、傾度は Pa 毎メートルで入れます。'],
           sol: [[`$|\\nabla p| = ${dp * 100}\\ \\mathrm{Pa}/${dx * 1000}\\ \\mathrm{m} = ${sig(g, 3)}$ Pa/m and $f = ${sig(fE(lat), 4)}\\ \\mathrm{s^{-1}}$.`, `$|\\nabla p| = ${dp * 100}\\ \\mathrm{Pa}/${dx * 1000}\\ \\mathrm{m} = ${sig(g, 3)}$ Pa/m、$f = ${sig(fE(lat), 4)}\\ \\mathrm{s^{-1}}$ です。`], [`$|\\mathbf u_g| = ${sig(g, 3)}/(1.2 \\times ${sig(fE(lat), 4)}) = ${sig(V, 3)}$ m/s, along the isobars.`, `$|\\mathbf u_g| = ${sig(g, 3)}/(1.2 \\times ${sig(fE(lat), 4)}) = ${sig(V, 3)}$ m/s で、等圧線に沿った向きです。`]],
           set: { lat, k: 0 },
         };

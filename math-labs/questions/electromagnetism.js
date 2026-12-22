@@ -24,7 +24,7 @@
         return {
           q: [`Charges of $${sgn(q1)}\\ \\mu\\text{C}$ and $${sgn(q2)}\\ \\mu\\text{C}$ sit $${d}$ cm apart. What is the magnitude of the force between them?`, `$${sgn(q1)}\\ \\mu\\text{C}$ と $${sgn(q2)}\\ \\mu\\text{C}$ の電荷が $${d}$ cm 離れて置かれています。互いにはたらく力の大きさはいくらですか。`],
           a: { type: 'num', v: F, rel: 0.01, unit: ['N', 'N'] },
-          hint: ['Coulomb: $F = k|q_1q_2|/r^2$ with $k = 8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$, and every length in metres.', 'クーロンの法則 $F = k|q_1q_2|/r^2$ を使います。$k = 8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$ で、長さはすべてメートルにします。'],
+          hint: ['Coulomb: $F = k|q_1q_2|/r^2$ with $k = 8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$, and every length in meters.', 'クーロンの法則 $F = k|q_1q_2|/r^2$ を使います。$k = 8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$ で、長さはすべてメートルにします。'],
           sol: [[`$F = 8.99\\times10^9 \\times \\dfrac{${Math.abs(q1 * q2)}\\times10^{-12}}{(${n(d / 100)})^2} = ${s3(F)}$ N.`, `$F = 8.99\\times10^9 \\times \\dfrac{${Math.abs(q1 * q2)}\\times10^{-12}}{(${n(d / 100)})^2} = ${s3(F)}$ N です。`], [att ? 'The charges have opposite signs, so the force is attractive and pulls them together along the line joining them.' : 'The charges have the same sign, so the force is repulsive and pushes them apart along the line joining them.', att ? '符号が逆なので引力で、二つを結ぶ直線に沿って引き寄せ合います。' : '符号が同じなので斥力で、二つを結ぶ直線に沿って押し離し合います。']],
         };
       }
@@ -217,7 +217,7 @@
       return {
         q: [`An electron starts at rest in crossed fields $E = ${n(E / 1e3)}$ kV/m and $B = ${n(B * 1e3)}$ mT. Its path is a cycloid. How far does it move along the drift direction in one cyclotron period?`, `電子が直交する場 $E = ${n(E / 1e3)}$ kV/m、$B = ${n(B * 1e3)}$ mT の中で静止状態から動き出します。軌道はサイクロイドになります。1サイクロトロン周期の間にドリフト方向へどれだけ進みますか。`],
         a: { type: 'num', v: d * 100, rel: 0.01, unit: ['cm', 'cm'] },
-        hint: ['In the frame drifting at $E/B$ the electron starts with speed $E/B$ and simply circles. In the lab, the guiding centre moves $E/B$ times one period.', '速さ $E/B$ でドリフトする系では、電子は速さ $E/B$ で出発して円を描くだけです。実験室系では、案内中心が $E/B$ と一周期の積だけ進みます。'],
+        hint: ['In the frame drifting at $E/B$ the electron starts with speed $E/B$ and simply circles. In the lab, the guiding center moves $E/B$ times one period.', '速さ $E/B$ でドリフトする系では、電子は速さ $E/B$ で出発して円を描くだけです。実験室系では、案内中心が $E/B$ と一周期の積だけ進みます。'],
         sol: [[`Drift speed $v_d = E/B = ${s3(E / B)}$ m/s; period $T = 2\\pi m/(eB) = ${s3(2 * PI * ME / (QE * B))}$ s.`, `ドリフト速度は $v_d = E/B = ${s3(E / B)}$ m/s、周期は $T = 2\\pi m/(eB) = ${s3(2 * PI * ME / (QE * B))}$ s です。`], [`Distance $= v_dT = 2\\pi mE/(eB^2) = ${s3(d)}$ m $= ${s3(d * 100)}$ cm.`, `距離は $v_dT = 2\\pi mE/(eB^2) = ${s3(d)}$ m $= ${s3(d * 100)}$ cm です。`], [`It starts and stops at the cusps, where it is momentarily at rest, and reaches $2E/B = ${s3(2 * E / B)}$ m/s at the top of each arch: the cycloid of a point on a rolling wheel.`, `電子は尖点で瞬間的に止まり、各アーチの頂点で $2E/B = ${s3(2 * E / B)}$ m/s に達します。転がる車輪上の一点が描くサイクロイドです。`]],
       };
     },
@@ -300,7 +300,7 @@
           return {
             q: [`In the figure ($\\Phi = (1 + x^2)^{-3/2}$, magnet speed $v = ${n(v)}$), what is the largest emf the loop ever sees? Give three decimals.`, `図（$\\Phi = (1 + x^2)^{-3/2}$、磁石の速さ $v = ${n(v)}$）で、ループに生じる起電力の最大値はいくらですか。小数第3位まで求めてください。`],
             a: { type: 'num', v: Em, tol: 0.0006 },
-            hint: ['Maximise $x/(1 + x^2)^{5/2}$: set its derivative to zero.', '$x/(1 + x^2)^{5/2}$ を最大にします。導関数を 0 とおいてください。'],
+            hint: ['Maximize $x/(1 + x^2)^{5/2}$: set its derivative to zero.', '$x/(1 + x^2)^{5/2}$ を最大にします。導関数を 0 とおいてください。'],
             sol: [['$\\dfrac{d}{dx}\\dfrac{x}{(1 + x^2)^{5/2}} = \\dfrac{1 - 4x^2}{(1 + x^2)^{7/2}} = 0$ at $x = \\pm\\tfrac12$.', '$\\dfrac{d}{dx}\\dfrac{x}{(1 + x^2)^{5/2}} = \\dfrac{1 - 4x^2}{(1 + x^2)^{7/2}}$ は $x = \\pm\\tfrac12$ で 0 になります。'], [`$\\mathcal E_{\\max} = 3v\\cdot\\tfrac12/(1.25)^{5/2} = ${n(0.5 * 3 / 1.25 ** 2.5, 4)}\\,v = ${n(Em, 4)}$.`, `$\\mathcal E_{\\max} = 3v\\cdot\\tfrac12/(1.25)^{5/2} = ${n(0.5 * 3 / 1.25 ** 2.5, 4)}\\,v = ${n(Em, 4)}$ です。`], ['The peak emf is proportional to the speed, but it is reached half a radius before and after the loop, not in its plane.', '最大起電力は速さに比例しますが、それはループの面ではなく、その前後半径の半分の位置で生じます。']],
             set: { position: -0.5, speed: v },
           };
@@ -326,7 +326,7 @@
       const N = r.pick([10, 50, 100, 200]), phi = r.pick([0.2, 0.5, 1, 2]), R = r.pick([2, 5, 10, 20]), through = r.chance(0.35);
       const q = through ? 0 : N * phi * 1e-3 / R;
       return {
-        q: [through ? `A magnet is thrown right through a coil of $${N}$ turns and resistance $${R}\\ \\Omega$, from far on one side to far on the other. The peak flux per turn is $${n(phi)}$ mWb. What net charge flows round the coil?` : `A magnet is pushed from far away to the centre of a coil of $${N}$ turns and resistance $${R}\\ \\Omega$, where the flux per turn is $${n(phi)}$ mWb. What total charge flows? Does it depend on how fast the magnet moves?`, through ? `磁石を、$${N}$ 巻きで抵抗 $${R}\\ \\Omega$ のコイルの遠い片側から反対側の遠くまで通り抜けさせます。1巻きあたりの磁束の最大値は $${n(phi)}$ mWb です。コイルを回る正味の電荷はいくらですか。` : `磁石を遠くから $${N}$ 巻きで抵抗 $${R}\\ \\Omega$ のコイルの中心まで押し込みます。中心での1巻きあたりの磁束は $${n(phi)}$ mWb です。流れる電荷の総量はいくらですか。磁石を動かす速さによりますか。`],
+        q: [through ? `A magnet is thrown right through a coil of $${N}$ turns and resistance $${R}\\ \\Omega$, from far on one side to far on the other. The peak flux per turn is $${n(phi)}$ mWb. What net charge flows round the coil?` : `A magnet is pushed from far away to the center of a coil of $${N}$ turns and resistance $${R}\\ \\Omega$, where the flux per turn is $${n(phi)}$ mWb. What total charge flows? Does it depend on how fast the magnet moves?`, through ? `磁石を、$${N}$ 巻きで抵抗 $${R}\\ \\Omega$ のコイルの遠い片側から反対側の遠くまで通り抜けさせます。1巻きあたりの磁束の最大値は $${n(phi)}$ mWb です。コイルを回る正味の電荷はいくらですか。` : `磁石を遠くから $${N}$ 巻きで抵抗 $${R}\\ \\Omega$ のコイルの中心まで押し込みます。中心での1巻きあたりの磁束は $${n(phi)}$ mWb です。流れる電荷の総量はいくらですか。磁石を動かす速さによりますか。`],
         a: { type: 'num', v: q * 1e6, unit: ['µC', 'µC'] },
         hint: ['$I = \\mathcal E/R = -(N/R)\\,d\\Phi/dt$, so the charge is $\\int I\\,dt = -N\\Delta\\Phi/R$.', '$I = \\mathcal E/R = -(N/R)\\,d\\Phi/dt$ なので、電荷は $\\int I\\,dt = -N\\Delta\\Phi/R$ です。'],
         sol: [['Integrating the current over time removes the time completely: $Q = N|\\Delta\\Phi|/R$.', '電流を時間で積分すると時間がすっかり消え、$Q = N|\\Delta\\Phi|/R$ となります。'], [through ? 'The flux starts and ends at zero, so $\\Delta\\Phi = 0$: the charge that flows one way on approach flows back on departure, and the net charge is $0$.' : `$Q = ${N}\\times${n(phi)}\\times10^{-3}/${R} = ${s3(q)}$ C $= ${s3(q * 1e6)}$ µC.`, through ? '磁束は 0 から始まり 0 で終わるので $\\Delta\\Phi = 0$ です。近づくときに一方向へ流れた電荷が離れるときに戻り、正味の電荷は $0$ です。' : `$Q = ${N}\\times${n(phi)}\\times10^{-3}/${R} = ${s3(q)}$ C $= ${s3(q * 1e6)}$ µC です。`], ['The speed changes how big and how brief the current pulse is, but not its area. In the figure the emf curve has the same area for every sweep speed.', '速さは電流パルスの高さと短さを変えますが、その面積は変えません。図でも、起電力の曲線の面積はどの移動速度でも同じです。']],

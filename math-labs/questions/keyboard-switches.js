@@ -9,7 +9,7 @@
     (r) => {
       const f0 = r.step(20, 45, 5), k = r.step(5, 15, 0.5), x = r.step(1, 4, 0.5);
       return {
-        q: [`A switch spring gives $${f0}$ cN at rest and $${n(k, 1)}$ cN more for each millimetre of travel. What force does it give at $${n(x, 1)}$ mm?`, `あるスイッチのばねは、静止時に $${f0}$ cN、押し下げ 1 mm ごとにさらに $${n(k, 1)}$ cN の力を出します。$${n(x, 1)}$ mm での力は何 cN ですか。`],
+        q: [`A switch spring gives $${f0}$ cN at rest and $${n(k, 1)}$ cN more for each millimeter of travel. What force does it give at $${n(x, 1)}$ mm?`, `あるスイッチのばねは、静止時に $${f0}$ cN、押し下げ 1 mm ごとにさらに $${n(k, 1)}$ cN の力を出します。$${n(x, 1)}$ mm での力は何 cN ですか。`],
         a: { type: 'num', v: f0 + k * x, rel: 0.01, unit: CN }, hint: ['$F = F_0 + kx$.', '$F = F_0 + kx$ です。'],
         sol: [[`$${f0} + ${n(k, 1)}\\times${n(x, 1)}$.`, `$${f0} + ${n(k, 1)}\\times${n(x, 1)}$ を計算します。`], [`$${n(f0 + k * x, 1)}$ cN, close to the weight of $${n(f0 + k * x, 0)}$ grams.`, `$${n(f0 + k * x, 1)}$ cN で、$${n(f0 + k * x, 0)}$ グラムの重さにほぼ等しい力です。`]],
       };

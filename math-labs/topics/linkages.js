@@ -86,7 +86,7 @@
         { k: T('input can move through', '入力が動ける範囲'), v: tx`\(${fmt(run.full ? 360 : x1 - x0, 0)}^\circ\)` },
         { k: T('output swings through', '出力が揺動する範囲'), v: tx`\(${fmt(Math.min(360, swing), 0)}^\circ\)` },
         { k: T('transmission angle now; its range', '現在の伝達角、その範囲'), v: tx`\(${fmt(deg(s.mu), 0)}^\circ;\ ${fmt(Math.min(...mus), 0)}^\circ\text{–}${fmt(Math.max(...mus), 0)}^\circ\)`, tone: Math.min(...mus) < 30 || Math.max(...mus) > 150 ? 'warn' : 'good' },
-      ], T(G.ok ? 'Shortest plus longest is no more than the other two together, so the shortest bar can turn all the way round relative to its neighbours. Which bar is shortest decides the kind of motion.' : 'Shortest plus longest exceeds the other two together. No bar can make a full turn: the linkage only rocks between two limits.', G.ok ? '最短と最長の和が、ほかの 2 本の和以下なので、最短の棒は、隣の棒に対して一回転できます。どの棒が最短かによって、運動の種類が決まります。' : '最短と最長の和が、ほかの 2 本の和を超えています。どの棒も一回転できず、機構は二つの限界の間で揺動するだけです。'));
+      ], T(G.ok ? 'Shortest plus longest is no more than the other two together, so the shortest bar can turn all the way round relative to its neighbors. Which bar is shortest decides the kind of motion.' : 'Shortest plus longest exceeds the other two together. No bar can make a full turn: the linkage only rocks between two limits.', G.ok ? '最短と最長の和が、ほかの 2 本の和以下なので、最短の棒は、隣の棒に対して一回転できます。どの棒が最短かによって、運動の種類が決まります。' : '最短と最長の和が、ほかの 2 本の和を超えています。どの棒も一回転できず、機構は二つの限界の間で揺動するだけです。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.0 : 0.85, maxH: 540, camera: [3, -14.5, 18.5], target: [3, 1.6, 0], fov: 30,
         label: T('3D four-bar linkage of steel bars on a plate. Drag to rotate.', '基板の上にある、鋼の棒でできた 4 節リンク機構の 3D 表示。ドラッグで回転できます。'),

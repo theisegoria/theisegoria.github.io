@@ -30,7 +30,7 @@
         return {
           q: [`A woofer has moving mass $M_{ms} = ${M}$ g and suspension compliance $C_{ms} = ${n(Cm)}$ mm/N. What is its free-air resonance $f_s$?`, `可動質量 $M_{ms} = ${M}$ g、サスペンションのコンプライアンス $C_{ms} = ${n(Cm)}$ mm/N のウーファーがあります。自由空間での共振周波数 $f_s$ はいくらですか。`],
           a: { type: 'num', v: fs, rel: 0.01, unit: ['Hz', 'Hz'] },
-          hint: ['A mass on a spring: $f_s = 1/(2\\pi\\sqrt{M_{ms}C_{ms}})$, in kilograms and metres per newton.', 'ばねにつながった質量です。$f_s = 1/(2\\pi\\sqrt{M_{ms}C_{ms}})$ を、キログラムとメートル毎ニュートンで計算します。'],
+          hint: ['A mass on a spring: $f_s = 1/(2\\pi\\sqrt{M_{ms}C_{ms}})$, in kilograms and meters per newton.', 'ばねにつながった質量です。$f_s = 1/(2\\pi\\sqrt{M_{ms}C_{ms}})$ を、キログラムとメートル毎ニュートンで計算します。'],
           sol: [[`$M_{ms}C_{ms} = ${n(M / 1000)}\\times${n(Cm / 1000)} = ${n(M * Cm * 1e-6)}\\ \\mathrm{s^2}$.`, `$M_{ms}C_{ms} = ${n(M / 1000)}\\times${n(Cm / 1000)} = ${n(M * Cm * 1e-6)}\\ \\mathrm{s^2}$ です。`], [`$f_s = 1/(2\\pi\\sqrt{${n(M * Cm * 1e-6)}}) = ${s3(fs)}$ Hz.`, `$f_s = 1/(2\\pi\\sqrt{${n(M * Cm * 1e-6)}}) = ${s3(fs)}$ Hz です。`], ['A heavier cone or a softer suspension lowers the resonance; this is where the impedance curve peaks.', 'コーンが重いほど、またサスペンションが柔らかいほど共振は下がります。インピーダンス曲線がピークになるのはここです。']],
           set: { Mms: M, Cms: Cm },
         };
@@ -246,13 +246,13 @@
           q: [`${drvTxt[0][0].toUpperCase() + drvTxt[0].slice(1)} is squeezed into a $${n(Vb)}$ L sealed box. How high is the peak in its response, in dB above the passband? Give one decimal.`, `${drvTxt[1]}を $${n(Vb)}$ L の密閉箱に押し込みます。応答のピークは通過域より何 dB 高いですか。小数第1位まで答えてください。`],
           a: { type: 'num', v: pdB, tol: 0.06, unit: ['dB', 'dB'] },
           hint: ['A second-order high-pass with $Q > 1/\\sqrt2$ peaks at $|G|_{\\max} = Q/\\sqrt{1 - 1/(4Q^2)}$.', '$Q > 1/\\sqrt2$ の二次のハイパスは $|G|_{\\max} = Q/\\sqrt{1 - 1/(4Q^2)}$ のピークをもちます。'],
-          sol: [[`$\\alpha = ${n(dV, 3)}/${n(Vb)} = ${n(al, 3)}$, $Q_{tc} = ${n(dQ, 3)}\\sqrt{${n(1 + al, 3)}} = ${n(Qc, 3)}$.`, `$\\alpha = ${n(dV, 3)}/${n(Vb)} = ${n(al, 3)}$、$Q_{tc} = ${n(dQ, 3)}\\sqrt{${n(1 + al, 3)}} = ${n(Qc, 3)}$ です。`], [`$|G|_{\\max} = ${n(Qc, 3)}/\\sqrt{1 - 1/(4\\times${n(Qc * Qc, 3)})} = ${n(pk, 4)}$, that is $20\\log_{10}${n(pk, 4)} = ${n(pdB, 3)}$ dB.`, `$|G|_{\\max} = ${n(Qc, 3)}/\\sqrt{1 - 1/(4\\times${n(Qc * Qc, 3)})} = ${n(pk, 4)}$、すなわち $20\\log_{10}${n(pk, 4)} = ${n(pdB, 3)}$ dB です。`], ['The ear hears this as boom: one bass note louder than its neighbours, ringing on after it stops.', '耳にはこれがこもりとして聞こえます。ある低音だけが周りより大きく、止んだ後も鳴り続けます。']],
+          sol: [[`$\\alpha = ${n(dV, 3)}/${n(Vb)} = ${n(al, 3)}$, $Q_{tc} = ${n(dQ, 3)}\\sqrt{${n(1 + al, 3)}} = ${n(Qc, 3)}$.`, `$\\alpha = ${n(dV, 3)}/${n(Vb)} = ${n(al, 3)}$、$Q_{tc} = ${n(dQ, 3)}\\sqrt{${n(1 + al, 3)}} = ${n(Qc, 3)}$ です。`], [`$|G|_{\\max} = ${n(Qc, 3)}/\\sqrt{1 - 1/(4\\times${n(Qc * Qc, 3)})} = ${n(pk, 4)}$, that is $20\\log_{10}${n(pk, 4)} = ${n(pdB, 3)}$ dB.`, `$|G|_{\\max} = ${n(Qc, 3)}/\\sqrt{1 - 1/(4\\times${n(Qc * Qc, 3)})} = ${n(pk, 4)}$、すなわち $20\\log_{10}${n(pk, 4)} = ${n(pdB, 3)}$ dB です。`], ['The ear hears this as boom: one bass note louder than its neighbors, ringing on after it stops.', '耳にはこれがこもりとして聞こえます。ある低音だけが周りより大きく、止んだ後も鳴り続けます。']],
           set: { type: 0, Vb },
         };
       }
       const Qts = r.pick([0.3, 0.35, 0.4, 0.45, 0.5]), Vas = r.pick([20, 25, 30, 40, 50]);
       return {
-        q: [`For a woofer with $Q_{ts} = ${n(Qts)}$ and $V_{as} = ${Vas}$ L, write the sealed-box $Q_{tc}$ as a function of the box volume $V$ in litres.`, `$Q_{ts} = ${n(Qts)}$、$V_{as} = ${Vas}$ L のウーファーについて、密閉箱の $Q_{tc}$ を箱の容積 $V$（リットル）の関数として書いてください。`],
+        q: [`For a woofer with $Q_{ts} = ${n(Qts)}$ and $V_{as} = ${Vas}$ L, write the sealed-box $Q_{tc}$ as a function of the box volume $V$ in liters.`, `$Q_{ts} = ${n(Qts)}$、$V_{as} = ${Vas}$ L のウーファーについて、密閉箱の $Q_{tc}$ を箱の容積 $V$（リットル）の関数として書いてください。`],
         a: { type: 'expr', v: `${Qts}*sqrt(1+${Vas}/V)`, vars: ['V'], dom: { V: [4, 80] }, lhs: ['$Q_{tc}(V) =$', '$Q_{tc}(V) =$'] },
         hint: ['$Q_{tc} = Q_{ts}\\sqrt{1 + \\alpha}$ with $\\alpha = V_{as}/V$.', '$\\alpha = V_{as}/V$ として $Q_{tc} = Q_{ts}\\sqrt{1 + \\alpha}$ です。'],
         sol: [[`The box air stiffens the suspension by $1 + V_{as}/V$; the mass is unchanged, so the Q rises with the square root.`, `箱の空気はサスペンションを $1 + V_{as}/V$ 倍硬くします。質量は変わらないので、Q はその平方根で上がります。`], [`$Q_{tc}(V) = ${n(Qts)}\\sqrt{1 + ${Vas}/V}$.`, `$Q_{tc}(V) = ${n(Qts)}\\sqrt{1 + ${Vas}/V}$ です。`], [`As $V \\to \\infty$ it falls to $Q_{ts}$, the driver in free air; the Butterworth value 0.707 needs $V = ${n(Vas / ((0.707 / Qts) ** 2 - 1), 3)}$ L.`, `$V \\to \\infty$ で自由空間のドライバーの $Q_{ts}$ に下がります。バターワースの 0.707 には $V = ${n(Vas / ((0.707 / Qts) ** 2 - 1), 3)}$ L が必要です。`]],
@@ -320,7 +320,7 @@
           q: [`A piston of radius $${n(a)}$ cm plays $${n(f / 1000)}$ kHz. How many dB below the on-axis level is a listener $${th}^\\circ$ off axis? Give one decimal (as a negative number).`, `半径 $${n(a)}$ cm のピストンが $${n(f / 1000)}$ kHz を鳴らします。軸から $${th}^\\circ$ の聴き手は軸上より何 dB 低いですか。小数第1位まで、負の数で答えてください。`],
           a: { type: 'num', v: L, tol: 0.06, unit: ['dB', 'dB'] },
           hint: ['Evaluate $D = 2J_1(x)/x$ at $x = ka\\sin\\theta$, then take $20\\log_{10}|D|$.', '$x = ka\\sin\\theta$ で $D = 2J_1(x)/x$ を求め、$20\\log_{10}|D|$ をとります。'],
-          sol: [[`$x = ka\\sin\\theta = ${n(kaOf(a / 100, f), 4)}\\times\\sin ${th}^\\circ = ${n(x, 4)}$.`, `$x = ka\\sin\\theta = ${n(kaOf(a / 100, f), 4)}\\times\\sin ${th}^\\circ = ${n(x, 4)}$ です。`], [`$J_1(${n(x, 3)}) = ${n(J1(x), 4)}$, so $D = ${n(D(x), 4)}$ and the level is $${n(L, 3)}$ dB.`, `$J_1(${n(x, 3)}) = ${n(J1(x), 4)}$ なので $D = ${n(D(x), 4)}$、レベルは $${n(L, 3)}$ dB です。`], ['This is the reading of the coloured curve for that angle on the right-hand graph at this frequency.', 'これは、右のグラフでその角度の曲線をこの周波数で読んだ値です。']],
+          sol: [[`$x = ka\\sin\\theta = ${n(kaOf(a / 100, f), 4)}\\times\\sin ${th}^\\circ = ${n(x, 4)}$.`, `$x = ka\\sin\\theta = ${n(kaOf(a / 100, f), 4)}\\times\\sin ${th}^\\circ = ${n(x, 4)}$ です。`], [`$J_1(${n(x, 3)}) = ${n(J1(x), 4)}$, so $D = ${n(D(x), 4)}$ and the level is $${n(L, 3)}$ dB.`, `$J_1(${n(x, 3)}) = ${n(J1(x), 4)}$ なので $D = ${n(D(x), 4)}$、レベルは $${n(L, 3)}$ dB です。`], ['This is the reading of the colored curve for that angle on the right-hand graph at this frequency.', 'これは、右のグラフでその角度の曲線をこの周波数で読んだ値です。']],
           set: { a, lf: lfOf(f, 2, 4.3) },
         };
       }

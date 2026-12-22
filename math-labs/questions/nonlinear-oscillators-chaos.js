@@ -225,7 +225,7 @@
         q: [`What is the trace of the Jacobian of the standard map at its fixed point $(\\pi, 0)$ when $K = ${K}$?`, `$K = ${K}$ のとき、標準写像の不動点 $(\\pi, 0)$ でのヤコビ行列のトレースはいくつですか。`],
         a: { type: 'num', v: 2 - K },
         hint: ['The Jacobian is $\\begin{pmatrix}1 + K\\cos\\theta & 1\\\\ K\\cos\\theta & 1\\end{pmatrix}$.', 'ヤコビ行列は $\\begin{pmatrix}1 + K\\cos\\theta & 1\\\\ K\\cos\\theta & 1\\end{pmatrix}$ です。'],
-        sol: [['At $\\theta = \\pi$, $\\cos\\theta = -1$, so the trace is $1 - K + 1 = 2 - K$.', '$\\theta = \\pi$ では $\\cos\\theta = -1$ なので、トレースは $1 - K + 1 = 2 - K$ です。'], [`$= ${2 - K}$. With determinant 1, the point is elliptic (an island centre) when $|2 - K| < 2$: ${Math.abs(2 - K) < 2 ? 'here it is.' : 'here it is not, and the island has burst.'}`, `$= ${2 - K}$ です。行列式が 1 なので、$|2 - K| < 2$ のとき楕円的（島の中心）です。${Math.abs(2 - K) < 2 ? 'ここではそうです。' : 'ここではそうではなく、島ははじけています。'}`]],
+        sol: [['At $\\theta = \\pi$, $\\cos\\theta = -1$, so the trace is $1 - K + 1 = 2 - K$.', '$\\theta = \\pi$ では $\\cos\\theta = -1$ なので、トレースは $1 - K + 1 = 2 - K$ です。'], [`$= ${2 - K}$. With determinant 1, the point is elliptic (an island center) when $|2 - K| < 2$: ${Math.abs(2 - K) < 2 ? 'here it is.' : 'here it is not, and the island has burst.'}`, `$= ${2 - K}$ です。行列式が 1 なので、$|2 - K| < 2$ のとき楕円的（島の中心）です。${Math.abs(2 - K) < 2 ? 'ここではそうです。' : 'ここではそうではなく、島ははじけています。'}`]],
         ...(K <= 2.5 ? { set: { K } } : {}),
       };
     },

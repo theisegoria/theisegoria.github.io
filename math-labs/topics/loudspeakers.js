@@ -135,7 +135,7 @@
       const curve = (typ, key) => L.sample(1, 3, 240, (lf) => { const r = resp(Math.pow(10, lf), typ); return key === 'G' ? dB(r.G) : cx.abs(r.X); });
       gx.line(curve(!vented, 'X'), { c: 'muted', w: 1.4, dash: '5 3', layer: 'main' }); gx.line(curve(vented, 'X'), { c: vented ? 'c3' : 'c1', w: 2.4, layer: 'main' });
       if (vented) gx.vline(Math.log10(fb), { c: 'c3', w: 1, dash: '3 3', layer: 'under' });
-      L.h('p', 'lab-cap', c2, T('Response at the listening position, normalised to the passband (dB). Solid: this box; dashed: the other type.', '聴取位置での応答を通過域で規格化したもの（dB）です。実線はこの箱、破線はもう一方の型です。'));
+      L.h('p', 'lab-cap', c2, T('Response at the listening position, normalized to the passband (dB). Solid: this box; dashed: the other type.', '聴取位置での応答を通過域で規格化したもの（dB）です。実線はこの箱、破線はもう一方の型です。'));
       const g = L.fig(c2, { x: [1, 3], y: [-30, 6], aspect: 0.75, xlabel: 'f (Hz)', ylabel: 'dB', maxH: 420, ticksX: LOGT.filter((t) => t[0] <= 3) });
       g.hline(0, { c: 'muted', w: 1, layer: 'under' }); g.hline(-3, { c: 'muted', w: 1, dash: '3 3', layer: 'under' });
       g.line(curve(!vented, 'G'), { c: 'muted', w: 1.6, dash: '5 3', layer: 'main' }); g.line(curve(vented, 'G'), { c: vented ? 'c3' : 'c1', w: 2.8, layer: 'main' });

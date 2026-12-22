@@ -204,9 +204,9 @@
       const sA = swap ? '\\beta' : '\\alpha', sB = swap ? '\\alpha' : '\\beta';
       ctx.host.replaceChildren();
       L.setText(L.h('p', 'lab-cap', ctx.host), R.prod
-        ? T(tx`Every stick is one element of a well-order, read from left to right; taller sticks are limits (multiples of a higher power of \(\omega\)). Top: \(${sB}\) copies of \(${sA}\), placed one after another. Bottom: the same well-order counted afresh as a single ordinal. Grey lines carry each element to its place. Drag the gold handle along the top row.`,
+        ? T(tx`Every stick is one element of a well-order, read from left to right; taller sticks are limits (multiples of a higher power of \(\omega\)). Top: \(${sB}\) copies of \(${sA}\), placed one after another. Bottom: the same well-order counted afresh as a single ordinal. Gray lines carry each element to its place. Drag the gold handle along the top row.`,
           tx`どの棒も整列集合の要素の一つで、左から右へ並んでいます。背の高い棒は極限（\(\omega\) の高いべきの倍数）です。上段は \(${sA}\) の写しを \(${sB}\) 個つぎつぎに並べたもの、下段は同じ整列集合を一つの順序数として数え直したものです。灰色の線が各要素を行き先へ運びます。金色のハンドルを上段に沿ってドラッグしてください。`)
-        : T(tx`Every stick is one element of a well-order, read from left to right; taller sticks are limits (multiples of a higher power of \(\omega\)). Top: \(${sA}\) followed by \(${sB}\). Bottom: the same well-order counted afresh as a single ordinal. Grey lines carry each element to its place. Drag the gold handle along the top row.`,
+        : T(tx`Every stick is one element of a well-order, read from left to right; taller sticks are limits (multiples of a higher power of \(\omega\)). Top: \(${sA}\) followed by \(${sB}\). Bottom: the same well-order counted afresh as a single ordinal. Gray lines carry each element to its place. Drag the gold handle along the top row.`,
           tx`どの棒も整列集合の要素の一つで、左から右へ並んでいます。背の高い棒は極限（\(\omega\) の高いべきの倍数）です。上段は \(${sA}\) のあとに \(${sB}\) を続けたもの、下段は同じ整列集合を一つの順序数として数え直したものです。灰色の線が各要素を行き先へ運びます。金色のハンドルを上段に沿ってドラッグしてください。`));
       const f = L.fig(ctx.host, { x: [-0.02, 1.02], y: [-0.08, 2.95], axes: false, grid: false, aspect: ctx.host.clientWidth < 560 ? 0.78 : 0.5 });
       const px = (w) => f.X(w) - f.X(0), yT = 1.72, yB = 0.42, HH = 0.95, key = tex;

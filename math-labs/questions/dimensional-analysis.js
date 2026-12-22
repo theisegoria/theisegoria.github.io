@@ -104,7 +104,7 @@
       }
       if (form === 1) {
         return {
-          q: [`Write the small-swing period on ${w[0]} ($g=${w[2]}$ m/s²) as a function of the length $L$ in metres.`, `${w[1]}（$g=${w[2]}$ m/s²）での小さな振れの周期を、長さ $L$（m）の関数として書いてください。`],
+          q: [`Write the small-swing period on ${w[0]} ($g=${w[2]}$ m/s²) as a function of the length $L$ in meters.`, `${w[1]}（$g=${w[2]}$ m/s²）での小さな振れの周期を、長さ $L$（m）の関数として書いてください。`],
           a: { type: 'expr', v: `2*pi*sqrt(L/${w[2]})`, vars: ['L'], dom: { L: [0.2, 3] }, lhs: ['$T_0(L)=$', '$T_0(L)=$'] },
           hint: ['Units force the form; the equation of motion supplies $2\\pi$.', '単位が形を決め、運動方程式が $2\\pi$ を与えます。'],
           sol: [['The only time made from $L$ and $g$ is $\\sqrt{L/g}$, so $T_0=C\\sqrt{L/g}$.', '$L$ と $g$ から作れる時間は $\\sqrt{L/g}$ だけなので、$T_0=C\\sqrt{L/g}$ です。'], [`Linearizing $\\ddot\\theta=-(g/L)\\theta$ gives $C=2\\pi$: $T_0=2\\pi\\sqrt{L/${w[2]}}$, a square-root law in the length.`, `$\\ddot\\theta=-(g/L)\\theta$ と線形化すると $C=2\\pi$ で、$T_0=2\\pi\\sqrt{L/${w[2]}}$ です。長さの平方根に比例します。`]],

@@ -156,7 +156,7 @@
       return {
         q: [`At energy $E$ the Kronig-Penney right-hand side is $f(E) = ${f}$. Find the Bloch wavevector $ka/\\pi$ between 0 and 1.`, `エネルギー $E$ でクローニッヒ・ペニーの右辺が $f(E) = ${f}$ です。0 と 1 の間のブロッホ波数 $ka/\\pi$ を求めてください。`],
         a: { type: 'num', v: Math.acos(f) / PI, tol: 0.002 },
-        sol: [[`$ka = \\arccos(${f}) = ${n(Math.acos(f), 4)}$.`, `$ka = \\arccos(${f}) = ${n(Math.acos(f), 4)}$ です。`], [`$ka/\\pi = ${n(Math.acos(f) / PI, 4)}$. Near $f = \\pm1$ a small change in energy moves $k$ a lot: that is where the bands flatten at the zone centre and edge.`, `$ka/\\pi = ${n(Math.acos(f) / PI, 4)}$ です。$f = \\pm1$ の近くではエネルギーのわずかな変化で $k$ が大きく動きます。そこはバンドがゾーン中心や端で平らになる所です。`]],
+        sol: [[`$ka = \\arccos(${f}) = ${n(Math.acos(f), 4)}$.`, `$ka = \\arccos(${f}) = ${n(Math.acos(f), 4)}$ です。`], [`$ka/\\pi = ${n(Math.acos(f) / PI, 4)}$. Near $f = \\pm1$ a small change in energy moves $k$ a lot: that is where the bands flatten at the zone center and edge.`, `$ka/\\pi = ${n(Math.acos(f) / PI, 4)}$ です。$f = \\pm1$ の近くではエネルギーのわずかな変化で $k$ が大きく動きます。そこはバンドがゾーン中心や端で平らになる所です。`]],
       };
     },
     (r) => {
@@ -249,7 +249,7 @@
           q: [`A square lattice has spacing $a = ${a}$. How long are its shortest reciprocal lattice vectors?`, `間隔 $a = ${a}$ の正方格子の最も短い逆格子ベクトルの長さはいくつですか。`],
           a: { type: 'num', v: TAU / a, show: a === 1 ? '2\\pi' : a === 2 ? '\\pi' : a === 0.5 ? '4\\pi' : `\\tfrac{2\\pi}{${a}}` },
           hint: ['$\\mathbf a_i\\cdot\\mathbf b_j = 2\\pi\\delta_{ij}$.', '$\\mathbf a_i\\cdot\\mathbf b_j = 2\\pi\\delta_{ij}$ です。'],
-          sol: [[`For a square lattice $\\mathbf b_1 = (2\\pi/a)\\hat x$, so $|\\mathbf b_1| = 2\\pi/${a} = ${n(TAU / a, 4)}$.`, `正方格子では $\\mathbf b_1 = (2\\pi/a)\\hat x$ なので $|\\mathbf b_1| = 2\\pi/${a} = ${n(TAU / a, 4)}$ です。`], ['The first zone is a square of side $2\\pi/a$ centred on the origin.', '第一ゾーンは原点を中心とする一辺 $2\\pi/a$ の正方形です。']],
+          sol: [[`For a square lattice $\\mathbf b_1 = (2\\pi/a)\\hat x$, so $|\\mathbf b_1| = 2\\pi/${a} = ${n(TAU / a, 4)}$.`, `正方格子では $\\mathbf b_1 = (2\\pi/a)\\hat x$ なので $|\\mathbf b_1| = 2\\pi/${a} = ${n(TAU / a, 4)}$ です。`], ['The first zone is a square of side $2\\pi/a$ centered on the origin.', '第一ゾーンは原点を中心とする一辺 $2\\pi/a$ の正方形です。']],
           set: a === 1 ? { len: 1, ang: 90 } : undefined,
         };
       }
@@ -287,10 +287,10 @@
       const L = r.pick([0.6, 0.75, 0.8, 1.2, 1.25, 1.5, 1.6]);
       const M = PI * Math.sqrt(1 + 1 / (L * L));
       return {
-        q: [`A rectangular lattice has $\\mathbf a_1 = (1, 0)$, $\\mathbf a_2 = (0, ${L})$. How far is a corner of the first Brillouin zone from its centre?`, `長方格子 $\\mathbf a_1 = (1, 0)$、$\\mathbf a_2 = (0, ${L})$ の第一ブリルアンゾーンの角は、中心からどれだけ離れていますか。`],
+        q: [`A rectangular lattice has $\\mathbf a_1 = (1, 0)$, $\\mathbf a_2 = (0, ${L})$. How far is a corner of the first Brillouin zone from its center?`, `長方格子 $\\mathbf a_1 = (1, 0)$、$\\mathbf a_2 = (0, ${L})$ の第一ブリルアンゾーンの角は、中心からどれだけ離れていますか。`],
         a: { type: 'num', v: M, rel: 0.003 },
         hint: ['The first zone is a rectangle with half-sides $\\pi/a_1$ and $\\pi/a_2$.', '第一ゾーンは半辺が $\\pi/a_1$ と $\\pi/a_2$ の長方形です。'],
-        sol: [[`Corner at $(\\pi, \\pi/${L}) = (${n(PI, 4)}, ${n(PI / L, 4)})$.`, `角は $(\\pi, \\pi/${L}) = (${n(PI, 4)}, ${n(PI / L, 4)})$ にあります。`], [`Distance $\\pi\\sqrt{1 + 1/${n(L * L)}} = ${n(M, 4)}$.`, `距離は $\\pi\\sqrt{1 + 1/${n(L * L)}} = ${n(M, 4)}$ です。`], ['It is the point of the zone farthest from the centre; the nearest face is only $\\pi/' + (L > 1 ? L : 1) + '$ away, which is why a growing Fermi circle meets the faces first.', 'ゾーンの中で中心から最も遠い点です。最も近い面までは $\\pi/' + (L > 1 ? L : 1) + '$ しかないので、大きくなるフェルミ円はまず面に接します。']],
+        sol: [[`Corner at $(\\pi, \\pi/${L}) = (${n(PI, 4)}, ${n(PI / L, 4)})$.`, `角は $(\\pi, \\pi/${L}) = (${n(PI, 4)}, ${n(PI / L, 4)})$ にあります。`], [`Distance $\\pi\\sqrt{1 + 1/${n(L * L)}} = ${n(M, 4)}$.`, `距離は $\\pi\\sqrt{1 + 1/${n(L * L)}} = ${n(M, 4)}$ です。`], ['It is the point of the zone farthest from the center; the nearest face is only $\\pi/' + (L > 1 ? L : 1) + '$ away, which is why a growing Fermi circle meets the faces first.', 'ゾーンの中で中心から最も遠い点です。最も近い面までは $\\pi/' + (L > 1 ? L : 1) + '$ しかないので、大きくなるフェルミ円はまず面に接します。']],
         set: { len: L, ang: 90 },
       };
     },
@@ -311,7 +311,7 @@
         const ask = r.int(0, 1), a = r.pick([1, 2, 0.5]);
         const v = ask ? 4 * PI / (3 * a) : 2 * PI / (Math.sqrt(3) * a);
         return {
-          q: [ask ? `In the hexagonal lattice with spacing $a = ${a}$ (as in graphene), how far is a corner $K$ of the hexagonal first zone from its centre?` : `In the hexagonal lattice with spacing $a = ${a}$, how far is the midpoint $M$ of an edge of the first zone from its centre?`, ask ? `間隔 $a = ${a}$ の六方格子（グラフェンと同じ）で、六角形の第一ゾーンの角 $K$ は中心からどれだけ離れていますか。` : `間隔 $a = ${a}$ の六方格子で、第一ゾーンの辺の中点 $M$ は中心からどれだけ離れていますか。`],
+          q: [ask ? `In the hexagonal lattice with spacing $a = ${a}$ (as in graphene), how far is a corner $K$ of the hexagonal first zone from its center?` : `In the hexagonal lattice with spacing $a = ${a}$, how far is the midpoint $M$ of an edge of the first zone from its center?`, ask ? `間隔 $a = ${a}$ の六方格子（グラフェンと同じ）で、六角形の第一ゾーンの角 $K$ は中心からどれだけ離れていますか。` : `間隔 $a = ${a}$ の六方格子で、第一ゾーンの辺の中点 $M$ は中心からどれだけ離れていますか。`],
           a: { type: 'num', v, rel: 0.003, show: ask ? (a === 1 ? '\\tfrac{4\\pi}{3}' : undefined) : (a === 1 ? '\\tfrac{2\\pi}{\\sqrt3}' : undefined) },
           hint: ['The shortest reciprocal vectors have length $4\\pi/(\\sqrt3 a)$; zone edges bisect them.', '最も短い逆格子ベクトルの長さは $4\\pi/(\\sqrt3 a)$ で、ゾーンの辺はそれを垂直に二等分します。'],
           sol: [[`$|\\mathbf b| = 2\\pi/(a\\sin 60^\\circ) = 4\\pi/(\\sqrt3\\cdot${a})$, so $|\\Gamma M| = |\\mathbf b|/2 = ${n(2 * PI / (Math.sqrt(3) * a), 4)}$.`, `$|\\mathbf b| = 2\\pi/(a\\sin 60^\\circ) = 4\\pi/(\\sqrt3\\cdot${a})$ なので $|\\Gamma M| = |\\mathbf b|/2 = ${n(2 * PI / (Math.sqrt(3) * a), 4)}$ です。`], ask ? [`The corner of a regular hexagon is $2/\\sqrt3$ times its apothem: $|\\Gamma K| = 4\\pi/(3\\cdot${a}) = ${n(v, 4)}$.`, `正六角形の角までの距離は辺心距離の $2/\\sqrt3$ 倍なので $|\\Gamma K| = 4\\pi/(3\\cdot${a}) = ${n(v, 4)}$ です。`] : ['That is the distance to the middle of each of the six faces.', 'これは六つの辺それぞれの中点までの距離です。'], [ask ? 'In graphene the conduction and valence bands touch exactly at $K$: the Dirac points.' : 'The six faces lie on the perpendicular bisectors of the six shortest reciprocal vectors.', ask ? 'グラフェンでは伝導帯と価電子帯がちょうど $K$ で接します。ディラック点です。' : '六つの辺は、最も短い六つの逆格子ベクトルの垂直二等分線上にあります。']],

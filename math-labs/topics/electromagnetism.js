@@ -76,7 +76,7 @@
     st.c1 = L.h('div', 'lab-col', st.row); st.c2 = L.h('div', 'lab-col', st.row);
     st.cap1 = L.h('p', 'lab-cap', st.c1, T('The two charges in space with their field lines. A charge q sends out a number of lines proportional to q, evenly in every direction, so in 3D the density of lines is the strength of the field. Drag a charge; drag elsewhere to turn the view.', '空間の中の二つの電荷とその力線です。電荷 q はあらゆる方向に均等に q に比例する本数の力線を出すので、3 次元では力線の密度がそのまま電場の強さになります。電荷をドラッグできます。それ以外の場所をドラッグすると視点が回ります。'));
     st.v3 = L.h('div', '', st.c1);
-    st.cap2 = L.h('p', 'lab-cap', st.c2, T('The plane z = 0 through both charges: potential as colour, equipotentials dashed, field lines in the plane. Drag either charge here too.', '両方の電荷を通る平面 z = 0 です。電位を色で、等電位線を破線で、この平面内の力線を実線で示します。ここでも電荷をドラッグできます。'));
+    st.cap2 = L.h('p', 'lab-cap', st.c2, T('The plane z = 0 through both charges: potential as color, equipotentials dashed, field lines in the plane. Drag either charge here too.', '両方の電荷を通る平面 z = 0 です。電位を色で、等電位線を破線で、この平面内の力線を実線で示します。ここでも電荷をドラッグできます。'));
     st.d2 = L.h('div', '', st.c2);
     st.leg = L.h('div', '', st.frame);
     return st;
@@ -173,7 +173,7 @@
     st.c1 = L.h('div', 'lab-col', st.row); st.c2 = L.h('div', 'lab-col', st.row);
     st.cap1 = L.h('p', 'lab-cap', st.c1, T('A positive charge in a uniform magnetic field B (vertical lines), drawn to scale and resized to fit. Its path is a helix whose axis follows B; an electric field E adds a sideways drift.', '一様な磁場 B（縦の線）の中の正電荷です。縮尺どおりに描き、全体が収まるように拡大縮小しています。軌道は B に沿った軸をもつらせんで、電場 E を加えると横向きのドリフトが加わります。'));
     st.v3 = L.h('div', '', st.c1);
-    st.cap2 = L.h('p', 'lab-cap', st.c2, T('Looking down B: the projection of the path, its guiding centre, and the circle it turns on.', 'B に沿って見下ろした図です。軌道の射影、案内中心、回転する円を示します。'));
+    st.cap2 = L.h('p', 'lab-cap', st.c2, T('Looking down B: the projection of the path, its guiding center, and the circle it turns on.', 'B に沿って見下ろした図です。軌道の射影、案内中心、回転する円を示します。'));
     st.d2 = L.h('div', '', st.c2);
     st.d2b = L.h('div', '', st.c2);
     st.bar = L.h('div', '', st.frame);
@@ -275,7 +275,7 @@
         }, { autoplay: true, initialT: 0 });
       } else st.anim.redraw();
       st.leg.replaceChildren();
-      L.legend(st.leg, [{ c: 'c1', label: T('path of the charge', '電荷の軌道') }, { c: 'c3', label: T('velocity v⊥', '速度 v⊥') }, { c: 'c2', label: T('magnetic force qv × B, toward the centre', '磁気力 qv × B（中心向き）') }, { c: 'c4', label: T('drift of the guiding centre: v∥ along B, E/B across it', '案内中心の移動：B 方向に v∥、横方向に E/B') }]);
+      L.legend(st.leg, [{ c: 'c1', label: T('path of the charge', '電荷の軌道') }, { c: 'c3', label: T('velocity v⊥', '速度 v⊥') }, { c: 'c2', label: T('magnetic force qv × B, toward the center', '磁気力 qv × B（中心向き）') }, { c: 'c4', label: T('drift of the guiding center: v∥ along B, E/B across it', '案内中心の移動：B 方向に v∥、横方向に E/B') }]);
       const pitch = Math.abs(vz) * P.T;
       ctx.readout([
         { k: T('Larmor radius r = mv⊥/qB', 'ラーマー半径 r = mv⊥/qB'), v: fmt(P.rL, 3), tone: 'key' },

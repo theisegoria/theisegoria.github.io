@@ -166,7 +166,7 @@
       st.v = v; st.th0 = v.th * RAD;
       st.cap1.textContent = T(`Crank (violet) with its counterweights, connecting rod (blue) and piston (teal) in a transparent cylinder, to scale: r = 43 mm, l = r/λ = ${fmt(43 / lam, 1)} mm. Drag the gold crank pin to turn the crank.`, `釣り合いおもり付きのクランク（紫）、コンロッド（青）、ピストン（青緑）を、透明なシリンダの中に縮尺どおりに描いています。r = 43 mm、l = r/λ = ${fmt(43 / lam, 1)} mm です。金色のクランクピンをドラッグしてクランクを回してください。`);
       st.cap2.textContent = T('Piston acceleration against crank angle at this speed (blue), with its two harmonics: the primary r ω² cos θ and the secondary λ r ω² cos 2θ (dashed). Drag the gold point to turn the crank.', 'この回転数でのクランク角に対するピストンの加速度（青）と、その二つの調和成分です。一次 r ω² cos θ と二次 λ r ω² cos 2θ（破線）です。金色の点をドラッグしてクランクを回してください。');
-      st.cap3.textContent = T('Piston speed (teal) and position from top dead centre (grey, scaled to the stroke).', 'ピストンの速さ（青緑）と上死点からの位置（灰、行程に合わせて縮尺）です。');
+      st.cap3.textContent = T('Piston speed (teal) and position from top dead center (gray, scaled to the stroke).', 'ピストンの速さ（青緑）と上死点からの位置（灰、行程に合わせて縮尺）です。');
       // 2D graphs
       const ths = L.seq(361, (i) => i * RAD), g0 = 9.80665, as = ths.map((t) => pistonA(t, R, lam, w) / g0), amax = Math.max(...as.map(Math.abs)) * 1.15;
       const vs = ths.map((t) => pistonV(t, R, lam, w)), vmax = Math.max(...vs.map(Math.abs)) * 1.15;
@@ -192,7 +192,7 @@
         { k: T('mean piston speed', '平均ピストン速度'), v: `${fmt((4 * R * rpm) / 60, 1)} m/s` },
         { k: T('peak speed, at', '最大速度とその角度'), v: `${fmt(vs[imax], 1)} m/s, ${imax}°` },
         { k: T('acceleration at TDC, BDC', '上死点、下死点の加速度'), v: `${fmt(aT / g0, 0)} g, ${fmt(aB / g0, 0)} g`, tone: 'warn' },
-      ], T(`The rod tilts as the crank turns, so the piston covers more than half its stroke in the first 90°: it moves fastest at ${imax}°, before 90°, and decelerates harder at top dead centre, r ω²(1 + λ) = ${fmt(aT / g0, 0)} g, than at the bottom, r ω²(1 − λ) = ${fmt(-aB / g0, 0)} g. That asymmetry is the secondary harmonic, at twice the crank frequency, and a shorter rod (larger λ) makes it bigger.`, `クランクが回るとコンロッドが傾くので、ピストンは最初の 90° で行程の半分より多く進みます。最も速いのは 90° より前の ${imax}° で、上死点では r ω²(1 + λ) = ${fmt(aT / g0, 0)} g と、下死点の r ω²(1 − λ) = ${fmt(-aB / g0, 0)} g より強く減速します。この非対称がクランクの二倍の周波数の二次成分で、コンロッドが短い（λ が大きい）ほど大きくなります。`));
+      ], T(`The rod tilts as the crank turns, so the piston covers more than half its stroke in the first 90°: it moves fastest at ${imax}°, before 90°, and decelerates harder at top dead center, r ω²(1 + λ) = ${fmt(aT / g0, 0)} g, than at the bottom, r ω²(1 − λ) = ${fmt(-aB / g0, 0)} g. That asymmetry is the secondary harmonic, at twice the crank frequency, and a shorter rod (larger λ) makes it bigger.`, `クランクが回るとコンロッドが傾くので、ピストンは最初の 90° で行程の半分より多く進みます。最も速いのは 90° より前の ${imax}° で、上死点では r ω²(1 + λ) = ${fmt(aT / g0, 0)} g と、下死点の r ω²(1 − λ) = ${fmt(-aB / g0, 0)} g より強く減速します。この非対称がクランクの二倍の周波数の二次成分で、コンロッドが短い（λ が大きい）ほど大きくなります。`));
       // the pose at crank angle th: 3D, or the 2D fallback, plus the cursors on both graphs
       const pose = (th) => {
         const deg = (((th / RAD) % 360) + 360) % 360;
@@ -265,7 +265,7 @@
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.h('p', 'lab-cap', c1, dies
         ? T('The air-standard Diesel cycle on a pressure–volume diagram: adiabatic compression, heat added at constant pressure while the piston moves out to the cutoff volume, adiabatic expansion, heat rejected at constant volume. The enclosed area is the work per cycle.', '圧力・体積線図上の空気標準ディーゼルサイクルです。断熱圧縮、ピストンが締切体積まで動く間の定圧加熱、断熱膨張、定積放熱からなります。囲まれた面積が一サイクルあたりの仕事です。')
-        : T('The air-standard Otto cycle on a pressure–volume diagram: adiabatic compression, heat added at constant volume at top dead centre, adiabatic expansion, heat rejected at constant volume. The enclosed area is the work per cycle.', '圧力・体積線図上の空気標準オットーサイクルです。断熱圧縮、上死点での定積加熱、断熱膨張、定積放熱からなります。囲まれた面積が一サイクルあたりの仕事です。'));
+        : T('The air-standard Otto cycle on a pressure–volume diagram: adiabatic compression, heat added at constant volume at top dead center, adiabatic expansion, heat rejected at constant volume. The enclosed area is the work per cycle.', '圧力・体積線図上の空気標準オットーサイクルです。断熱圧縮、上死点での定積加熱、断熱膨張、定積放熱からなります。囲まれた面積が一サイクルあたりの仕事です。'));
       const pmax = cyc.p3 / 1e5, vmax = cyc.v1;
       const f = L.fig(c1, { x: [0, vmax * 1.08], y: [0, Math.max(60, pmax * 1.1)], aspect: 0.82, xlabel: T('specific volume (m³/kg)', '比体積（m³/kg）'), ylabel: T('pressure (bar)', '圧力（bar）'), maxH: 400 });
       const adi = (va, pa, vb, n = 80) => L.sample(va, vb, n, (vv) => [vv, (pa * (va / vv) ** GAM) / 1e5]);

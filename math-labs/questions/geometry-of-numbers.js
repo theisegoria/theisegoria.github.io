@@ -55,7 +55,7 @@
       }
       const a = r.step(1.5, 3.5, 0.5), b = r.step(0.5, 1.5, 0.25), D = r.pick([1, 1.5, 2, 2.5]), area = Math.PI * a * b, forced = area > 4 * D;
       return {
-        q: [`An ellipse centred at the origin has semi-axes $${n(a)}$ and $${n(b)}$. For a lattice with $\\det L = ${n(D)}$, does Minkowski's theorem force a nonzero lattice point inside it?`, `原点を中心とする楕円の半軸が $${n(a)}$ と $${n(b)}$ です。$\\det L = ${n(D)}$ の格子について、ミンコフスキーの定理はその内部に 0 でない格子点があることを保証しますか。`],
+        q: [`An ellipse centered at the origin has semi-axes $${n(a)}$ and $${n(b)}$. For a lattice with $\\det L = ${n(D)}$, does Minkowski's theorem force a nonzero lattice point inside it?`, `原点を中心とする楕円の半軸が $${n(a)}$ と $${n(b)}$ です。$\\det L = ${n(D)}$ の格子について、ミンコフスキーの定理はその内部に 0 でない格子点があることを保証しますか。`],
         a: { type: 'choice', fixed: true, opts: [['Yes: its area exceeds $4\\det L$', 'はい：面積が $4\\det L$ を超える'], ['No: its area is at most $4\\det L$, so the theorem says nothing', 'いいえ：面積が $4\\det L$ 以下なので、定理からは何も言えない']], v: forced ? 0 : 1 },
         hint: ['Compare $\\pi ab$ with $4\\det L$.', '$\\pi ab$ と $4\\det L$ を比べます。'],
         sol: [[`$\\pi ab = \\pi\\cdot${n(a)}\\cdot${n(b)} \\approx ${n(area, 3)}$ and $4\\det L = ${n(4 * D)}$.`, `$\\pi ab = \\pi\\cdot${n(a)}\\cdot${n(b)} \\approx ${n(area, 3)}$、$4\\det L = ${n(4 * D)}$ です。`],
@@ -77,7 +77,7 @@
       if (form === 1) {
         const p = r.int(1, 3), q = r.int(1, 3), s = r.int(-2, 2), D = p * q, a = r.pick([2, 2.5, 3, 3.5, 4]), b = 4 * D / (Math.PI * a);
         return {
-          q: [`The lattice is spanned by $(${p}, 0)$ and $(${s}, ${q})$. An ellipse centred at $0$ has one semi-axis $a = ${n(a)}$. How long must the other semi-axis $b$ be, at least, for Minkowski's theorem to force a nonzero lattice point into the closed ellipse? Three decimals.`, `格子は $(${p}, 0)$ と $(${s}, ${q})$ で張られています。$0$ を中心とする楕円の一方の半軸は $a = ${n(a)}$ です。閉じた楕円に 0 でない格子点があることをミンコフスキーの定理が保証するには、もう一方の半軸 $b$ は少なくともいくらですか。小数第 3 位まで答えてください。`],
+          q: [`The lattice is spanned by $(${p}, 0)$ and $(${s}, ${q})$. An ellipse centered at $0$ has one semi-axis $a = ${n(a)}$. How long must the other semi-axis $b$ be, at least, for Minkowski's theorem to force a nonzero lattice point into the closed ellipse? Three decimals.`, `格子は $(${p}, 0)$ と $(${s}, ${q})$ で張られています。$0$ を中心とする楕円の一方の半軸は $a = ${n(a)}$ です。閉じた楕円に 0 でない格子点があることをミンコフスキーの定理が保証するには、もう一方の半軸 $b$ は少なくともいくらですか。小数第 3 位まで答えてください。`],
           a: { type: 'num', v: b, tol: 0.0015 },
           hint: ['First find $\\det L$, then solve $\\pi ab = 4\\det L$.', 'まず $\\det L$ を求め、次に $\\pi ab = 4\\det L$ を解きます。'],
           sol: [[`$\\det L = ${p}\\cdot${q} - 0\\cdot${s} = ${D}$, so we need $\\pi ab \\ge ${4 * D}$.`, `$\\det L = ${p}\\cdot${q} - 0\\cdot${s} = ${D}$ なので、$\\pi ab \\ge ${4 * D}$ が必要です。`],
@@ -222,7 +222,7 @@
       if (form === 1) {
         const a = r.pick([1, 1.5, 2, 2.5, 3]);
         return {
-          q: [`The rectangular lattice with basis $(${n(a)}, 0)$, $(0, h)$, $h \\ge ${n(a)}$, carries discs of diameter $\\lambda_1$ centred at its points. Express the packing density (the fraction of the plane covered) as a function of $h$.`, `基底 $(${n(a)}, 0)$、$(0, h)$（$h \\ge ${n(a)}$）の長方形格子の各点に、直径 $\\lambda_1$ の円板を置きます。充塡密度（平面が覆われる割合）を $h$ の関数で表してください。`],
+          q: [`The rectangular lattice with basis $(${n(a)}, 0)$, $(0, h)$, $h \\ge ${n(a)}$, carries discs of diameter $\\lambda_1$ centered at its points. Express the packing density (the fraction of the plane covered) as a function of $h$.`, `基底 $(${n(a)}, 0)$、$(0, h)$（$h \\ge ${n(a)}$）の長方形格子の各点に、直径 $\\lambda_1$ の円板を置きます。充塡密度（平面が覆われる割合）を $h$ の関数で表してください。`],
           a: { type: 'expr', v: `pi*${a}/(4*h)`, vars: ['h'], dom: { h: [a, a + 3] }, lhs: ['$\\Delta(h) =$', '$\\Delta(h) =$'] },
           hint: ['Each disc owns one cell of area $\\det L$.', '各円板は面積 $\\det L$ の網目を一つずつもちます。'],
           sol: [[`Since $h \\ge ${n(a)}$ the shortest vector is $(${n(a)}, 0)$, so $\\lambda_1 = ${n(a)}$ and each disc has area $\\pi\\cdot${n(a * a)}/4$.`, `$h \\ge ${n(a)}$ なので最短ベクトルは $(${n(a)}, 0)$、$\\lambda_1 = ${n(a)}$ で、各円板の面積は $\\pi\\cdot${n(a * a)}/4$ です。`],
@@ -241,7 +241,7 @@
   ];
 
   /* ---------------- geonum-packing ---------------- */
-  const PN = [['the simple cubic packing (SC)', '単純立方格子の充塡（SC）'], ['the body-centred cubic packing (BCC)', '体心立方格子の充塡（BCC）'], ['the face-centred cubic packing (FCC)', '面心立方格子の充塡（FCC）'], ['the hexagonal close packing (HCP)', '六方最密充塡（HCP）']];
+  const PN = [['the simple cubic packing (SC)', '単純立方格子の充塡（SC）'], ['the body-centered cubic packing (BCC)', '体心立方格子の充塡（BCC）'], ['the face-centered cubic packing (FCC)', '面心立方格子の充塡（FCC）'], ['the hexagonal close packing (HCP)', '六方最密充塡（HCP）']];
   const KISS = [6, 8, 12, 12], DENS = [Math.PI / 6, Math.PI * Math.sqrt(3) / 8, Math.PI / Math.sqrt(18), Math.PI / Math.sqrt(18)];
   const DTEX = ['\\pi/6', '\\pi\\sqrt3/8', '\\pi/\\sqrt{18}', '\\pi/\\sqrt{18}'];
   Q['geonum-packing'] = [
@@ -253,7 +253,7 @@
         return {
           q: [`In ${PN[lat][0]} of equal spheres, how many spheres touch each sphere (the kissing number)?`, `等しい球の${PN[lat][1]}で、各球に接する球はいくつですか（接触数）。`],
           a: { type: 'int', v: KISS[lat] },
-          hint: ['Count the neighbours at the smallest distance $d$ between centres.', '中心間の最小距離 $d$ にある隣を数えます。'],
+          hint: ['Count the neighbors at the smallest distance $d$ between centers.', '中心間の最小距離 $d$ にある隣を数えます。'],
           sol: [[`In this packing ${why[0]}.`, `この充塡では、${why[1]}。`], [`So the kissing number is $${KISS[lat]}$.${lat >= 2 ? ' Twelve is the most possible in three dimensions, as Newton claimed against Gregory.' : ''}`, `したがって接触数は $${KISS[lat]}$ です。${lat >= 2 ? '3 次元では 12 が最大で、これはニュートンがグレゴリーに対して主張したとおりです。' : ''}`]],
           set: { lat, show: 0, rf: 1 },
         };
@@ -262,7 +262,7 @@
         const which = r.int(0, 1);
         return {
           q: [`Hexagonal layers of spheres are stacked in the order ${which ? '$ABCABC\\dots$' : '$ABAB\\dots$'}, each layer in the hollows of the one below. Which packing is this?`, `球の六角形の層を、各層が下の層のくぼみに入るように ${which ? '$ABCABC\\dots$' : '$ABAB\\dots$'} の順に積みます。これはどの充塡ですか。`],
-          a: { type: 'choice', opts: [['Hexagonal close packing (HCP)', '六方最密充塡（HCP）'], ['Face-centred cubic (FCC)', '面心立方格子（FCC）'], ['Body-centred cubic (BCC)', '体心立方格子（BCC）']], v: which },
+          a: { type: 'choice', opts: [['Hexagonal close packing (HCP)', '六方最密充塡（HCP）'], ['Face-centered cubic (FCC)', '面心立方格子（FCC）'], ['Body-centered cubic (BCC)', '体心立方格子（BCC）']], v: which },
           hint: ['In one of them every third layer sits over the hollows the first two left open.', '一方では、3 層目が最初の 2 層の残したくぼみの上に乗ります。'],
           sol: [[which ? 'The third layer goes over the hollows of the first layer that the second did not use, position $C$.' : 'The third layer goes straight over the first, back to position $A$.', which ? '3 層目は、2 層目が使わなかった 1 層目のくぼみ、つまり位置 $C$ の上に乗ります。' : '3 層目は 1 層目の真上、位置 $A$ に戻ります。'],
             [which ? 'That is FCC: the hexagonal layers are planes perpendicular to a body diagonal of the cube. Both stackings have density $\\pi/\\sqrt{18}$.' : 'That is HCP, which is not a lattice. Both stackings have density $\\pi/\\sqrt{18}$.', which ? 'これが FCC で、六角形の層は立方体の体対角線に垂直な面です。どちらの積み方も密度は $\\pi/\\sqrt{18}$ です。' : 'これが HCP で、格子ではありません。どちらの積み方も密度は $\\pi/\\sqrt{18}$ です。']],
@@ -285,7 +285,7 @@
         const lat = r.int(0, 2);
         const cfg = [[1, 'an edge', '辺', 'a = 2r', '1'], [2, 'a body diagonal', '体対角線', '\\sqrt3\\,a = 4r', '\\sqrt3/4'], [4, 'a face diagonal', '面対角線', '\\sqrt2\\,a = 4r', '\\sqrt2/4']][lat];
         return {
-          q: [`The cubic cell of side $a$ of ${PN[lat][0]} holds ${cfg[0]} sphere${cfg[0] > 1 ? 's' : ''} in total, and neighbouring spheres touch along ${cfg[1]}. What fraction of space do the spheres fill? Four decimals.`, `${PN[lat][1]}の一辺 $a$ の立方体の単位胞には、合計 ${cfg[0]} 個の球が入り、隣り合う球は${cfg[2]}に沿って接します。球が空間を占める割合はいくらですか。小数第 4 位まで答えてください。`],
+          q: [`The cubic cell of side $a$ of ${PN[lat][0]} holds ${cfg[0]} sphere${cfg[0] > 1 ? 's' : ''} in total, and neighboring spheres touch along ${cfg[1]}. What fraction of space do the spheres fill? Four decimals.`, `${PN[lat][1]}の一辺 $a$ の立方体の単位胞には、合計 ${cfg[0]} 個の球が入り、隣り合う球は${cfg[2]}に沿って接します。球が空間を占める割合はいくらですか。小数第 4 位まで答えてください。`],
           a: { type: 'num', v: DENS[lat], tol: 0.00015, show: DTEX[lat] },
           hint: ['Find the sphere radius $r$ in terms of $a$ from the touching condition.', '接する条件から、球の半径 $r$ を $a$ で表します。'],
           sol: [[`Touching along ${cfg[1]} means $${cfg[3]}$, so $r/a = ${lat === 0 ? '1/2' : cfg[4]}$.`, `${cfg[2]}に沿って接するので $${cfg[3]}$、つまり $r/a = ${lat === 0 ? '1/2' : cfg[4]}$ です。`],
@@ -296,7 +296,7 @@
       if (form === 1) {
         const lat = r.int(0, 3), f = r.step(0.5, 0.95, 0.05), v = f ** 3 * DENS[lat];
         return {
-          q: [`In ${PN[lat][0]}, every sphere is shrunk about its centre to ${n(f * 100)}% of its radius. What fraction of space is now filled? Four decimals.`, `${PN[lat][1]}で、すべての球を中心のまわりに半径の ${n(f * 100)}% に縮めます。いま空間の何割が埋まっていますか。小数第 4 位まで答えてください。`],
+          q: [`In ${PN[lat][0]}, every sphere is shrunk about its center to ${n(f * 100)}% of its radius. What fraction of space is now filled? Four decimals.`, `${PN[lat][1]}で、すべての球を中心のまわりに半径の ${n(f * 100)}% に縮めます。いま空間の何割が埋まっていますか。小数第 4 位まで答えてください。`],
           a: { type: 'num', v, tol: 0.00015 },
           hint: ['Volume scales as the cube of the radius; the cells do not change.', '体積は半径の 3 乗に比例し、胞は変わりません。'],
           sol: [[`The full density is $${DTEX[lat]} \\approx ${n(DENS[lat], 4)}$.`, `もとの密度は $${DTEX[lat]} \\approx ${n(DENS[lat], 4)}$ です。`],
@@ -306,10 +306,10 @@
       }
       const d = r.pick([2, 4, 5, 6, 8, 10, 12]), h = d * Math.sqrt(2 / 3);
       return {
-        q: [`Steel balls of diameter $${d}$ mm are stacked in a close packing of hexagonal layers. How far apart are the planes of centres of consecutive layers, in mm?`, `直径 $${d}$ mm の鋼球を六角形の層で最密に積みます。隣り合う層の中心がのる平面どうしの距離は何 mm ですか。`],
+        q: [`Steel balls of diameter $${d}$ mm are stacked in a close packing of hexagonal layers. How far apart are the planes of centers of consecutive layers, in mm?`, `直径 $${d}$ mm の鋼球を六角形の層で最密に積みます。隣り合う層の中心がのる平面どうしの距離は何 mm ですか。`],
         a: { type: 'num', v: h, unit: ['mm', 'mm'], show: `${d}\\sqrt{2/3}` },
         hint: ['A ball and the three it rests on form a regular tetrahedron of edge $d$.', '一つの球と、それが乗る 3 個の球は、辺 $d$ の正四面体をつくります。'],
-        sol: [[`The three supporting centres form an equilateral triangle of side $d$, with circumradius $d/\\sqrt3$.`, `下の 3 個の中心は一辺 $d$ の正三角形で、外接円の半径は $d/\\sqrt3$ です。`],
+        sol: [[`The three supporting centers form an equilateral triangle of side $d$, with circumradius $d/\\sqrt3$.`, `下の 3 個の中心は一辺 $d$ の正三角形で、外接円の半径は $d/\\sqrt3$ です。`],
           [`The height of the regular tetrahedron is $\\sqrt{d^2 - d^2/3} = d\\sqrt{2/3} = ${n(h, 4)}$ mm, less than $d$: the layers nest into each other, which is where the extra density comes from.`, `正四面体の高さは $\\sqrt{d^2 - d^2/3} = d\\sqrt{2/3} = ${n(h, 4)}$ mm で、$d$ より小さくなります。層どうしが入りこむことが、密度が高くなる理由です。`]],
         set: { lat: r.pick([2, 3]), layers: 2, show: 0 },
       };
@@ -329,12 +329,12 @@
       }
       if (form === 1) {
         const lat = r.int(0, 2), cnt = [12, 6, 6][lat], dist = ['\\sqrt2\\,d', '2d/\\sqrt3', '\\sqrt2\\,d'][lat];
-        const how = [['the face diagonals of the unit squares, $(\\pm1, \\pm1, 0)$ and its permutations', '単位正方形の面対角線、$(\\pm1, \\pm1, 0)$ とその並べかえ'], ['the centres of the neighbouring cubes, one cube edge $2d/\\sqrt3$ away along each axis', '各軸に沿って立方体の一辺 $2d/\\sqrt3$ だけ離れた、隣の立方体の中心'], ['the vectors $(\\pm2, 0, 0)$ and their permutations in the $D_3$ picture, a cube edge away', '$D_3$ で見たベクトル $(\\pm2, 0, 0)$ とその並べかえで、立方体の一辺だけ離れた点']][lat];
+        const how = [['the face diagonals of the unit squares, $(\\pm1, \\pm1, 0)$ and its permutations', '単位正方形の面対角線、$(\\pm1, \\pm1, 0)$ とその並べかえ'], ['the centers of the neighboring cubes, one cube edge $2d/\\sqrt3$ away along each axis', '各軸に沿って立方体の一辺 $2d/\\sqrt3$ だけ離れた、隣の立方体の中心'], ['the vectors $(\\pm2, 0, 0)$ and their permutations in the $D_3$ picture, a cube edge away', '$D_3$ で見たベクトル $(\\pm2, 0, 0)$ とその並べかえで、立方体の一辺だけ離れた点']][lat];
         return {
-          q: [`In ${PN[lat][0]} with nearest distance $d$, how many centres lie at the second smallest distance from a given centre?`, `最近接距離 $d$ の${PN[lat][1]}で、ある中心から 2 番目に小さい距離にある中心はいくつですか。`],
+          q: [`In ${PN[lat][0]} with nearest distance $d$, how many centers lie at the second smallest distance from a given center?`, `最近接距離 $d$ の${PN[lat][1]}で、ある中心から 2 番目に小さい距離にある中心はいくつですか。`],
           a: { type: 'int', v: cnt },
           hint: ['Write the lattice in cube coordinates and list the vectors just longer than the shortest ones.', '格子を立方体の座標で書き、最短のものの次に短いベクトルを数えます。'],
-          sol: [[`The second shell is at distance $${dist}$: ${how[0]}.`, `2 番目の殻は距離 $${dist}$ にあり、${how[1]}です。`], [`That gives $${cnt}$ centres. ${lat === 1 ? 'These 6 cut the square faces of the truncated octahedron; the 8 nearest cut its hexagons.' : 'They do not touch the sphere, but they still help shape its Voronoi cell.'}`, `これで $${cnt}$ 個です。${lat === 1 ? 'この 6 個が切頂八面体の正方形の面を、最近接の 8 個が六角形の面を切り出します。' : 'これらは球に接しませんが、ボロノイ胞の形には関わります。'}`]],
+          sol: [[`The second shell is at distance $${dist}$: ${how[0]}.`, `2 番目の殻は距離 $${dist}$ にあり、${how[1]}です。`], [`That gives $${cnt}$ centers. ${lat === 1 ? 'These 6 cut the square faces of the truncated octahedron; the 8 nearest cut its hexagons.' : 'They do not touch the sphere, but they still help shape its Voronoi cell.'}`, `これで $${cnt}$ 個です。${lat === 1 ? 'この 6 個が切頂八面体の正方形の面を、最近接の 8 個が六角形の面を切り出します。' : 'これらは球に接しませんが、ボロノイ胞の形には関わります。'}`]],
           set: { lat, show: 1, rf: 1 },
         };
       }

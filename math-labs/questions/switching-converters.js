@@ -114,7 +114,7 @@
         q: ['A buck converter with a diode is unloaded until its inductor current runs dry every cycle. What happens to the output voltage, with the duty cycle held fixed?', 'ダイオードを使う降圧変換器の負荷を軽くしていき、インダクタ電流が毎周期尽きるようになりました。デューティ比を固定したとき、出力電圧はどうなりますか。'],
         a: { type: 'choice', v: 0, opts: [['It rises above $D\\,V_{\\rm in}$, towards $V_{\\rm in}$ at no load', '$D\\,V_{\\rm in}$ より上がり、無負荷では $V_{\\rm in}$ に近づく'], ['It falls below $D\\,V_{\\rm in}$, because less current reaches the load', '負荷に届く電流が減るので $D\\,V_{\\rm in}$ より下がる'], ['It stays at $D\\,V_{\\rm in}$, because volt-seconds still balance', 'ボルト秒がやはり釣り合うので $D\\,V_{\\rm in}$ のまま'], ['It drops to zero once the current stops', '電流が止まると 0 になる']] },
         hint: ['Volt-seconds still balance, $(V_{\\rm in} - V)D = V D_2$, but the falling interval $D_2$ is now shorter than $1 - D$.', 'ボルト秒はやはり $(V_{\\rm in} - V)D = V D_2$ と釣り合いますが、下りの区間 $D_2$ が $1 - D$ より短くなります。'],
-        sol: [['$V/V_{\\rm in} = D/(D + D_2)$, and with $D_2 < 1 - D$ this exceeds $D$.', '$V/V_{\\rm in} = D/(D + D_2)$ で、$D_2 < 1 - D$ ならこれは $D$ を超えます。'], ['During the idle interval the switch node floats at the output instead of being held at zero, so its average rises. Regulation loops cope by cutting the duty cycle, which is why light-load behaviour needs its own design.', '休止の区間ではスイッチ節点が 0 に押さえられず出力の電圧に浮くので、その平均が上がります。制御ループはデューティ比を下げて対応するので、軽負荷時のふるまいは別に設計が必要です。']],
+        sol: [['$V/V_{\\rm in} = D/(D + D_2)$, and with $D_2 < 1 - D$ this exceeds $D$.', '$V/V_{\\rm in} = D/(D + D_2)$ で、$D_2 < 1 - D$ ならこれは $D$ を超えます。'], ['During the idle interval the switch node floats at the output instead of being held at zero, so its average rises. Regulation loops cope by cutting the duty cycle, which is why light-load behavior needs its own design.', '休止の区間ではスイッチ節点が 0 に押さえられず出力の電圧に浮くので、その平均が上がります。制御ループはデューティ比を下げて対応するので、軽負荷時のふるまいは別に設計が必要です。']],
         set: { Vin: 12, D: 0.42, L: 4, R: 20, sync: 0 },
       };
     },
@@ -194,7 +194,7 @@
         return {
           q: [`A boost converter's inductor has winding resistance $${n(ap)}\\%$ of the load. What is the largest gain it can ever reach, and at what duty cycle?`, `昇圧変換器のインダクタの巻線抵抗は負荷の $${n(ap)}\\%$ です。到達できる最大の利得と、そのときのデューティ比を求めてください。`],
           a: { type: 'tuple', v: [Mm, Dm], labels: ['$M_{\\max}$', '$D$'], tol: 0.002 },
-          hint: ['With $u = 1 - D$, $M = \\dfrac{u}{u^2 + a}$. Maximise over $u$.', '$u = 1 - D$ とおくと $M = \\dfrac{u}{u^2 + a}$ です。$u$ について最大化します。'],
+          hint: ['With $u = 1 - D$, $M = \\dfrac{u}{u^2 + a}$. Maximize over $u$.', '$u = 1 - D$ とおくと $M = \\dfrac{u}{u^2 + a}$ です。$u$ について最大化します。'],
           sol: [['$\\dfrac{d}{du}\\dfrac{u}{u^2 + a} = \\dfrac{a - u^2}{(u^2 + a)^2} = 0$ at $u = \\sqrt a$.', '$\\dfrac{d}{du}\\dfrac{u}{u^2 + a} = \\dfrac{a - u^2}{(u^2 + a)^2}$ は $u = \\sqrt a$ で 0 になります。'], [`$\\sqrt a = ${n(Math.sqrt(a), 4)}$, so $D = ${n(Dm, 4)}$ and $M_{\\max} = \\dfrac{1}{2\\sqrt a} = ${n(Mm, 4)}$.`, `$\\sqrt a = ${n(Math.sqrt(a), 4)}$ なので $D = ${n(Dm, 4)}$、$M_{\\max} = \\dfrac{1}{2\\sqrt a} = ${n(Mm, 4)}$ です。`], ['Past that duty cycle the output falls, and a control loop that keeps raising $D$ to chase the voltage will collapse it: practical boosts stay well below $M_{\\max}$.', 'そのデューティ比を超えると出力は下がり、電圧を追ってデューティ比を上げ続ける制御ループは出力を崩してしまいます。実用の昇圧変換器は $M_{\\max}$ よりずっと下で使います。']],
           set: { type: 1, a: ap, D: r2(Dm) },
         };

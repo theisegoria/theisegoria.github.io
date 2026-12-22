@@ -365,7 +365,7 @@
       }
       const rho = r.pick([0.6, 0.8, 1.2, 1.5, 1.8]), dmax = Math.acos(rho / 2) / D2R;
       return {
-        q: [`A chain for $\\log z$ has centers $c_k = ${n(rho)}^{k}e^{ik\\Delta}$, spiralling ${rho > 1 ? 'outwards' : 'inwards'}. The disc at $c_k$ has radius $|c_k|$. Find the largest step angle $\\Delta$ (in degrees, two decimals) for which every next center lies inside the current disc.`, `$\\log z$ の鎖の中心が $c_k = ${n(rho)}^{k}e^{ik\\Delta}$ で、らせん状に${rho > 1 ? '外へ' : '内へ'}進みます。$c_k$ での円板の半径は $|c_k|$ です。次の中心がつねにいまの円板の内側にあるような最大の刻み角 $\\Delta$（度、小数第 2 位まで）を求めてください。`],
+        q: [`A chain for $\\log z$ has centers $c_k = ${n(rho)}^{k}e^{ik\\Delta}$, spiraling ${rho > 1 ? 'outwards' : 'inwards'}. The disc at $c_k$ has radius $|c_k|$. Find the largest step angle $\\Delta$ (in degrees, two decimals) for which every next center lies inside the current disc.`, `$\\log z$ の鎖の中心が $c_k = ${n(rho)}^{k}e^{ik\\Delta}$ で、らせん状に${rho > 1 ? '外へ' : '内へ'}進みます。$c_k$ での円板の半径は $|c_k|$ です。次の中心がつねにいまの円板の内側にあるような最大の刻み角 $\\Delta$（度、小数第 2 位まで）を求めてください。`],
         a: { type: 'num', v: dmax, tol: 0.006 },
         hint: [`Divide by $|c_k|$: the condition is $|${n(rho)}\\,e^{i\\Delta} - 1| < 1$.`, `$|c_k|$ で割ると、条件は $|${n(rho)}\\,e^{i\\Delta} - 1| < 1$ です。`],
         sol: [[`$|\\rho e^{i\\Delta} - 1|^2 = \\rho^2 - 2\\rho\\cos\\Delta + 1 < 1$ means $\\cos\\Delta > \\rho/2 = ${n(rho / 2)}$.`, `$|\\rho e^{i\\Delta} - 1|^2 = \\rho^2 - 2\\rho\\cos\\Delta + 1 < 1$ は $\\cos\\Delta > \\rho/2 = ${n(rho / 2)}$ と同じです。`], [`So $\\Delta < \\arccos(${n(rho / 2)}) = ${n(dmax, 4)}^\\circ$; at $\\rho = 1$ this is the familiar $60^\\circ$.`, `したがって $\\Delta < \\arccos(${n(rho / 2)}) = ${n(dmax, 4)}^\\circ$ です。$\\rho = 1$ ではおなじみの $60^\\circ$ になります。`]],

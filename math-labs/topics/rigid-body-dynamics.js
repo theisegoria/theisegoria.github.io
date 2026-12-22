@@ -285,7 +285,7 @@
     render(ctx, v) {
       const st = ctx.state;
       if (st.__v3fallback) { st.anim?.stop(); ctx.host.replaceChildren(); tennisFlat.render(ctx, v); return; }
-      frame3(ctx, [T('The box in space, inside a sphere that turns with it. The grey curves on the sphere are polhodes, fixed in the body; the angular momentum L stays fixed in space and pierces the sphere at the gold point, which the polhode under it carries along. Drag to turn the view.', '空間の中の箱と、箱とともに回る球面。球面上の灰色の曲線はポールホードで、物体に固定されています。角運動量 L は空間に固定されたまま金色の点で球面を貫き、その下のポールホードが点を運びます。ドラッグで視点を回せます。'),
+      frame3(ctx, [T('The box in space, inside a sphere that turns with it. The gray curves on the sphere are polhodes, fixed in the body; the angular momentum L stays fixed in space and pierces the sphere at the gold point, which the polhode under it carries along. Drag to turn the view.', '空間の中の箱と、箱とともに回る球面。球面上の灰色の曲線はポールホードで、物体に固定されています。角運動量 L は空間に固定されたまま金色の点で球面を貫き、その下のポールホードが点を運びます。ドラッグで視点を回せます。'),
         T('Body-frame angular velocity ω₁, ω₂, ω₃ against time', '物体座標での角速度 ω₁, ω₂, ω₃ と時間')]);
       st.v = v;
       const j = Math.round(v.axis), key = `${j}|${v.eps}|${v.time}`;
@@ -390,7 +390,7 @@
     render(ctx, v) {
       const st = ctx.state;
       if (st.__v3fallback) { st.anim?.stop(); ctx.host.replaceChildren(); gyroFlat.render(ctx, v); return; }
-      frame3(ctx, [T('A spinning wheel on a pivot. The violet trail is the path of the tip of its axle; the grey circle is the starting tilt. Drag to turn the view.', '支点の上で回る車輪。紫の軌跡は軸の先端がたどる道で、灰色の円は最初の傾きです。ドラッグで視点を回せます。'),
+      frame3(ctx, [T('A spinning wheel on a pivot. The violet trail is the path of the tip of its axle; the gray circle is the starting tilt. Drag to turn the view.', '支点の上で回る車輪。紫の軌跡は軸の先端がたどる道で、灰色の円は最初の傾きです。ドラッグで視点を回せます。'),
         T('The tip’s path unrolled: the axle’s tilt θ from vertical against how far it has precessed. Down on the graph is down on the gyroscope.', '先端の道を展開したもの：軸の鉛直からの傾き θ と歳差の進み。グラフの下向きはジャイロの下向きです。')]);
       st.v = v;
       const P = { I1: 1, I3: 0.8, mgl: 4, w3: v.spin, th0: v.tilt / DEG, mode: Math.round(v.start) };
@@ -506,7 +506,7 @@
         let rE = 0.02; while (rE < 2 && !outside([cm[0] + rE * Math.cos(b), cm[1] + rE * Math.sin(b)])) rE += 0.02;
         const lp = [cm[0] + (rE + 0.2) * Math.cos(b), cm[1] + (rE + 0.2) * Math.sin(b)];
         f.seg([cm[0] + 0.05 * Math.cos(b), cm[1] + 0.05 * Math.sin(b)], [cm[0] + (rE + 0.12) * Math.cos(b), cm[1] + (rE + 0.12) * Math.sin(b)], { c: 'muted', w: 1, layer: 'over' });
-        const cmLab = f.text(lp[0], lp[1], T('centre of mass', '重心'), { small: true, c: 'ink', dy: 4 });
+        const cmLab = f.text(lp[0], lp[1], T('center of mass', '重心'), { small: true, c: 'ink', dy: 4 });
         cmLab.style.strokeWidth = '5px';
       }
       ms.forEach(([x, y, m], i) => f.handle(x, y, { c: i === 3 ? 'c2' : 'ink', r: 5 + 3 * Math.sqrt(m), label: T(`Mass ${i + 1}`, `質点 ${i + 1}`), bounds: [-1.9, 1.9, -1.9, 1.9], onDrag: (nx, ny) => { st.pos[i] = [nx, ny]; ctx.redraw(); } }));
@@ -522,7 +522,7 @@
       L.legend(ctx.host, [{ c: 'hl', label: T('chosen axis', '選んだ軸') }, { c: 'ink', label: T('r⊥, each mass to the chosen axis', 'r⊥、各質点から選んだ軸まで') }, { c: 'c1', dash: true, label: T('principal axis of least moment', '慣性モーメントが最小の主軸') }, { c: 'c3', dash: true, label: T('principal axis of greatest moment', '慣性モーメントが最大の主軸') }, { kind: 'fill', c: 'c4', label: T('momental ellipse, radius ∝ 1/√I', '慣性楕円（半径 ∝ 1/√I）') }]);
       const items = [{ k: 'I(θ) = Σ m r⊥²', v: fmt(Ia, 3), tone: 'key' }, { k: 'I_min', v: fmt(pr.Imin, 3) }, { k: 'I_max', v: fmt(pr.Imax, 3) }, { k: T('perpendicular axis I_z', '垂直軸 I_z'), v: fmt(I.zz, 3) }];
       if (Math.round(v.about) === 1) { const d = (cm[0]) * Math.sin(a) - (cm[1]) * Math.cos(a); items.push({ k: T('I_cm(θ) + M d²', 'I_cm(θ) + M d²'), v: fmt(momentAbout(ms, [cm[0], cm[1]], a) + cm[2] * d * d, 3), tone: 'good' }); }
-      ctx.readout(items, Math.round(v.about) === 1 ? T('About the origin every moment is the centre-of-mass value plus M d², where d is the distance from the centre of mass to the axis: the parallel-axis theorem, checked live.', '原点まわりのどの慣性モーメントも、重心まわりの値に M d² を加えたものです。d は重心から軸までの距離です。平行軸の定理をその場で確かめられます。') : T('However the masses are placed, I(θ) is a pure sinusoid in 2θ. Its maximum and minimum are always exactly 90° apart: those two directions are the principal axes.', '質点をどう置いても I(θ) は 2θ の正弦波そのものです。最大と最小はいつもちょうど 90° 離れていて、その二方向が主軸です。'));
+      ctx.readout(items, Math.round(v.about) === 1 ? T('About the origin every moment is the center-of-mass value plus M d², where d is the distance from the center of mass to the axis: the parallel-axis theorem, checked live.', '原点まわりのどの慣性モーメントも、重心まわりの値に M d² を加えたものです。d は重心から軸までの距離です。平行軸の定理をその場で確かめられます。') : T('However the masses are placed, I(θ) is a pure sinusoid in 2θ. Its maximum and minimum are always exactly 90° apart: those two directions are the principal axes.', '質点をどう置いても I(θ) は 2θ の正弦波そのものです。最大と最小はいつもちょうど 90° 離れていて、その二方向が主軸です。'));
     },
   };
 })();

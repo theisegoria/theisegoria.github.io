@@ -200,7 +200,7 @@
       }
       const al = v.alpha * DEG, Th = v.Th, Tk = v.Tc, E = engine(v.alpha, Th, Tk), I = idealStirling(E.MR, Tk, Th, E.Vmin, E.Vmax);
       st.th0 = v.th * DEG;
-      st.cap1.textContent = T('An alpha Stirling engine: two cylinders at 90° on one crankshaft, joined through the cooler, the regenerator and the heater. Each dot is the same small slice of the helium charge all cycle, coloured by its temperature, so the cloud shows the gas being pushed from the cold space to the hot one and back. Drag the gold knob on the flywheel to turn the engine.', 'アルファ型スターリングエンジンです。90° に開いた二つのシリンダが一本のクランク軸につながり、冷却器、再生器、加熱器を通して結ばれています。点の一つ一つはサイクルを通じてヘリウムの充てんガスの同じ小さな一部分で、温度で色分けしています。点の群れを見ると、ガスが低温空間から高温空間へ押しやられ、また戻ってくるのが分かります。フライホイールの金色のつまみをドラッグしてエンジンを回してください。');
+      st.cap1.textContent = T('An alpha Stirling engine: two cylinders at 90° on one crankshaft, joined through the cooler, the regenerator and the heater. Each dot is the same small slice of the helium charge all cycle, colored by its temperature, so the cloud shows the gas being pushed from the cold space to the hot one and back. Drag the gold knob on the flywheel to turn the engine.', 'アルファ型スターリングエンジンです。90° に開いた二つのシリンダが一本のクランク軸につながり、冷却器、再生器、加熱器を通して結ばれています。点の一つ一つはサイクルを通じてヘリウムの充てんガスの同じ小さな一部分で、温度で色分けしています。点の群れを見ると、ガスが低温空間から高温空間へ押しやられ、また戻ってくるのが分かります。フライホイールの金色のつまみをドラッグしてエンジンを回してください。');
       st.cap2.textContent = T('Pressure against total gas volume. The shaded loop is the Schmidt analysis of this engine, traversed clockwise; its area is the work per cycle. The dashed outline is the ideal Stirling cycle for the same charge between the same volumes: two isotherms and two isochores.', '全ガス体積に対する圧力です。塗った閉曲線がこのエンジンのシュミット解析で、時計回りにたどり、その面積が一サイクルの仕事です。破線は、同じ充てん量、同じ体積の範囲での理想スターリングサイクルで、二本の等温線と二本の等積線からできています。');
       st.cap3.textContent = T('Where the gas is, as a share of the charge, through one turn of the crank. The hot space fills while the volume is large, so the gas expands hot; it is pushed to the cold side before the squeeze, so it is compressed cold. Drag the gold point to turn the crank.', 'クランク一回転を通じて、ガスがどこにあるかを充てん量に対する割合で示します。高温空間は体積が大きいときに満たされるので、ガスは熱いまま膨張します。圧縮の前には低温側へ押しやられるので、冷たいまま圧縮されます。金色の点をドラッグしてクランクを回してください。');
       // ---- p-V diagram
@@ -364,7 +364,7 @@
         const Ve = M.VSW, P = w0 * (nm ? 1 : 1) * (Ve * (1 + kap));
         const E = schmidt({ Vswc: kap * Ve, Vswe: Ve, Vk: (X * Ve) / 4, Vr: (X * Ve) / 2, Vh: (X * Ve) / 4, Tk: 300, Th: v.Th, alpha: v.alpha * DEG, pmean: PMEAN });
         ctx.readout([
-          { k: T(`normalised work W / (${nm ? 'p_max' : 'p_mean'} V_T)`, `正規化した仕事 W / (${nm ? 'p_max' : 'p_mean'} V_T)`), v: fmt(w0, 3), tone: 'key' },
+          { k: T(`normalized work W / (${nm ? 'p_max' : 'p_mean'} V_T)`, `正規化した仕事 W / (${nm ? 'p_max' : 'p_mean'} V_T)`), v: fmt(w0, 3), tone: 'key' },
           { k: T('best α at this κ', 'この κ での最良の α'), v: `${fmt(optA.alpha, 3)}°` },
           { k: T('summit: α, κ, work', '頂上：α、κ、仕事'), v: `${fmt(opt.alpha, 3)}°, ${fmt(opt.kap, 3)}, ${fmt(opt.W, 3)}`, tone: 'good' },
           { k: T('temperature ratio τ = T_c / T_h', '温度比 τ = T_c / T_h'), v: fmt(tau, 3) },
@@ -427,7 +427,7 @@
       const rel = (Tq) => TLO + ((THI - TLO) * (Tq - Tk)) / Math.max(1, Th - Tk), c3 = (S, Tq) => tcol3(S, rel(Tq)), c2 = (Tq) => tcol2(rel(Tq));
       const Tm = (x) => Tk + d + ((Th - Tk - 2 * d) * (x + XR)) / (2 * XR);             // matrix temperature along the stack
       st.cap1.textContent = T('A regenerator cut open: a glass canister packed with fine wire screens between the cooler (left) and the heater (right). Gas surges through it twice a cycle. Going right it picks up heat the screens stored on the way left, and leaves at the temperature on the gold thermometer; drag it to change the effectiveness ε.', '切り開いた再生器です。冷却器（左）と加熱器（右）の間で、細い金網を詰めたガラスの容器になっています。ガスは一サイクルに二回ここを通り抜けます。右へ向かうときは、左へ向かったときに金網が蓄えた熱を拾い、金色の温度計の温度で出ていきます。温度計をドラッグすると有効度 ε が変わります。');
-      st.cap2.textContent = T('Temperature along the regenerator. The screens (grey) sit between the two streams of gas: the cold blow rises from T_c, the hot blow falls from T_h, each lagging the matrix by (1 − ε)(T_h − T_c)/2.', '再生器に沿った温度です。金網（灰）は二つのガスの流れの間にあります。低温側からの流れは T_c から上がり、高温側からの流れは T_h から下がり、どちらも金網から (1 − ε)(T_h − T_c)/2 だけ遅れます。');
+      st.cap2.textContent = T('Temperature along the regenerator. The screens (gray) sit between the two streams of gas: the cold blow rises from T_c, the hot blow falls from T_h, each lagging the matrix by (1 − ε)(T_h − T_c)/2.', '再生器に沿った温度です。金網（灰）は二つのガスの流れの間にあります。低温側からの流れは T_c から上がり、高温側からの流れは T_h から下がり、どちらも金網から (1 − ε)(T_h − T_c)/2 だけ遅れます。');
       st.cap3.textContent = T('Efficiency of the ideal Stirling cycle against regenerator effectiveness. Only a perfect regenerator reaches Carnot; without one the heater must also supply the whole isochoric heating. Drag the gold point.', '再生器の有効度に対する理想スターリングサイクルの効率です。カルノー効率に達するのは完全な再生器だけで、再生器がなければ加熱器は等積加熱の全部も受けもたねばなりません。金色の点をドラッグしてください。');
       const draw2d = () => {
         st.g2.replaceChildren(); st.g3.replaceChildren(); st.leg.replaceChildren();

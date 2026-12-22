@@ -222,7 +222,7 @@
         q: [`${intro[0]} How many residue classes mod $u$ contain neither $0$ nor a unit?`, `${intro[1]}$u$ を法とする剰余類のうち、$0$ も単元も含まないものはいくつありますか。`],
         a: { type: 'int', v: N - cv },
         hint: ['Count the classes of $0$ and of the units, then subtract from $N(u)$.', '$0$ と単元の類を数え、$N(u)$ から引きます。'],
-        sol: [sol0, [`They occupy ${cv} classes, so $${N}-${cv}=${N - cv}$ classes are left grey in the figure.`, `それらは ${cv} 個の類を占めるので、図で灰色に残る類は $${N}-${cv}=${N - cv}$ 個です。`]],
+        sol: [sol0, [`They occupy ${cv} classes, so $${N}-${cv}=${N - cv}$ classes are left gray in the figure.`, `それらは ${cv} 個の類を占めるので、図で灰色に残る類は $${N}-${cv}=${N - cv}$ 個です。`]],
         set: { r: ri, ua: u[0], ub: u[1] },
       };
     },

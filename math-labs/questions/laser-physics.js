@@ -48,7 +48,7 @@
           return {
             q: [`In the figure's units (time in $\\tau$), $\\rho = \\tau/\\tau_c = ${rho}$ and $r = ${n(rr)}$. What is the predicted relaxation-oscillation frequency $\\omega_R\\tau$?`, `図の単位（時間は $\\tau$ 単位）で $\\rho = \\tau/\\tau_c = ${rho}$、$r = ${n(rr)}$ です。緩和振動の角周波数の予測値 $\\omega_R\\tau$ はいくらですか。`],
             a: { type: 'num', v: w },
-            hint: ['Linearise about the steady state: $\\omega_R^2 = (r - 1)/(\\tau\\tau_c)$.', '定常状態のまわりで線形化すると $\\omega_R^2 = (r - 1)/(\\tau\\tau_c)$ です。'],
+            hint: ['Linearize about the steady state: $\\omega_R^2 = (r - 1)/(\\tau\\tau_c)$.', '定常状態のまわりで線形化すると $\\omega_R^2 = (r - 1)/(\\tau\\tau_c)$ です。'],
             sol: [[`$\\omega_R\\tau = \\sqrt{\\rho(r - 1)} = \\sqrt{${rho}\\times${n(rr - 1)}} = ${n(w, 4)}$.`, `$\\omega_R\\tau = \\sqrt{\\rho(r - 1)} = \\sqrt{${rho}\\times${n(rr - 1)}} = ${n(w, 4)}$ です。`], [`That is $${n(w / (2 * PI), 3)}$ spikes per upper-level lifetime, while they die away at $\\gamma\\tau = r/2 = ${n(rr / 2)}$: the measured value in the readout comes close.`, `上準位の寿命あたり $${n(w / (2 * PI), 3)}$ 回のスパイクで、それらは $\\gamma\\tau = r/2 = ${n(rr / 2)}$ で減衰します。読み取り欄の測定値はこれに近くなります。`]],
             set: { r: rr, lrho },
           };
@@ -127,7 +127,7 @@
         return {
           q: [`What is the free spectral range $c/2L$ of a cavity $${n(L)}$ cm long?`, `長さ $${n(L)}$ cm の共振器の自由スペクトル領域 $c/2L$ はいくらですか。`],
           a: { type: 'num', v: fsr(L / 100) / 1e6, unit: ['MHz', 'MHz'] },
-          hint: ['A standing wave needs a whole number of half wavelengths in $L$, so neighbouring modes differ by $c/2L$.', '定在波には $L$ に半波長が整数個入る必要があるので、隣り合うモードは $c/2L$ だけ離れています。'],
+          hint: ['A standing wave needs a whole number of half wavelengths in $L$, so neighboring modes differ by $c/2L$.', '定在波には $L$ に半波長が整数個入る必要があるので、隣り合うモードは $c/2L$ だけ離れています。'],
           sol: [[`$c/2L = 2.998\\times10^8/(2\\times${n(L / 100)}) = ${s3(fsr(L / 100))}$ Hz $= ${n(fsr(L / 100) / 1e6, 4)}$ MHz.`, `$c/2L = 2.998\\times10^8/(2\\times${n(L / 100)}) = ${s3(fsr(L / 100))}$ Hz $= ${n(fsr(L / 100) / 1e6, 4)}$ MHz です。`], ['It is also the inverse of the round-trip time $2L/c$: the comb spacing and the round trip are two views of the same thing.', 'これは往復時間 $2L/c$ の逆数でもあります。櫛の間隔と往復時間は同じものを二つの面から見たものです。']],
           set: { L },
         };
@@ -209,7 +209,7 @@
       }
       const G = r.step(1, 10, 0.5), Rmin = Math.exp(-G / 100);
       return {
-        q: [`The gain medium gives at most $${n(G)}\\%$ per pass at line centre. What is the lowest mirror reflectivity (both mirrors equal) that still lets the laser run? Give four decimals.`, `利得媒質の利得は線中心で最大一往路 $${n(G)}\\%$ です。レーザーが発振できる最小の鏡の反射率（両方等しいとします）はいくらですか。小数第4位まで求めてください。`],
+        q: [`The gain medium gives at most $${n(G)}\\%$ per pass at line center. What is the lowest mirror reflectivity (both mirrors equal) that still lets the laser run? Give four decimals.`, `利得媒質の利得は線中心で最大一往路 $${n(G)}\\%$ です。レーザーが発振できる最小の鏡の反射率（両方等しいとします）はいくらですか。小数第4位まで求めてください。`],
         a: { type: 'num', v: Rmin, tol: 0.00006 },
         hint: ['At threshold the peak gain just equals the loss, $G_0 = -\\ln R$.', 'しきい値ではピーク利得がちょうど損失に等しく、$G_0 = -\\ln R$ です。'],
         sol: [[`$R_{\\min} = e^{-G_0} = e^{-${n(G / 100)}} = ${n(Rmin, 5)}$.`, `$R_{\\min} = e^{-G_0} = e^{-${n(G / 100)}} = ${n(Rmin, 5)}$ です。`], ['A He-Ne tube has only a few percent of gain per pass, which is why it needs mirrors above 98 or 99 percent, while a high-gain dye or semiconductor laser can work with far leakier ones.', 'ヘリウムネオン管の利得は一往路わずか数パーセントなので、98 か 99 パーセントを超える鏡が必要です。利得の高い色素レーザーや半導体レーザーなら、ずっと漏れの多い鏡でも発振します。']],

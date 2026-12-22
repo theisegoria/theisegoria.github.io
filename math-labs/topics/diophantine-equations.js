@@ -398,7 +398,7 @@
       const ah = L.h('div', '', ctx.host), leg = L.h('div', '', ctx.host);
       L.setText(cap1, T(tx`Vieta jumping. Keep two coordinates \(x,y\) of a solution of \(x^2+y^2+z^2=3xyz\); then \(z\) is a root of \(f(T)=T^2-3xy\,T+x^2+y^2\). The other root \(z'\) is its mirror image in the axis \(T=\tfrac{3xy}{2}\), an integer because \(z+z'=3xy\), and positive because \(zz'=x^2+y^2\). The horizontal axis is scaled by \(S=3xy\).`,
         tx`ヴィエタ・ジャンプです。\(x^2+y^2+z^2=3xyz\) の解の 2 つの座標 \(x,y\) を固定すると、\(z\) は \(f(T)=T^2-3xy\,T+x^2+y^2\) の根です。もう一つの根 \(z'\) は軸 \(T=\tfrac{3xy}{2}\) に関する鏡像で、\(z+z'=3xy\) なので整数、\(zz'=x^2+y^2\) なので正です。横軸は \(S=3xy\) で割って縮めています。`));
-      L.setText(cap2, T(tx`The Markov tree, to depth 6. Each node is a solution, labelled by its largest coordinate, a Markov number; its two children come from jumping the smaller coordinates. Jumping the largest coordinate goes back to the parent, so the orange path of jumps always ends at \((1,1,1)\). Drag the gold point to another node.`,
+      L.setText(cap2, T(tx`The Markov tree, to depth 6. Each node is a solution, labeled by its largest coordinate, a Markov number; its two children come from jumping the smaller coordinates. Jumping the largest coordinate goes back to the parent, so the orange path of jumps always ends at \((1,1,1)\). Drag the gold point to another node.`,
         tx`深さ 6 までのマルコフの木です。各節点は解で、最大の座標、つまりマルコフ数を書いています。2 つの子は小さい方の座標をジャンプさせて得られます。最大の座標をジャンプさせると親に戻るので、オレンジのジャンプの道は必ず \((1,1,1)\) で終わります。金色の点をほかの節点へドラッグしてください。`));
 
       const ys = TREE.map((nd) => nd.y), ymax = Math.max(...ys);

@@ -15,7 +15,7 @@
           q: [`Ideal flow past a flat plate at $${al}^\\circ$ angle of attack, with the Kutta condition at its trailing edge, gives $C_L = 2\\pi\\sin\\alpha$. What is $C_L$? Three decimals.`, `迎角 $${al}^\\circ$ の平板を過ぎる理想流で、後縁にクッタ条件を課すと $C_L = 2\\pi\\sin\\alpha$ です。$C_L$ を小数第三位まで求めてください。`],
           a: { type: 'num', v: cl, tol: 0.0006 },
           hint: ['Convert the angle to radians or use $\\sin$ in degrees.', '角度をラジアンに直すか、度のまま $\\sin$ を計算します。'],
-          sol: [[`$\\sin ${al}^\\circ = ${n(Math.sin(al * DEG), 5)}$.`, `$\\sin ${al}^\\circ = ${n(Math.sin(al * DEG), 5)}$ です。`], [`$C_L = 2\\pi \\times ${n(Math.sin(al * DEG), 5)} = ${n(cl, 4)}$, about $0.11$ per degree: the classic thin-aerofoil lift slope.`, `$C_L = 2\\pi \\times ${n(Math.sin(al * DEG), 5)} = ${n(cl, 4)}$ で、1 度あたりおよそ $0.11$ です。古典的な薄翼の揚力傾斜です。`]],
+          sol: [[`$\\sin ${al}^\\circ = ${n(Math.sin(al * DEG), 5)}$.`, `$\\sin ${al}^\\circ = ${n(Math.sin(al * DEG), 5)}$ です。`], [`$C_L = 2\\pi \\times ${n(Math.sin(al * DEG), 5)} = ${n(cl, 4)}$, about $0.11$ per degree: the classic thin-airfoil lift slope.`, `$C_L = 2\\pi \\times ${n(Math.sin(al * DEG), 5)} = ${n(cl, 4)}$ で、1 度あたりおよそ $0.11$ です。古典的な薄翼の揚力傾斜です。`]],
           set: { alpha: al, mx: 0, my: 0 },
         };
       }
@@ -30,7 +30,7 @@
       }
       const G = r.pick([5, 8, 12, 20, 30]), U = r.pick([25, 40, 60, 80]), Lp = RHO * U * G;
       return {
-        q: [`By the Kutta–Joukowski theorem, what lift per metre of span does a section with circulation $${G}$ m²/s produce in a $${U}$ m/s stream of sea-level air ($\\rho = 1.225$ kg/m³)? In N/m.`, `クッタ・ジューコフスキーの定理によると、循環 $${G}$ m²/s の断面は、$${U}$ m/s の海面高度の空気（$\\rho = 1.225$ kg/m³）の流れの中で、翼幅 1 メートルあたりどれだけの揚力を生みますか。N/m で答えてください。`],
+        q: [`By the Kutta–Joukowski theorem, what lift per meter of span does a section with circulation $${G}$ m²/s produce in a $${U}$ m/s stream of sea-level air ($\\rho = 1.225$ kg/m³)? In N/m.`, `クッタ・ジューコフスキーの定理によると、循環 $${G}$ m²/s の断面は、$${U}$ m/s の海面高度の空気（$\\rho = 1.225$ kg/m³）の流れの中で、翼幅 1 メートルあたりどれだけの揚力を生みますか。N/m で答えてください。`],
         a: { type: 'num', v: Lp, rel: 0.005, unit: ['N/m', 'N/m'] },
         hint: ['$L^\\prime = \\rho U\\Gamma$.', '$L^\\prime = \\rho U\\Gamma$ です。'],
         sol: [[`$L^\\prime = 1.225 \\times ${U} \\times ${G}$.`, `$L^\\prime = 1.225 \\times ${U} \\times ${G}$ です。`], [`$= ${n(Lp, 4)}$ N/m. The lift depends only on the circulation, not on the shape that produced it.`, `$= ${n(Lp, 4)}$ N/m です。揚力は循環だけで決まり、それを作った形にはよりません。`]],
@@ -41,7 +41,7 @@
       if (form === 0) {
         const mx = -r.pick([0.05, 0.08, 0.1]), my = r.pick([0.04, 0.06, 0.08, 0.1]), al = r.pick([2, 4, 6]), a = Math.hypot(1 - mx, my), be = Math.asin(my / a), G = 4 * PI * a * Math.sin(al * DEG + be);
         return {
-          q: [`A Joukowski circle has centre $\\mu = ${mx} + ${my}i$ and passes through $\\zeta = 1$. With $U = 1$ and $\\alpha = ${al}^\\circ$, find the Kutta circulation $\\Gamma = 4\\pi a\\sin(\\alpha + \\beta)$, where $a = |1 - \\mu|$ and $\\sin\\beta = \\operatorname{Im}\\mu/a$. Three decimals.`, `ジューコフスキーの円の中心は $\\mu = ${mx} + ${my}i$ で、$\\zeta = 1$ を通ります。$U = 1$、$\\alpha = ${al}^\\circ$ のとき、クッタ条件の循環 $\\Gamma = 4\\pi a\\sin(\\alpha + \\beta)$ を求めてください。$a = |1 - \\mu|$、$\\sin\\beta = \\operatorname{Im}\\mu/a$ です。小数第三位まで答えてください。`],
+          q: [`A Joukowski circle has center $\\mu = ${mx} + ${my}i$ and passes through $\\zeta = 1$. With $U = 1$ and $\\alpha = ${al}^\\circ$, find the Kutta circulation $\\Gamma = 4\\pi a\\sin(\\alpha + \\beta)$, where $a = |1 - \\mu|$ and $\\sin\\beta = \\operatorname{Im}\\mu/a$. Three decimals.`, `ジューコフスキーの円の中心は $\\mu = ${mx} + ${my}i$ で、$\\zeta = 1$ を通ります。$U = 1$、$\\alpha = ${al}^\\circ$ のとき、クッタ条件の循環 $\\Gamma = 4\\pi a\\sin(\\alpha + \\beta)$ を求めてください。$a = |1 - \\mu|$、$\\sin\\beta = \\operatorname{Im}\\mu/a$ です。小数第三位まで答えてください。`],
           a: { type: 'num', v: G, tol: 0.0006 },
           hint: ['First $a$, then $\\beta$, then add the angles.', 'まず $a$、次に $\\beta$ を求めてから角度を足します。'],
           sol: [[`$a = \\sqrt{${n(1 - mx, 3)}^2 + ${my}^2} = ${n(a, 5)}$ and $\\beta = \\arcsin(${my}/${n(a, 5)}) = ${n(be / DEG, 4)}^\\circ$.`, `$a = \\sqrt{${n(1 - mx, 3)}^2 + ${my}^2} = ${n(a, 5)}$、$\\beta = \\arcsin(${my}/${n(a, 5)}) = ${n(be / DEG, 4)}^\\circ$ です。`], [`$\\Gamma = 4\\pi \\times ${n(a, 5)} \\times \\sin ${n(al + be / DEG, 4)}^\\circ = ${n(G, 5)}$. Camber adds $\\beta$ to the effective angle of attack.`, `$\\Gamma = 4\\pi \\times ${n(a, 5)} \\times \\sin ${n(al + be / DEG, 4)}^\\circ = ${n(G, 5)}$ です。反りは有効迎角に $\\beta$ を加えます。`]],
@@ -51,7 +51,7 @@
       if (form === 1) {
         const mx = -r.pick([0.04, 0.06, 0.1, 0.15]), my = r.pick([0.02, 0.05, 0.08, 0.12, 0.15]), a = Math.hypot(1 - mx, my), z0 = -Math.asin(my / a) / DEG;
         return {
-          q: [`At what angle of attack does the Joukowski aerofoil from the circle centred at $\\mu = ${mx} + ${my}i$ give zero lift? In degrees, two decimals.`, `中心 $\\mu = ${mx} + ${my}i$ の円から作ったジューコフスキー翼型は、迎角がいくらのとき揚力ゼロになりますか。度で、小数第二位まで答えてください。`],
+          q: [`At what angle of attack does the Joukowski airfoil from the circle centered at $\\mu = ${mx} + ${my}i$ give zero lift? In degrees, two decimals.`, `中心 $\\mu = ${mx} + ${my}i$ の円から作ったジューコフスキー翼型は、迎角がいくらのとき揚力ゼロになりますか。度で、小数第二位まで答えてください。`],
           a: { type: 'num', v: z0, tol: 0.006, unit: ['°', '°'] },
           hint: ['Lift vanishes when $\\sin(\\alpha + \\beta) = 0$.', '揚力は $\\sin(\\alpha + \\beta) = 0$ のときに消えます。'],
           sol: [[`$a = |1 - \\mu| = ${n(a, 5)}$, so $\\beta = \\arcsin(${my}/${n(a, 5)}) = ${n(-z0, 4)}^\\circ$.`, `$a = |1 - \\mu| = ${n(a, 5)}$ なので $\\beta = \\arcsin(${my}/${n(a, 5)}) = ${n(-z0, 4)}^\\circ$ です。`], [`$\\alpha_{L=0} = -\\beta = ${n(z0, 4)}^\\circ$: camber, not thickness, sets the zero-lift angle.`, `$\\alpha_{L=0} = -\\beta = ${n(z0, 4)}^\\circ$ です。揚力ゼロの迎角を決めるのは厚さではなく反りです。`]],
@@ -60,7 +60,7 @@
       }
       const al = r.pick([2, 3, 4, 6, 8]), a0 = r.pick([-1, -2, -3, -4]), cl = 2 * PI * (al - a0) * DEG;
       return {
-        q: [`Thin-aerofoil theory gives $C_L = 2\\pi(\\alpha - \\alpha_{L=0})$. A cambered section has $\\alpha_{L=0} = ${a0}^\\circ$. What is $C_L$ at $\\alpha = ${al}^\\circ$? Three decimals.`, `薄翼理論は $C_L = 2\\pi(\\alpha - \\alpha_{L=0})$ を与えます。反りのある断面の $\\alpha_{L=0} = ${a0}^\\circ$ です。$\\alpha = ${al}^\\circ$ での $C_L$ を小数第三位まで求めてください。`],
+        q: [`Thin-airfoil theory gives $C_L = 2\\pi(\\alpha - \\alpha_{L=0})$. A cambered section has $\\alpha_{L=0} = ${a0}^\\circ$. What is $C_L$ at $\\alpha = ${al}^\\circ$? Three decimals.`, `薄翼理論は $C_L = 2\\pi(\\alpha - \\alpha_{L=0})$ を与えます。反りのある断面の $\\alpha_{L=0} = ${a0}^\\circ$ です。$\\alpha = ${al}^\\circ$ での $C_L$ を小数第三位まで求めてください。`],
         a: { type: 'num', v: cl, tol: 0.0006 },
         hint: ['Use radians: $1^\\circ = \\pi/180$.', 'ラジアンを使います：$1^\\circ = \\pi/180$ です。'],
         sol: [[`$\\alpha - \\alpha_{L=0} = ${al - a0}^\\circ = ${n((al - a0) * DEG, 5)}$ rad.`, `$\\alpha - \\alpha_{L=0} = ${al - a0}^\\circ = ${n((al - a0) * DEG, 5)}$ rad です。`], [`$C_L = 2\\pi \\times ${n((al - a0) * DEG, 5)} = ${n(cl, 4)}$.`, `$C_L = 2\\pi \\times ${n((al - a0) * DEG, 5)} = ${n(cl, 4)}$ です。`]],
@@ -71,9 +71,9 @@
       if (form === 0) {
         const m = r.pick([0.05, 0.08, 0.1, 0.12, 0.15]);
         return {
-          q: [`A symmetric Joukowski aerofoil comes from the circle centred at $\\mu = -${m}$ through $\\zeta = 1$. With $U = 1$, write the Kutta circulation as a function of the angle of attack $\\alpha$ (in radians).`, `対称なジューコフスキー翼型は、$\\zeta = 1$ を通り中心が $\\mu = -${m}$ の円から作られます。$U = 1$ のとき、クッタ条件の循環を迎角 $\\alpha$（ラジアン）の関数として書いてください。`],
+          q: [`A symmetric Joukowski airfoil comes from the circle centered at $\\mu = -${m}$ through $\\zeta = 1$. With $U = 1$, write the Kutta circulation as a function of the angle of attack $\\alpha$ (in radians).`, `対称なジューコフスキー翼型は、$\\zeta = 1$ を通り中心が $\\mu = -${m}$ の円から作られます。$U = 1$ のとき、クッタ条件の循環を迎角 $\\alpha$（ラジアン）の関数として書いてください。`],
           a: { type: 'expr', v: `4*pi*${1 + m}*sin(alpha)`, vars: ['alpha'], dom: { alpha: [-0.2, 0.3] }, lhs: ['$\\Gamma(\\alpha) =$', '$\\Gamma(\\alpha) =$'] },
-          hint: ['For a centre on the real axis, $\\beta = 0$.', '中心が実軸上なら $\\beta = 0$ です。'],
+          hint: ['For a center on the real axis, $\\beta = 0$.', '中心が実軸上なら $\\beta = 0$ です。'],
           sol: [[`$a = |1 - (-${m})| = ${n(1 + m, 3)}$ and $\\beta = 0$.`, `$a = |1 - (-${m})| = ${n(1 + m, 3)}$、$\\beta = 0$ です。`], [`$\\Gamma = 4\\pi a\\sin\\alpha = ${n(4 * (1 + m), 4)}\\pi\\sin\\alpha$. The thicker section has a larger circle and so a little more lift than the flat plate's $4\\pi\\sin\\alpha$.`, `$\\Gamma = 4\\pi a\\sin\\alpha = ${n(4 * (1 + m), 4)}\\pi\\sin\\alpha$ です。厚い断面は円が大きく、平板の $4\\pi\\sin\\alpha$ より少し揚力が大きくなります。`]],
           set: { alpha: 5, mx: -m, my: 0 },
         };
@@ -124,7 +124,7 @@
         q: ['Which untwisted planform gives an elliptic lift distribution, uniform downwash and the least induced drag for a given span and lift?', 'ねじりのない平面形のうち、与えられた翼幅と揚力で楕円の揚力分布、一様な吹き下ろし、最小の誘導抗力を与えるのはどれですか。'],
         a: { type: 'choice', v: 2, opts: [['Rectangular', '矩形'], ['Tapered to a pointed tip', '先がとがるまでテーパーをつけた翼'], ['Elliptic', '楕円'], ['Swept back', '後退翼']] },
         hint: ['With the same section everywhere, the loading follows the chord.', 'どこでも同じ断面なら、荷重は翼弦に従います。'],
-        sol: [['For an untwisted wing with the same aerofoil everywhere, a chord proportional to $\\sqrt{1 - (2y/b)^2}$ gives exactly that circulation shape.', 'どこでも同じ翼型でねじりのない翼では、翼弦を $\\sqrt{1 - (2y/b)^2}$ に比例させると、ちょうどその形の循環になります。'], ['Then only $A_1$ is nonzero, the downwash is constant along the span and $e = 1$, as on the Spitfire. A pointed taper overloads the tips in the other direction.', 'そのとき $A_1$ だけが 0 でなく、吹き下ろしは翼幅に沿って一定で $e = 1$ です。スピットファイアがその例です。先がとがるテーパーは逆の方向に翼端の荷重を偏らせます。']],
+        sol: [['For an untwisted wing with the same airfoil everywhere, a chord proportional to $\\sqrt{1 - (2y/b)^2}$ gives exactly that circulation shape.', 'どこでも同じ翼型でねじりのない翼では、翼弦を $\\sqrt{1 - (2y/b)^2}$ に比例させると、ちょうどその形の循環になります。'], ['Then only $A_1$ is nonzero, the downwash is constant along the span and $e = 1$, as on the Spitfire. A pointed taper overloads the tips in the other direction.', 'そのとき $A_1$ だけが 0 でなく、吹き下ろしは翼幅に沿って一定で $e = 1$ です。スピットファイアがその例です。先がとがるテーパーは逆の方向に翼端の荷重を偏らせます。']],
         set: { plan: 2, twist: 0 },
       };
     },
@@ -136,7 +136,7 @@
           q: [`An untwisted elliptic wing of aspect ratio $${AR}$ uses a symmetric section with lift slope $2\\pi$ per radian. What is $C_L$ at $\\alpha = ${al}^\\circ$? Three decimals.`, `アスペクト比 $${AR}$ のねじりのない楕円翼が、揚力傾斜 $2\\pi$（1/rad）の対称断面を使っています。$\\alpha = ${al}^\\circ$ での $C_L$ を小数第三位まで求めてください。`],
           a: { type: 'num', v: CL, tol: 0.0006 },
           hint: ['Finite-wing slope: $a = a_0/(1 + a_0/(\\pi AR))$.', '有限翼の傾斜：$a = a_0/(1 + a_0/(\\pi AR))$ です。'],
-          sol: [[`$a = 2\\pi/(1 + 2/${AR}) = ${n(a, 5)}$ per radian.`, `$a = 2\\pi/(1 + 2/${AR}) = ${n(a, 5)}$（1/rad）です。`], [`$C_L = ${n(a, 5)} \\times ${n(al * DEG, 5)} = ${n(CL, 4)}$, below the $${n(2 * PI * al * DEG, 4)}$ of the aerofoil because the downwash lowers the effective angle.`, `$C_L = ${n(a, 5)} \\times ${n(al * DEG, 5)} = ${n(CL, 4)}$ で、翼型の $${n(2 * PI * al * DEG, 4)}$ より小さくなります。吹き下ろしが有効迎角を下げるからです。`]],
+          sol: [[`$a = 2\\pi/(1 + 2/${AR}) = ${n(a, 5)}$ per radian.`, `$a = 2\\pi/(1 + 2/${AR}) = ${n(a, 5)}$（1/rad）です。`], [`$C_L = ${n(a, 5)} \\times ${n(al * DEG, 5)} = ${n(CL, 4)}$, below the $${n(2 * PI * al * DEG, 4)}$ of the airfoil because the downwash lowers the effective angle.`, `$C_L = ${n(a, 5)} \\times ${n(al * DEG, 5)} = ${n(CL, 4)}$ で、翼型の $${n(2 * PI * al * DEG, 4)}$ より小さくなります。吹き下ろしが有効迎角を下げるからです。`]],
           set: { plan: 2, ar: AR, alpha: al, twist: 0 },
         };
       }

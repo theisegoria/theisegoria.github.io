@@ -146,7 +146,7 @@
         st.bar = L.h('div', '', st.frame);
         st.leg = L.h('div', '', st.frame);
       }
-      st.cap1.textContent = T(`A stator with ${p} pole pair${p > 1 ? 's' : ''} and its three-phase winding, one coil per phase per pole pair, each glowing with the size of its current. The ring in the air gap and the permanent-magnet rotor are coloured by the radial field: warm where it points outward, cool where inward. The gold arrow${p > 1 ? 's point' : ' points'} along the field; the rotor, lightly loaded, follows ${p > 1 ? 'them' : 'it'} 25 electrical degrees behind. Drag to turn the view.`, `${p} 極対の固定子と三相巻線です。各相には極対ごとに一つのコイルがあり、電流の大きさに応じて光ります。エアギャップの輪と永久磁石の回転子は半径方向の磁界で色分けしています（暖色は外向き、寒色は内向き）。金色の矢印は磁界の向きで、軽い負荷のかかった回転子は電気角で 25° 遅れてそれに従います。ドラッグすると視点を回せます。`);
+      st.cap1.textContent = T(`A stator with ${p} pole pair${p > 1 ? 's' : ''} and its three-phase winding, one coil per phase per pole pair, each glowing with the size of its current. The ring in the air gap and the permanent-magnet rotor are colored by the radial field: warm where it points outward, cool where inward. The gold arrow${p > 1 ? 's point' : ' points'} along the field; the rotor, lightly loaded, follows ${p > 1 ? 'them' : 'it'} 25 electrical degrees behind. Drag to turn the view.`, `${p} 極対の固定子と三相巻線です。各相には極対ごとに一つのコイルがあり、電流の大きさに応じて光ります。エアギャップの輪と永久磁石の回転子は半径方向の磁界で色分けしています（暖色は外向き、寒色は内向き）。金色の矢印は磁界の向きで、軽い負荷のかかった回転子は電気角で 25° 遅れてそれに従います。ドラッグすると視点を回せます。`);
       // 2D column: the construction in electrical degrees, the currents, the size of the field
       st.g2.replaceChildren();
       L.h('p', 'lab-cap', st.g2, T('In electrical degrees: each phase’s contribution along its winding axis, added tip to tail, and the sum (gold). The dashed curve is the path of its tip over a cycle.', '電気角で見た作図です。各相の寄与を巻線の軸に沿った矢印として次々につなぎ、その和を金色で示します。破線は一周期での先端の軌跡です。'));
@@ -257,7 +257,7 @@
         },
         fallback() {
           st.flat = true; st.v3.replaceChildren();
-          st.cap1.textContent = T(`A stator with ${p} pole pair${p > 1 ? 's' : ''}, cut across. The ring is the air gap, coloured by the radial field (warm: outward, cool: inward). Dots are the conductors of phases a, b and c. In the middle, each phase’s contribution along its winding axis and their sum (gold), in electrical degrees.`, `${p} 極対の固定子の断面です。輪がエアギャップで、半径方向の磁界で色分けしています（暖色が外向き、寒色が内向き）。点は a、b、c 相の導体です。中央には各相の寄与を巻線の軸に沿った矢印で、その和を金色で示しています（電気角）。`);
+          st.cap1.textContent = T(`A stator with ${p} pole pair${p > 1 ? 's' : ''}, cut across. The ring is the air gap, colored by the radial field (warm: outward, cool: inward). Dots are the conductors of phases a, b and c. In the middle, each phase’s contribution along its winding axis and their sum (gold), in electrical degrees.`, `${p} 極対の固定子の断面です。輪がエアギャップで、半径方向の磁界で色分けしています（暖色が外向き、寒色が内向き）。点は a、b、c 相の導体です。中央には各相の寄与を巻線の軸に沿った矢印で、その和を金色で示しています（電気角）。`);
           st.flatDraw = flatStator(st.v3, s, p);
           st.anim?.redraw();
         },

@@ -19,7 +19,7 @@
         const h = r.pick([1, 2, 3, 5, 8]) * 1e-22, Lkm = r.pick([4, 3, 0.6, 10, 40]);
         const dL = 0.5 * h * Lkm * 1000;
         return {
-          q: [`A plus-polarised wave of strain $h_+ = ${sci(h)}$ arrives straight down onto a detector whose arms are $${n(Lkm)}$ km long. By how many metres does the $x$ arm lengthen at the wave's peak?`, `ひずみ $h_+ = ${sci(h)}$ のプラス偏光の波が、腕の長さ $${n(Lkm)}$ km の検出器に真上から届きます。波の山で $x$ 腕は何メートル伸びますか。`],
+          q: [`A plus-polarized wave of strain $h_+ = ${sci(h)}$ arrives straight down onto a detector whose arms are $${n(Lkm)}$ km long. By how many meters does the $x$ arm lengthen at the wave's peak?`, `ひずみ $h_+ = ${sci(h)}$ のプラス偏光の波が、腕の長さ $${n(Lkm)}$ km の検出器に真上から届きます。波の山で $x$ 腕は何メートル伸びますか。`],
           a: { type: 'num', v: dL, rel: 0.02, unit: ['m', 'm'], show: sci(dL) },
           hint: ['Each arm changes by half the strain times its length.', '各腕の長さの変化はひずみの半分に長さをかけたものです。'],
           sol: [[`$\\Delta L_x = \\tfrac12 h_+ L = \\tfrac12 \\times ${sci(h)} \\times ${n(Lkm * 1000)}\\ \\text{m}$.`, `$\\Delta L_x = \\tfrac12 h_+ L = \\tfrac12 \\times ${sci(h)} \\times ${n(Lkm * 1000)}\\ \\text{m}$ です。`], [`$\\Delta L_x = ${sci(dL)}$ m, and the $y$ arm shortens by the same amount, so the measured difference is twice this.`, `$\\Delta L_x = ${sci(dL)}$ m で、$y$ 腕は同じだけ縮むので、測られる差はその二倍です。`]],
@@ -39,9 +39,9 @@
       if (r.chance(0.5)) {
         const hp = h * Math.cos(2 * rad(psi)), hx = h * Math.sin(2 * rad(psi));
         return {
-          q: [`A linearly polarised wave has amplitude $h = ${n(h)}$ and polarisation angle $\\psi = ${psi}^\\circ$ relative to the $x$ axis. Find its plus and cross amplitudes.`, `振幅 $h = ${n(h)}$、$x$ 軸に対する偏光角 $\\psi = ${psi}^\\circ$ の直線偏光の波があります。プラスとクロスの振幅を求めてください。`],
+          q: [`A linearly polarized wave has amplitude $h = ${n(h)}$ and polarization angle $\\psi = ${psi}^\\circ$ relative to the $x$ axis. Find its plus and cross amplitudes.`, `振幅 $h = ${n(h)}$、$x$ 軸に対する偏光角 $\\psi = ${psi}^\\circ$ の直線偏光の波があります。プラスとクロスの振幅を求めてください。`],
           a: { type: 'tuple', v: [hp, hx], labels: ['$h_+$', '$h_\\times$'], tol: 0.002 },
-          hint: ['Polarisation angles enter as $2\\psi$: turning the pattern by $90^\\circ$ reverses its sign, and by $180^\\circ$ brings it back.', '偏光角は $2\\psi$ の形で入ります。パターンは $90^\\circ$ 回すと符号が反転し、$180^\\circ$ で元に戻るからです。'],
+          hint: ['Polarization angles enter as $2\\psi$: turning the pattern by $90^\\circ$ reverses its sign, and by $180^\\circ$ brings it back.', '偏光角は $2\\psi$ の形で入ります。パターンは $90^\\circ$ 回すと符号が反転し、$180^\\circ$ で元に戻るからです。'],
           sol: [[`$h_+ = h\\cos 2\\psi = ${n(h)}\\cos ${2 * psi}^\\circ = ${n(hp, 4)}$.`, `$h_+ = h\\cos 2\\psi = ${n(h)}\\cos ${2 * psi}^\\circ = ${n(hp, 4)}$ です。`], [`$h_\\times = h\\sin 2\\psi = ${n(h)}\\sin ${2 * psi}^\\circ = ${n(hx, 4)}$.`, `$h_\\times = h\\sin 2\\psi = ${n(h)}\\sin ${2 * psi}^\\circ = ${n(hx, 4)}$ です。`], ['A tensor wave turns with twice the angle: at $\\psi = 45^\\circ$ it is pure cross, at $90^\\circ$ it is plus again with the opposite sign.', 'テンソルの波は二倍の角度で回ります。$\\psi = 45^\\circ$ で純粋なクロス、$90^\\circ$ で符号が逆のプラスに戻ります。']],
           set: h <= 0.6 ? { pol: 0, psi, h } : { pol: 0, psi },
         };
@@ -62,7 +62,7 @@
           q: ['A plus wave of amplitude $h$ hits a detector whose arms are rotated by an angle $\\beta$ from the wave\'s $x$ axis. Write the differential signal $(\\Delta L_1 - \\Delta L_2)/L$ divided by $h$, as a function of $\\beta$ (type b for $\\beta$).', 'プラス偏光で振幅 $h$ の波が、腕を波の $x$ 軸から角 $\\beta$ だけ回した検出器に当たります。差の信号 $(\\Delta L_1 - \\Delta L_2)/L$ を $h$ で割ったものを $\\beta$ の関数で書いてください（$\\beta$ は b と入力）。'],
           a: { type: 'expr', v: 'cos(2b)', vars: ['b'], dom: { b: [-1.5, 1.5] }, lhs: ['$\\dfrac{\\Delta L_1 - \\Delta L_2}{hL} =$', '$\\dfrac{\\Delta L_1 - \\Delta L_2}{hL} =$'] },
           hint: ['In the detector\'s frame the wave has $h_+\' = h\\cos 2\\beta$ and $h_\\times\' = -h\\sin 2\\beta$; only $h_+\'$ changes the arm difference.', '検出器の座標系では波は $h_+\' = h\\cos 2\\beta$、$h_\\times\' = -h\\sin 2\\beta$ で、腕の差を変えるのは $h_+\'$ だけです。'],
-          sol: [['Rotating the axes by $\\beta$ rotates the polarisation pattern by $2\\beta$ (it is a tensor, not a vector).', '軸を $\\beta$ 回すと偏光パターンは $2\\beta$ 回ります（ベクトルではなくテンソルだからです）。'], ['The arm difference measures the plus component in the detector frame: $(\\Delta L_1 - \\Delta L_2)/L = h\\cos 2\\beta$.', '腕の差は検出器の座標系でのプラス成分を測るので $(\\Delta L_1 - \\Delta L_2)/L = h\\cos 2\\beta$ です。'], ['At $\\beta = 45^\\circ$ the signal vanishes: the same wave is pure cross for that detector.', '$\\beta = 45^\\circ$ では信号が消えます。同じ波がその検出器にとっては純粋なクロスだからです。']],
+          sol: [['Rotating the axes by $\\beta$ rotates the polarization pattern by $2\\beta$ (it is a tensor, not a vector).', '軸を $\\beta$ 回すと偏光パターンは $2\\beta$ 回ります（ベクトルではなくテンソルだからです）。'], ['The arm difference measures the plus component in the detector frame: $(\\Delta L_1 - \\Delta L_2)/L = h\\cos 2\\beta$.', '腕の差は検出器の座標系でのプラス成分を測るので $(\\Delta L_1 - \\Delta L_2)/L = h\\cos 2\\beta$ です。'], ['At $\\beta = 45^\\circ$ the signal vanishes: the same wave is pure cross for that detector.', '$\\beta = 45^\\circ$ では信号が消えます。同じ波がその検出器にとっては純粋なクロスだからです。']],
         };
       }
       if (form === 1) {
@@ -72,11 +72,11 @@
           q: [`A $${f}$ Hz gravitational wave travels along $z$. Two rings of free masses are $${dz}$ km apart along $z$. What is the phase lag of the far ring's deformation, in degrees between 0 and 360?`, `$${f}$ Hz の重力波が $z$ 方向に進んでいます。自由質点の輪が二つ、$z$ 方向に $${dz}$ km 離れています。遠い方の輪の変形の位相の遅れは何度ですか（0 以上 360 未満）。`],
           a: { type: 'num', v: dphi, tol: 0.5, unit: ['°', '°'] },
           hint: ['Gravitational waves travel at the speed of light, so $\\lambda = c/f$.', '重力波は光速で進むので $\\lambda = c/f$ です。'],
-          sol: [[`$\\lambda = c/f = ${n(lam, 1)}$ km.`, `$\\lambda = c/f = ${n(lam, 1)}$ km です。`], [`Phase lag $= 360^\\circ \\times ${dz}/${n(lam, 1)} = ${n(360 * dz / lam, 2)}^\\circ$, which is $${n(dphi, 2)}^\\circ$ after removing whole turns.`, `位相の遅れは $360^\\circ \\times ${dz}/${n(lam, 1)} = ${n(360 * dz / lam, 2)}^\\circ$ で、整数回転を除くと $${n(dphi, 2)}^\\circ$ です。`], ['A detector a few kilometres long is tiny compared with these wavelengths, which is why its response can be treated as instantaneous.', '長さ数キロメートルの検出器はこれらの波長に比べてとても小さいので、応答を瞬時とみなせます。']],
+          sol: [[`$\\lambda = c/f = ${n(lam, 1)}$ km.`, `$\\lambda = c/f = ${n(lam, 1)}$ km です。`], [`Phase lag $= 360^\\circ \\times ${dz}/${n(lam, 1)} = ${n(360 * dz / lam, 2)}^\\circ$, which is $${n(dphi, 2)}^\\circ$ after removing whole turns.`, `位相の遅れは $360^\\circ \\times ${dz}/${n(lam, 1)} = ${n(360 * dz / lam, 2)}^\\circ$ で、整数回転を除くと $${n(dphi, 2)}^\\circ$ です。`], ['A detector a few kilometers long is tiny compared with these wavelengths, which is why its response can be treated as instantaneous.', '長さ数キロメートルの検出器はこれらの波長に比べてとても小さいので、応答を瞬時とみなせます。']],
         };
       }
       return {
-        q: ['In a circularly polarised wave, $h_+ = h\\cos\\omega t$ and $h_\\times = h\\sin\\omega t$. At what angular rate does the direction of maximum stretch turn?', '円偏光の波では $h_+ = h\\cos\\omega t$、$h_\\times = h\\sin\\omega t$ です。最も伸びる方向はどんな角速度で回りますか。'],
+        q: ['In a circularly polarized wave, $h_+ = h\\cos\\omega t$ and $h_\\times = h\\sin\\omega t$. At what angular rate does the direction of maximum stretch turn?', '円偏光の波では $h_+ = h\\cos\\omega t$、$h_\\times = h\\sin\\omega t$ です。最も伸びる方向はどんな角速度で回りますか。'],
         a: { type: 'choice', v: 0, opts: [['$\\omega/2$', '$\\omega/2$'], ['$\\omega$', '$\\omega$'], ['$2\\omega$', '$2\\omega$'], ['It does not turn; the ring pulses', '回らず、輪が脈動する']] },
         hint: ['The stretch axis sits at angle $\\alpha$ with $\\tan 2\\alpha = h_\\times/h_+$.', '伸びる軸の角 $\\alpha$ は $\\tan 2\\alpha = h_\\times/h_+$ を満たします。'],
         sol: [['$\\tan 2\\alpha = \\sin\\omega t/\\cos\\omega t$, so $2\\alpha = \\omega t$ and $\\alpha = \\omega t/2$.', '$\\tan 2\\alpha = \\sin\\omega t/\\cos\\omega t$ より $2\\alpha = \\omega t$、すなわち $\\alpha = \\omega t/2$ です。'], ['The ellipse keeps the same shape and turns at half the wave frequency, which is the orbital frequency of the binary that emitted it.', '楕円は形を保ったまま波の振動数の半分で回ります。これは波を出した連星の軌道周波数です。']],
@@ -129,7 +129,7 @@
           q: [`A chirp is measured at $f = ${f}$ Hz rising at $\\dot f = ${sig(fd, 3)}$ Hz/s. Using $\\dot f = \\tfrac{96}{5}\\pi^{8/3}(G\\mathcal M/c^3)^{5/3}f^{11/3}$, find the chirp mass in solar masses.`, `$f = ${f}$ Hz でチャープが $\\dot f = ${sig(fd, 3)}$ Hz/s の割合で上がっていると測られました。$\\dot f = \\tfrac{96}{5}\\pi^{8/3}(G\\mathcal M/c^3)^{5/3}f^{11/3}$ を使い、チャープ質量を太陽質量単位で求めてください。`],
           a: { type: 'num', v: Mc, rel: 0.01, unit: ['$M_\\odot$', '$M_\\odot$'] },
           hint: ['Solve for $(G\\mathcal M/c^3)^{5/3}$, raise to the $3/5$, divide by $4.925\\ \\mu$s.', '$(G\\mathcal M/c^3)^{5/3}$ について解き、$3/5$ 乗して $4.925\\ \\mu$s で割ります。'],
-          sol: [[`$(G\\mathcal M/c^3)^{5/3} = \\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}} = ${sig(Math.pow(Mc * TSUN, 5 / 3), 3)}\\ \\text{s}^{5/3}$.`, `$(G\\mathcal M/c^3)^{5/3} = \\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}} = ${sig(Math.pow(Mc * TSUN, 5 / 3), 3)}\\ \\text{s}^{5/3}$ です。`], [`$G\\mathcal M/c^3 = ${sig(Mc * TSUN, 3)}$ s, so $\\mathcal M = ${n(Mc, 3)}\\,M_\\odot$.`, `$G\\mathcal M/c^3 = ${sig(Mc * TSUN, 3)}$ s なので $\\mathcal M = ${n(Mc, 3)}\\,M_\\odot$ です。`], ['This is how the first detection was weighed: frequency and its rate of change alone fix the chirp mass, before any modelling of the merger.', '最初の検出の質量もこうして求められました。合体のモデルを使う前に、周波数とその変化率だけでチャープ質量が決まります。']],
+          sol: [[`$(G\\mathcal M/c^3)^{5/3} = \\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}} = ${sig(Math.pow(Mc * TSUN, 5 / 3), 3)}\\ \\text{s}^{5/3}$.`, `$(G\\mathcal M/c^3)^{5/3} = \\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}} = ${sig(Math.pow(Mc * TSUN, 5 / 3), 3)}\\ \\text{s}^{5/3}$ です。`], [`$G\\mathcal M/c^3 = ${sig(Mc * TSUN, 3)}$ s, so $\\mathcal M = ${n(Mc, 3)}\\,M_\\odot$.`, `$G\\mathcal M/c^3 = ${sig(Mc * TSUN, 3)}$ s なので $\\mathcal M = ${n(Mc, 3)}\\,M_\\odot$ です。`], ['This is how the first detection was weighed: frequency and its rate of change alone fix the chirp mass, before any modeling of the merger.', '最初の検出の質量もこうして求められました。合体のモデルを使う前に、周波数とその変化率だけでチャープ質量が決まります。']],
         };
       }
       if (form === 1) {
@@ -156,7 +156,7 @@
         const th = r.step(0, 90, 10);
         const F = 0.5 * (1 + Math.cos(rad(th)) ** 2);
         return {
-          q: [`A plus-polarised wave ($\\psi = 0$) arrives at an angle $\\theta = ${th}^\\circ$ from the zenith, in the vertical plane of the $x$ arm ($\\phi = 0$). Find $F_+$.`, `プラス偏光の波（$\\psi = 0$）が天頂から $${th}^\\circ$ の方向、$x$ 腕を含む鉛直面内（$\\phi = 0$）から届きます。$F_+$ を求めてください。`],
+          q: [`A plus-polarized wave ($\\psi = 0$) arrives at an angle $\\theta = ${th}^\\circ$ from the zenith, in the vertical plane of the $x$ arm ($\\phi = 0$). Find $F_+$.`, `プラス偏光の波（$\\psi = 0$）が天頂から $${th}^\\circ$ の方向、$x$ 腕を含む鉛直面内（$\\phi = 0$）から届きます。$F_+$ を求めてください。`],
           a: { type: 'num', v: F, tol: 5e-4 },
           hint: ['With $\\phi = \\psi = 0$ only the first term of $F_+$ survives.', '$\\phi = \\psi = 0$ では $F_+$ の第一項だけが残ります。'],
           sol: [[`$F_+ = \\tfrac12(1 + \\cos^2 ${th}^\\circ) = \\tfrac12(1 + ${n(Math.cos(rad(th)) ** 2, 4)}) = ${n(F, 4)}$.`, `$F_+ = \\tfrac12(1 + \\cos^2 ${th}^\\circ) = \\tfrac12(1 + ${n(Math.cos(rad(th)) ** 2, 4)}) = ${n(F, 4)}$ です。`], ['Overhead the response is 1; even edge-on along an arm it is still one half.', '真上では応答は 1 で、腕に沿って真横から来ても 1/2 あります。']],
@@ -164,7 +164,7 @@
         };
       }
       return {
-        q: ['From which directions does an L-shaped detector (arms along $x$ and $y$) receive no signal at all, whatever the polarisation?', 'L 字型の検出器（腕は $x$ と $y$ に沿う）が、偏光によらずまったく信号を受けないのはどの方向から来た波ですか。'],
+        q: ['From which directions does an L-shaped detector (arms along $x$ and $y$) receive no signal at all, whatever the polarization?', 'L 字型の検出器（腕は $x$ と $y$ に沿う）が、偏光によらずまったく信号を受けないのはどの方向から来た波ですか。'],
         a: { type: 'choice', v: 0, opts: [['In the plane of the arms, along the four bisectors between them ($\\theta = 90^\\circ$, $\\phi = 45^\\circ, 135^\\circ, \\dots$)', '腕の面内で、腕の間の四つの二等分線の方向（$\\theta = 90^\\circ$、$\\phi = 45^\\circ, 135^\\circ, \\dots$）'], ['Straight overhead and straight below', '真上と真下'], ['Along either arm', 'どちらかの腕に沿った方向'], ['There are no such directions', 'そのような方向はない']] },
         hint: ['Set $\\theta = 90^\\circ$ in $F_+^2 + F_\\times^2 = \\tfrac14(1 + \\cos^2\\theta)^2\\cos^2 2\\phi + \\cos^2\\theta\\sin^2 2\\phi$.', '$F_+^2 + F_\\times^2 = \\tfrac14(1 + \\cos^2\\theta)^2\\cos^2 2\\phi + \\cos^2\\theta\\sin^2 2\\phi$ に $\\theta = 90^\\circ$ を入れてください。'],
         sol: [['At $\\theta = 90^\\circ$ the second term vanishes and the first is $\\tfrac14\\cos^2 2\\phi$.', '$\\theta = 90^\\circ$ では第二項が消え、第一項は $\\tfrac14\\cos^2 2\\phi$ です。'], ['It is zero when $2\\phi = 90^\\circ, 270^\\circ, \\dots$, i.e. $\\phi = 45^\\circ, 135^\\circ, 225^\\circ, 315^\\circ$. Such a wave stretches both arms by the same amount.', '$2\\phi = 90^\\circ, 270^\\circ, \\dots$、つまり $\\phi = 45^\\circ, 135^\\circ, 225^\\circ, 315^\\circ$ でゼロになります。そのような波は二本の腕を同じだけ伸ばします。']],
@@ -176,10 +176,10 @@
       const fp = Fp(rad(th), rad(ph), rad(ps)), fx = Fx(rad(th), rad(ph), rad(ps));
       const c = Math.cos(rad(th));
       return {
-        q: [`A wave arrives from $\\theta = ${th}^\\circ$, $\\phi = ${ph}^\\circ$ with polarisation angle $\\psi = ${ps}^\\circ$. Find $F_+$ and $F_\\times$.`, `波が $\\theta = ${th}^\\circ$、$\\phi = ${ph}^\\circ$ の方向から、偏光角 $\\psi = ${ps}^\\circ$ で届きます。$F_+$ と $F_\\times$ を求めてください。`],
+        q: [`A wave arrives from $\\theta = ${th}^\\circ$, $\\phi = ${ph}^\\circ$ with polarization angle $\\psi = ${ps}^\\circ$. Find $F_+$ and $F_\\times$.`, `波が $\\theta = ${th}^\\circ$、$\\phi = ${ph}^\\circ$ の方向から、偏光角 $\\psi = ${ps}^\\circ$ で届きます。$F_+$ と $F_\\times$ を求めてください。`],
         a: { type: 'tuple', v: [fp, fx], labels: ['$F_+$', '$F_\\times$'], tol: 0.002 },
         hint: ['Compute $A = \\tfrac12(1 + \\cos^2\\theta)\\cos 2\\phi$ and $B = \\cos\\theta\\sin 2\\phi$ first; then $F_+ = A\\cos 2\\psi - B\\sin 2\\psi$ and $F_\\times = A\\sin 2\\psi + B\\cos 2\\psi$.', 'まず $A = \\tfrac12(1 + \\cos^2\\theta)\\cos 2\\phi$、$B = \\cos\\theta\\sin 2\\phi$ を計算し、$F_+ = A\\cos 2\\psi - B\\sin 2\\psi$、$F_\\times = A\\sin 2\\psi + B\\cos 2\\psi$ とします。'],
-        sol: [[`$A = \\tfrac12(1 + ${n(c * c, 4)})\\cos ${2 * ph}^\\circ = ${n(0.5 * (1 + c * c) * Math.cos(rad(2 * ph)), 4)}$, $B = ${n(c, 4)}\\sin ${2 * ph}^\\circ = ${n(c * Math.sin(rad(2 * ph)), 4)}$.`, `$A = \\tfrac12(1 + ${n(c * c, 4)})\\cos ${2 * ph}^\\circ = ${n(0.5 * (1 + c * c) * Math.cos(rad(2 * ph)), 4)}$、$B = ${n(c, 4)}\\sin ${2 * ph}^\\circ = ${n(c * Math.sin(rad(2 * ph)), 4)}$ です。`], [`$F_+ = ${n(fp, 4)}$, $F_\\times = ${n(fx, 4)}$.`, `$F_+ = ${n(fp, 4)}$、$F_\\times = ${n(fx, 4)}$ です。`], [`Changing $\\psi$ only rotates the pair $(F_+, F_\\times)$: its length $\\sqrt{A^2 + B^2} = ${n(Math.hypot(fp, fx), 4)}$ does not depend on the polarisation.`, `$\\psi$ を変えても組 $(F_+, F_\\times)$ が回るだけで、その長さ $\\sqrt{A^2 + B^2} = ${n(Math.hypot(fp, fx), 4)}$ は偏光によりません。`]],
+        sol: [[`$A = \\tfrac12(1 + ${n(c * c, 4)})\\cos ${2 * ph}^\\circ = ${n(0.5 * (1 + c * c) * Math.cos(rad(2 * ph)), 4)}$, $B = ${n(c, 4)}\\sin ${2 * ph}^\\circ = ${n(c * Math.sin(rad(2 * ph)), 4)}$.`, `$A = \\tfrac12(1 + ${n(c * c, 4)})\\cos ${2 * ph}^\\circ = ${n(0.5 * (1 + c * c) * Math.cos(rad(2 * ph)), 4)}$、$B = ${n(c, 4)}\\sin ${2 * ph}^\\circ = ${n(c * Math.sin(rad(2 * ph)), 4)}$ です。`], [`$F_+ = ${n(fp, 4)}$, $F_\\times = ${n(fx, 4)}$.`, `$F_+ = ${n(fp, 4)}$、$F_\\times = ${n(fx, 4)}$ です。`], [`Changing $\\psi$ only rotates the pair $(F_+, F_\\times)$: its length $\\sqrt{A^2 + B^2} = ${n(Math.hypot(fp, fx), 4)}$ does not depend on the polarization.`, `$\\psi$ を変えても組 $(F_+, F_\\times)$ が回るだけで、その長さ $\\sqrt{A^2 + B^2} = ${n(Math.hypot(fp, fx), 4)}$ は偏光によりません。`]],
         set: { theta: th, phi: ph, psi: ps, mode: 0 },
       };
     },
@@ -197,7 +197,7 @@
         };
       }
       return {
-        q: ['For a source in the vertical plane of the $x$ arm ($\\phi = 0$), write the polarisation-averaged power response $F_+^2 + F_\\times^2$ as a function of the zenith angle $\\theta$ (type t for $\\theta$).', '$x$ 腕を含む鉛直面内（$\\phi = 0$）の波源について、偏光で平均した応答の二乗和 $F_+^2 + F_\\times^2$ を天頂角 $\\theta$ の関数で書いてください（$\\theta$ は t と入力）。'],
+        q: ['For a source in the vertical plane of the $x$ arm ($\\phi = 0$), write the polarization-averaged power response $F_+^2 + F_\\times^2$ as a function of the zenith angle $\\theta$ (type t for $\\theta$).', '$x$ 腕を含む鉛直面内（$\\phi = 0$）の波源について、偏光で平均した応答の二乗和 $F_+^2 + F_\\times^2$ を天頂角 $\\theta$ の関数で書いてください（$\\theta$ は t と入力）。'],
         a: { type: 'expr', v: '(1+cos(t)^2)^2/4', vars: ['t'], dom: { t: [0, 3] }, lhs: ['$F_+^2 + F_\\times^2 =$', '$F_+^2 + F_\\times^2 =$'] },
         hint: ['At $\\phi = 0$, $\\sin 2\\phi = 0$ and $\\cos 2\\phi = 1$.', '$\\phi = 0$ では $\\sin 2\\phi = 0$、$\\cos 2\\phi = 1$ です。'],
         sol: [['With $\\phi = 0$: $F_+ = \\tfrac12(1 + \\cos^2\\theta)\\cos 2\\psi$ and $F_\\times = \\tfrac12(1 + \\cos^2\\theta)\\sin 2\\psi$.', '$\\phi = 0$ では $F_+ = \\tfrac12(1 + \\cos^2\\theta)\\cos 2\\psi$、$F_\\times = \\tfrac12(1 + \\cos^2\\theta)\\sin 2\\psi$ です。'], ['Squaring and adding removes $\\psi$: $F_+^2 + F_\\times^2 = \\tfrac14(1 + \\cos^2\\theta)^2$, from 1 overhead to $1/4$ along the arm.', '二乗して足すと $\\psi$ が消え、$F_+^2 + F_\\times^2 = \\tfrac14(1 + \\cos^2\\theta)^2$ となります。真上で 1、腕の方向で $1/4$ です。']],

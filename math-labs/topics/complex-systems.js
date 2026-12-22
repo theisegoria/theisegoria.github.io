@@ -133,7 +133,7 @@
       const advanceCurve = (budget) => { const cv = st.cv; let added = false; while (budget > 0 && cv.i < 25) { if (!cv.th) { cv.th = kuramotoInit(KN, 2); cv.t = 0; cv.acc = 0; } const Kc = cv.i * 0.25, k = Math.min(budget, 800 - cv.t); for (let q = 0; q < k; q++) { const r = kuramotoStep(cv.th, st.om, Kc, KDT); if (cv.t >= 400) cv.acc += r; cv.t++; } budget -= k; if (cv.t >= 800) { cv.pts.push([Kc, cv.acc / 400]); cv.i++; cv.th = null; added = true; } } return added; };
       if (L.reduced()) advanceCurve(Infinity);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('The oscillators on the unit circle, coloured by natural frequency (cool slow, warm fast), and the mean field r e^{iψ}.', '単位円上の振動子です。色は自然振動数（寒色が遅く、暖色が速い）を表し、矢印は平均場 r e^{iψ} です。'));
+      L.h('p', 'lab-cap', c1, T('The oscillators on the unit circle, colored by natural frequency (cool slow, warm fast), and the mean field r e^{iψ}.', '単位円上の振動子です。色は自然振動数（寒色が遅く、暖色が速い）を表し、矢印は平均場 r e^{iψ} です。'));
       const f = L.fig(c1, { x: [-1.25, 1.25], y: [-1.25, 1.25], equal: true, axes: false, maxH: 400 });
       f.circle(0, 0, 1, { c: 'muted', w: 1, op: 0.6, layer: 'under' });
       const tone = (i) => { const u = (i + 0.5) / KN; return u < 0.5 ? mixc(col.c1, col.c3, u * 2) : mixc(col.c3, col.c2, (u - 0.5) * 2); };
@@ -226,7 +226,7 @@
           { k: T('mean, largest avalanche', '雪崩の平均、最大'), v: `${fmt(mean, 1)}, ${big.toLocaleString()}` },
           { k: T('fitted exponent τ', 'フィットした指数 τ'), v: H.slope === null ? T('too few avalanches', '雪崩が少なすぎます') : fmt(-H.slope, 2), tone: 'good' },
         ], v.mode === 0
-          ? T('Grains at the centre only: the pile is a single deterministic object. Its diamond of period-like regions is the same on every run, and the avalanche sizes rise with the pile rather than scattering over a power law.', '砂粒を中央にだけ落とすと、砂山は単一の決定論的な対象です。周期的に見える領域からなるひし形はどの実行でも同じで、雪崩の大きさはべき乗則に散らばるのではなく砂山とともに増えていきます。')
+          ? T('Grains at the center only: the pile is a single deterministic object. Its diamond of period-like regions is the same on every run, and the avalanche sizes rise with the pile rather than scattering over a power law.', '砂粒を中央にだけ落とすと、砂山は単一の決定論的な対象です。周期的に見える領域からなるひし形はどの実行でも同じで、雪崩の大きさはべき乗則に散らばるのではなく砂山とともに増えていきます。')
           : T('Random sites: after the pile fills to its stationary mean height of about 2.1, avalanches of every size occur, and the straight line on the log-log plot is the signature of criticality that nobody tuned.', 'ランダムな場所に落とすと、砂山が定常的な平均の高さおよそ 2.1 まで満たされたあと、あらゆる大きさの雪崩が起こります。両対数図の直線が、誰も調整していない臨界性のしるしです。'));
       };
       const S0 = at(n); paint(S0); readout(S0, drawHist(S0));
@@ -304,7 +304,7 @@
         f.text(cxm, cym - R0 - 0.06 * Lb, `φ = ${fmt(phi, 3)}`, { c: 'hl', layer: 'over' });
         return phi;
       };
-      L.h('p', 'lab-cap', c2, T('Polarisation φ against noise η at this density, averaged over 150 steps after 150 of burn-in. Drag the gold point to change η.', 'この密度でのノイズ η に対する分極 φ です。150 ステップの助走のあとの 150 ステップで平均しました。金色の点をドラッグして η を変えてください。'));
+      L.h('p', 'lab-cap', c2, T('Polarization φ against noise η at this density, averaged over 150 steps after 150 of burn-in. Drag the gold point to change η.', 'この密度でのノイズ η に対する分極 φ です。150 ステップの助走のあとの 150 ステップで平均しました。金色の点をドラッグして η を変えてください。'));
       const h = L.fig(c2, { x: [0, 6.4], y: [0, 1.05], aspect: 0.72, xlabel: 'η', ylabel: 'φ', maxH: 420, piX: true });
       h.hline(1 / Math.sqrt(VN), { c: 'muted', w: 1, dash: '3 3', layer: 'under' }); h.text(6.3, 1 / Math.sqrt(VN), '1/√N', { small: true, c: 'muted', anchor: 'end', dy: -6 });
       const curveG = h.group('main');
@@ -318,12 +318,12 @@
         { k: 'η, ρ', v: `${fmt(eta, 1)}, ${fmt(rho, 1)}` },
         { k: T('φ now', '現在の φ'), v: fmt(phi, 3), tone: 'key' },
         { k: T('φ, time average', 'φ の時間平均'), v: cnt ? fmt(acc / cnt, 3) : '…', tone: 'good' },
-        { k: T('mean neighbours within R', 'R 内の平均隣人数'), v: cnt ? fmt(nb / cnt, 1) : fmt(Math.PI * rho, 1) },
+        { k: T('mean neighbors within R', 'R 内の平均隣人数'), v: cnt ? fmt(nb / cnt, 1) : fmt(Math.PI * rho, 1) },
         { k: T('random crowd, 1/√N', 'ランダムな群衆、1/√N'), v: fmt(1 / Math.sqrt(VN), 3) },
       ], eta < 1.5
-        ? T('Low noise: every particle copies its neighbours almost exactly, alignment spreads from patch to patch, and moving carries the agreement across the box. The flock drifts as one body in a direction chosen by nothing but chance.', 'ノイズが小さいと、各粒子は隣人をほぼ正確に真似し、整列は区画から区画へ広がり、移動が合意を箱全体に運びます。群れは偶然だけが選んだ方向へ一つの体として漂います。')
+        ? T('Low noise: every particle copies its neighbors almost exactly, alignment spreads from patch to patch, and moving carries the agreement across the box. The flock drifts as one body in a direction chosen by nothing but chance.', 'ノイズが小さいと、各粒子は隣人をほぼ正確に真似し、整列は区画から区画へ広がり、移動が合意を箱全体に運びます。群れは偶然だけが選んだ方向へ一つの体として漂います。')
         : eta > 4.5
-          ? T('High noise: the random kick each step is larger than the pull of the neighbours, headings decorrelate within a few steps, and φ sits at the 1/√N of independent particles.', 'ノイズが大きいと、各ステップのランダムな蹴りが隣人の引力より大きく、向きの相関は数ステップで消え、φ は独立な粒子の 1/√N にとどまります。')
+          ? T('High noise: the random kick each step is larger than the pull of the neighbors, headings decorrelate within a few steps, and φ sits at the 1/√N of independent particles.', 'ノイズが大きいと、各ステップのランダムな蹴りが隣人の引力より大きく、向きの相関は数ステップで消え、φ は独立な粒子の 1/√N にとどまります。')
           : T('Near the transition: dense patches align while sparse regions lose it, so φ swings between order and disorder on a slow timescale. Larger density lowers the noise needed to break the flock apart.', '転移の近くです。密な区画は整列し疎な領域はそれを失うので、φ は遅い時間スケールで秩序と無秩序の間を揺れます。密度が大きいほど、群れを壊すのに必要なノイズは小さくなります。'));
       for (let t = 0; t < 200; t++) vicsekStep(s, eta, V0);
       readout(draw());

@@ -149,7 +149,7 @@
       }
       const th = r.step(0.5, 3, 0.1);
       return {
-        q: [`A galaxy modelled as an isothermal sphere has Einstein radius $\\theta_E = ${n(th)}''$. How far apart are its two images, in arcseconds?`, `等温球とみなした銀河のアインシュタイン半径が $\\theta_E = ${n(th)}''$ です。二つの像は何秒角離れていますか。`],
+        q: [`A galaxy modeled as an isothermal sphere has Einstein radius $\\theta_E = ${n(th)}''$. How far apart are its two images, in arcseconds?`, `等温球とみなした銀河のアインシュタイン半径が $\\theta_E = ${n(th)}''$ です。二つの像は何秒角離れていますか。`],
         a: { type: 'num', v: 2 * th, rel: 0.001, unit: ['″', '″'] },
         hint: ['The images sit at $\\beta + \\theta_E$ and $\\beta - \\theta_E$.', '像は $\\beta + \\theta_E$ と $\\beta - \\theta_E$ にあります。'],
         sol: [[`The separation is $(\\beta + \\theta_E) - (\\beta - \\theta_E) = 2\\theta_E$, whatever $\\beta$ is.`, `間隔は $(\\beta + \\theta_E) - (\\beta - \\theta_E) = 2\\theta_E$ で、$\\beta$ によりません。`], [`So $${n(2 * th)}''$, which gives the lens mass directly.`, `したがって $${n(2 * th)}''$ で、これからレンズの質量が直接分かります。`]],

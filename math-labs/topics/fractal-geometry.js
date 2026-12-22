@@ -462,7 +462,7 @@
       else st.roots ||= ROOTS_UNITY.map((r) => r.slice());
       const roots = st.roots, tones = [col.c1, col.c2, col.c3], ink = col.ink, plate = col.plate;
       const shade = (k, n) => { if (k < 0) return ink; const t = Math.pow(clamp(n / Math.max(8, maxIter * 0.7), 0, 1), 0.6); return mixc(tones[k], plate, 0.15 + 0.6 * t); };
-      L.h('p', 'lab-cap', ctx.host, T('Each point coloured by the root Newton’s method reaches from it, lighter the more steps it takes; black where no root is reached. Drag the roots and the start point z₀.', '各点を、そこから始めたニュートン法が到達する根で色分けし、歩数が多いほど薄くしています。どの根にも到達しなければ黒です。根と出発点 z₀ をドラッグできます。'));
+      L.h('p', 'lab-cap', ctx.host, T('Each point colored by the root Newton’s method reaches from it, lighter the more steps it takes; black where no root is reached. Drag the roots and the start point z₀.', '各点を、そこから始めたニュートン法が到達する根で色分けし、歩数が多いほど薄くしています。どの根にも到達しなければ黒です。根と出発点 z₀ をドラッグできます。'));
       const f = L.fig(ctx.host, { x: [-NX, NX], y: [-NY, NY], equal: true, xlabel: 'Re z', ylabel: 'Im z', maxH: 470 });
       f.raster((x, y) => { const r = newtonRun(x, y, roots, maxIter, 1e-4); return shade(r.root, r.n); }, { res: 2 });
       const run = newtonRun(v.x0, v.y0, roots, maxIter, 1e-6, true);
@@ -486,7 +486,7 @@
         ? T('For z³ − 2z + 2, N(0) = 1 and N(1) = 0: the cycle {0, 1} is superattracting for Newton’s map and its basin, in black, is a small open set around each of the two points (about 0.8% of this view, with infinitely many smaller preimages) with its own fractal boundary. Starting there, Newton’s method oscillates for ever.', 'z³ − 2z + 2 では N(0) = 1 かつ N(1) = 0 です。周期軌道 {0, 1} はニュートン写像にとって超吸引的で、その吸引域（黒）は二つの点それぞれのまわりの小さな開集合（この表示範囲のおよそ 0.8% で、さらに無限個の小さな逆像があります）で、独自のフラクタルな境界をもちます。そこから始めるとニュートン法は永遠に振動します。')
         : run.root >= 0 && run.n <= 6
           ? T(`z₀ is well inside a basin: ${run.n} steps to six decimals, with the error roughly squared at every step once the orbit is close.`, `z₀ は吸引域の内部にあります。小数六桁まで ${run.n} 歩で、軌道が近づいてからは誤差が一歩ごとにほぼ二乗されます。`)
-          : T('Near the boundary the orbit is thrown around before it settles: every neighbourhood of a boundary point contains starts that end at each of the three roots, so the colour at z₀ is decided by digits far down its expansion.', '境界の近くでは軌道は落ち着く前に振り回されます。境界点のどんな近傍にも三つの根それぞれに終わる出発点が含まれるので、z₀ の色はその展開のはるか下の桁で決まります。'));
+          : T('Near the boundary the orbit is thrown around before it settles: every neighborhood of a boundary point contains starts that end at each of the three roots, so the color at z₀ is decided by digits far down its expansion.', '境界の近くでは軌道は落ち着く前に振り回されます。境界点のどんな近傍にも三つの根それぞれに終わる出発点が含まれるので、z₀ の色はその展開のはるか下の桁で決まります。'));
     },
   };
 })();

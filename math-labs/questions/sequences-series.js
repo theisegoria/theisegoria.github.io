@@ -381,8 +381,8 @@
         return {
           q: [`The function $\\frac{1}{1+x^2}$ is expanded in a Taylor series about $x = ${a}$ instead of $0$. What is its radius of convergence?`, `$\\frac{1}{1+x^2}$ を $0$ ではなく $x = ${a}$ のまわりでテイラー展開します。収束半径はいくらですか。`],
           a: { type: 'num', v: Math.sqrt(s), show: `\\sqrt{${s}}` },
-          hint: ['The radius is the distance from the centre to the nearest pole, and the poles are $\\pm i$.', '収束半径は中心から最も近い極までの距離で、極は $\\pm i$ です。'],
-          sol: [[`The poles $\\pm i$ are at distance $|${a} \\mp i| = \\sqrt{${a * a} + 1}$ from the centre $${a}$.`, `極 $\\pm i$ は中心 $${a}$ から距離 $|${a} \\mp i| = \\sqrt{${a * a} + 1}$ にあります。`],
+          hint: ['The radius is the distance from the center to the nearest pole, and the poles are $\\pm i$.', '収束半径は中心から最も近い極までの距離で、極は $\\pm i$ です。'],
+          sol: [[`The poles $\\pm i$ are at distance $|${a} \\mp i| = \\sqrt{${a * a} + 1}$ from the center $${a}$.`, `極 $\\pm i$ は中心 $${a}$ から距離 $|${a} \\mp i| = \\sqrt{${a * a} + 1}$ にあります。`],
             [`So $R = \\sqrt{${s}} = ${dec(Math.sqrt(s))}$. On the real line nothing happens at distance $\\sqrt{${s}}$ from $${a}$: the obstruction is visible only in the complex plane.`, `したがって $R = \\sqrt{${s}} = ${dec(Math.sqrt(s))}$ です。実数直線上では $${a}$ から距離 $\\sqrt{${s}}$ のところで何も起きません。障害は複素平面でしか見えません。`]],
         };
       }

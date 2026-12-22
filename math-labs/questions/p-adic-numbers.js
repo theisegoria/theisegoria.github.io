@@ -126,9 +126,9 @@
       const rad = r.int(1, 3);
       return {
         q: QD(`Two closed discs in $\\mathbb Z_{${p}}$, one of radius $${p}^{-${rad}}$ and one of radius $${p}^{-${rad + 1}}$, have a point in common. What follows?`, `$\\mathbb Z_{${p}}$ の二つの閉円板（半径 $${p}^{-${rad}}$ と $${p}^{-${rad + 1}}$）が共通の点をもちます。何が言えますか。`),
-        a: { type: 'choice', v: 0, opts: [QD('The smaller disc lies inside the larger one.', '小さい円板は大きい円板の中に含まれる。'), QD('They overlap in a lens, as discs in the plane do.', '平面の円板のように、レンズ形に重なる。'), QD('They meet in exactly one point.', 'ちょうど 1 点で交わる。'), QD('Their centres must be the same point.', '中心は同じ点でなければならない。')] },
-        hint: QD('Every point of a disc is a centre of it.', '円板のどの点も、その円板の中心です。'),
-        sol: [QD(`Let $c$ be a common point. Since every point of a ${p}-adic disc is a centre, both discs are centred at $c$.`, `共通の点を $c$ とします。${p} 進の円板ではどの点も中心なので、二つの円板はどちらも $c$ を中心とします。`), QD(`Two discs with the same centre are nested, so the smaller lies in the larger. Their given centres can still differ, since any point inside works.`, `中心が同じ二つの円板は入れ子になるので、小さい方が大きい方に含まれます。内部のどの点も中心になれるので、与えられた中心は異なっていてもかまいません。`)],
+        a: { type: 'choice', v: 0, opts: [QD('The smaller disc lies inside the larger one.', '小さい円板は大きい円板の中に含まれる。'), QD('They overlap in a lens, as discs in the plane do.', '平面の円板のように、レンズ形に重なる。'), QD('They meet in exactly one point.', 'ちょうど 1 点で交わる。'), QD('Their centers must be the same point.', '中心は同じ点でなければならない。')] },
+        hint: QD('Every point of a disc is a center of it.', '円板のどの点も、その円板の中心です。'),
+        sol: [QD(`Let $c$ be a common point. Since every point of a ${p}-adic disc is a center, both discs are centered at $c$.`, `共通の点を $c$ とします。${p} 進の円板ではどの点も中心なので、二つの円板はどちらも $c$ を中心とします。`), QD(`Two discs with the same center are nested, so the smaller lies in the larger. Their given centers can still differ, since any point inside works.`, `中心が同じ二つの円板は入れ子になるので、小さい方が大きい方に含まれます。内部のどの点も中心になれるので、与えられた中心は異なっていてもかまいません。`)],
       };
     },
   ];

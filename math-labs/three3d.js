@@ -708,33 +708,82 @@ export async function create(host, opts = {}) {
     const el = document.createElement('span');
     el.className = 'lab3d-label' + (o.math ? ' is-math' : '') + (o.small ? ' is-small' : '');
     if (o.c) el.style.color = colour(o.c).css ?? '#' + colour(o.c).getHexString();
-    const put = (s) => { if (window.Lab?.hasTex?.(s)) el.innerHTML = window.Lab.texHTML(s); else el.textContent = s; };
+    const item = { el, p: V(p), o, to: o.to ? V(o.to) : null, w: 0, h: 0, push: 0, dir: 0 };
+    const put = (s) => { if (window.Lab?.hasTex?.(s)) el.innerHTML = window.Lab.texHTML(s); else el.textContent = s; item.w = 0; };
     put(text);
     overlay.appendChild(el);
-    const item = { el, p: V(p), o };
     item.set = (q, t) => { if (q) item.p = V(q); if (t !== undefined) put(t); lab.invalidate(); return item; };
     item.show = (on) => { el.style.display = on ? '' : 'none'; return item; };
-    item.remove = () => { el.remove(); S.labels.splice(S.labels.indexOf(item), 1); };
+    item.point = (q) => { item.to = q ? V(q) : null; lab.invalidate(); return item; };   // move the end of the leader line
+    item.remove = () => { el.remove(); item.lead?.remove(); S.labels.splice(S.labels.indexOf(item), 1); };
     S.labels.push(item);
     lab.invalidate();
     return item;
   };
+  /* Labels are laid out together each frame: projected, moved apart where two would collide, kept inside the
+     frame, and joined to the part they name by a hairline when `to` is given. */
+  const NS = 'http://www.w3.org/2000/svg';
+  let leads = null;
+  const leadOf = (it) => {
+    if (it.lead) return it.lead;
+    if (!leads) { leads = document.createElementNS(NS, 'svg'); leads.setAttribute('class', 'lab3d-leads'); leads.setAttribute('aria-hidden', 'true'); overlay.prepend(leads); }
+    const g = document.createElementNS(NS, 'g');
+    g.append(document.createElementNS(NS, 'line'), document.createElementNS(NS, 'line'), document.createElementNS(NS, 'circle'));
+    g.children[0].setAttribute('class', 'halo'); g.children[2].setAttribute('r', '2.2'); leads.append(g);
+    return (it.lead = g);
+  };
   S.placeLabels = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight, on = [];
     for (const it of S.labels) {
       proj.copy(it.p).project(camera);
-      let hidden = proj.z > 1 || it.el.dataset.hidden === '1';
+      let hidden = proj.z > 1 || it.el.dataset.hidden === '1' || it.el.style.display === 'none';
       if (!hidden && it.o.occlude) {
         const dir = it.p.clone().sub(camera.position), dist = dir.length();
         occRay.set(camera.position, dir.normalize()); occRay.far = dist - (it.o.occludeSlack ?? 0.05);
         const hit = occRay.intersectObjects(S.scene.children, true).find((h) => h.object.isMesh && h.object.visible && !h.object.userData.noOcclude);
         if (hit) hidden = true;
       }
-      it.el.style.transform = `translate(${((proj.x + 1) / 2 * w + (it.o.dx ?? (it.o.align === 'end' ? -6 : 6))).toFixed(1)}px, ${((1 - proj.y) / 2 * h + (it.o.dy ?? -6)).toFixed(1)}px) translate(${it.o.align === 'end' ? '-100%' : it.o.align === 'middle' ? '-50%' : '0'}, -100%)`;
       it.el.style.opacity = hidden ? '0' : '';
+      if (it.lead) it.lead.style.display = 'none';
+      if (hidden) continue;
+      if (!it.w) { it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; }
+      const al = it.o.align;
+      it.x = (proj.x + 1) / 2 * w + (it.o.dx ?? (al === 'end' ? -6 : al === 'middle' ? 0 : 6)) - (al === 'end' ? it.w : al === 'middle' ? it.w / 2 : 0);
+      it.y = (1 - proj.y) / 2 * h + (it.o.dy ?? -6) - it.h;
+      // a label whose point has left the frame goes with it; one that only hangs over the edge is drawn back in
+      if (it.x > -it.w && it.x < w) it.x = Math.min(Math.max(it.x, 6), Math.max(6, w - it.w - 6));
+      if (it.y > -it.h && it.y < h) it.y = Math.min(Math.max(it.y, 4), Math.max(4, h - it.h - 4));
+      it.push = 0; on.push(it);
+    }
+    for (let k = 0; k < 4; k++) {
+      let moved = false;
+      for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
+        const A = on[a], B = on[b];
+        if (Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) < 1) continue;
+        const ya = A.y + A.push, yb = B.y + B.push, over = Math.min(ya + A.h, yb + B.h) - Math.max(ya, yb) - 2;
+        if (over <= 0) continue;
+        if (Math.abs(yb - ya) > 3 || !B.dir) B.dir = yb >= ya ? 1 : -1;       // keep to one side while the view turns
+        const up = Math.min(over, 40);
+        A.push -= B.dir * up / 2; B.push += B.dir * up / 2; moved = true;
+      }
+      if (!moved) break;
+    }
+    for (const it of on) {
+      it.push = Math.max(-44, Math.min(44, it.push));
+      const y = it.y + it.push;
+      it.el.style.transform = `translate(${it.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      if (!it.to) continue;
+      proj.copy(it.to).project(camera);
+      const tx = (proj.x + 1) / 2 * w, ty = (1 - proj.y) / 2 * h;
+      const cx = Math.min(Math.max(tx, it.x + 4), it.x + it.w - 4), below = ty > y + it.h, above = ty < y;
+      if (!below && !above && tx > it.x - 6 && tx < it.x + it.w + 6) continue;
+      const sx = below || above ? cx : tx < it.x ? it.x - 3 : it.x + it.w + 3, sy = below ? y + it.h + 1 : above ? y - 1 : y + it.h / 2;
+      const g = leadOf(it); g.style.display = '';
+      for (const l of [g.children[0], g.children[1]]) { l.setAttribute('x1', sx.toFixed(1)); l.setAttribute('y1', sy.toFixed(1)); l.setAttribute('x2', tx.toFixed(1)); l.setAttribute('y2', ty.toFixed(1)); }
+      g.children[2].setAttribute('cx', tx.toFixed(1)); g.children[2].setAttribute('cy', ty.toFixed(1));
     }
   };
-  S.clearLabels = () => { for (const it of S.labels) it.el.remove(); S.labels.length = 0; };
+  S.clearLabels = () => { for (const it of S.labels) { it.el.remove(); it.lead?.remove(); } S.labels.length = 0; };
 
   /* ---------- draggable handles ---------- */
   const ray = new THREE.Raycaster();

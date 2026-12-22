@@ -83,7 +83,7 @@
         st.bar = L.h('div', '', st.frame);
         st.leg = L.h('div', '', st.frame);
       }
-      st.cap1.textContent = T('The fork as cut from the quartz wafer, to scale in millimetres, with the bending exaggerated thousands of times. The tines swing in antiphase, so the mounted base hardly moves. Electrodes on the faces (orange and violet, the two terminals) drive the bending through the piezoelectric effect: each tine’s broad faces are wired to the other tine’s sides. Drag the gold tip to change the length.', '水晶の薄板から切り出した音叉を mm 単位の実寸比で示し、曲げは数千倍に誇張しています。二本の歯は逆位相で振れるので、固定した根元はほとんど動きません。面上の電極（オレンジと紫が二つの端子）が圧電効果で曲げを駆動します。一方の歯の広い面は、もう一方の歯の側面と結線されています。金色の先端をドラッグして長さを変えてください。');
+      st.cap1.textContent = T('The fork as cut from the quartz wafer, to scale in millimeters, with the bending exaggerated thousands of times. The tines swing in antiphase, so the mounted base hardly moves. Electrodes on the faces (orange and violet, the two terminals) drive the bending through the piezoelectric effect: each tine’s broad faces are wired to the other tine’s sides. Drag the gold tip to change the length.', '水晶の薄板から切り出した音叉を mm 単位の実寸比で示し、曲げは数千倍に誇張しています。二本の歯は逆位相で振れるので、固定した根元はほとんど動きません。面上の電極（オレンジと紫が二つの端子）が圧電効果で曲げを駆動します。一方の歯の広い面は、もう一方の歯の側面と結線されています。金色の先端をドラッグして長さを変えてください。');
       st.g2.replaceChildren();
       L.h('p', 'lab-cap', st.g2, T('The first bending frequency against tine length for this width. The dashed line is 32,768 Hz = 2¹⁵ Hz.', 'この幅での、歯の長さに対する一次の曲げ振動数です。破線が 32,768 Hz = 2¹⁵ Hz です。'));
       const g = L.fig(st.g2, { x: [1.8, 3.0], y: [10, 90], aspect: 0.75, xlabel: 'L (mm)', ylabel: 'f (kHz)', maxH: 420 });

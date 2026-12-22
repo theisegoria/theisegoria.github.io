@@ -51,7 +51,7 @@
       if (k === 0) {
         const p = r.pick(PLASMAS), L = lamD(p.n, p.T);
         return {
-          q: [`Estimate the Debye length in ${p.en}: $n_e \\approx ${sig(p.n, 1)}$ m⁻³ and $k_BT_e \\approx ${sig(p.T, 2)}$ eV. Give it in metres. ($\\varepsilon_0 = 8.854\\times 10^{-12}$ F/m, $e = 1.602\\times 10^{-19}$ C.)`, `${p.ja}のデバイ長を見積もってください。$n_e \\approx ${sig(p.n, 1)}$ m⁻³、$k_BT_e \\approx ${sig(p.T, 2)}$ eV です。メートルで答えてください（$\\varepsilon_0 = 8.854\\times 10^{-12}$ F/m、$e = 1.602\\times 10^{-19}$ C）。`],
+          q: [`Estimate the Debye length in ${p.en}: $n_e \\approx ${sig(p.n, 1)}$ m⁻³ and $k_BT_e \\approx ${sig(p.T, 2)}$ eV. Give it in meters. ($\\varepsilon_0 = 8.854\\times 10^{-12}$ F/m, $e = 1.602\\times 10^{-19}$ C.)`, `${p.ja}のデバイ長を見積もってください。$n_e \\approx ${sig(p.n, 1)}$ m⁻³、$k_BT_e \\approx ${sig(p.T, 2)}$ eV です。メートルで答えてください（$\\varepsilon_0 = 8.854\\times 10^{-12}$ F/m、$e = 1.602\\times 10^{-19}$ C）。`],
           a: { type: 'num', v: L, rel: 0.01, unit: ['m', 'm'] },
           hint: ['With $T_e$ in eV, $k_BT_e = eT_e$ joules, so $\\lambda_D = \\sqrt{\\varepsilon_0T_e/(n_ee)}$ $\\approx 7430\\sqrt{T_e/n_e}$ m.', '$T_e$ を eV で表すと $k_BT_e = eT_e$ J なので、$\\lambda_D = \\sqrt{\\varepsilon_0T_e/(n_ee)}$ $\\approx 7430\\sqrt{T_e/n_e}$ m です。'],
           sol: [[`$\\lambda_D = \\sqrt{8.854\\times 10^{-12}\\times ${sig(p.T, 2)}/(${sig(p.n, 1)}\\times 1.602\\times 10^{-19})}$.`, `$\\lambda_D = \\sqrt{8.854\\times 10^{-12}\\times ${sig(p.T, 2)}/(${sig(p.n, 1)}\\times 1.602\\times 10^{-19})}$ です。`], [`$\\lambda_D \\approx ${sig(L, 3)}$ m. ${L > 1 ? 'Metres: in such a thin plasma, any object much smaller than this barely disturbs it.' : 'Small compared with the plasma itself, so on the scale of the whole device the plasma is neutral.'}`, `$\\lambda_D \\approx ${sig(L, 3)}$ m です。${L > 1 ? 'メートル単位で、このように希薄なプラズマでは、これよりずっと小さな物体はほとんど影響を与えません。' : 'プラズマ全体と比べて小さいので、装置全体のスケールではプラズマは中性です。'}`]],
@@ -102,7 +102,7 @@
         q: [`With $\\lambda_D = ${n(lam)}$, write the fraction $Q(r)/q$ of the test charge enclosed by a sphere of radius $r$.`, `$\\lambda_D = ${n(lam)}$ のとき、半径 $r$ の球が囲む試験電荷の割合 $Q(r)/q$ を式で書いてください。`],
         a: { type: 'expr', v: `(1 + r/${lam})*exp(-r/${lam})`, vars: ['r'], dom: { r: [0.1, 4] }, lhs: ['$Q(r)/q =$', '$Q(r)/q =$'] },
         hint: ['Use Gauss\u2019s law on $\\phi = \\phi_0e^{-r/\\lambda_D}/r$: $Q(r) \\propto -r^2\\,d\\phi/dr$.', '$\\phi = \\phi_0e^{-r/\\lambda_D}/r$ にガウスの法則を使います。$Q(r) \\propto -r^2\\,d\\phi/dr$ です。'],
-        sol: [['$-r^2\\dfrac{d}{dr}\\dfrac{e^{-r/\\lambda}}{r} = \\left(1 + \\dfrac{r}{\\lambda}\\right)e^{-r/\\lambda}$, normalised to $1$ at $r = 0$.', '$-r^2\\dfrac{d}{dr}\\dfrac{e^{-r/\\lambda}}{r} = \\left(1 + \\dfrac{r}{\\lambda}\\right)e^{-r/\\lambda}$ で、$r = 0$ で $1$ に規格化されています。'], [`$Q(r)/q = \\left(1 + \\dfrac{r}{${n(lam)}}\\right)e^{-r/${n(lam)}}$: it falls from $1$ to $0$, so the cloud carries exactly $-q$ in total.`, `$Q(r)/q = \\left(1 + \\dfrac{r}{${n(lam)}}\\right)e^{-r/${n(lam)}}$ です。$1$ から $0$ まで減るので、雲は全体でちょうど $-q$ をもちます。`]],
+        sol: [['$-r^2\\dfrac{d}{dr}\\dfrac{e^{-r/\\lambda}}{r} = \\left(1 + \\dfrac{r}{\\lambda}\\right)e^{-r/\\lambda}$, normalized to $1$ at $r = 0$.', '$-r^2\\dfrac{d}{dr}\\dfrac{e^{-r/\\lambda}}{r} = \\left(1 + \\dfrac{r}{\\lambda}\\right)e^{-r/\\lambda}$ で、$r = 0$ で $1$ に規格化されています。'], [`$Q(r)/q = \\left(1 + \\dfrac{r}{${n(lam)}}\\right)e^{-r/${n(lam)}}$: it falls from $1$ to $0$, so the cloud carries exactly $-q$ in total.`, `$Q(r)/q = \\left(1 + \\dfrac{r}{${n(lam)}}\\right)e^{-r/${n(lam)}}$ です。$1$ から $0$ まで減るので、雲は全体でちょうど $-q$ をもちます。`]],
         set: { length: lam },
       };
     },
@@ -149,10 +149,10 @@
       if (k === 1) {
         const Ek = r.pick([1, 10, 100, 1000]), B = r.pick([0.5, 1, 2, 5]), v = Math.sqrt(2 * Ek * E / MP), rL = MP * v / (E * B);
         return {
-          q: [`A $${Ek}$ eV proton moves perpendicular to a $${B}$ T field. What is its Larmor radius, in metres?`, `$${Ek}$ eV の陽子が $${B}$ T の磁場に垂直に動いています。ラーマー半径は何 m ですか。`],
+          q: [`A $${Ek}$ eV proton moves perpendicular to a $${B}$ T field. What is its Larmor radius, in meters?`, `$${Ek}$ eV の陽子が $${B}$ T の磁場に垂直に動いています。ラーマー半径は何 m ですか。`],
           a: { type: 'num', v: rL, rel: 0.01, unit: ['m', 'm'] },
           hint: ['Find the speed from $\\tfrac12mv^2 = E_k$, then $r_L = mv/(eB)$.', '$\\tfrac12mv^2 = E_k$ から速さを求め、$r_L = mv/(eB)$ を使います。'],
-          sol: [[`$v = \\sqrt{2\\times ${Ek}\\times 1.602\\times 10^{-19}/1.673\\times 10^{-27}} = ${sig(v, 3)}$ m/s.`, `$v = \\sqrt{2\\times ${Ek}\\times 1.602\\times 10^{-19}/1.673\\times 10^{-27}} = ${sig(v, 3)}$ m/s です。`], [`$r_L = mv/(eB) = ${sig(rL, 3)}$ m. Even keV ions in a tokamak circle within millimetres of a field line, which is why a magnetic field can hold a plasma.`, `$r_L = mv/(eB) = ${sig(rL, 3)}$ m です。トカマクの keV のイオンでさえ磁力線から数ミリ以内を回ります。磁場がプラズマを閉じ込められるのはこのためです。`]],
+          sol: [[`$v = \\sqrt{2\\times ${Ek}\\times 1.602\\times 10^{-19}/1.673\\times 10^{-27}} = ${sig(v, 3)}$ m/s.`, `$v = \\sqrt{2\\times ${Ek}\\times 1.602\\times 10^{-19}/1.673\\times 10^{-27}} = ${sig(v, 3)}$ m/s です。`], [`$r_L = mv/(eB) = ${sig(rL, 3)}$ m. Even keV ions in a tokamak circle within millimeters of a field line, which is why a magnetic field can hold a plasma.`, `$r_L = mv/(eB) = ${sig(rL, 3)}$ m です。トカマクの keV のイオンでさえ磁力線から数ミリ以内を回ります。磁場がプラズマを閉じ込められるのはこのためです。`]],
         };
       }
       const w = r.step(0.25, 2, 0.05) * r.sign(), vp = r.step(0.2, 2, 0.05), vpar = r.step(0.1, 1.5, 0.05), pitch = 2 * PI * vpar / Math.abs(w);
@@ -297,7 +297,7 @@
         q: [`A wave of frequency $\\omega = ${n(f)}\\,\\omega_p$ hits a plasma with $\\omega_p = ${n(wp)}$, $c = ${n(c)}$. It cannot propagate, but penetrates a little. Over what distance does its amplitude fall by $e$? Give three decimals.`, `周波数 $\\omega = ${n(f)}\\,\\omega_p$ の波が $\\omega_p = ${n(wp)}$、$c = ${n(c)}$ のプラズマに当たります。伝播はできませんが、少し入り込みます。振幅が $1/e$ になる距離はいくらですか（小数第3位まで）。`],
         a: { type: 'num', v: d, tol: 6e-4 },
         hint: ['Below the cutoff $k$ is imaginary: $c^2k^2 = \\omega^2 - \\omega_p^2 < 0$, so $k = i\\kappa$.', 'カットオフより下では $k$ は虚数です。$c^2k^2 = \\omega^2 - \\omega_p^2 < 0$ なので $k = i\\kappa$ とおきます。'],
-        sol: [['$\\kappa = \\sqrt{\\omega_p^2 - \\omega^2}/c$ and the field decays like $e^{-\\kappa x}$, so the depth is $\\delta = c/\\sqrt{\\omega_p^2 - \\omega^2}$.', '$\\kappa = \\sqrt{\\omega_p^2 - \\omega^2}/c$ で、場は $e^{-\\kappa x}$ のように減衰するので、侵入長は $\\delta = c/\\sqrt{\\omega_p^2 - \\omega^2}$ です。'], [`$\\delta = ${n(c)}/(${n(wp)}\\sqrt{1 - ${n(f * f, 4)}}) = ${n(d, 4)}$. In a metal the same formula gives a few tens of nanometres for visible light: the skin depth.`, `$\\delta = ${n(c)}/(${n(wp)}\\sqrt{1 - ${n(f * f, 4)}}) = ${n(d, 4)}$ です。金属では同じ式から可視光に対して数十ナノメートルが得られます。これが表皮厚さです。`]],
+        sol: [['$\\kappa = \\sqrt{\\omega_p^2 - \\omega^2}/c$ and the field decays like $e^{-\\kappa x}$, so the depth is $\\delta = c/\\sqrt{\\omega_p^2 - \\omega^2}$.', '$\\kappa = \\sqrt{\\omega_p^2 - \\omega^2}/c$ で、場は $e^{-\\kappa x}$ のように減衰するので、侵入長は $\\delta = c/\\sqrt{\\omega_p^2 - \\omega^2}$ です。'], [`$\\delta = ${n(c)}/(${n(wp)}\\sqrt{1 - ${n(f * f, 4)}}) = ${n(d, 4)}$. In a metal the same formula gives a few tens of nanometers for visible light: the skin depth.`, `$\\delta = ${n(c)}/(${n(wp)}\\sqrt{1 - ${n(f * f, 4)}}) = ${n(d, 4)}$ です。金属では同じ式から可視光に対して数十ナノメートルが得られます。これが表皮厚さです。`]],
         set: { frequency: wp, speed: c },
       };
     },

@@ -415,7 +415,7 @@
         const wrap = (a) => ((a % TAU) + TAU) % TAU;
         if (Cr.morse) for (const p of Cr.pts) { ff.dot(wrap(p.u), wrap(p.v), { c: 'hl', r: 6, layer: 'main' }); ff.text(wrap(p.u), wrap(p.v), tx`\(\lambda=${p.index}\)`, { dy: -12, small: true, layer: 'main' }); }
         else for (const q of Cr.circles) ff.line([[0, wrap(q.v)], [TAU, wrap(q.v)]], { c: 'hl', w: 3 });
-        L.setText(st.cap1, T(tx`The torus cut open into the square \(0\le u,v<2\pi\) (opposite sides are glued). The colour is \(f-c\): cool below the water, warm above. The dark curve is the waterline \(f=c\), the gold points are the critical points.`, tx`トーラスを切り開いた正方形 \(0\le u,v<2\pi\) です（向かい合う辺は貼り合わされています）。色は \(f-c\) で、水面より下は寒色、上は暖色です。濃い曲線は水際 \(f=c\)、金色の点は臨界点です。`));
+        L.setText(st.cap1, T(tx`The torus cut open into the square \(0\le u,v<2\pi\) (opposite sides are glued). The color is \(f-c\): cool below the water, warm above. The dark curve is the waterline \(f=c\), the gold points are the critical points.`, tx`トーラスを切り開いた正方形 \(0\le u,v<2\pi\) です（向かい合う辺は貼り合わされています）。色は \(f-c\) で、水面より下は寒色、上は暖色です。濃い曲線は水際 \(f=c\)、金色の点は臨界点です。`));
       };
 
       L.view3d(ctx, v, {
@@ -487,7 +487,7 @@
       const crit = landCrit(feats), cnt = counts(crit), Fl = landFiltration(feats, 121), at = filtAt(Fl, lev), ms = morseSum(crit, lev);
       ctx.host.replaceChildren();
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The landscape \(f=k\,|p|^2+\sum_i a_i\,e^{-|p-c_i|^2/2s^2}\) on the disc \(D\) of radius 4 (dashed), coloured by \(f-c\): cool below the level \(c\), warm above. Thin lines are contours, the dark line is the level \(f=c\), and the dashed orange curves are the levels through the saddles, where a contour pinches into a figure eight. Drag the gold handles to move the hills and pits.`, tx`地形 \(f=k\,|p|^2+\sum_i a_i\,e^{-|p-c_i|^2/2s^2}\) を半径 4 の円板 \(D\)（破線）の上に描き、\(f-c\) で色を付けています。水位 \(c\) より下は寒色、上は暖色です。細い線は等高線、濃い線は等位線 \(f=c\)、オレンジの破線は鞍点を通る等位線で、そこでは等高線がくびれて 8 の字になります。金色のハンドルをドラッグすると山や窪地が動きます。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The landscape \(f=k\,|p|^2+\sum_i a_i\,e^{-|p-c_i|^2/2s^2}\) on the disc \(D\) of radius 4 (dashed), colored by \(f-c\): cool below the level \(c\), warm above. Thin lines are contours, the dark line is the level \(f=c\), and the dashed orange curves are the levels through the saddles, where a contour pinches into a figure eight. Drag the gold handles to move the hills and pits.`, tx`地形 \(f=k\,|p|^2+\sum_i a_i\,e^{-|p-c_i|^2/2s^2}\) を半径 4 の円板 \(D\)（破線）の上に描き、\(f-c\) で色を付けています。水位 \(c\) より下は寒色、上は暖色です。細い線は等高線、濃い線は等位線 \(f=c\)、オレンジの破線は鞍点を通る等位線で、そこでは等高線がくびれて 8 の字になります。金色のハンドルをドラッグすると山や窪地が動きます。`));
       const g1 = L.h('div', '', c1), ah = L.h('div', '', c1);
       L.setText(L.h('p', 'lab-cap', c2), T(tx`The topology of \(\{f\le c\}\cap D\) against \(c\), counted on a grid: pieces \(b_0\), holes \(b_1\) and \(\chi=b_0-b_1\). The dashed staircase adds \(+1\) at each minimum and maximum and \(-1\) at each saddle (the ticks along the bottom), and it lies on \(\chi\) all the way. Drag the gold handle to move the level.`, tx`\(c\) に対する \(\{f\le c\}\cap D\) の位相を格子の上で数えたものです。連結成分の数 \(b_0\)、穴の数 \(b_1\)、そして \(\chi=b_0-b_1\) です。破線の階段は極小点と極大点で \(+1\)、鞍点で \(-1\) ずつ変わり（下端の目盛り）、ずっと \(\chi\) に重なっています。金色のハンドルをドラッグすると水位が動きます。`));
       const g2 = L.h('div', '', c2), leg = L.h('div', '', ctx.host);
@@ -602,7 +602,7 @@
         f.dot(x, y, { c: IDX_COL[c.index], r: 6 });
       }
       for (const c of crit) { const x = c.x, y = c.y; f.text(x, y, tx`\(${c.name}\)`, { anchor: x > 0.86 ? 'end' : 'start', dx: x > 0.86 ? -9 : 9, dy: y > 0.9 ? 18 : -9, small: true }); }
-      f.handle(P.bx, P.by, { c: 'hl', label: T('centre of the bump', 'こぶの中心'), bounds: [0, 1, 0, 1], onDrag: (x, y) => { ctx.set('bx', r2(x), true); ctx.set('by', r2(y)); } });
+      f.handle(P.bx, P.by, { c: 'hl', label: T('center of the bump', 'こぶの中心'), bounds: [0, 1, 0, 1], onDrag: (x, y) => { ctx.set('bx', r2(x), true); ctx.set('by', r2(y)); } });
       st.anim = L.animator(ah, (dt, t, lab) => {
         const fr = Math.min(1, t / 4);
         drawFlows(fr);

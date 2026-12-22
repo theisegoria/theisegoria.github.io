@@ -126,7 +126,7 @@
       if (k === 1) {
         const D = r.pick([1, 2, 2.5, 5, 10]), v = r.step(0.5, 4, 0.5), Qf = PI * (D / 200) ** 2 * v * 1000;
         return {
-          q: [`Water flows at $${n(v)}$ m/s through a pipe of internal diameter $${D}$ cm. What is the volume flow rate in litres per second?`, `内径 $${D}$ cm の管を水が $${n(v)}$ m/s で流れています。体積流量は毎秒何 L ですか。`],
+          q: [`Water flows at $${n(v)}$ m/s through a pipe of internal diameter $${D}$ cm. What is the volume flow rate in liters per second?`, `内径 $${D}$ cm の管を水が $${n(v)}$ m/s で流れています。体積流量は毎秒何 L ですか。`],
           a: { type: 'num', v: Qf, rel: 0.005, unit: ['L/s', 'L/s'] },
           hint: ['$Q = Av$ with $A = \\pi D^2/4$; $1$ m³ $= 1000$ L.', '$Q = Av$、$A = \\pi D^2/4$ です。$1$ m³ $= 1000$ L です。'],
           sol: [[`$A = \\pi(${n(D / 100)})^2/4 = ${sig(PI * (D / 200) ** 2, 4)}$ m².`, `$A = \\pi(${n(D / 100)})^2/4 = ${sig(PI * (D / 200) ** 2, 4)}$ m² です。`], [`$Q = Av = ${sig(PI * (D / 200) ** 2 * v, 4)}$ m³/s $= ${n(Qf, 4)}$ L/s, and it is the same at every section of the pipe.`, `$Q = Av = ${sig(PI * (D / 200) ** 2 * v, 4)}$ m³/s $= ${n(Qf, 4)}$ L/s で、管のどの断面でも同じです。`]],
@@ -156,7 +156,7 @@
       return {
         q: [`Water ($\\nu = 1.0\\times 10^{-6}$ m²/s) flows at $${n(v)}$ m/s in a pipe of diameter $${D}$ cm. Is the flow laminar? Pipe flow usually turns turbulent above $Re \\approx 2300$.`, `水（$\\nu = 1.0\\times 10^{-6}$ m²/s）が直径 $${D}$ cm の管を $${n(v)}$ m/s で流れています。流れは層流ですか。管内流はふつう $Re \\approx 2300$ を超えると乱流になります。`],
         a: { type: 'choice', opts: [[`Turbulent: $Re \\approx ${sig(Re, 2)}$`, `乱流：$Re \\approx ${sig(Re, 2)}$`], [`Laminar: $Re \\approx ${sig(Re, 2)}$`, `層流：$Re \\approx ${sig(Re, 2)}$`]], v: Re > 2300 ? 0 : 1, fixed: true },
-        hint: ['$Re = vD/\\nu$, with $D$ in metres.', '$Re = vD/\\nu$ で、$D$ はメートルで表します。'],
+        hint: ['$Re = vD/\\nu$, with $D$ in meters.', '$Re = vD/\\nu$ で、$D$ はメートルで表します。'],
         sol: [[`$Re = ${n(v)}\\times ${n(D / 100)}/10^{-6} = ${sig(Re, 3)}$.`, `$Re = ${n(v)}\\times ${n(D / 100)}/10^{-6} = ${sig(Re, 3)}$ です。`], [Re > 2300 ? 'Far above 2300: the flow is turbulent, as almost all water flow in ordinary pipes is. The one-dimensional Bernoulli picture still works well for the mean flow, with a small loss to friction.' : 'Below 2300: the flow is laminar, with a parabolic velocity profile across the pipe rather than the uniform one the figure assumes.', Re > 2300 ? '2300 をはるかに超えるので乱流で、ふつうの水道管の流れはほとんどそうです。それでも平均流については一次元のベルヌーイの描像がよく成り立ち、摩擦による損失はわずかです。' : '2300 より小さいので層流で、断面の速度分布は図が仮定する一様な分布ではなく放物線状になります。']],
       };
     },
@@ -175,7 +175,7 @@
       if (k === 1) {
         const ar = r.step(0.3, 0.6, 0.05), pv = 2.3, vc = Math.sqrt(2 * (P1 - pv) * 1000 / (RHO * (1 / (ar * ar) - 1)));
         return {
-          q: [`In the venturi (water at $20^\\circ$C, inlet pressure $150$ kPa, $A_2/A_1 = ${n(ar)}$), cavitation starts when the throat pressure falls to the vapour pressure, $2.3$ kPa. At what inlet speed does this happen?`, `ベンチュリ管（$20^\\circ$C の水、入口圧力 $150$ kPa、$A_2/A_1 = ${n(ar)}$）では、のど部の圧力が蒸気圧 $2.3$ kPa まで下がるとキャビテーションが始まります。入口の流速がいくらのとき起こりますか。`],
+          q: [`In the venturi (water at $20^\\circ$C, inlet pressure $150$ kPa, $A_2/A_1 = ${n(ar)}$), cavitation starts when the throat pressure falls to the vapor pressure, $2.3$ kPa. At what inlet speed does this happen?`, `ベンチュリ管（$20^\\circ$C の水、入口圧力 $150$ kPa、$A_2/A_1 = ${n(ar)}$）では、のど部の圧力が蒸気圧 $2.3$ kPa まで下がるとキャビテーションが始まります。入口の流速がいくらのとき起こりますか。`],
           a: { type: 'num', v: vc, rel: 0.005, unit: ['m/s', 'm/s'] },
           hint: ['Set $p_2 = 2.3$ kPa in Bernoulli and solve for $v_1$.', 'ベルヌーイの式で $p_2 = 2.3$ kPa とおき、$v_1$ について解きます。'],
           sol: [[`We need $\\tfrac12\\rho v_1^2\\left[(A_1/A_2)^2 - 1\\right] = (150 - 2.3)$ kPa $= 147\\,700$ Pa.`, `$\\tfrac12\\rho v_1^2\\left[(A_1/A_2)^2 - 1\\right] = (150 - 2.3)$ kPa $= 147\\,700$ Pa が必要です。`], [`$v_1 = \\sqrt{147\\,700/(500\\times ${n(1 / (ar * ar) - 1, 4)})} = ${n(vc, 4)}$ m/s, with the throat at $${n(vc / ar, 4)}$ m/s.`, `$v_1 = \\sqrt{147\\,700/(500\\times ${n(1 / (ar * ar) - 1, 4)})} = ${n(vc, 4)}$ m/s で、のど部は $${n(vc / ar, 4)}$ m/s です。`], ['Above this the water boils at room temperature in the throat, and the collapsing bubbles erode the metal: a design limit for pumps and propellers.', 'これを超えると水はのど部で室温のまま沸騰し、つぶれる気泡が金属を侵食します。ポンプやスクリューの設計上の限界です。']],
@@ -209,7 +209,7 @@
       if (k === 1) {
         const R = r.step(0.2, 1.5, 0.05), G = 2 * PI * Om * R * R;
         return {
-          q: [`In solid-body rotation with $\\Omega = ${n(Om)}$, what is the circulation $\\Gamma$ round a circle of radius $${n(R)}$ centred on the axis?`, `$\\Omega = ${n(Om)}$ の剛体回転で、軸を中心とする半径 $${n(R)}$ の円のまわりの循環 $\\Gamma$ はいくつですか。`],
+          q: [`In solid-body rotation with $\\Omega = ${n(Om)}$, what is the circulation $\\Gamma$ round a circle of radius $${n(R)}$ centered on the axis?`, `$\\Omega = ${n(Om)}$ の剛体回転で、軸を中心とする半径 $${n(R)}$ の円のまわりの循環 $\\Gamma$ はいくつですか。`],
           a: { type: 'num', v: G, tol: 0.002 },
           hint: ['On the circle the speed is $\\Omega R$ and always along the path.', '円上の速さは $\\Omega R$ で、常に経路に沿っています。'],
           sol: [[`$\\Gamma = \\oint u\\,dl = (\\Omega R)(2\\pi R) = 2\\pi\\Omega R^2$.`, `$\\Gamma = \\oint u\\,dl = (\\Omega R)(2\\pi R) = 2\\pi\\Omega R^2$ です。`], [`$= 2\\pi\\times ${n(Om)}\\times ${n(R * R, 4)} = ${n(G, 4)}$, equal to $\\omega\\times$ area $= ${n(2 * Om)}\\times\\pi(${n(R)})^2$, as Stokes requires.`, `$= 2\\pi\\times ${n(Om)}\\times ${n(R * R, 4)} = ${n(G, 4)}$ で、ストークスの定理のとおり $\\omega\\times$面積 $= ${n(2 * Om)}\\times\\pi(${n(R)})^2$ に等しくなります。`]],
@@ -217,10 +217,10 @@
         };
       }
       return {
-        q: ['In a free vortex, $u_\\theta \\propto 1/r$. A small paddle wheel is carried round by the flow, away from the centre. What does it do?', '自由渦では $u_\\theta \\propto 1/r$ です。中心から離れた所にある小さな水車が流れに運ばれて回ります。水車はどうなりますか。'],
-        a: { type: 'choice', opts: [['It orbits the centre without turning about its own axis', '自分の軸のまわりには回転せずに中心のまわりを周回する'], ['It spins the same way as the flow circulates', '流れが回るのと同じ向きに自転する'], ['It spins the opposite way', '逆向きに自転する'], ['It stays still', '静止したまま']], v: 0 },
+        q: ['In a free vortex, $u_\\theta \\propto 1/r$. A small paddle wheel is carried round by the flow, away from the center. What does it do?', '自由渦では $u_\\theta \\propto 1/r$ です。中心から離れた所にある小さな水車が流れに運ばれて回ります。水車はどうなりますか。'],
+        a: { type: 'choice', opts: [['It orbits the center without turning about its own axis', '自分の軸のまわりには回転せずに中心のまわりを周回する'], ['It spins the same way as the flow circulates', '流れが回るのと同じ向きに自転する'], ['It spins the opposite way', '逆向きに自転する'], ['It stays still', '静止したまま']], v: 0 },
         hint: ['Compute $\\omega = \\frac1r\\frac{d(ru_\\theta)}{dr}$ for $u_\\theta = c/r$.', '$u_\\theta = c/r$ について $\\omega = \\frac1r\\frac{d(ru_\\theta)}{dr}$ を計算してください。'],
-        sol: [['$ru_\\theta = c$ is constant, so $\\omega = 0$ everywhere except at the centre.', '$ru_\\theta = c$ は一定なので、中心以外のどこでも $\\omega = 0$ です。'], ['The faster flow on the inner side and the slower flow on the outer side exactly cancel their turning effects, so the wheel keeps its orientation: watch the crosses in the figure.', '内側の速い流れと外側の遅い流れの回転させる効果がちょうど打ち消し合うので、水車は向きを保ちます。図の十字を見てください。']],
+        sol: [['$ru_\\theta = c$ is constant, so $\\omega = 0$ everywhere except at the center.', '$ru_\\theta = c$ は一定なので、中心以外のどこでも $\\omega = 0$ です。'], ['The faster flow on the inner side and the slower flow on the outer side exactly cancel their turning effects, so the wheel keeps its orientation: watch the crosses in the figure.', '内側の速い流れと外側の遅い流れの回転させる効果がちょうど打ち消し合うので、水車は向きを保ちます。図の十字を見てください。']],
         set: { profile: 1 },
       };
     },
@@ -229,7 +229,7 @@
       if (k === 0) {
         const R = r.step(0.2, 1.5, 0.05), G = R < A ? 2 * PI * Om * R * R : 2 * PI * Om * A * A;
         return {
-          q: [`A Rankine vortex rotates rigidly with $\\Omega = ${n(Om)}$ inside $r = a = 0.6$ and is a free vortex outside. Find the circulation round a centred circle of radius $${n(R)}$.`, `ランキン渦は $r = a = 0.6$ の内側で $\\Omega = ${n(Om)}$ の剛体回転、外側で自由渦です。中心にある半径 $${n(R)}$ の円のまわりの循環を求めてください。`],
+          q: [`A Rankine vortex rotates rigidly with $\\Omega = ${n(Om)}$ inside $r = a = 0.6$ and is a free vortex outside. Find the circulation round a centered circle of radius $${n(R)}$.`, `ランキン渦は $r = a = 0.6$ の内側で $\\Omega = ${n(Om)}$ の剛体回転、外側で自由渦です。中心にある半径 $${n(R)}$ の円のまわりの循環を求めてください。`],
           a: { type: 'num', v: G, tol: 0.002 },
           hint: ['Stokes: $\\Gamma$ is the vorticity flux through the circle, and vorticity $2\\Omega$ exists only in the core.', 'ストークスの定理より $\\Gamma$ は円を貫く渦度の流束で、渦度 $2\\Omega$ は芯の中にしかありません。'],
           sol: [[R < A ? `The circle lies inside the core, so $\\Gamma = 2\\Omega\\cdot\\pi R^2 = 2\\pi(${n(Om)})(${n(R * R, 4)})$.` : `The circle encloses the whole core, so $\\Gamma = 2\\Omega\\cdot\\pi a^2 = 2\\pi(${n(Om)})(0.36)$.`, R < A ? `円は芯の内側にあるので $\\Gamma = 2\\Omega\\cdot\\pi R^2 = 2\\pi(${n(Om)})(${n(R * R, 4)})$ です。` : `円は芯全体を囲むので $\\Gamma = 2\\Omega\\cdot\\pi a^2 = 2\\pi(${n(Om)})(0.36)$ です。`], [`$\\Gamma = ${n(G, 4)}$. ${R < A ? 'It grows with the area enclosed.' : 'Any larger circle gives the same value: outside the core there is no vorticity to add.'}`, `$\\Gamma = ${n(G, 4)}$ です。${R < A ? '囲む面積とともに増えます。' : 'これより大きな円でも同じ値で、芯の外には加わる渦度がありません。'}`]],
@@ -259,7 +259,7 @@
       if (k === 0) {
         const U0 = r.pick([40, 50, 60, 80]), r0 = r.pick([50, 100, 150, 200]), r1 = r.pick([300, 400, 500, 1000]), G = 2 * PI * r0 * U0;
         return {
-          q: [`A tornado\u2019s winds peak at $${U0}$ m/s at radius $${r0}$ m; outside, it behaves like a free vortex. Estimate the wind speed $${r1}$ m from the centre.`, `竜巻の風速は半径 $${r0}$ m で最大 $${U0}$ m/s となり、その外側は自由渦のようにふるまいます。中心から $${r1}$ m での風速を見積もってください。`],
+          q: [`A tornado\u2019s winds peak at $${U0}$ m/s at radius $${r0}$ m; outside, it behaves like a free vortex. Estimate the wind speed $${r1}$ m from the center.`, `竜巻の風速は半径 $${r0}$ m で最大 $${U0}$ m/s となり、その外側は自由渦のようにふるまいます。中心から $${r1}$ m での風速を見積もってください。`],
           a: { type: 'num', v: G / (2 * PI * r1), rel: 0.005, unit: ['m/s', 'm/s'] },
           hint: ['Outside the core the circulation is the same round every circle.', '芯の外では、どの円のまわりでも循環は同じです。'],
           sol: [[`$\\Gamma = 2\\pi r_0U_0 = 2\\pi\\times ${r0}\\times ${U0} = ${sig(G, 4)}$ m²/s.`, `$\\Gamma = 2\\pi r_0U_0 = 2\\pi\\times ${r0}\\times ${U0} = ${sig(G, 4)}$ m²/s です。`], [`$u = \\Gamma/(2\\pi r) = U_0r_0/r = ${n(G / (2 * PI * r1), 4)}$ m/s: the damage zone is narrow because the speed falls off like $1/r$.`, `$u = \\Gamma/(2\\pi r) = U_0r_0/r = ${n(G / (2 * PI * r1), 4)}$ m/s です。速さが $1/r$ で減るので、被害の範囲は狭くなります。`]],
@@ -268,7 +268,7 @@
       if (k === 1) {
         const Om = r.step(0.5, 2, 0.1), R = r.step(0.2, 0.55, 0.05), G = Number((2 * PI * Om * R * R).toFixed(4)), ans = Math.sqrt(G / (2 * PI * Om));
         return {
-          q: [`In a Rankine vortex with $\\Omega = ${n(Om)}$ and core radius $a = 0.6$, what radius of centred loop gives circulation $\\Gamma = ${G}$?`, `$\\Omega = ${n(Om)}$、芯の半径 $a = 0.6$ のランキン渦で、循環 $\\Gamma = ${G}$ を与える中心のループの半径はいくらですか。`],
+          q: [`In a Rankine vortex with $\\Omega = ${n(Om)}$ and core radius $a = 0.6$, what radius of centered loop gives circulation $\\Gamma = ${G}$?`, `$\\Omega = ${n(Om)}$、芯の半径 $a = 0.6$ のランキン渦で、循環 $\\Gamma = ${G}$ を与える中心のループの半径はいくらですか。`],
           a: { type: 'num', v: ans, tol: 0.002 },
           hint: ['Check first whether the loop must lie inside the core: the largest circulation possible is $2\\pi\\Omega a^2$.', 'まずループが芯の内側にあるべきか確かめます。循環の最大値は $2\\pi\\Omega a^2$ です。'],
           sol: [[`The maximum is $2\\pi\\times ${n(Om)}\\times 0.36 = ${n(2 * PI * Om * 0.36, 4)}$, larger than $${G}$, so the loop lies inside the core.`, `最大値は $2\\pi\\times ${n(Om)}\\times 0.36 = ${n(2 * PI * Om * 0.36, 4)}$ で $${G}$ より大きいので、ループは芯の内側にあります。`], [`$2\\pi\\Omega R^2 = \\Gamma$ gives $R = \\sqrt{${G}/(2\\pi\\times ${n(Om)})} = ${n(ans, 4)}$.`, `$2\\pi\\Omega R^2 = \\Gamma$ より $R = \\sqrt{${G}/(2\\pi\\times ${n(Om)})} = ${n(ans, 4)}$ です。`]],
@@ -278,10 +278,10 @@
       if (k === 2) {
         const Om = r.step(0.5, 2, 0.1), R = r.step(0.3, 0.8, 0.05), d = r.pick([0.4, 0.6, 0.8, 1]);
         return {
-          q: [`In solid-body rotation with $\\Omega = ${n(Om)}$, a circular loop of radius $${n(R)}$ is centred at $(${n(d)}, 0)$, off the axis. What is the circulation round it?`, `$\\Omega = ${n(Om)}$ の剛体回転で、半径 $${n(R)}$ の円形ループの中心が軸から外れた $(${n(d)}, 0)$ にあります。そのまわりの循環はいくつですか。`],
+          q: [`In solid-body rotation with $\\Omega = ${n(Om)}$, a circular loop of radius $${n(R)}$ is centered at $(${n(d)}, 0)$, off the axis. What is the circulation round it?`, `$\\Omega = ${n(Om)}$ の剛体回転で、半径 $${n(R)}$ の円形ループの中心が軸から外れた $(${n(d)}, 0)$ にあります。そのまわりの循環はいくつですか。`],
           a: { type: 'num', v: 2 * PI * Om * R * R, tol: 0.002 },
           hint: ['Use Stokes rather than integrating the velocity round the shifted circle.', 'ずれた円に沿って速度を積分するのではなく、ストークスの定理を使います。'],
-          sol: [['The vorticity is $2\\Omega$ everywhere, so the flux through the loop is $2\\Omega$ times its area, wherever it is.', '渦度はどこでも $2\\Omega$ なので、ループを貫く流束はその位置によらず $2\\Omega$ と面積の積です。'], [`$\\Gamma = 2\\Omega\\pi R^2 = ${n(2 * PI * Om * R * R, 4)}$, exactly as for the centred loop. Drag the loop in the figure to check that the readout does not change.`, `$\\Gamma = 2\\Omega\\pi R^2 = ${n(2 * PI * Om * R * R, 4)}$ で、中心にあるループとまったく同じです。図でループをドラッグしても読み取り欄が変わらないことを確かめてください。`]],
+          sol: [['The vorticity is $2\\Omega$ everywhere, so the flux through the loop is $2\\Omega$ times its area, wherever it is.', '渦度はどこでも $2\\Omega$ なので、ループを貫く流束はその位置によらず $2\\Omega$ と面積の積です。'], [`$\\Gamma = 2\\Omega\\pi R^2 = ${n(2 * PI * Om * R * R, 4)}$, exactly as for the centered loop. Drag the loop in the figure to check that the readout does not change.`, `$\\Gamma = 2\\Omega\\pi R^2 = ${n(2 * PI * Om * R * R, 4)}$ で、中心にあるループとまったく同じです。図でループをドラッグしても読み取り欄が変わらないことを確かめてください。`]],
           set: { profile: 0, rotation: Om, radius: R },
         };
       }

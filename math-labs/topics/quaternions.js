@@ -346,7 +346,7 @@
     const P0 = unit3(add3(unit3([-axis[2], 0, axis[0]]), scale3(axis, 1.15))), BODY = rotate(qconj(qA), P0);
     const paths = [
       { key: 'slerp', c: 'hl', w: 3.4, f: (t) => slerp(qA, qB, t), label: T('slerp', 'slerp') },
-      { key: 'nlerp', c: 'c1', w: 2.2, f: (t) => nlerp(qA, qB, t), label: T('normalised lerp', '正規化した線形補間') },
+      { key: 'nlerp', c: 'c1', w: 2.2, f: (t) => nlerp(qA, qB, t), label: T('normalized lerp', '正規化した線形補間') },
       { key: 'euler', c: 'c2', w: 2.2, f: eulerPath(eA, eB), label: T('lerp of Euler angles', 'オイラー角の線形補間') },
     ];
     const stats = paths.map((p) => { const sp = L.seq(101, (i) => speed(p.f, i / 100)); return { sp, tot: turned(p.f), max: Math.max(...sp), min: Math.min(...sp) }; });

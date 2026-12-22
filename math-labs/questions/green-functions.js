@@ -271,7 +271,7 @@
           q: [`Write the Poisson kernel of the half-plane for the point $s=(${c},${h})$ as a function of $x$ along the wall.`, `点 $s=(${c},${h})$ についての半平面のポアソン核を、壁に沿った $x$ の関数として書いてください。`],
           a: { type: 'expr', v: `${h}/(pi*((x-${c})^2+${h * h}))`, vars: ['x'], dom: { x: [-2, 2] }, lhs: ['$P(x)=$', '$P(x)=$'] },
           hint: ['$P=-\\partial G/\\partial n$ on the wall, with $G=\\frac1{2\\pi}\\ln\\frac{|x-s^*|}{|x-s|}$.', '壁の上で $P=-\\partial G/\\partial n$、ただし $G=\\frac1{2\\pi}\\ln\\frac{|x-s^*|}{|x-s|}$ です。'],
-          sol: [[`Differentiating $G$ in $x_2$ at $x_2=0$ gives $\\frac{1}{\\pi}\\frac{s_2}{(x-s_1)^2+s_2^2}$.`, `$G$ を $x_2$ で微分して $x_2=0$ とおくと $\\frac{1}{\\pi}\\frac{s_2}{(x-s_1)^2+s_2^2}$ です。`], [`$P(x)=\\frac{${h}}{\\pi((x-${c})^2+${h * h})}$, a Cauchy density of width $${h}$ centred at $${c}$.`, `$P(x)=\\frac{${h}}{\\pi((x-${c})^2+${h * h})}$ で、$${c}$ を中心とする幅 $${h}$ のコーシー分布です。`]],
+          sol: [[`Differentiating $G$ in $x_2$ at $x_2=0$ gives $\\frac{1}{\\pi}\\frac{s_2}{(x-s_1)^2+s_2^2}$.`, `$G$ を $x_2$ で微分して $x_2=0$ とおくと $\\frac{1}{\\pi}\\frac{s_2}{(x-s_1)^2+s_2^2}$ です。`], [`$P(x)=\\frac{${h}}{\\pi((x-${c})^2+${h * h})}$, a Cauchy density of width $${h}$ centered at $${c}$.`, `$P(x)=\\frac{${h}}{\\pi((x-${c})^2+${h * h})}$ で、$${c}$ を中心とする幅 $${h}$ のコーシー分布です。`]],
           ...(h <= 1.2 ? { set: { mode: 2, sx: c, sy: h } } : {}),
         };
       }

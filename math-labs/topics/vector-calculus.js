@@ -272,7 +272,7 @@
       const boxHasSing = !!sing && Math.abs(px - sing[0]) < a && Math.abs(py - sing[1]) < a;
       const dv = divF(k, px, py), cu = curlF(k, px, py), Fp = F(px, py), J = Fd.J(px, py), bx = boxIntegrals(k, px, py, h);
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The ${FIELD_NAMES[k][0]}, on a background coloured by its ${show ? 'curl' : 'divergence'} (warm positive, cool negative)${Fd.phi ? tx`, with the level curves of \(\varphi=\cos x+\cos y\) in violet` : ''}. Drag the gold probe; the square around it has side \(h\).`, tx`${FIELD_NAMES[k][1]}の場です。背景は${show ? '回転' : '発散'}で色分けしています（暖色が正、寒色が負）${Fd.phi ? tx`。紫の線は \(\varphi=\cos x+\cos y\) の等高線です` : ''}。金色のプローブをドラッグしてください。そのまわりの正方形の一辺は \(h\) です。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The ${FIELD_NAMES[k][0]}, on a background colored by its ${show ? 'curl' : 'divergence'} (warm positive, cool negative)${Fd.phi ? tx`, with the level curves of \(\varphi=\cos x+\cos y\) in violet` : ''}. Drag the gold probe; the square around it has side \(h\).`, tx`${FIELD_NAMES[k][1]}の場です。背景は${show ? '回転' : '発散'}で色分けしています（暖色が正、寒色が負）${Fd.phi ? tx`。紫の線は \(\varphi=\cos x+\cos y\) の等高線です` : ''}。金色のプローブをドラッグしてください。そのまわりの正方形の一辺は \(h\) です。`));
       L.setText(L.h('p', 'lab-cap', c2), T(tx`Close-up of the square, with the probe's own velocity \(\mathbf F(x_0,y_0)\) subtracted: a constant field adds no net outflow and no circulation. Edge arrows show the outward component, warm leaving and cool entering. Play carries the square of fluid along for \(t=0.5\) (blue) and turns a paddle wheel at half the curl.`, tx`正方形の拡大図です。プローブ自身の速度 \(\mathbf F(x_0,y_0)\) を差し引いてあります。一定の場は正味の流出も循環も生まないからです。辺の矢印は外向きの成分で、暖色は出ていく流れ、寒色は入ってくる流れです。再生すると、正方形の流体が \(t=0.5\) のあいだ流れに運ばれ（青）、水車が回転の半分の角速度で回ります。`));
       const f = L.fig(c1, { x: [-B1, B1], y: [-B1, B1], equal: true, maxH: 470, xlabel: tx`\(x\)`, ylabel: tx`\(y\)` });
       const qf = show ? (x, y) => curlF(k, x, y) : (x, y) => divF(k, x, y);
@@ -343,7 +343,7 @@
       const singIn = !!Fd.sing && insideLoop(shape, cx, cy, R, Fd.sing[0], Fd.sing[1]), onLoop = !!Fd.sing && G.dmin < 0.04;
       const match = !onLoop && Math.abs(lineV - dbl) < 1e-3 * Math.max(1, Math.abs(dbl));
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The ${FIELD_NAMES[k][0]} over its ${form ? 'divergence' : 'curl'}. The loop is coloured by the integrand of the ${form ? tx`flux \(\mathbf F\cdot\mathbf n\)` : tx`circulation \(\mathbf F\cdot\mathbf T\)`}, warm where it adds and cool where it subtracts; the small arrows are that component. Drag the gold centre and the violet point to move and resize the loop.`, tx`${FIELD_NAMES[k][1]}の場と、その${form ? '発散' : '回転'}です。ループは${form ? tx`流束の被積分関数 \(\mathbf F\cdot\mathbf n\)` : tx`循環の被積分関数 \(\mathbf F\cdot\mathbf T\)`}で色分けし、足される所は暖色、引かれる所は寒色です。小さな矢印はその成分です。金色の中心と紫の点をドラッグすると、ループが動き、大きさが変わります。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The ${FIELD_NAMES[k][0]} over its ${form ? 'divergence' : 'curl'}. The loop is colored by the integrand of the ${form ? tx`flux \(\mathbf F\cdot\mathbf n\)` : tx`circulation \(\mathbf F\cdot\mathbf T\)`}, warm where it adds and cool where it subtracts; the small arrows are that component. Drag the gold center and the violet point to move and resize the loop.`, tx`${FIELD_NAMES[k][1]}の場と、その${form ? '発散' : '回転'}です。ループは${form ? tx`流束の被積分関数 \(\mathbf F\cdot\mathbf n\)` : tx`循環の被積分関数 \(\mathbf F\cdot\mathbf T\)`}で色分けし、足される所は暖色、引かれる所は寒色です。小さな矢印はその成分です。金色の中心と紫の点をドラッグすると、ループが動き、大きさが変わります。`));
       const ext = Math.max(...L.seq(97, (i) => { const q = loopPoint(shape, cx, cy, R, (TAU * i) / 96).p; return Math.max(Math.abs(q[0]), Math.abs(q[1])); })), B2 = Math.max(B1, Math.ceil((ext + 0.3) * 2) / 2);
       const f = L.fig(c1, { x: [-B2, B2], y: [-B2, B2], equal: true, maxH: 470, xlabel: tx`\(x\)`, ylabel: tx`\(y\)` });
       const qf = form ? (x, y) => divF(k, x, y) : (x, y) => curlF(k, x, y);
@@ -359,7 +359,7 @@
       { const comps = L.seq(16, (j) => { const q = loopPoint(shape, cx, cy, R, -PI / 4 + (TAU * (j + 0.5)) / 16), [P, Q] = F(q.p[0], q.p[1]), m = Math.hypot(q.d[0], q.d[1]), u = form ? [q.d[1] / m, -q.d[0] / m] : [q.d[0] / m, q.d[1] / m]; return { p: q.p, u, val: P * u[0] + Q * u[1] }; }).filter((c) => Number.isFinite(c.val));
         const mx = Math.max(...comps.map((c) => Math.abs(c.val)), 0);
         if (mx > 1e-9) for (const c of comps) { const len = (0.42 * c.val) / mx; if (Math.abs(len) > 0.03) arrowTok(f, c.p, [c.p[0] + len * c.u[0], c.p[1] + len * c.u[1]], { c: c.val > 0 ? 'pos' : 'neg', w: 2 }); } }
-      f.handle(cx, cy, { c: 'hl', bounds: [-2, 2, -2, 2], snap: 0.05, label: T('centre of the loop', 'ループの中心'), onDrag: (x, y) => { ctx.set('cx', x, true); ctx.set('cy', y); } });
+      f.handle(cx, cy, { c: 'hl', bounds: [-2, 2, -2, 2], snap: 0.05, label: T('center of the loop', 'ループの中心'), onDrag: (x, y) => { ctx.set('cx', x, true); ctx.set('cy', y); } });
       { const right = cx + R * SHAPE_R0[shape] <= B2 - 0.08, r0 = right ? SHAPE_R0[shape] : -SHAPE_RPI[shape], hx = cx + R * r0;
         const lo = right ? cx + 0.2 * r0 : Math.max(-B2 + 0.05, cx + 2.2 * r0), hi = right ? Math.min(B2 - 0.05, cx + 2.2 * r0) : cx + 0.2 * r0;
         f.handle(hx, cy, { c: 'c4', axis: 'x', bounds: [lo, hi, cy, cy], label: T('size of the loop', 'ループの大きさ'), onDrag: (x) => ctx.set('R', Math.round(((x - cx) / r0) / 0.05) * 0.05) }); }
@@ -385,7 +385,7 @@
       st.anim = L.animator(ah, (dt, t, labEl) => { const fr = Math.min(1, t / 4); drawFrac(fr); L.setText(labEl, T(`${Math.round(fr * 100)}% of the loop`, `ループの ${Math.round(fr * 100)}%`)); return fr < 1; }, { autoplay: false, once: true, initialT: 99, playLabel: T('Trace the loop', 'ループをたどる') });
 
       // shrinking the loop: line integral over area against size
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The ${form ? 'flux' : 'circulation'} divided by the area, for loops of the same shape and centre and every size. As the loop shrinks it tends to the ${form ? 'divergence' : 'curl'} at the centre (dashed).`, tx`同じ形と中心で大きさだけを変えたループについて、${form ? '流束' : '循環'}を面積で割ったものです。ループが縮むと、中心での${form ? '発散' : '回転'}（破線）に近づきます。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The ${form ? 'flux' : 'circulation'} divided by the area, for loops of the same shape and center and every size. As the loop shrinks it tends to the ${form ? 'divergence' : 'curl'} at the center (dashed).`, tx`同じ形と中心で大きさだけを変えたループについて、${form ? '流束' : '循環'}を面積で割ったものです。ループが縮むと、中心での${form ? '発散' : '回転'}（破線）に近づきます。`));
       const Rs = L.seq(56, (i) => 0.06 + (2.2 - 0.06) * (i / 55)), avg = Rs.map((r) => { const li = lineIntegrals(k, cx, cy, r, shape, 24); return li.dmin < 0.04 ? NaN : (form ? li.flux : li.circ) / SHAPE_AREA[shape](r); });
       const tail = avg.filter((x, i) => Number.isFinite(x) && Rs[i] > 0.6), loc = Number.isFinite(local) ? local : 0;
       let blo = Math.min(loc, ...tail, 0), bhi = Math.max(loc, ...tail, 0); const bp = 0.15 * Math.max(bhi - blo, 0.5); blo -= bp; bhi += bp;
@@ -398,18 +398,18 @@
       L.legend(ctx.host, [
         { c: 'pos', label: T('integrand adds', '被積分関数が正') }, { c: 'neg', label: T('integrand subtracts', '被積分関数が負') },
         { c: 'c1', label: form ? T('flux so far', 'ここまでの流束') : T('circulation so far', 'ここまでの循環') },
-        { c: 'c2', dash: true, label: form ? T(tx`\(\iint\nabla\cdot\mathbf F\,dA\) and \(\nabla\cdot\mathbf F\) at the centre`, tx`\(\iint\nabla\cdot\mathbf F\,dA\) と中心での \(\nabla\cdot\mathbf F\)`) : T(tx`\(\iint\nabla\times\mathbf F\,dA\) and \(\nabla\times\mathbf F\) at the centre`, tx`\(\iint\nabla\times\mathbf F\,dA\) と中心での \(\nabla\times\mathbf F\)`) },
+        { c: 'c2', dash: true, label: form ? T(tx`\(\iint\nabla\cdot\mathbf F\,dA\) and \(\nabla\cdot\mathbf F\) at the center`, tx`\(\iint\nabla\cdot\mathbf F\,dA\) と中心での \(\nabla\cdot\mathbf F\)`) : T(tx`\(\iint\nabla\times\mathbf F\,dA\) and \(\nabla\times\mathbf F\) at the center`, tx`\(\iint\nabla\times\mathbf F\,dA\) と中心での \(\nabla\times\mathbf F\)`) },
       ]);
       const note = onLoop ? T('The loop passes through the singular point, where the field is not defined; neither side of the theorem makes sense.', 'ループが場の定義されない特異点を通っています。定理の両辺とも意味をもちません。')
         : singIn && !form ? T(tx`The loop encloses the singular point of the vortex. The circulation is \(2\pi\) while the curl is \(0\) wherever it is defined: Green's theorem needs \(\mathbf F\) smooth on the whole inside, and here it is not.`, tx`ループが渦の特異点を囲んでいます。循環は \(2\pi\) ですが、回転は定義される所ではどこでも \(0\) です。グリーンの定理は内部全体で \(\mathbf F\) が滑らかであることを要求し、ここではそれが成り立ちません。`)
           : form ? T(tx`Outward flux through the loop equals the total divergence inside: what leaves through the boundary is what the sources inside produce.`, tx`ループを通る外向きの流束は、内部の発散の合計に等しくなります。境界から出ていく量は、内部のわき出しが生み出す量です。`)
-            : T(tx`Circulation round the loop equals the total curl inside: the small anticlockwise circulations of neighbouring cells cancel along every shared edge, leaving only the boundary.`, tx`ループを一周する循環は、内部の回転の合計に等しくなります。隣り合う小さなセルの反時計回りの循環は共有する辺ごとに打ち消し合い、境界だけが残ります。`);
+            : T(tx`Circulation round the loop equals the total curl inside: the small anticlockwise circulations of neighboring cells cancel along every shared edge, leaving only the boundary.`, tx`ループを一周する循環は、内部の回転の合計に等しくなります。隣り合う小さなセルの反時計回りの循環は共有する辺ごとに打ち消し合い、境界だけが残ります。`);
       ctx.readout([
         { k: form ? tx`\(\oint\mathbf F\cdot\mathbf n\,ds\)` : tx`\(\oint\mathbf F\cdot d\mathbf r\)`, v: onLoop ? T('undefined', '定義されない') : tx`\(${fmt(lineV, 4)}\)`, tone: 'key' },
         { k: form ? tx`\(\iint\nabla\cdot\mathbf F\,dA\)` : tx`\(\iint\nabla\times\mathbf F\,dA\)`, v: tx`\(${fmt(dbl, 4)}\)`, tone: onLoop ? undefined : match ? 'good' : 'warn' },
         { k: T(tx`area \(A\)`, tx`面積 \(A\)`), v: tx`\(${fmt(G.area, 4)}\)` },
         { k: T(tx`${form ? 'flux' : 'circulation'} \(/\,A\)`, tx`${form ? '流束' : '循環'} \(/\,A\)`), v: onLoop ? '-' : tx`\(${fmt(lineV / G.area, 4)}\)` },
-        { k: form ? T(tx`\(\nabla\cdot\mathbf F\) at the centre`, tx`中心での \(\nabla\cdot\mathbf F\)`) : T(tx`\(\nabla\times\mathbf F\) at the centre`, tx`中心での \(\nabla\times\mathbf F\)`), v: Number.isFinite(local) ? tx`\(${fmt(local, 4)}\)` : T('undefined', '定義されない') },
+        { k: form ? T(tx`\(\nabla\cdot\mathbf F\) at the center`, tx`中心での \(\nabla\cdot\mathbf F\)`) : T(tx`\(\nabla\times\mathbf F\) at the center`, tx`中心での \(\nabla\times\mathbf F\)`), v: Number.isFinite(local) ? tx`\(${fmt(local, 4)}\)` : T('undefined', '定義されない') },
       ], note);
     },
   };
@@ -444,9 +444,9 @@
       const onSurf = ratios.some((r) => Math.abs(r - 1) < 0.03), per = src.map((s) => flux3([s], 0, shape, c, R)), windFlux = flux3([], wind, shape, c, R);
       st.cur = { shape, R, c, src, wind, Phi, Qin };
       const F2 = (x, y) => { const q = field3(src, wind, [x, y, 0]); return [q[0], q[1]]; };
-      L.setText(st.cap1, T(tx`Two point sources \(q_1\), \(q_2\) (warm a source, cool a sink) and a closed ${SHAPE3_NAMES[shape][0]} around part of space. The surface is coloured by \(\mathbf F\cdot\mathbf n\) and the needles are the outward component of the field through it; the grey curves are field lines. Drag the gold point to move the surface; drag elsewhere to turn the view.`, tx`二つの点源 \(q_1\)、\(q_2\)（暖色がわき出し、寒色が吸い込み）と、空間の一部を囲む閉じた${SHAPE3_NAMES[shape][1]}です。面は \(\mathbf F\cdot\mathbf n\) で色分けし、針は面を通る場の外向き成分です。灰色の曲線は力線です。金色の点をドラッグすると面が動き、それ以外の場所をドラッグすると視点が回ります。`));
-      L.setText(st.cap2, T(tx`The slice \(z=0\), which contains both sources: field lines, the outline of the surface coloured by \(\mathbf F\cdot\mathbf n\), and the gold centre, which you can drag here too.`, tx`両方の点源を含む断面 \(z=0\) です。力線、\(\mathbf F\cdot\mathbf n\) で色分けした面の輪郭、そしてここでもドラッグできる金色の中心を描いています。`));
-      L.setText(st.cap3, T(tx`Outward flux \(\Phi\) against the size \(R\) of the surface, with the centre fixed. Dots: the surface integral computed numerically. Line: the enclosed source strength. The flux jumps by \(q_i\) exactly when the surface swallows \(q_i\), and is flat in between.`, tx`中心を固定したまま面の大きさ \(R\) を変えたときの外向きの流束 \(\Phi\) です。点は数値計算した面積分、線は囲まれた源の強さです。面が \(q_i\) を飲み込んだ瞬間に流束はちょうど \(q_i\) だけ跳び、その間は平らです。`));
+      L.setText(st.cap1, T(tx`Two point sources \(q_1\), \(q_2\) (warm a source, cool a sink) and a closed ${SHAPE3_NAMES[shape][0]} around part of space. The surface is colored by \(\mathbf F\cdot\mathbf n\) and the needles are the outward component of the field through it; the gray curves are field lines. Drag the gold point to move the surface; drag elsewhere to turn the view.`, tx`二つの点源 \(q_1\)、\(q_2\)（暖色がわき出し、寒色が吸い込み）と、空間の一部を囲む閉じた${SHAPE3_NAMES[shape][1]}です。面は \(\mathbf F\cdot\mathbf n\) で色分けし、針は面を通る場の外向き成分です。灰色の曲線は力線です。金色の点をドラッグすると面が動き、それ以外の場所をドラッグすると視点が回ります。`));
+      L.setText(st.cap2, T(tx`The slice \(z=0\), which contains both sources: field lines, the outline of the surface colored by \(\mathbf F\cdot\mathbf n\), and the gold center, which you can drag here too.`, tx`両方の点源を含む断面 \(z=0\) です。力線、\(\mathbf F\cdot\mathbf n\) で色分けした面の輪郭、そしてここでもドラッグできる金色の中心を描いています。`));
+      L.setText(st.cap3, T(tx`Outward flux \(\Phi\) against the size \(R\) of the surface, with the center fixed. Dots: the surface integral computed numerically. Line: the enclosed source strength. The flux jumps by \(q_i\) exactly when the surface swallows \(q_i\), and is flat in between.`, tx`中心を固定したまま面の大きさ \(R\) を変えたときの外向きの流束 \(\Phi\) です。点は数値計算した面積分、線は囲まれた源の強さです。面が \(q_i\) を飲み込んだ瞬間に流束はちょうど \(q_i\) だけ跳び、その間は平らです。`));
 
       const drawSlice = (host, maxH) => {
         host.replaceChildren();
@@ -459,7 +459,7 @@
         let run = [LP[0].p], sg = vals[0] >= 0;
         for (let i = 1; i < LP.length; i++) { const s = vals[i] >= 0; run.push(LP[i].p); if (s !== sg || i === LP.length - 1) { f.line(run, { c: sg ? 'pos' : 'neg', w: 3.4 }); run = [LP[i].p]; sg = s; } }
         src.forEach((s, i) => { if (s.q === 0) { f.dot(s.p[0], s.p[1], { c: 'muted', r: 4, hollow: true }); } else f.dot(s.p[0], s.p[1], { c: s.q > 0 ? 'pos' : 'neg', r: 4 + 2.5 * Math.sqrt(Math.abs(s.q)) }); f.text(s.p[0], s.p[1], i ? tx`\(q_2\)` : tx`\(q_1\)`, { anchor: 'middle', dy: i ? 24 : -14 }); });
-        f.handle(c[0], c[1], { c: 'hl', bounds: [-2, 2, -1.5, 1.5], snap: 0.05, label: T('centre of the surface', '面の中心'), onDrag: (x, y) => { ctx.set('cx', x, true); ctx.set('cy', y); } });
+        f.handle(c[0], c[1], { c: 'hl', bounds: [-2, 2, -1.5, 1.5], snap: 0.05, label: T('center of the surface', '面の中心'), onDrag: (x, y) => { ctx.set('cx', x, true); ctx.set('cy', y); } });
         return f;
       };
       drawSlice(st.g2, 300);

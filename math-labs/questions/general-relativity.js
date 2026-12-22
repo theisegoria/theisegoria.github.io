@@ -244,7 +244,7 @@
       if (form === 1) {
         const target = r.pick([1, 0.5, 0.1, 0.01]), b = 4 * G * MSUN / (C * C * (target / ARCSEC));
         return {
-          q: [`At what distance from the Sun's centre, in solar radii, is starlight deflected by $${n(target)}''$ (weak field)?`, `太陽の中心からどれだけの距離（太陽半径の単位）を通る星の光が、$${n(target)}''$ だけ曲げられますか（弱重力場）。`],
+          q: [`At what distance from the Sun's center, in solar radii, is starlight deflected by $${n(target)}''$ (weak field)?`, `太陽の中心からどれだけの距離（太陽半径の単位）を通る星の光が、$${n(target)}''$ だけ曲げられますか（弱重力場）。`],
           a: { type: 'num', v: b / RSUN, rel: 0.01, unit: ['$R_\\odot$', '$R_\\odot$'] },
           hint: ['Invert $\\alpha = 4GM/(bc^2)$; at the limb $\\alpha = 1.75\\,\'\'$.', '$\\alpha = 4GM/(bc^2)$ を逆に解きます。縁では $\\alpha = 1.75\\,\'\'$ です。'],
           sol: [['Since $\\alpha \\propto 1/b$ and $\\alpha = 1.751\'\'$ at $b = R_\\odot$:', '$\\alpha \\propto 1/b$ で、$b = R_\\odot$ では $\\alpha = 1.751\'\'$ なので、'], [`$b = R_\\odot \\times 1.751/${n(target)} = ${sig(b / RSUN, 3)}\\,R_\\odot$${b / RSUN > 200 ? `, about $${sig(b / 1.496e11, 3)}$ AU` : ''}.`, `$b = R_\\odot \\times 1.751/${n(target)} = ${sig(b / RSUN, 3)}\\,R_\\odot$${b / RSUN > 200 ? `（約 $${sig(b / 1.496e11, 3)}$ au）` : ''} です。`], ['The bending falls off only as $1/b$, which is why astrometric satellites must correct for the Sun even far from it.', '曲がりは $1/b$ でしか減らないので、位置天文衛星は太陽から遠く離れた方向でもその補正が必要です。']],

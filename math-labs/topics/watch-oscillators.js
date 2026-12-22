@@ -244,10 +244,10 @@
       f.arrow(pre, post, { c: 'c2', w: 2.4, layer: 'over' });
       f.seg([0, 0], pre, { c: 'muted', w: 1, layer: 'under' }); f.seg([0, 0], post, { c: 'c2', w: 1, layer: 'under' });
       f.text(post[0], post[1], T('kick', '一撃'), { small: true, c: 'c2', dx: 8, dy: -6, anchor: 'start', layer: 'over' });
-      f.text(0.03, -1.33, T('centre line θ = 0', '中心線 θ = 0'), { small: true, c: 'muted', anchor: 'start' }); f.vline(0, { c: 'muted', w: 0.8, op: 0.6, layer: 'under' });
+      f.text(0.03, -1.33, T('center line θ = 0', '中心線 θ = 0'), { small: true, c: 'muted', anchor: 'start' }); f.vline(0, { c: 'muted', w: 0.8, op: 0.6, layer: 'under' });
       const dot = L.el('circle', { r: 6, style: 'fill:var(--lab-hl)' }, f.layers.over);
       // right: rate against amplitude
-      L.h('p', 'lab-cap', c2, T('Rate error against amplitude for a kick at θᵢ from the centre, at this Q. Drag the gold point.', 'この Q で、中心から θᵢ の位置で与える一撃による、振り角に対する歩度の誤差です。金色の点をドラッグしてください。'));
+      L.h('p', 'lab-cap', c2, T('Rate error against amplitude for a kick at θᵢ from the center, at this Q. Drag the gold point.', 'この Q で、中心から θᵢ の位置で与える一撃による、振り角に対する歩度の誤差です。金色の点をドラッグしてください。'));
       const ymax = Math.max(2, ...[100, 330].map((a) => Math.abs(airyRate(thi, a * DEG, Q)))) * 1.15;
       const g = L.fig(c2, { x: [100, 330], y: [-ymax, ymax], aspect: 0.72, xlabel: T('amplitude (degrees)', '振り角（度）'), ylabel: 's/day', maxH: 400 });
       g.hline(0, { c: 'muted', w: 1, layer: 'under' });
@@ -262,9 +262,9 @@
         { k: T('phase shift per kick', '一撃ごとの位相のずれ'), v: `${sgn(dPhi * 1e3, 3)} mrad` },
         { k: T('rate', '歩度'), v: `${sgn(rate, 2)} s/day`, tone: Math.abs(rate) < 0.05 ? 'good' : 'warn' },
       ], Math.abs(v.thi) < 0.01
-        ? T('The kick lands exactly on the centre line: it lengthens the phase-plane radius without turning it, so the amplitude is restored and the timing untouched, at every amplitude. This is the ideal every escapement design aims for.', '一撃はちょうど中心線上に当たります。位相平面の半径を回転させずに伸ばすので、振り角は回復し時刻には触れません。どの振り角でもそうです。これが、あらゆる脱進機の設計が目指す理想です。')
-        : v.thi < 0 ? T('The kick comes before the centre, while the balance is still accelerating towards it: the phase is pushed ahead and every cycle ends a little early, so the watch gains. At smaller amplitude the same angle is a larger fraction of the swing and the gain grows.', '一撃は中心より前、てんぷがまだ中心へ向かって加速している間に来ます。位相が前へ押され、各周期が少し早く終わるので時計は進みます。振り角が小さいと同じ角度が振動の大きな割合を占め、進みは大きくなります。')
-          : T('The kick comes after the centre, while the balance is already slowing: the phase is held back and the watch loses, more so as the amplitude falls.', '一撃は中心より後、てんぷがすでに減速し始めてから来ます。位相が引き戻されて時計は遅れ、振り角が落ちるほど遅れは大きくなります。'));
+        ? T('The kick lands exactly on the center line: it lengthens the phase-plane radius without turning it, so the amplitude is restored and the timing untouched, at every amplitude. This is the ideal every escapement design aims for.', '一撃はちょうど中心線上に当たります。位相平面の半径を回転させずに伸ばすので、振り角は回復し時刻には触れません。どの振り角でもそうです。これが、あらゆる脱進機の設計が目指す理想です。')
+        : v.thi < 0 ? T('The kick comes before the center, while the balance is still accelerating towards it: the phase is pushed ahead and every cycle ends a little early, so the watch gains. At smaller amplitude the same angle is a larger fraction of the swing and the gain grows.', '一撃は中心より前、てんぷがまだ中心へ向かって加速している間に来ます。位相が前へ押され、各周期が少し早く終わるので時計は進みます。振り角が小さいと同じ角度が振動の大きな割合を占め、進みは大きくなります。')
+          : T('The kick comes after the center, while the balance is already slowing: the phase is held back and the watch loses, more so as the amplitude falls.', '一撃は中心より後、てんぷがすでに減速し始めてから来ます。位相が引き戻されて時計は遅れ、振り角が落ちるほど遅れは大きくなります。'));
       ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => {
         const ph = (t * 1.2) % TAU, half = ph < Math.PI ? 0 : 1, u = ((ph - (half ? Math.PI : 0)) / Math.PI), r = rMax - (rMax - rMin) * u, a = phi + ph;
         dot.setAttribute('cx', f.X(r * Math.sin(a))); dot.setAttribute('cy', f.Y(r * Math.cos(a)));

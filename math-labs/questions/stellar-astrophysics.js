@@ -205,7 +205,7 @@
         const nn = r.pick([1.5, 2, 2.5, 3, 3.5, 4]), M = r.pick([0.5, 1, 2, 5]), R = r.pick([0.5, 1, 2, 3]);
         const rb = 3 * M * MSUN / (4 * PI * Math.pow(R * RSUN, 3)) / 1000, rc = ratioC(nn) * rb;
         return {
-          q: [`A star of $${n(M)}\\,M_\\odot$ and radius $${n(R)}\\,R_\\odot$ is modelled as a polytrope of index $n = ${n(nn)}$. Find its central density in g/cm³. (The ratio $\\rho_c/\\bar\\rho$ is shown in the figure's readout.)`, `質量 $${n(M)}\\,M_\\odot$、半径 $${n(R)}\\,R_\\odot$ の星を指数 $n = ${n(nn)}$ のポリトロープとしてモデル化します。中心密度は何 g/cm³ ですか。（比 $\\rho_c/\\bar\\rho$ は図の読み出しに表示されます。）`],
+          q: [`A star of $${n(M)}\\,M_\\odot$ and radius $${n(R)}\\,R_\\odot$ is modeled as a polytrope of index $n = ${n(nn)}$. Find its central density in g/cm³. (The ratio $\\rho_c/\\bar\\rho$ is shown in the figure's readout.)`, `質量 $${n(M)}\\,M_\\odot$、半径 $${n(R)}\\,R_\\odot$ の星を指数 $n = ${n(nn)}$ のポリトロープとしてモデル化します。中心密度は何 g/cm³ ですか。（比 $\\rho_c/\\bar\\rho$ は図の読み出しに表示されます。）`],
           a: { type: 'num', v: rc, rel: 0.01, unit: ['g/cm³', 'g/cm³'] },
           hint: ['Mean density $\\bar\\rho = 3M/4\\pi R^3$; then multiply by $\\rho_c/\\bar\\rho = \\xi_1/(3|\\theta_1\'|)$.', '平均密度 $\\bar\\rho = 3M/4\\pi R^3$ に $\\rho_c/\\bar\\rho = \\xi_1/(3|\\theta_1\'|)$ をかけます。'],
           sol: [[`$\\bar\\rho = 3M/(4\\pi R^3) = ${sig(rb, 3)}$ g/cm³.`, `$\\bar\\rho = 3M/(4\\pi R^3) = ${sig(rb, 3)}$ g/cm³ です。`], [`For $n = ${n(nn)}$, $\\xi_1 = ${n(lane(nn).xi1, 4)}$ and $\\rho_c/\\bar\\rho = ${n(ratioC(nn), 4)}$.`, `$n = ${n(nn)}$ では $\\xi_1 = ${n(lane(nn).xi1, 4)}$、$\\rho_c/\\bar\\rho = ${n(ratioC(nn), 4)}$ です。`], [`$\\rho_c = ${n(ratioC(nn), 4)}\\times${sig(rb, 3)} = ${sig(rc, 3)}$ g/cm³.`, `$\\rho_c = ${n(ratioC(nn), 4)}\\times${sig(rb, 3)} = ${sig(rc, 3)}$ g/cm³ です。`]],
@@ -239,7 +239,7 @@
         return {
           q: ['A uniform sphere ($n = 0$) of mass $M$ and radius $R$ is in hydrostatic equilibrium, $dP/dr = -Gm\\rho/r^2$. Find its central pressure as a function of G, M and R (type G, M, R).', '質量 $M$、半径 $R$ の一様な球（$n = 0$）が流体静力学的平衡 $dP/dr = -Gm\\rho/r^2$ にあります。中心圧力を G、M、R の関数で書いてください（G、M、R で入力）。'],
           a: { type: 'expr', v: '3*G*M^2/(8*pi*R^4)', vars: ['G', 'M', 'R'], lhs: ['$P_c =$', '$P_c =$'] },
-          hint: ['Inside a uniform ball $m(r) = M r^3/R^3$ and $\\rho = 3M/4\\pi R^3$; integrate $dP/dr$ from the centre to the surface where $P = 0$.', '一様な球の内部では $m(r) = M r^3/R^3$、$\\rho = 3M/4\\pi R^3$ です。中心から $P = 0$ の表面まで $dP/dr$ を積分します。'],
+          hint: ['Inside a uniform ball $m(r) = M r^3/R^3$ and $\\rho = 3M/4\\pi R^3$; integrate $dP/dr$ from the center to the surface where $P = 0$.', '一様な球の内部では $m(r) = M r^3/R^3$、$\\rho = 3M/4\\pi R^3$ です。中心から $P = 0$ の表面まで $dP/dr$ を積分します。'],
           sol: [['$dP/dr = -G\\,(M r^3/R^3)(3M/4\\pi R^3)/r^2 = -\\dfrac{3GM^2}{4\\pi R^6}\\,r$.', '$dP/dr = -G\\,(M r^3/R^3)(3M/4\\pi R^3)/r^2 = -\\dfrac{3GM^2}{4\\pi R^6}\\,r$ です。'], ['Integrate from $0$ to $R$ with $P(R) = 0$: $P_c = \\dfrac{3GM^2}{4\\pi R^6}\\cdot\\dfrac{R^2}{2} = \\dfrac{3GM^2}{8\\pi R^4}$.', '$P(R) = 0$ のもとで $0$ から $R$ まで積分すると $P_c = \\dfrac{3GM^2}{4\\pi R^6}\\cdot\\dfrac{R^2}{2} = \\dfrac{3GM^2}{8\\pi R^4}$ です。'], ['This is the $0.119\\,GM^2/R^4$ the figure\'s central-pressure readout gives for $n = 0$.', '$n = 0$ で図の中心圧力の読み出しが与える $0.119\\,GM^2/R^4$ です。']],
           set: { n: 0 },
         };
@@ -249,7 +249,7 @@
           q: ['For $n = 1$ the Lane–Emden solution is $\\theta = \\sin\\xi/\\xi$ and $m/M = (\\sin\\xi - \\xi\\cos\\xi)/\\pi$. Write the pressure ratio $P/P_c$ as a function of $\\xi$ (type x for $\\xi$).', '$n = 1$ のレーン・エムデン方程式の解は $\\theta = \\sin\\xi/\\xi$ です。圧力の比 $P/P_c$ を $\\xi$ の関数で書いてください（$\\xi$ は x と入力）。'],
           a: { type: 'expr', v: '(sin(x)/x)^2', vars: ['x'], dom: { x: [0.4, 2.8] }, lhs: ['$P/P_c =$', '$P/P_c =$'] },
           hint: ['$P = P_c\\,\\theta^{n+1}$ with $n = 1$.', '$n = 1$ で $P = P_c\\,\\theta^{n+1}$ です。'],
-          sol: [['$P/P_c = \\theta^{n+1} = \\theta^2$.', '$P/P_c = \\theta^{n+1} = \\theta^2$ です。'], ['So $P/P_c = (\\sin\\xi/\\xi)^2$, which reaches zero at the surface $\\xi_1 = \\pi$.', '$P/P_c = (\\sin\\xi/\\xi)^2$ で、表面 $\\xi_1 = \\pi$ でゼロになります。'], ['Pressure is the square of the density profile here, so it is more sharply peaked at the centre.', 'ここでは圧力は密度分布の 2 乗なので、中心でより鋭いピークをもちます。']],
+          sol: [['$P/P_c = \\theta^{n+1} = \\theta^2$.', '$P/P_c = \\theta^{n+1} = \\theta^2$ です。'], ['So $P/P_c = (\\sin\\xi/\\xi)^2$, which reaches zero at the surface $\\xi_1 = \\pi$.', '$P/P_c = (\\sin\\xi/\\xi)^2$ で、表面 $\\xi_1 = \\pi$ でゼロになります。'], ['Pressure is the square of the density profile here, so it is more sharply peaked at the center.', 'ここでは圧力は密度分布の 2 乗なので、中心でより鋭いピークをもちます。']],
           set: { n: 1 },
         };
       }
@@ -293,9 +293,9 @@
       if (form === 1) {
         const sp = r.pick(SPECIES), mue = sp[2] / sp[1];
         return {
-          q: [`A white dwarf is made of fully ionised ${sp[0]} (${sp[1]} protons and ${sp[2] - sp[1]} neutrons per nucleus). How many nucleons are there per electron, $\\mu_e$?`, `白色矮星が完全電離した${{ 'helium-4': 'ヘリウム 4', 'carbon-12': '炭素 12', 'oxygen-16': '酸素 16', 'iron-56': '鉄 56', 'hydrogen-1': '水素 1' }[sp[0]]}でできています（原子核 1 個あたり陽子 ${sp[1]} 個、中性子 ${sp[2] - sp[1]} 個）。電子 1 個あたりの核子数 $\\mu_e$ はいくつですか。`],
+          q: [`A white dwarf is made of fully ionized ${sp[0]} (${sp[1]} protons and ${sp[2] - sp[1]} neutrons per nucleus). How many nucleons are there per electron, $\\mu_e$?`, `白色矮星が完全電離した${{ 'helium-4': 'ヘリウム 4', 'carbon-12': '炭素 12', 'oxygen-16': '酸素 16', 'iron-56': '鉄 56', 'hydrogen-1': '水素 1' }[sp[0]]}でできています（原子核 1 個あたり陽子 ${sp[1]} 個、中性子 ${sp[2] - sp[1]} 個）。電子 1 個あたりの核子数 $\\mu_e$ はいくつですか。`],
           a: { type: 'num', v: mue, rel: 0.005 },
-          hint: ['Each ionised atom gives $Z$ electrons and has $A$ nucleons.', '電離した原子は電子を $Z$ 個出し、核子を $A$ 個もっています。'],
+          hint: ['Each ionized atom gives $Z$ electrons and has $A$ nucleons.', '電離した原子は電子を $Z$ 個出し、核子を $A$ 個もっています。'],
           sol: [[`$\\mu_e = A/Z = ${sp[2]}/${sp[1]} = ${n(Number(sig(mue, 4)))}$.`, `$\\mu_e = A/Z = ${sp[2]}/${sp[1]} = ${n(Number(sig(mue, 4)))}$ です。`], ['Helium, carbon and oxygen all have equal numbers of protons and neutrons, so $\\mu_e = 2$; iron has a neutron excess and a slightly higher $\\mu_e$.', 'ヘリウム・炭素・酸素は陽子と中性子が同数なので $\\mu_e = 2$ で、鉄は中性子が多く $\\mu_e$ がわずかに大きくなります。']],
           set: { mue: sp[3] },
         };

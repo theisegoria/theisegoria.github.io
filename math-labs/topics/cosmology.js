@@ -261,7 +261,7 @@
       ell(thMin, { c: 'c2', w: 1, dash: '2 2' });
       ell(th, { c: 'hl', w: 1.4, fill: 'hl', fo: 0.15 + 0.7 * tone });
       S.text(cx, cy - R - 4.5, Tr(`θ = ${th >= 400 ? '> 400' : fmt(th, 1)}″ at z = ${fmt(z, 2)}, flux × (1+z)⁻² = ${fmt(1 / ((1 + z) ** 2), 3)}`, `z = ${fmt(z, 2)} で θ = ${th >= 400 ? '> 400' : fmt(th, 1)}″、フラックス × (1+z)⁻² = ${fmt(1 / ((1 + z) ** 2), 3)}`), { small: true, c: 'ink', anchor: 'middle', dy: 4 });
-      L.h('p', 'lab-cap', c2, Tr('Lookback time: how long the light has been travelling.', '過去を見ている時間：光が旅してきた時間です。'));
+      L.h('p', 'lab-cap', c2, Tr('Lookback time: how long the light has been traveling.', '過去を見ている時間：光が旅してきた時間です。'));
       const t0d = noBang ? NaN : age(Om, OL), tTop = noBang ? Math.ceil(tab.TL[tab.TL.length - 1] * tH) + 1.5 : Math.ceil(t0d * tH) + 1.5;
       const g = L.fig(c2, { x: logx ? [-2, 1] : [0, 10], y: [0, tTop], aspect: 0.42, xlabel: 'z', ylabel: Tr('Gyr', '十億年'), maxH: 200, ticksX: logx ? [[-2, '0.01'], [-1, '0.1'], [0, '1'], [1, '10']] : null });
       g.line(series(tab.TL, (t) => t * tH), { c: 'c3', w: 2.2 });
@@ -291,7 +291,7 @@
       const t60 = 60 / GYR, etaTop = fin ? tab.etaInf : tab.etaOfT(t60) * 1.02;
       const Xr = etaTop * 1.02, tickT = [1, 5, 13.8, 30, 60].filter((t) => t / GYR < tab.T[tab.T.length - 1] && tab.etaOfT(t / GYR) <= etaTop);
       st.chi ??= 30 / GLY; const chi = clamp(st.chi, 0.5 / GLY, Xr);
-      const cap = L.h('p', 'lab-cap', ctx.host, Tr('Comoving distance χ across, conformal time η up: light always travels at 45°. Vertical lines are galaxies at rest in the expansion, labelled by their distance today; the ticks on the right convert η to cosmic time t and scale factor a. Drag the gold galaxy along the "now" line; press Play to watch the past light cone grow from the big bang to today.', '横軸は共動距離 χ、縦軸は共形時間 η で、光はつねに 45° に進みます。縦線は膨張とともに動く銀河で、現在の距離を添えています。右端の目盛りは η を宇宙時間 t とスケール因子 a に換算したものです。金色の銀河を「現在」の線に沿ってドラッグしてください。再生を押すと、過去の光円錐がビッグバンから現在まで育っていきます。'));
+      const cap = L.h('p', 'lab-cap', ctx.host, Tr('Comoving distance χ across, conformal time η up: light always travels at 45°. Vertical lines are galaxies at rest in the expansion, labeled by their distance today; the ticks on the right convert η to cosmic time t and scale factor a. Drag the gold galaxy along the "now" line; press Play to watch the past light cone grow from the big bang to today.', '横軸は共動距離 χ、縦軸は共形時間 η で、光はつねに 45° に進みます。縦線は膨張とともに動く銀河で、現在の距離を添えています。右端の目盛りは η を宇宙時間 t とスケール因子 a に換算したものです。金色の銀河を「現在」の線に沿ってドラッグしてください。再生を押すと、過去の光円錐がビッグバンから現在まで育っていきます。'));
       void cap;
       const yt = []; for (const t of tickT) { const y = tab.etaOfT(t / GYR) * GLY; if (Math.abs(y - eta0 * GLY) < 0.03 * etaTop * GLY) continue; if (yt.length && y - yt[yt.length - 1][0] < 0.035 * etaTop * GLY) continue; yt.push([y, `${t}`]); }
       const f = L.fig(ctx.host, { x: [-Xr * GLY, Xr * GLY], y: [0, etaTop * GLY], equal: true, xlabel: Tr('comoving distance χ (Gly)', '共動距離 χ（十億光年）'), ylabel: Tr('conformal time η (Gly)', '共形時間 η（十億光年）'), maxH: 560 });

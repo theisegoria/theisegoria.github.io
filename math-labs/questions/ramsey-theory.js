@@ -76,7 +76,7 @@
       if (form === 1) {
         const n = r.int(3, 7), m = C2(n);
         return {
-          q: [`How many blue and orange colorings of the edges of $K_{${n}}$ are there, counting colorings of labelled vertices as different whenever some edge differs?`, `$K_{${n}}$ の辺の青とオレンジの塗り分けは何通りありますか。頂点には番号が付いていて、どれか 1 本の辺でも色が違えば別の塗り分けと数えます。`],
+          q: [`How many blue and orange colorings of the edges of $K_{${n}}$ are there, counting colorings of labeled vertices as different whenever some edge differs?`, `$K_{${n}}$ の辺の青とオレンジの塗り分けは何通りありますか。頂点には番号が付いていて、どれか 1 本の辺でも色が違えば別の塗り分けと数えます。`],
           a: { type: 'int', v: 2 ** m },
           hint: ['Count the edges first; each is colored independently.', 'まず辺を数えます。各辺は独立に塗られます。'],
           sol: [[`$K_{${n}}$ has $\\binom{${n}}{2}=${m}$ edges, each blue or orange.`, `$K_{${n}}$ には $\\binom{${n}}{2}=${m}$ 本の辺があり、それぞれ青かオレンジです。`], [`So there are $2^{${m}}=${2 ** m}$ colorings${n === 6 ? ', and every one of them has a monochromatic triangle' : n === 5 ? ', of which exactly 12 (the labelled pentagons) avoid monochromatic triangles' : ''}.`, `したがって塗り分けは $2^{${m}}=${2 ** m}$ 通りです${n === 6 ? '。そのすべてに単色の三角形があります' : n === 5 ? '。そのうち単色の三角形を避けるのは、番号付きの五角形にあたるちょうど 12 通りです' : ''}。`]],

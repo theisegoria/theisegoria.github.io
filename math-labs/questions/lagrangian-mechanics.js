@@ -74,7 +74,7 @@
           q: [`A 20 g bead rides at rest relative to a hoop ($R = ${R}$ m, $\\Omega = ${omega}$ rad/s) at $\\theta^*$. How large is the hoop's force on it? In mN.`, `20 g のビーズが輪（$R = ${R}$ m、$\\Omega = ${omega}$ rad/s）に対して $\\theta^*$ で静止しています。輪がビーズに及ぼす力の大きさは何 mN ですか。`],
           a: { type: 'num', v: 1000 * N, rel: 0.004, unit: ['mN', 'mN'] },
           hint: ['With $\\dot\\theta = 0$, $N_r = -m(R\\Omega^2\\sin^2\\theta + g\\cos\\theta)$ and $N_\\varphi = 0$.', '$\\dot\\theta = 0$ では $N_r = -m(R\\Omega^2\\sin^2\\theta + g\\cos\\theta)$、$N_\\varphi = 0$ です。'],
-          sol: [[`At $\\theta^*$, $g\\cos\\theta^* = R\\Omega^2\\cos^2\\theta^*$, so $|N_r| = m(R\\Omega^2\\sin^2\\theta^* + R\\Omega^2\\cos^2\\theta^*) = mR\\Omega^2$.`, `$\\theta^*$ では $g\\cos\\theta^* = R\\Omega^2\\cos^2\\theta^*$ なので $|N_r| = m(R\\Omega^2\\sin^2\\theta^* + R\\Omega^2\\cos^2\\theta^*) = mR\\Omega^2$ です。`], [`$N = 0.02\\times${R}\\times${omega}^2 = ${n(1000 * N, 4)}$ mN, pointing at the centre of the hoop (here at $\\theta^* = ${n(t / D, 1)}^\\circ$): its vertical part holds the bead up, its horizontal part bends its path into a circle.`, `$N = 0.02\\times${R}\\times${omega}^2 = ${n(1000 * N, 4)}$ mN で、輪の中心を向きます（ここでは $\\theta^* = ${n(t / D, 1)}^\\circ$）。鉛直成分がビーズを支え、水平成分が経路を円に曲げます。`]],
+          sol: [[`At $\\theta^*$, $g\\cos\\theta^* = R\\Omega^2\\cos^2\\theta^*$, so $|N_r| = m(R\\Omega^2\\sin^2\\theta^* + R\\Omega^2\\cos^2\\theta^*) = mR\\Omega^2$.`, `$\\theta^*$ では $g\\cos\\theta^* = R\\Omega^2\\cos^2\\theta^*$ なので $|N_r| = m(R\\Omega^2\\sin^2\\theta^* + R\\Omega^2\\cos^2\\theta^*) = mR\\Omega^2$ です。`], [`$N = 0.02\\times${R}\\times${omega}^2 = ${n(1000 * N, 4)}$ mN, pointing at the center of the hoop (here at $\\theta^* = ${n(t / D, 1)}^\\circ$): its vertical part holds the bead up, its horizontal part bends its path into a circle.`, `$N = 0.02\\times${R}\\times${omega}^2 = ${n(1000 * N, 4)}$ mN で、輪の中心を向きます（ここでは $\\theta^* = ${n(t / D, 1)}^\\circ$）。鉛直成分がビーズを支え、水平成分が経路を円に曲げます。`]],
           set: { R, omega, th0: Math.round(t / D) },
         };
       }
@@ -150,7 +150,7 @@
       }
       const j = r.int(1, 3), want = [1, 0, -2][j - 1], k = r.step(1, 10, 0.5), a = r.step(0.3, 1, 0.05);
       return {
-        q: [`Three identical pendulums hang in a row, neighbours joined by identical springs ($k = ${k}$ N/m at $a = ${a}$ m). In normal mode ${j} (counting from the lowest frequency), what is the middle pendulum's amplitude divided by an end pendulum's?`, `同じ 3 本の振り子が一列に並び、隣どうしが同じばね（$k = ${k}$ N/m、$a = ${a}$ m）でつながっています。振動数の低い方から数えて ${j} 番目の基準振動で、真ん中の振り子の振幅を端の振り子の振幅で割るといくらですか。`],
+        q: [`Three identical pendulums hang in a row, neighbors joined by identical springs ($k = ${k}$ N/m at $a = ${a}$ m). In normal mode ${j} (counting from the lowest frequency), what is the middle pendulum's amplitude divided by an end pendulum's?`, `同じ 3 本の振り子が一列に並び、隣どうしが同じばね（$k = ${k}$ N/m、$a = ${a}$ m）でつながっています。振動数の低い方から数えて ${j} 番目の基準振動で、真ん中の振り子の振幅を端の振り子の振幅で割るといくらですか。`],
         a: { type: 'int', v: want },
         hint: ['The mode shapes are the eigenvectors of the path Laplacian $\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}$, eigenvalues $0, 1, 3$.', '基準振動の形は、経路グラフのラプラシアン $\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}$ の固有ベクトルで、固有値は $0, 1, 3$ です。'],
         sol: [[`The shapes are $(1, 1, 1)$, $(1, 0, -1)$ and $(1, -2, 1)$, with $\\omega_j^2 = g/\\ell + (ka^2/m\\ell^2)\\lambda_j$, $\\lambda_j = 0, 1, 3$.`, `形は $(1, 1, 1)$、$(1, 0, -1)$、$(1, -2, 1)$ で、$\\omega_j^2 = g/\\ell + (ka^2/m\\ell^2)\\lambda_j$、$\\lambda_j = 0, 1, 3$ です。`], [`Mode ${j} is $${['(1, 1, 1)', '(1, 0, -1)', '(1, -2, 1)'][j - 1]}$, so the ratio is $${want}$: ${['all swing together', 'the middle one stays still while the ends swing against each other', 'the middle one swings twice as far, against both ends'][j - 1]}.`, `基準振動 ${j} は $${['(1, 1, 1)', '(1, 0, -1)', '(1, -2, 1)'][j - 1]}$ なので比は $${want}$ です。${['3 本がそろって振れます', '真ん中は止まったまま、両端が逆向きに振れます', '真ん中が両端と逆向きに 2 倍の幅で振れます'][j - 1]}。`]],
@@ -184,7 +184,7 @@
         q: [`Three identical pendulums ($\\ell = 1$ m, $m = 1$ kg) in a row are joined by springs $k = ${k}$ N/m at $a = ${a}$ m. What is the highest normal-mode frequency? In rad/s.`, `一列に並んだ同じ 3 本の振り子（$\\ell = 1$ m、$m = 1$ kg）が、ばね $k = ${k}$ N/m（$a = ${a}$ m）でつながっています。最も高い基準振動数は何 rad/s ですか。`],
         a: { type: 'num', v: w3, rel: 0.003, unit: ['rad/s', 'rad/s'] },
         hint: ['In the shape $(1, -2, 1)$ each end spring is stretched by $3a\\theta$.', '形 $(1, -2, 1)$ では、それぞれのばねが $3a\\theta$ 伸びます。'],
-        sol: [[`For $(1, -2, 1)$ the end pendulum feels $ka^2(\\theta_1 - \\theta_2) = 3ka^2\\theta_1$, so $\\omega_3^2 = g/\\ell + 3ka^2 = 9.81 + 3\\times${n(kap, 4)}$.`, `$(1, -2, 1)$ では端の振り子に $ka^2(\\theta_1 - \\theta_2) = 3ka^2\\theta_1$ がかかるので、$\\omega_3^2 = g/\\ell + 3ka^2 = 9.81 + 3\\times${n(kap, 4)}$ です。`], [`$\\omega_3 = ${n(w3, 4)}$ rad/s: the mode in which neighbours fight hardest is the fastest.`, `$\\omega_3 = ${n(w3, 4)}$ rad/s です。隣どうしが最も強く逆らい合う基準振動が最も速くなります。`]],
+        sol: [[`For $(1, -2, 1)$ the end pendulum feels $ka^2(\\theta_1 - \\theta_2) = 3ka^2\\theta_1$, so $\\omega_3^2 = g/\\ell + 3ka^2 = 9.81 + 3\\times${n(kap, 4)}$.`, `$(1, -2, 1)$ では端の振り子に $ka^2(\\theta_1 - \\theta_2) = 3ka^2\\theta_1$ がかかるので、$\\omega_3^2 = g/\\ell + 3ka^2 = 9.81 + 3\\times${n(kap, 4)}$ です。`], [`$\\omega_3 = ${n(w3, 4)}$ rad/s: the mode in which neighbors fight hardest is the fastest.`, `$\\omega_3 = ${n(w3, 4)}$ rad/s です。隣どうしが最も強く逆らい合う基準振動が最も速くなります。`]],
         set: { n: 3, k, a, mu: 1, start: 3 },
       };
     },
@@ -305,7 +305,7 @@
           q: [`${units[0]} with $n = 2$ (an isotropic spring). Its energy is $E = ${n(E, 2)}$. Find the turning points $r_{\\min}$ and $r_{\\max}$.`, `${units[1]}（$n = 2$、等方的なばね）。エネルギーは $E = ${n(E, 2)}$ です。折り返し点 $r_{\\min}$ と $r_{\\max}$ を求めてください。`],
           a: { type: 'tuple', v: [rmin, rmax], labels: ['$r_{\\min}$', '$r_{\\max}$'], tol: 0.003 },
           hint: ['$E = 1/2r^2 + r^2/2$ is a quadratic in $r^2$.', '$E = 1/2r^2 + r^2/2$ は $r^2$ の 2 次方程式です。'],
-          sol: [[`$r^4 - 2Er^2 + 1 = 0$, so $r^2 = E \\pm \\sqrt{E^2 - 1} = ${n(E, 2)} \\pm ${n(s, 4)}$.`, `$r^4 - 2Er^2 + 1 = 0$ なので $r^2 = E \\pm \\sqrt{E^2 - 1} = ${n(E, 2)} \\pm ${n(s, 4)}$ です。`], [`$r_{\\min} = ${n(rmin, 4)}$, $r_{\\max} = ${n(rmax, 4)}$, and $r_{\\min}r_{\\max} = 1$: the semi-axes of an ellipse centred on the origin.`, `$r_{\\min} = ${n(rmin, 4)}$、$r_{\\max} = ${n(rmax, 4)}$ で、$r_{\\min}r_{\\max} = 1$ です。原点を中心とする楕円の半軸です。`]],
+          sol: [[`$r^4 - 2Er^2 + 1 = 0$, so $r^2 = E \\pm \\sqrt{E^2 - 1} = ${n(E, 2)} \\pm ${n(s, 4)}$.`, `$r^4 - 2Er^2 + 1 = 0$ なので $r^2 = E \\pm \\sqrt{E^2 - 1} = ${n(E, 2)} \\pm ${n(s, 4)}$ です。`], [`$r_{\\min} = ${n(rmin, 4)}$, $r_{\\max} = ${n(rmax, 4)}$, and $r_{\\min}r_{\\max} = 1$: the semi-axes of an ellipse centered on the origin.`, `$r_{\\min} = ${n(rmin, 4)}$、$r_{\\max} = ${n(rmax, 4)}$ で、$r_{\\min}r_{\\max} = 1$ です。原点を中心とする楕円の半軸です。`]],
           set: { n: 2, de },
         };
       }

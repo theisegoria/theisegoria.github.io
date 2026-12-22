@@ -19,15 +19,15 @@
       if (form === 0) return {
         q: [`${k === 0 ? 'A paper strip is left untwisted' : `A paper strip is given ${twistEn(k)}`} and its ends are glued. Is the resulting line bundle over the circle trivial, that is, isomorphic to the cylinder $S^1\\times\\mathbb R$?`, `${k === 0 ? '紙の帯をねじらずに' : `紙の帯に${twistJa(k)}を加えて`}両端を貼り合わせます。できる円周上の直線束は自明、つまり円柱 $S^1\\times\\mathbb R$ と同型ですか。`],
         a: { type: 'choice', opts: [YES, NO], v: eps > 0 ? 0 : 1, fixed: true },
-        hint: ['Only the parity of the number of half twists matters: what does the gluing do to the fibre?', '半ひねりの回数の偶奇だけが問題です。貼り合わせはファイバーに何をしますか。'],
-        sol: [[`Each half twist reverses the fibre, so the ends are glued by $g=(-1)^{${k}}=${eps > 0 ? '+1' : '-1'}$.`, `半ひねり 1 回ごとにファイバーが反転するので、両端は $g=(-1)^{${k}}=${eps > 0 ? '+1' : '-1'}$ で貼り合わされます。`], [eps > 0 ? 'Straight gluing gives the cylinder: the band may be twisted in space, but as a bundle it is trivial.' : 'Reversed gluing gives the Möbius bundle, which has no nowhere-zero section and so is not trivial.', eps > 0 ? 'まっすぐな貼り合わせからは円柱が得られます。空間ではねじれていても、束としては自明です。' : '反転した貼り合わせからはメビウス束が得られます。どこでも 0 でない切断をもたないので、自明ではありません。']],
+        hint: ['Only the parity of the number of half twists matters: what does the gluing do to the fiber?', '半ひねりの回数の偶奇だけが問題です。貼り合わせはファイバーに何をしますか。'],
+        sol: [[`Each half twist reverses the fiber, so the ends are glued by $g=(-1)^{${k}}=${eps > 0 ? '+1' : '-1'}$.`, `半ひねり 1 回ごとにファイバーが反転するので、両端は $g=(-1)^{${k}}=${eps > 0 ? '+1' : '-1'}$ で貼り合わされます。`], [eps > 0 ? 'Straight gluing gives the cylinder: the band may be twisted in space, but as a bundle it is trivial.' : 'Reversed gluing gives the Möbius bundle, which has no nowhere-zero section and so is not trivial.', eps > 0 ? 'まっすぐな貼り合わせからは円柱が得られます。空間ではねじれていても、束としては自明です。' : '反転した貼り合わせからはメビウス束が得られます。どこでも 0 でない切断をもたないので、自明ではありません。']],
         set,
       };
       if (form === 1) return {
-        q: [`A band has ${twistEn(k)}. What is the transition function $g$ by which the fibre at $\\varphi=2\\pi$ is glued to the fibre at $\\varphi=0$, $(2\\pi,t)\\sim(0,gt)$?`, `${twistJa(k)}の帯があります。$\\varphi=2\\pi$ のファイバーを $\\varphi=0$ のファイバーに $(2\\pi,t)\\sim(0,gt)$ と貼り合わせる変換関数 $g$ はいくらですか。`],
+        q: [`A band has ${twistEn(k)}. What is the transition function $g$ by which the fiber at $\\varphi=2\\pi$ is glued to the fiber at $\\varphi=0$, $(2\\pi,t)\\sim(0,gt)$?`, `${twistJa(k)}の帯があります。$\\varphi=2\\pi$ のファイバーを $\\varphi=0$ のファイバーに $(2\\pi,t)\\sim(0,gt)$ と貼り合わせる変換関数 $g$ はいくらですか。`],
         a: { type: 'int', v: eps },
-        hint: ['A half twist turns the fibre through $180^\\circ$.', '半ひねりはファイバーを $180^\\circ$ 回します。'],
-        sol: [[`${k} half twists turn the fibre through $${k}\\times180^\\circ$, so $g=(-1)^{${k}}$.`, `半ひねり ${k} 回でファイバーは $${k}\\times180^\\circ$ 回るので、$g=(-1)^{${k}}$ です。`], [`$g=${eps}$: ${eps > 0 ? 'the fibre comes back the right way up' : 'the fibre comes back upside down'}.`, `$g=${eps}$ です。${eps > 0 ? 'ファイバーは上下そのままで戻ります' : 'ファイバーは上下逆さまで戻ります'}。`]],
+        hint: ['A half twist turns the fiber through $180^\\circ$.', '半ひねりはファイバーを $180^\\circ$ 回します。'],
+        sol: [[`${k} half twists turn the fiber through $${k}\\times180^\\circ$, so $g=(-1)^{${k}}$.`, `半ひねり ${k} 回でファイバーは $${k}\\times180^\\circ$ 回るので、$g=(-1)^{${k}}$ です。`], [`$g=${eps}$: ${eps > 0 ? 'the fibre comes back the right way up' : 'the fibre comes back upside down'}.`, `$g=${eps}$ です。${eps > 0 ? 'ファイバーは上下そのままで戻ります' : 'ファイバーは上下逆さまで戻ります'}。`]],
         set,
       };
       return {
@@ -45,7 +45,7 @@
         return {
           q: [`On a band with ${twistEn(k)}, a section takes the values $s(0)=${n(vals[0])}$, $s(\\pi/2)=${n(vals[1])}$, $s(\\pi)=${n(vals[2])}$, $s(3\\pi/2)=${n(vals[3])}$. At least how many zeros must it have in $[0,2\\pi)$?`, `${twistJa(k)}の帯の切断が $s(0)=${n(vals[0])}$、$s(\\pi/2)=${n(vals[1])}$、$s(\\pi)=${n(vals[2])}$、$s(3\\pi/2)=${n(vals[3])}$ をとります。$[0,2\\pi)$ に少なくともいくつの零点がありますか。`],
           a: { type: 'int', v: m },
-          hint: ['Append $s(2\\pi)=g\\,s(0)$ and count the sign changes between neighbours.', '$s(2\\pi)=g\\,s(0)$ を付け加え、隣どうしの符号の変化を数えます。'],
+          hint: ['Append $s(2\\pi)=g\\,s(0)$ and count the sign changes between neighbors.', '$s(2\\pi)=g\\,s(0)$ を付け加え、隣どうしの符号の変化を数えます。'],
           sol: [[`The gluing gives $s(2\\pi)=${eps}\\times${n(vals[0])}=${n(eps * vals[0])}$.`, `貼り合わせから $s(2\\pi)=${eps}\\times${n(vals[0])}=${n(eps * vals[0])}$ です。`], [`Along $${[...vals, eps * vals[0]].map((x) => n(x)).join(',\\ ')}$ the sign changes ${m} time${m === 1 ? '' : 's'}, and each change forces a zero in that quarter by the intermediate value theorem.`, `$${[...vals, eps * vals[0]].map((x) => n(x)).join(',\\ ')}$ の並びで符号は ${m} 回変わり、中間値の定理により、変わるごとにその区間に零点が一つあります。`], [`So at least ${m}${eps < 0 ? ', an odd number, as every section of the Möbius bundle must have' : ''}.`, `したがって少なくとも ${m} 個です${eps < 0 ? '。メビウス束のどの切断でもそうであるように奇数です' : ''}。`]],
           set: { k, y0: vals[0], y1: vals[1], y2: vals[2], y3: vals[3] },
         };
@@ -119,15 +119,15 @@
           q: [`The point $(z_1,z_2)=\\bigl(${cpx(p[0], p[1], den)},\\ ${cpx(p[2], p[3], den)}\\bigr)$ lies on $S^3$. The Hopf map sends it to $\\bigl(2z_1\\bar z_2,\\ |z_1|^2-|z_2|^2\\bigr)\\in S^2$. What is the $${lab}$ coordinate of its image?`, `点 $(z_1,z_2)=\\bigl(${cpx(p[0], p[1], den)},\\ ${cpx(p[2], p[3], den)}\\bigr)$ は $S^3$ 上にあります。ホップ写像はこれを $\\bigl(2z_1\\bar z_2,\\ |z_1|^2-|z_2|^2\\bigr)\\in S^2$ に移します。像の $${lab}$ 座標はいくらですか。`],
           a: { type: 'num', v: vals[which] / d2, show: frac(vals[which], d2) },
           hint: [`The $${lab}$ coordinate is $${fml}$.`, `$${lab}$ 座標は $${fml}$ です。`],
-          sol: [[which === 2 ? `$|z_1|^2=${frac(p[0] ** 2 + p[1] ** 2, d2)}$ and $|z_2|^2=${frac(p[2] ** 2 + p[3] ** 2, d2)}$.` : `$z_1\\bar z_2=\\frac{(${p[0]}${p[1] < 0 ? '' : '+'}${p[1]}i)(${p[2]}${-p[3] < 0 ? '' : '+'}${-p[3]}i)}{${d2}}=\\frac{${p[0] * p[2] + p[1] * p[3]}${p[1] * p[2] - p[0] * p[3] < 0 ? '' : '+'}${p[1] * p[2] - p[0] * p[3]}i}{${d2}}$.`, which === 2 ? `$|z_1|^2=${frac(p[0] ** 2 + p[1] ** 2, d2)}$、$|z_2|^2=${frac(p[2] ** 2 + p[3] ** 2, d2)}$ です。` : `$z_1\\bar z_2=\\frac{(${p[0]}${p[1] < 0 ? '' : '+'}${p[1]}i)(${p[2]}${-p[3] < 0 ? '' : '+'}${-p[3]}i)}{${d2}}=\\frac{${p[0] * p[2] + p[1] * p[3]}${p[1] * p[2] - p[0] * p[3] < 0 ? '' : '+'}${p[1] * p[2] - p[0] * p[3]}i}{${d2}}$ です。`], [`So $${lab}=${frac(vals[which], d2)}$; every point $(e^{it}z_1,e^{it}z_2)$ of the same fibre has the same image.`, `したがって $${lab}=${frac(vals[which], d2)}$ です。同じファイバーの点 $(e^{it}z_1,e^{it}z_2)$ はどれも同じ像をもちます。`]],
+          sol: [[which === 2 ? `$|z_1|^2=${frac(p[0] ** 2 + p[1] ** 2, d2)}$ and $|z_2|^2=${frac(p[2] ** 2 + p[3] ** 2, d2)}$.` : `$z_1\\bar z_2=\\frac{(${p[0]}${p[1] < 0 ? '' : '+'}${p[1]}i)(${p[2]}${-p[3] < 0 ? '' : '+'}${-p[3]}i)}{${d2}}=\\frac{${p[0] * p[2] + p[1] * p[3]}${p[1] * p[2] - p[0] * p[3] < 0 ? '' : '+'}${p[1] * p[2] - p[0] * p[3]}i}{${d2}}$.`, which === 2 ? `$|z_1|^2=${frac(p[0] ** 2 + p[1] ** 2, d2)}$、$|z_2|^2=${frac(p[2] ** 2 + p[3] ** 2, d2)}$ です。` : `$z_1\\bar z_2=\\frac{(${p[0]}${p[1] < 0 ? '' : '+'}${p[1]}i)(${p[2]}${-p[3] < 0 ? '' : '+'}${-p[3]}i)}{${d2}}=\\frac{${p[0] * p[2] + p[1] * p[3]}${p[1] * p[2] - p[0] * p[3] < 0 ? '' : '+'}${p[1] * p[2] - p[0] * p[3]}i}{${d2}}$ です。`], [`So $${lab}=${frac(vals[which], d2)}$; every point $(e^{it}z_1,e^{it}z_2)$ of the same fiber has the same image.`, `したがって $${lab}=${frac(vals[which], d2)}$ です。同じファイバーの点 $(e^{it}z_1,e^{it}z_2)$ はどれも同じ像をもちます。`]],
         };
       }
       const south = r.chance(0.5);
       return {
-        q: [south ? 'After stereographic projection from $(0,0,0,1)$, what does the Hopf fibre over the south pole $(0,0,-1)$ become?' : 'After stereographic projection from $(0,0,0,1)$, what does the Hopf fibre over the north pole $(0,0,1)$ become?', south ? '$(0,0,0,1)$ からの立体射影で、南極 $(0,0,-1)$ の上のホップ・ファイバーは何になりますか。' : '$(0,0,0,1)$ からの立体射影で、北極 $(0,0,1)$ の上のホップ・ファイバーは何になりますか。'],
+        q: [south ? 'After stereographic projection from $(0,0,0,1)$, what does the Hopf fiber over the south pole $(0,0,-1)$ become?' : 'After stereographic projection from $(0,0,0,1)$, what does the Hopf fiber over the north pole $(0,0,1)$ become?', south ? '$(0,0,0,1)$ からの立体射影で、南極 $(0,0,-1)$ の上のホップ・ファイバーは何になりますか。' : '$(0,0,0,1)$ からの立体射影で、北極 $(0,0,1)$ の上のホップ・ファイバーは何になりますか。'],
         a: { type: 'choice', opts: south ? [['The vertical axis, a line through infinity', '縦の軸（無限遠点を通る直線）'], ['The unit circle in the horizontal plane', '水平面の単位円'], ['A single point', '1 点']] : [['The unit circle in the horizontal plane', '水平面の単位円'], ['The vertical axis, a line through infinity', '縦の軸（無限遠点を通る直線）'], ['A single point', '1 点']], v: 0 },
-        hint: [south ? 'Over the south pole $z_1=0$, so the fibre is $(0,e^{it})$.' : 'Over the north pole $z_2=0$, so the fibre is $(e^{it},0)$.', south ? '南極の上では $z_1=0$ なので、ファイバーは $(0,e^{it})$ です。' : '北極の上では $z_2=0$ なので、ファイバーは $(e^{it},0)$ です。'],
-        sol: [[south ? 'The fibre $(0,0,\\cos t,\\sin t)$ passes through the projection point $(0,0,0,1)$ at $t=\\pi/2$.' : 'The fibre $(\\cos t,\\sin t,0,0)$ has $x_4=0$, so projection leaves it unchanged.', south ? 'ファイバー $(0,0,\\cos t,\\sin t)$ は $t=\\pi/2$ で射影の中心 $(0,0,0,1)$ を通ります。' : 'ファイバー $(\\cos t,\\sin t,0,0)$ は $x_4=0$ なので、射影しても変わりません。'], [south ? 'Its image $(0,0,\\cos t/(1-\\sin t))$ runs along the whole vertical axis: a circle through infinity.' : 'It is the unit circle in the plane $x_3=0$, the core of every torus in the picture.', south ? '像 $(0,0,\\cos t/(1-\\sin t))$ は縦の軸全体を走ります。無限遠点を通る円です。' : 'これは平面 $x_3=0$ の単位円で、図のどのトーラスの芯にもなっています。']],
+        hint: [south ? 'Over the south pole $z_1=0$, so the fiber is $(0,e^{it})$.' : 'Over the north pole $z_2=0$, so the fiber is $(e^{it},0)$.', south ? '南極の上では $z_1=0$ なので、ファイバーは $(0,e^{it})$ です。' : '北極の上では $z_2=0$ なので、ファイバーは $(e^{it},0)$ です。'],
+        sol: [[south ? 'The fiber $(0,0,\\cos t,\\sin t)$ passes through the projection point $(0,0,0,1)$ at $t=\\pi/2$.' : 'The fiber $(\\cos t,\\sin t,0,0)$ has $x_4=0$, so projection leaves it unchanged.', south ? 'ファイバー $(0,0,\\cos t,\\sin t)$ は $t=\\pi/2$ で射影の中心 $(0,0,0,1)$ を通ります。' : 'ファイバー $(\\cos t,\\sin t,0,0)$ は $x_4=0$ なので、射影しても変わりません。'], [south ? 'Its image $(0,0,\\cos t/(1-\\sin t))$ runs along the whole vertical axis: a circle through infinity.' : 'It is the unit circle in the plane $x_3=0$, the core of every torus in the picture.', south ? '像 $(0,0,\\cos t/(1-\\sin t))$ は縦の軸全体を走ります。無限遠点を通る円です。' : 'これは平面 $x_3=0$ の単位円で、図のどのトーラスの芯にもなっています。']],
         set: south ? undefined : { th: 0, mode: 0 },
       };
     },
@@ -136,7 +136,7 @@
       if (form === 0) {
         const which = r.int(0, 1);
         return {
-          q: [`The fibres over the circle of colatitude $\\theta=${d}^\\circ$ fill a torus of revolution after stereographic projection. What is its ${which ? 'tube radius $r$' : 'centre radius $R$'}? Three decimals.`, `余緯度 $\\theta=${d}^\\circ$ の円の上のファイバーは、立体射影するとトーラスを埋めます。その${which ? '管の半径 $r$' : '中心円の半径 $R$'}はいくらですか。小数第 3 位まで答えてください。`],
+          q: [`The fibers over the circle of colatitude $\\theta=${d}^\\circ$ fill a torus of revolution after stereographic projection. What is its ${which ? 'tube radius $r$' : 'centre radius $R$'}? Three decimals.`, `余緯度 $\\theta=${d}^\\circ$ の円の上のファイバーは、立体射影するとトーラスを埋めます。その${which ? '管の半径 $r$' : '中心円の半径 $R$'}はいくらですか。小数第 3 位まで答えてください。`],
           a: { type: 'num', v: which ? rr : R, tol: 0.0015 },
           hint: ['On that torus $|z_1|=\\cos\\tfrac\\theta2$ and $|z_2|=\\sin\\tfrac\\theta2$; the image has $R=1/|z_1|$ and $r=|z_2|/|z_1|$.', 'そのトーラスでは $|z_1|=\\cos\\tfrac\\theta2$、$|z_2|=\\sin\\tfrac\\theta2$ で、像は $R=1/|z_1|$、$r=|z_2|/|z_1|$ です。'],
           sol: [[`$\\cos\\tfrac\\theta2=\\cos${d / 2}^\\circ=${n(Math.cos(th / 2), 4)}$.`, `$\\cos\\tfrac\\theta2=\\cos${d / 2}^\\circ=${n(Math.cos(th / 2), 4)}$ です。`], [which ? `$r=\\tan${d / 2}^\\circ=${n(rr, 4)}$.` : `$R=1/\\cos${d / 2}^\\circ=${n(R, 4)}$.`, which ? `$r=\\tan${d / 2}^\\circ=${n(rr, 4)}$ です。` : `$R=1/\\cos${d / 2}^\\circ=${n(R, 4)}$ です。`], [`${d < 90 ? 'North of the equator the torus is thinner than the Clifford torus' : d > 90 ? 'South of the equator the torus is fatter than the Clifford torus' : 'This is the Clifford torus'}, with $R=\\sqrt2$, $r=1$ at the equator.`, `${d < 90 ? '赤道より北では、トーラスはクリフォード・トーラスより細くなります' : d > 90 ? '赤道より南では、トーラスはクリフォード・トーラスより太くなります' : 'これはクリフォード・トーラスです'}。赤道では $R=\\sqrt2$、$r=1$ です。`]],
@@ -155,7 +155,7 @@
         };
       }
       return {
-        q: [`A Hopf torus has centre radius $R=${n(R, 3)}$. Which colatitude $\\theta$ (in degrees) does it lie over?`, `ホップ・トーラスの中心円の半径が $R=${n(R, 3)}$ です。どの余緯度 $\\theta$（度）の上にありますか。`],
+        q: [`A Hopf torus has center radius $R=${n(R, 3)}$. Which colatitude $\\theta$ (in degrees) does it lie over?`, `ホップ・トーラスの中心円の半径が $R=${n(R, 3)}$ です。どの余緯度 $\\theta$（度）の上にありますか。`],
         a: { type: 'num', v: d, tol: 0.15, unit: ['°', '°'] },
         hint: ['Invert $R=1/\\cos\\tfrac\\theta2$.', '$R=1/\\cos\\tfrac\\theta2$ を逆に解きます。'],
         sol: [[`$\\cos\\tfrac\\theta2=1/${n(R, 3)}=${n(1 / R, 4)}$.`, `$\\cos\\tfrac\\theta2=1/${n(R, 3)}=${n(1 / R, 4)}$ です。`], [`$\\tfrac\\theta2=${n(d / 2, 2)}^\\circ$, so $\\theta=${d}^\\circ$, and its tube radius is $\\tan\\tfrac\\theta2=${n(rr, 3)}$.`, `$\\tfrac\\theta2=${n(d / 2, 2)}^\\circ$ なので $\\theta=${d}^\\circ$ で、管の半径は $\\tan\\tfrac\\theta2=${n(rr, 3)}$ です。`]],
@@ -166,7 +166,7 @@
       const form = r.int(0, 2);
       if (form === 0) {
         const which = r.int(0, 2), ex = ['tan(x/2)', '1/cos(x/2)', '(1+sin(x/2))/cos(x/2)'][which];
-        const nameEn = ['the tube radius $r$', 'the centre radius $R$', 'the outer radius $R+r$'][which], nameJa = ['管の半径 $r$', '中心円の半径 $R$', '外側の半径 $R+r$'][which];
+        const nameEn = ['the tube radius $r$', 'the center radius $R$', 'the outer radius $R+r$'][which], nameJa = ['管の半径 $r$', '中心円の半径 $R$', '外側の半径 $R+r$'][which];
         return {
           q: [`Write ${nameEn} of the Hopf torus over the circle of colatitude $x$ (radians) as a function of $x$.`, `余緯度 $x$（ラジアン）の円の上のホップ・トーラスについて、${nameJa}を $x$ の関数として書いてください。`],
           a: { type: 'expr', v: ex, vars: ['x'], dom: { x: [0.2, 2.6] }, lhs: [which === 0 ? '$r(x)=$' : which === 1 ? '$R(x)=$' : '$R+r=$', which === 0 ? '$r(x)=$' : which === 1 ? '$R(x)=$' : '$R+r=$'] },
@@ -177,10 +177,10 @@
       if (form === 1) {
         const k = r.int(3, 9);
         return {
-          q: [`Take the Hopf fibres over ${k} distinct points of $S^2$. Adding up the linking numbers of all pairs (each pair once, all linking $+1$), what total do you get?`, `$S^2$ の相異なる ${k} 点の上のホップ・ファイバーをとります。すべての組の絡み数（各組 1 回ずつ、どれも $+1$）を足し合わせると、合計はいくつですか。`],
+          q: [`Take the Hopf fibers over ${k} distinct points of $S^2$. Adding up the linking numbers of all pairs (each pair once, all linking $+1$), what total do you get?`, `$S^2$ の相異なる ${k} 点の上のホップ・ファイバーをとります。すべての組の絡み数（各組 1 回ずつ、どれも $+1$）を足し合わせると、合計はいくつですか。`],
           a: { type: 'int', v: (k * (k - 1)) / 2 },
-          hint: ['Any two Hopf fibres link exactly once; count the pairs.', 'どの 2 本のホップ・ファイバーもちょうど 1 回絡みます。組の数を数えます。'],
-          sol: [[`There are $\\tfrac{${k}\\cdot${k - 1}}{2}=${(k * (k - 1)) / 2}$ pairs.`, `組は $\\tfrac{${k}\\cdot${k - 1}}{2}=${(k * (k - 1)) / 2}$ 個あります。`], [`Each contributes $1$, so the total is $${(k * (k - 1)) / 2}$: the fibres form a link in which every component is tangled with every other.`, `どれも $1$ ずつ寄与するので合計は $${(k * (k - 1)) / 2}$ です。ファイバーは、どの成分もほかのすべての成分と絡み合った絡み目をなします。`]],
+          hint: ['Any two Hopf fibers link exactly once; count the pairs.', 'どの 2 本のホップ・ファイバーもちょうど 1 回絡みます。組の数を数えます。'],
+          sol: [[`There are $\\tfrac{${k}\\cdot${k - 1}}{2}=${(k * (k - 1)) / 2}$ pairs.`, `組は $\\tfrac{${k}\\cdot${k - 1}}{2}=${(k * (k - 1)) / 2}$ 個あります。`], [`Each contributes $1$, so the total is $${(k * (k - 1)) / 2}$: the fibers form a link in which every component is tangled with every other.`, `どれも $1$ ずつ寄与するので合計は $${(k * (k - 1)) / 2}$ です。ファイバーは、どの成分もほかのすべての成分と絡み合った絡み目をなします。`]],
           set: { mode: 0 },
         };
       }
@@ -189,7 +189,7 @@
         q: [`At which colatitude $\\theta$ (degrees) is the tube radius of the Hopf torus equal to $r=${n(rv)}$? One decimal.`, `ホップ・トーラスの管の半径が $r=${n(rv)}$ になるのは、余緯度 $\\theta$（度）がいくらのときですか。小数第 1 位まで答えてください。`],
         a: { type: 'num', v: thd, tol: 0.06, unit: ['°', '°'] },
         hint: ['Invert $r=\\tan\\tfrac\\theta2$.', '$r=\\tan\\tfrac\\theta2$ を逆に解きます。'],
-        sol: [[`$\\tfrac\\theta2=\\arctan${n(rv)}=${n(thd / 2, 3)}^\\circ$.`, `$\\tfrac\\theta2=\\arctan${n(rv)}=${n(thd / 2, 3)}^\\circ$ です。`], [`$\\theta=${n(thd, 2)}^\\circ$${rv === 1 ? ', the equator: the Clifford torus' : rv < 1 ? ', north of the equator' : ', south of the equator'}, where the centre radius is $R=${n(Math.sqrt(1 + rv * rv), 3)}$, since $R^2=1+r^2$.`, `$\\theta=${n(thd, 2)}^\\circ$ で${rv === 1 ? '、赤道、つまりクリフォード・トーラスです' : rv < 1 ? '、赤道より北です' : '、赤道より南です'}。$R^2=1+r^2$ なので中心円の半径は $R=${n(Math.sqrt(1 + rv * rv), 3)}$ です。`]],
+        sol: [[`$\\tfrac\\theta2=\\arctan${n(rv)}=${n(thd / 2, 3)}^\\circ$.`, `$\\tfrac\\theta2=\\arctan${n(rv)}=${n(thd / 2, 3)}^\\circ$ です。`], [`$\\theta=${n(thd, 2)}^\\circ$${rv === 1 ? ', the equator: the Clifford torus' : rv < 1 ? ', north of the equator' : ', south of the equator'}, where the center radius is $R=${n(Math.sqrt(1 + rv * rv), 3)}$, since $R^2=1+r^2$.`, `$\\theta=${n(thd, 2)}^\\circ$ で${rv === 1 ? '、赤道、つまりクリフォード・トーラスです' : rv < 1 ? '、赤道より北です' : '、赤道より南です'}。$R^2=1+r^2$ なので中心円の半径は $R=${n(Math.sqrt(1 + rv * rv), 3)}$ です。`]],
         set: thd <= 125 ? { th: Math.round(thd), mode: 1 } : undefined,
       };
     },
@@ -236,7 +236,7 @@
           q: [`In ${NAMES[nn][0]} (Chern number $${nn}$), find the holonomy of the boundary of a cap of angular radius $${rd}^\\circ$, run anticlockwise, in degrees in $(-180^\\circ,180^\\circ]$. Two decimals.`, `${NAMES[nn][1]}（チャーン数 $${nn}$）で、角半径 $${rd}^\\circ$ の球冠の縁を反時計回りにたどるときのホロノミーを、$(-180^\\circ,180^\\circ]$ の度で求めてください。小数第 2 位まで答えてください。`],
           a: { type: 'num', v: h, tol: 0.006, unit: ['°', '°'] },
           hint: ['Holonomy $=n\\Omega/2$ with $\\Omega=2\\pi(1-\\cos\\rho)$, then subtract whole turns.', 'ホロノミーは $n\\Omega/2$、$\\Omega=2\\pi(1-\\cos\\rho)$ で、そこから一回転を引きます。'],
-          sol: [[`$n\\Omega/2=${nn}\\times180^\\circ(1-\\cos${rd}^\\circ)=${n(raw, 3)}^\\circ$.`, `$n\\Omega/2=${nn}\\times180^\\circ(1-\\cos${rd}^\\circ)=${n(raw, 3)}^\\circ$ です。`], [`Removing whole turns of $360^\\circ$ leaves $${n(h, 3)}^\\circ$, the angle between where the lift starts and where it returns on the fibre.`, `$360^\\circ$ の一回転を除くと $${n(h, 3)}^\\circ$ で、ファイバー上で持ち上げが出発した点と戻った点のなす角です。`]],
+          sol: [[`$n\\Omega/2=${nn}\\times180^\\circ(1-\\cos${rd}^\\circ)=${n(raw, 3)}^\\circ$.`, `$n\\Omega/2=${nn}\\times180^\\circ(1-\\cos${rd}^\\circ)=${n(raw, 3)}^\\circ$ です。`], [`Removing whole turns of $360^\\circ$ leaves $${n(h, 3)}^\\circ$, the angle between where the lift starts and where it returns on the fiber.`, `$360^\\circ$ の一回転を除くと $${n(h, 3)}^\\circ$ で、ファイバー上で持ち上げが出発した点と戻った点のなす角です。`]],
           set: { rho: rd, n: nn },
         };
       }

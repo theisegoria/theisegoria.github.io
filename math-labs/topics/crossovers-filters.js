@@ -100,7 +100,7 @@
       P.wire([xs, yt], [xs, yt - 6]); P[sh[1]]([xs, yt - 6], [xs, yb + 6], sh[2], sh[0], true); P.wire([xs, yb + 6], [xs, yb]);
       s.circle(96, yt, 1.3, { c: 'hl', fill: 'hl', fo: 1 }); s.circle(96, yb, 1.3, { c: 'hl', fill: 'hl', fo: 1 }); s.text(96, 26, 'v_out', { small: true, c: 'hl', anchor: 'end' });
       // time traces
-      L.h('p', 'lab-cap', c1, T(`Input (grey) and output (gold) at ${hz(f)}, two cycles. The output is ${fmt(g, 3)} times the input and ${ph <= 0 ? 'lags' : 'leads'} it by ${fmt(Math.abs(ph), 1)}°.`, `${hz(f)} での入力（灰）と出力（金）を 2 周期分示します。出力は入力の ${fmt(g, 3)} 倍で、${fmt(Math.abs(ph), 1)}° ${ph <= 0 ? '遅れて' : '進んで'}います。`));
+      L.h('p', 'lab-cap', c1, T(`Input (gray) and output (gold) at ${hz(f)}, two cycles. The output is ${fmt(g, 3)} times the input and ${ph <= 0 ? 'lags' : 'leads'} it by ${fmt(Math.abs(ph), 1)}°.`, `${hz(f)} での入力（灰）と出力（金）を 2 周期分示します。出力は入力の ${fmt(g, 3)} 倍で、${fmt(Math.abs(ph), 1)}° ${ph <= 0 ? '遅れて' : '進んで'}います。`));
       const top = Math.max(1.15, g * 1.12);
       const tf = L.fig(c1, { x: [0, 2], y: [-top, top], aspect: 0.42, xlabel: T('time (cycles)', '時間（周期）'), maxH: 190, ticksX: [[0, '0'], [0.5, '½'], [1, '1'], [1.5, '1½'], [2, '2']] });
       tf.hline(0, { c: 'muted', w: 1, layer: 'under' });

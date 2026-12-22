@@ -78,7 +78,7 @@
           q: [`Quadratic drag gives $\\dot{\\mathbf v} = \\mathbf g - k|\\mathbf v|\\mathbf v$ with $k = \\rho C_d A/(2m)$. For a ${en} ($m = ${m}$ kg, diameter ${d} cm, $C_d = ${cd}$, air $\\rho = 1.2$ kg/m³, $g = 9.8$ m/s²), find the terminal speed.`, `二乗抵抗では $\\dot{\\mathbf v} = \\mathbf g - k|\\mathbf v|\\mathbf v$、$k = \\rho C_d A/(2m)$ です。${ja}（$m = ${m}$ kg、直径 ${d} cm、$C_d = ${cd}$、空気 $\\rho = 1.2$ kg/m³、$g = 9.8$ m/s²）の終端速度を求めてください。`],
           a: { type: 'num', v: vt, unit: ['m/s', 'm/s'] },
           hint: ['At terminal speed falling straight down, drag balances gravity: $k v_t^2 = g$.', '終端速度でまっすぐ落ちるとき、抵抗が重力と釣り合います：$k v_t^2 = g$。'],
-          sol: [[`$A = \\pi(${n(d / 200, 5)})^2 = ${sig(A, 3)}$ m², so $k = \\dfrac{1.2\\times ${cd}\\times ${sig(A, 3)}}{2\\times ${m}} = ${sig(k, 3)}$ m⁻¹.`, `$A = \\pi(${n(d / 200, 5)})^2 = ${sig(A, 3)}$ m² なので、$k = \\dfrac{1.2\\times ${cd}\\times ${sig(A, 3)}}{2\\times ${m}} = ${sig(k, 3)}$ m⁻¹ です。`], [`$v_t = \\sqrt{g/k} = \\sqrt{9.8/${sig(k, 3)}} = ${sig(vt, 3)}$ m/s.`, `$v_t = \\sqrt{g/k} = \\sqrt{9.8/${sig(k, 3)}} = ${sig(vt, 3)}$ m/s です。`], [`Drag matters once the speed is a sizeable fraction of $v_t$. The lab uses $k = 0.006$ m⁻¹, close to a baseball, so at 30 m/s drag is already about half of gravity.`, `速さが $v_t$ のかなりの割合になると抵抗が効いてきます。この実験は野球のボールに近い $k = 0.006$ m⁻¹ を使っているので、30 m/s では抵抗がすでに重力の半分ほどになります。`]],
+          sol: [[`$A = \\pi(${n(d / 200, 5)})^2 = ${sig(A, 3)}$ m², so $k = \\dfrac{1.2\\times ${cd}\\times ${sig(A, 3)}}{2\\times ${m}} = ${sig(k, 3)}$ m⁻¹.`, `$A = \\pi(${n(d / 200, 5)})^2 = ${sig(A, 3)}$ m² なので、$k = \\dfrac{1.2\\times ${cd}\\times ${sig(A, 3)}}{2\\times ${m}} = ${sig(k, 3)}$ m⁻¹ です。`], [`$v_t = \\sqrt{g/k} = \\sqrt{9.8/${sig(k, 3)}} = ${sig(vt, 3)}$ m/s.`, `$v_t = \\sqrt{g/k} = \\sqrt{9.8/${sig(k, 3)}} = ${sig(vt, 3)}$ m/s です。`], [`Drag matters once the speed is a sizable fraction of $v_t$. The lab uses $k = 0.006$ m⁻¹, close to a baseball, so at 30 m/s drag is already about half of gravity.`, `速さが $v_t$ のかなりの割合になると抵抗が効いてきます。この実験は野球のボールに近い $k = 0.006$ m⁻¹ を使っているので、30 m/s では抵抗がすでに重力の半分ほどになります。`]],
           set: { drag: 1, speed: 30, angle: 45 },
         };
       }
@@ -216,7 +216,7 @@
         return {
           q: [`How fast must a satellite move for a circular orbit ${h} km above the Earth? ($GM = 3.986\\times 10^{14}$ m³/s², $R_\\oplus = 6371$ km.) Give km/s.`, `地球の上空 ${h} km の円軌道を回る衛星の速さは何 km/s ですか（$GM = 3.986\\times 10^{14}$ m³/s²、$R_\\oplus = 6371$ km）。`],
           a: { type: 'num', v, unit: ['km/s', 'km/s'] },
-          hint: ['Gravity supplies the centripetal force: $v^2/r = GM/r^2$, with $r$ measured from the centre.', '重力が向心力になります：$v^2/r = GM/r^2$。$r$ は中心から測ります。'],
+          hint: ['Gravity supplies the centripetal force: $v^2/r = GM/r^2$, with $r$ measured from the center.', '重力が向心力になります：$v^2/r = GM/r^2$。$r$ は中心から測ります。'],
           sol: [[`$r = 6371 + ${h} = ${6371 + h}$ km.`, `$r = 6371 + ${h} = ${6371 + h}$ km です。`], [`$v = \\sqrt{GM/r} = \\sqrt{3.986\\times 10^{14}/${sig((RE + h * 1e3), 4)}} = ${n(v, 3)}$ km/s.`, `$v = \\sqrt{GM/r} = \\sqrt{3.986\\times 10^{14}/${sig((RE + h * 1e3), 4)}} = ${n(v, 3)}$ km/s です。`], ['Higher orbits are slower: speed falls as $1/\\sqrt r$.', '高い軌道ほど遅く、速さは $1/\\sqrt r$ で減ります。']],
         };
       }
@@ -232,7 +232,7 @@
       const v = r.step(0.5, 2, 0.05), mu = r.step(0.5, 2, 0.05), e = Math.abs(v * v / mu - 1);
       const kind = e < 1e-9 ? 0 : e < 1 - 1e-9 ? 1 : e < 1 + 1e-9 ? 2 : 3;
       return {
-        q: [`In the lab a body is launched tangentially at $r_0 = 1$ with $v_0 = ${n(v)}$ about a centre with $\\mu = ${n(mu)}$. What is the eccentricity $e$ of its orbit?`, `この実験で、$\\mu = ${n(mu)}$ の中心のまわりに $r_0 = 1$ から接線方向に $v_0 = ${n(v)}$ で物体を打ち出します。軌道の離心率 $e$ はいくつですか。`],
+        q: [`In the lab a body is launched tangentially at $r_0 = 1$ with $v_0 = ${n(v)}$ about a center with $\\mu = ${n(mu)}$. What is the eccentricity $e$ of its orbit?`, `この実験で、$\\mu = ${n(mu)}$ の中心のまわりに $r_0 = 1$ から接線方向に $v_0 = ${n(v)}$ で物体を打ち出します。軌道の離心率 $e$ はいくつですか。`],
         a: { type: 'num', v: e, tol: 5e-4 },
         hint: ['For a tangential launch, $e = |v_0^2 r_0/\\mu - 1|$.', '接線方向の発射では $e = |v_0^2 r_0/\\mu - 1|$ です。'],
         sol: [[`$v_0^2 r_0/\\mu = ${n(v * v, 4)}/${n(mu)} = ${n(v * v / mu, 4)}$, so $e = ${n(e, 4)}$.`, `$v_0^2 r_0/\\mu = ${n(v * v, 4)}/${n(mu)} = ${n(v * v / mu, 4)}$ より $e = ${n(e, 4)}$ です。`], [[`$e = 0$: a circle.`, `$e = ${n(e, 3)} < 1$: an ellipse, with the launch point at ${v * v > mu ? 'periapsis' : 'apoapsis'}.`, '$e = 1$: a parabola, the boundary of escape.', `$e = ${n(e, 3)} > 1$: a hyperbola, and the body escapes.`][kind], [`$e = 0$ なので円です。`, `$e = ${n(e, 3)} < 1$ なので楕円で、発射点は${v * v > mu ? '近点' : '遠点'}です。`, '$e = 1$ なので放物線で、脱出のちょうど境目です。', `$e = ${n(e, 3)} > 1$ なので双曲線で、物体は脱出します。`][kind]]],
@@ -258,13 +258,13 @@
           return {
             q: [`What is the period of a circular orbit ${h} km above the Earth? ($GM = 3.986\\times 10^{14}$ m³/s², $R_\\oplus = 6371$ km.) Give minutes.`, `地球の上空 ${h} km の円軌道の周期は何分ですか（$GM = 3.986\\times 10^{14}$ m³/s²、$R_\\oplus = 6371$ km）。`],
             a: { type: 'num', v: T / 60, unit: ['min', '分'] },
-            hint: ['Kepler\'s third law: $T = 2\\pi\\sqrt{a^3/GM}$ with $a$ from the centre.', 'ケプラーの第三法則：$T = 2\\pi\\sqrt{a^3/GM}$。$a$ は中心から測ります。'],
+            hint: ['Kepler\'s third law: $T = 2\\pi\\sqrt{a^3/GM}$ with $a$ from the center.', 'ケプラーの第三法則：$T = 2\\pi\\sqrt{a^3/GM}$。$a$ は中心から測ります。'],
             sol: [[`$a = ${6371 + h}$ km $= ${sig(a, 5)}$ m.`, `$a = ${6371 + h}$ km $= ${sig(a, 5)}$ m です。`], [`$T = 2\\pi\\sqrt{(${sig(a, 5)})^3/3.986\\times 10^{14}} = ${n(T, 0)}$ s $= ${n(T / 60, 1)}$ min.`, `$T = 2\\pi\\sqrt{(${sig(a, 5)})^3/3.986\\times 10^{14}} = ${n(T, 0)}$ 秒 $= ${n(T / 60, 1)}$ 分です。`], [h > 30000 ? 'This is one sidereal day: the geostationary orbit, where a satellite hangs over one spot.' : h > 10000 ? 'This is the GPS orbit: two revolutions per sidereal day.' : 'Low orbits all take about an hour and a half, which is why the ISS sees sixteen sunrises a day.', h > 30000 ? 'これは一恒星日で、衛星が一地点の上に留まって見える静止軌道です。' : h > 10000 ? 'これは GPS の軌道で、一恒星日に二周します。' : '低軌道はどれもおよそ一時間半で一周するので、ISS は一日に十六回日の出を迎えます。']],
           };
         }
         const T = r.pick([[86164, 'one sidereal day', '一恒星日'], [43082, 'half a sidereal day', '半恒星日'], [7200, 'two hours', '二時間']]), a = Math.cbrt(MU_E * (T[0] / TAU) ** 2);
         return {
-          q: [`At what distance from the Earth's centre does a circular orbit take ${T[1]} (${T[0]} s)? ($GM = 3.986\\times 10^{14}$ m³/s².) Give km.`, `地球の中心からどれだけの距離で、円軌道の周期が${T[2]}（${T[0]} 秒）になりますか（$GM = 3.986\\times 10^{14}$ m³/s²）。km で答えてください。`],
+          q: [`At what distance from the Earth's center does a circular orbit take ${T[1]} (${T[0]} s)? ($GM = 3.986\\times 10^{14}$ m³/s².) Give km.`, `地球の中心からどれだけの距離で、円軌道の周期が${T[2]}（${T[0]} 秒）になりますか（$GM = 3.986\\times 10^{14}$ m³/s²）。km で答えてください。`],
           a: { type: 'num', v: a / 1e3, unit: ['km', 'km'] },
           hint: ['Invert Kepler\'s third law: $a^3 = GM\\,T^2/4\\pi^2$.', 'ケプラーの第三法則を逆に解きます：$a^3 = GM\\,T^2/4\\pi^2$。'],
           sol: [[`$a^3 = 3.986\\times 10^{14}\\times (${T[0]}/2\\pi)^2 = ${sig(a ** 3, 4)}$ m³.`, `$a^3 = 3.986\\times 10^{14}\\times (${T[0]}/2\\pi)^2 = ${sig(a ** 3, 4)}$ m³ です。`], [`$a = ${n(a / 1e3, 0)}$ km, that is ${n(a / 1e3 - 6371, 0)} km above the surface.`, `$a = ${n(a / 1e3, 0)}$ km で、地表から ${n(a / 1e3 - 6371, 0)} km の高さです。`]],
@@ -273,7 +273,7 @@
       let v, mu; do { v = r.step(0.5, 2, 0.05); mu = r.step(0.5, 2, 0.05); } while (v * v > 1.8 * mu || Math.abs(v * v - mu) < 0.02);
       const p = v * v / mu, e = Math.abs(p - 1), peri = v * v > mu, other = peri ? p / (1 - e) : p / (1 + e);
       return {
-        q: [`In the lab, launch tangentially at $r_0 = 1$ with $v_0 = ${n(v)}$ and $\\mu = ${n(mu)}$. How far from the centre is the other end of the major axis?`, `この実験で、$\\mu = ${n(mu)}$ のもと $r_0 = 1$ から接線方向に $v_0 = ${n(v)}$ で打ち出します。長軸のもう一方の端は中心からどれだけ離れていますか。`],
+        q: [`In the lab, launch tangentially at $r_0 = 1$ with $v_0 = ${n(v)}$ and $\\mu = ${n(mu)}$. How far from the center is the other end of the major axis?`, `この実験で、$\\mu = ${n(mu)}$ のもと $r_0 = 1$ から接線方向に $v_0 = ${n(v)}$ で打ち出します。長軸のもう一方の端は中心からどれだけ離れていますか。`],
         a: { type: 'num', v: other, rel: 0.002 },
         hint: ['Angular momentum $h = r_0v_0$ fixes the semi-latus rectum $p = h^2/\\mu$; the apsides are at $p/(1 \\pm e)$.', '角運動量 $h = r_0v_0$ から半直弦 $p = h^2/\\mu$ が決まり、近点と遠点は $p/(1 \\pm e)$ にあります。'],
         sol: [[`$p = v_0^2/\\mu = ${n(p, 4)}$ and $e = |p - 1| = ${n(e, 4)}$.`, `$p = v_0^2/\\mu = ${n(p, 4)}$、$e = |p - 1| = ${n(e, 4)}$ です。`], [peri ? `The launch is faster than circular, so it is periapsis; apoapsis is at $p/(1 - e) = ${n(other, 4)}$.` : `The launch is slower than circular, so it is apoapsis; periapsis is at $p/(1 + e) = ${n(other, 4)}$.`, peri ? `円軌道より速いので発射点は近点で、遠点は $p/(1 - e) = ${n(other, 4)}$ です。` : `円軌道より遅いので発射点は遠点で、近点は $p/(1 + e) = ${n(other, 4)}$ です。`], [`Check: the two apsides average to $a = ${n((1 + other) / 2, 4)} = 1/(2 - v_0^2/\\mu)$.`, `確認：二つの端の平均は $a = ${n((1 + other) / 2, 4)} = 1/(2 - v_0^2/\\mu)$ です。`]],
@@ -283,7 +283,7 @@
     (r) => {
       const form = r.int(0, 2);
       if (form === 0) {
-        const cases = [['a circular orbit 300 km above the Earth', '高度 300 km の円軌道', 'geostationary orbit (42164 km from the centre)', '静止軌道（中心から 42164 km）', MU_E, 6671e3, 42164e3], ['a circular orbit 400 km above the Earth', '高度 400 km の円軌道', 'geostationary orbit (42164 km from the centre)', '静止軌道（中心から 42164 km）', MU_E, 6771e3, 42164e3], ['Earth\'s orbit round the Sun (1 AU, taken as circular)', '太陽をまわる地球の軌道（1 AU、円とみなします）', 'Mars\'s orbit (1.524 AU)', '火星の軌道（1.524 AU）', 1.327e20, 1.496e11, 1.524 * 1.496e11], ['a circular orbit 300 km above the Earth', '高度 300 km の円軌道', 'a circular orbit at the Moon\'s distance (384400 km)', '月の距離（384400 km）の円軌道', MU_E, 6671e3, 3.844e8]];
+        const cases = [['a circular orbit 300 km above the Earth', '高度 300 km の円軌道', 'geostationary orbit (42164 km from the center)', '静止軌道（中心から 42164 km）', MU_E, 6671e3, 42164e3], ['a circular orbit 400 km above the Earth', '高度 400 km の円軌道', 'geostationary orbit (42164 km from the center)', '静止軌道（中心から 42164 km）', MU_E, 6771e3, 42164e3], ['Earth\'s orbit round the Sun (1 AU, taken as circular)', '太陽をまわる地球の軌道（1 AU、円とみなします）', 'Mars\'s orbit (1.524 AU)', '火星の軌道（1.524 AU）', 1.327e20, 1.496e11, 1.524 * 1.496e11], ['a circular orbit 300 km above the Earth', '高度 300 km の円軌道', 'a circular orbit at the Moon\'s distance (384400 km)', '月の距離（384400 km）の円軌道', MU_E, 6671e3, 3.844e8]];
         const [fe, fj, te, tj, mu, r1, r2] = r.pick(cases);
         const at = (r1 + r2) / 2, v1 = Math.sqrt(mu / r1), v2 = Math.sqrt(mu / r2), vp = Math.sqrt(mu * (2 / r1 - 1 / at)), va = Math.sqrt(mu * (2 / r2 - 1 / at));
         const dv = (vp - v1 + v2 - va) / 1e3;

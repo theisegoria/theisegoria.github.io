@@ -314,7 +314,7 @@
           a: { type: 'int', v: b },
           hint: ['$b_k = \\dim\\ker\\partial_k - \\operatorname{rk}\\partial_{k+1} = n_k - \\operatorname{rk}\\partial_k - \\operatorname{rk}\\partial_{k+1}$.', '$b_k = \\dim\\ker\\partial_k - \\operatorname{rk}\\partial_{k+1} = n_k - \\operatorname{rk}\\partial_k - \\operatorname{rk}\\partial_{k+1}$ です。'],
           sol: [[ask === 0 ? `$b_0 = n_0 - \\operatorname{rk}\\partial_1 = ${n0} - ${e0} = 1$.` : ask === 1 ? `$b_1 = n_1 - \\operatorname{rk}\\partial_1 - \\operatorname{rk}\\partial_2 = ${n1} - ${e0} - ${e2} = ${2 * g}$.` : `$b_2 = n_2 - \\operatorname{rk}\\partial_2 = ${n2} - ${e2} = 1$.`, ask === 0 ? `$b_0 = n_0 - \\operatorname{rk}\\partial_1 = ${n0} - ${e0} = 1$ です。` : ask === 1 ? `$b_1 = n_1 - \\operatorname{rk}\\partial_1 - \\operatorname{rk}\\partial_2 = ${n1} - ${e0} - ${e2} = ${2 * g}$ です。` : `$b_2 = n_2 - \\operatorname{rk}\\partial_2 = ${n2} - ${e2} = 1$ です。`],
-            [`The homology is $(1, ${2 * g}, 1)$: the surface is ${g === 0 ? 'the sphere' : g === 1 ? 'the torus' : `the closed surface of genus ${g}`}. Each unit of rank removes one cancelling pair of critical points.`, `ホモロジーは $(1, ${2 * g}, 1)$ で、曲面は${g === 0 ? '球面' : g === 1 ? 'トーラス' : `種数 ${g} の閉曲面`}です。階数が 1 増えるごとに、打ち消し合う臨界点の対が一つ消えます。`]],
+            [`The homology is $(1, ${2 * g}, 1)$: the surface is ${g === 0 ? 'the sphere' : g === 1 ? 'the torus' : `the closed surface of genus ${g}`}. Each unit of rank removes one canceling pair of critical points.`, `ホモロジーは $(1, ${2 * g}, 1)$ で、曲面は${g === 0 ? '球面' : g === 1 ? 'トーラス' : `種数 ${g} の閉曲面`}です。階数が 1 増えるごとに、打ち消し合う臨界点の対が一つ消えます。`]],
           ...(g === 1 && e0 === 0 && e2 === 1 ? { set: { h: 1.4 } } : {}),
         };
       }

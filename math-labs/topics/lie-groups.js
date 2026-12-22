@@ -267,7 +267,7 @@
   D['double-cover'] = {
     three: true,
     render(ctx, v) {
-      const st = frame3(ctx, T('A ribbon from the wall to a block whose top face is gold. Its two sides are coloured differently so every twist shows. Drag to turn the view.', '壁から上面が金色のブロックへ伸びるリボン。表と裏を色分けしているので、ねじれがすべて見えます。ドラッグで視点を回せます。'), T('Rotation angle in SO(3) (outer) and the ribbon’s path lifted to SU(2), seen edge-on (inner)', 'SO(3) の回転角（外側）と、SU(2) に持ち上げたリボンの経路を横から見たもの（内側）'));
+      const st = frame3(ctx, T('A ribbon from the wall to a block whose top face is gold. Its two sides are colored differently so every twist shows. Drag to turn the view.', '壁から上面が金色のブロックへ伸びるリボン。表と裏を色分けしているので、ねじれがすべて見えます。ドラッグで視点を回せます。'), T('Rotation angle in SO(3) (outer) and the ribbon’s path lifted to SU(2), seen edge-on (inner)', 'SO(3) の回転角（外側）と、SU(2) に持ち上げたリボンの経路を横から見たもの（内側）'));
       st.anim?.stop(); st.bar.replaceChildren();
       const full = v.angle, is720 = Math.abs(full - 720) < 1e-9;
       st.untwist ??= 0;
@@ -322,7 +322,7 @@
           };
         },
         update() { draw(...(st.frameArgs || [full, st.untwist])); },
-        fallback() { st.flat = true; st.ff = null; st.cap1.textContent = T('A ribbon from the wall to a block. Its two faces are coloured differently so every twist shows. Drag to turn the view.', '壁からブロックへ伸びるリボン。表と裏を色分けしているので、ねじれがすべて見えます。ドラッグで視点を回せます。'); draw(...(st.frameArgs || [full, st.untwist])); },
+        fallback() { st.flat = true; st.ff = null; st.cap1.textContent = T('A ribbon from the wall to a block. Its two faces are colored differently so every twist shows. Drag to turn the view.', '壁からブロックへ伸びるリボン。表と裏を色分けしているので、ねじれがすべて見えます。ドラッグで視点を回せます。'); draw(...(st.frameArgs || [full, st.untwist])); },
       });
       st.frameArgs = [full, st.untwist];
       draw(full, st.untwist);

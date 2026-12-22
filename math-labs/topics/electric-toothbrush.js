@@ -40,7 +40,7 @@
       const g = L.fig(c1, { x: [120, 420], y: [0, 7], aspect: 0.68, maxH: 350, xlabel: T('drive frequency (Hz)', '駆動周波数（Hz）'), ylabel: T('swing each way (degrees)', '片側の振れ幅（度）') });
       g.line(L.sample(120, 420, 300, (x) => deg(amp(x, 0))), { c: 'muted', w: 1.8, dash: '5 4' }); const cur = L.sample(120, 420, 300, (x) => deg(amp(x, F))); g.area(cur, { c: 'c1', fo: 0.14, base: 0 }); g.line(cur, { c: 'c1', w: 2.8 });
       g.handle(f, deg(a), { c: 'hl', axis: 'x', bounds: [120, 420, 0, 7], label: T('drive frequency', '駆動周波数'), onDrag: (x) => ctx.set('f', clamp(Math.round(x), 120, 420)) });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Two cycles of the drive (grey) and of the head’s swing (blue), \(${fmt(2000 / f, 1)}\) ms in all. Below its own note the head follows the push; at its note it lags a quarter of a cycle, so the push is always with the motion and all of it goes into making up what friction takes; above, it lags half a cycle and the push fights the motion.`, tx`駆動（灰色）とヘッドの振れ（青）の 2 周期分、合わせて \(${fmt(2000 / f, 1)}\) ms です。固有の高さより低い周波数では、ヘッドは押しに従います。固有の高さでは 4 分の 1 周期遅れるので、押しは常に動きと同じ向きになり、そのすべてが摩擦で失われる分の補充に使われます。それより高い周波数では半周期遅れ、押しは動きに逆らいます。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Two cycles of the drive (gray) and of the head’s swing (blue), \(${fmt(2000 / f, 1)}\) ms in all. Below its own note the head follows the push; at its note it lags a quarter of a cycle, so the push is always with the motion and all of it goes into making up what friction takes; above, it lags half a cycle and the push fights the motion.`, tx`駆動（灰色）とヘッドの振れ（青）の 2 周期分、合わせて \(${fmt(2000 / f, 1)}\) ms です。固有の高さより低い周波数では、ヘッドは押しに従います。固有の高さでは 4 分の 1 周期遅れるので、押しは常に動きと同じ向きになり、そのすべてが摩擦で失われる分の補充に使われます。それより高い周波数では半周期遅れ、押しは動きに逆らいます。`));
       const h = L.fig(c2, { x: [0, 2], y: [-1.15, 1.15], aspect: 0.68, maxH: 350, xlabel: T('time (cycles of the drive)', '時間（駆動の周期）'), ylabel: T('fraction of the largest value', '最大値に対する割合') });
       h.line(L.sample(0, 2, 200, (t) => Math.sin(TAU * t)), { c: 'muted', w: 1.8 }); h.line(L.sample(0, 2, 200, (t) => (a / THRES) * Math.sin(TAU * t - lag)), { c: 'c1', w: 2.8 });
       L.legend(ctx.host, [{ c: 'c1', label: T('pressed on the teeth', '歯に押し付けたとき') }, { c: 'muted', dash: true, label: T('free in air; drive torque', '空中で自由なとき、駆動のトルク') }]);
@@ -75,7 +75,7 @@
         { k: T('best efficiency', '最高の効率'), v: tx`\(${fmt(100 * eta, 0)}\,\%\)`, tone: eta > 0.6 ? 'good' : eta > 0.3 ? 'key' : 'warn' },
         { k: T('drawn from the wall, lost as heat', 'コンセントから引き込む電力、熱として失う電力'), v: tx`\(${fmt(pin, 2)},\ ${fmt(pin - pb, 2)}\ \mathrm{W}\)` },
         { k: T('time to fill a 2.6 Wh cell', '2.6 Wh のセルを満たす時間'), v: tx`\(${fmt(BATT / pb, 1)}\ \mathrm{h}\)` },
-      ], T('A toothbrush charges this way because it lets the handle be sealed with no metal contacts to corrode in a wet bathroom. It is the same principle as a phone on a charging pad, where the coils are flat and held a few millimetres apart, and efficiency matters more.', '歯ブラシがこの方法で充電されるのは、ハンドルを密閉でき、湿った洗面所で腐食する金属の接点が要らないからです。充電パッドに置くスマートフォンと同じ原理です。スマートフォンではコイルが平らで、数ミリメートルの間隔に保たれ、効率がより重要になります。'));
+      ], T('A toothbrush charges this way because it lets the handle be sealed with no metal contacts to corrode in a wet bathroom. It is the same principle as a phone on a charging pad, where the coils are flat and held a few millimeters apart, and efficiency matters more.', '歯ブラシがこの方法で充電されるのは、ハンドルを密閉でき、湿った洗面所で腐食する金属の接点が要らないからです。充電パッドに置くスマートフォンと同じ原理です。スマートフォンではコイルが平らで、数ミリメートルの間隔に保たれ、効率がより重要になります。'));
     },
   };
 

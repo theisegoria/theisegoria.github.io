@@ -161,7 +161,7 @@
           { k: T('penetration depth λ / R', '侵入長 λ / R'), v: t >= 1 ? '∞' : fmt(1 / a, 3), tone: 'key' },
           { k: T('induced moment ÷ perfect diamagnet', '誘導モーメント ÷ 完全反磁性'), v: fmt(S0.f, 3), tone: 'key' },
           { k: T('field at the equator, just outside', '赤道のすぐ外の磁場'), v: fmt(S0.Beq, 3) + ' B₀' },
-          { k: T('field at the centre', '中心の磁場'), v: fmt(S0.Bcentre, 4) + ' B₀', tone: S0.Bcentre < 0.01 ? 'good' : undefined },
+          { k: T('field at the center', '中心の磁場'), v: fmt(S0.Bcentre, 4) + ' B₀', tone: S0.Bcentre < 0.01 ? 'good' : undefined },
         ], t >= 1 ? T('Above Tc there are no supercurrents: the sphere is transparent to a static field.', 'Tc より上では超伝導電流がないので、球は静磁場に対して透明です。')
           : T('A perfect diamagnet (λ → 0) has moment −2πR³B₀/μ₀ and squeezes the field to 1.5 B₀ at its equator; a finite λ lets some flux in and reduces both.', '完全反磁性体（λ → 0）のモーメントは −2πR³B₀/μ₀ で、赤道の磁場を 1.5 B₀ まで押し上げます。有限の λ は磁束の一部を内部に入れ、どちらも小さくします。'));
       };
@@ -217,7 +217,7 @@
     three: true,
     render(ctx, v) {
       const st = frame(ctx, [
-        T('The Ginzburg–Landau free energy over the complex plane of the order parameter ψ. Above Tc it is a bowl with its minimum at ψ = 0. Below Tc the centre rises into a hill and the minimum becomes a ring at |ψ|² = 1 − t: the superconductor must pick one phase on the ring. Drag the gold ball around the trough; every phase costs the same.', '秩序パラメータ ψ の複素平面上の、ギンツブルグ・ランダウ自由エネルギーです。Tc より上では最小が ψ = 0 にあるお椀です。Tc より下では中心が盛り上がって丘になり、最小は |ψ|² = 1 − t の輪になります。超伝導体は輪の上の一つの位相を選ばなければなりません。金色の球を谷に沿ってドラッグしてください。どの位相もエネルギーは同じです。'),
+        T('The Ginzburg–Landau free energy over the complex plane of the order parameter ψ. Above Tc it is a bowl with its minimum at ψ = 0. Below Tc the center rises into a hill and the minimum becomes a ring at |ψ|² = 1 − t: the superconductor must pick one phase on the ring. Drag the gold ball around the trough; every phase costs the same.', '秩序パラメータ ψ の複素平面上の、ギンツブルグ・ランダウ自由エネルギーです。Tc より上では最小が ψ = 0 にあるお椀です。Tc より下では中心が盛り上がって丘になり、最小は |ψ|² = 1 − t の輪になります。超伝導体は輪の上の一つの位相を選ばなければなりません。金色の球を谷に沿ってドラッグしてください。どの位相もエネルギーは同じです。'),
         T('The order parameter and the condensation energy against temperature. Drag the point to cool or warm the sample.', '温度に対する秩序パラメータと凝縮エネルギーです。点をドラッグすると試料を冷やしたり温めたりできます。'),
         T('Specific heat. The free energy falls as (1 − t)², so its second derivative, and the heat capacity, jumps at Tc: a second-order transition. The jump is set to the BCS value 1.43 γTc.', '比熱です。自由エネルギーは (1 − t)² で下がるので、その二階微分、つまり熱容量が Tc で跳びます。これが二次転移です。跳びの大きさは BCS の値 1.43 γTc にしています。'),
       ], true);

@@ -362,7 +362,7 @@
       const [a, b] = snapAB(v.a, v.b), W = 3.4;
       ctx.host.replaceChildren();
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The real points of \(y^2=(x+a)(x^2-b)\). Grey arrows are the gradient \(\nabla f\), which is perpendicular to the curve wherever it is not zero. A gold point is singular: \(f\) and both partial derivatives vanish there.`, tx`\(y^2=(x+a)(x^2-b)\) の実点です。灰色の矢印は勾配 \(\nabla f\) で、0 でないところでは曲線に垂直です。金色の点は特異点で、そこでは \(f\) と二つの偏微分がすべて 0 になります。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The real points of \(y^2=(x+a)(x^2-b)\). Gray arrows are the gradient \(\nabla f\), which is perpendicular to the curve wherever it is not zero. A gold point is singular: \(f\) and both partial derivatives vanish there.`, tx`\(y^2=(x+a)(x^2-b)\) の実点です。灰色の矢印は勾配 \(\nabla f\) で、0 でないところでは曲線に垂直です。金色の点は特異点で、そこでは \(f\) と二つの偏微分がすべて 0 になります。`));
       const g1 = L.h('div', '', c1), ah = L.h('div', '', c1);
       L.setText(L.h('p', 'lab-cap', c2), T(tx`The parameter plane. The curve is singular exactly on the discriminant \(b\,(a^2-b)=0\): the line \(b=0\) and the parabola \(b=a^2\), which touch at the cusp. Drag the gold point.`, tx`パラメータ平面です。曲線が特異になるのは、ちょうど判別式 \(b\,(a^2-b)=0\) の上、つまり直線 \(b=0\) と放物線 \(b=a^2\) の上で、両者は尖点のところで接します。金色の点をドラッグしてください。`));
       const g2 = L.h('div', '', c2), leg = L.h('div', '', ctx.host);
@@ -463,7 +463,7 @@
       const sl = sliceCurve(si, t, phi, hgt, 170), fr = sl.fr, sg = surfSingular(si, t), sop = singOnPlane(si, t, fr, hgt);
       const con = si === 0 ? conicSlice(t, phi, hgt) : null;
       st.cur = { si, t, phi, hgt, sl, sg };
-      L.setText(st.cap1, T(tx`The real points of \(${SURF_TEX[si](t)}\) inside a ball of radius ${fmt(R3, 2)}. The blue face looks toward \(F>t\), the teal face toward \(F<t\); gold marks the singular locus. Drag the gold handle on the rim of the grey plane to slide the plane; drag elsewhere to rotate.`, tx`半径 ${fmt(R3, 2)} の球の内側にある \(${SURF_TEX[si](t)}\) の実点です。青い面は \(F>t\) の側、青緑の面は \(F<t\) の側を向き、金色は特異点集合です。灰色の平面の縁にある金色のハンドルをドラッグすると平面が動き、それ以外の場所をドラッグすると回転します。`));
+      L.setText(st.cap1, T(tx`The real points of \(${SURF_TEX[si](t)}\) inside a ball of radius ${fmt(R3, 2)}. The blue face looks toward \(F>t\), the teal face toward \(F<t\); gold marks the singular locus. Drag the gold handle on the rim of the gray plane to slide the plane; drag elsewhere to rotate.`, tx`半径 ${fmt(R3, 2)} の球の内側にある \(${SURF_TEX[si](t)}\) の実点です。青い面は \(F>t\) の側、青緑の面は \(F<t\) の側を向き、金色は特異点集合です。灰色の平面の縁にある金色のハンドルをドラッグすると平面が動き、それ以外の場所をドラッグすると回転します。`));
       L.setText(st.cap2, T(tx`The cutting plane seen face on, with coordinates \((u,v)\) in the plane. Substituting the plane into the equation leaves a polynomial in \(u,v\) of degree at most ${S0.deg}: a plane curve. The dashed circle is the edge of the ball.`, tx`切断平面を正面から見た図で、\((u,v)\) は平面内の座標です。平面の式を方程式に代入すると、\(u,v\) の次数 ${S0.deg} 以下の多項式が残ります。つまり平面曲線です。破線の円は球の縁です。`));
 
       // the section
@@ -492,7 +492,7 @@
       } else if (si === 1) {
         secText = T('plane cubic', '平面 3 次曲線');
         note = t === 0 ? T(tx`The Cayley cubic: four nodes at the corners of a tetrahedron, the most a cubic surface can have. Near each one the surface looks like the cone \(x^2+y^2=z^2\). It contains nine lines, among them the six edges of the tetrahedron.`, tx`ケーリーの 3 次曲面です。四面体の頂点に 4 個の結節点があり、これは 3 次曲面がもてる最大の個数です。各結節点の近くで曲面は円錐 \(x^2+y^2=z^2\) のように見えます。この曲面は 9 本の直線を含み、そのうち 6 本は四面体の辺です。`)
-          : t === -1 ? T(tx`At \(t=-1\) the central piece has shrunk to the origin, an isolated real point: \(F+1=x^2+y^2+z^2-2xyz\) is positive on a punctured neighbourhood of it. Only the four distant horns remain.`, tx`\(t=-1\) では中央の部分が原点 1 点に縮み、孤立した実点になります。その近くでは原点を除いて \(F+1=x^2+y^2+z^2-2xyz\) が正だからです。残るのは遠くの 4 本の角だけです。`)
+          : t === -1 ? T(tx`At \(t=-1\) the central piece has shrunk to the origin, an isolated real point: \(F+1=x^2+y^2+z^2-2xyz\) is positive on a punctured neighborhood of it. Only the four distant horns remain.`, tx`\(t=-1\) では中央の部分が原点 1 点に縮み、孤立した実点になります。その近くでは原点を除いて \(F+1=x^2+y^2+z^2-2xyz\) が正だからです。残るのは遠くの 4 本の角だけです。`)
             : t > 0 ? T(tx`Smooth: each node has opened into a neck that joins the central piece to a horn, the same change as the cone becoming a hyperboloid of one sheet.`, tx`滑らかです。それぞれの結節点が開いて、中央の部分と角をつなぐくびれになりました。円錐が一葉双曲面になるのと同じ変化です。`)
               : T(tx`Smooth: the central piece is a closed oval surface, separated from the four horns, the same change as the cone becoming a hyperboloid of two sheets.`, tx`滑らかです。中央の部分は閉じた卵形の曲面で、4 本の角から離れています。円錐が二葉双曲面になるのと同じ変化です。`);
       } else {
@@ -629,7 +629,7 @@
         }
       };
       const P2 = kind === 0 ? [A0.px + 1.6 * Math.cos(A0.ang), A0.py + 1.6 * Math.sin(A0.ang)] : [A0.px + A0.rad * Math.SQRT1_2, A0.py + A0.rad * Math.SQRT1_2];
-      f.handle(A0.px, A0.py, { c: 'c2', label: kind === 0 ? T('point on the line', '直線上の点') : T('centre of the circle', '円の中心'), bounds: [-3, 3, -3, 3], snap: 0.05, onDrag: (x, y) => { ctx.set('px', x, true); ctx.set('py', y); } });
+      f.handle(A0.px, A0.py, { c: 'c2', label: kind === 0 ? T('point on the line', '直線上の点') : T('center of the circle', '円の中心'), bounds: [-3, 3, -3, 3], snap: 0.05, onDrag: (x, y) => { ctx.set('px', x, true); ctx.set('py', y); } });
       f.handle(P2[0], P2[1], { c: 'c2', r: 6, label: kind === 0 ? T('direction of the line', '直線の向き') : T('radius of the circle', '円の半径'), onDrag: (x, y) => {
         if (kind === 0) { let an = Math.atan2(y - A0.py, x - A0.px) / DEG; an = ((Math.round(an) % 180) + 180) % 180; ctx.set('ang', an); }
         else ctx.set('rad', clamp(Math.round(Math.hypot(x - A0.px, y - A0.py) * 20) / 20, 0.3, 3));

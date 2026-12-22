@@ -74,7 +74,7 @@
       const st = ctx.state, alpha = ALPHAS[v.al], N = v.n, len = v.len;
       if (st.a0 === undefined) st.a0 = 0.1;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('The orbit 0, α, 2α, … on a circle of circumference 1. The gaps between neighbouring points are coloured by length: there are never more than three lengths. The violet band is the arc A; drag the gold handle to move it.', '円周 1 の円の上の軌道 0, α, 2α, … です。隣り合う点の間のすきまを長さで色分けしています。長さは決して三種類を超えません。紫の帯が弧 A で、金色のハンドルをドラッグして動かせます。'));
+      L.h('p', 'lab-cap', c1, T('The orbit 0, α, 2α, … on a circle of circumference 1. The gaps between neighboring points are colored by length: there are never more than three lengths. The violet band is the arc A; drag the gold handle to move it.', '円周 1 の円の上の軌道 0, α, 2α, … です。隣り合う点の間のすきまを長さで色分けしています。長さは決して三種類を超えません。紫の帯が弧 A で、金色のハンドルをドラッグして動かせます。'));
       const f = L.fig(c1, { x: [-1.36, 1.36], y: [-1.36, 1.36], equal: true, axes: false, grid: false, maxH: 400 });
       const P = (t, r = 1) => [r * Math.cos(TAU * t), r * Math.sin(TAU * t)];
       const arcPts = (a, b, r) => L.sample(a, b, Math.max(2, Math.ceil((b - a) * 160)), (t) => P(t, r));
@@ -132,7 +132,7 @@
       const st = ctx.state, key = MAPKEYS[v.map], M = MAPS[key], K = v.k, KMAX = 20, dr = 0.17;
       if (!st.dc) st.dc = [0.3, 0.55];
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T('The unit square with opposite edges glued (a torus), painted with a gold disc D on a two-tone background, after k applications of the map. Each pixel is coloured by where it came from. Drag the gold handle to move D; the dashed square is the test set S.', '向かい合う辺をはり合わせた単位正方形（トーラス）を、二色の背景の上の金色の円板 D で塗り、写像を k 回施したものです。各画素はそれがどこから来たかで色を付けています。金色のハンドルで D を動かせます。破線の正方形が検査用の集合 S です。'));
+      L.h('p', 'lab-cap', c1, T('The unit square with opposite edges glued (a torus), painted with a gold disc D on a two-tone background, after k applications of the map. Each pixel is colored by where it came from. Drag the gold handle to move D; the dashed square is the test set S.', '向かい合う辺をはり合わせた単位正方形（トーラス）を、二色の背景の上の金色の円板 D で塗り、写像を k 回施したものです。各画素はそれがどこから来たかで色を付けています。金色のハンドルで D を動かせます。破線の正方形が検査用の集合 S です。'));
       const f = L.fig(c1, { x: [0, 1], y: [0, 1], equal: true, maxH: 400, xlabel: 'x', ylabel: 'y', ticksX: [[0, '0'], [0.5, '½'], [1, '1']], ticksY: [[0, '0'], [0.5, '½'], [1, '1']] });
       const col = L.colours(), mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
       const bgL = mix(col.plate, col.c1, 0.32), bgR = mix(col.plate, col.c3, 0.32), gold = mix(col.plate, col.hl, 0.95);
@@ -140,9 +140,9 @@
       const paint = (k) => f.raster((x, y) => { let p = [x, y]; for (let i = 0; i < k; i++) p = M.inv(p[0], p[1]); return inD(p[0], p[1]) ? gold : p[0] < 0.5 ? bgL : bgR; }, { res: f.small ? 2 : 2.5 });
       f.rect(S[0], S[1], S[2], S[2], { c: 'ink', w: 1.6, dash: '5 4', fill: false, layer: 'over' }); f.text(S[0] + S[2] / 2, S[1] + S[2], 'S', { c: 'ink', math: true, dy: -6 });
       f.circle(st.dc[0], st.dc[1], dr, { c: 'ink', w: 1.2, dash: '3 4', op: 0.7, layer: 'over' }); f.text(st.dc[0] - dr * 0.75, st.dc[1] + dr * 0.75, 'D', { c: 'ink', math: true, anchor: 'end' });
-      f.handle(st.dc[0], st.dc[1], { c: 'hl', r: 7, label: T('Centre of the disc D', '円板 D の中心'), bounds: [0, 1, 0, 1], onDrag: (x, y) => { st.dc = [x, y]; delete st.curve; ctx.redraw(); } });
+      f.handle(st.dc[0], st.dc[1], { c: 'hl', r: 7, label: T('Center of the disc D', '円板 D の中心'), bounds: [0, 1, 0, 1], onDrag: (x, y) => { st.dc = [x, y]; delete st.curve; ctx.redraw(); } });
 
-      L.h('p', 'lab-cap', c2, T('Fraction of the disc D that lies in S after k steps (blue), against the area of S (dashed). Mixing means this fraction tends to area(S), for every D and S: the disc forgets where it started. The grey band is the sampling noise of 6000 points.', 'k 歩後に S に入っている円板 D の割合（青）と、S の面積（破線）です。混合とは、どんな D と S についてもこの割合が S の面積に近づくことで、円板は出発点を忘れます。灰色の帯は 6000 点で数えることによる標本のゆらぎです。'));
+      L.h('p', 'lab-cap', c2, T('Fraction of the disc D that lies in S after k steps (blue), against the area of S (dashed). Mixing means this fraction tends to area(S), for every D and S: the disc forgets where it started. The gray band is the sampling noise of 6000 points.', 'k 歩後に S に入っている円板 D の割合（青）と、S の面積（破線）です。混合とは、どんな D と S についてもこの割合が S の面積に近づくことで、円板は出発点を忘れます。灰色の帯は 6000 点で数えることによる標本のゆらぎです。'));
       if (!st.curve || st.curveKey !== key) { st.curve = mixCurve(key, st.dc, dr, S, KMAX); st.curveKey = key; }
       const cv = st.curve, mS = S[2] * S[2], band = 2 * Math.sqrt((mS * (1 - mS)) / 6000);
       const g = L.fig(c2, { x: [0, KMAX], y: [0, Math.max(0.2, Math.max(...cv) * 1.15)], aspect: 0.7, maxH: 320, xlabel: T('steps k', '歩数 k'), ylabel: T('fraction of D in S', 'S に入る D の割合') });

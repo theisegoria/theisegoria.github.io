@@ -69,7 +69,7 @@
         return {
           q: [`What is the largest integer $n$ with $n\\log_2 n\\le10^{${e}}$?`, `$n\\log_2 n\\le10^{${e}}$ を満たす最大の整数 $n$ はいくつですか。`],
           a: { type: 'int', v },
-          hint: ['Start from $n\\approx B/\\log_2 B$ and correct once; then check the neighbours.', '$n\\approx B/\\log_2 B$ から始めて一度補正し、前後の整数を確かめます。'],
+          hint: ['Start from $n\\approx B/\\log_2 B$ and correct once; then check the neighbors.', '$n\\approx B/\\log_2 B$ から始めて一度補正し、前後の整数を確かめます。'],
           sol: [[`A first guess $n_0=10^{${e}}/\\log_2 10^{${e}}=${n(B / (e * LOG2_10), 1)}$; then $n_1=10^{${e}}/\\log_2 n_0=${n(B / Math.log2(B / (e * LOG2_10)), 1)}$.`, `最初の見積もりは $n_0=10^{${e}}/\\log_2 10^{${e}}=${n(B / (e * LOG2_10), 1)}$、次に $n_1=10^{${e}}/\\log_2 n_0=${n(B / Math.log2(B / (e * LOG2_10)), 1)}$ です。`], [`Checking integers near it: $${grp(v)}\\log_2 ${grp(v)}=${n(v * Math.log2(v), 1)}\\le10^{${e}}$ but $${grp(v + 1)}\\log_2 ${grp(v + 1)}>10^{${e}}$, so $n=${grp(v)}$, almost as far as a linear algorithm would reach.`, `近くの整数を確かめると、$${grp(v)}\\log_2 ${grp(v)}=${n(v * Math.log2(v), 1)}\\le10^{${e}}$ ですが $${grp(v + 1)}\\log_2 ${grp(v + 1)}>10^{${e}}$ なので、$n=${grp(v)}$ です。線形のアルゴリズムとほとんど変わらないところまで届きます。`]],
         };
       }
@@ -228,9 +228,9 @@
       if (form === 0) {
         const useLab = r.chance(0.5), gi = r.int(0, 3), nn = useLab ? GR[gi].n : r.int(5, 30), mm = useLab ? GR[gi].m : r.int(nn, 3 * nn);
         return {
-          q: [useLab ? `How many clauses does the 3-colouring formula of ${GR[gi].en} ($n=${nn}$, $m=${mm}$) have?` : `A graph has $n=${nn}$ vertices and $m=${mm}$ edges. How many clauses does its 3-colouring formula have?`, useLab ? `${GR[gi].ja}（$n=${nn}$、$m=${mm}$）の 3 彩色の論理式には節がいくつありますか。` : `頂点 $n=${nn}$ 個、辺 $m=${mm}$ 本のグラフがあります。その 3 彩色の論理式には節がいくつありますか。`],
+          q: [useLab ? `How many clauses does the 3-coloring formula of ${GR[gi].en} ($n=${nn}$, $m=${mm}$) have?` : `A graph has $n=${nn}$ vertices and $m=${mm}$ edges. How many clauses does its 3-coloring formula have?`, useLab ? `${GR[gi].ja}（$n=${nn}$、$m=${mm}$）の 3 彩色の論理式には節がいくつありますか。` : `頂点 $n=${nn}$ 個、辺 $m=${mm}$ 本のグラフがあります。その 3 彩色の論理式には節がいくつありますか。`],
           a: { type: 'int', v: 4 * nn + 3 * mm },
-          hint: ['One “at least one colour” clause and three “at most one” clauses per vertex, three clauses per edge.', '頂点ごとに「少なくとも一色」の節が 1 個と「高々一色」の節が 3 個、辺ごとに節が 3 個です。'],
+          hint: ['One “at least one color” clause and three “at most one” clauses per vertex, three clauses per edge.', '頂点ごとに「少なくとも一色」の節が 1 個と「高々一色」の節が 3 個、辺ごとに節が 3 個です。'],
           sol: [[`Vertices: $${nn}\\times(1+3)=${4 * nn}$. Edges: $${mm}\\times3=${3 * mm}$.`, `頂点の分は $${nn}\\times(1+3)=${4 * nn}$、辺の分は $${mm}\\times3=${3 * mm}$ です。`], [`Total $4n+3m=${4 * nn + 3 * mm}$, linear in the size of the graph: the reduction itself is cheap.`, `合計 $4n+3m=${4 * nn + 3 * mm}$ で、グラフの大きさに比例します。帰着そのものは安価です。`]],
           ...(useLab ? { set: { g: gi, mode: 0 } } : {}),
         };
@@ -238,15 +238,15 @@
       if (form === 1) {
         const nn = r.int(5, 30);
         return {
-          q: [`How many colourings, proper or not, does blind search have to consider when 3-colouring a graph with $n=${nn}$ vertices?`, `頂点 $n=${nn}$ 個のグラフを 3 彩色するとき、やみくもな探索が考えなければならない彩色（正しいかどうかを問わない）はいくつですか。`],
+          q: [`How many colorings, proper or not, does blind search have to consider when 3-coloring a graph with $n=${nn}$ vertices?`, `頂点 $n=${nn}$ 個のグラフを 3 彩色するとき、やみくもな探索が考えなければならない彩色（正しいかどうかを問わない）はいくつですか。`],
           a: { type: 'int', v: 3 ** nn },
-          hint: ['Each vertex independently gets one of three colours.', '各頂点が独立に三色のうち一つをとります。'],
+          hint: ['Each vertex independently gets one of three colors.', '各頂点が独立に三色のうち一つをとります。'],
           sol: [[`$3^{${nn}}=${grp(3 ** nn)}$.`, `$3^{${nn}}=${grp(3 ** nn)}$ 通りです。`], ['Checking any single one of them takes only one pass over the edges; the difficulty lies entirely in the number of candidates.', 'そのうちどれか一つを確かめるのは辺を一巡するだけです。難しさはすべて候補の数にあります。']],
         };
       }
       const k = r.pick([3, 4, 5]), nn = 2 * r.int(3, 15);
       return {
-        q: [`A graph is ${k}-regular (every vertex has degree ${k}) with $n=${nn}$ vertices. How many edge comparisons does it take to verify a proposed colouring?`, `頂点 $n=${nn}$ 個の ${k} 正則グラフ（すべての頂点の次数が ${k}）があります。提示された彩色を確かめるのに、辺の比較は何回必要ですか。`],
+        q: [`A graph is ${k}-regular (every vertex has degree ${k}) with $n=${nn}$ vertices. How many edge comparisons does it take to verify a proposed coloring?`, `頂点 $n=${nn}$ 個の ${k} 正則グラフ（すべての頂点の次数が ${k}）があります。提示された彩色を確かめるのに、辺の比較は何回必要ですか。`],
         a: { type: 'int', v: (k * nn) / 2 },
         hint: ['Count edges with the handshake lemma: the degrees add up to twice the number of edges.', '握手補題で辺を数えます。次数の和は辺の数の 2 倍です。'],
         sol: [[`$m=\\tfrac12\\sum\\deg=\\tfrac12\\cdot${k}\\cdot${nn}=${(k * nn) / 2}$.`, `$m=\\tfrac12\\sum\\deg=\\tfrac12\\cdot${k}\\cdot${nn}=${(k * nn) / 2}$ です。`], [`One comparison per edge: $${(k * nn) / 2}$ checks verify the certificate, against $3^{${nn}}$ candidates to search.`, `辺ごとに 1 回比較するので、$${(k * nn) / 2}$ 回の確認で証明書が検証できます。探索なら候補は $3^{${nn}}$ 通りです。`]],
@@ -258,27 +258,27 @@
       if (form === 0) {
         const nn = r.int(3, 20), v = 2 ** nn + (nn % 2 ? -2 : 2);
         return {
-          q: [`How many proper 3-colourings does the cycle $C_{${nn}}$ have?`, `閉路 $C_{${nn}}$ の正しい 3 彩色はいくつありますか。`],
+          q: [`How many proper 3-colorings does the cycle $C_{${nn}}$ have?`, `閉路 $C_{${nn}}$ の正しい 3 彩色はいくつありますか。`],
           a: { type: 'int', v },
           hint: ['The chromatic polynomial of a cycle is $(k-1)^n+(-1)^n(k-1)$.', '閉路の彩色多項式は $(k-1)^n+(-1)^n(k-1)$ です。'],
-          sol: [['Colour around the cycle: $k(k-1)^{n-1}$ ways for the path, minus the colourings whose ends agree, which are colourings of $C_{n-1}$; solving the recursion gives $(k-1)^n+(-1)^n(k-1)$.', '閉路に沿って彩色すると道としては $k(k-1)^{n-1}$ 通りで、そこから両端が一致するもの、つまり $C_{n-1}$ の彩色を引きます。この漸化式を解くと $(k-1)^n+(-1)^n(k-1)$ になります。'], [`With $k=3$: $2^{${nn}}${nn % 2 ? '-' : '+'}2=${grp(v)}$.${nn % 2 ? ' An odd cycle needs all three colours, and it can be 3-coloured.' : ''}`, `$k=3$ で $2^{${nn}}${nn % 2 ? '-' : '+'}2=${grp(v)}$ です。${nn % 2 ? '奇数長の閉路には三色すべてが必要ですが、3 彩色は可能です。' : ''}`]],
+          sol: [['Color around the cycle: $k(k-1)^{n-1}$ ways for the path, minus the colorings whose ends agree, which are colorings of $C_{n-1}$; solving the recursion gives $(k-1)^n+(-1)^n(k-1)$.', '閉路に沿って彩色すると道としては $k(k-1)^{n-1}$ 通りで、そこから両端が一致するもの、つまり $C_{n-1}$ の彩色を引きます。この漸化式を解くと $(k-1)^n+(-1)^n(k-1)$ になります。'], [`With $k=3$: $2^{${nn}}${nn % 2 ? '-' : '+'}2=${grp(v)}$.${nn % 2 ? ' An odd cycle needs all three colours, and it can be 3-coloured.' : ''}`, `$k=3$ で $2^{${nn}}${nn % 2 ? '-' : '+'}2=${grp(v)}$ です。${nn % 2 ? '奇数長の閉路には三色すべてが必要ですが、3 彩色は可能です。' : ''}`]],
         };
       }
       if (form === 1) {
         const nn = r.int(3, 12), k = r.int(3, 5), v = k * (k - 1) ** (nn - 1);
         return {
-          q: [`How many proper colourings with $k=${k}$ colours does a tree with $n=${nn}$ vertices have?`, `頂点 $n=${nn}$ 個の木の、$k=${k}$ 色による正しい彩色はいくつありますか。`],
+          q: [`How many proper colorings with $k=${k}$ colors does a tree with $n=${nn}$ vertices have?`, `頂点 $n=${nn}$ 個の木の、$k=${k}$ 色による正しい彩色はいくつありますか。`],
           a: { type: 'int', v },
-          hint: ['Colour a root, then each new vertex only has to avoid its parent.', '根を塗り、その後は新しい頂点ごとに親の色だけを避ければよいです。'],
-          sol: [[`$${k}$ choices for the root and $${k - 1}$ for each of the other $${nn - 1}$ vertices.`, `根に $${k}$ 通り、残りの $${nn - 1}$ 個の頂点にそれぞれ $${k - 1}$ 通りです。`], [`$${k}\\cdot${k - 1}^{${nn - 1}}=${grp(v)}$, the same for every tree: without cycles, greedy colouring never gets stuck.`, `$${k}\\cdot${k - 1}^{${nn - 1}}=${grp(v)}$ で、どんな木でも同じです。閉路がなければ、貪欲な彩色は行き詰まりません。`]],
+          hint: ['Color a root, then each new vertex only has to avoid its parent.', '根を塗り、その後は新しい頂点ごとに親の色だけを避ければよいです。'],
+          sol: [[`$${k}$ choices for the root and $${k - 1}$ for each of the other $${nn - 1}$ vertices.`, `根に $${k}$ 通り、残りの $${nn - 1}$ 個の頂点にそれぞれ $${k - 1}$ 通りです。`], [`$${k}\\cdot${k - 1}^{${nn - 1}}=${grp(v)}$, the same for every tree: without cycles, greedy coloring never gets stuck.`, `$${k}\\cdot${k - 1}^{${nn - 1}}=${grp(v)}$ で、どんな木でも同じです。閉路がなければ、貪欲な彩色は行き詰まりません。`]],
         };
       }
       const nn = r.int(2, 6), k = r.int(3, 7); let v = 1; const fs = []; for (let i = 0; i < nn; i++) { fs.push(k - i); v *= k - i; if (k - i === 0) break; }
       return {
-        q: [`How many proper colourings with $k=${k}$ colours does the complete graph $K_{${nn}}$ have?`, `完全グラフ $K_{${nn}}$ の、$k=${k}$ 色による正しい彩色はいくつありますか。`],
+        q: [`How many proper colorings with $k=${k}$ colors does the complete graph $K_{${nn}}$ have?`, `完全グラフ $K_{${nn}}$ の、$k=${k}$ 色による正しい彩色はいくつありますか。`],
         a: { type: 'int', v: Math.max(0, v) },
-        hint: ['Every two vertices are adjacent, so all colours must differ.', 'どの二頂点も隣接しているので、色はすべて異なっていなければなりません。'],
-        sol: [[`Choose distinct colours in order: $${fs.join('\\cdot')}$.`, `異なる色を順に選びます：$${fs.join('\\cdot')}$ です。`], [nn > k ? `A factor is zero: $K_{${nn}}$ cannot be coloured with ${k} colours.` : `$=${grp(v)}$, every vertex a different colour.`, nn > k ? `因子に 0 が現れるので、$K_{${nn}}$ は ${k} 色では塗れません。` : `$=${grp(v)}$ で、すべての頂点が異なる色になります。`]],
+        hint: ['Every two vertices are adjacent, so all colors must differ.', 'どの二頂点も隣接しているので、色はすべて異なっていなければなりません。'],
+        sol: [[`Choose distinct colors in order: $${fs.join('\\cdot')}$.`, `異なる色を順に選びます：$${fs.join('\\cdot')}$ です。`], [nn > k ? `A factor is zero: $K_{${nn}}$ cannot be colored with ${k} colors.` : `$=${grp(v)}$, every vertex a different color.`, nn > k ? `因子に 0 が現れるので、$K_{${nn}}$ は ${k} 色では塗れません。` : `$=${grp(v)}$ で、すべての頂点が異なる色になります。`]],
       };
     },
     (r) => {
@@ -286,26 +286,26 @@
       if (form === 0) {
         const c = r.int(3, 12), v = c % 2 ? 0 : 6;
         return {
-          q: [`The wheel $W$ is a cycle of $${c}$ vertices plus a hub joined to all of them. How many proper 3-colourings does it have?`, `車輪 $W$ は、$${c}$ 個の頂点からなる閉路と、それらすべてにつながる中心からなります。正しい 3 彩色はいくつありますか。`],
+          q: [`The wheel $W$ is a cycle of $${c}$ vertices plus a hub joined to all of them. How many proper 3-colorings does it have?`, `車輪 $W$ は、$${c}$ 個の頂点からなる閉路と、それらすべてにつながる中心からなります。正しい 3 彩色はいくつありますか。`],
           a: { type: 'int', v },
-          hint: ['The hub uses one colour, so the rim must be coloured with the other two.', '中心が一色を使うので、外周は残りの二色で塗らなければなりません。'],
-          sol: [['3 choices for the hub; the rim is then a cycle that must be 2-coloured, which is possible (in exactly 2 ways) only if its length is even.', '中心に 3 通り。外周は二色で塗るべき閉路になり、それができるのは長さが偶数のときだけで、そのとき塗り方はちょうど 2 通りです。'], [c % 2 ? `The rim has odd length ${c}, so there are 0 colourings: the wheel needs 4 colours. No colouring you try can prove this; the proof is the parity argument.` : `The rim has even length ${c}: $3\\cdot2=6$ colourings.`, c % 2 ? `外周の長さ ${c} は奇数なので、彩色は 0 通りです。車輪には 4 色が必要です。どんな彩色を試してもこれは証明できず、証明は偶奇の議論です。` : `外周の長さ ${c} は偶数なので、$3\\cdot2=6$ 通りです。`]],
+          hint: ['The hub uses one color, so the rim must be colored with the other two.', '中心が一色を使うので、外周は残りの二色で塗らなければなりません。'],
+          sol: [['3 choices for the hub; the rim is then a cycle that must be 2-colored, which is possible (in exactly 2 ways) only if its length is even.', '中心に 3 通り。外周は二色で塗るべき閉路になり、それができるのは長さが偶数のときだけで、そのとき塗り方はちょうど 2 通りです。'], [c % 2 ? `The rim has odd length ${c}, so there are 0 colorings: the wheel needs 4 colors. No coloring you try can prove this; the proof is the parity argument.` : `The rim has even length ${c}: $3\\cdot2=6$ colorings.`, c % 2 ? `外周の長さ ${c} は奇数なので、彩色は 0 通りです。車輪には 4 色が必要です。どんな彩色を試してもこれは証明できず、証明は偶奇の議論です。` : `外周の長さ ${c} は偶数なので、$3\\cdot2=6$ 通りです。`]],
           ...(c === 5 ? { set: { g: 0, mode: 1 } } : {}),
         };
       }
       if (form === 1) {
         const nn = r.int(3, 9);
         return {
-          q: [`Write the number of proper colourings of the cycle $C_{${nn}}$ with $k$ colours as a polynomial in $k$.`, `閉路 $C_{${nn}}$ を $k$ 色で正しく塗る方法の数を、$k$ の多項式として書いてください。`],
+          q: [`Write the number of proper colorings of the cycle $C_{${nn}}$ with $k$ colors as a polynomial in $k$.`, `閉路 $C_{${nn}}$ を $k$ 色で正しく塗る方法の数を、$k$ の多項式として書いてください。`],
           a: { type: 'expr', v: `(k-1)^${nn}${nn % 2 ? '-' : '+'}(k-1)`, vars: ['k'], dom: { k: [3, 7] }, lhs: [`$P(C_{${nn}},k)=$`, `$P(C_{${nn}},k)=$`] },
-          hint: ['Paths: $k(k-1)^{n-1}$. Subtract colourings in which the two ends of the path agree.', '道なら $k(k-1)^{n-1}$ です。道の両端が一致する彩色を引きます。'],
+          hint: ['Paths: $k(k-1)^{n-1}$. Subtract colorings in which the two ends of the path agree.', '道なら $k(k-1)^{n-1}$ です。道の両端が一致する彩色を引きます。'],
           sol: [['Deletion and contraction of one edge: $P(C_n,k)=P(\\text{path}_n,k)-P(C_{n-1},k)=k(k-1)^{n-1}-P(C_{n-1},k)$, with $P(C_3,k)=k(k-1)(k-2)$.', '一本の辺の削除と縮約から $P(C_n,k)=P(\\text{道}_n,k)-P(C_{n-1},k)=k(k-1)^{n-1}-P(C_{n-1},k)$ で、$P(C_3,k)=k(k-1)(k-2)$ です。'], [`The solution is $(k-1)^{${nn}}${nn % 2 ? '-' : '+'}(k-1)$; at $k=3$ it gives $${2 ** nn + (nn % 2 ? -2 : 2)}$, at $k=2$ it gives $${nn % 2 ? 0 : 2}$${nn % 2 ? ', confirming that an odd cycle is not 2-colourable' : ''}.`, `解は $(k-1)^{${nn}}${nn % 2 ? '-' : '+'}(k-1)$ です。$k=3$ では $${2 ** nn + (nn % 2 ? -2 : 2)}$、$k=2$ では $${nn % 2 ? 0 : 2}$ で${nn % 2 ? '、奇数長の閉路が 2 彩色できないことが確かめられます' : 'す'}。`]],
         };
       }
       const lgOps = r.pick([9, 10, 12]), days = r.pick([1, 30, 365]), B = 10 ** lgOps * 86400 * days;
       let v = 2; for (let nn = 2; nn <= 80; nn += 2) if (3 ** nn * 1.5 * nn <= B) v = nn;
       return {
-        q: [`Blind search for a 3-colouring of a 3-regular graph tries all $3^n$ colourings and checks each with $m=3n/2$ comparisons. At $10^{${lgOps}}$ comparisons per second for ${days === 1 ? 'one day' : days + ' days'}, what is the largest even $n$ it can finish?`, `3 正則グラフの 3 彩色をやみくもに探すと、$3^n$ 通りの彩色をすべて試し、それぞれを $m=3n/2$ 回の比較で確かめます。毎秒 $10^{${lgOps}}$ 回の比較で ${days} 日間続けるとき、処理し終えられる最大の偶数 $n$ はいくつですか。`],
+        q: [`Blind search for a 3-coloring of a 3-regular graph tries all $3^n$ colorings and checks each with $m=3n/2$ comparisons. At $10^{${lgOps}}$ comparisons per second for ${days === 1 ? 'one day' : days + ' days'}, what is the largest even $n$ it can finish?`, `3 正則グラフの 3 彩色をやみくもに探すと、$3^n$ 通りの彩色をすべて試し、それぞれを $m=3n/2$ 回の比較で確かめます。毎秒 $10^{${lgOps}}$ 回の比較で ${days} 日間続けるとき、処理し終えられる最大の偶数 $n$ はいくつですか。`],
         a: { type: 'int', v },
         hint: ['Compare $\\log_{10}(1.5\\,n\\,3^n)$ with the logarithm of the budget.', '$\\log_{10}(1.5\\,n\\,3^n)$ と予算の対数を比べます。'],
         sol: [[`The budget is $10^{${lgOps}}\\times${86400 * days}=${n(B, 4)}$ comparisons.`, `予算は $10^{${lgOps}}\\times${86400 * days}=${n(B, 4)}$ 回の比較です。`], [`At $n=${v}$ the search costs $1.5\\cdot${v}\\cdot3^{${v}}=${n(1.5 * v * 3 ** v, 4)}$, within budget; at $n=${v + 2}$ it costs $${n(1.5 * (v + 2) * 3 ** (v + 2), 4)}$, too much.`, `$n=${v}$ では探索のコストは $1.5\\cdot${v}\\cdot3^{${v}}=${n(1.5 * v * 3 ** v, 4)}$ で予算内、$n=${v + 2}$ では $${n(1.5 * (v + 2) * 3 ** (v + 2), 4)}$ で超えてしまいます。`], [`So $n=${v}$: each extra pair of vertices costs a factor of 9, which is why verifying is easy and blind searching is hopeless.`, `よって $n=${v}$ です。頂点が二つ増えるごとに 9 倍かかります。確かめるのは易しく、やみくもに探すのは絶望的なのはそのためです。`]],

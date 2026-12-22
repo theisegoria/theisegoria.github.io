@@ -38,7 +38,7 @@
         q: [`An electron is confined to a box $L = ${L}$ nm wide. What is its ground-state energy $E_1 = h^2/(8mL^2)$ in eV?`, `電子が幅 $L = ${L}$ nm の箱に閉じ込められています。基底状態のエネルギー $E_1 = h^2/(8mL^2)$ は何 eV ですか。`],
         a: { type: 'num', v: e, rel: 0.01, unit: ['eV', 'eV'] },
         hint: ['For an electron, $h^2/(8m) = 0.376$ eV nm².', '電子では $h^2/(8m) = 0.376$ eV nm² です。'],
-        sol: [[`$E_1 = 0.376/${L}^2 = ${sig(e, 3)}$ eV.`, `$E_1 = 0.376/${L}^2 = ${sig(e, 3)}$ eV です。`], [L <= 1 ? 'Comparable to chemical and visible-light energies, which is why quantum dots of a few nm glow in colours set by their size.' : 'Smaller than visible-photon energies; widening the box lowers the levels as $1/L^2$.', L <= 1 ? '化学や可視光のエネルギーと同程度です。数 nm の量子ドットが大きさで決まる色に光るのはこのためです。' : '可視光の光子のエネルギーより小さくなります。箱を広げると準位は $1/L^2$ で下がります。']],
+        sol: [[`$E_1 = 0.376/${L}^2 = ${sig(e, 3)}$ eV.`, `$E_1 = 0.376/${L}^2 = ${sig(e, 3)}$ eV です。`], [L <= 1 ? 'Comparable to chemical and visible-light energies, which is why quantum dots of a few nm glow in colors set by their size.' : 'Smaller than visible-photon energies; widening the box lowers the levels as $1/L^2$.', L <= 1 ? '化学や可視光のエネルギーと同程度です。数 nm の量子ドットが大きさで決まる色に光るのはこのためです。' : '可視光の光子のエネルギーより小さくなります。箱を広げると準位は $1/L^2$ で下がります。']],
       };
     },
     (r) => {
@@ -103,7 +103,7 @@
         q: [`How wide must a box be (in nm) for an electron's $n = 1 \\to 2$ transition to absorb light of wavelength $${lam}$ nm?`, `電子の $n = 1 \\to 2$ 遷移が波長 $${lam}$ nm の光を吸収するには、箱の幅は何 nm であればよいですか。`],
         a: { type: 'num', v: L0, rel: 0.01, unit: ['nm', 'nm'] },
         hint: ['$\\Delta E = 3E_1 = 3h^2/(8mL^2) = hc/\\lambda$; solve for $L$.', '$\\Delta E = 3E_1 = 3h^2/(8mL^2) = hc/\\lambda$ を $L$ について解きます。'],
-        sol: [[`$hc/\\lambda = 1240/${lam} = ${n(HC / lam, 4)}$ eV, so $E_1 = ${n(HC / lam / 3, 4)}$ eV.`, `$hc/\\lambda = 1240/${lam} = ${n(HC / lam, 4)}$ eV なので $E_1 = ${n(HC / lam / 3, 4)}$ eV です。`], [`$L = \\sqrt{0.376/${n(HC / lam / 3, 4)}} = ${n(L0, 3)}$ nm.`, `$L = \\sqrt{0.376/${n(HC / lam / 3, 4)}} = ${n(L0, 3)}$ nm です。`], [`Longer wavelengths need wider boxes, $L \\propto \\sqrt\\lambda$: this is how the colour of conjugated dye molecules is tuned by their chain length.`, `波長が長いほど広い箱が必要で、$L \\propto \\sqrt\\lambda$ です。共役系の色素分子の色が鎖の長さで調整されるのはこの仕組みです。`]],
+        sol: [[`$hc/\\lambda = 1240/${lam} = ${n(HC / lam, 4)}$ eV, so $E_1 = ${n(HC / lam / 3, 4)}$ eV.`, `$hc/\\lambda = 1240/${lam} = ${n(HC / lam, 4)}$ eV なので $E_1 = ${n(HC / lam / 3, 4)}$ eV です。`], [`$L = \\sqrt{0.376/${n(HC / lam / 3, 4)}} = ${n(L0, 3)}$ nm.`, `$L = \\sqrt{0.376/${n(HC / lam / 3, 4)}} = ${n(L0, 3)}$ nm です。`], [`Longer wavelengths need wider boxes, $L \\propto \\sqrt\\lambda$: this is how the color of conjugated dye molecules is tuned by their chain length.`, `波長が長いほど広い箱が必要で、$L \\propto \\sqrt\\lambda$ です。共役系の色素分子の色が鎖の長さで調整されるのはこの仕組みです。`]],
       };
     },
   ];
@@ -124,7 +124,7 @@
       const [what, whatJ, dx, m] = r.pick([['an electron in an atom', '原子内の電子', 1e-10, ME], ['an electron in a 1 nm quantum dot', '1 nm の量子ドット内の電子', 1e-9, ME], ['a proton in a nucleus', '原子核内の陽子', 1e-15, 1.6726e-27], ['a 1 µg grain of dust', '1 µg の塵', 1e-6, 1e-9]]);
       const dv = HBAR / (2 * dx) / m;
       return {
-        q: [`What is the smallest possible velocity spread $\\Delta v$ of ${what}, localised to $\\Delta x = ${sig(dx, 1)}$ m?`, `$\\Delta x = ${sig(dx, 1)}$ m に局在した${whatJ}の速度の広がり $\\Delta v$ の最小値はいくつですか。`],
+        q: [`What is the smallest possible velocity spread $\\Delta v$ of ${what}, localized to $\\Delta x = ${sig(dx, 1)}$ m?`, `$\\Delta x = ${sig(dx, 1)}$ m に局在した${whatJ}の速度の広がり $\\Delta v$ の最小値はいくつですか。`],
         a: { type: 'num', v: dv, rel: 0.01, unit: ['m/s', 'm/s'] },
         hint: ['$\\Delta p \\ge \\hbar/(2\\Delta x)$ and $\\Delta v = \\Delta p/m$.', '$\\Delta p \\ge \\hbar/(2\\Delta x)$、$\\Delta v = \\Delta p/m$ です。'],
         sol: [[`$\\Delta p = 1.055\\times10^{-34}/(2 \\times ${sig(dx, 1)}) = ${sig(HBAR / (2 * dx), 3)}$ kg m/s.`, `$\\Delta p = 1.055\\times10^{-34}/(2 \\times ${sig(dx, 1)}) = ${sig(HBAR / (2 * dx), 3)}$ kg m/s です。`], [`$\\Delta v = \\Delta p/m = ${sig(dv, 3)}$ m/s. ${dv > 1e3 ? 'Enormous: confinement alone gives the particle a large kinetic energy.' : 'Utterly negligible: for everyday objects the bound never matters.'}`, `$\\Delta v = \\Delta p/m = ${sig(dv, 3)}$ m/s です。${dv > 1e3 ? '非常に大きく、閉じ込めるだけで粒子は大きな運動エネルギーをもちます。' : 'まったく無視できます。日常の物体ではこの下限は問題になりません。'}`]],
@@ -186,7 +186,7 @@
       const Z = r.int(1, 5), a0 = 0.0529177, Ry = 13.6057;
       const ask = r.int(0, 1);
       return {
-        q: [`Estimate the ground state of a hydrogen-like ion with nuclear charge $Z = ${Z}$: take $p \\approx \\hbar/r$ and minimise $E(r) = \\dfrac{\\hbar^2}{2mr^2} - \\dfrac{Zke^2}{r}$. What ${ask ? 'energy (in eV)' : 'radius (in nm)'} does this give? ($a_0 = 0.0529$ nm, $13.6$ eV.)`, `核電荷 $Z = ${Z}$ の水素様イオンの基底状態を見積もります。$p \\approx \\hbar/r$ として $E(r) = \\dfrac{\\hbar^2}{2mr^2} - \\dfrac{Zke^2}{r}$ を最小化すると、${ask ? 'エネルギー（eV）' : '半径（nm）'}はいくつになりますか（$a_0 = 0.0529$ nm、$13.6$ eV）。`],
+        q: [`Estimate the ground state of a hydrogen-like ion with nuclear charge $Z = ${Z}$: take $p \\approx \\hbar/r$ and minimize $E(r) = \\dfrac{\\hbar^2}{2mr^2} - \\dfrac{Zke^2}{r}$. What ${ask ? 'energy (in eV)' : 'radius (in nm)'} does this give? ($a_0 = 0.0529$ nm, $13.6$ eV.)`, `核電荷 $Z = ${Z}$ の水素様イオンの基底状態を見積もります。$p \\approx \\hbar/r$ として $E(r) = \\dfrac{\\hbar^2}{2mr^2} - \\dfrac{Zke^2}{r}$ を最小化すると、${ask ? 'エネルギー（eV）' : '半径（nm）'}はいくつになりますか（$a_0 = 0.0529$ nm、$13.6$ eV）。`],
         a: ask ? { type: 'num', v: -Ry * Z * Z, rel: 0.005, unit: ['eV', 'eV'] } : { type: 'num', v: a0 / Z, rel: 0.005, unit: ['nm', 'nm'] },
         hint: ['$dE/dr = 0$ gives $r = \\hbar^2/(Zmke^2) = a_0/Z$.', '$dE/dr = 0$ から $r = \\hbar^2/(Zmke^2) = a_0/Z$ です。'],
         sol: [[`$-\\hbar^2/(mr^3) + Zke^2/r^2 = 0$, so $r = a_0/Z = ${n(a0 / Z, 4)}$ nm.`, `$-\\hbar^2/(mr^3) + Zke^2/r^2 = 0$ より $r = a_0/Z = ${n(a0 / Z, 4)}$ nm です。`], [`Then $E = -Z^2\\,\\dfrac{mk^2e^4}{2\\hbar^2} = -13.6\\,Z^2 = ${n(-Ry * Z * Z, 4)}$ eV.`, `このとき $E = -Z^2\\,\\dfrac{mk^2e^4}{2\\hbar^2} = -13.6\\,Z^2 = ${n(-Ry * Z * Z, 4)}$ eV です。`], ['The crude estimate happens to give the exact answer. The point stands regardless: the uncertainty principle is what stops the electron falling into the nucleus.', 'この大まかな見積もりは偶然にも厳密な答えと一致します。いずれにせよ要点は、電子が原子核に落ち込まないのは不確定性原理のおかげだということです。']],

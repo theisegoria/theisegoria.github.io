@@ -168,7 +168,7 @@
       return {
         q: [`For the string with density $\\rho(x) = (1 + ${kx(kap)})^{-2}$, fixed at both ends, give the eigenvalue $\\lambda_n$ as a formula in $n$.`, `密度 $\\rho(x) = (1 + ${kx(kap)})^{-2}$ で両端を固定した弦について、固有値 $\\lambda_n$ を $n$ の式で表してください。`],
         a: { type: 'expr', v: `${c0}+(${kap}*pi*n/ln(${1 + kap}))^2`, vars: ['n'], dom: { n: [1, 6] }, lhs: ['$\\lambda_n =$', '$\\lambda_n =$'] },
-        hint: ['Look for solutions $(1+\\kappa x)^s$; the condition at $x = 1$ quantises the imaginary part of $s$.', '$(1+\\kappa x)^s$ の形の解を探します。$x = 1$ での条件が $s$ の虚部を量子化します。'],
+        hint: ['Look for solutions $(1+\\kappa x)^s$; the condition at $x = 1$ quantizes the imaginary part of $s$.', '$(1+\\kappa x)^s$ の形の解を探します。$x = 1$ での条件が $s$ の虚部を量子化します。'],
         sol: [[`$y = (1+${kx(kap)})^s$ gives $${kap * kap}s(s-1) = -\\lambda$, so $s = \\tfrac12 \\pm i\\mu$ with $\\lambda = ${kap * kap}(\\tfrac14 + \\mu^2)$.`, `$y = (1+${kx(kap)})^s$ から $${kap * kap}s(s-1) = -\\lambda$ なので、$\\lambda = ${kap * kap}(\\tfrac14 + \\mu^2)$ として $s = \\tfrac12 \\pm i\\mu$ です。`],
           [`The solution vanishing at $0$ is $\\sqrt{1+${kx(kap)}}\\,\\sin(\\mu\\ln(1+${kx(kap)}))$; vanishing at $1$ needs $\\mu = n\\pi/\\ln ${1 + kap}$.`, `$0$ で 0 になる解は $\\sqrt{1+${kx(kap)}}\\,\\sin(\\mu\\ln(1+${kx(kap)}))$ で、$1$ で 0 になるには $\\mu = n\\pi/\\ln ${1 + kap}$ が必要です。`],
           [`$\\lambda_n = ${n(c0)} + \\bigl(${kap}\\pi n/\\ln ${1 + kap}\\bigr)^2$, exactly the WKB law $\\bigl(n\\pi/\\int\\sqrt\\rho\\bigr)^2$ (here $\\int_0^1\\sqrt\\rho = \\ln ${1 + kap}/${kap}$) plus the constant $${n(c0)}$.`, `$\\lambda_n = ${n(c0)} + \\bigl(${kap}\\pi n/\\ln ${1 + kap}\\bigr)^2$ です。これは WKB 則 $\\bigl(n\\pi/\\int\\sqrt\\rho\\bigr)^2$（ここでは $\\int_0^1\\sqrt\\rho = \\ln ${1 + kap}/${kap}$）に定数 $${n(c0)}$ を加えたものにちょうど一致します。`]],
@@ -284,11 +284,11 @@
       }
       const d = r.int(2, 6), even = d % 2 === 0, A = even ? 1 / (d + 1) : 0, B = even ? 0 : 3 / (d + 2);
       return {
-        q: [`Find the straight line $S_1(x) = a + bx$ that minimises $\\int_{-1}^1 (x^{${d}} - S_1)^2\\,dx$, as an expression in $x$.`, `$\\int_{-1}^1 (x^{${d}} - S_1)^2\\,dx$ を最小にする直線 $S_1(x) = a + bx$ を、$x$ の式で求めてください。`],
+        q: [`Find the straight line $S_1(x) = a + bx$ that minimizes $\\int_{-1}^1 (x^{${d}} - S_1)^2\\,dx$, as an expression in $x$.`, `$\\int_{-1}^1 (x^{${d}} - S_1)^2\\,dx$ を最小にする直線 $S_1(x) = a + bx$ を、$x$ の式で求めてください。`],
         a: { type: 'expr', v: even ? `1/${d + 1}+0*x` : `${3}/${d + 2}*x`, vars: ['x'], lhs: ['$S_1(x) =$', '$S_1(x) =$'] },
         hint: ['The best fit is the Legendre partial sum $a_0P_0 + a_1P_1$, with $a_k = \\tfrac{2k+1}{2}\\int_{-1}^1 x^dP_k\\,dx$.', '最良の近似はルジャンドル部分和 $a_0P_0 + a_1P_1$ で、$a_k = \\tfrac{2k+1}{2}\\int_{-1}^1 x^dP_k\\,dx$ です。'],
         sol: [[`$a_0 = \\tfrac12\\int_{-1}^1 x^{${d}}\\,dx = ${toFrac(A)}$ and $a_1 = \\tfrac32\\int_{-1}^1 x^{${d + 1}}\\,dx = ${toFrac(B)}$.`, `$a_0 = \\tfrac12\\int_{-1}^1 x^{${d}}\\,dx = ${toFrac(A)}$、$a_1 = \\tfrac32\\int_{-1}^1 x^{${d + 1}}\\,dx = ${toFrac(B)}$ です。`],
-          [`So $S_1(x) = ${even ? toFrac(A) : `${toFrac(B)}\\,x`}$. Least squares with weight 1 is projection onto $P_0, P_1$; with the Chebyshev weight the answer would differ, because the norm being minimised differs.`, `したがって $S_1(x) = ${even ? toFrac(A) : `${toFrac(B)}\\,x`}$ です。重み 1 の最小二乗法は $P_0, P_1$ への射影です。チェビシェフの重みでは最小化するノルムが違うので、答えも変わります。`]],
+          [`So $S_1(x) = ${even ? toFrac(A) : `${toFrac(B)}\\,x`}$. Least squares with weight 1 is projection onto $P_0, P_1$; with the Chebyshev weight the answer would differ, because the norm being minimized differs.`, `したがって $S_1(x) = ${even ? toFrac(A) : `${toFrac(B)}\\,x`}$ です。重み 1 の最小二乗法は $P_0, P_1$ への射影です。チェビシェフの重みでは最小化するノルムが違うので、答えも変わります。`]],
         set: { basis: 0, N: 1 },
       };
     },
@@ -351,7 +351,7 @@
         return {
           q: [`With $j = j_{${m}${k}} = ${n(j, 4)}$, a zero of $J_${m}$, and $J_${m + 1}(j) = ${n(J1, 5)}$, find $\\int_0^1 J_${m}(jr)^2\\,r\\,dr$.`, `$J_${m}$ の零点 $j = j_{${m}${k}} = ${n(j, 4)}$ と $J_${m + 1}(j) = ${n(J1, 5)}$ を使って、$\\int_0^1 J_${m}(jr)^2\\,r\\,dr$ を求めてください。`],
           a: { type: 'num', v, rel: 2e-3 },
-          hint: ['At a zero of $J_m$ the normalisation integral is $\\tfrac12 J_{m+1}(j)^2$.', '$J_m$ の零点では、規格化の積分は $\\tfrac12 J_{m+1}(j)^2$ です。'],
+          hint: ['At a zero of $J_m$ the normalization integral is $\\tfrac12 J_{m+1}(j)^2$.', '$J_m$ の零点では、規格化の積分は $\\tfrac12 J_{m+1}(j)^2$ です。'],
           sol: [['Multiply Bessel\'s equation by $r^2R\'$ and integrate: at a zero of $J_m$ this gives $\\int_0^1 J_m(jr)^2 r\\,dr = \\tfrac12 J_m\'(j)^2 = \\tfrac12 J_{m+1}(j)^2$.', 'ベッセルの方程式に $r^2R\'$ を掛けて積分すると、$J_m$ の零点では $\\int_0^1 J_m(jr)^2 r\\,dr = \\tfrac12 J_m\'(j)^2 = \\tfrac12 J_{m+1}(j)^2$ が得られます。'],
             [`$\\tfrac12(${n(J1, 5)})^2 = ${n(v, 5)}$. This is the diagonal of the Gram matrix in the experiment; the weight $r$ is what makes the off-diagonal entries vanish.`, `$\\tfrac12(${n(J1, 5)})^2 = ${n(v, 5)}$ です。実験のグラム行列の対角成分にあたり、非対角成分を 0 にするのは重み $r$ です。`]],
           set: { kind: 1, m },
@@ -359,7 +359,7 @@
       }
       const l = r.int(0, 6), pole = r.chance(0.6), th = pole ? 0 : r.pick([30, 45, 60, 90]), x = Math.cos((th * PI) / 180), v = Math.sqrt((2 * l + 1) / (4 * PI)) * assocP(l, 0, x);
       return {
-        q: [`Evaluate the normalised zonal harmonic $Y_${l}^0(\\theta) = \\sqrt{\\tfrac{${2 * l + 1}}{4\\pi}}\\,P_${l}(\\cos\\theta)$ at $\\theta = ${th}^\\circ$. Four decimals.`, `規格化された帯球調和関数 $Y_${l}^0(\\theta) = \\sqrt{\\tfrac{${2 * l + 1}}{4\\pi}}\\,P_${l}(\\cos\\theta)$ を $\\theta = ${th}^\\circ$ で求めてください。小数第 4 位まで答えてください。`],
+        q: [`Evaluate the normalized zonal harmonic $Y_${l}^0(\\theta) = \\sqrt{\\tfrac{${2 * l + 1}}{4\\pi}}\\,P_${l}(\\cos\\theta)$ at $\\theta = ${th}^\\circ$. Four decimals.`, `規格化された帯球調和関数 $Y_${l}^0(\\theta) = \\sqrt{\\tfrac{${2 * l + 1}}{4\\pi}}\\,P_${l}(\\cos\\theta)$ を $\\theta = ${th}^\\circ$ で求めてください。小数第 4 位まで答えてください。`],
         a: { type: 'num', v, tol: 6e-5 },
         hint: [pole ? 'Every Legendre polynomial has $P_l(1) = 1$.' : `Compute $\\cos ${th}^\\circ$ and run the Legendre recurrence.`, pole ? 'どのルジャンドル多項式も $P_l(1) = 1$ です。' : `$\\cos ${th}^\\circ$ を計算してルジャンドルの漸化式を回します。`],
         sol: [[`$\\cos ${th}^\\circ = ${n(x, 4)}$ and $P_${l}(${n(x, 4)}) = ${n(assocP(l, 0, x), 5)}$.`, `$\\cos ${th}^\\circ = ${n(x, 4)}$、$P_${l}(${n(x, 4)}) = ${n(assocP(l, 0, x), 5)}$ です。`],

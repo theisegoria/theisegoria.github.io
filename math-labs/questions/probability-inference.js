@@ -144,7 +144,7 @@
         q: [`The central limit theorem says $Z_n = (S_n - np)/\\sqrt{np(1-p)}$ approaches $N(0, 1)$ for $n = ${N}$ and beyond. What exactly becomes approximately normal?`, `中心極限定理によれば、$n = ${N}$ 以上で $Z_n = (S_n - np)/\\sqrt{np(1-p)}$ は $N(0, 1)$ に近づきます。正確には何が近似的に正規分布になるのでしょうか。`],
         a: { type: 'choice', opts: [['The distribution of the standardized sum $Z_n$.', '標準化した和 $Z_n$ の分布。'], ['Each individual trial, which becomes a normal variable.', '個々の試行。それぞれが正規変数になります。'], ['The sample, whose histogram of 0s and 1s becomes bell-shaped.', '標本。0 と 1 のヒストグラムが釣鐘型になります。'], ['The success probability $p$, which becomes normally distributed.', '成功確率 $p$。それ自体が正規分布に従うようになります。']], v: 0 },
         hint: ['A single trial can only be 0 or 1, whatever $n$ is.', '試行1回の結果は、$n$ がいくつでも 0 か 1 だけです。'],
-        sol: [['Each trial stays Bernoulli: its values are 0 and 1 for every $n$.', '各試行はベルヌーイ分布のままで、どの $n$ でも値は 0 と 1 です。'], ['What converges is the law of the sum after centring and scaling, which is what the bars in the figure show.', '収束するのは、中心化して尺度を合わせた和の分布で、図の棒が示しているのはそれです。']],
+        sol: [['Each trial stays Bernoulli: its values are 0 and 1 for every $n$.', '各試行はベルヌーイ分布のままで、どの $n$ でも値は 0 と 1 です。'], ['What converges is the law of the sum after centering and scaling, which is what the bars in the figure show.', '収束するのは、中心化して尺度を合わせた和の分布で、図の棒が示しているのはそれです。']],
         set: { n: N, p },
       };
     },
@@ -244,7 +244,7 @@
           q: [`$P(B) = ${n(b)}$, $P(A \\mid B) = ${n(a1)}$ and $P(A \\mid B^c) = ${n(a0)}$. Find $P(A)$.`, `$P(B) = ${n(b)}$、$P(A \\mid B) = ${n(a1)}$、$P(A \\mid B^c) = ${n(a0)}$ です。$P(A)$ を求めてください。`],
           a: { type: 'num', v: pA },
           hint: ['Split $A$ into the part inside $B$ and the part outside.', '$A$ を $B$ の内側と外側に分けます。'],
-          sol: [[`$P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c) = ${n(a1)}\\cdot${n(b)} + ${n(a0)}\\cdot${n(1 - b)}$.`, `$P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c) = ${n(a1)}\\cdot${n(b)} + ${n(a0)}\\cdot${n(1 - b)}$ です。`], [`$= ${n(a1 * b, 4)} + ${n(a0 * (1 - b), 4)} = ${n(pA, 4)}$: the two coloured areas in the square.`, `$= ${n(a1 * b, 4)} + ${n(a0 * (1 - b), 4)} = ${n(pA, 4)}$ で、正方形の2つの色の面積の和です。`]],
+          sol: [[`$P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c) = ${n(a1)}\\cdot${n(b)} + ${n(a0)}\\cdot${n(1 - b)}$.`, `$P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c) = ${n(a1)}\\cdot${n(b)} + ${n(a0)}\\cdot${n(1 - b)}$ です。`], [`$= ${n(a1 * b, 4)} + ${n(a0 * (1 - b), 4)} = ${n(pA, 4)}$: the two colored areas in the square.`, `$= ${n(a1 * b, 4)} + ${n(a0 * (1 - b), 4)} = ${n(pA, 4)}$ で、正方形の2つの色の面積の和です。`]],
           set: { b, inside: a1, outside: a0 },
         };
       }

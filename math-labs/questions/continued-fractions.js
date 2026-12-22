@@ -139,8 +139,8 @@
         return {
           q: [`The Ford circles of $${frac(...l)}$ and $${frac(...h)}$ touch. Which fraction carries the largest circle in the gap between them?`, `$${frac(...l)}$ と $${frac(...h)}$ のフォードの円は接しています。その間のすきまで最も大きい円をもつ分数はどれですか。`],
           a: { type: 'num', v: m[0] / m[1], show: frac(...m) },
-          hint: ['Touching circles are Farey neighbours; the fraction between them with the smallest denominator is their mediant.', '接する円はファレイ隣接で、その間で分母が最小の分数は中間数です。'],
-          sol: [[`Check: $${l[0]} \\cdot ${h[1]} - ${h[0]} \\cdot ${l[1]} = ${l[0] * h[1] - h[0] * l[1]}$, so they are neighbours.`, `確認：$${l[0]} \\cdot ${h[1]} - ${h[0]} \\cdot ${l[1]} = ${l[0] * h[1] - h[0] * l[1]}$ なので隣接しています。`], [`The mediant is $\\tfrac{${l[0]} + ${h[0]}}{${l[1]} + ${h[1]}} = ${frac(...m)}$, with radius $\\tfrac1{2 \\cdot ${m[1]}^2}$; it touches both circles, and every other fraction between them has a larger denominator.`, `中間数は $\\tfrac{${l[0]} + ${h[0]}}{${l[1]} + ${h[1]}} = ${frac(...m)}$ で、半径は $\\tfrac1{2 \\cdot ${m[1]}^2}$ です。両方の円に接し、その間の他の分数はどれも分母がこれより大きくなります。`]],
+          hint: ['Touching circles are Farey neighbors; the fraction between them with the smallest denominator is their mediant.', '接する円はファレイ隣接で、その間で分母が最小の分数は中間数です。'],
+          sol: [[`Check: $${l[0]} \\cdot ${h[1]} - ${h[0]} \\cdot ${l[1]} = ${l[0] * h[1] - h[0] * l[1]}$, so they are neighbors.`, `確認：$${l[0]} \\cdot ${h[1]} - ${h[0]} \\cdot ${l[1]} = ${l[0] * h[1] - h[0] * l[1]}$ なので隣接しています。`], [`The mediant is $\\tfrac{${l[0]} + ${h[0]}}{${l[1]} + ${h[1]}} = ${frac(...m)}$, with radius $\\tfrac1{2 \\cdot ${m[1]}^2}$; it touches both circles, and every other fraction between them has a larger denominator.`, `中間数は $\\tfrac{${l[0]} + ${h[0]}}{${l[1]} + ${h[1]}} = ${frac(...m)}$ で、半径は $\\tfrac1{2 \\cdot ${m[1]}^2}$ です。両方の円に接し、その間の他の分数はどれも分母がこれより大きくなります。`]],
         };
       }
       let A, B, touch = r.chance(0.5);
@@ -151,7 +151,7 @@
         q: [`Do the Ford circles of $${frac(...A)}$ and $${frac(...B)}$ touch?`, `$${frac(...A)}$ と $${frac(...B)}$ のフォードの円は接しますか。`],
         a: { type: 'choice', opts: [['Yes, they touch', 'はい、接します'], ['No, there is a gap between them', 'いいえ、間にすきまがあります'], ['They overlap', '重なります']], v: touch ? 0 : 1, fixed: true },
         hint: ['Compute $ad - bc$ for $a/b$ and $c/d$.', '$a/b$ と $c/d$ について $ad - bc$ を計算します。'],
-        sol: [[`$ad - bc = ${A[0]} \\cdot ${B[1]} - ${B[0]} \\cdot ${A[1]} = ${det}$.`, `$ad - bc = ${A[0]} \\cdot ${B[1]} - ${B[0]} \\cdot ${A[1]} = ${det}$ です。`], [touch ? 'It is $\\pm1$, so the distance between the centres equals the sum of the radii: the circles touch. Ford circles never overlap.' : `It is not $\\pm1$, so the distance between the centres exceeds the sum of the radii by a positive amount: there is a gap. Ford circles never overlap.`, touch ? '$\\pm1$ なので、中心間の距離は半径の和に等しく、円は接します。フォードの円が重なることはありません。' : '$\\pm1$ ではないので、中心間の距離は半径の和より大きく、すきまがあります。フォードの円が重なることはありません。']],
+        sol: [[`$ad - bc = ${A[0]} \\cdot ${B[1]} - ${B[0]} \\cdot ${A[1]} = ${det}$.`, `$ad - bc = ${A[0]} \\cdot ${B[1]} - ${B[0]} \\cdot ${A[1]} = ${det}$ です。`], [touch ? 'It is $\\pm1$, so the distance between the centers equals the sum of the radii: the circles touch. Ford circles never overlap.' : `It is not $\\pm1$, so the distance between the centers exceeds the sum of the radii by a positive amount: there is a gap. Ford circles never overlap.`, touch ? '$\\pm1$ なので、中心間の距離は半径の和に等しく、円は接します。フォードの円が重なることはありません。' : '$\\pm1$ ではないので、中心間の距離は半径の和より大きく、すきまがあります。フォードの円が重なることはありません。']],
       };
     },
     (r) => {
@@ -204,7 +204,7 @@
           hint: ['The line cuts it when $q_k^2|x - p_k/q_k| < 1/2$, and $q_k^2|x - p_k/q_k| = 1/(x_{k+1} + q_{k-1}/q_k)$ is below $1/a_{k+1}$.', '$q_k^2|x - p_k/q_k| < 1/2$ のとき切ります。$q_k^2|x - p_k/q_k| = 1/(x_{k+1} + q_{k-1}/q_k)$ は $1/a_{k+1}$ より小さい値です。'],
           sol: [[a[k + 1] >= 2 ? `The next digit is $a_${k + 1} = ${a[k + 1]} \\ge 2$, so $q_${k}^2|x - p_${k}/q_${k}| < 1/a_${k + 1} \\le 1/2$ without further work.` : `The next digit is $a_${k + 1} = 1$, so the quick bound $1/a_${k + 1} = 1$ decides nothing and the exact value is needed.`, a[k + 1] >= 2 ? `次の数字は $a_${k + 1} = ${a[k + 1]} \\ge 2$ なので、計算するまでもなく $q_${k}^2|x - p_${k}/q_${k}| < 1/a_${k + 1} \\le 1/2$ です。` : `次の数字は $a_${k + 1} = 1$ なので、簡単な評価 $1/a_${k + 1} = 1$ では決まらず、厳密な値が必要です。`],
             [`Here $x = ${frac(X, Y)}$ and $q_${k}^2|x - p_${k}/q_${k}| = ${n(c, 4)}$, which is ${cut ? 'below' : 'above'} $\\tfrac12$.`, `ここで $x = ${frac(X, Y)}$ で、$q_${k}^2|x - p_${k}/q_${k}| = ${n(c, 4)}$ は $\\tfrac12$ より${cut ? '小さい' : '大きい'}値です。`],
-            [cut ? 'So the line cuts the circle.' : 'So the line misses the circle; then the neighbouring convergent must be cut, since of two consecutive convergents at least one is.', cut ? 'したがって線は円を切ります。' : 'したがって線は円を通りません。連続する二つの近似分数の少なくとも一方は切られるので、隣の近似分数の円は切られます。']],
+            [cut ? 'So the line cuts the circle.' : 'So the line misses the circle; then the neighboring convergent must be cut, since of two consecutive convergents at least one is.', cut ? 'したがって線は円を切ります。' : 'したがって線は円を通りません。連続する二つの近似分数の少なくとも一方は切られるので、隣の近似分数の円は切られます。']],
         };
       }
       if (form === 1) {

@@ -30,10 +30,10 @@
   // axis types of the five Platonic solids: [count of axes, order]
   const SOLIDS = [
     { en: 'regular tetrahedron', ja: '正四面体', n: 12, F: 4, s: 3, axes: [[4, 3, 'through a vertex and the opposite face', '頂点と向かいの面を通る'], [3, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
-    { en: 'cube', ja: '立方体', n: 24, F: 6, s: 4, axes: [[3, 4, 'through centres of opposite faces', '向かい合う面の中心を通る'], [4, 3, 'through opposite vertices', '向かい合う頂点を通る'], [6, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
-    { en: 'regular octahedron', ja: '正八面体', n: 24, F: 8, s: 3, axes: [[3, 4, 'through opposite vertices', '向かい合う頂点を通る'], [4, 3, 'through centres of opposite faces', '向かい合う面の中心を通る'], [6, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
-    { en: 'regular dodecahedron', ja: '正十二面体', n: 60, F: 12, s: 5, axes: [[6, 5, 'through centres of opposite faces', '向かい合う面の中心を通る'], [10, 3, 'through opposite vertices', '向かい合う頂点を通る'], [15, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
-    { en: 'regular icosahedron', ja: '正二十面体', n: 60, F: 20, s: 3, axes: [[6, 5, 'through opposite vertices', '向かい合う頂点を通る'], [10, 3, 'through centres of opposite faces', '向かい合う面の中心を通る'], [15, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
+    { en: 'cube', ja: '立方体', n: 24, F: 6, s: 4, axes: [[3, 4, 'through centers of opposite faces', '向かい合う面の中心を通る'], [4, 3, 'through opposite vertices', '向かい合う頂点を通る'], [6, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
+    { en: 'regular octahedron', ja: '正八面体', n: 24, F: 8, s: 3, axes: [[3, 4, 'through opposite vertices', '向かい合う頂点を通る'], [4, 3, 'through centers of opposite faces', '向かい合う面の中心を通る'], [6, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
+    { en: 'regular dodecahedron', ja: '正十二面体', n: 60, F: 12, s: 5, axes: [[6, 5, 'through centers of opposite faces', '向かい合う面の中心を通る'], [10, 3, 'through opposite vertices', '向かい合う頂点を通る'], [15, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
+    { en: 'regular icosahedron', ja: '正二十面体', n: 60, F: 20, s: 3, axes: [[6, 5, 'through opposite vertices', '向かい合う頂点を通る'], [10, 3, 'through centers of opposite faces', '向かい合う面の中心を通る'], [15, 2, 'through midpoints of opposite edges', '向かい合う辺の中点を通る']] },
   ];
   const ofOrder = (S, m) => S.axes.reduce((s, [cnt, n]) => { let k = 0; for (let j = 1; j < n; j++) if (n / gcd(n, j) === m) k++; return s + cnt * k; }, 0);
   // the icosahedral classes: [size, axis kind, angle text, controls]
@@ -74,7 +74,7 @@
         return {
           q: [`Use the orbit-stabilizer theorem on the faces to find the order of the rotation group of the ${S.en}, which has ${S.F} faces, each a regular polygon with ${S.s} sides.`, `面についての軌道・固定部分群定理を使って、${S.ja}の回転群の位数を求めてください。${S.ja}には ${S.F} 個の面があり、各面は正 ${S.s} 角形です。`],
           a: { type: 'int', v },
-          hint: ['The orbit of a face is all the faces; its stabilizer is the turns about the axis through its centre.', '1 つの面の軌道はすべての面で、固定部分群はその中心を通る軸のまわりの回転です。'],
+          hint: ['The orbit of a face is all the faces; its stabilizer is the turns about the axis through its center.', '1 つの面の軌道はすべての面で、固定部分群はその中心を通る軸のまわりの回転です。'],
           sol: [[`Rotations act transitively on the faces, so the orbit of one face has ${S.F} elements.`, `回転は面に推移的に作用するので、1 つの面の軌道は ${S.F} 個です。`], [`The rotations fixing that face are the ${S.s} turns by multiples of $360^\\circ/${S.s}$ about its axis, so $|G|=${S.F}\\cdot ${S.s}=${v}$.`, `その面を固定する回転は、軸のまわりの $360^\\circ/${S.s}$ の倍数の回転 ${S.s} 個なので、$|G|=${S.F}\\cdot ${S.s}=${v}$ です。`]],
           ...(S.F === 20 ? { set: { ax: 12, pw: 1 } } : {}),
         };

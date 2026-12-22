@@ -22,7 +22,7 @@
         return {
           q: [`What is the circular orbital speed at an altitude of $${h1}$ km? Use $\\mu = 398600.4418\\ \\mathrm{km^3/s^2}$ and $R_\\oplus = 6378$ km. In km/s.`, `高度 $${h1}$ km での円軌道速度はいくらですか。$\\mu = 398600.4418\\ \\mathrm{km^3/s^2}$、$R_\\oplus = 6378$ km を使い、km/s で答えてください。`],
           a: { type: 'num', v, rel: 0.002, unit: ['km/s', 'km/s'] },
-          hint: ['$v_c = \\sqrt{\\mu/r}$ with $r$ measured from the centre of the Earth.', '$v_c = \\sqrt{\\mu/r}$ で、$r$ は地球の中心から測ります。'],
+          hint: ['$v_c = \\sqrt{\\mu/r}$ with $r$ measured from the center of the Earth.', '$v_c = \\sqrt{\\mu/r}$ で、$r$ は地球の中心から測ります。'],
           sol: [[`$r = 6378 + ${h1} = ${r1}$ km.`, `$r = 6378 + ${h1} = ${r1}$ km です。`], [`$v_c = \\sqrt{398600.4418/${r1}} = ${n(v, 4)}$ km/s: gravity supplies exactly the centripetal pull $v^2/r$.`, `$v_c = \\sqrt{398600.4418/${r1}} = ${n(v, 4)}$ km/s です。重力がちょうど向心力 $v^2/r$ を与えます。`]],
           set: { h1 },
         };
@@ -30,7 +30,7 @@
       if (form === 1) {
         const a = r.step(10000, 30000, 500), rr = r.step(Math.max(7000, Math.round(a * 0.4 / 100) * 100), Math.min(2 * a - 1000, Math.round(a * 1.6 / 100) * 100), 100), v = vv(rr, a);
         return {
-          q: [`A spacecraft is on an ellipse about the Earth with semi-major axis $a = ${a}$ km. How fast is it moving when it is $${rr}$ km from the Earth's centre? In km/s.`, `宇宙機が長半径 $a = ${a}$ km の楕円軌道で地球を回っています。地球の中心から $${rr}$ km のところでの速さはいくらですか。km/s で答えてください。`],
+          q: [`A spacecraft is on an ellipse about the Earth with semi-major axis $a = ${a}$ km. How fast is it moving when it is $${rr}$ km from the Earth's center? In km/s.`, `宇宙機が長半径 $a = ${a}$ km の楕円軌道で地球を回っています。地球の中心から $${rr}$ km のところでの速さはいくらですか。km/s で答えてください。`],
           a: { type: 'num', v, rel: 0.002, unit: ['km/s', 'km/s'] },
           hint: ['Vis-viva: $v^2 = \\mu(2/r - 1/a)$.', '活力積分 $v^2 = \\mu(2/r - 1/a)$ を使います。'],
           sol: [[`$v^2 = 398600.4418\\,(2/${rr} - 1/${a}) = ${n(v * v, 4)}\\ \\mathrm{km^2/s^2}$.`, `$v^2 = 398600.4418\\,(2/${rr} - 1/${a}) = ${n(v * v, 4)}\\ \\mathrm{km^2/s^2}$ です。`], [`$v = ${n(v, 4)}$ km/s. The speed depends only on where the spacecraft is and how big the orbit is, not on its shape.`, `$v = ${n(v, 4)}$ km/s です。速さは宇宙機の位置と軌道の大きさだけで決まり、軌道の形にはよりません。`]],
@@ -69,7 +69,7 @@
       }
       const dv = r.real(1.5, 4.5, 2), isp = r.pick([220, 290, 320, 340, 450]), f = 1 - Math.exp(-dv / (isp * G0));
       return {
-        q: [`A manoeuvre needs $\\Delta v = ${n(dv, 2)}$ km/s from an engine with $I_{sp} = ${isp}$ s. What percentage of the starting mass must be propellant? Use $g_0 = 9.80665\\ \\mathrm{m/s^2}$.`, `比推力 $I_{sp} = ${isp}$ s のエンジンで $\\Delta v = ${n(dv, 2)}$ km/s の軌道変更をします。最初の質量の何 % が推進剤でなければなりませんか。$g_0 = 9.80665\\ \\mathrm{m/s^2}$ を使ってください。`],
+        q: [`A maneuvere needs $\\Delta v = ${n(dv, 2)}$ km/s from an engine with $I_{sp} = ${isp}$ s. What percentage of the starting mass must be propellant? Use $g_0 = 9.80665\\ \\mathrm{m/s^2}$.`, `比推力 $I_{sp} = ${isp}$ s のエンジンで $\\Delta v = ${n(dv, 2)}$ km/s の軌道変更をします。最初の質量の何 % が推進剤でなければなりませんか。$g_0 = 9.80665\\ \\mathrm{m/s^2}$ を使ってください。`],
         a: { type: 'num', v: 100 * f, tol: 0.15, unit: ['%', '%'] },
         hint: ['Rocket equation: $m_0/m_f = e^{\\Delta v/I_{sp}g_0}$.', 'ロケット方程式 $m_0/m_f = e^{\\Delta v/I_{sp}g_0}$ を使います。'],
         sol: [[`$I_{sp}g_0 = ${isp}\\times9.80665 = ${n(isp * 9.80665, 5)}$ m/s, so $m_0/m_f = e^{${n(dv * 1000, 4)}/${n(isp * 9.80665, 5)}} = ${n(Math.exp(dv / (isp * G0)), 4)}$.`, `$I_{sp}g_0 = ${isp}\\times9.80665 = ${n(isp * 9.80665, 5)}$ m/s なので $m_0/m_f = e^{${n(dv * 1000, 4)}/${n(isp * 9.80665, 5)}} = ${n(Math.exp(dv / (isp * G0)), 4)}$ です。`], [`Propellant share $1 - m_f/m_0 = ${n(100 * f, 3)}\\%$: every extra km/s multiplies the mass ratio again, which is why delta-v is the currency of mission design.`, `推進剤の割合は $1 - m_f/m_0 = ${n(100 * f, 3)}\\%$ です。1 km/s 増えるごとに質量比がさらに掛け算で増えるので、デルタ v が軌道計画の通貨になります。`]],
@@ -187,9 +187,9 @@
         let lo = 0, hi = i; const gr = (Math.sqrt(5) - 1) / 2; for (let k = 0; k < 120; k++) { const a = hi - gr * (hi - lo), b = lo + gr * (hi - lo); if (f(a) < f(b)) hi = b; else lo = a; }
         const ab = (lo + hi) / 2;
         return {
-          q: [`From ${s[0]} ($i = ${s[2]}^\\circ$) to geostationary orbit via a 300 km parking orbit, how many degrees of the plane change should be made at perigee to minimise the total $\\Delta v$? One decimal.`, `${s[1]}（$i = ${s[2]}^\\circ$）から高度 300 km の待機軌道を経て静止軌道へ行くとき、総 $\\Delta v$ を最小にするには、面の変更のうち何度を近地点で行えばよいですか。小数第 1 位まで答えてください。`],
+          q: [`From ${s[0]} ($i = ${s[2]}^\\circ$) to geostationary orbit via a 300 km parking orbit, how many degrees of the plane change should be made at perigee to minimize the total $\\Delta v$? One decimal.`, `${s[1]}（$i = ${s[2]}^\\circ$）から高度 300 km の待機軌道を経て静止軌道へ行くとき、総 $\\Delta v$ を最小にするには、面の変更のうち何度を近地点で行えばよいですか。小数第 1 位まで答えてください。`],
           a: { type: 'num', v: ab / D, tol: 0.15, unit: ['°', '°'] },
-          hint: ['Minimise $\\Delta v_p(\\alpha) + \\Delta v_a(i - \\alpha)$, each from the law of cosines; the two derivatives must balance.', '$\\Delta v_p(\\alpha) + \\Delta v_a(i - \\alpha)$ を最小にします。どちらも余弦定理から求め、2 つの微分がつり合うところです。'],
+          hint: ['Minimize $\\Delta v_p(\\alpha) + \\Delta v_a(i - \\alpha)$, each from the law of cosines; the two derivatives must balance.', '$\\Delta v_p(\\alpha) + \\Delta v_a(i - \\alpha)$ を最小にします。どちらも余弦定理から求め、2 つの微分がつり合うところです。'],
           sol: [[`Perigee: $v_{c1} = ${n(vc(r1), 4)}$ to $v_p = ${n(gto(r1, i, 0).vp, 4)}$ km/s; apogee: $v_a = ${n(gto(r1, i, 0).va, 4)}$ to $v_{c2} = ${n(vc(RGEO), 4)}$ km/s.`, `近地点：$v_{c1} = ${n(vc(r1), 4)}$ から $v_p = ${n(gto(r1, i, 0).vp, 4)}$ km/s、遠地点：$v_a = ${n(gto(r1, i, 0).va, 4)}$ から $v_{c2} = ${n(vc(RGEO), 4)}$ km/s です。`], [`Scanning $\\alpha$ gives the minimum at $\\alpha = ${n(ab / D, 2)}^\\circ$, total $${n(f(ab), 4)}$ km/s against $${n(f(0), 4)}$ km/s with the whole turn at apogee.`, `$\\alpha$ を動かすと $\\alpha = ${n(ab / D, 2)}^\\circ$ で最小になり、総量は $${n(f(ab), 4)}$ km/s です。すべて遠地点で回すと $${n(f(0), 4)}$ km/s です。`], ['A little turn at perigee is almost free because it is small beside the large speed change there.', '近地点での少しの回転は、そこでの大きな速さの変化に比べて小さいので、ほとんどただです。']],
           set: { lat: s[2], inc: s[2], alpha: rd1(ab / D) },
         };
@@ -200,7 +200,7 @@
         q: [`Counting the eastward boost from the Earth's rotation as a saving, how much more $\\Delta v$ does a geostationary mission from ${sA[0]} ($${sA[2]}^\\circ$) need than one from ${sB[0]} ($${sB[2]}^\\circ$)? Both launch due east to a 300 km parking orbit and make the whole plane change at apogee. In m/s (negative if less).`, `地球の自転による東向きの加速を節約として数えると、${sA[1]}（$${sA[2]}^\\circ$）からの静止軌道ミッションは、${sB[1]}（$${sB[2]}^\\circ$）からのものより $\\Delta v$ がどれだけ多く必要ですか。どちらも高度 300 km の待機軌道へ真東に打ち上げ、面の変更はすべて遠地点で行います。m/s で答えてください（少なければ負）。`],
         a: { type: 'num', v: diff, tol: Math.max(1, Math.abs(diff) * 0.005), unit: ['m/s', 'm/s'] },
         hint: ['Two effects: the apogee burn grows with the latitude, and the rotation boost $465.1\\cos\\varphi$ m/s shrinks with it.', '効果は 2 つあります。遠地点の噴射は緯度とともに大きくなり、自転による加速 $465.1\\cos\\varphi$ m/s は緯度とともに小さくなります。'],
-        sol: [[`Apogee burns: $${n(ga.dva, 4)}$ and $${n(gb.dva, 4)}$ km/s; the perigee burns are equal.`, `遠地点の噴射は $${n(ga.dva, 4)}$ と $${n(gb.dva, 4)}$ km/s で、近地点の噴射は同じです。`], [`Rotation boosts: $${n(1000 * VROT * Math.cos(sA[2] * D), 4)}$ and $${n(1000 * VROT * Math.cos(sB[2] * D), 4)}$ m/s.`, `自転による加速は $${n(1000 * VROT * Math.cos(sA[2] * D), 4)}$ と $${n(1000 * VROT * Math.cos(sB[2] * D), 4)}$ m/s です。`], [`Difference $${n((ga.dva - gb.dva) * 1000, 4)} + ${n(1000 * VROT * (Math.cos(sB[2] * D) - Math.cos(sA[2] * D)), 4)} = ${n(diff, 4)}$ m/s; the plane change dominates, which is why geostationary launchers favour sites near the equator.`, `差は $${n((ga.dva - gb.dva) * 1000, 4)} + ${n(1000 * VROT * (Math.cos(sB[2] * D) - Math.cos(sA[2] * D)), 4)} = ${n(diff, 4)}$ m/s です。面の変更の効果が大きく、そのため静止軌道の打ち上げには赤道に近い発射場が好まれます。`]],
+        sol: [[`Apogee burns: $${n(ga.dva, 4)}$ and $${n(gb.dva, 4)}$ km/s; the perigee burns are equal.`, `遠地点の噴射は $${n(ga.dva, 4)}$ と $${n(gb.dva, 4)}$ km/s で、近地点の噴射は同じです。`], [`Rotation boosts: $${n(1000 * VROT * Math.cos(sA[2] * D), 4)}$ and $${n(1000 * VROT * Math.cos(sB[2] * D), 4)}$ m/s.`, `自転による加速は $${n(1000 * VROT * Math.cos(sA[2] * D), 4)}$ と $${n(1000 * VROT * Math.cos(sB[2] * D), 4)}$ m/s です。`], [`Difference $${n((ga.dva - gb.dva) * 1000, 4)} + ${n(1000 * VROT * (Math.cos(sB[2] * D) - Math.cos(sA[2] * D)), 4)} = ${n(diff, 4)}$ m/s; the plane change dominates, which is why geostationary launchers favor sites near the equator.`, `差は $${n((ga.dva - gb.dva) * 1000, 4)} + ${n(1000 * VROT * (Math.cos(sB[2] * D) - Math.cos(sA[2] * D)), 4)} = ${n(diff, 4)}$ m/s です。面の変更の効果が大きく、そのため静止軌道の打ち上げには赤道に近い発射場が好まれます。`]],
         set: { lat: sA[2], inc: sA[2], alpha: 0 },
       };
     },

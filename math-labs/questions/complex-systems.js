@@ -130,8 +130,8 @@
         return {
           q: [`A cell ${names[where][0]} of the grid topples once. How many grains leave the pile over the boundary?`, `格子の${names[where][1]}のセルが一回崩れます。境界を越えて砂山から失われる砂粒はいくつですか。`],
           a: { type: 'int', v: where },
-          hint: ['A toppling sends one grain to each of the four neighbours; missing neighbours mean grains lost.', '崩れると四つの隣に一粒ずつ送ります。隣がなければその粒は失われます。'],
-          sol: [[`The cell loses 4 grains and has ${4 - where} neighbours on the grid.`, `セルは 4 粒を失い、格子上の隣は ${4 - where} 個です。`], [`So ${where} grain${where === 1 ? '' : 's'} fall off. Only the boundary dissipates: without it the pile could never settle.`, `したがって ${where} 粒が落ちます。散逸は境界でしか起きず、境界がなければ砂山は決して落ち着けません。`]],
+          hint: ['A toppling sends one grain to each of the four neighbors; missing neighbors mean grains lost.', '崩れると四つの隣に一粒ずつ送ります。隣がなければその粒は失われます。'],
+          sol: [[`The cell loses 4 grains and has ${4 - where} neighbors on the grid.`, `セルは 4 粒を失い、格子上の隣は ${4 - where} 個です。`], [`So ${where} grain${where === 1 ? '' : 's'} fall off. Only the boundary dissipates: without it the pile could never settle.`, `したがって ${where} 粒が落ちます。散逸は境界でしか起きず、境界がなければ砂山は決して落ち着けません。`]],
         };
       }
       if (form === 1) {
@@ -160,7 +160,7 @@
       if (form === 0) return {
         q: [`Heights on a $3 \\times 3$ grid with open boundaries: $${gridB(z, Ls)}$. A grain lands on row ${i + 1}, column ${j + 1}. How many topplings does the avalanche contain?`, `開いた境界をもつ $3 \\times 3$ の格子の高さは $${gridB(z, Ls)}$ です。第 ${i + 1} 行、第 ${j + 1} 列に一粒落ちます。雪崩には何回の崩壊が含まれますか。`],
         a: { type: 'int', v: res.topples },
-        hint: ['Topple any cell with 4 or more, one grain to each neighbour, and repeat until every cell is below 4. The order does not matter.', '4 以上のセルを崩して隣に一粒ずつ配り、すべてのセルが 4 未満になるまで繰り返します。順序は関係ありません。'],
+        hint: ['Topple any cell with 4 or more, one grain to each neighbor, and repeat until every cell is below 4. The order does not matter.', '4 以上のセルを崩して隣に一粒ずつ配り、すべてのセルが 4 未満になるまで繰り返します。順序は関係ありません。'],
         sol: [[`After the avalanche the heights are $${gridB(res.z, Ls)}$.`, `雪崩の後の高さは $${gridB(res.z, Ls)}$ です。`], [`Topplings: ${res.topples}; grains lost over the edge: ${res.lost}.`, `崩壊は ${res.topples} 回、端から失われた砂粒は ${res.lost} 粒です。`], ['Check: grains before $+1$ $=$ grains after $+$ grains lost. The abelian property guarantees the same count whatever order you topple in.', '確認：前の砂粒 $+1$ $=$ 後の砂粒 $+$ 失われた砂粒です。アーベル性により、どの順で崩しても回数は同じです。']],
       };
       return {
@@ -188,7 +188,7 @@
         return {
           q: [`Every cell of a $4 \\times 4$ grid holds 3 grains. One grain lands on row ${i + 1}, column ${j + 1}. ${k ? 'How many grains fall off the edge?' : 'How many topplings follow?'}`, `$4 \\times 4$ の格子のすべてのセルに 3 粒あります。第 ${i + 1} 行、第 ${j + 1} 列に一粒落ちます。${k ? '端から落ちる砂粒はいくつですか。' : '何回の崩壊が続きますか。'}`],
           a: { type: 'int', v: k ? res.lost : res.topples },
-          hint: ['Every cell is at the brink, so the first toppling sets off its neighbours, and so on. Count carefully, or use symmetry.', 'どのセルも崩れる寸前なので、最初の崩壊が隣を崩し、それが続きます。注意深く数えるか、対称性を使います。'],
+          hint: ['Every cell is at the brink, so the first toppling sets off its neighbors, and so on. Count carefully, or use symmetry.', 'どのセルも崩れる寸前なので、最初の崩壊が隣を崩し、それが続きます。注意深く数えるか、対称性を使います。'],
           sol: [[`The avalanche ends with heights $${gridB(res.z, Ls)}$.`, `雪崩は高さ $${gridB(res.z, Ls)}$ で終わります。`], [`${res.topples} topplings and ${res.lost} grains lost; check $48 + 1 = ${res.z.reduce((a, b) => a + b, 0)} + ${res.lost}$.`, `崩壊は ${res.topples} 回、失われた砂粒は ${res.lost} 粒です。$48 + 1 = ${res.z.reduce((a, b) => a + b, 0)} + ${res.lost}$ で確かめられます。`], ['The all-3 pile is the most loaded stable state, and a single grain sweeps the whole grid: every cell topples.', 'すべて 3 の砂山は最も重い安定状態で、一粒の砂が格子全体を掃き、すべてのセルが崩れます。']],
         };
       }
@@ -234,7 +234,7 @@
       if (form === 0) {
         const p = r.step(0.1, 0.9, 0.05), v = p * (1 - p) ** 4;
         return {
-          q: [`At $p = ${n(p)}$, what is the probability that a given interior site forms a cluster on its own (open, with all four neighbours closed)?`, `$p = ${n(p)}$ のとき、ある内部のサイトが単独でクラスターをなす（開いていて、四つの隣がすべて閉じている）確率はいくつですか。`],
+          q: [`At $p = ${n(p)}$, what is the probability that a given interior site forms a cluster on its own (open, with all four neighbors closed)?`, `$p = ${n(p)}$ のとき、ある内部のサイトが単独でクラスターをなす（開いていて、四つの隣がすべて閉じている）確率はいくつですか。`],
           a: { type: 'num', v, tol: 5e-5 },
           hint: ['Five independent sites, each with its own state.', '独立な五つのサイトがそれぞれの状態をとります。'],
           sol: [[`$p(1 - p)^4 = ${n(p)}\\cdot ${n(1 - p)}^4 = ${n(v, 5)}$.`, `$p(1 - p)^4 = ${n(p)}\\cdot ${n(1 - p)}^4 = ${n(v, 5)}$ です。`], [`Multiplied by $L^2$ it predicts the number of isolated sites. It peaks at $p = 1/5$ and is tiny near $p_c$, where clusters have merged.`, `$L^2$ を掛けると孤立サイトの数の予測になります。$p = 1/5$ で最大となり、クラスターが合体した $p_c$ 付近ではごく小さくなります。`]],
@@ -252,7 +252,7 @@
       }
       const z = r.pick([3, 4, 5, 6]);
       return {
-        q: [`On a tree in which every site has $z = ${z}$ neighbours (a Bethe lattice), what is the site percolation threshold $p_c$?`, `どのサイトも $z = ${z}$ 個の隣をもつ木（ベーテ格子）で、サイトパーコレーションの閾値 $p_c$ はいくつですか。`],
+        q: [`On a tree in which every site has $z = ${z}$ neighbors (a Bethe lattice), what is the site percolation threshold $p_c$?`, `どのサイトも $z = ${z}$ 個の隣をもつ木（ベーテ格子）で、サイトパーコレーションの閾値 $p_c$ はいくつですか。`],
         a: { type: 'num', v: 1 / (z - 1), show: frac(1, z - 1) },
         hint: ['Follow a path outward: each new site offers $z - 1$ fresh branches. The cluster is infinite if the expected number of open children exceeds 1.', '外へ向かう経路をたどると、新しいサイトごとに $z - 1$ 本の新しい枝があります。開いた子の期待数が 1 を超えればクラスターは無限です。'],
         sol: [[`Expected open branches per step: $(z - 1)p$. A branching process survives when this exceeds $1$.`, `一段あたりの開いた枝の期待数は $(z - 1)p$ です。分岐過程はこれが $1$ を超えると生き残ります。`], [`$p_c = 1/(z - 1) = ${frac(1, z - 1)}$. The square lattice also has $z = 4$, but its loops waste connections, so its $p_c = 0.5927$ is higher than the tree's $\\tfrac13$.`, `$p_c = 1/(z - 1) = ${frac(1, z - 1)}$ です。正方格子も $z = 4$ ですが、ループが接続を無駄にするので、$p_c = 0.5927$ は木の $\\tfrac13$ より大きくなります。`]],
@@ -309,7 +309,7 @@
           q: [`At density $\\rho = ${n(rho)}$, how many other particles do you expect within the interaction radius $R = 1$ of a given particle, if positions are uniform?`, `密度 $\\rho = ${n(rho)}$ で位置が一様なとき、ある粒子の相互作用半径 $R = 1$ 以内にいる他の粒子の数の期待値はいくつですか。`],
           a: { type: 'num', v: PI * rho, tol: 0.01 },
           hint: ['Density times the area of the disc.', '密度に円板の面積を掛けます。'],
-          sol: [[`$\\rho\\,\\pi R^2 = ${n(rho)}\\pi = ${n(PI * rho, 4)}$.`, `$\\rho\\,\\pi R^2 = ${n(rho)}\\pi = ${n(PI * rho, 4)}$ です。`], ['More neighbours means each heading averages more information, so noise is suppressed better: that is why density helps the flock to order.', '隣が多いほど各向きはより多くの情報を平均するので、ノイズをよく抑えられます。密度が群れの秩序を助けるのはこのためです。']],
+          sol: [[`$\\rho\\,\\pi R^2 = ${n(rho)}\\pi = ${n(PI * rho, 4)}$.`, `$\\rho\\,\\pi R^2 = ${n(rho)}\\pi = ${n(PI * rho, 4)}$ です。`], ['More neighbors means each heading averages more information, so noise is suppressed better: that is why density helps the flock to order.', '隣が多いほど各向きはより多くの情報を平均するので、ノイズをよく抑えられます。密度が群れの秩序を助けるのはこのためです。']],
           set: { rho },
         };
       }
@@ -330,14 +330,14 @@
           q: [`The noise adds an angle drawn uniformly from $[-\\eta/2, \\eta/2]$ with $\\eta = ${n(eta)}$. A perfectly aligned flock takes one step: by what factor does its polarization shrink on average?`, `ノイズは $[-\\eta/2, \\eta/2]$ から一様に選んだ角度を加えます（$\\eta = ${n(eta)}$）。完全にそろった群れが一ステップ進むと、分極は平均して何倍になりますか。`],
           a: { type: 'num', v: m, tol: 2e-3 },
           hint: ['Each heading becomes $\\theta + \\xi$; the mean velocity shrinks by $\\langle\\cos\\xi\\rangle$.', '各向きは $\\theta + \\xi$ になり、平均速度は $\\langle\\cos\\xi\\rangle$ 倍に縮みます。'],
-          sol: [[`$\\langle\\cos\\xi\\rangle = \\dfrac1\\eta\\displaystyle\\int_{-\\eta/2}^{\\eta/2}\\cos\\xi\\,d\\xi = \\dfrac{2\\sin(\\eta/2)}{\\eta}$.`, `$\\langle\\cos\\xi\\rangle = \\dfrac1\\eta\\displaystyle\\int_{-\\eta/2}^{\\eta/2}\\cos\\xi\\,d\\xi = \\dfrac{2\\sin(\\eta/2)}{\\eta}$ です。`], [`$= 2\\sin(${n(eta / 2)})/${n(eta)} = ${n(m, 4)}$. Alignment restores order each step; whether it wins depends on how many neighbours are averaged against this loss.`, `$= 2\\sin(${n(eta / 2)})/${n(eta)} = ${n(m, 4)}$ です。整列は毎ステップ秩序を回復します。それが勝つかどうかは、この損失に対して何個の隣を平均するかによります。`]],
+          sol: [[`$\\langle\\cos\\xi\\rangle = \\dfrac1\\eta\\displaystyle\\int_{-\\eta/2}^{\\eta/2}\\cos\\xi\\,d\\xi = \\dfrac{2\\sin(\\eta/2)}{\\eta}$.`, `$\\langle\\cos\\xi\\rangle = \\dfrac1\\eta\\displaystyle\\int_{-\\eta/2}^{\\eta/2}\\cos\\xi\\,d\\xi = \\dfrac{2\\sin(\\eta/2)}{\\eta}$ です。`], [`$= 2\\sin(${n(eta / 2)})/${n(eta)} = ${n(m, 4)}$. Alignment restores order each step; whether it wins depends on how many neighbors are averaged against this loss.`, `$= 2\\sin(${n(eta / 2)})/${n(eta)} = ${n(m, 4)}$ です。整列は毎ステップ秩序を回復します。それが勝つかどうかは、この損失に対して何個の隣を平均するかによります。`]],
           set: { eta },
         };
       }
       if (form === 1) {
         const ang = Array.from({ length: 3 }, () => r.step(-90, 90, 10)), c = ang.reduce((a, x) => a + Math.cos(rad(x)), 0), s = ang.reduce((a, x) => a + Math.sin(rad(x)), 0), th = deg(Math.atan2(s, c));
         return {
-          q: [`With no noise, a particle and its two neighbours have headings $${ang.map((x) => x + '^\\circ').join(', ')}$. What is the particle's new heading after one Vicsek update, in degrees?`, `ノイズがないとき、ある粒子とその二つの隣の向きは $${ang.map((x) => x + '^\\circ').join(', ')}$ です。ヴィチェックの一回の更新の後の粒子の向きは何度ですか。`],
+          q: [`With no noise, a particle and its two neighbors have headings $${ang.map((x) => x + '^\\circ').join(', ')}$. What is the particle's new heading after one Vicsek update, in degrees?`, `ノイズがないとき、ある粒子とその二つの隣の向きは $${ang.map((x) => x + '^\\circ').join(', ')}$ です。ヴィチェックの一回の更新の後の粒子の向きは何度ですか。`],
           a: { type: 'num', v: th, tol: 0.1, unit: ['°', '°'] },
           hint: ['The update takes the direction of the vector sum, not the arithmetic mean of the angles.', '更新はベクトル和の向きをとります。角度の算術平均ではありません。'],
           sol: [[`$\\sum\\cos = ${n(c, 4)}$, $\\sum\\sin = ${n(s, 4)}$.`, `$\\sum\\cos = ${n(c, 4)}$、$\\sum\\sin = ${n(s, 4)}$ です。`], [`$\\theta' = \\operatorname{atan2}(${n(s, 4)}, ${n(c, 4)}) = ${n(th, 3)}^\\circ$, close to but not equal to the plain average $${n((ang[0] + ang[1] + ang[2]) / 3, 4)}^\\circ$.`, `$\\theta' = \\operatorname{atan2}(${n(s, 4)}, ${n(c, 4)}) = ${n(th, 3)}^\\circ$ で、単純な平均 $${n((ang[0] + ang[1] + ang[2]) / 3, 4)}^\\circ$ に近いですが等しくはありません。`]],

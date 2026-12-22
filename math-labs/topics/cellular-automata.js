@@ -152,7 +152,7 @@
       if (st.key !== key) { st.rows = evolve(rule, v.init === 0 ? W : randomRow(W, 17), R); st.key = key; }
       const rows = st.rows, col = L.colours();
       // the rule as eight icons: neighbourhood 111 first, output below; click an output to flip that bit
-      L.h('p', 'lab-cap', ctx.host, T(`Rule ${rule}: the eight neighbourhoods and their outputs. Click an output cell to change the rule.`, `ルール ${rule}：八つの近傍とその出力です。出力のセルをクリックするとルールが変わります。`));
+      L.h('p', 'lab-cap', ctx.host, T(`Rule ${rule}: the eight neighborhoods and their outputs. Click an output cell to change the rule.`, `ルール ${rule}：八つの近傍とその出力です。出力のセルをクリックするとルールが変わります。`));
       const icon = L.fig(ctx.host, { x: [0, 96], y: [0, 9], axes: false, grid: false, equal: true, maxH: 90 });
       const cell = (x, y, on, o = {}) => icon.rect(x, y, 2.6, 2.6, Object.assign({ c: 'muted', w: 0.8, fill: on ? 'ink' : 'plate', fo: on ? 0.95 : 1, layer: 'main' }, o));
       for (let k = 7; k >= 0; k--) {
@@ -160,7 +160,7 @@
         cell(x, 5.4, a); cell(x + 2.8, 5.4, b); cell(x + 5.6, 5.4, c);
         const r = cell(x + 2.8, 1.2, out, { c: out ? 'hl' : 'muted', w: out ? 1.4 : 0.8, fill: out ? 'hl' : 'plate', fo: out ? 0.9 : 1 });
         const hit = L.el('rect', { x: icon.X(x) - 2, y: icon.Y(9), width: icon.X(x + 8.4) - icon.X(x) + 4, height: icon.Y(0) - icon.Y(9), fill: 'transparent' });
-        clickable(icon, hit, () => ctx.set('rule', rule ^ (1 << k)), T(`Neighbourhood ${a}${b}${c} gives ${out}; click to make it ${1 - out}`, `近傍 ${a}${b}${c} の出力は ${out} です。クリックで ${1 - out} にします`));
+        clickable(icon, hit, () => ctx.set('rule', rule ^ (1 << k)), T(`Neighborhood ${a}${b}${c} gives ${out}; click to make it ${1 - out}`, `近傍 ${a}${b}${c} の出力は ${out} です。クリックで ${1 - out} にします`));
         icon.text(x + 4.2, 8.9, `${a}${b}${c}`, { small: true, c: 'muted', dy: -1 });
         void r;
       }
@@ -183,8 +183,8 @@
         { k: T('density of the last row', '最後の行の密度'), v: fmt(density(last), 3) },
         { k: T('row period', '行の周期'), v: per ? T(`${per.period} from t = ${per.from}`, `${per.period}、t = ${per.from} から`) : T(`none within ${R} rows`, `${R} 行の範囲では見つからず`), tone: per ? 'good' : undefined },
       ], [30, 86, 135, 149].includes(rule)
-        ? T('Rule 30 and its three equivalents: from a single cell the left edge is regular but the centre column passes every statistical test for randomness that has been tried, which is why rule 30 was used as a random number generator.', 'ルール 30 とその三つの同値なルールです。一つのセルから始めると左端は規則的ですが、中央の列はこれまで試されたあらゆるランダム性の統計検定を通過します。ルール 30 が乱数生成器として使われたのはそのためです。')
-        : [90, 165].includes(rule) ? T('Rule 90 is addition mod 2 of the two neighbours, so the diagram is Pascal’s triangle mod 2: a Sierpinski triangle, with 2^s(t) cells alive at time t.', 'ルール 90 は両隣の mod 2 での和なので、図はパスカルの三角形 mod 2、つまりシェルピンスキーの三角形です。時刻 t には 2^s(t) 個のセルが生きています。')
+        ? T('Rule 30 and its three equivalents: from a single cell the left edge is regular but the center column passes every statistical test for randomness that has been tried, which is why rule 30 was used as a random number generator.', 'ルール 30 とその三つの同値なルールです。一つのセルから始めると左端は規則的ですが、中央の列はこれまで試されたあらゆるランダム性の統計検定を通過します。ルール 30 が乱数生成器として使われたのはそのためです。')
+        : [90, 165].includes(rule) ? T('Rule 90 is addition mod 2 of the two neighbors, so the diagram is Pascal’s triangle mod 2: a Sierpinski triangle, with 2^s(t) cells alive at time t.', 'ルール 90 は両隣の mod 2 での和なので、図はパスカルの三角形 mod 2、つまりシェルピンスキーの三角形です。時刻 t には 2^s(t) 個のセルが生きています。')
           : [110, 124, 137, 193].includes(rule) ? T('Rule 110 is the simplest rule proved Turing complete (Cook, 2004): the moving structures are particles whose collisions carry out computation on a periodic background.', 'ルール 110 はチューリング完全であることが証明された最も単純なルールです（クック、2004 年）。動く構造は粒子で、その衝突が周期的な背景の上で計算を行います。')
             : per ? T(`The rows repeat with period ${per.period}, so this rule from this start is periodic: everything after row ${per.from} is a copy of what came before.`, `行は周期 ${per.period} で繰り返すので、この初期行からのこのルールは周期的です。第 ${per.from} 行より後はすべて前の写しです。`)
               : T('No row repeats within the diagram. The four equivalent rule numbers give the same diagram up to a left-right flip or a swap of black and white.', '図の範囲で繰り返す行はありません。四つの同値なルール番号は、左右の反転か白黒の入れ替えを除いて同じ図を与えます。'));

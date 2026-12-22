@@ -135,8 +135,8 @@
       }
       const y = v.y / 1000, lam = v.lam, r0 = v.d / 2000, Rr = radii(y, lam, r0), Lk = klingel(lam, r0), Rc = curveRadius(y, lam, r0), Rmin = curveRadius(WS.flange, lam, r0);
       st.y = y; st.lam = lam; st.r0 = r0; st.Lk = Lk;
-      L.setText(st.cap1, T(tx`A wheelset on standard-gauge track: two coned wheels shrunk onto one steel axle, with brake discs and axle boxes, on flat-bottomed rails, concrete sleepers and ballast. Drag the gold ball to shift the wheelset sideways. The left wheel then rolls on a larger radius \(r_L\) than the right \(r_R\), so it travels further each turn and the wheelset steers back towards the centre and overshoots. The orange line is the path that rolling without slip produces, drawn ${EX} times wider than it is.`, tx`標準軌の軌道に載った輪軸です。2 つの円錐形の車輪が 1 本の鋼の車軸に焼きばめされ、ブレーキディスクと軸箱をもち、平底レール、コンクリート枕木、バラストの上にあります。金色の球をドラッグすると、輪軸が横にずれます。すると左の車輪は右の \(r_R\) より大きな半径 \(r_L\) で転がり、1 回転ごとに長い距離を進むので、輪軸は中心へ向かって向きを変え、行き過ぎます。オレンジの線は、すべりなしに転がるときの経路で、実際の ${EX} 倍の幅で描いています。`));
-      L.setText(st.cap2, T(tx`Klingel's kinematic motion: the centre of the wheelset weaves along the track with wavelength \(\Lambda=2\pi\sqrt{r_0b/\lambda}\). The dashed lines are flange contact.`, tx`クリンゲルの幾何学的蛇行運動です。輪軸の中心は、波長 \(\Lambda=2\pi\sqrt{r_0b/\lambda}\) で軌道に沿って蛇行します。破線はフランジが接触する位置です。`));
+      L.setText(st.cap1, T(tx`A wheelset on standard-gauge track: two coned wheels shrunk onto one steel axle, with brake discs and axle boxes, on flat-bottomed rails, concrete sleepers and ballast. Drag the gold ball to shift the wheelset sideways. The left wheel then rolls on a larger radius \(r_L\) than the right \(r_R\), so it travels further each turn and the wheelset steers back towards the center and overshoots. The orange line is the path that rolling without slip produces, drawn ${EX} times wider than it is.`, tx`標準軌の軌道に載った輪軸です。2 つの円錐形の車輪が 1 本の鋼の車軸に焼きばめされ、ブレーキディスクと軸箱をもち、平底レール、コンクリート枕木、バラストの上にあります。金色の球をドラッグすると、輪軸が横にずれます。すると左の車輪は右の \(r_R\) より大きな半径 \(r_L\) で転がり、1 回転ごとに長い距離を進むので、輪軸は中心へ向かって向きを変え、行き過ぎます。オレンジの線は、すべりなしに転がるときの経路で、実際の ${EX} 倍の幅で描いています。`));
+      L.setText(st.cap2, T(tx`Klingel's kinematic motion: the center of the wheelset weaves along the track with wavelength \(\Lambda=2\pi\sqrt{r_0b/\lambda}\). The dashed lines are flange contact.`, tx`クリンゲルの幾何学的蛇行運動です。輪軸の中心は、波長 \(\Lambda=2\pi\sqrt{r_0b/\lambda}\) で軌道に沿って蛇行します。破線はフランジが接触する位置です。`));
       L.setText(st.cap3, T(tx`The curve the wheelset rounds by rolling alone, \(R=r_0b/(\lambda y)\): the further it shifts, the tighter the curve. Flange contact sets the tightest. Drag the gold point.`, tx`輪軸が転がりだけで曲がれる曲線の半径 \(R=r_0b/(\lambda y)\) です。ずれが大きいほど急な曲線を曲がれます。最も急な曲線はフランジの接触で決まります。金色の点をドラッグしてください。`));
       // 2D: Klingel path and the radius curve
       st.g2.replaceChildren(); st.g3.replaceChildren();
@@ -162,7 +162,7 @@
         { k: T(tx`curve rounded by rolling \(R\)`, tx`転がりで曲がれる半径 \(R\)`), v: y === 0 ? T('straight', '直線') : tx`\(${fmt(Rc, 0)}\ \mathrm{m}\)`, tone: 'key' },
         { k: T(tx`Klingel wavelength \(\Lambda\)`, tx`クリンゲル波長 \(\Lambda\)`), v: tx`\(${fmt(Lk, 2)}\ \mathrm{m}\)` },
         { k: T('tightest curve before flange contact', 'フランジ接触前の最小曲線半径'), v: tx`\(${fmt(Rmin, 0)}\ \mathrm{m}\)` },
-      ], T('A cylinder rolls in a straight line and a cone rolls in a circle. Two cones joined base to base outward are unstable, but joined with their larger ends inward, as wheels are, they turn back towards the centre whenever they drift. That is why trains stay on the rails without the flanges touching most of the time.', '円柱はまっすぐ転がり、円錐は円を描いて転がります。2 つの円錐を大きい端どうしを外側にしてつなぐと不安定ですが、車輪のように大きい端を内側にしてつなぐと、ずれるたびに中心へ戻ろうとします。列車がほとんどの時間フランジを当てずにレールの上を走れるのは、このためです。'));
+      ], T('A cylinder rolls in a straight line and a cone rolls in a circle. Two cones joined base to base outward are unstable, but joined with their larger ends inward, as wheels are, they turn back towards the center whenever they drift. That is why trains stay on the rails without the flanges touching most of the time.', '円柱はまっすぐ転がり、円錐は円を描いて転がります。2 つの円錐を大きい端どうしを外側にしてつなぐと不安定ですが、車輪のように大きい端を内側にしてつなぐと、ずれるたびに中心へ戻ろうとします。列車がほとんどの時間フランジを当てずにレールの上を走れるのは、このためです。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.5, maxH: 540, camera: (ctx.host.clientWidth || 900) < 560 ? [-3.0, -2.9, 2.0] : [-2.1, -2.35, 1.3], target: [1.1, 0.05, 0.3], fov: 36,
         label: T('3D wheelset on track. Drag to rotate; drag the gold ball to shift the wheelset sideways.', '軌道上の輪軸の 3D 模型。ドラッグで回転でき、金色の球をドラッグすると輪軸が横にずれます。'),
@@ -270,9 +270,9 @@
       const V = v.V / 3.6, lam = v.lam, kp = v.kp * 1e6, Lk = klingel(lam), Vc = vCrit(lam, kp), H = huntingMode(V, lam, kp), hunting = H.sigma > 0;
       const X = clamp(7 * Lk, 100, 240), sim = simulate(V, lam, kp, 0.003, X, { n: 500 });
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(tx`A wheelset held to its bogie frame by springs, released 3 mm off centre at this speed. Creep forces at the contacts, not inertia, steer it at low speed; at high speed its own mass and yaw inertia lag behind the steering, and above the critical speed every swing is bigger than the last until the flanges strike. The dashed curve is Klingel's pure-rolling path.`, tx`ばねで台車枠につながれた輪軸を、この速度で中心から 3 mm ずらして放します。低速では、輪軸を操舵するのは慣性ではなく接触点のクリープ力です。高速では輪軸自身の質量とヨー慣性が操舵に遅れ、危険速度を超えると振れは毎回大きくなり、ついにはフランジが当たります。破線はクリンゲルの純転がりの経路です。`));
+      L.h('p', 'lab-cap', c1, T(tx`A wheelset held to its bogie frame by springs, released 3 mm off center at this speed. Creep forces at the contacts, not inertia, steer it at low speed; at high speed its own mass and yaw inertia lag behind the steering, and above the critical speed every swing is bigger than the last until the flanges strike. The dashed curve is Klingel's pure-rolling path.`, tx`ばねで台車枠につながれた輪軸を、この速度で中心から 3 mm ずらして放します。低速では、輪軸を操舵するのは慣性ではなく接触点のクリープ力です。高速では輪軸自身の質量とヨー慣性が操舵に遅れ、危険速度を超えると振れは毎回大きくなり、ついにはフランジが当たります。破線はクリンゲルの純転がりの経路です。`));
       const yr = clamp(Math.ceil(Math.max(...sim.map((q) => Math.abs(q.y * 1000)))) + 1, 10, 24);
-      const f = L.fig(c1, { x: [0, X], y: [-yr, yr], aspect: 0.6, maxH: 330, xlabel: T(tx`distance travelled \(x\) (m)`, tx`走行距離 \(x\)（m）`), ylabel: tx`\(y\) (mm)` });
+      const f = L.fig(c1, { x: [0, X], y: [-yr, yr], aspect: 0.6, maxH: 330, xlabel: T(tx`distance traveled \(x\) (m)`, tx`走行距離 \(x\)（m）`), ylabel: tx`\(y\) (mm)` });
       f.hline(0, { c: 'muted', w: 1 });
       for (const sg of [1, -1]) f.hline(sg * WS.flange * 1000, { c: 'c4', dash: '5 4', w: 1.4 });
       f.text(X, WS.flange * 1000, T('flange contact', 'フランジ接触'), { small: true, anchor: 'end', dy: -6, layer: 'main' });
@@ -299,7 +299,7 @@
         { k: T(tx`hunting mode: frequency, damping ratio \(\zeta\)`, tx`蛇行動モード：振動数、減衰比 \(\zeta\)`), v: tx`\(${fmt(H.f, 2)}\ \mathrm{Hz},\ ${fmt(H.zeta, 3)}\)`, tone: hunting ? 'warn' : 'good' },
       ], hunting
         ? T('Above the critical speed the wheelset feeds energy from forward motion into its sideways swing. The linear model would grow without bound; here the flanges stop it, and the wheelset slams from rail to rail in a limit cycle. Lower conicity or stiffer yaw springs raise the critical speed.', '危険速度を超えると、輪軸は前進の運動からエネルギーを取り込み、横の振れに注ぎます。線形モデルでは際限なく大きくなりますが、ここではフランジがそれを止め、輪軸はレールからレールへとぶつかるリミットサイクルに入ります。円錐度を下げるか、ヨーのばねを硬くすると危険速度が上がります。')
-        : T('Below the critical speed the creep forces damp the swing, and the wheelset settles back to the centre line. Worn wheels have higher effective conicity, which is why reprofiling them restores the speed a train can safely run at.', '危険速度より下では、クリープ力が振れを減衰させ、輪軸は中心線に戻ります。摩耗した車輪は実効的な円錐度が大きいので、車輪を削り直すと、列車が安全に走れる速度が回復します。'));
+        : T('Below the critical speed the creep forces damp the swing, and the wheelset settles back to the center line. Worn wheels have higher effective conicity, which is why reprofiling them restores the speed a train can safely run at.', '危険速度より下では、クリープ力が振れを減衰させ、輪軸は中心線に戻ります。摩耗した車輪は実効的な円錐度が大きいので、車輪を削り直すと、列車が安全に走れる速度が回復します。'));
       ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => { const k = clamp(t / 5, 0, 1); frame(k); lab.textContent = T(`${fmt(k * X, 0)} m of ${fmt(X, 0)} m, ${fmt(k * X / V, 2)} s`, `${fmt(X, 0)} m のうち ${fmt(k * X, 0)} m、${fmt(k * X / V, 2)} s`); return t < 5; }, { autoplay: false, once: true, initialT: 1e6, duration: 5 });
     },
   };
@@ -334,7 +334,7 @@
       f.seg(top, tip, { c: 'ink', w: 1.6 }); f.circle(tip[0], tip[1], 0.09, { c: 'hl', fill: 'hl', fo: 0.9, w: 1 });
       f.arrow(tip, [tip[0], tip[1] - 0.75], { c: 'c3', w: 2 }); f.arrow(tip, [tip[0] + 0.75 * C.ac / G, tip[1]], { c: 'c2', w: 2 });
       f.text(tip[0] + 0.1, tip[1] - 0.6, tx`\(g\)`, { small: true, anchor: 'start', layer: 'main' }); f.text(tip[0] + 0.75 * C.ac / G + 0.08, tip[1] + 0.05, tx`\(V^2/R\)`, { small: true, anchor: 'start', layer: 'main' });
-      f.text(-1.9, 4.35, T('curve centre ←', '← 曲線の中心'), { small: true, anchor: 'start', layer: 'main' });
+      f.text(-1.9, 4.35, T('curve center ←', '← 曲線の中心'), { small: true, anchor: 'start', layer: 'main' });
       const out = rot([Gt / 2, 0]);
       f.text(out[0] + 0.2, out[1] - 0.12, tx`\(E=${fmt(v.E, 0)}\) mm`, { small: true, anchor: 'start', layer: 'main' });
       f.handle(out[0], out[1], { c: 'hl', axis: 'y', bounds: [out[0], out[0], 0, 0.18], label: tx`\(E\)`, onDrag: (x, yy) => ctx.set('E', clamp(Math.round((yy * 1000) / 5) * 5, 0, 180)) });

@@ -29,7 +29,7 @@
       }
       const Dl = r.step(2000, 9000, 100), KG = r.step(4, 6, 0.1), w = r.step(20, 200, 10), z = r.step(8, 14, 0.5), KG2 = (Dl * KG + w * z) / (Dl + w);
       return {
-        q: [`A ship of $${Dl}$ t with $KG = ${n(KG, 1)}$ m loads $${w}$ t whose centre of gravity is $${n(z, 1)}$ m above the keel. What is the new $KG$, in metres to three decimals?`, `$KG = ${n(KG, 1)}$ m、$${Dl}$ t の船が、重心がキールから $${n(z, 1)}$ m の高さにある $${w}$ t の荷を積みます。新しい $KG$ は何メートルですか。小数第 3 位まで答えてください。`],
+        q: [`A ship of $${Dl}$ t with $KG = ${n(KG, 1)}$ m loads $${w}$ t whose center of gravity is $${n(z, 1)}$ m above the keel. What is the new $KG$, in meters to three decimals?`, `$KG = ${n(KG, 1)}$ m、$${Dl}$ t の船が、重心がキールから $${n(z, 1)}$ m の高さにある $${w}$ t の荷を積みます。新しい $KG$ は何メートルですか。小数第 3 位まで答えてください。`],
         a: { type: 'num', v: KG2, tol: 0.0006, unit: ['m', 'm'] },
         hint: ['Take moments about the keel.', 'キールのまわりのモーメントをとります。'],
         sol: [[`$KG' = \\dfrac{${Dl}\\times${n(KG, 1)} + ${w}\\times${n(z, 1)}}{${Dl} + ${w}} = \\dfrac{${n(Dl * KG + w * z, 1)}}{${Dl + w}}$.`, `$KG' = \\dfrac{${Dl}\\times${n(KG, 1)} + ${w}\\times${n(z, 1)}}{${Dl} + ${w}} = \\dfrac{${n(Dl * KG + w * z, 1)}}{${Dl + w}}$ です。`], [`$KG' = ${n(KG2, 3)}$ m: a rise of ${n((KG2 - KG) * 100, 1)} cm, taken straight off GM.`, `$KG' = ${n(KG2, 3)}$ m で、${n((KG2 - KG) * 100, 1)} cm 上がり、その分だけ GM が減ります。`]],
@@ -49,7 +49,7 @@
       const l = r.step(6, 20, 1), b = r.step(4, 16, 1), V = r.step(2000, 9000, 100), rl = r.pick([1.0, 1.025, 0.85]), loss = (rl * l * b ** 3) / 12 / (RHO * V);
       const liq = { 1: ['fresh water', '真水'], 1.025: ['sea water', '海水'], 0.85: ['fuel oil (0.85 t/m³)', '燃料油（0.85 t/m³）'] }[rl];
       return {
-        q: [`A slack tank $${l}$ m long and $${b}$ m wide holds ${liq[0]}. The ship displaces $${V}$ m³ of sea water. By how much does the free surface reduce $GM$? In metres, three decimals.`, `長さ $${l}$ m、幅 $${b}$ m の液面が自由なタンクに${liq[1]}が入っています。船は $${V}$ m³ の海水を押しのけています。自由表面によって $GM$ はどれだけ減りますか。メートルで、小数第 3 位まで答えてください。`],
+        q: [`A slack tank $${l}$ m long and $${b}$ m wide holds ${liq[0]}. The ship displaces $${V}$ m³ of sea water. By how much does the free surface reduce $GM$? In meters, three decimals.`, `長さ $${l}$ m、幅 $${b}$ m の液面が自由なタンクに${liq[1]}が入っています。船は $${V}$ m³ の海水を押しのけています。自由表面によって $GM$ はどれだけ減りますか。メートルで、小数第 3 位まで答えてください。`],
         a: { type: 'num', v: loss, tol: 0.0006, unit: ['m', 'm'] },
         hint: ['$GG\' = \\rho_l\\, i/(\\rho\\nabla)$ with $i = l\\,b^3/12$.', '$GG\' = \\rho_l\\, i/(\\rho\\nabla)$、$i = l\\,b^3/12$ です。'],
         sol: [[`$i = ${l}\\times${b}^3/12 = ${n((l * b ** 3) / 12, 1)}$ m⁴.`, `$i = ${l}\\times${b}^3/12 = ${n((l * b ** 3) / 12, 1)}$ m⁴ です。`], [`$GG' = ${rl}\\times${n((l * b ** 3) / 12, 1)}/(1.025\\times${V}) = ${n(loss, 3)}$ m. The depth of liquid does not enter, only the breadth of its surface, and that cubed.`, `$GG' = ${rl}\\times${n((l * b ** 3) / 12, 1)}/(1.025\\times${V}) = ${n(loss, 3)}$ m です。液体の深さは効かず、効くのは表面の幅だけで、それも 3 乗で効きます。`]],
@@ -60,7 +60,7 @@
       if (form === 0) {
         const Dl = r.step(3000, 9000, 100), GM = r.step(0.5, 1.5, 0.05), w = r.step(20, 100, 10), pm = r.pick([2, 3, 4, 5]), y = ((Dl + w) * GM * Math.tan(pm * DEG)) / w;
         return {
-          q: [`A ship that will displace $${Dl + w}$ t with $GM = ${n(GM, 2)}$ m must not heel more than $${pm}^\\circ$. How far from the centreline can a $${w}$ t load be placed? In metres, two decimals.`, `排水量が $${Dl + w}$ t、$GM = ${n(GM, 2)}$ m になる船は、$${pm}^\\circ$ を超えて傾いてはなりません。$${w}$ t の荷は中心線からどこまで離して置けますか。メートルで、小数第 2 位まで答えてください。`],
+          q: [`A ship that will displace $${Dl + w}$ t with $GM = ${n(GM, 2)}$ m must not heel more than $${pm}^\\circ$. How far from the centreline can a $${w}$ t load be placed? In meters, two decimals.`, `排水量が $${Dl + w}$ t、$GM = ${n(GM, 2)}$ m になる船は、$${pm}^\\circ$ を超えて傾いてはなりません。$${w}$ t の荷は中心線からどこまで離して置けますか。メートルで、小数第 2 位まで答えてください。`],
           a: { type: 'num', v: y, tol: 0.006, unit: ['m', 'm'] },
           hint: ['Invert $\\tan\\varphi = w\\,y/(\\Delta\\,GM)$.', '$\\tan\\varphi = w\\,y/(\\Delta\\,GM)$ を逆に解きます。'],
           sol: [[`$y = \\Delta\\,GM\\tan\\varphi/w = ${Dl + w}\\times${n(GM, 2)}\\times\\tan${pm}^\\circ/${w}$.`, `$y = \\Delta\\,GM\\tan\\varphi/w = ${Dl + w}\\times${n(GM, 2)}\\times\\tan${pm}^\\circ/${w}$ です。`], [`$y = ${n(y, 2)}$ m${y > 7 ? ', more than half a typical beam: the limit would not bind' : ''}.`, `$y = ${n(y, 2)}$ m です${y > 7 ? '。一般的な船幅の半分を超えるので、この制限は実際には効きません' : ''}。`]],
@@ -141,7 +141,7 @@
       if (form === 0) {
         const GM = r.step(0.3, 1.5, 0.05), ph = r.pick([10, 15, 20]), A = (GM * (ph * DEG) ** 2) / 2;
         return {
-          q: [`For small angles $GZ \\approx GM\\,\\varphi$. With $GM = ${n(GM, 2)}$ m, estimate the area under the curve up to $${ph}^\\circ$, in metre radians, four decimals.`, `小さな角度では $GZ \\approx GM\\,\\varphi$ です。$GM = ${n(GM, 2)}$ m のとき、$${ph}^\\circ$ までの曲線の下の面積をメートル・ラジアンで見積もってください。小数第 4 位まで答えてください。`],
+          q: [`For small angles $GZ \\approx GM\\,\\varphi$. With $GM = ${n(GM, 2)}$ m, estimate the area under the curve up to $${ph}^\\circ$, in meter radians, four decimals.`, `小さな角度では $GZ \\approx GM\\,\\varphi$ です。$GM = ${n(GM, 2)}$ m のとき、$${ph}^\\circ$ までの曲線の下の面積をメートル・ラジアンで見積もってください。小数第 4 位まで答えてください。`],
           a: { type: 'num', v: A, tol: 0.00006, unit: ['m rad', 'm rad'] },
           hint: ['The area of the triangle under a straight line: $\\tfrac12GM\\,\\varphi^2$ with $\\varphi$ in radians.', '直線の下の三角形の面積で、$\\varphi$ をラジアンにして $\\tfrac12GM\\,\\varphi^2$ です。'],
           sol: [[`$\\varphi = ${ph}^\\circ = ${n(ph * DEG, 4)}$ rad.`, `$\\varphi = ${ph}^\\circ = ${n(ph * DEG, 4)}$ rad です。`], [`Area $= \\tfrac12\\times${n(GM, 2)}\\times${n(ph * DEG, 4)}^2 = ${n(A, 4)}$ m rad; multiplied by the displacement in newtons it is the work needed to heel the ship that far.`, `面積は $\\tfrac12\\times${n(GM, 2)}\\times${n(ph * DEG, 4)}^2 = ${n(A, 4)}$ m rad です。ニュートンで表した排水量を掛けると、船をそこまで傾けるのに必要な仕事になります。`]],
@@ -181,7 +181,7 @@
       }
       const Tw = r.step(4, 20, 0.5), lam = (G * Tw * Tw) / TAU;
       return {
-        q: [`How long are deep-water waves of period $${n(Tw, 1)}$ s? Metres, to the nearest metre.`, `周期 $${n(Tw, 1)}$ s の深水波の波長は何メートルですか。1 m の位まで答えてください。`],
+        q: [`How long are deep-water waves of period $${n(Tw, 1)}$ s? Meters, to the nearest meter.`, `周期 $${n(Tw, 1)}$ s の深水波の波長は何メートルですか。1 m の位まで答えてください。`],
         a: { type: 'num', v: lam, tol: 0.6, unit: ['m', 'm'] },
         hint: ['$\\lambda = gT^2/2\\pi$ for deep water.', '深水波では $\\lambda = gT^2/2\\pi$ です。'],
         sol: [[`$\\lambda = 9.81\\times${n(Tw, 1)}^2/2\\pi$.`, `$\\lambda = 9.81\\times${n(Tw, 1)}^2/2\\pi$ です。`], [`$\\lambda = ${n(lam, 0)}$ m${lam > 100 ? ', long compared with an 80 m ship\'s beam, so the ship feels mainly the tilt of the surface' : ''}.`, `$\\lambda = ${n(lam, 0)}$ m です${lam > 100 ? '。船の幅に比べて長いので、船が感じるのは主に水面の傾きです' : ''}。`]],
@@ -193,7 +193,7 @@
       if (form === 0) {
         const B = r.step(10, 32, 0.5), k = 0.38 * B, Tn = r.step(6, 20, 0.5), GM = (TAU * k / Tn) ** 2 / G;
         return {
-          q: [`In harbour a ship of beam $${n(B, 1)}$ m is timed rolling with period $${n(Tn, 1)}$ s. Taking $k = 0.38B$, what is its $GM$? Metres, three decimals.`, `港で、幅 $${n(B, 1)}$ m の船の横揺れ周期を測ると $${n(Tn, 1)}$ s でした。$k = 0.38B$ とすると、$GM$ はいくらですか。メートルで、小数第 3 位まで答えてください。`],
+          q: [`In harbor a ship of beam $${n(B, 1)}$ m is timed rolling with period $${n(Tn, 1)}$ s. Taking $k = 0.38B$, what is its $GM$? Meters, three decimals.`, `港で、幅 $${n(B, 1)}$ m の船の横揺れ周期を測ると $${n(Tn, 1)}$ s でした。$k = 0.38B$ とすると、$GM$ はいくらですか。メートルで、小数第 3 位まで答えてください。`],
           a: { type: 'num', v: GM, tol: 0.0006, unit: ['m', 'm'] },
           hint: ['Square $T_n = 2\\pi k/\\sqrt{g\\,GM}$ and solve for $GM$.', '$T_n = 2\\pi k/\\sqrt{g\\,GM}$ を 2 乗して $GM$ について解きます。'],
           sol: [[`$GM = (2\\pi k/T_n)^2/g$ with $k = ${n(k, 2)}$ m: $2\\pi k/T_n = ${n((TAU * k) / Tn, 4)}$ m/s.`, `$GM = (2\\pi k/T_n)^2/g$ で、$k = ${n(k, 2)}$ m から $2\\pi k/T_n = ${n((TAU * k) / Tn, 4)}$ m/s です。`], [`$GM = ${n(((TAU * k) / Tn) ** 2, 4)}/9.81 = ${n(GM, 3)}$ m${GM < 0.15 ? ': below the 0.15 m minimum, a warning sign' : ''}.`, `$GM = ${n(((TAU * k) / Tn) ** 2, 4)}/9.81 = ${n(GM, 3)}$ m です${GM < 0.15 ? '。最小値 0.15 m を下回り、危険な兆候です' : ''}。`]],
@@ -222,7 +222,7 @@
       if (form === 0) {
         const B = r.step(10, 30, 1), k = 0.38 * B;
         return {
-          q: [`For a ship of beam $${B}$ m with $k = 0.38B$, write the natural roll period in seconds as a function of $x = GM$ in metres ($g = 9.81$).`, `幅 $${B}$ m、$k = 0.38B$ の船について、固有の横揺れ周期（秒）を $x = GM$（メートル）の関数として書いてください（$g = 9.81$）。`],
+          q: [`For a ship of beam $${B}$ m with $k = 0.38B$, write the natural roll period in seconds as a function of $x = GM$ in meters ($g = 9.81$).`, `幅 $${B}$ m、$k = 0.38B$ の船について、固有の横揺れ周期（秒）を $x = GM$（メートル）の関数として書いてください（$g = 9.81$）。`],
           a: { type: 'expr', v: `${(TAU * k).toFixed(6)}/sqrt(9.81*x)`, vars: ['x'], dom: { x: [0.1, 3] }, lhs: ['$T_n =$', '$T_n =$'] },
           hint: ['$T_n = 2\\pi k/\\sqrt{g\\,GM}$ with $k = 0.38B$.', '$k = 0.38B$ として $T_n = 2\\pi k/\\sqrt{g\\,GM}$ です。'],
           sol: [[`$k = 0.38\\times${B} = ${n(k, 2)}$ m.`, `$k = 0.38\\times${B} = ${n(k, 2)}$ m です。`], [`$T_n = 2\\pi\\times${n(k, 2)}/\\sqrt{9.81x}$: quadrupling GM halves the period.`, `$T_n = 2\\pi\\times${n(k, 2)}/\\sqrt{9.81x}$ です。GM を 4 倍にすると周期は半分になります。`]],

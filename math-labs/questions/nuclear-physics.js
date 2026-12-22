@@ -36,7 +36,7 @@
         return {
           q: [which ? `What is the surface term $a_S A^{2/3}$ of the binding energy of $${nuc(A, Z)}$, with $a_S = 17.8$ MeV?` : `What is the volume term $a_V A$ of the binding energy of $${nuc(A, Z)}$, with $a_V = 15.75$ MeV?`, which ? `$a_S = 17.8$ MeV として、$${nuc(A, Z)}$ の結合エネルギーの表面項 $a_S A^{2/3}$ はいくらですか。` : `$a_V = 15.75$ MeV として、$${nuc(A, Z)}$ の結合エネルギーの体積項 $a_V A$ はいくらですか。`],
           a: { type: 'num', v, rel: 0.003, unit: ['MeV', 'MeV'] },
-          sol: which ? [[`$A^{2/3} = ${A}^{2/3} = ${n(Math.cbrt(A * A), 4)}$, so $17.8 \\times ${n(Math.cbrt(A * A), 4)} = ${n(v, 4)}$ MeV.`, `$A^{2/3} = ${A}^{2/3} = ${n(Math.cbrt(A * A), 4)}$ なので $17.8 \\times ${n(Math.cbrt(A * A), 4)} = ${n(v, 4)}$ MeV です。`], ['The surface area of a drop of radius $R \\propto A^{1/3}$ grows like $A^{2/3}$; nucleons there have fewer neighbours, so this is subtracted.', '半径 $R \\propto A^{1/3}$ の液滴の表面積は $A^{2/3}$ に比例します。そこにある核子は隣が少ないので、この分が差し引かれます。']] : [[`$15.75 \\times ${A} = ${n(v, 4)}$ MeV.`, `$15.75 \\times ${A} = ${n(v, 4)}$ MeV です。`], ['Each nucleon binds only to its near neighbours, so this leading term grows in proportion to $A$, like the energy of a liquid.', '各核子は近くの隣とだけ結びつくので、主要項は液体のエネルギーのように $A$ に比例して増えます。']],
+          sol: which ? [[`$A^{2/3} = ${A}^{2/3} = ${n(Math.cbrt(A * A), 4)}$, so $17.8 \\times ${n(Math.cbrt(A * A), 4)} = ${n(v, 4)}$ MeV.`, `$A^{2/3} = ${A}^{2/3} = ${n(Math.cbrt(A * A), 4)}$ なので $17.8 \\times ${n(Math.cbrt(A * A), 4)} = ${n(v, 4)}$ MeV です。`], ['The surface area of a drop of radius $R \\propto A^{1/3}$ grows like $A^{2/3}$; nucleons there have fewer neighbors, so this is subtracted.', '半径 $R \\propto A^{1/3}$ の液滴の表面積は $A^{2/3}$ に比例します。そこにある核子は隣が少ないので、この分が差し引かれます。']] : [[`$15.75 \\times ${A} = ${n(v, 4)}$ MeV.`, `$15.75 \\times ${A} = ${n(v, 4)}$ MeV です。`], ['Each nucleon binds only to its near neighbors, so this leading term grows in proportion to $A$, like the energy of a liquid.', '各核子は近くの隣とだけ結びつくので、主要項は液体のエネルギーのように $A$ に比例して増えます。']],
           set: setNZ(A, Z),
         };
       }
@@ -79,7 +79,7 @@
         const c = Math.cbrt(A), z0 = (4 * AA + AC / c) / (2 * AC / c + 8 * AA / A);
         const zi = Math.round(z0);
         return {
-          q: [`For mass number $A = ${A}$, which $Z$ maximises the liquid-drop binding energy (ignoring pairing)? Give $Z_0$ to one decimal.`, `質量数 $A = ${A}$ で、液滴の結合エネルギーを最大にする $Z$ はいくつですか（対項は無視）。$Z_0$ を小数第1位まで答えてください。`],
+          q: [`For mass number $A = ${A}$, which $Z$ maximizes the liquid-drop binding energy (ignoring pairing)? Give $Z_0$ to one decimal.`, `質量数 $A = ${A}$ で、液滴の結合エネルギーを最大にする $Z$ はいくつですか（対項は無視）。$Z_0$ を小数第1位まで答えてください。`],
           a: { type: 'num', v: z0, tol: 0.06 },
           hint: ['Set $\\partial B/\\partial Z = 0$: only the Coulomb and asymmetry terms depend on $Z$.', '$\\partial B/\\partial Z = 0$ とおきます。$Z$ に依存するのはクーロン項と非対称項だけです。'],
           sol: [['$\\partial B/\\partial Z = -a_C(2Z - 1)/A^{1/3} + 4a_A(A - 2Z)/A = 0$.', '$\\partial B/\\partial Z = -a_C(2Z - 1)/A^{1/3} + 4a_A(A - 2Z)/A = 0$ です。'], [`$Z_0 = \\dfrac{4a_A + a_C A^{-1/3}}{2a_C A^{-1/3} + 8a_A/A} = ${n(z0, 3)}$.`, `$Z_0 = \\dfrac{4a_A + a_C A^{-1/3}}{2a_C A^{-1/3} + 8a_A/A} = ${n(z0, 3)}$ です。`], [`So the most stable isobar has $Z = ${zi}$ (${SYM[zi]}), with ${A - zi} neutrons: ${A - zi > zi ? `$N/Z = ${n((A - zi) / zi, 3)}$, the neutron excess that bends the valley away from $N = Z$` : 'close to $N = Z$'}.`, `よって最も安定な同重体は $Z = ${zi}$（${SYM[zi]}）で、中性子は ${A - zi} 個です。${A - zi > zi ? `$N/Z = ${n((A - zi) / zi, 3)}$ で、この中性子過剰が谷を $N = Z$ から曲げています。` : '$N = Z$ に近い値です。'}`]],
@@ -206,7 +206,7 @@
       const f = r.pick([0.8, 0.6, 0.5, 0.35, 0.25, 0.12, 0.05]);
       const age = -5730 * Math.log(f) / LN2;
       return {
-        q: [`A wooden artefact has ${n(100 * f)}% of the carbon-14 activity of living wood. Taking $t_{1/2} = 5730$ years, how old is it?`, `ある木製品の炭素14の放射能は、生きている木の ${n(100 * f)}% です。$t_{1/2} = 5730$ 年として、何年前のものですか。`],
+        q: [`A wooden artifact has ${n(100 * f)}% of the carbon-14 activity of living wood. Taking $t_{1/2} = 5730$ years, how old is it?`, `ある木製品の炭素14の放射能は、生きている木の ${n(100 * f)}% です。$t_{1/2} = 5730$ 年として、何年前のものですか。`],
         a: { type: 'num', v: age, rel: 0.003, unit: ['years', '年'] },
         hint: ['Invert $f = 2^{-t/t_{1/2}}$.', '$f = 2^{-t/t_{1/2}}$ を逆に解いてください。'],
         sol: [[`$t = -t_{1/2}\\log_2 f = 5730 \\times ${n(-Math.log2(f), 4)}$.`, `$t = -t_{1/2}\\log_2 f = 5730 \\times ${n(-Math.log2(f), 4)}$ です。`], [`$t \\approx ${n(age, 4)}$ years.`, `$t \\approx ${n(age, 4)}$ 年です。`], [`${f < 0.1 ? 'With so little left, a small error in the measured activity becomes a large error in age; past about ten half-lives the method gives out.' : 'Each halving of the activity adds 5730 years, which is what makes the clock usable for the last fifty thousand years.'}`, `${f < 0.1 ? 'これほど少ないと、放射能の小さな測定誤差が年代の大きな誤差になります。半減期の約10倍を超えるとこの方法は使えません。' : '放射能が半分になるごとに 5730 年が加わります。そのため過去5万年ほどの時計として使えます。'}`]],
@@ -240,7 +240,7 @@
         const [i, sym, Z, A] = pickEl(r), rr = r.pick([10, 15, 20, 30, 40, 50]);
         const V = 2 * (Z - 2) * KE / rr;
         return {
-          q: [`What is the Coulomb potential energy of an alpha particle at $r = ${rr}$ fm from the centre of the daughter of ${sym} ($Z_d = ${Z - 2}$)? Use $e^2/4\\pi\\varepsilon_0 = 1.44$ MeV fm.`, `${sym} の娘核（$Z_d = ${Z - 2}$）の中心から $r = ${rr}$ fm にあるアルファ粒子のクーロン位置エネルギーはいくらですか。$e^2/4\\pi\\varepsilon_0 = 1.44$ MeV fm を使ってください。`],
+          q: [`What is the Coulomb potential energy of an alpha particle at $r = ${rr}$ fm from the center of the daughter of ${sym} ($Z_d = ${Z - 2}$)? Use $e^2/4\\pi\\varepsilon_0 = 1.44$ MeV fm.`, `${sym} の娘核（$Z_d = ${Z - 2}$）の中心から $r = ${rr}$ fm にあるアルファ粒子のクーロン位置エネルギーはいくらですか。$e^2/4\\pi\\varepsilon_0 = 1.44$ MeV fm を使ってください。`],
           a: { type: 'num', v: V, rel: 0.003, unit: ['MeV', 'MeV'] },
           sol: [[`$V = \\dfrac{2Z_de^2}{4\\pi\\varepsilon_0 r} = \\dfrac{2 \\times ${Z - 2} \\times 1.44}{${rr}} = ${n(V, 4)}$ MeV.`, `$V = \\dfrac{2Z_de^2}{4\\pi\\varepsilon_0 r} = \\dfrac{2 \\times ${Z - 2} \\times 1.44}{${rr}} = ${n(V, 4)}$ MeV です。`], [V > 9.2 ? 'Higher than any alpha energy in the figure: at this distance the particle is still inside the forbidden region.' : 'Comparable to alpha energies: around here the barrier ends and the particle emerges.', V > 9.2 ? '図のどのアルファのエネルギーよりも高く、この距離ではまだ禁止領域の中にいます。' : 'アルファのエネルギーと同程度で、このあたりで障壁が終わり粒子が外に出ます。']],
           set: { el: i },
@@ -303,7 +303,7 @@
         const [i, sym, Z, A] = pickEl(r), Q1 = r.pick([4.5, 5, 5.5, 6, 6.5]), Q2 = Q1 + r.pick([0.5, 1]);
         const a1 = alpha(Z, A, Q1), a2 = alpha(Z, A, Q2), d = Math.log10(a1.thalf / a2.thalf);
         return {
-          q: [`In the tunnelling model for ${sym}, by how many powers of ten does the half-life drop when $Q$ rises from $${Q1}$ to $${Q2}$ MeV? ($G = ${n(a1.G, 2)}$ at $${Q1}$ MeV and $${n(a2.G, 2)}$ at $${Q2}$ MeV; the knock rate changes by the factor $\\sqrt{${Q2}/${Q1}}$.)`, `${sym} のトンネル効果のモデルで、$Q$ を $${Q1}$ から $${Q2}$ MeV に上げると、半減期は何桁短くなりますか（$G$ は $${Q1}$ MeV で $${n(a1.G, 2)}$、$${Q2}$ MeV で $${n(a2.G, 2)}$。衝突の頻度は $\\sqrt{${Q2}/${Q1}}$ 倍になります）。`],
+          q: [`In the tunneling model for ${sym}, by how many powers of ten does the half-life drop when $Q$ rises from $${Q1}$ to $${Q2}$ MeV? ($G = ${n(a1.G, 2)}$ at $${Q1}$ MeV and $${n(a2.G, 2)}$ at $${Q2}$ MeV; the knock rate changes by the factor $\\sqrt{${Q2}/${Q1}}$.)`, `${sym} のトンネル効果のモデルで、$Q$ を $${Q1}$ から $${Q2}$ MeV に上げると、半減期は何桁短くなりますか（$G$ は $${Q1}$ MeV で $${n(a1.G, 2)}$、$${Q2}$ MeV で $${n(a2.G, 2)}$。衝突の頻度は $\\sqrt{${Q2}/${Q1}}$ 倍になります）。`],
           a: { type: 'num', v: d, tol: 0.02 },
           hint: ['$t_{1/2} \\propto e^{G}/f$, so $\\log_{10}$ of the ratio is $(G_1 - G_2)\\log_{10}e + \\log_{10}(f_2/f_1)$.', '$t_{1/2} \\propto e^{G}/f$ なので、比の $\\log_{10}$ は $(G_1 - G_2)\\log_{10}e + \\log_{10}(f_2/f_1)$ です。'],
           sol: [[`$(G_1 - G_2)\\log_{10}e = ${n(a1.G - a2.G, 4)} \\times 0.4343 = ${n((a1.G - a2.G) * Math.LOG10E, 4)}$.`, `$(G_1 - G_2)\\log_{10}e = ${n(a1.G - a2.G, 4)} \\times 0.4343 = ${n((a1.G - a2.G) * Math.LOG10E, 4)}$ です。`], [`Plus $\\log_{10}\\sqrt{${Q2}/${Q1}} = ${n(Math.log10(Math.sqrt(Q2 / Q1)), 4)}$, total $${n(d, 3)}$.`, `これに $\\log_{10}\\sqrt{${Q2}/${Q1}} = ${n(Math.log10(Math.sqrt(Q2 / Q1)), 4)}$ を加えて、合計 $${n(d, 3)}$ です。`], [`A ${n(100 * (Q2 - Q1) / Q1, 0)}% change in energy shortens the half-life ${sig(10 ** d, 2)}-fold: the Geiger-Nuttall law, and almost all of it comes from the exponent.`, `エネルギーの ${n(100 * (Q2 - Q1) / Q1, 0)}% の変化で半減期は ${sig(10 ** d, 2)} 分の一になります。これがガイガー・ヌッタルの法則で、その大部分は指数から来ています。`]],

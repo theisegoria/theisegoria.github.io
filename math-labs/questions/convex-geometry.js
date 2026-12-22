@@ -56,7 +56,7 @@
       const all = [['regular tetrahedron', '正四面体'], ['cube', '立方体'], ['regular octahedron', '正八面体'], ['regular dodecahedron', '正十二面体'], ['regular icosahedron', '正二十面体']];
       const opts = all.filter((o) => o[0] !== ans).slice(0, 3).concat([all.find((o) => o[0] === ans)]).map((o) => [`the ${o[0]}`, o[1]]);
       return {
-        q: [`Take the regular ${nm.replace('regular ', '')} centred at the origin. Which Platonic solid is its polar?`, `原点を中心とする${nmJ}を考えます。その極はどの正多面体ですか。`],
+        q: [`Take the regular ${nm.replace('regular ', '')} centered at the origin. Which Platonic solid is its polar?`, `原点を中心とする${nmJ}を考えます。その極はどの正多面体ですか。`],
         a: { type: 'choice', opts, v: opts.length - 1 },
         hint: ['Count: the polar swaps the number of vertices with the number of faces.', '数えます。極をとると頂点の数と面の数が入れ替わります。'],
         sol: [[`A ${nm.replace('regular ', '')} has the counts $(V,F)$ that the polar must exchange, and the Platonic solid with exactly those swapped counts is the ${ans.replace('regular ', '')}.`, `${nmJ}の頂点の数と面の数を入れ替えたものを持つ正多面体を探すと、それは${all.find((o) => o[0] === ans)[1]}です。`], ['The tetrahedron is its own polar, and the other four solids pair off: cube with octahedron, dodecahedron with icosahedron.', '正四面体は自分自身の極で、残りの四つは、立方体と正八面体、正十二面体と正二十面体のように組になります。']],
@@ -103,7 +103,7 @@
       return {
         q: [`Let $K$ be the unit ball of the $\\ell^4$ norm. The point $y = (${a ** 3}, ${b ** 3}, ${c ** 3})$ of the polar stands for a tangent plane of $K$. Where does that plane touch $K$? Give $x^* = (x_1, x_2, x_3)$.`, `$K$ を $\\ell^4$ ノルムの単位球とします。極の点 $y = (${a ** 3}, ${b ** 3}, ${c ** 3})$ は $K$ の接平面を表します。その平面は $K$ のどこで接しますか。$x^* = (x_1, x_2, x_3)$ を答えてください。`],
         a: { type: 'tuple', v: [a / nn, b / nn, c / nn], labels: ['$x_1$', '$x_2$', '$x_3$'], rel: 0.005 },
-        hint: ['Maximise $\\langle x,y\\rangle$ on $\\sum x_i^4 = 1$: the gradient condition gives $x_i^3 \\propto y_i$.', '$\\sum x_i^4 = 1$ のもとで $\\langle x,y\\rangle$ を最大にします。勾配の条件から $x_i^3 \\propto y_i$ です。'],
+        hint: ['Maximize $\\langle x,y\\rangle$ on $\\sum x_i^4 = 1$: the gradient condition gives $x_i^3 \\propto y_i$.', '$\\sum x_i^4 = 1$ のもとで $\\langle x,y\\rangle$ を最大にします。勾配の条件から $x_i^3 \\propto y_i$ です。'],
         sol: [[`Lagrange: $y_i = 4\\lambda x_i^3$, so $x \\propto (y_1^{1/3}, y_2^{1/3}, y_3^{1/3}) = (${a}, ${b}, ${c})$.`, `ラグランジュ乗数法から $y_i = 4\\lambda x_i^3$ なので、$x \\propto (y_1^{1/3}, y_2^{1/3}, y_3^{1/3}) = (${a}, ${b}, ${c})$ です。`], [`Scale so that $\\sum x_i^4 = 1$: divide by $(${a ** 4} + ${b ** 4} + ${c ** 4})^{1/4} = ${n(nn, 4)}$. So $x^* = (${n(a / nn, 4)}, ${n(b / nn, 4)}, ${n(c / nn, 4)})$.`, `$\\sum x_i^4 = 1$ になるように $(${a ** 4} + ${b ** 4} + ${c ** 4})^{1/4} = ${n(nn, 4)}$ で割ります。よって $x^* = (${n(a / nn, 4)}, ${n(b / nn, 4)}, ${n(c / nn, 4)})$ です。`]],
         set: { s: 0.25 },
       };
@@ -164,7 +164,7 @@
       if (form === 0) {
         const a = r.step(0.5, 1.6, 0.05), t = r.step(0.2, 1.6, 0.05);
         return {
-          q: [`$A$ is the square $[-${n(a, 2)}, ${n(a, 2)}]^2$ and $tB$ is a disc of radius $${n(t, 2)}$, both centred at the origin. How far does $A + tB$ reach in the direction $\\theta = 0$ (to the right)?`, `$A$ は正方形 $[-${n(a, 2)}, ${n(a, 2)}]^2$、$tB$ は半径 $${n(t, 2)}$ の円板で、どちらも原点が中心です。$A + tB$ は方向 $\\theta = 0$（右向き）にどこまで届きますか。`],
+          q: [`$A$ is the square $[-${n(a, 2)}, ${n(a, 2)}]^2$ and $tB$ is a disc of radius $${n(t, 2)}$, both centered at the origin. How far does $A + tB$ reach in the direction $\\theta = 0$ (to the right)?`, `$A$ は正方形 $[-${n(a, 2)}, ${n(a, 2)}]^2$、$tB$ は半径 $${n(t, 2)}$ の円板で、どちらも原点が中心です。$A + tB$ は方向 $\\theta = 0$（右向き）にどこまで届きますか。`],
           a: { type: 'num', v: a + t, rel: 0.003 },
           hint: ['Support functions add: $h_{A+tB} = h_A + h_{tB}$.', '支持関数は足し算になります。$h_{A+tB} = h_A + h_{tB}$ です。'],
           sol: [[`$h_A(0) = ${n(a, 2)}$ and the disc reaches $h_{tB}(0) = ${n(t, 2)}$ in every direction.`, `$h_A(0) = ${n(a, 2)}$ で、円板はどの方向にも $h_{tB}(0) = ${n(t, 2)}$ だけ届きます。`], [`So $h_{A+tB}(0) = ${n(a, 2)} + ${n(t, 2)} = ${n(a + t, 3)}$.`, `したがって $h_{A+tB}(0) = ${n(a, 2)} + ${n(t, 2)} = ${n(a + t, 3)}$ です。`]],
@@ -351,9 +351,9 @@
         };
       }
       if (form === 1) {
-        const c = r.step(3.2, 5, 0.1), [kb, m, nm, nmJ] = r.pick([[1, 1.4, 'octahedron with corners $(\\pm1.4, 0, 0)$, $(0, \\pm1.4, 0)$, $(0, 0, \\pm1.4)$ relative to its centre', '中心から見て頂点が $(\\pm1.4, 0, 0)$、$(0, \\pm1.4, 0)$、$(0, 0, \\pm1.4)$ にある正八面体'], [2, 0.9, 'tetrahedron with corners $(0.9, 0.9, 0.9)$, $(0.9, -0.9, -0.9)$, $(-0.9, 0.9, -0.9)$, $(-0.9, -0.9, 0.9)$', '頂点が $(0.9, 0.9, 0.9)$、$(0.9, -0.9, -0.9)$、$(-0.9, 0.9, -0.9)$、$(-0.9, -0.9, 0.9)$ の正四面体']]);
+        const c = r.step(3.2, 5, 0.1), [kb, m, nm, nmJ] = r.pick([[1, 1.4, 'octahedron with corners $(\\pm1.4, 0, 0)$, $(0, \\pm1.4, 0)$, $(0, 0, \\pm1.4)$ relative to its center', '中心から見て頂点が $(\\pm1.4, 0, 0)$、$(0, \\pm1.4, 0)$、$(0, 0, \\pm1.4)$ にある正八面体'], [2, 0.9, 'tetrahedron with corners $(0.9, 0.9, 0.9)$, $(0.9, -0.9, -0.9)$, $(-0.9, 0.9, -0.9)$, $(-0.9, -0.9, 0.9)$', '頂点が $(0.9, 0.9, 0.9)$、$(0.9, -0.9, -0.9)$、$(-0.9, 0.9, -0.9)$、$(-0.9, -0.9, 0.9)$ の正四面体']]);
         return {
-          q: [`The cube $[-1, 1]^3$ is at the origin and a ${nm} is centred at $(${n(c, 1)}, 0, 0)$, and not rotated. What is the distance between the bodies?`, `立方体 $[-1, 1]^3$ が原点にあり、${nmJ}が回転させずに $(${n(c, 1)}, 0, 0)$ を中心として置かれています。二つの物体の距離はいくつですか。`],
+          q: [`The cube $[-1, 1]^3$ is at the origin and a ${nm} is centered at $(${n(c, 1)}, 0, 0)$, and not rotated. What is the distance between the bodies?`, `立方体 $[-1, 1]^3$ が原点にあり、${nmJ}が回転させずに $(${n(c, 1)}, 0, 0)$ を中心として置かれています。二つの物体の距離はいくつですか。`],
           a: { type: 'num', v: c - m - 1, rel: 0.005, tol: 0.0006 },
           hint: ['Find the point of the second body nearest the cube along the $x$ axis.', '二つ目の物体で、立方体に $x$ 軸方向で最も近い点を探します。'],
           sol: [[`The second body reaches back to $x = ${n(c, 1)} - ${m} = ${n(c - m, 2)}$, and the cube’s face is at $x = 1$.`, `二つ目の物体は $x = ${n(c, 1)} - ${m} = ${n(c - m, 2)}$ まで手前に伸びていて、立方体の面は $x = 1$ にあります。`], [`The facing parts lie within the face, so the distance is $${n(c - m, 2)} - 1 = ${n(c - m - 1, 2)}$.`, `向き合う部分は面の範囲内にあるので、距離は $${n(c - m, 2)} - 1 = ${n(c - m - 1, 2)}$ です。`]],
@@ -396,8 +396,8 @@
         return {
           q: [`The cube $A = [-1, 1]^3$ and its copy moved by $(${n(c, 1)}, 0, 0)$. Tilt the direction from the $x$ axis by $\\psi = ${psi}^\\circ$ towards $z$, so $n = (\\cos\\psi, 0, \\sin\\psi)$. What is the gap along $n$?`, `立方体 $A = [-1, 1]^3$ と、それを $(${n(c, 1)}, 0, 0)$ だけ動かしたコピーがあります。方向を $x$ 軸から $z$ のほうへ $\\psi = ${psi}^\\circ$ だけ傾け、$n = (\\cos\\psi, 0, \\sin\\psi)$ とします。$n$ に沿った隙間はいくつですか。`],
           a: { type: 'num', v: g, rel: 0.005, tol: 0.0015 },
-          hint: ['Each cube’s shadow on $n$ has half-width $|\\cos\\psi| + |\\sin\\psi|$; the centres are $c\\cos\\psi$ apart.', 'それぞれの立方体の $n$ 上の影の半幅は $|\\cos\\psi| + |\\sin\\psi|$ で、中心の間隔は $c\\cos\\psi$ です。'],
-          sol: [[`The shadow of $[-1,1]^3$ on $n$ is $[-w, w]$ with $w = \\cos${psi}^\\circ + \\sin${psi}^\\circ = ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)}$.`, `$[-1,1]^3$ の $n$ 上の影は $[-w, w]$（$w = \\cos${psi}^\\circ + \\sin${psi}^\\circ = ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)}$）です。`], [`The centres are $${n(c, 1)}\\cos${psi}^\\circ = ${n(c * Math.cos(psi * DEG), 4)}$ apart, so the gap is $${n(c * Math.cos(psi * DEG), 4)} - 2 \\cdot ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)} = ${n(g, 4)}$, less than the true distance $${n(c - 2, 1)}$ at $\\psi = 0$.`, `中心の間隔は $${n(c, 1)}\\cos${psi}^\\circ = ${n(c * Math.cos(psi * DEG), 4)}$ なので、隙間は $${n(c * Math.cos(psi * DEG), 4)} - 2 \\cdot ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)} = ${n(g, 4)}$ で、$\\psi = 0$ での本当の距離 $${n(c - 2, 1)}$ より小さくなります。`]],
+          hint: ['Each cube’s shadow on $n$ has half-width $|\\cos\\psi| + |\\sin\\psi|$; the centers are $c\\cos\\psi$ apart.', 'それぞれの立方体の $n$ 上の影の半幅は $|\\cos\\psi| + |\\sin\\psi|$ で、中心の間隔は $c\\cos\\psi$ です。'],
+          sol: [[`The shadow of $[-1,1]^3$ on $n$ is $[-w, w]$ with $w = \\cos${psi}^\\circ + \\sin${psi}^\\circ = ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)}$.`, `$[-1,1]^3$ の $n$ 上の影は $[-w, w]$（$w = \\cos${psi}^\\circ + \\sin${psi}^\\circ = ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)}$）です。`], [`The centers are $${n(c, 1)}\\cos${psi}^\\circ = ${n(c * Math.cos(psi * DEG), 4)}$ apart, so the gap is $${n(c * Math.cos(psi * DEG), 4)} - 2 \\cdot ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)} = ${n(g, 4)}$, less than the true distance $${n(c - 2, 1)}$ at $\\psi = 0$.`, `中心の間隔は $${n(c, 1)}\\cos${psi}^\\circ = ${n(c * Math.cos(psi * DEG), 4)}$ なので、隙間は $${n(c * Math.cos(psi * DEG), 4)} - 2 \\cdot ${n(Math.cos(psi * DEG) + Math.sin(psi * DEG), 4)} = ${n(g, 4)}$ で、$\\psi = 0$ での本当の距離 $${n(c - 2, 1)}$ より小さくなります。`]],
           set: { ka: 0, kb: 0, bx: c, by: 0, bz: 0, rz: 0, psi },
         };
       }

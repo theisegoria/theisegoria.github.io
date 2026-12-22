@@ -157,7 +157,7 @@
         return {
           q: [`A sector is cut from a paper disc of radius $${R}$ and rolled into a cone, so the slant height is $${R}$. Find ${ask[0]}.`, `半径 $${R}$ の紙の円板から扇形を切り取り、丸めて円錐を作ります。母線の長さは $${R}$ です。${ask[1]}を求めてください。`],
           a: { type: 'num', v, show: [`\\dfrac{2\\pi \\cdot ${R}^3}{9\\sqrt3}`, `\\dfrac{${R}}{\\sqrt3}`, `${R}\\sqrt{\\tfrac23}`][k] },
-          hint: ['Write $V = \\tfrac13 \\pi (l^2 - h^2) h$ with $l$ fixed and maximise over $h$.', '$l$ を固定して $V = \\tfrac13 \\pi (l^2 - h^2) h$ と書き、$h$ について最大化します。'],
+          hint: ['Write $V = \\tfrac13 \\pi (l^2 - h^2) h$ with $l$ fixed and maximize over $h$.', '$l$ を固定して $V = \\tfrac13 \\pi (l^2 - h^2) h$ と書き、$h$ について最大化します。'],
           sol: [[`With $l = ${R}$: $V(h) = \\tfrac13 \\pi (${R * R} - h^2) h$, and $V'(h) = \\tfrac13 \\pi (${R * R} - 3h^2) = 0$ at $h = ${R}/\\sqrt3 \\approx ${n(R / Math.sqrt(3), 3)}$.`, `$l = ${R}$ として $V(h) = \\tfrac13 \\pi (${R * R} - h^2) h$、$V'(h) = \\tfrac13 \\pi (${R * R} - 3h^2) = 0$ より $h = ${R}/\\sqrt3 \\approx ${n(R / Math.sqrt(3), 3)}$ です。`], [`Then $r^2 = ${R * R} - h^2 = \\tfrac23 \\cdot ${R * R}$, so $r \\approx ${n(R * Math.sqrt(2 / 3), 3)}$ and $V = \\dfrac{2\\pi \\cdot ${R}^3}{9\\sqrt3} \\approx ${n(2 * PI * R ** 3 / (9 * Math.sqrt(3)), 2)}$.`, `このとき $r^2 = ${R * R} - h^2 = \\tfrac23 \\cdot ${R * R}$ なので $r \\approx ${n(R * Math.sqrt(2 / 3), 3)}$、$V = \\dfrac{2\\pi \\cdot ${R}^3}{9\\sqrt3} \\approx ${n(2 * PI * R ** 3 / (9 * Math.sqrt(3)), 2)}$ です。`], ['The sector to cut has angle $360^\\circ \\sqrt{2/3} \\approx 293.9^\\circ$, whatever the size of the disc.', '切り取る扇形の中心角は、円板の大きさによらず $360^\\circ \\sqrt{2/3} \\approx 293.9^\\circ$ です。']],
         };
       }
@@ -184,7 +184,7 @@
         q: k ? [`A cone is inscribed in a sphere of radius $${R}$ (apex and base circle on the sphere). What is the largest volume it can have?`, `半径 $${R}$ の球に円錐が内接しています（頂点と底面の円周が球面上にあります）。体積の最大値はいくつですか。`] : [`A cone is inscribed in a sphere of radius $${R}$ (apex and base circle on the sphere). What height gives it the largest volume?`, `半径 $${R}$ の球に円錐が内接しています（頂点と底面の円周が球面上にあります）。体積が最大になる高さはいくつですか。`],
         a: { type: 'num', v: k ? 32 * PI * R ** 3 / 81 : 4 * R / 3, show: k ? `\\dfrac{32\\pi \\cdot ${R}^3}{81}` : frac(4 * R, 3, true) },
         hint: ['A cone of height $h$ in a sphere of radius $R$ has $r^2 = h(2R - h)$.', '半径 $R$ の球に内接する高さ $h$ の円錐では $r^2 = h(2R - h)$ です。'],
-        sol: [[`The base is at distance $h - ${R}$ from the centre, so $r^2 = ${R * R} - (h - ${R})^2 = h(${2 * R} - h)$.`, `底面は中心から $h - ${R}$ の距離にあるので、$r^2 = ${R * R} - (h - ${R})^2 = h(${2 * R} - h)$ です。`], [`$V = \\tfrac13 \\pi h^2 (${2 * R} - h)$, and $V' = \\tfrac13 \\pi h (${4 * R} - 3h) = 0$ at $h = ${frac(4 * R, 3)} \\approx ${n(4 * R / 3, 3)}$.`, `$V = \\tfrac13 \\pi h^2 (${2 * R} - h)$ で、$V' = \\tfrac13 \\pi h (${4 * R} - 3h) = 0$ より $h = ${frac(4 * R, 3)} \\approx ${n(4 * R / 3, 3)}$ です。`], [`The volume there is $\\dfrac{32\\pi \\cdot ${R}^3}{81} \\approx ${n(32 * PI * R ** 3 / 81, 2)}$, which is $\\tfrac{8}{27}$ of the sphere.`, `そのときの体積は $\\dfrac{32\\pi \\cdot ${R}^3}{81} \\approx ${n(32 * PI * R ** 3 / 81, 2)}$ で、球の $\\tfrac{8}{27}$ です。`]],
+        sol: [[`The base is at distance $h - ${R}$ from the center, so $r^2 = ${R * R} - (h - ${R})^2 = h(${2 * R} - h)$.`, `底面は中心から $h - ${R}$ の距離にあるので、$r^2 = ${R * R} - (h - ${R})^2 = h(${2 * R} - h)$ です。`], [`$V = \\tfrac13 \\pi h^2 (${2 * R} - h)$, and $V' = \\tfrac13 \\pi h (${4 * R} - 3h) = 0$ at $h = ${frac(4 * R, 3)} \\approx ${n(4 * R / 3, 3)}$.`, `$V = \\tfrac13 \\pi h^2 (${2 * R} - h)$ で、$V' = \\tfrac13 \\pi h (${4 * R} - 3h) = 0$ より $h = ${frac(4 * R, 3)} \\approx ${n(4 * R / 3, 3)}$ です。`], [`The volume there is $\\dfrac{32\\pi \\cdot ${R}^3}{81} \\approx ${n(32 * PI * R ** 3 / 81, 2)}$, which is $\\tfrac{8}{27}$ of the sphere.`, `そのときの体積は $\\dfrac{32\\pi \\cdot ${R}^3}{81} \\approx ${n(32 * PI * R ** 3 / 81, 2)}$ で、球の $\\tfrac{8}{27}$ です。`]],
       };
     },
   ];
@@ -195,7 +195,7 @@
     (r) => {
       const form = r.int(0, 3);
       if (form === 0) {
-        const c = 3 * r.int(4, 40), unit = r.pick([['millilitres', 'ミリリットル'], ['litres', 'リットル'], ['cubic centimetres', '立方センチメートル']]);
+        const c = 3 * r.int(4, 40), unit = r.pick([['millilitres', 'ミリリットル'], ['litres', 'リットル'], ['cubic centimeters', '立方センチメートル']]);
         return {
           q: [`A cylinder holds $${c}$ ${unit[0]}. How much does a cone with the same base and the same height hold?`, `ある円柱の容量は $${c}$ ${unit[1]}です。底面と高さが同じ円錐の容量はいくつですか。`],
           a: { type: 'num', v: c / 3, tol: 0.01 },

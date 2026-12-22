@@ -264,7 +264,7 @@
         return {
           q: [`Fit the least-squares line $\\hat y = \\hat\\beta_0 + \\hat\\beta_1 x$ to the points ${xs.map((x, i) => `$(${x}, ${ys[i]})$`).join(', ')}.`, `点 ${xs.map((x, i) => `$(${x}, ${ys[i]})$`).join('、')} に最小二乗直線 $\\hat y = \\hat\\beta_0 + \\hat\\beta_1 x$ を当てはめてください。`],
           a: { type: 'tuple', v: [f.b0, f.b1], labels: ['$\\hat\\beta_0$', '$\\hat\\beta_1$'], tol: 0.002 },
-          hint: ['Centre the data: $\\hat\\beta_1 = S_{xy}/S_{xx}$, then the line passes through $(\\bar x, \\bar y)$.', 'データを中心化します。$\\hat\\beta_1 = S_{xy}/S_{xx}$ で、直線は $(\\bar x, \\bar y)$ を通ります。'],
+          hint: ['Center the data: $\\hat\\beta_1 = S_{xy}/S_{xx}$, then the line passes through $(\\bar x, \\bar y)$.', 'データを中心化します。$\\hat\\beta_1 = S_{xy}/S_{xx}$ で、直線は $(\\bar x, \\bar y)$ を通ります。'],
           sol: [[`$\\bar x = ${n(f.xb)}$, $\\bar y = ${n(f.yb, 4)}$, $S_{xx} = ${n(f.Sxx)}$, $S_{xy} = ${n(f.Sxy, 4)}$.`, `$\\bar x = ${n(f.xb)}$、$\\bar y = ${n(f.yb, 4)}$、$S_{xx} = ${n(f.Sxx)}$、$S_{xy} = ${n(f.Sxy, 4)}$ です。`], [`$\\hat\\beta_1 = ${n(f.Sxy, 4)}/${n(f.Sxx)} = ${n(f.b1, 4)}$ and $\\hat\\beta_0 = ${n(f.yb, 4)} - ${pn(f.b1)}\\cdot${n(f.xb)} = ${n(f.b0, 4)}$.`, `$\\hat\\beta_1 = ${n(f.Sxy, 4)}/${n(f.Sxx)} = ${n(f.b1, 4)}$、$\\hat\\beta_0 = ${n(f.yb, 4)} - ${pn(f.b1)}\\cdot${n(f.xb)} = ${n(f.b0, 4)}$ です。`], ['The residuals of this line sum to zero, and no other line has a smaller sum of squared residuals.', 'この直線の残差の和は 0 で、残差平方和がこれより小さい直線はありません。']],
         };
       }
@@ -303,7 +303,7 @@
           q: [`The $x$ values are ${xs.join(', ')}. If the $y$ value at $x = ${xs[k]}$ is raised by $${n(d)}$, leaving everything else unchanged, by how much does the least-squares slope change?`, `$x$ の値は ${xs.join('、')} です。$x = ${xs[k]}$ の $y$ の値だけを $${n(d)}$ 増やすと、最小二乗法の傾きはどれだけ変わりますか。`],
           a: { type: 'num', v: db, tol: 1e-4 },
           hint: ['$\\hat\\beta_1 = \\sum (x_i - \\bar x) y_i / S_{xx}$ is linear in each $y_i$.', '$\\hat\\beta_1 = \\sum (x_i - \\bar x) y_i / S_{xx}$ は各 $y_i$ について線形です。'],
-          sol: [[`$\\bar x = ${n(xb)}$ and $S_{xx} = ${n(Sxx)}$.`, `$\\bar x = ${n(xb)}$、$S_{xx} = ${n(Sxx)}$ です。`], [`$\\Delta\\hat\\beta_1 = ${n(d)}\\cdot(${xs[k]} - ${n(xb)})/${n(Sxx)} = ${n(db, 4)}$.`, `$\\Delta\\hat\\beta_1 = ${n(d)}\\cdot(${xs[k]} - ${n(xb)})/${n(Sxx)} = ${n(db, 4)}$ です。`], [xs[k] === xb ? 'A point at $\\bar x$ moves the line up without tilting it at all.' : 'The lever arm is $x - \\bar x$: points far from the centre pull the slope hardest, as dragging shows in the figure.', xs[k] === xb ? '$\\bar x$ にある点は直線を傾けず、上下に動かすだけです。' : 'てこの腕は $x - \\bar x$ です。中心から遠い点ほど傾きを強く引っぱることは、図でドラッグすると確かめられます。']],
+          sol: [[`$\\bar x = ${n(xb)}$ and $S_{xx} = ${n(Sxx)}$.`, `$\\bar x = ${n(xb)}$、$S_{xx} = ${n(Sxx)}$ です。`], [`$\\Delta\\hat\\beta_1 = ${n(d)}\\cdot(${xs[k]} - ${n(xb)})/${n(Sxx)} = ${n(db, 4)}$.`, `$\\Delta\\hat\\beta_1 = ${n(d)}\\cdot(${xs[k]} - ${n(xb)})/${n(Sxx)} = ${n(db, 4)}$ です。`], [xs[k] === xb ? 'A point at $\\bar x$ moves the line up without tilting it at all.' : 'The lever arm is $x - \\bar x$: points far from the center pull the slope hardest, as dragging shows in the figure.', xs[k] === xb ? '$\\bar x$ にある点は直線を傾けず、上下に動かすだけです。' : 'てこの腕は $x - \\bar x$ です。中心から遠い点ほど傾きを強く引っぱることは、図でドラッグすると確かめられます。']],
         };
       }
       if (kind === 2) {

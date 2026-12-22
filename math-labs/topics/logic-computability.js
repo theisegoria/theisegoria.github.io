@@ -180,8 +180,8 @@
       L.h('div', 'lab-bignum-v', box, shown);
       L.h('div', 'lab-bignum-k', box, seq.length ? `\\(${seq.map((s, i) => `${ps[i]}^{${CODES[s]}}`).join('\\cdot ')}\\)` : '1');
       const back = seq.length ? decode(g) : [];
-      ctx.readout([{ k: T('symbols', '記号数'), v: String(seq.length) }, { k: T('digits', '桁数'), v: String(digits.length), tone: 'key' }, { k: T('decoded by factorising', '素因数分解で復号'), v: back ? back.join(' ') || '∅' : '?', tone: back && back.join('') === seq.join('') ? 'good' : 'warn' }],
-        T('Factorising recovers the formula exactly, so any question about formulas (is this a proof? does it end in this sentence?) becomes a question about whole numbers.', '素因数分解で式を正確に復元できるので、式についての問い（これは証明か、この文で終わるか）はすべて整数についての問いになります。'));
+      ctx.readout([{ k: T('symbols', '記号数'), v: String(seq.length) }, { k: T('digits', '桁数'), v: String(digits.length), tone: 'key' }, { k: T('decoded by factorizing', '素因数分解で復号'), v: back ? back.join(' ') || '∅' : '?', tone: back && back.join('') === seq.join('') ? 'good' : 'warn' }],
+        T('Factorizing recovers the formula exactly, so any question about formulas (is this a proof? does it end in this sentence?) becomes a question about whole numbers.', '素因数分解で式を正確に復元できるので、式についての問い（これは証明か、この文で終わるか）はすべて整数についての問いになります。'));
     },
   };
   /* ---------- models for Rice's theorem, the diagonal lemma and the Post correspondence problem ---------- */

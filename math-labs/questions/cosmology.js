@@ -176,7 +176,7 @@
         q: [`In the Einstein–de Sitter universe with $H_0 = ${H0}$, how long ago did light from $z = ${z}$ set out? ($t \\propto a^{3/2}$, $t_0 = 2/(3H_0)$.)`, `$H_0 = ${H0}$ のアインシュタイン・ド・ジッター宇宙で、$z = ${z}$ からの光はどれだけ前に出発しましたか（$t \\propto a^{3/2}$、$t_0 = 2/(3H_0)$）。`],
         a: { type: 'num', v: tl, rel: 0.005, unit: ['Gyr', '十億年'] },
         hint: ['The emission time is $t_0(1 + z)^{-3/2}$.', '放射時刻は $t_0(1 + z)^{-3/2}$ です。'],
-        sol: [[`$t_0 = \\tfrac23 \\times ${n(tH, 4)} = ${n(2 / 3 * tH, 4)}$ Gyr; emission at $t_0 \\times ${n(1 + z)}^{-3/2} = ${n(2 / 3 * tH * (1 + z) ** -1.5, 4)}$ Gyr.`, `$t_0 = \\tfrac23 \\times ${n(tH, 4)} = ${n(2 / 3 * tH, 4)}$ 十億年、放射時刻は $t_0 \\times ${n(1 + z)}^{-3/2} = ${n(2 / 3 * tH * (1 + z) ** -1.5, 4)}$ 十億年です。`], [`Lookback $= ${n(tl, 4)}$ Gyr. Compare with the comoving distance: in light years it is larger, because space expanded while the light travelled.`, `過去を見ている時間は $${n(tl, 4)}$ 十億年です。光年で表した共動距離はこれより大きくなります。光が旅する間に空間が膨張したからです。`]],
+        sol: [[`$t_0 = \\tfrac23 \\times ${n(tH, 4)} = ${n(2 / 3 * tH, 4)}$ Gyr; emission at $t_0 \\times ${n(1 + z)}^{-3/2} = ${n(2 / 3 * tH * (1 + z) ** -1.5, 4)}$ Gyr.`, `$t_0 = \\tfrac23 \\times ${n(tH, 4)} = ${n(2 / 3 * tH, 4)}$ 十億年、放射時刻は $t_0 \\times ${n(1 + z)}^{-3/2} = ${n(2 / 3 * tH * (1 + z) ** -1.5, 4)}$ 十億年です。`], [`Lookback $= ${n(tl, 4)}$ Gyr. Compare with the comoving distance: in light years it is larger, because space expanded while the light traveled.`, `過去を見ている時間は $${n(tl, 4)}$ 十億年です。光年で表した共動距離はこれより大きくなります。光が旅する間に空間が膨張したからです。`]],
         set: { om: 1, ol: 0, h0: H0 },
       };
     },
@@ -189,7 +189,7 @@
           return {
             q: ['In the Einstein–de Sitter universe, at what redshift does the angular-diameter distance $D_A = \\dfrac{2c}{H_0}\\dfrac{1 - (1 + z)^{-1/2}}{1 + z}$ reach its maximum?', 'アインシュタイン・ド・ジッター宇宙で、角径距離 $D_A = \\dfrac{2c}{H_0}\\dfrac{1 - (1 + z)^{-1/2}}{1 + z}$ が最大になる赤方偏移はいくつですか。'],
             a: { type: 'num', v: 1.25, tol: 2e-3, show: '\\tfrac54' },
-            hint: ['Write it in $s = (1 + z)^{-1/2}$: $D_A \\propto s^2(1 - s)$, and maximise.', '$s = (1 + z)^{-1/2}$ とおくと $D_A \\propto s^2(1 - s)$ となるので、これを最大化します。'],
+            hint: ['Write it in $s = (1 + z)^{-1/2}$: $D_A \\propto s^2(1 - s)$, and maximize.', '$s = (1 + z)^{-1/2}$ とおくと $D_A \\propto s^2(1 - s)$ となるので、これを最大化します。'],
             sol: [['$\\dfrac{d}{ds}\\big(s^2 - s^3\\big) = 2s - 3s^2 = 0$ gives $s = \\tfrac23$.', '$\\dfrac{d}{ds}\\big(s^2 - s^3\\big) = 2s - 3s^2 = 0$ から $s = \\tfrac23$ です。'], ['$1 + z = 1/s^2 = \\tfrac94$, so $z = \\tfrac54$.', '$1 + z = 1/s^2 = \\tfrac94$ なので $z = \\tfrac54$ です。'], [`There $D_A = \\tfrac{8}{27}\\,c/H_0 = ${n(daMax / 1000, 3)}$ Gpc for $H_0 = ${H0}$. Beyond it, more distant objects look larger again.`, `そこで $H_0 = ${H0}$ のとき $D_A = \\tfrac{8}{27}\\,c/H_0 = ${n(daMax / 1000, 3)}$ Gpc です。それより遠い天体は再び大きく見えます。`]],
             set: { om: 1, ol: 0, h0: H0 },
           };

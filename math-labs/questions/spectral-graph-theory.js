@@ -33,8 +33,8 @@
       return {
         q: [`Node $i$ has degree $${d}$. In row $i$ of $L = D - A$, what is the sum of all the entries?`, `頂点 $i$ の次数は $${d}$ です。$L = D - A$ の第 $i$ 行の成分をすべて足すといくらですか。`],
         a: { type: 'int', v: 0 },
-        hint: ['The diagonal entry is the degree; each neighbour contributes $-1$.', '対角成分は次数で、隣の頂点ごとに $-1$ が入ります。'],
-        sol: [[`The diagonal entry is $${d}$ and there are $${d}$ entries equal to $-1$, one per neighbour (${nb === d ? 'all' : 'whichever'} they are).`, `対角成分は $${d}$ で、隣の頂点ごとに $-1$ が $${d}$ 個あります。`], ['The sum is $0$ for every row, which says $L\\mathbf{1} = 0$: the constant vector is an eigenvector with eigenvalue 0.', 'どの行でも和は $0$ で、これは $L\\mathbf{1} = 0$、つまり定数ベクトルが固有値 0 の固有ベクトルであることを表します。']],
+        hint: ['The diagonal entry is the degree; each neighbor contributes $-1$.', '対角成分は次数で、隣の頂点ごとに $-1$ が入ります。'],
+        sol: [[`The diagonal entry is $${d}$ and there are $${d}$ entries equal to $-1$, one per neighbor (${nb === d ? 'all' : 'whichever'} they are).`, `対角成分は $${d}$ で、隣の頂点ごとに $-1$ が $${d}$ 個あります。`], ['The sum is $0$ for every row, which says $L\\mathbf{1} = 0$: the constant vector is an eigenvector with eigenvalue 0.', 'どの行でも和は $0$ で、これは $L\\mathbf{1} = 0$、つまり定数ベクトルが固有値 0 の固有ベクトルであることを表します。']],
       };
     },
     (r) => {
@@ -88,7 +88,7 @@
       return {
         q: ['For the ring of $n$ beads, write the eigenvalue of the mode whose phase advances by $x$ radians from one bead to the next.', '$n$ 個のビーズの輪で、隣のビーズへ進むごとに位相が $x$ ラジアン進むモードの固有値を書いてください。'],
         a: { type: 'expr', v: '2-2*cos(x)', vars: ['x'], dom: { x: [0.2, 3] }, lhs: ['$\\lambda(x) =$', '$\\lambda(x) =$'] },
-        hint: ['Apply $L$ to $u_i = e^{\\mathrm{i} x i}$: each bead has two neighbours.', '$u_i = e^{\\mathrm{i} x i}$ に $L$ を作用させます。各ビーズには隣が 2 つあります。'],
+        hint: ['Apply $L$ to $u_i = e^{\\mathrm{i} x i}$: each bead has two neighbors.', '$u_i = e^{\\mathrm{i} x i}$ に $L$ を作用させます。各ビーズには隣が 2 つあります。'],
         sol: [['$(Lu)_i = 2u_i - u_{i-1} - u_{i+1} = (2 - e^{-\\mathrm{i}x} - e^{\\mathrm{i}x})u_i$.', '$(Lu)_i = 2u_i - u_{i-1} - u_{i+1} = (2 - e^{-\\mathrm{i}x} - e^{\\mathrm{i}x})u_i$ です。'], ['So $\\lambda = 2 - 2\\cos x = 4\\sin^2(x/2)$, with $x = 2\\pi j/n$ so that the wave closes up around the ring.', 'したがって $\\lambda = 2 - 2\\cos x = 4\\sin^2(x/2)$ で、波が輪を一周して閉じるように $x = 2\\pi j/n$ です。']],
       };
     },
@@ -146,7 +146,7 @@
     (r) => {
       const form = r.int(0, 2);
       if (form === 0) return {
-        q: ['For the complete graph $K_n$, write the second eigenvalue $\\nu_2$ of the normalised Laplacian as a function of $n$.', '完全グラフ $K_n$ について、正規化ラプラシアンの第 2 固有値 $\\nu_2$ を $n$ の関数として書いてください。'],
+        q: ['For the complete graph $K_n$, write the second eigenvalue $\\nu_2$ of the normalized Laplacian as a function of $n$.', '完全グラフ $K_n$ について、正規化ラプラシアンの第 2 固有値 $\\nu_2$ を $n$ の関数として書いてください。'],
         a: { type: 'expr', v: 'n/(n-1)', vars: ['n'], dom: { n: [3, 12] }, lhs: ['$\\nu_2 =$', '$\\nu_2 =$'] },
         hint: ['Every degree is $n - 1$, so $N = L/(n-1)$, and $L$ has eigenvalue $n$.', 'すべての次数が $n - 1$ なので $N = L/(n-1)$ で、$L$ の固有値は $n$ です。'],
         sol: [['For a regular graph of degree $d$, $N = I - A/d = L/d$.', '次数 $d$ の正則グラフでは $N = I - A/d = L/d$ です。'], ['$K_n$ has $L$-eigenvalue $n$ on everything orthogonal to the constants and $d = n - 1$.', '$K_n$ では、定数に直交するすべてのベクトルに対して $L$ の固有値は $n$ で、$d = n - 1$ です。'], ['So $\\nu_2 = n/(n-1)$, above 1: there is no good cut at all.', 'したがって $\\nu_2 = n/(n-1)$ で、1 を超えます。良いカットはまったくありません。']],
@@ -162,7 +162,7 @@
       }
       const zeros = r.int(1, 4), rest = Array.from({ length: r.int(2, 4) }, () => r.step(0.1, 1.9, 0.1)).sort((a, b) => a - b), list = [...Array(zeros).fill(0), ...rest];
       return {
-        q: [`The normalised Laplacian of a graph has eigenvalues $${list.map((x) => n(x, 1)).join(',\\ ')}$. Which statement is true?`, `あるグラフの正規化ラプラシアンの固有値は $${list.map((x) => n(x, 1)).join(',\\ ')}$ です。正しいものはどれですか。`],
+        q: [`The normalized Laplacian of a graph has eigenvalues $${list.map((x) => n(x, 1)).join(',\\ ')}$. Which statement is true?`, `あるグラフの正規化ラプラシアンの固有値は $${list.map((x) => n(x, 1)).join(',\\ ')}$ です。正しいものはどれですか。`],
         a: { type: 'choice', v: 0, opts: [
           [`It has ${zeros} connected component${zeros > 1 ? 's' : ''}`, `連結成分は ${zeros} 個である`],
           [`It has ${zeros + 1} connected components`, `連結成分は ${zeros + 1} 個である`],
@@ -182,7 +182,7 @@
       if (form === 0) {
         const l1 = r.step(0.1, 0.9, 0.05), l2 = l1 + r.step(0, 0.5, 0.05), l3 = l2 + r.step(0, 0.5, 0.05);
         return {
-          q: [`A graph has $\\lambda_1 = ${n(l1, 2)}$, $\\lambda_2 = ${n(l2, 2)}$, $\\lambda_3 = ${n(l3, 2)}$. What is the smallest energy a centred, orthonormal three-dimensional drawing can have?`, `あるグラフで $\\lambda_1 = ${n(l1, 2)}$、$\\lambda_2 = ${n(l2, 2)}$、$\\lambda_3 = ${n(l3, 2)}$ です。重心が原点にあり正規直交である 3 次元の描画がとりうる最小のエネルギーはいくらですか。`],
+          q: [`A graph has $\\lambda_1 = ${n(l1, 2)}$, $\\lambda_2 = ${n(l2, 2)}$, $\\lambda_3 = ${n(l3, 2)}$. What is the smallest energy a centered, orthonormal three-dimensional drawing can have?`, `あるグラフで $\\lambda_1 = ${n(l1, 2)}$、$\\lambda_2 = ${n(l2, 2)}$、$\\lambda_3 = ${n(l3, 2)}$ です。重心が原点にあり正規直交である 3 次元の描画がとりうる最小のエネルギーはいくらですか。`],
           a: { type: 'num', v: l1 + l2 + l3, tol: 0.006 },
           hint: ['Add the three eigenvalues.', '3 つの固有値を足します。'],
           sol: [['Each coordinate vector contributes its Rayleigh quotient, and the three smallest available values are $\\lambda_1, \\lambda_2, \\lambda_3$.', '各座標ベクトルはそのレイリー商だけ寄与し、とりうる最小の 3 つの値は $\\lambda_1, \\lambda_2, \\lambda_3$ です。'], [`$${n(l1, 2)} + ${n(l2, 2)} + ${n(l3, 2)} = ${n(l1 + l2 + l3, 2)}$.`, `$${n(l1, 2)} + ${n(l2, 2)} + ${n(l3, 2)} = ${n(l1 + l2 + l3, 2)}$ です。`]],
@@ -217,7 +217,7 @@
       }
       const N = r.int(3, 6), xs = Array.from({ length: N }, (_, i) => i - (N - 1) / 2), num = N - 1, den = xs.reduce((s, x) => s + x * x, 0), e = num / den, lam = 2 - 2 * Math.cos(PI / N);
       return {
-        q: [`A path of $${N}$ nodes is drawn on a line at equally spaced points, centred, then scaled so its coordinate vector has length 1. What is its energy $\\sum_{i \\sim j}(x_i - x_j)^2$? Four decimals.`, `$${N}$ 頂点の道を、直線上の等間隔の点に、重心を原点にして描き、座標ベクトルの長さが 1 になるように拡大・縮小します。エネルギー $\\sum_{i \\sim j}(x_i - x_j)^2$ はいくらですか。小数第 4 位まで答えてください。`],
+        q: [`A path of $${N}$ nodes is drawn on a line at equally spaced points, centered, then scaled so its coordinate vector has length 1. What is its energy $\\sum_{i \\sim j}(x_i - x_j)^2$? Four decimals.`, `$${N}$ 頂点の道を、直線上の等間隔の点に、重心を原点にして描き、座標ベクトルの長さが 1 になるように拡大・縮小します。エネルギー $\\sum_{i \\sim j}(x_i - x_j)^2$ はいくらですか。小数第 4 位まで答えてください。`],
         a: { type: 'num', v: e, tol: 0.00006 },
         hint: ['Use spacing 1 first, then divide by the squared length of the vector.', 'まず間隔を 1 として計算し、ベクトルの長さの 2 乗で割ります。'],
         sol: [[`With spacing 1 the coordinates are $${xs.map((x) => n(x, 1)).join(',\\ ')}$: the $${N - 1}$ edges give $${num}$, and $\\sum x_i^2 = ${n(den, 2)}$.`, `間隔 1 では座標は $${xs.map((x) => n(x, 1)).join(',\\ ')}$ で、$${N - 1}$ 本の辺から $${num}$、$\\sum x_i^2 = ${n(den, 2)}$ です。`], [`The energy is $${num}/${n(den, 2)} = ${n(e, 4)}$.`, `エネルギーは $${num}/${n(den, 2)} = ${n(e, 4)}$ です。`], [`That is ${Math.abs(e - lam) < 1e-9 ? 'exactly' : 'slightly above'} $\\lambda_1 = ${n(lam, 4)}$: the best one-dimensional drawing uses the eigenvector, a cosine, ${Math.abs(e - lam) < 1e-9 ? 'which here is the same' : 'which bunches the end nodes a little'}.`, `これは $\\lambda_1 = ${n(lam, 4)}$ ${Math.abs(e - lam) < 1e-9 ? 'にちょうど等しい値です' : 'よりわずかに大きい値です'}。最良の 1 次元の描画は固有ベクトル、つまり余弦を使い、${Math.abs(e - lam) < 1e-9 ? 'ここではそれと一致します' : '端の頂点を少し詰めます'}。`]],
@@ -239,7 +239,7 @@
       };
       const d = r.int(3, 8), dim = r.int(1, Math.min(3, d));
       return {
-        q: [`The $${d}$-cube graph has $\\lambda_1 = 2$ with multiplicity $${d}$. What is the minimum energy of a centred, orthonormal drawing in $${dim}$ dimension${dim > 1 ? 's' : ''}?`, `$${d}$ 次元立方体のグラフでは $\\lambda_1 = 2$ が $${d}$ 重です。重心が原点にあり正規直交である $${dim}$ 次元の描画の最小のエネルギーはいくらですか。`],
+        q: [`The $${d}$-cube graph has $\\lambda_1 = 2$ with multiplicity $${d}$. What is the minimum energy of a centered, orthonormal drawing in $${dim}$ dimension${dim > 1 ? 's' : ''}?`, `$${d}$ 次元立方体のグラフでは $\\lambda_1 = 2$ が $${d}$ 重です。重心が原点にあり正規直交である $${dim}$ 次元の描画の最小のエネルギーはいくらですか。`],
         a: { type: 'int', v: 2 * dim },
         hint: ['Each coordinate can use its own eigenvector with eigenvalue 2.', '各座標は、固有値 2 の別々の固有ベクトルを使えます。'],
         sol: [[`Because the multiplicity $${d}$ is at least $${dim}$, all $${dim}$ coordinate vectors can be chosen in the eigenspace of $\\lambda_1 = 2$.`, `重複度 $${d}$ は $${dim}$ 以上なので、$${dim}$ 個の座標ベクトルすべてを $\\lambda_1 = 2$ の固有空間から選べます。`], [`The energy is $${dim} \\times 2 = ${2 * dim}$, the same in every direction, which is why the picture looks equally stretched along each axis.`, `エネルギーは $${dim} \\times 2 = ${2 * dim}$ で、どの方向でも同じです。そのため図はどの軸にも同じだけ伸びて見えます。`]],

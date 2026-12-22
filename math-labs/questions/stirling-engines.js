@@ -152,7 +152,7 @@
         return {
           q: [`The map gives $W/(p_{\\mathrm{mean}}V_T) = ${n(F, 4)}$ at $\\alpha = ${al}^\\circ$, $\\kappa = ${kap}$, $X = ${X}$, $T_h = ${Th}$ K. With $V_{swe} = ${Ve}$ cm³ and $p_{\\mathrm{mean}} = ${pm}$ bar, how much work does the engine do per cycle? In joules.`, `地図によると、$\\alpha = ${al}^\\circ$、$\\kappa = ${kap}$、$X = ${X}$、$T_h = ${Th}$ K で $W/(p_{\\mathrm{mean}}V_T) = ${n(F, 4)}$ です。$V_{swe} = ${Ve}$ cm³、$p_{\\mathrm{mean}} = ${pm}$ bar のとき、一サイクルの仕事はいくらですか。J で答えてください。`],
           a: { type: 'num', v: W, rel: 0.006, unit: ['J', 'J'] },
-          hint: ['Undo the normalisation: multiply by the mean pressure in pascals and $V_T$ in cubic metres.', '正規化を戻します。Pa で表した平均圧力と m³ で表した $V_T$ を掛けます。'],
+          hint: ['Undo the normalization: multiply by the mean pressure in pascals and $V_T$ in cubic meters.', '正規化を戻します。Pa で表した平均圧力と m³ で表した $V_T$ を掛けます。'],
           sol: [[`$V_T = ${Ve}(1 + ${kap}) = ${n(Ve * (1 + kap), 5)}$ cm³ $= ${n(VT, 4)}$ m³, and $p_{\\mathrm{mean}} = ${pm}\\times10^5$ Pa.`, `$V_T = ${Ve}(1 + ${kap}) = ${n(Ve * (1 + kap), 5)}$ cm³ $= ${n(VT, 4)}$ m³、$p_{\\mathrm{mean}} = ${pm}\\times10^5$ Pa です。`], [`$W = ${n(F, 4)}\\times${pm}\\times10^5\\times${n(VT, 4)} = ${n(W, 4)}$ J per cycle.`, `$W = ${n(F, 4)}\\times${pm}\\times10^5\\times${n(VT, 4)} = ${n(W, 4)}$ J です。`]],
           set: { alpha: al, kap, X, Th, norm: 0 },
         };
@@ -184,8 +184,8 @@
         return {
           q: [`A design sits at $W/(p_{\\mathrm{mean}}V_T) = ${F}$ with $V_{swe} = ${Ve}$ cm³ and $\\kappa = ${kap}$. What mean pressure is needed for $${Pt}$ kW at $${rpm}$ rpm? In bar.`, `ある設計は $W/(p_{\\mathrm{mean}}V_T) = ${F}$、$V_{swe} = ${Ve}$ cm³、$\\kappa = ${kap}$ です。$${rpm}$ rpm で $${Pt}$ kW を出すのに必要な平均圧力はいくらですか。bar で答えてください。`],
           a: { type: 'num', v: pm, rel: 0.006, unit: ['bar', 'bar'] },
-          hint: ['Find the work per cycle first, then undo the normalisation.', 'まず一サイクルの仕事を求め、それから正規化を戻します。'],
-          sol: [[`$W = P/f = ${Pt * 1000}/(${rpm}/60) = ${n((Pt * 1000 * 60) / rpm, 5)}$ J, and $V_T = ${n(VT, 4)}$ m³.`, `$W = P/f = ${Pt * 1000}/(${rpm}/60) = ${n((Pt * 1000 * 60) / rpm, 5)}$ J、$V_T = ${n(VT, 4)}$ m³ です。`], [`$p_{\\mathrm{mean}} = W/(${F}\\,V_T) = ${n(pm * 1e5, 4)}$ Pa $= ${n(pm, 4)}$ bar. Power scales with pressure, which is why serious Stirling engines run pressurised helium or hydrogen.`, `$p_{\\mathrm{mean}} = W/(${F}\\,V_T) = ${n(pm * 1e5, 4)}$ Pa $= ${n(pm, 4)}$ bar です。出力は圧力に比例するので、本格的なスターリングエンジンは高圧のヘリウムや水素を使います。`]],
+          hint: ['Find the work per cycle first, then undo the normalization.', 'まず一サイクルの仕事を求め、それから正規化を戻します。'],
+          sol: [[`$W = P/f = ${Pt * 1000}/(${rpm}/60) = ${n((Pt * 1000 * 60) / rpm, 5)}$ J, and $V_T = ${n(VT, 4)}$ m³.`, `$W = P/f = ${Pt * 1000}/(${rpm}/60) = ${n((Pt * 1000 * 60) / rpm, 5)}$ J、$V_T = ${n(VT, 4)}$ m³ です。`], [`$p_{\\mathrm{mean}} = W/(${F}\\,V_T) = ${n(pm * 1e5, 4)}$ Pa $= ${n(pm, 4)}$ bar. Power scales with pressure, which is why serious Stirling engines run pressurized helium or hydrogen.`, `$p_{\\mathrm{mean}} = W/(${F}\\,V_T) = ${n(pm * 1e5, 4)}$ Pa $= ${n(pm, 4)}$ bar です。出力は圧力に比例するので、本格的なスターリングエンジンは高圧のヘリウムや水素を使います。`]],
         };
       }
       const W = r.pick([20, 40, 53.7, 75, 100]);

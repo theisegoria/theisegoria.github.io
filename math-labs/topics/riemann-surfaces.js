@@ -114,7 +114,7 @@
   D['branch-sheets'] = {
     three: true,
     render(ctx, v) {
-      const st = frame(ctx, [T('The graph of Im w over the z-plane, for every branch at once. Walk the gold point round the loop on the floor: its lift climbs the surface, and if the loop goes round 0 it comes back on a different sheet. Drag the loop’s centre.', 'z 平面の上に、すべての分枝の Im w をまとめて描いたグラフ。床の上の輪に沿って金色の点を歩かせると、持ち上げた点は面をのぼり、輪が 0 を回ると別のシートに戻ってきます。輪の中心をドラッグしてください。'), T('The same continuation in the w-plane: where w starts, and where it ends after the loop.', '同じ解析接続を w 平面で見たもの。w の出発点と、輪を回ったあとの終点。')]);
+      const st = frame(ctx, [T('The graph of Im w over the z-plane, for every branch at once. Walk the gold point round the loop on the floor: its lift climbs the surface, and if the loop goes round 0 it comes back on a different sheet. Drag the loop’s center.', 'z 平面の上に、すべての分枝の Im w をまとめて描いたグラフ。床の上の輪に沿って金色の点を歩かせると、持ち上げた点は面をのぼり、輪が 0 を回ると別のシートに戻ってきます。輪の中心をドラッグしてください。'), T('The same continuation in the w-plane: where w starts, and where it ends after the loop.', '同じ解析接続を w 平面で見たもの。w の出発点と、輪を回ったあとの終点。')]);
       const kind = Math.round(v.func ?? 0), c = [v.cx, v.cy], R = v.R, turns = Math.round(v.turns ?? 1);
       const path = continueLoop(kind, c, R, turns);
       const wind = winding(c, R, turns);
@@ -209,7 +209,7 @@
   D['branch-genus'] = {
     three: true,
     render(ctx, v) {
-      const st = frame(ctx, [T('w² = (z − a₁)…(z − aₙ): the two values ±w drawn as two sheets over the z-plane (height Re w, compressed; colour Im w). They meet only at the branch points, which you can drag on the floor.', 'w² = (z − a₁)…(z − aₙ)：二つの値 ±w を z 平面の上の二枚のシートとして描いています（高さは Re w を圧縮したもの、色は Im w）。シートが出会うのは分岐点だけで、床の上でドラッグできます。'), T('The z-plane: branch points joined in pairs by cuts (with ∞ when n is odd). A loop swaps the sheets exactly when it encloses an odd number of branch points.', 'z 平面：分岐点を二つずつ切れ目で結んでいます（n が奇数のときは ∞ とも）。輪がシートを入れ替えるのは、奇数個の分岐点を囲むときに限ります。')]);
+      const st = frame(ctx, [T('w² = (z − a₁)…(z − aₙ): the two values ±w drawn as two sheets over the z-plane (height Re w, compressed; color Im w). They meet only at the branch points, which you can drag on the floor.', 'w² = (z − a₁)…(z − aₙ)：二つの値 ±w を z 平面の上の二枚のシートとして描いています（高さは Re w を圧縮したもの、色は Im w）。シートが出会うのは分岐点だけで、床の上でドラッグできます。'), T('The z-plane: branch points joined in pairs by cuts (with ∞ when n is odd). A loop swaps the sheets exactly when it encloses an odd number of branch points.', 'z 平面：分岐点を二つずつ切れ目で結んでいます（n が奇数のときは ∞ とも）。輪がシートを入れ替えるのは、奇数個の分岐点を囲むときに限ります。')]);
       const n = Math.round(v.n ?? 4);
       st.ptsByN ||= {};
       st.ptsByN[n] ||= defaultPts(n);
@@ -338,7 +338,7 @@
           const fpTxt = fps.map((F) => { const q = toPlane(F); return q ? `${fmt(q[0], 2)} ${q[1] < 0 ? '−' : '+'} ${fmt(Math.abs(q[1]), 2)}i` : '∞'; }).join(T(' and ', ' と '));
           ctx.readout([
             { k: T('type', '型'), v: KINDS[classify(tr2)], tone: 'key' },
-            { k: T('tr² of the normalised matrix', '正規化した行列の tr²'), v: Math.abs(tr2[1]) < 1e-9 ? fmt(tr2[0], 3) : `${fmt(tr2[0], 3)} ${tr2[1] < 0 ? '−' : '+'} ${fmt(Math.abs(tr2[1]), 3)}i` },
+            { k: T('tr² of the normalized matrix', '正規化した行列の tr²'), v: Math.abs(tr2[1]) < 1e-9 ? fmt(tr2[0], 3) : `${fmt(tr2[0], 3)} ${tr2[1] < 0 ? '−' : '+'} ${fmt(Math.abs(tr2[1]), 3)}i` },
             { k: T('fixed points', '固定点'), v: fpTxt },
             { k: 'z', v: z ? `${fmt(z[0], 2)} ${z[1] < 0 ? '−' : '+'} ${fmt(Math.abs(z[1]), 2)}i` : '∞' },
             { k: 'f(z)', v: fz ? `${fmt(fz[0], 2)} ${fz[1] < 0 ? '−' : '+'} ${fmt(Math.abs(fz[1]), 2)}i` : '∞' },

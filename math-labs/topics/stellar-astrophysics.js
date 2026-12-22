@@ -191,7 +191,7 @@
   D['star-hr'] = {
     three: true,
     render(ctx, v) {
-      const st = frame(ctx, [T('The star drawn to scale beside the Sun (radius 1). Its colour is that of a black body at its surface temperature, with the saturation raised so the differences show.', '太陽（半径 1）と並べた、縮尺どおりの星です。色は表面温度の黒体の色で、違いが見えるよう彩度を上げています。'), T('Hertzsprung–Russell diagram: luminosity against surface temperature, hot on the left. Dashed lines are circles of constant radius. Drag the gold point.', 'ヘルツシュプルング・ラッセル図です。縦軸は光度、横軸は表面温度で、高温が左です。破線は半径が一定の線で、金色の点をドラッグできます。'), T('Its light, Bλ(T) relative to its own peak. The coloured area is the visible band.', 'その星の光、Bλ(T) を自分のピークに対する比で示します。色のついた部分が可視光の帯です。')]);
+      const st = frame(ctx, [T('The star drawn to scale beside the Sun (radius 1). Its color is that of a black body at its surface temperature, with the saturation raised so the differences show.', '太陽（半径 1）と並べた、縮尺どおりの星です。色は表面温度の黒体の色で、違いが見えるよう彩度を上げています。'), T('Hertzsprung–Russell diagram: luminosity against surface temperature, hot on the left. Dashed lines are circles of constant radius. Drag the gold point.', 'ヘルツシュプルング・ラッセル図です。縦軸は光度、横軸は表面温度で、高温が左です。破線は半径が一定の線で、金色の点をドラッグできます。'), T('Its light, Bλ(T) relative to its own peak. The colored area is the visible band.', 'その星の光、Bλ(T) を自分のピークに対する比で示します。色のついた部分が可視光の帯です。')]);
       const s = starOf(v); st.star = s;
       const lt = log10(s.T), ll = log10(s.L);
       /* the HR diagram */
@@ -248,7 +248,7 @@
       if (s.mode === 0) items.push({ k: T('hydrogen-burning life', '水素燃焼の寿命'), v: lifetimeYr(s.M, s.L) >= 1e9 ? fmt(lifetimeYr(s.M, s.L) / 1e9, 2) + ' Gyr' : fmt(lifetimeYr(s.M, s.L) / 1e6, 1) + ' Myr' });
       ctx.readout(items, s.mode === 0
         ? T('Along the main sequence L rises far faster than M, so a heavy star burns through its fuel much sooner: t ≈ 10 Gyr × (M/M☉)/(L/L☉). The mass–luminosity and mass–radius laws are empirical fits to measured binaries; temperature then follows exactly from L = 4πR²σT⁴.', '主系列では L が M よりずっと速く増えるので、重い星ほど燃料をはるかに早く使い切ります。寿命は t ≈ 10 Gyr × (M/M☉)/(L/L☉) です。質量光度関係と質量半径関係は連星の観測にあてはめた経験則で、温度は L = 4πR²σT⁴ から厳密に決まります。')
-        : T('Every point of the diagram fixes a radius, R/R☉ = √(L/L☉) (T☉/T)². A cool star that is also luminous must be enormous, a hot faint one tiny: this is how giants and white dwarfs were recognised.', '図のどの点にも半径が決まります。R/R☉ = √(L/L☉) (T☉/T)² です。冷たくて明るい星は巨大でなければならず、熱くて暗い星は小さくなければなりません。巨星と白色矮星はこうして見分けられました。'));
+        : T('Every point of the diagram fixes a radius, R/R☉ = √(L/L☉) (T☉/T)². A cool star that is also luminous must be enormous, a hot faint one tiny: this is how giants and white dwarfs were recognized.', '図のどの点にも半径が決まります。R/R☉ = √(L/L☉) (T☉/T)² です。冷たくて明るい星は巨大でなければならず、熱くて暗い星は小さくなければなりません。巨星と白色矮星はこうして見分けられました。'));
       /* the 3D picture */
       const place = (S) => {
         const R = st.star.R, [xa, xb, W] = aimPair(S, 1, R, 30, 0.62), hx = bbTrue(st.star.T);
@@ -301,13 +301,13 @@
   D['star-polytrope'] = {
     three: true,
     render(ctx, v) {
-      const st = frame(ctx, [T('A star cut open. Colour on the cut faces is density ρ/ρ(0) on a log scale (bright is dense); the two rings enclose 50% and 90% of the mass. Drag the gold probe along the equator.', '切り開いた星です。切断面の色は密度 ρ/ρ(0) の対数で、明るいほど高密度です。二つの輪は質量の 50% と 90% を囲みます。金色の探針を赤道に沿ってドラッグしてください。'), T('Structure against fractional radius. Everything here follows from one dimensionless equation, the Lane–Emden equation, with only the index n chosen.', '半径に対する構造です。ここにあるものは、指数 n だけを選んだ無次元の方程式、レーン・エムデン方程式からすべて決まります。')]);
+      const st = frame(ctx, [T('A star cut open. Color on the cut faces is density ρ/ρ(0) on a log scale (bright is dense); the two rings enclose 50% and 90% of the mass. Drag the gold probe along the equator.', '切り開いた星です。切断面の色は密度 ρ/ρ(0) の対数で、明るいほど高密度です。二つの輪は質量の 50% と 90% を囲みます。金色の探針を赤道に沿ってドラッグしてください。'), T('Structure against fractional radius. Everything here follows from one dimensionless equation, the Lane–Emden equation, with only the index n chosen.', '半径に対する構造です。ここにあるものは、指数 n だけを選んだ無次元の方程式、レーン・エムデン方程式からすべて決まります。')]);
       const n = v.n, mass = v.mass, rad = v.rad, mu = v.mu, sp = v.s;
       const le = lane(n), ph = physical(n, mass, rad, mu), pr = profile(n, sp);
       const rh = massRadius(n, 0.5), r9 = massRadius(n, 0.9);
       st.pn = n; st.pv = { n, sp, rh, r9 };
       st.g2.replaceChildren();
-      const g = L.fig(st.g2, { x: [0, 1], y: [0, 1.2], aspect: 0.8, maxH: 440, xlabel: T('fractional radius r / R', '半径の割合 r / R'), ylabel: T('relative to the centre', '中心に対する比'), ticksY: [[0, '0'], [0.5, '0.5'], [1, '1']] });
+      const g = L.fig(st.g2, { x: [0, 1], y: [0, 1.2], aspect: 0.8, maxH: 440, xlabel: T('fractional radius r / R', '半径の割合 r / R'), ylabel: T('relative to the center', '中心に対する比'), ticksY: [[0, '0'], [0.5, '0.5'], [1, '1']] });
       const N = 160, X = (i) => i / N;
       g.line(L.seq(N + 1, (i) => [X(i), profile(n, X(i)).rho]), { c: 'c1', w: 2.6 });
       g.line(L.seq(N + 1, (i) => [X(i), profile(n, X(i)).P]), { c: 'c2', w: 2.2 });

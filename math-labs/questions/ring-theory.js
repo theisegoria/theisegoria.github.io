@@ -100,7 +100,7 @@
           a: { type: 'int', v: cnt },
           hint: ['Count the divisors of $N$ that are $1 \\bmod 4$ and those that are $3 \\bmod 4$: the number is $4(d_1 - d_3)$.', '$N$ の約数のうち 4 で割って 1 余るものと 3 余るものを数えます。個数は $4(d_1 - d_3)$ です。'],
           sol: [[`The divisors of ${N} are $${divs.join(', ')}$: $d_1 = ${d1}$ of them are $1 \\bmod 4$ and $d_3 = ${d3}$ are $3 \\bmod 4$.`, `${N} の約数は $${divs.join(', ')}$ で、4 で割って 1 余るものが $d_1 = ${d1}$ 個、3 余るものが $d_3 = ${d3}$ 個です。`],
-            [`By unique factorisation in $\\mathbb Z[i]$ the count is $4(d_1 - d_3) = 4(${d1} - ${d3}) = ${cnt}$, the factor 4 being the four units.`, `$\\mathbb Z[i]$ での一意分解から、個数は $4(d_1 - d_3) = 4(${d1} - ${d3}) = ${cnt}$ です。4 は四つの単元から来ます。`],
+            [`By unique factorization in $\\mathbb Z[i]$ the count is $4(d_1 - d_3) = 4(${d1} - ${d3}) = ${cnt}$, the factor 4 being the four units.`, `$\\mathbb Z[i]$ での一意分解から、個数は $4(d_1 - d_3) = 4(${d1} - ${d3}) = ${cnt}$ です。4 は四つの単元から来ます。`],
             [cnt ? `${cnt} lattice points lie on the circle of radius $\\sqrt{${N}}$.` : `No lattice point lies on the circle of radius $\\sqrt{${N}}$: a prime $3 \\bmod 4$ divides ${N} to an odd power.`, cnt ? `半径 $\\sqrt{${N}}$ の円の上に格子点が ${cnt} 個あります。` : `半径 $\\sqrt{${N}}$ の円の上には格子点がありません。4 で割って 3 余る素数が ${N} を奇数乗で割るからです。`]],
         };
       }
@@ -327,11 +327,11 @@
       if (form === 1) {
         const [n, x, y, p, q] = r.pick([[6, 1, 1, 2, 3], [9, 2, 1, 3, 3], [14, 3, 1, 2, 7], [46, 1, 3, 2, 23], [49, 2, 3, 7, 7], [69, 8, 1, 3, 23], [86, 9, 1, 2, 43]]);
         return {
-          q: [`In $\\mathbb Z$, $${n} = ${p}\\cdot${q}$. Find positive integers $x, y$ with $${n} = (x + y\\sqrt{-5})(x - y\\sqrt{-5})$, a second factorisation in $\\mathbb Z[\\sqrt{-5}]$.`, `$\\mathbb Z$ では $${n} = ${p}\\cdot${q}$ です。$\\mathbb Z[\\sqrt{-5}]$ での 2 通り目の分解 $${n} = (x + y\\sqrt{-5})(x - y\\sqrt{-5})$ となる正の整数 $x, y$ を求めてください。`],
+          q: [`In $\\mathbb Z$, $${n} = ${p}\\cdot${q}$. Find positive integers $x, y$ with $${n} = (x + y\\sqrt{-5})(x - y\\sqrt{-5})$, a second factorization in $\\mathbb Z[\\sqrt{-5}]$.`, `$\\mathbb Z$ では $${n} = ${p}\\cdot${q}$ です。$\\mathbb Z[\\sqrt{-5}]$ での 2 通り目の分解 $${n} = (x + y\\sqrt{-5})(x - y\\sqrt{-5})$ となる正の整数 $x, y$ を求めてください。`],
           a: { type: 'tuple', v: [x, y], labels: ['$x$', '$y$'] },
           hint: [`You need $x^2 + 5y^2 = ${n}$.`, `$x^2 + 5y^2 = ${n}$ が必要です。`],
           sol: [[`$(x + y\\sqrt{-5})(x - y\\sqrt{-5}) = x^2 + 5y^2$, and $${x}^2 + 5\\cdot${y}^2 = ${x * x} + ${5 * y * y} = ${n}$.`, `$(x + y\\sqrt{-5})(x - y\\sqrt{-5}) = x^2 + 5y^2$ で、$${x}^2 + 5\\cdot${y}^2 = ${x * x} + ${5 * y * y} = ${n}$ です。`],
-            [`All four factors are irreducible: a proper factor of any of them would have norm ${p === q ? p : `${p} or ${q}`}, and no element has ${p === q ? 'that norm' : 'either norm'}. So $${n} = ${p}\\cdot${q} = (${qT(x, y)})(${qT(x, -y)})$ are two genuinely different factorisations into irreducibles.`, `四つの因子はどれも既約です。真の因子があればノルムは ${p === q ? p : `${p} か ${q}`} になるはずですが、そのノルムの元はありません。したがって $${n} = ${p}\\cdot${q} = (${qT(x, y)})(${qT(x, -y)})$ は、既約元への本当に異なる二つの分解です。`],
+            [`All four factors are irreducible: a proper factor of any of them would have norm ${p === q ? p : `${p} or ${q}`}, and no element has ${p === q ? 'that norm' : 'either norm'}. So $${n} = ${p}\\cdot${q} = (${qT(x, y)})(${qT(x, -y)})$ are two genuinely different factorizations into irreducibles.`, `四つの因子はどれも既約です。真の因子があればノルムは ${p === q ? p : `${p} か ${q}`} になるはずですが、そのノルムの元はありません。したがって $${n} = ${p}\\cdot${q} = (${qT(x, y)})(${qT(x, -y)})$ は、既約元への本当に異なる二つの分解です。`],
             [`In ideals both are the same product of four prime ideals of norms ${p}, ${p}, ${q}, ${q}, grouped differently.`, `イデアルで見ると、どちらもノルム ${p}, ${p}, ${q}, ${q} の四つの素イデアルの同じ積を、別の組み合わせでまとめたものです。`]],
           set: x <= 6 && y <= 2 && p <= 6 ? { a1: x, b1: y, a2: p, b2: 0 } : undefined,
         };
@@ -339,7 +339,7 @@
       let x, y; do { x = r.nz(-6, 6); y = r.nz(-2, 2); } while (gcd(x, y) !== 1 || qn(x, y) < 6);
       const N = qn(x, y), pf = primeFactors(N), om = omega(N);
       return {
-        q: [`How many prime ideals, counted with multiplicity, are there in the factorisation of the principal ideal $(${qT(x, y)})$ of $\\mathbb Z[\\sqrt{-5}]$?`, `$\\mathbb Z[\\sqrt{-5}]$ の単項イデアル $(${qT(x, y)})$ の素イデアル分解には、重複度をこめて素イデアルがいくつ現れますか。`],
+        q: [`How many prime ideals, counted with multiplicity, are there in the factorization of the principal ideal $(${qT(x, y)})$ of $\\mathbb Z[\\sqrt{-5}]$?`, `$\\mathbb Z[\\sqrt{-5}]$ の単項イデアル $(${qT(x, y)})$ の素イデアル分解には、重複度をこめて素イデアルがいくつ現れますか。`],
         a: { type: 'int', v: om },
         hint: ['Factor the norm. Since $x$ and $y$ have no common factor, no rational prime divides the element, so every prime ideal factor has prime norm.', 'ノルムを素因数分解します。$x$ と $y$ に共通因子がないので、どの有理素数もこの元を割らず、素イデアル因子のノルムはどれも素数です。'],
         sol: [[`$N = ${par(String(x))}^2 + 5\\cdot${par(String(y))}^2 = ${N} = ${pf.map(([p, e]) => (e > 1 ? `${p}^{${e}}` : p)).join('\\cdot')}$.`, `$N = ${par(String(x))}^2 + 5\\cdot${par(String(y))}^2 = ${N} = ${pf.map(([p, e]) => (e > 1 ? `${p}^{${e}}` : p)).join('\\cdot')}$ です。`],

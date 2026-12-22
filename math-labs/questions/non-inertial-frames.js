@@ -36,7 +36,7 @@
         q: [`A rider stands $${n(r0)}$ m from the axis of a merry-go-round turning at $\\Omega = ${n(om)}$ rad/s. At what speed does the rider move over the ground?`, `$\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの軸から $${n(r0)}$ m のところに乗り手が立っています。地面に対する乗り手の速さはいくつですか。`],
         a: { type: 'num', v, unit: ['m/s', 'm/s'] },
         hint: ['A point of a turning body moves at $|\\boldsymbol\\Omega\\times\\mathbf r|$.', '回る物体の点は $|\\boldsymbol\\Omega\\times\\mathbf r|$ の速さで動きます。'],
-        sol: [[`$v = \\Omega r_0 = ${n(om)}\\times${n(r0)} = ${f2(v)}$ m/s, along the rim direction.`, `$v = \\Omega r_0 = ${n(om)}\\times${n(r0)} = ${f2(v)}$ m/s で、縁に沿った向きです。`], ['Anything the rider throws keeps this velocity as well as the throw, which is why aiming at the centre misses.', '乗り手が投げたものは投げた速度に加えてこの速度も保つので、中心を狙うと外れます。']],
+        sol: [[`$v = \\Omega r_0 = ${n(om)}\\times${n(r0)} = ${f2(v)}$ m/s, along the rim direction.`, `$v = \\Omega r_0 = ${n(om)}\\times${n(r0)} = ${f2(v)}$ m/s で、縁に沿った向きです。`], ['Anything the rider throws keeps this velocity as well as the throw, which is why aiming at the center misses.', '乗り手が投げたものは投げた速度に加えてこの速度も保つので、中心を狙うと外れます。']],
       };
     },
     (r) => {
@@ -44,9 +44,9 @@
       if (form === 0) {
         const u = r.pick([1.5, 2, 2.5, 3, 4]), t1 = RD / u, th = om * t1 * R2D;
         return {
-          q: [`A puck is pushed from the centre of a merry-go-round of radius 3 m, turning at $\\Omega = ${n(om)}$ rad/s, at $${n(u)}$ m/s relative to the deck. Through what angle (degrees) does the deck turn before the puck reaches the rim?`, `$\\Omega = ${n(om)}$ rad/s で回る半径 3 m のメリーゴーラウンドの中心から、パックを床に対して $${n(u)}$ m/s で押し出します。パックが縁に着くまでに床は何度回りますか。`],
+          q: [`A puck is pushed from the center of a merry-go-round of radius 3 m, turning at $\\Omega = ${n(om)}$ rad/s, at $${n(u)}$ m/s relative to the deck. Through what angle (degrees) does the deck turn before the puck reaches the rim?`, `$\\Omega = ${n(om)}$ rad/s で回る半径 3 m のメリーゴーラウンドの中心から、パックを床に対して $${n(u)}$ m/s で押し出します。パックが縁に着くまでに床は何度回りますか。`],
           a: { type: 'num', v: th, unit: ['°', '°'] },
-          hint: ['From the centre the ground velocity equals the relative velocity, since $\\boldsymbol\\Omega\\times\\mathbf 0 = \\mathbf 0$, and the path over the ground is a straight radius.', '中心では $\\boldsymbol\\Omega\\times\\mathbf 0 = \\mathbf 0$ なので地面に対する速度は相対速度と同じで、地面に対する経路はまっすぐな半径です。'],
+          hint: ['From the center the ground velocity equals the relative velocity, since $\\boldsymbol\\Omega\\times\\mathbf 0 = \\mathbf 0$, and the path over the ground is a straight radius.', '中心では $\\boldsymbol\\Omega\\times\\mathbf 0 = \\mathbf 0$ なので地面に対する速度は相対速度と同じで、地面に対する経路はまっすぐな半径です。'],
           sol: [[`The puck reaches the rim after $t_1 = 3/${n(u)} = ${f3(t1)}$ s.`, `パックは $t_1 = 3/${n(u)} = ${f3(t1)}$ 秒で縁に着きます。`], [`The deck turns by $\\Omega t_1 = ${f3(om * t1)}$ rad $= ${f2(th)}^\\circ$, so on the deck the exit point lies that far behind the direction of the push: the trail is a spiral.`, `床は $\\Omega t_1 = ${f3(om * t1)}$ rad $= ${f2(th)}^\\circ$ 回るので、床の上での出口は押した向きからその分だけ後ろにずれます。跡はらせんです。`]],
           set: { om, u, r0: 0, ang: 0, tau: 1 },
         };
@@ -54,7 +54,7 @@
       if (form === 1) {
         const u = r.pick([1, 1.5, 2, 2.5]), rr = r.pick([1, 2, 3]), v = Math.sqrt(u * u + om * om * rr * rr);
         return {
-          q: [`A puck pushed from the centre of a frictionless merry-go-round at $${n(u)}$ m/s relative to the deck reaches $r = ${n(rr)}$ m. The deck turns at $\\Omega = ${n(om)}$ rad/s. How fast is it moving relative to the deck there?`, `摩擦のないメリーゴーラウンドの中心から床に対して $${n(u)}$ m/s で押し出したパックが $r = ${n(rr)}$ m に達します。床は $\\Omega = ${n(om)}$ rad/s で回っています。そこでの床に対する速さはいくつですか。`],
+          q: [`A puck pushed from the center of a frictionless merry-go-round at $${n(u)}$ m/s relative to the deck reaches $r = ${n(rr)}$ m. The deck turns at $\\Omega = ${n(om)}$ rad/s. How fast is it moving relative to the deck there?`, `摩擦のないメリーゴーラウンドの中心から床に対して $${n(u)}$ m/s で押し出したパックが $r = ${n(rr)}$ m に達します。床は $\\Omega = ${n(om)}$ rad/s で回っています。そこでの床に対する速さはいくつですか。`],
           a: { type: 'num', v, unit: ['m/s', 'm/s'] },
           hint: ['In the turning frame $\\tfrac12 v\'^2 - \\tfrac12\\Omega^2 r^2$ is conserved.', '回転座標系では $\\tfrac12 v\'^2 - \\tfrac12\\Omega^2 r^2$ が保存されます。'],
           sol: [[`The Coriolis force does no work, and the centrifugal force has potential energy $-\\tfrac12\\Omega^2r^2$ per unit mass, so $\\tfrac12v'^2 - \\tfrac12\\Omega^2r^2 = \\tfrac12u^2$.`, `コリオリ力は仕事をせず、遠心力は単位質量あたりポテンシャルエネルギー $-\\tfrac12\\Omega^2r^2$ をもつので、$\\tfrac12v'^2 - \\tfrac12\\Omega^2r^2 = \\tfrac12u^2$ です。`], [`$v' = \\sqrt{${n(u)}^2 + ${n(om)}^2\\times${n(rr)}^2} = ${f3(v)}$ m/s. From the ground the speed never changed; relative to the deck the puck gained the rim speed it does not share.`, `$v' = \\sqrt{${n(u)}^2 + ${n(om)}^2\\times${n(rr)}^2} = ${f3(v)}$ m/s です。地面から見ると速さは変わっていません。床に対しては、パックがもたない縁の速さの分だけ速くなったのです。`]],
@@ -63,10 +63,10 @@
       }
       const r0 = r.pick([2, 2.5, 2.8]), u = r.pick([2, 2.5, 3, 4]), vt = om * r0, d = (r0 * vt) / Math.hypot(u, vt);
       return {
-        q: [`A rider $${n(r0)}$ m from the axis of a merry-go-round turning at $\\Omega = ${n(om)}$ rad/s slides a puck straight at the centre at $${n(u)}$ m/s relative to the deck. By how much does it miss the centre (closest distance, in m)?`, `$\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの軸から $${n(r0)}$ m の乗り手が、床に対して $${n(u)}$ m/s で中心をまっすぐ狙ってパックをすべらせます。パックは中心からどれだけ離れたところを通りますか（最も近い距離、m）。`],
+        q: [`A rider $${n(r0)}$ m from the axis of a merry-go-round turning at $\\Omega = ${n(om)}$ rad/s slides a puck straight at the center at $${n(u)}$ m/s relative to the deck. By how much does it miss the center (closest distance, in m)?`, `$\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの軸から $${n(r0)}$ m の乗り手が、床に対して $${n(u)}$ m/s で中心をまっすぐ狙ってパックをすべらせます。パックは中心からどれだけ離れたところを通りますか（最も近い距離、m）。`],
         a: { type: 'num', v: d, unit: ['m', 'm'] },
         hint: ['Over the ground the puck moves in a straight line with velocity $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$.', '地面に対してパックは速度 $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$ で直線上を動きます。'],
-        sol: [[`The ground velocity has $${n(u)}$ m/s toward the centre and $\\Omega r_0 = ${f2(vt)}$ m/s sideways, at speed $${f3(Math.hypot(u, vt))}$ m/s.`, `地面に対する速度は中心向きに $${n(u)}$ m/s、横向きに $\\Omega r_0 = ${f2(vt)}$ m/s で、速さは $${f3(Math.hypot(u, vt))}$ m/s です。`], [`The distance of the line from the centre is $r_0\\times\\dfrac{\\Omega r_0}{|\\mathbf v|} = ${n(r0)}\\times\\dfrac{${f2(vt)}}{${f3(Math.hypot(u, vt))}} = ${f3(d)}$ m. From the ride the miss looks like a Coriolis curve to the right.`, `直線と中心の距離は $r_0\\times\\dfrac{\\Omega r_0}{|\\mathbf v|} = ${n(r0)}\\times\\dfrac{${f2(vt)}}{${f3(Math.hypot(u, vt))}} = ${f3(d)}$ m です。乗り物から見ると、この外れは右へのコリオリの曲がりに見えます。`]],
+        sol: [[`The ground velocity has $${n(u)}$ m/s toward the center and $\\Omega r_0 = ${f2(vt)}$ m/s sideways, at speed $${f3(Math.hypot(u, vt))}$ m/s.`, `地面に対する速度は中心向きに $${n(u)}$ m/s、横向きに $\\Omega r_0 = ${f2(vt)}$ m/s で、速さは $${f3(Math.hypot(u, vt))}$ m/s です。`], [`The distance of the line from the center is $r_0\\times\\dfrac{\\Omega r_0}{|\\mathbf v|} = ${n(r0)}\\times\\dfrac{${f2(vt)}}{${f3(Math.hypot(u, vt))}} = ${f3(d)}$ m. From the ride the miss looks like a Coriolis curve to the right.`, `直線と中心の距離は $r_0\\times\\dfrac{\\Omega r_0}{|\\mathbf v|} = ${n(r0)}\\times\\dfrac{${f2(vt)}}{${f3(Math.hypot(u, vt))}} = ${f3(d)}$ m です。乗り物から見ると、この外れは右へのコリオリの曲がりに見えます。`]],
         set: { om, r0, u, ang: 180, tau: 1 },
       };
     },
@@ -75,7 +75,7 @@
       if (form === 0) {
         const u = r.pick([1.5, 2, 2.5, 4]);
         return {
-          q: [`A puck is pushed from the centre of a merry-go-round turning counterclockwise at $\\Omega = ${n(om)}$ rad/s, at $${n(u)}$ m/s relative to the deck along the deck's $x'$ axis. Its trail on the deck is a curve $\\theta' = f(r')$ in polar coordinates of the deck. Give $\\theta'(r)$.`, `反時計回りに $\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの中心から、床の $x'$ 軸に沿って床に対して $${n(u)}$ m/s でパックを押し出します。床の上の跡は床の極座標で $\\theta' = f(r')$ という曲線です。$\\theta'(r)$ を答えてください。`],
+          q: [`A puck is pushed from the center of a merry-go-round turning counterclockwise at $\\Omega = ${n(om)}$ rad/s, at $${n(u)}$ m/s relative to the deck along the deck's $x'$ axis. Its trail on the deck is a curve $\\theta' = f(r')$ in polar coordinates of the deck. Give $\\theta'(r)$.`, `反時計回りに $\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの中心から、床の $x'$ 軸に沿って床に対して $${n(u)}$ m/s でパックを押し出します。床の上の跡は床の極座標で $\\theta' = f(r')$ という曲線です。$\\theta'(r)$ を答えてください。`],
           a: { type: 'expr', v: `-${om}*r/${u}`, vars: ['r'], dom: { r: [0.2, 2.9] }, lhs: ["$\\theta'(r) =$", "$\\theta'(r) =$"] },
           hint: ['Over the ground the puck runs out along a fixed radius at speed $u$; the deck turns under it.', '地面に対してパックは固定された半径に沿って速さ $u$ で出ていき、その下で床が回ります。'],
           sol: [['Over the ground $r = ut$ at a fixed angle $0$, while the deck has turned by $\\Omega t$.', '地面に対しては一定の角度 $0$ で $r = ut$ で、その間に床は $\\Omega t$ 回ります。'], [`So on the deck $\\theta' = -\\Omega t = -\\Omega r/u = -${n(om)}r/${n(u)}$: an Archimedean spiral, wound backward against the rotation.`, `したがって床の上では $\\theta' = -\\Omega t = -\\Omega r/u = -${n(om)}r/${n(u)}$ で、回転と逆向きに巻くアルキメデスのらせんです。`]],
@@ -85,9 +85,9 @@
       if (form === 1) {
         const r0 = r.pick([1.5, 2, 2.5]), u = r.pick([2.5, 3, 4, 5]), dev = Math.asin((om * r0) / u) * R2D;
         return {
-          q: [`A rider $${n(r0)}$ m from the axis of a merry-go-round turning counterclockwise at $\\Omega = ${n(om)}$ rad/s wants a puck, slid at $${n(u)}$ m/s relative to the deck, to pass exactly over the centre. By what angle (degrees) must the aim be turned away from the line to the centre?`, `反時計回りに $\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの軸から $${n(r0)}$ m の乗り手が、床に対して $${n(u)}$ m/s ですべらせたパックをちょうど中心の上を通らせたいと思います。中心への線から何度ずらして狙う必要がありますか。`],
+          q: [`A rider $${n(r0)}$ m from the axis of a merry-go-round turning counterclockwise at $\\Omega = ${n(om)}$ rad/s wants a puck, slid at $${n(u)}$ m/s relative to the deck, to pass exactly over the center. By what angle (degrees) must the aim be turned away from the line to the center?`, `反時計回りに $\\Omega = ${n(om)}$ rad/s で回るメリーゴーラウンドの軸から $${n(r0)}$ m の乗り手が、床に対して $${n(u)}$ m/s ですべらせたパックをちょうど中心の上を通らせたいと思います。中心への線から何度ずらして狙う必要がありますか。`],
           a: { type: 'num', v: dev, unit: ['°', '°'] },
-          hint: ['The ground velocity $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$ must point at the centre, so the sideways part of $\\mathbf u$ must cancel $\\Omega r_0$.', '地面に対する速度 $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$ が中心を向く必要があるので、$\\mathbf u$ の横向きの成分が $\\Omega r_0$ を打ち消さなければなりません。'],
+          hint: ['The ground velocity $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$ must point at the center, so the sideways part of $\\mathbf u$ must cancel $\\Omega r_0$.', '地面に対する速度 $\\mathbf u + \\boldsymbol\\Omega\\times\\mathbf r_0$ が中心を向く必要があるので、$\\mathbf u$ の横向きの成分が $\\Omega r_0$ を打ち消さなければなりません。'],
           sol: [[`The deck carries the rider sideways at $\\Omega r_0 = ${f2(om * r0)}$ m/s, so the throw needs a sideways part $u\\sin\\alpha = ${f2(om * r0)}$ m/s the other way.`, `床は乗り手を横向きに $\\Omega r_0 = ${f2(om * r0)}$ m/s で運ぶので、投げる速度には逆向きの横成分 $u\\sin\\alpha = ${f2(om * r0)}$ m/s が必要です。`], [`$\\alpha = \\arcsin(${f2(om * r0)}/${n(u)}) = ${f2(dev)}^\\circ$, aimed against the rotation. If $\\Omega r_0 > u$ no aim works: the rider cannot cancel the deck's motion.`, `$\\alpha = \\arcsin(${f2(om * r0)}/${n(u)}) = ${f2(dev)}^\\circ$ で、回転と逆の側へ狙います。$\\Omega r_0 > u$ ならどう狙ってもだめで、乗り手は床の運動を打ち消せません。`]],
           set: { om, r0, u, ang: Math.round(180 + dev) % 360, tau: 1 },
         };
@@ -155,7 +155,7 @@
         q: [`A Foucault pendulum of length $${len}$ m in ${pl[0]} (latitude ${n(pl[2])}°) swings with amplitude $${n(amp)}$ m. How far (mm) does the end of the swing move sideways from one swing to the next? Use $g = 9.81$ m/s².`, `${pl[1]}（緯度 ${n(pl[2])}°）の長さ $${len}$ m のフーコーの振り子が振幅 $${n(amp)}$ m で振れています。振れの端は 1 往復ごとに横に何 mm 動きますか。$g = 9.81$ m/s² とします。`],
         a: { type: 'num', v: mm, unit: ['mm', 'mm'] },
         hint: ['The end of the swing moves along an arc of radius equal to the amplitude.', '振れの端は振幅を半径とする円弧に沿って動きます。'],
-        sol: [[`In one period of $${f2(Tp)}$ s the plane turns by $${n(dth, 4)}^\\circ = ${n(dth * D2R, 6)}$ rad.`, `周期 $${f2(Tp)}$ 秒の間に振動面は $${n(dth, 4)}^\\circ = ${n(dth * D2R, 6)}$ rad 回ります。`], [`The end moves $${n(amp)}\\ \\text{m}\\times${n(dth * D2R, 6)} = ${f2(mm)}$ mm: a few millimetres a swing, which adds up to a full turn in a day and a half.`, `端は $${n(amp)}\\ \\text{m}\\times${n(dth * D2R, 6)} = ${f2(mm)}$ mm 動きます。1 往復で数ミリですが、1 日半ほどで一回転になります。`]],
+        sol: [[`In one period of $${f2(Tp)}$ s the plane turns by $${n(dth, 4)}^\\circ = ${n(dth * D2R, 6)}$ rad.`, `周期 $${f2(Tp)}$ 秒の間に振動面は $${n(dth, 4)}^\\circ = ${n(dth * D2R, 6)}$ rad 回ります。`], [`The end moves $${n(amp)}\\ \\text{m}\\times${n(dth * D2R, 6)} = ${f2(mm)}$ mm: a few millimeters a swing, which adds up to a full turn in a day and a half.`, `端は $${n(amp)}\\ \\text{m}\\times${n(dth * D2R, 6)} = ${f2(mm)}$ mm 動きます。1 往復で数ミリですが、1 日半ほどで一回転になります。`]],
       };
     },
     (r) => {
@@ -194,7 +194,7 @@
       if (form === 0) {
         const d = r.pick([56, 58, 60.3, 62, 63.8]), A = amp(d);
         return {
-          q: [`With the Moon at $d = ${n(d)}$ Earth radii, find the lunar tide scale $\\frac{M}{M_\\oplus}\\frac{R^4}{d^3}$ in metres. Use $M/M_\\oplus = 0.0123$ and $R = 6371$ km.`, `月が $d = ${n(d)}$ 地球半径にあるとき、月の潮の大きさ $\\frac{M}{M_\\oplus}\\frac{R^4}{d^3}$ を m で求めてください。$M/M_\\oplus = 0.0123$、$R = 6371$ km とします。`],
+          q: [`With the Moon at $d = ${n(d)}$ Earth radii, find the lunar tide scale $\\frac{M}{M_\\oplus}\\frac{R^4}{d^3}$ in meters. Use $M/M_\\oplus = 0.0123$ and $R = 6371$ km.`, `月が $d = ${n(d)}$ 地球半径にあるとき、月の潮の大きさ $\\frac{M}{M_\\oplus}\\frac{R^4}{d^3}$ を m で求めてください。$M/M_\\oplus = 0.0123$、$R = 6371$ km とします。`],
           a: { type: 'num', v: A, unit: ['m', 'm'] },
           hint: ['Write $R^4/d^3 = R\\,(R/d)^3$.', '$R^4/d^3 = R\\,(R/d)^3$ と書きます。'],
           sol: [[`$R\\,(R/d)^3 = 6.371\\times10^6\\ \\text{m}/${n(d)}^3 = ${n(RE / d ** 3, 4)}$ m.`, `$R\\,(R/d)^3 = 6.371\\times10^6\\ \\text{m}/${n(d)}^3 = ${n(RE / d ** 3, 4)}$ m です。`], [`Times $0.0123$: $${f3(A)}$ m, the height of high water above the mean on the equator with the Moon overhead.`, `$0.0123$ を掛けると $${f3(A)}$ m で、月が真上にあるときの赤道での満潮の平均からの高さです。`]],
@@ -254,10 +254,10 @@
       if (form === 0) {
         const D = r.pick([10, 20, 30, 60]);
         return {
-          q: [`A Moon of unit $GM$ sits at distance $D = ${D}$ on the $x$ axis. Give the exact tidal acceleration along the axis at a point $x$ between the Earth's centre and the Moon (pull at $x$ minus pull at the centre).`, `$GM = 1$ の月が $x$ 軸上の距離 $D = ${D}$ にあります。地球の中心と月の間の点 $x$ での、軸に沿った厳密な潮汐加速度（$x$ での引力から中心での引力を引いたもの）を答えてください。`],
+          q: [`A Moon of unit $GM$ sits at distance $D = ${D}$ on the $x$ axis. Give the exact tidal acceleration along the axis at a point $x$ between the Earth's center and the Moon (pull at $x$ minus pull at the center).`, `$GM = 1$ の月が $x$ 軸上の距離 $D = ${D}$ にあります。地球の中心と月の間の点 $x$ での、軸に沿った厳密な潮汐加速度（$x$ での引力から中心での引力を引いたもの）を答えてください。`],
           a: { type: 'expr', v: `1/(${D}-x)^2-1/${D * D}`, vars: ['x'], dom: { x: [0.2, 2] }, lhs: ['$a(x) =$', '$a(x) =$'] },
           hint: ['The pull at $x$ toward the Moon is $1/(D-x)^2$.', '$x$ での月向きの引力は $1/(D-x)^2$ です。'],
-          sol: [[`The Moon pulls at $x$ with $1/(${D}-x)^2$ and at the centre with $1/${D}^2$.`, `月は $x$ で $1/(${D}-x)^2$、中心で $1/${D}^2$ の強さで引きます。`], [`So $a(x) = \\dfrac{1}{(${D}-x)^2} - \\dfrac{1}{${D * D}} \\approx \\dfrac{2x}{${D}^3}$ for small $x$: the stretch grows linearly with distance from the centre and falls as $1/D^3$.`, `したがって $a(x) = \\dfrac{1}{(${D}-x)^2} - \\dfrac{1}{${D * D}}$ で、小さな $x$ では $\\approx \\dfrac{2x}{${D}^3}$ です。引き伸ばしは中心からの距離に比例して増え、$1/D^3$ で弱まります。`]],
+          sol: [[`The Moon pulls at $x$ with $1/(${D}-x)^2$ and at the center with $1/${D}^2$.`, `月は $x$ で $1/(${D}-x)^2$、中心で $1/${D}^2$ の強さで引きます。`], [`So $a(x) = \\dfrac{1}{(${D}-x)^2} - \\dfrac{1}{${D * D}} \\approx \\dfrac{2x}{${D}^3}$ for small $x$: the stretch grows linearly with distance from the center and falls as $1/D^3$.`, `したがって $a(x) = \\dfrac{1}{(${D}-x)^2} - \\dfrac{1}{${D * D}}$ で、小さな $x$ では $\\approx \\dfrac{2x}{${D}^3}$ です。引き伸ばしは中心からの距離に比例して増え、$1/D^3$ で弱まります。`]],
         };
       }
       if (form === 1) {

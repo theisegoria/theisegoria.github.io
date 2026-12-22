@@ -91,7 +91,7 @@
       if (st.ya === undefined) { st.ya = -0.5; st.yb = 2.0; }
       const lines = MIL.lines.map((l) => ({ l, nu: nuOf(l) / 1e14, V0: millikanV0(nuOf(l)) })), sel = lines[k];
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(tx`Photocurrent from a clean sodium surface against the retarding voltage \(V\), for the mercury line at ${sel.l} Å (blue) and the other five lines Millikan used (grey). Brighter light raises the current but leaves the cutoff \(V_0\) where it is.`, tx`清浄なナトリウム表面からの光電流を、阻止電圧 \(V\) に対して描いています。青は ${sel.l} Å の水銀線、灰色はミリカンが使ったほかの五本の線です。光を強くすると電流は増えますが、遮断電圧 \(V_0\) は動きません。`));
+      L.h('p', 'lab-cap', c1, T(tx`Photocurrent from a clean sodium surface against the retarding voltage \(V\), for the mercury line at ${sel.l} Å (blue) and the other five lines Millikan used (gray). Brighter light raises the current but leaves the cutoff \(V_0\) where it is.`, tx`清浄なナトリウム表面からの光電流を、阻止電圧 \(V\) に対して描いています。青は ${sel.l} Å の水銀線、灰色はミリカンが使ったほかの五本の線です。光を強くすると電流は増えますが、遮断電圧 \(V_0\) は動きません。`));
       const f = L.fig(c1, { x: [-1, 3.4], y: [0, 1.15], aspect: 0.72, maxH: 360, xlabel: T(tx`retarding voltage \(V\) (V)`, tx`阻止電圧 \(V\)（V）`), ylabel: T('photocurrent (relative)', '光電流（相対値）') });
       lines.forEach((Ln, i) => { if (i !== k) f.line(L.sample(-1, 3.4, 200, (V) => [V, 0.55 * collect(V, Ln.V0)]), { c: 'muted', w: 1.2, op: 0.75 }); });
       f.line(L.sample(-1, 3.4, 320, (V) => [V, I0 * collect(V, sel.V0)]), { c: 'c1', w: 2.8 });

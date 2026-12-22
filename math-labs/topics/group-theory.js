@@ -174,8 +174,8 @@
       const side = () => {
         st.leg.replaceChildren();
         L.legend(st.leg, st.flat
-          ? [{ kind: 'dot', c: 'c1', label: T('Vertex labels, carried by the motion', '動きに運ばれる頂点ラベル') }, { kind: 'dot', c: 'hl', label: T('Label 0', 'ラベル 0') }, { kind: 'fill', c: 'c4', label: T('Flag: shows orientation', '旗：向きを示す') }, { c: 'muted', label: T('Grey numbers: fixed positions', '灰色の数字：固定された位置') }]
-          : [{ kind: 'fill', c: 'c1', label: T('front face', '表') }, { kind: 'fill', c: 'c2', label: T('back face: the plate has been flipped', '裏：板が裏返された') }, { kind: 'fill', c: 'c3', label: T('flag: shows orientation', '旗：向きを示す') }, { kind: 'dot', c: 'hl', label: T('label 0', 'ラベル 0') }, { c: 'c4', label: T(tx`mirror line of \(s\)`, tx`\(s\) の鏡の線`) }, { c: 'muted', label: T('grey numbers: fixed positions', '灰色の数字：固定された位置') }]);
+          ? [{ kind: 'dot', c: 'c1', label: T('Vertex labels, carried by the motion', '動きに運ばれる頂点ラベル') }, { kind: 'dot', c: 'hl', label: T('Label 0', 'ラベル 0') }, { kind: 'fill', c: 'c4', label: T('Flag: shows orientation', '旗：向きを示す') }, { c: 'muted', label: T('Gray numbers: fixed positions', '灰色の数字：固定された位置') }]
+          : [{ kind: 'fill', c: 'c1', label: T('front face', '表') }, { kind: 'fill', c: 'c2', label: T('back face: the plate has been flipped', '裏：板が裏返された') }, { kind: 'fill', c: 'c3', label: T('flag: shows orientation', '旗：向きを示す') }, { kind: 'dot', c: 'hl', label: T('label 0', 'ラベル 0') }, { c: 'c4', label: T(tx`mirror line of \(s\)`, tx`\(s\) の鏡の線`) }, { c: 'muted', label: T('gray numbers: fixed positions', '灰色の数字：固定された位置') }]);
         const A = mod(k, n), B = mod(-k, n);
         const reads = (m) => L.seq(n, (p) => mod(m - p, n)).join(' ');
         const same = A === B;
@@ -475,7 +475,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       st.si = si; st.R = R;
-      L.setText(st.cap1, T(tx`A ${si ? 'cube' : 'regular tetrahedron'} with numbered, colored faces, turned about the axis rod; the curled arrow shows the sense of turning. The grey outline is the space it occupies, which every symmetry maps onto itself. Press Play to watch the turn; drag to change the view.`, tx`番号と色をつけた面をもつ${si ? '立方体' : '正四面体'}を、軸の棒のまわりに回します。巻いた矢印が回る向きを示します。灰色の輪郭はこの立体が占める空間で、どの対称もそれを自分自身に重ねます。再生で回転を見られ、ドラッグで視点を変えられます。`));
+      L.setText(st.cap1, T(tx`A ${si ? 'cube' : 'regular tetrahedron'} with numbered, colored faces, turned about the axis rod; the curled arrow shows the sense of turning. The gray outline is the space it occupies, which every symmetry maps onto itself. Press Play to watch the turn; drag to change the view.`, tx`番号と色をつけた面をもつ${si ? '立方体' : '正四面体'}を、軸の棒のまわりに回します。巻いた矢印が回る向きを示します。灰色の輪郭はこの立体が占める空間で、どの対称もそれを自分自身に重ねます。再生で回転を見られ、ドラッグで視点を変えられます。`));
       L.setText(st.cap2, T(tx`Where each face goes: an arrow from face \(i\) to the face whose place it takes. Dashed rings are fixed faces.`, tx`各面の行き先：面 \(i\) から、その面が入れ替わる先の面への矢印です。破線の輪は動かない面です。`));
       permPanel(st.g2, si, perm);
       st.leg.replaceChildren();

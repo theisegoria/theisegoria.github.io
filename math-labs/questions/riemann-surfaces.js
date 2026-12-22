@@ -54,10 +54,10 @@
       if (Math.abs(Math.abs(c) - R) < 0.05) return Q['branch-sheets'][1]({ ...r, chance: () => true });
       const a = c + R;
       return {
-        q: [`Continue $\\sqrt z$ once round the circle with centre $${n(c)}$ and radius $${n(R)}$, starting at $z = ${n(a)}$ with ${a > 0 ? `$w = \\sqrt{${n(a)}}$` : `the principal value`}. Do you come back to the same value?`, `中心 $${n(c)}$、半径 $${n(R)}$ の円に沿って、$z = ${n(a)}$ から${a > 0 ? `$w = \\sqrt{${n(a)}}$` : '主値'}で始めて $\\sqrt z$ を一周接続します。同じ値に戻りますか。`],
+        q: [`Continue $\\sqrt z$ once round the circle with center $${n(c)}$ and radius $${n(R)}$, starting at $z = ${n(a)}$ with ${a > 0 ? `$w = \\sqrt{${n(a)}}$` : `the principal value`}. Do you come back to the same value?`, `中心 $${n(c)}$、半径 $${n(R)}$ の円に沿って、$z = ${n(a)}$ から${a > 0 ? `$w = \\sqrt{${n(a)}}$` : '主値'}で始めて $\\sqrt z$ を一周接続します。同じ値に戻りますか。`],
         a: { type: 'choice', fixed: true, v: inside ? 1 : 0, opts: [['Yes: the loop does not enclose $0$', 'はい。輪は $0$ を囲まない'], ['No: it comes back as $-w$, because the loop encloses $0$', 'いいえ。輪が $0$ を囲むので $-w$ に戻る']] },
         hint: ['Only the winding number round the branch point $0$ matters. Is $0$ inside the circle?', '分岐点 $0$ のまわりの回転数だけが問題です。$0$ は円の内側にありますか。'],
-        sol: [[`The distance from the centre to $0$ is $${n(Math.abs(c))}$, ${inside ? 'less' : 'more'} than the radius $${n(R)}$.`, `中心から $0$ までの距離は $${n(Math.abs(c))}$ で、半径 $${n(R)}$ より${inside ? '小さい' : '大きい'}です。`], [inside ? 'So the loop winds once round $0$ and $\\sqrt z$ changes sign.' : 'So the winding number is $0$ and the continuation returns to its starting value.', inside ? 'したがって輪は $0$ を一回まわり、$\\sqrt z$ は符号を変えます。' : 'したがって回転数は $0$ で、接続は出発時の値に戻ります。']],
+        sol: [[`The distance from the center to $0$ is $${n(Math.abs(c))}$, ${inside ? 'less' : 'more'} than the radius $${n(R)}$.`, `中心から $0$ までの距離は $${n(Math.abs(c))}$ で、半径 $${n(R)}$ より${inside ? '小さい' : '大きい'}です。`], [inside ? 'So the loop winds once round $0$ and $\\sqrt z$ changes sign.' : 'So the winding number is $0$ and the continuation returns to its starting value.', inside ? 'したがって輪は $0$ を一回まわり、$\\sqrt z$ は符号を変えます。' : 'したがって回転数は $0$ で、接続は出発時の値に戻ります。']],
         set: { func: 0, cx: c, cy: 0, R, turns: 1 },
       };
     },
@@ -122,7 +122,7 @@
       if (roots.some((a) => Math.abs(Math.abs(a - c) - R) < 0.1)) return Q['branch-genus'][2]({ ...r });
       const poly = roots.map((a) => (a === 0 ? 'z' : `(z ${a < 0 ? '+' : '-'} ${Math.abs(a)})`)).join('');
       return {
-        q: [`On $w^2 = ${poly}$, continue $w$ once round the circle with centre $${n(c)}$ and radius $${n(R)}$. Does it come back to the same sheet?`, `$w^2 = ${poly}$ の上で、中心 $${n(c)}$、半径 $${n(R)}$ の円に沿って $w$ を一周接続します。同じシートに戻りますか。`],
+        q: [`On $w^2 = ${poly}$, continue $w$ once round the circle with center $${n(c)}$ and radius $${n(R)}$. Does it come back to the same sheet?`, `$w^2 = ${poly}$ の上で、中心 $${n(c)}$、半径 $${n(R)}$ の円に沿って $w$ を一周接続します。同じシートに戻りますか。`],
         a: { type: 'choice', fixed: true, v: kIn % 2 ? 1 : 0, opts: [['Yes, the same sheet', 'はい、同じシートに戻る'], ['No, the other sheet', 'いいえ、もう一方のシートに移る']] },
         hint: ['Each enclosed branch point contributes a factor $-1$.', '囲まれた分岐点はそれぞれ $-1$ 倍を寄与します。'],
         sol: [[`The branch points are ${roots.map((a) => `$${a}$`).join(', ')}; the circle encloses ${kIn} of them.`, `分岐点は ${roots.map((a) => `$${a}$`).join('、')} で、円はそのうち ${kIn} 個を囲みます。`], [`$w = \\prod\\sqrt{z - a_k}$ picks up $(-1)^{${kIn}} = ${kIn % 2 ? -1 : 1}$, so it ${kIn % 2 ? 'changes sheet' : 'returns to the same sheet'}.`, `$w = \\prod\\sqrt{z - a_k}$ は $(-1)^{${kIn}} = ${kIn % 2 ? -1 : 1}$ 倍になるので、${kIn % 2 ? 'シートが変わります' : '同じシートに戻ります'}。`]],
@@ -192,7 +192,7 @@
       if (kind === 0) {
         const tr2 = 4 * Math.cos(amount * PI / 2) ** 2;
         return {
-          q: [`The elliptic map $z \\mapsto e^{i\\alpha}z$ with $\\alpha = ${n(amount)}\\pi$ is written with a normalised matrix ($ad - bc = 1$). What is $\\operatorname{tr}^2$?`, `楕円型の写像 $z \\mapsto e^{i\\alpha}z$（$\\alpha = ${n(amount)}\\pi$）を正規化した行列（$ad - bc = 1$）で表します。$\\operatorname{tr}^2$ はいくつですか。`],
+          q: [`The elliptic map $z \\mapsto e^{i\\alpha}z$ with $\\alpha = ${n(amount)}\\pi$ is written with a normalized matrix ($ad - bc = 1$). What is $\\operatorname{tr}^2$?`, `楕円型の写像 $z \\mapsto e^{i\\alpha}z$（$\\alpha = ${n(amount)}\\pi$）を正規化した行列（$ad - bc = 1$）で表します。$\\operatorname{tr}^2$ はいくつですか。`],
           a: { type: 'num', v: tr2, tol: 5e-4 },
           hint: ['Use $\\operatorname{diag}(e^{i\\alpha/2}, e^{-i\\alpha/2})$.', '$\\operatorname{diag}(e^{i\\alpha/2}, e^{-i\\alpha/2})$ を使います。'],
           sol: [[`$\\operatorname{tr} = e^{i\\alpha/2} + e^{-i\\alpha/2} = 2\\cos(\\alpha/2)$.`, `$\\operatorname{tr} = e^{i\\alpha/2} + e^{-i\\alpha/2} = 2\\cos(\\alpha/2)$ です。`], [`$\\operatorname{tr}^2 = 4\\cos^2(${n(amount / 2)}\\pi) = ${n(tr2, 4)}$, real and below 4 as an elliptic map's must be.`, `$\\operatorname{tr}^2 = 4\\cos^2(${n(amount / 2)}\\pi) = ${n(tr2, 4)}$ で、楕円型らしく 4 未満の実数です。`]],
@@ -201,7 +201,7 @@
       }
       const k = Math.exp(2 * amount), tr2 = k + 2 + 1 / k;
       return {
-        q: [`The hyperbolic map $z \\mapsto kz$ with $k = e^{${n(2 * amount)}}$ is written with a normalised matrix. What is $\\operatorname{tr}^2$?`, `双曲型の写像 $z \\mapsto kz$（$k = e^{${n(2 * amount)}}$）を正規化した行列で表します。$\\operatorname{tr}^2$ はいくつですか。`],
+        q: [`The hyperbolic map $z \\mapsto kz$ with $k = e^{${n(2 * amount)}}$ is written with a normalized matrix. What is $\\operatorname{tr}^2$?`, `双曲型の写像 $z \\mapsto kz$（$k = e^{${n(2 * amount)}}$）を正規化した行列で表します。$\\operatorname{tr}^2$ はいくつですか。`],
         a: { type: 'num', v: tr2, rel: 0.002 },
         hint: ['Use $\\operatorname{diag}(\\sqrt k, 1/\\sqrt k)$.', '$\\operatorname{diag}(\\sqrt k, 1/\\sqrt k)$ を使います。'],
         sol: [[`$\\operatorname{tr}^2 = (\\sqrt k + 1/\\sqrt k)^2 = k + 2 + 1/k$.`, `$\\operatorname{tr}^2 = (\\sqrt k + 1/\\sqrt k)^2 = k + 2 + 1/k$ です。`], [`$= ${n(k, 4)} + 2 + ${n(1 / k, 4)} = ${n(tr2, 4)} > 4$.`, `$= ${n(k, 4)} + 2 + ${n(1 / k, 4)} = ${n(tr2, 4)} > 4$ です。`]],

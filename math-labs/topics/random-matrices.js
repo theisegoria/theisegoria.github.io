@@ -199,7 +199,7 @@
       }
       const beta = BETA[v.ens], a = v.a, b = v.b, r = Math.hypot(a, b), sNorm = (2 * r) / Math.sqrt(PI);
       L.setText(st.cap1, T(tx`Every real symmetric \(2\times2\) matrix with zero trace is \(\begin{pmatrix}a&b\\b&-a\end{pmatrix}\), with eigenvalues \(\pm\sqrt{a^2+b^2}\). Over the \((a,b)\) floor the two eigenvalues form a double cone that touches at one point. Drag the gold matrix: the gap between the sheets is the spacing. The dots are random matrices; few land near the tip because the circle of radius \(r\) has length \(2\pi r\).`, tx`トレースがゼロの実対称 \(2\times2\) 行列はすべて \(\begin{pmatrix}a&b\\b&-a\end{pmatrix}\) の形で、固有値は \(\pm\sqrt{a^2+b^2}\) です。\((a,b)\) の床の上で、二つの固有値は一点で接する二重円錐になります。金色の行列をドラッグしてください。二枚の面の隙間が固有値の間隔です。点はランダムな行列で、先端の近くにはほとんど落ちません。半径 \(r\) の円の長さが \(2\pi r\) だからです。`));
-      L.setText(st.cap2, T('Unfolded nearest-neighbour spacings from large matrices, against the Wigner surmises and the Poisson law of uncorrelated levels. The gold line is the spacing of the matrix you hold.', '大きな行列から得た、単位をそろえた最近接間隔のヒストグラムと、ウィグナーの推測式、相関のない準位のポアソン則です。金色の線は、いま持っている行列の間隔です。'));
+      L.setText(st.cap2, T('Unfolded nearest-neighbor spacings from large matrices, against the Wigner surmises and the Poisson law of uncorrelated levels. The gold line is the spacing of the matrix you hold.', '大きな行列から得た、単位をそろえた最近接間隔のヒストグラムと、ウィグナーの推測式、相関のない準位のポアソン則です。金色の線は、いま持っている行列の間隔です。'));
       const key = `${beta}`; const sp = spCache[key] ||= spacingData(beta, 99 + beta * 13);
       const draw2d = () => {
         st.g2.replaceChildren();

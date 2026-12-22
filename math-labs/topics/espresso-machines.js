@@ -33,7 +33,7 @@
       const q = flow(v.d, v.dose, v.bar), t = shotTime(v.d, v.dose, v.bar), e = ey(v.d, t), s = tds(v.d, v.dose, v.bar);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.setText(L.h('p', 'lab-cap', c1), T(tx`Seconds to deliver a shot weighing twice the dose, against how coarsely the coffee is ground, at \(${fmt(v.bar, 1)}\) bar. Halving the grain size cuts the flow to a quarter, so the time is very sensitive to the grinder. The band marks the 25 to 30 seconds most recipes aim for. Drag the gold point.`, tx`粉の量の 2 倍の重さの抽出液を得るまでの秒数を、挽き目の粗さに対して、\(${fmt(v.bar, 1)}\) bar の場合について描いています。粒の大きさを半分にすると流量は 4 分の 1 になるので、時間はグラインダーの設定にとても敏感です。帯は、多くのレシピが目安とする 25 秒から 30 秒を示します。金色の点をドラッグしてください。`));
-      const a = L.fig(c1, { x: [200, 450], y: [0, 80], aspect: 0.7, maxH: 350, xlabel: T('grain size (micrometres)', '粒の大きさ（マイクロメートル）'), ylabel: T('shot time (s)', '抽出時間（秒）') });
+      const a = L.fig(c1, { x: [200, 450], y: [0, 80], aspect: 0.7, maxH: 350, xlabel: T('grain size (micrometers)', '粒の大きさ（マイクロメートル）'), ylabel: T('shot time (s)', '抽出時間（秒）') });
       a.rect(200, 25, 250, 5, { c: 'c3', fill: 'c3', fo: 0.14, nostroke: true, layer: 'under' });
       [6, 12].filter((b) => Math.abs(b - v.bar) > 0.4).forEach((b) => a.line(L.sample(200, 450, 60, (d) => Math.min(80, shotTime(d, v.dose, b))), { c: 'muted', w: 1.3 }));
       a.line(L.sample(200, 450, 80, (d) => Math.min(80, shotTime(d, v.dose, v.bar))), { c: 'c1', w: 2.8 });
@@ -148,8 +148,8 @@
       a.line([[0, PMAX], [QMAX, 0]], { c: 'c1', w: 2.6 }); a.line([[0, 0], [Math.min(11, 16 / R), Math.min(16, 11 * R)]], { c: 'c2', w: 2.6 }); a.hline(v.opv, { c: 'muted', dash: '5 4' });
       if (op.open) { a.seg([op.q, op.p], [op.pump, op.p], { c: 'c3', w: 4 }); a.dot(op.pump, op.p, { c: 'c1', r: 4.5 }); }
       a.handle(op.q, op.p, { c: 'hl', axis: 'y', bounds: [0, 11, 6, 15], label: T('valve setting', '弁の設定値'), onDrag: (x, y) => ctx.set('opv', clamp(Math.round(y * 2) / 2, 6, 15)) });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Pressure at the puck against grain size, with the valve (blue) and without it (grey). A fine grind chokes the flow and an unregulated pump climbs toward its limit of \(${PMAX}\) bar; a coarse grind lets the water through so easily that the pump cannot reach the setting at all.`, tx`粉の層にかかる圧力を、粒の大きさに対して、弁がある場合（青）とない場合（灰色）について描いています。細かく挽くと流れが詰まり、調圧のないポンプは上限の \(${PMAX}\) bar に向かって上がります。粗く挽くと水が簡単に通り抜け、ポンプは設定値に届きません。`));
-      const b = L.fig(c2, { x: [200, 600], y: [0, 16], aspect: 0.7, maxH: 350, xlabel: T('grain size (micrometres)', '粒の大きさ（マイクロメートル）'), ylabel: T('pressure at the puck (bar)', '粉の層にかかる圧力（bar）') });
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Pressure at the puck against grain size, with the valve (blue) and without it (gray). A fine grind chokes the flow and an unregulated pump climbs toward its limit of \(${PMAX}\) bar; a coarse grind lets the water through so easily that the pump cannot reach the setting at all.`, tx`粉の層にかかる圧力を、粒の大きさに対して、弁がある場合（青）とない場合（灰色）について描いています。細かく挽くと流れが詰まり、調圧のないポンプは上限の \(${PMAX}\) bar に向かって上がります。粗く挽くと水が簡単に通り抜け、ポンプは設定値に届きません。`));
+      const b = L.fig(c2, { x: [200, 600], y: [0, 16], aspect: 0.7, maxH: 350, xlabel: T('grain size (micrometers)', '粒の大きさ（マイクロメートル）'), ylabel: T('pressure at the puck (bar)', '粉の層にかかる圧力（bar）') });
       b.line(L.sample(200, 600, 80, (d) => operate(resistance(d, 18), 99).p), { c: 'muted', w: 1.6 }); b.line(L.sample(200, 600, 80, (d) => operate(resistance(d, 18), v.opv).p), { c: 'c1', w: 2.8 }); b.dot(v.d, op.p, { c: 'hl', r: 6 });
       L.legend(ctx.host, [{ c: 'c1', label: T('pump; pressure with the valve', 'ポンプ、弁がある場合の圧力') }, { c: 'c2', label: T('puck', '粉の層') }, { c: 'c3', label: T('returned to the tank', 'タンクへ戻る分') }, { c: 'muted', label: T('valve setting; no valve', '弁の設定値、弁がない場合') }]);
       ctx.readout([

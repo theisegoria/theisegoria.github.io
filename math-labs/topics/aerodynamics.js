@@ -161,7 +161,7 @@
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c1, T('The same flow in the plane of the section, with the pressure field. The streamlines leave the sharp trailing edge smoothly because the circulation is set by the Kutta condition.', '同じ流れを断面の平面で、圧力場とともに示します。流線は鋭い後縁からなめらかに離れていきます。循環がクッタ条件で決まるからです。'));
         st.p1 = L.h('div', '', st.c1);
-        L.h('p', 'lab-cap', st.c2, T('The circle it comes from, in the ζ-plane. z = ζ + 1/ζ maps this circle to the aerofoil. Drag the centre: left makes the aerofoil thicker, up makes it cambered. The circle always passes through ζ = 1, which becomes the sharp trailing edge.', '元になる ζ 平面の円です。z = ζ + 1/ζ がこの円を翼型に写します。中心をドラッグしてください。左へ動かすと翼型が厚くなり、上へ動かすと反りがつきます。円はいつも ζ = 1 を通り、そこが鋭い後縁になります。'));
+        L.h('p', 'lab-cap', st.c2, T('The circle it comes from, in the ζ-plane. z = ζ + 1/ζ maps this circle to the airfoil. Drag the center: left makes the airfoil thicker, up makes it cambered. The circle always passes through ζ = 1, which becomes the sharp trailing edge.', '元になる ζ 平面の円です。z = ζ + 1/ζ がこの円を翼型に写します。中心をドラッグしてください。左へ動かすと翼型が厚くなり、上へ動かすと反りがつきます。円はいつも ζ = 1 を通り、そこが鋭い後縁になります。'));
         st.p2 = L.h('div', '', st.c2);
         L.h('p', 'lab-cap', st.c2, T('Pressure along the chord, plotted upside down as aerodynamicists do: suction (−Cp) up. The area between the upper and lower curves is the section lift coefficient.', '翼弦に沿った圧力を、空気力学の慣習どおり上下逆に描いています。吸い込み（−Cp）が上です。上面と下面の曲線の間の面積が、断面の揚力係数です。'));
         st.p3 = L.h('div', '', st.c2);
@@ -190,7 +190,7 @@
         g.circle(J.mu[0], J.mu[1], J.a, { c: 'c1', w: 2.2, fill: 'plate', fo: 1 });
         g.circle(0, 0, 1, { c: 'muted', w: 1, dash: true, fill: false });
         g.dot(1, 0, { c: 'c2', r: 5 }); g.text(1, 0, T('ζ = 1 → trailing edge', 'ζ = 1 → 後縁'), { small: true, dx: 8, dy: 14 });
-        g.handle(J.mu[0], J.mu[1], { c: 'hl', label: T('circle centre', '円の中心'), bounds: [-0.25, 0, 0, 0.2], snap: 0.005, onDrag: (x, y) => { ctx.set('mx', x, true); ctx.set('my', y); } });
+        g.handle(J.mu[0], J.mu[1], { c: 'hl', label: T('circle center', '円の中心'), bounds: [-0.25, 0, 0, 0.2], snap: 0.005, onDrag: (x, y) => { ctx.set('mx', x, true); ctx.set('my', y); } });
         const up = J.S0.slice(1, J.ile).filter((p) => Number.isFinite(p.cp)), lo = J.S0.slice(J.ile, -1).filter((p) => Number.isFinite(p.cp));
         const xc = (p) => (p.x - J.xmin) / J.chord;
         const ymax = Math.min(6, Math.max(1.5, ...up.map((p) => -p.cp)) * 1.08);
@@ -202,10 +202,10 @@
         ctx.readout([
           { k: T('lift coefficient C_L = 2Γ / Uc', '揚力係数 C_L = 2Γ / Uc'), v: fmt(J.CL, 3), tone: 'key' },
           { k: T('circulation Γ = 4πUa sin(α + β)', '循環 Γ = 4πUa sin(α + β)'), v: fmt(J.G, 3) },
-          { k: T('thin-aerofoil estimate 2π(α + β)', '薄翼理論の見積もり 2π(α + β)'), v: fmt(2 * PI * (J.alpha + J.beta), 3) },
+          { k: T('thin-airfoil estimate 2π(α + β)', '薄翼理論の見積もり 2π(α + β)'), v: fmt(2 * PI * (J.alpha + J.beta), 3) },
           { k: T('zero-lift angle', '揚力ゼロの迎角'), v: fmt(J.zeroLift, 2) + '°' },
           { k: T('thickness / chord', '厚さ / 翼弦'), v: fmt(J.thick * 100, 1) + '%' },
-        ], v.alpha > 12 ? T('In real air the flow would separate from the upper surface around here and the wing would stall; potential flow keeps the lift rising.', '実際の空気では、このあたりで流れが上面からはく離し、翼は失速します。ポテンシャル流では揚力が増えつづけます。') : T('Camber shifts the whole lift curve to the left: a cambered aerofoil lifts even at zero angle of attack.', '反りは揚力曲線全体を左へずらします。反りのある翼型は、迎角ゼロでも揚力を生みます。'));
+        ], v.alpha > 12 ? T('In real air the flow would separate from the upper surface around here and the wing would stall; potential flow keeps the lift rising.', '実際の空気では、このあたりで流れが上面からはく離し、翼は失速します。ポテンシャル流では揚力が増えつづけます。') : T('Camber shifts the whole lift curve to the left: a cambered airfoil lifts even at zero angle of attack.', '反りは揚力曲線全体を左へずらします。反りのある翼型は、迎角ゼロでも揚力を生みます。'));
       };
       // 3D: the aerofoil frame turned so the free stream runs along +x
       const K = 0.62, SP = 1.45, STATIONS = [-0.95, 0, 0.95], NP = 6;
@@ -293,7 +293,7 @@
         st.frame = L.h('div', '', ctx.host);
         const row = L.h('div', 'lab-row is-wide', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
-        L.h('p', 'lab-cap', st.c1, T('A wing of finite span, coloured by its local lift coefficient. Lift varies along the span, and wherever it changes, a vortex trails downstream; its strength is drawn as the thickness of the line. The trailing vortices push air down behind the wing (the orange arrows), tilting the lift backwards into induced drag. Drag the gold point at the root trailing edge to change the chord, and so the aspect ratio.', '有限の翼幅をもつ翼を、局所揚力係数で塗り分けています。揚力は翼幅に沿って変わり、変わるところでは必ず渦が下流へ流れ出します。その強さを線の太さで描いています。後流渦は翼の後ろで空気を押し下げ（橙の矢印）、揚力を後ろへ傾けて誘導抗力を生みます。翼根の後縁の金色の点をドラッグすると翼弦が、したがってアスペクト比が変わります。'));
+        L.h('p', 'lab-cap', st.c1, T('A wing of finite span, colored by its local lift coefficient. Lift varies along the span, and wherever it changes, a vortex trails downstream; its strength is drawn as the thickness of the line. The trailing vortices push air down behind the wing (the orange arrows), tilting the lift backwards into induced drag. Drag the gold point at the root trailing edge to change the chord, and so the aspect ratio.', '有限の翼幅をもつ翼を、局所揚力係数で塗り分けています。揚力は翼幅に沿って変わり、変わるところでは必ず渦が下流へ流れ出します。その強さを線の太さで描いています。後流渦は翼の後ろで空気を押し下げ（橙の矢印）、揚力を後ろへ傾けて誘導抗力を生みます。翼根の後縁の金色の点をドラッグすると翼弦が、したがってアスペクト比が変わります。'));
         st.v3 = L.h('div', '', st.c1);
         L.h('p', 'lab-cap', st.c2, T('Circulation along the span (blue) against the elliptic loading with the same total lift (dashed). Only the elliptic loading gives a uniform downwash and the least induced drag.', '翼幅に沿った循環（青）と、総揚力が同じ楕円分布（破線）です。一様な吹き下ろしと最小の誘導抗力を与えるのは楕円分布だけです。'));
         st.p2 = L.h('div', '', st.c2);
@@ -328,7 +328,7 @@
           { k: T('lift coefficient C_L', '揚力係数 C_L'), v: fmt(LL.CL, 3), tone: 'key' },
           { k: T('induced drag C_Di = C_L² / (π e AR)', '誘導抗力 C_Di = C_L² / (π e AR)'), v: fmt(LL.CDi, 4), tone: 'key' },
           { k: T('span efficiency e', '翼幅効率 e'), v: fmt(LL.e, 4), tone: LL.e > 0.995 ? 'good' : undefined },
-          { k: T('lift slope dC_L/dα (per rad)', '揚力傾斜 dC_L/dα（1/rad）'), v: fmt(slope, 3) + T(' vs 2π for the aerofoil', '（翼型は 2π）') },
+          { k: T('lift slope dC_L/dα (per rad)', '揚力傾斜 dC_L/dα（1/rad）'), v: fmt(slope, 3) + T(' vs 2π for the airfoil', '（翼型は 2π）') },
           { k: T('first section to stall', '最初に失速する断面'), v: Math.abs(ymx) < 0.05 ? T('the root', '翼根') : fmt(Math.abs(ymx), 2) + ' × b/2' },
         ], plan === 0 ? T('A rectangular wing carries too much lift near its tips for its chord; its loading is fuller than elliptic and e falls a few percent.', '矩形翼は翼端近くで翼弦に比べて揚力を受けもちすぎ、分布は楕円より膨らみ、e は数パーセント下がります。')
           : plan === 2 && tw === 0 ? T('The untwisted elliptic wing is the classic optimum: elliptic loading, uniform downwash, and e = 1 exactly.', 'ねじりのない楕円翼は古典的な最適解です。楕円分布、一様な吹き下ろしで、e はちょうど 1 です。')

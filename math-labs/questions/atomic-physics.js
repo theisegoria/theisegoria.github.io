@@ -83,10 +83,10 @@
         const nn = r.int(1, 5), ion = r.chance(0.5);
         const E = level(nn);
         return {
-          q: [ion ? `How much energy (in eV) does it take to ionise hydrogen from the level $n = ${nn}$?` : `What is the energy $E_n$ of the hydrogen level $n = ${nn}$, in eV?`, ion ? `水素を準位 $n = ${nn}$ から電離するのに必要なエネルギーは何 eV ですか。` : `水素の準位 $n = ${nn}$ のエネルギー $E_n$ は何 eV ですか。`],
+          q: [ion ? `How much energy (in eV) does it take to ionize hydrogen from the level $n = ${nn}$?` : `What is the energy $E_n$ of the hydrogen level $n = ${nn}$, in eV?`, ion ? `水素を準位 $n = ${nn}$ から電離するのに必要なエネルギーは何 eV ですか。` : `水素の準位 $n = ${nn}$ のエネルギー $E_n$ は何 eV ですか。`],
           a: { type: 'num', v: ion ? -E : E, unit: ['eV', 'eV'] },
           hint: ['$E_n = -13.598\\ \\text{eV}/n^2$, measured from the free electron at rest.', '$E_n = -13.598\\ \\text{eV}/n^2$ で、静止した自由電子を基準にします。'],
-          sol: [[`$E_{${nn}} = -13.598/${nn * nn} = ${n(E, 4)}$ eV.`, `$E_{${nn}} = -13.598/${nn * nn} = ${n(E, 4)}$ eV です。`], ion ? [`Ionising lifts the electron to $E = 0$, so it costs $${n(-E, 4)}$ eV.`, `電離は電子を $E = 0$ まで持ち上げることなので、$${n(-E, 4)}$ eV 必要です。`] : ['It does not depend on $l$ or $m$: every orbital with this $n$ has this energy.', '$l$ や $m$ にはよらず、この $n$ の軌道はすべてこのエネルギーです。']],
+          sol: [[`$E_{${nn}} = -13.598/${nn * nn} = ${n(E, 4)}$ eV.`, `$E_{${nn}} = -13.598/${nn * nn} = ${n(E, 4)}$ eV です。`], ion ? [`Ionizing lifts the electron to $E = 0$, so it costs $${n(-E, 4)}$ eV.`, `電離は電子を $E = 0$ まで持ち上げることなので、$${n(-E, 4)}$ eV 必要です。`] : ['It does not depend on $l$ or $m$: every orbital with this $n$ has this energy.', '$l$ や $m$ にはよらず、この $n$ の軌道はすべてこのエネルギーです。']],
           set: { n: nn },
         };
       }
@@ -134,7 +134,7 @@
         '3,2': { R: '\\tfrac{4}{81\\sqrt{30}}\\,r^2e^{-r/3}', P: '16*r^6*exp(-2*r/3)/196830', Pt: '\\tfrac{16}{196830}r^6e^{-2r/3}' },
       }[`${nn},${l}`];
       return {
-        q: [`The normalised radial function of $${orb(nn, l)}$ is $R(r) = ${spec.R}$ ($r$ in $a_0$). Write the radial probability density $P(r)$, the probability per unit radius.`, `$${orb(nn, l)}$ の規格化された動径関数は $R(r) = ${spec.R}$ です（$r$ の単位は $a_0$）。単位半径あたりの確率である動径確率密度 $P(r)$ を式で書いてください。`],
+        q: [`The normalized radial function of $${orb(nn, l)}$ is $R(r) = ${spec.R}$ ($r$ in $a_0$). Write the radial probability density $P(r)$, the probability per unit radius.`, `$${orb(nn, l)}$ の規格化された動径関数は $R(r) = ${spec.R}$ です（$r$ の単位は $a_0$）。単位半径あたりの確率である動径確率密度 $P(r)$ を式で書いてください。`],
         a: { type: 'expr', v: spec.P, vars: ['r'], dom: { r: [0.3, 6] }, lhs: ['$P(r) =$', '$P(r) =$'] },
         hint: ['A shell of radius $r$ and thickness $dr$ has volume $4\\pi r^2\\,dr$, and the angular factor integrates to 1.', '半径 $r$、厚さ $dr$ の殻の体積は $4\\pi r^2\\,dr$ で、角度因子の積分は 1 になります。'],
         sol: [[`The probability of a shell is $|R|^2|Y|^2$ integrated over angles times $r^2\\,dr$; with $\\int|Y|^2\\,d\\Omega = 1$ this is $r^2R^2\\,dr$.`, `殻にいる確率は $|R|^2|Y|^2$ を角度で積分して $r^2\\,dr$ を掛けたもので、$\\int|Y|^2\\,d\\Omega = 1$ より $r^2R^2\\,dr$ です。`], [`$P(r) = r^2R^2 = ${spec.Pt}$.`, `$P(r) = r^2R^2 = ${spec.Pt}$ です。`], [l === 0 && nn === 2 ? 'It vanishes at $r = 2$, the radial node, and has a small inner hump before the main one: exactly the solid curve on the right.' : `It has a single hump, peaking at $r = n^2 = ${nn * nn}$: this is the solid curve plotted on the right.`, l === 0 && nn === 2 ? '$r = 2$ の動径方向の節で 0 になり、主要な山の手前に小さな山があります。右の実線がまさにこれです。' : `山は一つで、$r = n^2 = ${nn * nn}$ で最大になります。右に描いた実線がこれです。`]],
@@ -172,8 +172,8 @@
       return {
         q: [`An electron sits in the hydrogen level $n = ${up}$. What is the longest wavelength (in nm) a photon can have and still free it?`, `電子が水素の準位 $n = ${up}$ にあります。電子を自由にするために光子が持つべき最も長い波長は何 nm ですか。`],
         a: { type: 'num', v: HC / E, unit: ['nm', 'nm'] },
-        hint: ['The photon must supply at least the ionisation energy $13.598/n^2$ eV; $\\lambda = hc/E$ with $hc = 1239.84$ eV nm.', '光子は少なくとも電離エネルギー $13.598/n^2$ eV を与えなければなりません。$\\lambda = hc/E$、$hc = 1239.84$ eV nm です。'],
-        sol: [[`Ionisation energy $= 13.598/${up * up} = ${n(E, 4)}$ eV.`, `電離エネルギーは $13.598/${up * up} = ${n(E, 4)}$ eV です。`], [`$\\lambda = 1239.84/${n(E, 4)} = ${n(HC / E, 4)}$ nm. Any longer wavelength carries too little energy.`, `$\\lambda = 1239.84/${n(E, 4)} = ${n(HC / E, 4)}$ nm で、これより長い波長ではエネルギーが足りません。`], [up <= 5 ? `This is the limit of the series ending on $n = ${up}$, the dashed line in the spectrum.` : 'It is also the limit wavelength of the series that ends on this level.', up <= 5 ? `これは $n = ${up}$ で終わる系列の極限で、スペクトル図の点線です。` : 'これはこの準位で終わる系列の極限の波長でもあります。']],
+        hint: ['The photon must supply at least the ionization energy $13.598/n^2$ eV; $\\lambda = hc/E$ with $hc = 1239.84$ eV nm.', '光子は少なくとも電離エネルギー $13.598/n^2$ eV を与えなければなりません。$\\lambda = hc/E$、$hc = 1239.84$ eV nm です。'],
+        sol: [[`Ionization energy $= 13.598/${up * up} = ${n(E, 4)}$ eV.`, `電離エネルギーは $13.598/${up * up} = ${n(E, 4)}$ eV です。`], [`$\\lambda = 1239.84/${n(E, 4)} = ${n(HC / E, 4)}$ nm. Any longer wavelength carries too little energy.`, `$\\lambda = 1239.84/${n(E, 4)} = ${n(HC / E, 4)}$ nm で、これより長い波長ではエネルギーが足りません。`], [up <= 5 ? `This is the limit of the series ending on $n = ${up}$, the dashed line in the spectrum.` : 'It is also the limit wavelength of the series that ends on this level.', up <= 5 ? `これは $n = ${up}$ で終わる系列の極限で、スペクトル図の点線です。` : 'これはこの準位で終わる系列の極限の波長でもあります。']],
         set: up <= 5 ? { nl: up, nu: 12 } : undefined,
       };
     },
@@ -294,7 +294,7 @@
           q: [`At $B = ${n(B)}$ T, how wide (in pm) is the whole Zeeman pattern of the sodium ${line} line ($\\lambda = ${d.lam}$ nm)? Its outermost components are shifted by $\\pm ${fr3(smax)}\\,\\mu_B B$.`, `$B = ${n(B)}$ T で、ナトリウムの ${line} 線（$\\lambda = ${d.lam}$ nm）のゼーマン分裂全体の幅は何 pm ですか。最も外側の成分のずれは $\\pm ${fr3(smax)}\\,\\mu_B B$ です。`],
           a: { type: 'num', v: spread, rel: 0.01, unit: ['pm', 'pm'] },
           hint: ['A small energy shift becomes $|\\Delta\\lambda| = \\lambda^2|\\Delta E|/hc$.', '小さなエネルギーのずれは $|\\Delta\\lambda| = \\lambda^2|\\Delta E|/hc$ になります。'],
-          sol: [[`Total energy spread: $2\\cdot${fr3(smax)}\\cdot\\mu_B B = ${n(2 * smax * MUB * B * 1e6, 4)}$ μeV.`, `エネルギーの広がりは $2\\cdot${fr3(smax)}\\cdot\\mu_B B = ${n(2 * smax * MUB * B * 1e6, 4)}$ μeV です。`], [`$\\Delta\\lambda = \\dfrac{(${d.lam})^2}{1239.84} \\times ${sig(2 * smax * MUB * B, 4)}\\ \\text{nm} = ${n(spread, 3)}$ pm.`, `$\\Delta\\lambda = \\dfrac{(${d.lam})^2}{1239.84} \\times ${sig(2 * smax * MUB * B, 4)}\\ \\text{nm} = ${n(spread, 3)}$ pm です。`], ['That is the "total spread" in the readout: a few hundredths of a nanometre, which needs a high-resolution spectrometer.', '読み取り欄の「全体の広がり」がこれです。100分の数ナノメートルなので、高分解能の分光器が必要です。']],
+          sol: [[`Total energy spread: $2\\cdot${fr3(smax)}\\cdot\\mu_B B = ${n(2 * smax * MUB * B * 1e6, 4)}$ μeV.`, `エネルギーの広がりは $2\\cdot${fr3(smax)}\\cdot\\mu_B B = ${n(2 * smax * MUB * B * 1e6, 4)}$ μeV です。`], [`$\\Delta\\lambda = \\dfrac{(${d.lam})^2}{1239.84} \\times ${sig(2 * smax * MUB * B, 4)}\\ \\text{nm} = ${n(spread, 3)}$ pm.`, `$\\Delta\\lambda = \\dfrac{(${d.lam})^2}{1239.84} \\times ${sig(2 * smax * MUB * B, 4)}\\ \\text{nm} = ${n(spread, 3)}$ pm です。`], ['That is the "total spread" in the readout: a few hundredths of a nanometer, which needs a high-resolution spectrometer.', '読み取り欄の「全体の広がり」がこれです。100分の数ナノメートルなので、高分解能の分光器が必要です。']],
           set: { B, line: line === 'D1' ? 0 : 1, pol: 0 },
         };
       }

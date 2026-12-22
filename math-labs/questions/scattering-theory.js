@@ -57,7 +57,7 @@
           q: [`A $${n(E, 1)}$ MeV alpha particle passes ${t[5]} ${t[2]} nucleus ($Z = ${t[0]}$) with impact parameter $${n(b, 1)}$ fm. What is its distance of closest approach? Use $1.44$ MeV fm; fm, three significant figures.`, `$${n(E, 1)}$ MeV のアルファ粒子が、${t[3]}の原子核（$Z = ${t[0]}$）のそばを衝突パラメーター $${n(b, 1)}$ fm で通ります。最接近距離はいくらですか。$1.44$ MeV fm を使い、fm で、有効数字 3 桁で答えてください。`],
           a: { type: 'num', v: rm, rel: 0.005, unit: ['fm', 'fm'] },
           hint: ['Energy and angular momentum conservation give $r_{\\min} = d/2 + \\sqrt{d^2/4 + b^2}$.', 'エネルギーと角運動量の保存から $r_{\\min} = d/2 + \\sqrt{d^2/4 + b^2}$ です。'],
-          sol: [[`$d = ${n(d, 2)}$ fm.`, `$d = ${n(d, 2)}$ fm です。`], [`$r_{\\min} = ${n(d / 2, 2)} + \\sqrt{${n((d * d) / 4, 1)} + ${n(b * b, 2)}} = ${sig(rm, 3)}$ fm, always more than $d$ unless the aim is dead centre.`, `$r_{\\min} = ${n(d / 2, 2)} + \\sqrt{${n((d * d) / 4, 1)} + ${n(b * b, 2)}} = ${sig(rm, 3)}$ fm です。真正面でない限り、必ず $d$ より大きくなります。`]],
+          sol: [[`$d = ${n(d, 2)}$ fm.`, `$d = ${n(d, 2)}$ fm です。`], [`$r_{\\min} = ${n(d / 2, 2)} + \\sqrt{${n((d * d) / 4, 1)} + ${n(b * b, 2)}} = ${sig(rm, 3)}$ fm, always more than $d$ unless the aim is dead center.`, `$r_{\\min} = ${n(d / 2, 2)} + \\sqrt{${n((d * d) / 4, 1)} + ${n(b * b, 2)}} = ${sig(rm, 3)}$ fm です。真正面でない限り、必ず $d$ より大きくなります。`]],
           set: { tgt: t[4], E, b },
         };
       }
@@ -264,7 +264,7 @@
     (r) => {
       const form = r.int(0, 2);
       if (form === 0) return {
-        q: ['Write the form factor of a uniformly charged sphere as a function of $x = qR$, normalised so that $F(0) = 1$.', '一様に帯電した球の形状因子を、$F(0) = 1$ と規格化して、$x = qR$ の関数として書いてください。'],
+        q: ['Write the form factor of a uniformly charged sphere as a function of $x = qR$, normalized so that $F(0) = 1$.', '一様に帯電した球の形状因子を、$F(0) = 1$ と規格化して、$x = qR$ の関数として書いてください。'],
         a: { type: 'expr', v: '3*(sin(x)-x*cos(x))/x^3', vars: ['x'], dom: { x: [0.5, 6] }, lhs: ['$F =$', '$F =$'] },
         hint: ['$F = \\frac{3}{R^3}\\int_0^R \\frac{\\sin qr}{qr}r^2\\,dr$; integrate $r\\sin qr$ by parts.', '$F = \\frac{3}{R^3}\\int_0^R \\frac{\\sin qr}{qr}r^2\\,dr$ です。$r\\sin qr$ を部分積分します。'],
         sol: [['$\\int_0^R r\\sin(qr)\\,dr = (\\sin qR - qR\\cos qR)/q^2$.', '$\\int_0^R r\\sin(qr)\\,dr = (\\sin qR - qR\\cos qR)/q^2$ です。'], ['Multiplying by $3/(qR^3)$ gives $F = 3(\\sin x - x\\cos x)/x^3 = 3j_1(x)/x$.', '$3/(qR^3)$ を掛けると $F = 3(\\sin x - x\\cos x)/x^3 = 3j_1(x)/x$ です。'], ['Near zero it is $1 - x^2/10$, and its zeros are the roots of $\\tan x = x$.', '0 の近くでは $1 - x^2/10$ で、零点は $\\tan x = x$ の解です。']],

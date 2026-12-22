@@ -299,7 +299,7 @@
         q: [`For $u = ${vt(u)}$ and $v = ${vt(v)}$, what is the entry $(u\\otimes v)_{${i + 1}${j + 1}}$ in row ${i + 1}, column ${j + 1}?`, `$u = ${vt(u)}$、$v = ${vt(v)}$ について、第 ${i + 1} 行第 ${j + 1} 列の成分 $(u\\otimes v)_{${i + 1}${j + 1}}$ はいくつですか。`],
         a: { type: 'int', v: u[i] * v[j] },
         hint: ['$u\\otimes v$ is the matrix $uv^{\\mathsf T}$, with entries $u_iv_j$.', '$u\\otimes v$ は成分 $u_iv_j$ をもつ行列 $uv^{\\mathsf T}$ です。'],
-        sol: [[`$(u\\otimes v)_{${i + 1}${j + 1}} = u_${i + 1}v_${j + 1} = (${u[i]})(${v[j]}) = ${u[i] * v[j]}$.`, `$(u\\otimes v)_{${i + 1}${j + 1}} = u_${i + 1}v_${j + 1} = (${u[i]})(${v[j]}) = ${u[i] * v[j]}$ です。`], ['In the figure this is the cell where the strip $u$ meets the strip $v$: the colour of each cell of a simple tensor is the product of its row and column factors.', '図では、帯 $u$ と帯 $v$ が交わるセルです。単純テンソルの各セルの色は、行の因子と列の因子の積です。']],
+        sol: [[`$(u\\otimes v)_{${i + 1}${j + 1}} = u_${i + 1}v_${j + 1} = (${u[i]})(${v[j]}) = ${u[i] * v[j]}$.`, `$(u\\otimes v)_{${i + 1}${j + 1}} = u_${i + 1}v_${j + 1} = (${u[i]})(${v[j]}) = ${u[i] * v[j]}$ です。`], ['In the figure this is the cell where the strip $u$ meets the strip $v$: the color of each cell of a simple tensor is the product of its row and column factors.', '図では、帯 $u$ と帯 $v$ が交わるセルです。単純テンソルの各セルの色は、行の因子と列の因子の積です。']],
       };
     },
     (r) => {

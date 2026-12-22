@@ -125,7 +125,7 @@
           hint: ['Franklin\'s involution pairs off almost everything. Is $m$ a pentagonal number $j(3j - 1)/2$ with $j = \\pm1, \\pm2, \\dots$?', 'フランクリンの対合でほとんどすべてが組になります。$m$ は五角数 $j(3j - 1)/2$（$j = \\pm1, \\pm2, \\dots$）ですか。'],
           sol: [[`Franklin's involution changes the number of parts by one, so it pairs even with odd, except for the one partition $(2k-1, \\dots, k)$ or $(2k, \\dots, k+1)$ that exists when $m = k(3k \\mp 1)/2$.`, `フランクリンの対合は部分の個数を 1 だけ変えるので、偶数と奇数を組にします。例外は、$m = k(3k \\mp 1)/2$ のときにある一つの分割 $(2k-1, \\dots, k)$ または $(2k, \\dots, k+1)$ だけです。`],
             jj ? [`$${m} = j(3j - 1)/2$ with $j = ${jj}$; the leftover partition has $${Math.abs(jj)}$ parts, so $e - o = (-1)^{${Math.abs(jj)}} = ${d}$.`, `$${m} = j(3j - 1)/2$、$j = ${jj}$ です。残る分割の部分は $${Math.abs(jj)}$ 個なので、$e - o = (-1)^{${Math.abs(jj)}} = ${d}$ です。`]
-              : [`$${m}$ is not a generalised pentagonal number ($1, 2, 5, 7, 12, 15, 22, 26, 35, 40, \\dots$), so everything is paired and $e - o = 0$.`, `$${m}$ は一般五角数（$1, 2, 5, 7, 12, 15, 22, 26, 35, 40, \\dots$）ではないので、すべてが組になり $e - o = 0$ です。`],
+              : [`$${m}$ is not a generalized pentagonal number ($1, 2, 5, 7, 12, 15, 22, 26, 35, 40, \\dots$), so everything is paired and $e - o = 0$.`, `$${m}$ は一般五角数（$1, 2, 5, 7, 12, 15, 22, 26, 35, 40, \\dots$）ではないので、すべてが組になり $e - o = 0$ です。`],
             [`Indeed $e(${m}) = ${par.e[m]}$ and $o(${m}) = ${par.o[m]}$. This is Euler's pentagonal number theorem, coefficient by coefficient.`, `実際 $e(${m}) = ${par.e[m]}$、$o(${m}) = ${par.o[m]}$ です。これは係数ごとに見たオイラーの五角数定理です。`]],
           set: m <= 20 ? { n: m, op: 1 } : undefined,
         };
@@ -135,7 +135,7 @@
         return {
           q: [`How many partitions of $${m}$ are self-conjugate, $\\lambda' = \\lambda$?`, `$${m}$ の分割のうち自己共役（$\\lambda' = \\lambda$）なものはいくつありますか。`],
           a: { type: 'int', v: cnt },
-          hint: ['Peel a self-conjugate diagram into hooks centred on the diagonal: each hook has an odd number of boxes, and they shrink.', '自己共役な図形を、対角線上に角をもつかぎ形に分けます。各かぎ形の箱の数は奇数で、だんだん小さくなります。'],
+          hint: ['Peel a self-conjugate diagram into hooks centered on the diagonal: each hook has an odd number of boxes, and they shrink.', '自己共役な図形を、対角線上に角をもつかぎ形に分けます。各かぎ形の箱の数は奇数で、だんだん小さくなります。'],
           sol: [['The hook through the $i$-th diagonal box has $2(\\lambda_i - i) + 1$ boxes, an odd number, and these numbers strictly decrease, so self-conjugate partitions of $n$ correspond to partitions of $n$ into distinct odd parts.', '$i$ 番目の対角の箱を通るかぎ形には $2(\\lambda_i - i) + 1$ 個の箱があり、これは奇数で、しかも真に減少します。したがって $n$ の自己共役分割は、$n$ を相異なる奇数に分ける分割と一対一に対応します。'],
             [`For $${m}$ there are $${cnt}$ of them${sc.length <= 4 ? ': ' + sc.map((l) => `$${tup(l)}$`).join(', ') : ''}.`, `$${m}$ ではその数は $${cnt}$ です${sc.length <= 4 ? '：' + sc.map((l) => `$${tup(l)}$`).join('、') : ''}。`]],
           set: { n: m, k: idxOf(parts(m), sc[0]), op: 0 },
@@ -171,7 +171,7 @@
       if (form === 1) {
         const k = r.int(1, 7), j = r.chance(0.5) ? k : -k, g = pent(j);
         return {
-          q: [`Euler's recurrence uses the generalised pentagonal numbers $g_j = j(3j-1)/2$. What is $g_{${j}}$?`, `オイラーの漸化式は一般五角数 $g_j = j(3j-1)/2$ を使います。$g_{${j}}$ はいくつですか。`],
+          q: [`Euler's recurrence uses the generalized pentagonal numbers $g_j = j(3j-1)/2$. What is $g_{${j}}$?`, `オイラーの漸化式は一般五角数 $g_j = j(3j-1)/2$ を使います。$g_{${j}}$ はいくつですか。`],
           a: { type: 'int', v: g },
           hint: ['Substitute; negative $j$ gives the second family $k(3k+1)/2$.', '代入します。負の $j$ はもう一つの系列 $k(3k+1)/2$ を与えます。'],
           sol: [[`$g_{${j}} = ${j < 0 ? `(${j})` : j}\\,(3\\cdot ${j < 0 ? `(${j})` : j} - 1)/2 = ${j < 0 ? `(${j})` : j}\\cdot ${3 * j - 1}/2 = ${g}$.`, `$g_{${j}} = ${j < 0 ? `(${j})` : j}\\,(3\\cdot ${j < 0 ? `(${j})` : j} - 1)/2 = ${j < 0 ? `(${j})` : j}\\cdot ${3 * j - 1}/2 = ${g}$ です。`],
@@ -199,7 +199,7 @@
           q: [`Given $${given}$, use Euler's recurrence to find $p(${N})$.`, `$${given}$ のとき、オイラーの漸化式を使って $p(${N})$ を求めてください。`],
           a: { type: 'int', v: p[N] },
           hint: ['$p(N) = p(N-1) + p(N-2) - p(N-5) - p(N-7) + p(N-12) + p(N-15) - \\cdots$: signs come in pairs.', '$p(N) = p(N-1) + p(N-2) - p(N-5) - p(N-7) + p(N-12) + p(N-15) - \\cdots$ で、符号は二つずつ組になっています。'],
-          sol: [[`The generalised pentagonal numbers up to $${N}$ are $${terms.map(([g]) => g).join(', ')}$, with signs $${terms.map(([, s]) => (s > 0 ? '+' : '-')).join('\\,')}$.`, `$${N}$ 以下の一般五角数は $${terms.map(([g]) => g).join(', ')}$ で、符号は $${terms.map(([, s]) => (s > 0 ? '+' : '-')).join('\\,')}$ です。`],
+          sol: [[`The generalized pentagonal numbers up to $${N}$ are $${terms.map(([g]) => g).join(', ')}$, with signs $${terms.map(([, s]) => (s > 0 ? '+' : '-')).join('\\,')}$.`, `$${N}$ 以下の一般五角数は $${terms.map(([g]) => g).join(', ')}$ で、符号は $${terms.map(([, s]) => (s > 0 ? '+' : '-')).join('\\,')}$ です。`],
             [`$p(${N}) = ${expr} = ${p[N]}$.`, `$p(${N}) = ${expr} = ${p[N]}$ です。`],
             [`Only ${terms.length} earlier values were needed, because $\\prod(1-x^k)$ is so sparse.`, `$\\prod(1-x^k)$ がとても疎なので、必要な前の値は ${terms.length} 個だけでした。`]],
           set: { view: 0, N },

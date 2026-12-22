@@ -345,7 +345,7 @@
       let best = spots[0], bd = Infinity; for (const s of spots) { const d = Math.hypot(s.p[0] - x, s.p[1] - y); if (d < bd) { bd = d; best = s; } }
       if (best.j !== st.cur.xi) ctx.set('x', best.j);
     } });
-    L.setText(st.cap1, T(tx`The die unfolded (the 3D view is not available here). Gold is the chosen ${OBJWORD[oi][0]} \(x\), orange the rest of its orbit, grey ${OBJWORDS[oi][0]} in other orbits, and the blue ring marks \(gx\). Drag the gold point to choose \(x\).`, tx`サイコロの展開図です（ここでは 3D 表示が使えません）。金色が選んだ${OBJWORD[oi][1]} \(x\)、オレンジがその軌道の残り、灰色は別の軌道の${OBJWORDS[oi][1]}、青い輪が \(gx\) です。金色の点をドラッグすると \(x\) を選べます。`));
+    L.setText(st.cap1, T(tx`The die unfolded (the 3D view is not available here). Gold is the chosen ${OBJWORD[oi][0]} \(x\), orange the rest of its orbit, gray ${OBJWORDS[oi][0]} in other orbits, and the blue ring marks \(gx\). Drag the gold point to choose \(x\).`, tx`サイコロの展開図です（ここでは 3D 表示が使えません）。金色が選んだ${OBJWORD[oi][1]} \(x\)、オレンジがその軌道の残り、灰色は別の軌道の${OBJWORDS[oi][1]}、青い輪が \(gx\) です。金色の点をドラッグすると \(x\) を選べます。`));
   }
 
   D['ga-cube-rotations'] = {
@@ -367,7 +367,7 @@
       st.cur = { gi, oi, xi, g, tab, gx, H, objs, orbitSet: new Set(tab.orbit) };
       const Htex = SUBGROUPS[gi].tex, w = OBJWORD[oi], ws = OBJWORDS[oi];
 
-      L.setText(st.cap1, T(tx`A die and the rotation group \(${Htex}\) of order ${H.length}. Gold is the chosen ${w[0]} \(x=${nm[xi]}\), orange the rest of its orbit \(${Htex}x\), grey the ${ws[0]} that \(${Htex}\) cannot reach from \(x\); the gold rod is the axis of the stabilizer. The die is shown turned by \(g\). Drag the gold handle \(gx\) to another orange ${w[0]} to choose a \(g\) that sends \(x\) there; drag elsewhere to turn the view.`, tx`サイコロと位数 ${H.length} の回転群 \(${Htex}\) です。金色が選んだ${w[1]} \(x=${nm[xi]}\)、オレンジがその軌道 \(${Htex}x\) の残り、灰色は \(${Htex}\) で \(x\) から行けない${ws[1]}です。金色の棒は固定部分群の回転軸です。サイコロは \(g\) で回した姿で描いています。金色のハンドル \(gx\) を別のオレンジの${w[1]}へドラッグすると、\(x\) をそこへ送る \(g\) が選ばれます。それ以外の場所をドラッグすると視点が回ります。`));
+      L.setText(st.cap1, T(tx`A die and the rotation group \(${Htex}\) of order ${H.length}. Gold is the chosen ${w[0]} \(x=${nm[xi]}\), orange the rest of its orbit \(${Htex}x\), gray the ${ws[0]} that \(${Htex}\) cannot reach from \(x\); the gold rod is the axis of the stabilizer. The die is shown turned by \(g\). Drag the gold handle \(gx\) to another orange ${w[0]} to choose a \(g\) that sends \(x\) there; drag elsewhere to turn the view.`, tx`サイコロと位数 ${H.length} の回転群 \(${Htex}\) です。金色が選んだ${w[1]} \(x=${nm[xi]}\)、オレンジがその軌道 \(${Htex}x\) の残り、灰色は \(${Htex}\) で \(x\) から行けない${ws[1]}です。金色の棒は固定部分群の回転軸です。サイコロは \(g\) で回した姿で描いています。金色のハンドル \(gx\) を別のオレンジの${w[1]}へドラッグすると、\(x\) をそこへ送る \(g\) が選ばれます。それ以外の場所をドラッグすると視点が回ります。`));
       L.setText(st.cap2, T(tx`Every element of \(${Htex}\), filed by where it sends \(x\): the column headed \(y\) holds the ${tab.stab.length === 1 ? 'one rotation' : tab.stab.length + ' rotations'} with \(gx=y\), a left coset \(gH_x\) of the stabilizer (the first column). So \(${H.length}=${tab.orbit.length}\times${tab.stab.length}\). Click a cell to turn the die by it.`, tx`\(${Htex}\) のすべての元を、\(x\) をどこへ送るかで分類した表です。見出しが \(y\) の列には \(gx=y\) となる ${tab.stab.length} 個の回転が入り、これは固定部分群（最初の列）の左剰余類 \(gH_x\) です。したがって \(${H.length}=${tab.orbit.length}\times${tab.stab.length}\) です。セルをクリックすると、その回転でサイコロが回ります。`));
       drawTable(ctx, st.g2, st.cur);
       st.leg.replaceChildren();

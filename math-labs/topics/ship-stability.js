@@ -192,7 +192,7 @@
         st.cap3 = L.h('p', 'lab-cap', st.c2); st.g3 = L.h('div', '', st.c2);
         st.leg = L.h('div', '', st.frame);
       }
-      L.setText(st.cap1, T(tx`An 80 m general-cargo coaster floating at a draft of 5 m, cut open at midships: the forward half is drawn as a ghost so that the midship section, its immersed part (blue), the double-bottom ballast tank and the points G, B and M can be seen. Drag the gold ball on the stack of containers across the hatch; the ship rolls until the shifted centre of buoyancy is again directly below the centre of gravity.`, tx`喫水 5 m で浮かぶ全長 80 m の一般貨物船（コースター）を、船体中央で切り開いています。船首側の半分は半透明で描き、船体中央の断面、その水中部分（青）、二重底のバラストタンク、点 G、B、M が見えるようにしています。積み重ねたコンテナの金色の球をハッチの上で横へドラッグしてください。移動した浮心が再び重心の真下にくるまで、船は傾きます。`));
+      L.setText(st.cap1, T(tx`An 80 m general-cargo coaster floating at a draft of 5 m, cut open at midships: the forward half is drawn as a ghost so that the midship section, its immersed part (blue), the double-bottom ballast tank and the points G, B and M can be seen. Drag the gold ball on the stack of containers across the hatch; the ship rolls until the shifted center of buoyancy is again directly below the center of gravity.`, tx`喫水 5 m で浮かぶ全長 80 m の一般貨物船（コースター）を、船体中央で切り開いています。船首側の半分は半透明で描き、船体中央の断面、その水中部分（青）、二重底のバラストタンク、点 G、B、M が見えるようにしています。積み重ねたコンテナの金色の球をハッチの上で横へドラッグしてください。移動した浮心が再び重心の真下にくるまで、船は傾きます。`));
       L.setText(st.cap2, T(tx`Righting arm \(GZ\) of the ship with the load on the centreline (blue) against the heeling arm of the offset load, \(w\,y_L\cos\varphi/\Delta\) (orange). The ship comes to rest where they cross. With the ballast free to move, the dashed curve is what the righting arm would be if the ballast were held still.`, tx`荷を中心線上に置いたときの船の復原てこ \(GZ\)（青）と、横にずらした荷による傾斜てこ \(w\,y_L\cos\varphi/\Delta\)（オレンジ）です。船は両者が交わるところで静止します。バラストが動けるとき、破線はバラストを動かないようにした場合の復原てこです。`));
       L.setText(st.cap3, T(tx`The midship section seen from ahead, as the ship lies. Weight acts down through G, buoyancy up through B; the horizontal distance between the two lines is the arm \(GZ\). Drag the gold point to move the load.`, tx`船首側から見た船体中央の断面を、船の実際の姿勢で描いています。重さは G を通って下向きに、浮力は B を通って上向きにはたらき、2 本の線の水平距離が腕 \(GZ\) です。金色の点をドラッグすると荷が動きます。`));
       // GZ curves
@@ -226,7 +226,7 @@
         ? T('The heeling arm is larger than any righting arm the hull can give: the ship would capsize. Real cargo is never stowed like this.', '傾斜てこが、船体が生み出せるどの復原てこよりも大きくなっています。船は転覆します。実際の貨物がこのように積まれることはありません。')
         : free
           ? T(tx`The ballast surface stays level, so the liquid runs to the low side and adds its own heeling moment. That costs \(\rho\,i/\nabla=${fmt(C.FS, 2)}\) m of metacentric height, more than a third of it, and the heel roughly doubles.`, tx`バラストの液面は水平に保たれるので、液体は低い側へ流れ込み、自らの傾斜モーメントを加えます。これでメタセンター高さが \(\rho\,i/\nabla=${fmt(C.FS, 2)}\) m、つまり 3 分の 1 以上失われ、傾斜はおよそ 2 倍になります。`)
-          : T('With the ballast held still, only the shift of the centre of buoyancy matters: the immersed wedge on the low side moves B across until it is under G again.', 'バラストを固定すると、効くのは浮心の移動だけです。低い側で水に入るくさび形の部分が B を横へ動かし、再び G の真下にきます。'));
+          : T('With the ballast held still, only the shift of the center of buoyancy matters: the immersed wedge on the low side moves B across until it is under G again.', 'バラストを固定すると、効くのは浮心の移動だけです。低い側で水に入るくさび形の部分が B を横へ動かし、再び G の真下にきます。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.52, maxH: 560, camera: (ctx.host.clientWidth || 900) < 560 ? [84, -70, 34] : [58, -50, 22], target: [-7, 0, 3.5], fov: 32,
         label: T('3D cutaway of a cargo ship heeling. Drag to rotate; drag the gold ball to move the containers across the deck.', '傾く貨物船の 3D 断面模型。ドラッグで回転でき、金色の球をドラッグするとコンテナが甲板の上を横に動きます。'),
@@ -349,7 +349,7 @@
       ctx.readout(items, Cv.GM <= 0
         ? T('G is above the metacentre: the upright ship is unstable and would loll over to one side, or capsize.', 'G がメタセンターより上にあります。直立した船は不安定で、どちらかへ傾いたまま（ロール）になるか、転覆します。')
         : Cv.pass
-          ? T('This loading meets every IMO general intact-stability criterion. Raising G by a metre shrinks every area and can fail them all, which is why heavy deck cargo needs ballast low down.', 'この積み方は、IMO の一般的な非損傷時復原性基準をすべて満たしています。G を 1 m 上げるとすべての面積が小さくなり、すべての基準を満たさなくなることもあります。重い甲板貨物には、低い位置のバラストが必要になるのはそのためです。')
+          ? T('This loading meets every IMO general intact-stability criterion. Raising G by a meter shrinks every area and can fail them all, which is why heavy deck cargo needs ballast low down.', 'この積み方は、IMO の一般的な非損傷時復原性基準をすべて満たしています。G を 1 m 上げるとすべての面積が小さくなり、すべての基準を満たさなくなることもあります。重い甲板貨物には、低い位置のバラストが必要になるのはそのためです。')
           : T(tx`At least one IMO criterion fails. A ship can be stable upright (\(GM>0\)) and still have too little reserve of righting energy to survive a gust or a large roll.`, tx`IMO の基準の少なくとも一つを満たしていません。直立状態では安定（\(GM>0\)）でも、突風や大きな横揺れに耐える復原エネルギーの余裕が足りないことがあります。`));
     },
   };

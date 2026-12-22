@@ -158,12 +158,12 @@
       const fits = (w, lab) => w / TT * 300 > lab.length * 6.5;
       bars.text(0, 4.05, T('home clock, read at home', '地球の時計（地球で読む）'), { anchor: 'start', small: true, dy: 4, layer: 'main' });
       seg(3.2, 0, TT, 'ink', 0.14, `${fmt(TT, 2)} ${T('yr', '年')}`);
-      bars.text(0, 2.75, T('home clock, as the traveller reckons it', '地球の時計（旅行者の計算）'), { anchor: 'start', small: true, dy: 4, layer: 'main' });
+      bars.text(0, 2.75, T('home clock, as the traveler reckons it', '地球の時計（旅行者の計算）'), { anchor: 'start', small: true, dy: 4, layer: 'main' });
       const lab1 = `${T('out', '往路')} ${fmt(t1, 1)}`, lab2 = `${T('jump', '飛び')} ${fmt(t2 - t1, 1)}`;
       seg(1.9, 0, t1, 'c2', 0.3, fits(t1, lab1) ? lab1 : '');
       seg(1.9, t1, t2 - t1, 'hl', 0.45, fits(t2 - t1, lab2) ? lab2 : (fits(t2 - t1, 'jump') ? T('jump', '飛び') : ''));
       seg(1.9, t2, t1, 'c4', 0.3, fits(t1, lab1) ? `${T('back', '復路')} ${fmt(t1, 1)}` : '');
-      bars.text(0, 1.45, T('traveller clock', '旅行者の時計'), { anchor: 'start', small: true, dy: 4, layer: 'main', c: 'c1' });
+      bars.text(0, 1.45, T('traveler clock', '旅行者の時計'), { anchor: 'start', small: true, dy: 4, layer: 'main', c: 'c1' });
       seg(0.6, 0, tauT, 'c1', 0.3, `${fmt(tauT, 2)} ${T('yr', '年')}`);
       f.layers.anim = f.group('over');
       const DUR = 4;
@@ -181,9 +181,9 @@
         } else label.textContent = '';
         return u < 1;
       }, { autoplay: false, once: true, duration: DUR, initialT: DUR, playLabel: T('Play the trip', '旅を再生') });
-      L.legend(ctx.host, [{ c: 'ink', label: T('home twin, dot every year', '地球に残る双子（1年ごとの点）') }, { c: 'c1', label: T('traveller, dot every year of own time', '旅行する双子（自分の1年ごとの点）') }, { c: 'c2', dash: true, label: T('traveller’s “now” going out', '往路の旅行者の「今」') }, { c: 'c4', dash: true, label: T('traveller’s “now” coming back', '復路の旅行者の「今」') }]);
-      ctx.readout([{ k: 'γ', v: fmt(g, 4) }, { k: T('home twin ages', '地球側の経過'), v: `${fmt(TT, 3)}${T(' yr', ' 年')}` }, { k: T('traveller ages T/γ', '旅行者の経過 T/γ'), v: `${fmt(tauT, 3)}${T(' yr', ' 年')}`, tone: 'key' }, { k: T('difference', '差'), v: `${fmt(TT - tauT, 3)}${T(' yr', ' 年')}` }, { k: T('jump at turnaround v²T', '折り返しでの飛び v²T'), v: `${fmt(b * b * TT, 3)}${T(' yr', ' 年')}` }],
-        T('Drag the turnaround. On each leg the traveller sees the home clock run slow by 1/γ, yet it wins: turning round swings the traveller’s line of “now” across the home worldline, skipping v²T years.', '折り返し点をドラッグできます。どちらの行程でも旅行者には地球の時計が 1/γ 倍に遅れて見えますが、それでも地球側が年を取ります。向きを変えると旅行者の「今」の線が地球の世界線を横切って振れ、v²T 年分を飛び越えるからです。'));
+      L.legend(ctx.host, [{ c: 'ink', label: T('home twin, dot every year', '地球に残る双子（1年ごとの点）') }, { c: 'c1', label: T('traveler, dot every year of own time', '旅行する双子（自分の1年ごとの点）') }, { c: 'c2', dash: true, label: T('traveler’s “now” going out', '往路の旅行者の「今」') }, { c: 'c4', dash: true, label: T('traveler’s “now” coming back', '復路の旅行者の「今」') }]);
+      ctx.readout([{ k: 'γ', v: fmt(g, 4) }, { k: T('home twin ages', '地球側の経過'), v: `${fmt(TT, 3)}${T(' yr', ' 年')}` }, { k: T('traveler ages T/γ', '旅行者の経過 T/γ'), v: `${fmt(tauT, 3)}${T(' yr', ' 年')}`, tone: 'key' }, { k: T('difference', '差'), v: `${fmt(TT - tauT, 3)}${T(' yr', ' 年')}` }, { k: T('jump at turnaround v²T', '折り返しでの飛び v²T'), v: `${fmt(b * b * TT, 3)}${T(' yr', ' 年')}` }],
+        T('Drag the turnaround. On each leg the traveler sees the home clock run slow by 1/γ, yet it wins: turning round swings the traveler’s line of “now” across the home worldline, skipping v²T years.', '折り返し点をドラッグできます。どちらの行程でも旅行者には地球の時計が 1/γ 倍に遅れて見えますが、それでも地球側が年を取ります。向きを変えると旅行者の「今」の線が地球の世界線を横切って振れ、v²T 年分を飛び越えるからです。'));
     },
   };
 })();

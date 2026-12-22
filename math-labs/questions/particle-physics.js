@@ -16,9 +16,9 @@
       if (form === 0) {
         const pT = r.pick([0.5, 1, 2, 3, 5, 10, 20, 45]), B = r.pick([1, 2, 3, 3.8, 4]), R = pT / (C * B);
         return {
-          q: [`A singly charged particle has momentum $${n(pT, 1)}$ GeV across a magnetic field of $${n(B, 1)}$ T. What is the radius of its track, in metres?`, `電荷 1 の粒子が、$${n(B, 1)}$ T の磁場に垂直な運動量 $${n(pT, 1)}$ GeV をもっています。飛跡の半径は何メートルですか。`],
+          q: [`A singly charged particle has momentum $${n(pT, 1)}$ GeV across a magnetic field of $${n(B, 1)}$ T. What is the radius of its track, in meters?`, `電荷 1 の粒子が、$${n(B, 1)}$ T の磁場に垂直な運動量 $${n(pT, 1)}$ GeV をもっています。飛跡の半径は何メートルですか。`],
           a: { type: 'num', v: R, rel: 0.01, unit: ['m', 'm'] },
-          hint: ['$R = p_T/(0.3\\,B)$ with GeV, tesla and metres.', 'GeV、テスラ、メートルで $R = p_T/(0.3\\,B)$ です。'],
+          hint: ['$R = p_T/(0.3\\,B)$ with GeV, tesla and meters.', 'GeV、テスラ、メートルで $R = p_T/(0.3\\,B)$ です。'],
           sol: [[`$R = ${n(pT, 1)}/(0.2998\\times${n(B, 1)})$.`, `$R = ${n(pT, 1)}/(0.2998\\times${n(B, 1)})$ です。`], [`$R = ${n(R, 3)}$ m: ${R > 5 ? 'much larger than a tracker about a metre across, so the track is only slightly bowed.' : 'comparable to the size of a tracker, so the track is strongly curved.'}`, `$R = ${n(R, 3)}$ m です。${R > 5 ? '差し渡し 1 メートルほどの飛跡検出器よりずっと大きいので、飛跡はわずかにしか曲がりません。' : '飛跡検出器の大きさと同じくらいなので、飛跡は大きく曲がります。'}`]],
           ...(B <= 4 && B >= 0.5 && B !== 3.8 ? { set: { B } } : {}),
         };
@@ -75,7 +75,7 @@
         return {
           q: [`A tracker measures a track along a chord of $L = ${n(Lc, 1)}$ m. What field is needed for a $${pT}$ GeV track to bow away from a straight line by a sagitta of $${n(s, 1)}$ mm? Use $s = 0.3BL^2/(8p_T)$ and answer in tesla.`, `飛跡検出器が長さ $L = ${n(Lc, 1)}$ m の弦に沿って飛跡を測ります。$${pT}$ GeV の飛跡が直線から矢高 $${n(s, 1)}$ mm だけふくらむには、どれだけの磁場が必要ですか。$s = 0.3BL^2/(8p_T)$ を使い、テスラで答えてください。`],
           a: { type: 'num', v: B, rel: 0.01, unit: ['T', 'T'] },
-          hint: ['Solve for $B$ and keep the sagitta in metres.', '$B$ について解き、矢高はメートルで扱います。'],
+          hint: ['Solve for $B$ and keep the sagitta in meters.', '$B$ について解き、矢高はメートルで扱います。'],
           sol: [['$B = 8p_Ts/(0.3L^2)$.', '$B = 8p_Ts/(0.3L^2)$ です。'], [`$B = 8\\times${pT}\\times${n(s * 1e-3, 4)}/(0.2998\\times${n(Lc * Lc, 2)}) = ${n(B, 3)}$ T.`, `$B = 8\\times${pT}\\times${n(s * 1e-3, 4)}/(0.2998\\times${n(Lc * Lc, 2)}) = ${n(B, 3)}$ T です。`], [B > 8 ? 'No detector magnet reaches this: at such momenta the answer is a longer lever arm, since the sagitta grows with $L^2$.' : 'Fields of 2 to 4 T are what large solenoids provide, which is why momentum resolution worsens steadily as $p_T$ rises.', B > 8 ? '検出器の磁石でこの値に届くものはありません。このような運動量では、矢高が $L^2$ で大きくなることを利用して、測定する距離を長くします。' : '大型のソレノイドが出せるのは 2 から 4 T の磁場で、$p_T$ が上がるにつれて運動量の分解能が着実に悪くなるのはそのためです。']],
         };
       }
@@ -140,7 +140,7 @@
         q: [`How many members of the baryon decuplet contain exactly $${S}$ strange quark${S === 1 ? '' : 's'}?`, `バリオン十重項のうち、ストレンジクォークをちょうど $${S}$ 個含むものはいくつありますか。`],
         a: { type: 'int', v: 4 - S },
         hint: ['The remaining quarks are $u$ or $d$ in any combination.', '残りのクォークは $u$ か $d$ の任意の組み合わせです。'],
-        sol: [[`The other $${3 - S}$ quark${3 - S === 1 ? '' : 's'} can hold $0, 1, \\dots, ${3 - S}$ up quarks: $${4 - S}$ combinations.`, `残りの $${3 - S}$ 個のクォークには、アップクォークが $0, 1, \\dots, ${3 - S}$ 個入れます。$${4 - S}$ 通りです。`], ['The rows of the triangle have 4, 3, 2, 1 members: 10 in all, every way of choosing three quarks from three flavours.', '三角形の各段には 4、3、2、1 個の粒子があり、合わせて 10 個です。三つのフレーバーからクォークを三つ選ぶすべての選び方に当たります。']],
+        sol: [[`The other $${3 - S}$ quark${3 - S === 1 ? '' : 's'} can hold $0, 1, \\dots, ${3 - S}$ up quarks: $${4 - S}$ combinations.`, `残りの $${3 - S}$ 個のクォークには、アップクォークが $0, 1, \\dots, ${3 - S}$ 個入れます。$${4 - S}$ 通りです。`], ['The rows of the triangle have 4, 3, 2, 1 members: 10 in all, every way of choosing three quarks from three flavors.', '三角形の各段には 4、3、2、1 個の粒子があり、合わせて 10 個です。三つのフレーバーからクォークを三つ選ぶすべての選び方に当たります。']],
         set: { mult: 2 },
       };
     },
@@ -168,10 +168,10 @@
         };
       }
       return {
-        q: ['With $n$ quark flavours, how many baryon states are fully symmetric in flavour (the generalisation of the decuplet)? Give a formula in $n$.', 'クォークのフレーバーが $n$ 種類あるとき、フレーバーについて完全対称なバリオンの状態（十重項の一般化）はいくつありますか。$n$ の式で答えてください。'],
+        q: ['With $n$ quark flavors, how many baryon states are fully symmetric in flavor (the generalization of the decuplet)? Give a formula in $n$.', 'クォークのフレーバーが $n$ 種類あるとき、フレーバーについて完全対称なバリオンの状態（十重項の一般化）はいくつありますか。$n$ の式で答えてください。'],
         a: { type: 'expr', v: 'n*(n+1)*(n+2)/6', vars: ['n'], dom: { n: [1, 8] } },
-        hint: ['Count multisets of size 3 chosen from $n$ flavours.', '$n$ 種類のフレーバーから重複を許して 3 個選ぶ選び方を数えます。'],
-        sol: [['A symmetric state is fixed by how many quarks of each flavour it contains, that is by a multiset of size 3.', '対称な状態は、各フレーバーのクォークがいくつ入っているか、つまり大きさ 3 の重複組み合わせで決まります。'], ['Their number is $\\tfrac16n(n+1)(n+2)$: 4 for two flavours (the $\\Delta$), 10 for three, 20 with charm.', 'その個数は $\\tfrac16n(n+1)(n+2)$ です。2 フレーバーでは 4（$\\Delta$）、3 フレーバーでは 10、チャームを加えると 20 です。']],
+        hint: ['Count multisets of size 3 chosen from $n$ flavors.', '$n$ 種類のフレーバーから重複を許して 3 個選ぶ選び方を数えます。'],
+        sol: [['A symmetric state is fixed by how many quarks of each flavor it contains, that is by a multiset of size 3.', '対称な状態は、各フレーバーのクォークがいくつ入っているか、つまり大きさ 3 の重複組み合わせで決まります。'], ['Their number is $\\tfrac16n(n+1)(n+2)$: 4 for two flavors (the $\\Delta$), 10 for three, 20 with charm.', 'その個数は $\\tfrac16n(n+1)(n+2)$ です。2 フレーバーでは 4（$\\Delta$）、3 フレーバーでは 10、チャームを加えると 20 です。']],
         set: { mult: 2 },
       };
     },
@@ -183,17 +183,17 @@
     (r) => {
       const form = r.int(0, 1), nf = r.int(0, 18);
       if (form === 0) return {
-        q: [`What is the one-loop coefficient $b_0 = 11 - \\tfrac23n_f$ for $n_f = ${nf}$ quark flavours?`, `クォークのフレーバー数が $n_f = ${nf}$ のとき、1 ループの係数 $b_0 = 11 - \\tfrac23n_f$ はいくつですか。`],
+        q: [`What is the one-loop coefficient $b_0 = 11 - \\tfrac23n_f$ for $n_f = ${nf}$ quark flavors?`, `クォークのフレーバー数が $n_f = ${nf}$ のとき、1 ループの係数 $b_0 = 11 - \\tfrac23n_f$ はいくつですか。`],
         a: { type: 'num', v: b0(nf), tol: 0.005 },
-        hint: ['Gluons contribute 11, each flavour subtracts two thirds.', 'グルーオンの寄与が 11 で、フレーバー 1 つごとに 3 分の 2 を引きます。'],
+        hint: ['Gluons contribute 11, each flavor subtracts two thirds.', 'グルーオンの寄与が 11 で、フレーバー 1 つごとに 3 分の 2 を引きます。'],
         sol: [[`$b_0 = 11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$.`, `$b_0 = 11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$ です。`], [b0(nf) > 0 ? 'It is positive, so the coupling falls as the energy rises.' : 'It is negative, so the coupling would grow with energy.', b0(nf) > 0 ? '正なので、エネルギーが上がると結合は弱くなります。' : '負なので、結合はエネルギーとともに強くなります。']],
         set: { nf },
       };
       return {
-        q: [`With $n_f = ${nf}$ flavours, does the strong coupling at one loop grow or fall as the energy increases?`, `フレーバー数が $n_f = ${nf}$ のとき、1 ループの強い結合定数は、エネルギーが上がると強くなりますか、弱くなりますか。`],
+        q: [`With $n_f = ${nf}$ flavors, does the strong coupling at one loop grow or fall as the energy increases?`, `フレーバー数が $n_f = ${nf}$ のとき、1 ループの強い結合定数は、エネルギーが上がると強くなりますか、弱くなりますか。`],
         a: { type: 'choice', fixed: true, opts: [['It falls (asymptotic freedom)', '弱くなる（漸近的自由性）'], ['It grows', '強くなる']], v: b0(nf) > 0 ? 0 : 1 },
         hint: ['The sign of $11 - \\tfrac23n_f$ decides.', '$11 - \\tfrac23n_f$ の符号で決まります。'],
-        sol: [[`$11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$.`, `$11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$ です。`], [b0(nf) > 0 ? 'Positive: anti-screening by gluons wins and the coupling falls. This holds for up to 16 flavours; nature has 6.' : 'Negative: with 17 or more flavours the screening by quark pairs wins and the coupling grows.', b0(nf) > 0 ? '正なので、グルーオンによる反遮蔽が勝ち、結合は弱くなります。これは 16 フレーバーまで成り立ち、自然界には 6 種類あります。' : '負なので、17 フレーバー以上ではクォーク対による遮蔽が勝ち、結合は強くなります。']],
+        sol: [[`$11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$.`, `$11 - \\tfrac23\\times${nf} = ${n(b0(nf), 3)}$ です。`], [b0(nf) > 0 ? 'Positive: anti-screening by gluons wins and the coupling falls. This holds for up to 16 flavors; nature has 6.' : 'Negative: with 17 or more flavors the screening by quark pairs wins and the coupling grows.', b0(nf) > 0 ? '正なので、グルーオンによる反遮蔽が勝ち、結合は弱くなります。これは 16 フレーバーまで成り立ち、自然界には 6 種類あります。' : '負なので、17 フレーバー以上ではクォーク対による遮蔽が勝ち、結合は強くなります。']],
         set: { nf },
       };
     },
@@ -202,7 +202,7 @@
       if (form === 0) {
         const Qv = r.pick([2, 5, 10, 20, 50, 200, 500, 1000, 2000]), inv = 1 / AS + (b0(5) / (2 * PI)) * Math.log(Qv / MZ);
         return {
-          q: [`Starting from $\\alpha_s(M_Z) = 0.118$ at $M_Z = 91.19$ GeV, with five flavours, find $\\alpha_s$ at $Q = ${Qv}$ GeV at one loop. Three decimals.`, `$M_Z = 91.19$ GeV での $\\alpha_s(M_Z) = 0.118$ から出発し、フレーバー数 5 として、$Q = ${Qv}$ GeV での $\\alpha_s$ を 1 ループで求めてください。小数第 3 位まで答えてください。`],
+          q: [`Starting from $\\alpha_s(M_Z) = 0.118$ at $M_Z = 91.19$ GeV, with five flavors, find $\\alpha_s$ at $Q = ${Qv}$ GeV at one loop. Three decimals.`, `$M_Z = 91.19$ GeV での $\\alpha_s(M_Z) = 0.118$ から出発し、フレーバー数 5 として、$Q = ${Qv}$ GeV での $\\alpha_s$ を 1 ループで求めてください。小数第 3 位まで答えてください。`],
           a: { type: 'num', v: 1 / inv, tol: 0.0012 },
           hint: ['$1/\\alpha_s(Q) = 1/\\alpha_s(M_Z) + \\tfrac{b_0}{2\\pi}\\ln(Q/M_Z)$ with $b_0 = 23/3$.', '$b_0 = 23/3$ として $1/\\alpha_s(Q) = 1/\\alpha_s(M_Z) + \\tfrac{b_0}{2\\pi}\\ln(Q/M_Z)$ です。'],
           sol: [[`$1/0.118 = 8.475$ and $\\tfrac{23}{6\\pi}\\ln(${Qv}/91.19) = ${n((b0(5) / (2 * PI)) * Math.log(Qv / MZ), 3)}$.`, `$1/0.118 = 8.475$、$\\tfrac{23}{6\\pi}\\ln(${Qv}/91.19) = ${n((b0(5) / (2 * PI)) * Math.log(Qv / MZ), 3)}$ です。`], [`$1/\\alpha_s = ${n(inv, 3)}$, so $\\alpha_s(${Qv}\\ \\mathrm{GeV}) = ${n(1 / inv, 4)}$.`, `$1/\\alpha_s = ${n(inv, 3)}$ なので、$\\alpha_s(${Qv}\\ \\mathrm{GeV}) = ${n(1 / inv, 4)}$ です。`]],
@@ -224,7 +224,7 @@
       if (form === 0) {
         const a = r.pick([0.15, 0.2, 0.25, 0.3, 0.1, 0.09]), Qv = MZ * Math.exp(((1 / a - 1 / AS) * 2 * PI) / b0(5));
         return {
-          q: [`At what energy $Q$ does the one-loop strong coupling (five flavours, $\\alpha_s(91.19\\ \\mathrm{GeV}) = 0.118$) equal $${a}$? Answer in GeV.`, `1 ループの強い結合定数（フレーバー数 5、$\\alpha_s(91.19\\ \\mathrm{GeV}) = 0.118$）が $${a}$ になるエネルギー $Q$ は何 GeV ですか。`],
+          q: [`At what energy $Q$ does the one-loop strong coupling (five flavors, $\\alpha_s(91.19\\ \\mathrm{GeV}) = 0.118$) equal $${a}$? Answer in GeV.`, `1 ループの強い結合定数（フレーバー数 5、$\\alpha_s(91.19\\ \\mathrm{GeV}) = 0.118$）が $${a}$ になるエネルギー $Q$ は何 GeV ですか。`],
           a: { type: 'num', v: Qv, rel: 0.02, unit: ['GeV', 'GeV'] },
           hint: ['Solve $1/\\alpha = 1/0.118 + \\tfrac{23}{6\\pi}\\ln(Q/M_Z)$ for $Q$.', '$1/\\alpha = 1/0.118 + \\tfrac{23}{6\\pi}\\ln(Q/M_Z)$ を $Q$ について解きます。'],
           sol: [[`$1/${a} - 1/0.118 = ${n(1 / a - 1 / AS, 3)}$.`, `$1/${a} - 1/0.118 = ${n(1 / a - 1 / AS, 3)}$ です。`], [`$\\ln(Q/M_Z) = ${n(1 / a - 1 / AS, 3)}\\times\\tfrac{6\\pi}{23} = ${n(((1 / a - 1 / AS) * 2 * PI) / b0(5), 3)}$.`, `$\\ln(Q/M_Z) = ${n(1 / a - 1 / AS, 3)}\\times\\tfrac{6\\pi}{23} = ${n(((1 / a - 1 / AS) * 2 * PI) / b0(5), 3)}$ です。`], [`$Q = 91.19\\,e^{${n(((1 / a - 1 / AS) * 2 * PI) / b0(5), 3)}} = ${n(Qv, 3)}$ GeV. Because the running is logarithmic, a modest change in coupling takes a large change in energy.`, `$Q = 91.19\\,e^{${n(((1 / a - 1 / AS) * 2 * PI) / b0(5), 3)}} = ${n(Qv, 3)}$ GeV です。変化は対数的なので、結合を少し変えるにもエネルギーを大きく変えなければなりません。`]],
@@ -234,10 +234,10 @@
       if (form === 1) {
         const Nc = r.int(2, 7), nmax = Math.ceil((11 * Nc) / 2 - 1e-9) - 1;
         return {
-          q: [`For a gauge theory with $N_c = ${Nc}$ colours the coefficient is $b_0 = \\tfrac{11}{3}N_c - \\tfrac23n_f$. What is the largest number of quark flavours for which the theory is asymptotically free?`, `色の数が $N_c = ${Nc}$ のゲージ理論では、係数は $b_0 = \\tfrac{11}{3}N_c - \\tfrac23n_f$ です。理論が漸近的自由であるようなクォークのフレーバー数の最大値はいくつですか。`],
+          q: [`For a gauge theory with $N_c = ${Nc}$ colors the coefficient is $b_0 = \\tfrac{11}{3}N_c - \\tfrac23n_f$. What is the largest number of quark flavors for which the theory is asymptotically free?`, `色の数が $N_c = ${Nc}$ のゲージ理論では、係数は $b_0 = \\tfrac{11}{3}N_c - \\tfrac23n_f$ です。理論が漸近的自由であるようなクォークのフレーバー数の最大値はいくつですか。`],
           a: { type: 'int', v: nmax },
           hint: ['Require $b_0 > 0$.', '$b_0 > 0$ を要求します。'],
-          sol: [[`$b_0 > 0$ means $n_f < \\tfrac{11}{2}N_c = ${n((11 * Nc) / 2, 1)}$.`, `$b_0 > 0$ は $n_f < \\tfrac{11}{2}N_c = ${n((11 * Nc) / 2, 1)}$ を意味します。`], [`The largest integer below that is $${nmax}$. For the three colours of nature the limit is 16.`, `それより小さい最大の整数は $${nmax}$ です。自然界の 3 色では上限は 16 です。`]],
+          sol: [[`$b_0 > 0$ means $n_f < \\tfrac{11}{2}N_c = ${n((11 * Nc) / 2, 1)}$.`, `$b_0 > 0$ は $n_f < \\tfrac{11}{2}N_c = ${n((11 * Nc) / 2, 1)}$ を意味します。`], [`The largest integer below that is $${nmax}$. For the three colors of nature the limit is 16.`, `それより小さい最大の整数は $${nmax}$ です。自然界の 3 色では上限は 16 です。`]],
         };
       }
       const [i, j] = r.pick([[0, 1], [1, 2], [0, 2]]), a = [59.02, 29.58, 8.475], b = [41 / 10, -19 / 6, -7], ln = (2 * PI * (a[i] - a[j])) / (b[i] - b[j]), t = Math.log10(MZ) + ln / Math.LN10;

@@ -174,7 +174,7 @@
         label: T('3D Pelton turbine with its nozzle, spear valve and generator. Drag to rotate; drag the gold spear tip to open or close the nozzle.', 'ノズル、ニードル弁、発電機をもつペルトン水車の 3D 模型。ドラッグで回転でき、金色のニードルの先端をドラッグするとノズルが開閉します。'),
         init(S) {
           st.flat = false; st.P = buildPelton(S);
-          st.parts = L.seq(NP, (i) => { const out = i % 2 === 0; return { x: XM + ((i * 0.618034) % 1) * (XH - XM), a: ((i * 0.381966) % 1) * TAU, rr: Math.sqrt((i * 0.754878) % 1), side: i % 4 < 2 ? 1 : -1, out, age: out ? ((i * 0.2718281) % 1) * 2.2 : 0 }; });
+          st.parts = L.seq(NP, (i) => { const out = i % 2 === 0; return { x: XM + ((i * 0.819173) % 1) * (XH - XM), a: ((i * 0.671044) % 1) * TAU, rr: Math.sqrt((i * 0.549700) % 1), side: i % 4 < 2 ? 1 : -1, out, age: out ? ((i * 0.2718281) % 1) * 2.2 : 0 }; });
           st.pts = S.points(st.parts.map(() => [0, 0, 0]), { c: '#e4f2fa', r: 0.017, max: NP, rough: 0.1, coat: 1 }); st.pts.castShadow = false;
           st.hS = S.handle([tipX(v.s), 0, ZJ], { c: 'hl', r: 0.1, plane: [[0, 0, 1], [0, 0, ZJ]], onDrag: (p) => {
             const s = clamp(Math.round(((XM + (PEL.d0 / 2) / Math.tan(PEL.alpha) - p.x) / PEL.smax) * 100) / 100, 0.1, 1); st.ctx.set('s', s); return [tipX(s), 0, ZJ];

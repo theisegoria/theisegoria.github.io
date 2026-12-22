@@ -253,7 +253,7 @@
           q: [`On the figure-eight, with circles $a$ and $b$, the loop $${wl(w)}$ is lifted to the universal cover, the 4-valent tree, starting at a vertex $v_0$. How many edges from $v_0$ is the vertex where the lift ends?`, `円 $a$、$b$ からなる 8 の字で、ループ $${wl(w)}$ を普遍被覆である 4 価の木へ、頂点 $v_0$ から出発して持ち上げます。持ち上げが終わる頂点は $v_0$ から何本の辺だけ離れていますか。`],
           a: { type: 'int', v: red.length },
           hint: ['A letter followed by its inverse walks out along an edge and straight back.', '文字の直後にその逆元が来ると、辺に沿って出ていってそのまま戻ります。'],
-          sol: [[`Cancelling the backtracks reduces $${wl(w)}$ to $${wt(red)}$.`, `後戻りを消すと $${wl(w)}$ は $${wt(red)}$ に簡約されます。`], [`In a tree the only path between two vertices without backtracking is the shortest one, so the endpoint is ${red.length} edge${red.length === 1 ? '' : 's'} away${red.length ? '' : ': the lift is closed and the loop is trivial'}.`, `木では、後戻りのない道は 2 頂点を結ぶ最短の道だけなので、終点は ${red.length} 本の辺だけ離れています${red.length ? '' : '。持ち上げは閉じていて、ループは自明です'}。`]],
+          sol: [[`Canceling the backtracks reduces $${wl(w)}$ to $${wt(red)}$.`, `後戻りを消すと $${wl(w)}$ は $${wt(red)}$ に簡約されます。`], [`In a tree the only path between two vertices without backtracking is the shortest one, so the endpoint is ${red.length} edge${red.length === 1 ? '' : 's'} away${red.length ? '' : ': the lift is closed and the loop is trivial'}.`, `木では、後戻りのない道は 2 頂点を結ぶ最短の道だけなので、終点は ${red.length} 本の辺だけ離れています${red.length ? '' : '。持ち上げは閉じていて、ループは自明です'}。`]],
           ...set3(1, w),
         };
       }

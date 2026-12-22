@@ -68,7 +68,7 @@
       if (form === 1) {
         const V0 = r.pick([220, 230, 240, 250, 260]), eta = r.step(0.55, 0.9, 0.05), Vj = V0 * (2 / eta - 1);
         return {
-          q: [`At $${V0}$ m/s, what jet speed gives a propulsive efficiency of $${n(eta, 2)}$? In m/s, to the nearest metre per second.`, `$${V0}$ m/s で飛ぶとき、推進効率が $${n(eta, 2)}$ になるジェットの速さはいくらですか。m/s で、1 m/s の位まで答えてください。`],
+          q: [`At $${V0}$ m/s, what jet speed gives a propulsive efficiency of $${n(eta, 2)}$? In m/s, to the nearest meter per second.`, `$${V0}$ m/s で飛ぶとき、推進効率が $${n(eta, 2)}$ になるジェットの速さはいくらですか。m/s で、1 m/s の位まで答えてください。`],
           a: { type: 'num', v: Vj, tol: 0.6, unit: ['m/s', 'm/s'] },
           hint: ['Invert $\\eta_p = 2/(1 + V_j/V_0)$.', '$\\eta_p = 2/(1 + V_j/V_0)$ を逆に解きます。'],
           sol: [[`$V_j/V_0 = 2/\\eta_p - 1 = ${n(2 / eta - 1, 4)}$.`, `$V_j/V_0 = 2/\\eta_p - 1 = ${n(2 / eta - 1, 4)}$ です。`], [`$V_j = ${n(Vj, 0)}$ m/s: only ${n(Vj - V0, 0)} m/s faster than the aircraft, so each kilogram of air gives little thrust and a great deal of air is needed.`, `$V_j = ${n(Vj, 0)}$ m/s です。機体より ${n(Vj - V0, 0)} m/s 速いだけなので、空気 1 kg あたりの推力は小さく、大量の空気が必要になります。`]],

@@ -4,9 +4,9 @@ L('tennis-racket','1. The tennis-racket theorem','1. テニスラケットの定
  r'A box with three different moments of inertia spins with no torque acting on it. About the long axis or the short axis the spin is stable. About the middle axis the smallest disturbance grows, and the body flips over again and again, as the cosmonaut Vladimir Dzhanibekov saw with a wing nut in orbit in 1985. Conservation of energy and of angular momentum forces the angular-momentum point to move along the curves where an ellipsoid meets a sphere.',
  r'三つの慣性モーメントがすべて異なる箱が、トルクを受けずに回転します。長軸か短軸のまわりの回転は安定です。中間の軸のまわりでは、ほんのわずかな乱れが成長し、物体は何度も裏返ります。1985 年に宇宙飛行士ウラジーミル・ジャニベコフが軌道上で蝶ナットに見た現象です。エネルギーと角運動量の保存により、角運動量の点は楕円体と球面が交わる曲線に沿って動くしかありません。',
  r'I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3,\quad I_2\dot\omega_2=(I_3-I_1)\,\omega_3\omega_1,\quad I_3\dot\omega_3=(I_1-I_2)\,\omega_1\omega_2',
- r'Linearising about the middle axis at spin rate \(\omega\) gives growth like \(e^{\lambda t}\) with \(\lambda=\omega\sqrt{(I_2-I_1)(I_3-I_2)/(I_1I_3)}\). For this box \(I_1:I_2:I_3\approx0.363:0.780:1.083\), so \(\lambda\approx0.567\,\omega\).',
+ r'Linearizing about the middle axis at spin rate \(\omega\) gives growth like \(e^{\lambda t}\) with \(\lambda=\omega\sqrt{(I_2-I_1)(I_3-I_2)/(I_1I_3)}\). For this box \(I_1:I_2:I_3\approx0.363:0.780:1.083\), so \(\lambda\approx0.567\,\omega\).',
  r'回転の速さ \(\omega\) で中間の軸のまわりに線形化すると、\(\lambda=\omega\sqrt{(I_2-I_1)(I_3-I_2)/(I_1I_3)}\) として \(e^{\lambda t}\) のように成長します。この箱では \(I_1:I_2:I_3\approx0.363:0.780:1.083\) なので、\(\lambda\approx0.567\,\omega\) です。',
- r'No torque causes the flip: energy and angular momentum are conserved throughout, and the readout shows the numerical drift. With internal friction a real body ends up spinning about its largest axis, which is not modelled here.',
+ r'No torque causes the flip: energy and angular momentum are conserved throughout, and the readout shows the numerical drift. With internal friction a real body ends up spinning about its largest axis, which is not modeled here.',
  r'反転を起こすトルクはありません。エネルギーと角運動量は常に保存され、読み取り欄に数値誤差によるずれを示しています。内部に摩擦があると実際の物体は最大の軸のまわりの回転に落ち着きますが、ここではそれを扱っていません。',
  'Why can a small disturbance about the long axis never grow large?','長軸のまわりの小さな乱れが決して大きくならないのはなぜですか？',
  r'Near that axis the polhodes are small closed loops. Conservation of energy and of \(|\mathbf L|\) confines the motion to one of them, so the angular momentum can only circle nearby.',
@@ -35,4 +35,4 @@ L('inertia-tensor','3. The inertia tensor and principal axes','3. 慣性テン�
  'Why are the principal axes always perpendicular?','主軸がいつも互いに垂直なのはなぜですか？',
  r'The inertia tensor is a real symmetric matrix, and eigenvectors of a real symmetric matrix belonging to different eigenvalues are orthogonal.',
  r'慣性テンソルは実対称行列であり、実対称行列の異なる固有値に属する固有ベクトルは直交するからです。',
- [p('mass','Mass of the orange point','橙の質点の質量',0.2,5,0.1,2.5),p('angle','Axis angle θ (degrees)','軸の角度 θ（度）',0,180,1,75),c('about','Reference point','基準点',0,1,1,0,[['Centre of mass','重心'],['Origin','原点']])])])
+ [p('mass','Mass of the orange point','橙の質点の質量',0.2,5,0.1,2.5),p('angle','Axis angle θ (degrees)','軸の角度 θ（度）',0,180,1,75),c('about','Reference point','基準点',0,1,1,0,[['Center of mass','重心'],['Origin','原点']])])])

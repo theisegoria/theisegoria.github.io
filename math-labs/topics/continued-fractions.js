@@ -299,7 +299,7 @@
       const { p: cp, q: cq } = convergents(N.a.slice(0, 24)), conv = new Set(), convList = [];
       for (let i = 0; i < cp.length && cq[i] < 1e7; i++) { conv.add(`${cp[i]}/${cq[i]}`); convList.push([cp[i], cq[i]]); }
 
-      L.setText(L.h('p', 'lab-cap', ctx.host), T(tx`Ford circles: on every fraction \(p/q\) in lowest terms stands a circle of diameter \(1/q^2\) touching the axis. No two overlap; two touch exactly when they are Farey neighbours, \(|ad-bc|=1\). The vertical line through \(x\) (drag the gold handle) cuts only circles of convergents of \(x\), filled orange. Blue rims mark the convergents.`, tx`フォードの円：既約分数 \(p/q\) のそれぞれの上に、直径 \(1/q^2\) で軸に接する円が立っています。どの二つも重ならず、二つが接するのはファレイ隣接、つまり \(|ad-bc|=1\) のときに限ります。\(x\) を通る縦の線（金色のハンドルで動かせます）が切るのは \(x\) の近似分数の円だけで、それをオレンジで塗っています。青い縁が近似分数の円です。`));
+      L.setText(L.h('p', 'lab-cap', ctx.host), T(tx`Ford circles: on every fraction \(p/q\) in lowest terms stands a circle of diameter \(1/q^2\) touching the axis. No two overlap; two touch exactly when they are Farey neighbors, \(|ad-bc|=1\). The vertical line through \(x\) (drag the gold handle) cuts only circles of convergents of \(x\), filled orange. Blue rims mark the convergents.`, tx`フォードの円：既約分数 \(p/q\) のそれぞれの上に、直径 \(1/q^2\) で軸に接する円が立っています。どの二つも重ならず、二つが接するのはファレイ隣接、つまり \(|ad-bc|=1\) のときに限ります。\(x\) を通る縦の線（金色のハンドルで動かせます）が切るのは \(x\) の近似分数の円だけで、それをオレンジで塗っています。青い縁が近似分数の円です。`));
       const f = L.fig(L.h('div', '', ctx.host), { x: [lo, hi], y: [0, H], equal: true, maxH: 400, xlabel: tx`\(x\)`, ticksX: ticks, ticksY: [] });
       const Wpx = f.X(hi) - f.X(lo), Qmax = clamp(Math.floor(Math.sqrt(Wpx / (1.4 * w))), 2, 4000);
       const list = fordList(lo, hi, Qmax, 1600);
@@ -352,7 +352,7 @@
         { k: T('mediant', '中間数'), v: tx`\(${fr(...WK.m)}\)`, tone: 'key' },
       ], missed.length
         ? T(tx`The line cuts the circle of \(p/q\) exactly when \(|x-p/q|<1/(2q^2)\). A fraction that close is always a convergent (Legendre), but a convergent can be farther away: here ${missed.length === 1 ? 'one convergent is' : `${missed.length} convergents are`} missed. Of any two consecutive convergents at least one is cut, so the line always passes through infinitely many circles when \(x\) is irrational.`, tx`線が \(p/q\) の円を切るのは、ちょうど \(|x-p/q|<1/(2q^2)\) のときです。それほど近い分数は必ず近似分数ですが（ルジャンドル）、近似分数がそれより遠いこともあり、ここでは ${missed.length} 個の近似分数の円が切られていません。連続する二つの近似分数のうち少なくとも一方は切られるので、\(x\) が無理数なら線は無限に多くの円を通ります。`)
-        : T(tx`Every convergent listed is cut: each satisfies \(|x-p/q|<1/(2q^2)\). The mediant of two touching circles is the largest circle in the gap between them, and it touches both, so the Farey neighbours of every level are again tangent pairs.`, tx`表示した近似分数はすべて切られていて、どれも \(|x-p/q|<1/(2q^2)\) を満たします。接する二つの円の中間数は、その間のすきまで最大の円で、両方に接します。そのため、どの段階のファレイ隣接もまた接する組になります。`));
+        : T(tx`Every convergent listed is cut: each satisfies \(|x-p/q|<1/(2q^2)\). The mediant of two touching circles is the largest circle in the gap between them, and it touches both, so the Farey neighbors of every level are again tangent pairs.`, tx`表示した近似分数はすべて切られていて、どれも \(|x-p/q|<1/(2q^2)\) を満たします。接する二つの円の中間数は、その間のすきまで最大の円で、両方に接します。そのため、どの段階のファレイ隣接もまた接する組になります。`));
     },
   };
 

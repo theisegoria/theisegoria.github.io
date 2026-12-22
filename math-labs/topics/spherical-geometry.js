@@ -593,7 +593,7 @@
         { k: tx`\(\sum_f(n_f-2)\pi=2\pi(E-F)\)`, v: `\\(${pi(stats.nMinus2)}\\,\\pi\\)` },
         { k: T('total area; total defect', '面積の総和、角不足の総和'), v: `\\(${pi(stats.total)}\\,\\pi,\\ \\ ${pi(st.tops[1])}\\,\\pi\\)`, tone: Math.abs(stats.total - 4 * PI) < 1e-9 ? 'good' : 'warn' },
         { k: T('gold vertex: angle sum; defect; area of its faces', '金色の頂点：角の和、角不足、まわりの面の面積'), v: `\\(${pi(stats.angSum[h])}\\,\\pi,\\ ${def.vertex[h].toFixed(3)},\\ ${starArea.toFixed(3)}\\)` },
-      ], T(tx`Moving a vertex enlarges some tiles and shrinks others, but the angles around each vertex still close up to \(2\pi\), so the total \(2\pi V-\sum_f(n_f-2)\pi\) cannot change. On the flat solid, a vertex moved off its face planes bends those faces; fanning them from their centres keeps the surface closed, and the small grey defects at the centres keep the total at \(4\pi\).`,
+      ], T(tx`Moving a vertex enlarges some tiles and shrinks others, but the angles around each vertex still close up to \(2\pi\), so the total \(2\pi V-\sum_f(n_f-2)\pi\) cannot change. On the flat solid, a vertex moved off its face planes bends those faces; fanning them from their centers keeps the surface closed, and the small gray defects at the centers keep the total at \(4\pi\).`,
         tx`頂点を動かすと大きくなるタイルも小さくなるタイルもありますが、各頂点のまわりの角は \(2\pi\) で閉じたままなので、総和 \(2\pi V-\sum_f(n_f-2)\pi\) は変わりません。平らな立体では、面の平面から外れた頂点がそれらの面を折り曲げます。面をその中心から扇形に分割すると表面は閉じたままで、中心に生じる小さな灰色の角不足が総和を \(4\pi\) に保ちます。`));
 
       // the 3D model

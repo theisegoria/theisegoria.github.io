@@ -30,10 +30,10 @@
     render(ctx, v) {
       const pa = pAir(v.h), pg = v.pg, p = pa + pg, Tb = tboil(p), Topen = tboil(pa);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T(tx`The pressure at which water and its vapour can exist together at each temperature. Below the curve water boils away; above it steam condenses. An open pot sits at the pressure of the air (dashed, here at \(${fmt(v.h, 0)}\) m), so its water cannot get hotter than where that line meets the curve. A sealed pot moves up the curve. Drag the gold point.`, tx`各温度で、水とその蒸気が共存できる圧力です。曲線より下では水は沸騰して蒸発し、上では蒸気が凝縮します。ふたのない鍋は大気圧（破線、ここでは高度 \(${fmt(v.h, 0)}\) m）にあるので、水の温度は、その線が曲線と交わる点より高くなれません。密閉した鍋は、曲線に沿って上へ移ります。金色の点をドラッグしてください。`));
+      L.setText(L.h('p', 'lab-cap', c1), T(tx`The pressure at which water and its vapor can exist together at each temperature. Below the curve water boils away; above it steam condenses. An open pot sits at the pressure of the air (dashed, here at \(${fmt(v.h, 0)}\) m), so its water cannot get hotter than where that line meets the curve. A sealed pot moves up the curve. Drag the gold point.`, tx`各温度で、水とその蒸気が共存できる圧力です。曲線より下では水は沸騰して蒸発し、上では蒸気が凝縮します。ふたのない鍋は大気圧（破線、ここでは高度 \(${fmt(v.h, 0)}\) m）にあるので、水の温度は、その線が曲線と交わる点より高くなれません。密閉した鍋は、曲線に沿って上へ移ります。金色の点をドラッグしてください。`));
       const a = L.fig(c1, { x: [60, 135], y: [0, 320], aspect: 0.7, maxH: 350, xlabel: T('temperature (°C)', '温度（°C）'), ylabel: T('absolute pressure (kPa)', '絶対圧（kPa）') });
       const cv = L.sample(60, 135, 150, (t) => pvap(t)); a.area(cv, { c: 'c1', fo: 0.1, base: 0 }); a.line(cv, { c: 'c1', w: 2.8 }); a.hline(pa, { c: 'muted', dash: '5 4' });
-      a.text(64, 250, T('liquid', '液体'), { small: true, anchor: 'start' }); a.text(128, 40, T('vapour', '蒸気'), { small: true, anchor: 'end' }); a.dot(Topen, pa, { c: 'c2', r: 5 });
+      a.text(64, 250, T('liquid', '液体'), { small: true, anchor: 'start' }); a.text(128, 40, T('vapor', '蒸気'), { small: true, anchor: 'end' }); a.dot(Topen, pa, { c: 'c2', r: 5 });
       a.handle(Tb, p, { c: 'hl', axis: 'y', bounds: [60, 135, pa, pa + 150], label: T('pressure in the pot', '鍋の中の圧力'), onDrag: (x, y) => ctx.set('pg', clamp(Math.round((y - pa) / 5) * 5, 0, 150)) });
       L.setText(L.h('p', 'lab-cap', c2), T(tx`How much faster food cooks than in water at 100 °C, taking the usual rule that the reactions double in speed for every 10 degrees. The same curve read downwards is why cooking is slow on a mountain: the dots mark an open pot at sea level, at 3000 m and on the summit of Everest.`, tx`100 °C の水の中と比べて、食品がどれだけ速く調理されるかを示します。反応の速さは 10 度ごとに 2 倍になるという一般的な目安を使っています。同じ曲線を下向きに読むと、山の上で調理に時間がかかる理由が分かります。点は、海面、標高 3000 m、エベレストの山頂での、ふたのない鍋を表します。`));
       const b = L.fig(c2, { x: [40, 260], y: [0, 6.5], aspect: 0.7, maxH: 350, xlabel: T('absolute pressure (kPa)', '絶対圧（kPa）'), ylabel: T('cooking speed (1 = at 100 °C)', '調理の速さ（1 = 100 °C）') });
@@ -96,7 +96,7 @@
         { k: T('water boils at', '水の沸点'), v: tx`\(${fmt(Tb, 1)}\ ^\circ\mathrm{C}\)` },
         { k: T('force trying to lift the lid', 'ふたを持ち上げようとする力'), v: tx`\(${fmt(F / 1000, 1)}\ \mathrm{kN}\ (${fmt(F / G, 0)}\ \mathrm{kg})\)`, tone: 'warn' },
         { k: T('steam vented once it is up to pressure', '圧力が上がった後に逃げる蒸気'), v: tx`\(${fmt(steam * 60000, 0)}\ \mathrm{g/min}\)` },
-        { k: T('half a litre of water lasts', '0.5 リットルの水がもつ時間'), v: tx`\(${fmt(0.5 / steam / 60, 0)}\ \mathrm{min}\)`, tone: 0.5 / steam / 60 < 15 ? 'warn' : undefined },
+        { k: T('half a liter of water lasts', '0.5 リットルの水がもつ時間'), v: tx`\(${fmt(0.5 / steam / 60, 0)}\ \mathrm{min}\)`, tone: 0.5 / steam / 60 < 15 ? 'warn' : undefined },
       ], T('Once the weight is rocking, turning the heat up makes nothing hotter: it only boils the water away faster. The rubber plug beside the vent is a second way out, pushed out if the pipe ever blocks.', 'おもりが揺れ始めたら、火を強めても温度は上がりません。水が速く蒸発するだけです。蒸気口のそばのゴムの栓は第二の出口で、管が詰まったときに押し出されます。'));
       L.view3d(ctx, v, {
         host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.8, maxH: 540, camera: [4.2, -6.4, 4.6], target: [-0.2, 0, 0.95], fov: 30,

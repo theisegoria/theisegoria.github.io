@@ -29,14 +29,14 @@
           q: [`A lens forms a real image $${di}$ cm behind it of an object $${d}$ cm in front. What is the magnification $m$, with its sign?`, `レンズの前方 $${d}$ cm の物体の実像が、レンズの後方 $${di}$ cm にできます。倍率 $m$ を符号つきで求めてください。`],
           a: { type: 'num', v: m },
           hint: ['$m = -d_i/d_o$; a negative $m$ means the image is upside down.', '$m = -d_i/d_o$ です。$m$ が負なら像は倒立しています。'],
-          sol: [[`$m = -${di}/${d} = ${n(m, 4)}$.`, `$m = -${di}/${d} = ${n(m, 4)}$ です。`], [`The image is inverted and ${Math.abs(m) > 1 ? `${n(Math.abs(m), 3)} times larger` : Math.abs(m) === 1 ? 'the same size' : `${n(Math.abs(m), 3)} of the object's size`}: by similar triangles through the centre of the lens, sizes scale with distances.`, `像は倒立で、${Math.abs(m) > 1 ? `物体の ${n(Math.abs(m), 3)} 倍の大きさ` : Math.abs(m) === 1 ? '物体と同じ大きさ' : `物体の ${n(Math.abs(m), 3)} 倍の大きさ`}です。レンズの中心を通る相似な三角形から、大きさは距離に比例します。`]],
+          sol: [[`$m = -${di}/${d} = ${n(m, 4)}$.`, `$m = -${di}/${d} = ${n(m, 4)}$ です。`], [`The image is inverted and ${Math.abs(m) > 1 ? `${n(Math.abs(m), 3)} times larger` : Math.abs(m) === 1 ? 'the same size' : `${n(Math.abs(m), 3)} of the object's size`}: by similar triangles through the center of the lens, sizes scale with distances.`, `像は倒立で、${Math.abs(m) > 1 ? `物体の ${n(Math.abs(m), 3)} 倍の大きさ` : Math.abs(m) === 1 ? '物体と同じ大きさ' : `物体の ${n(Math.abs(m), 3)} 倍の大きさ`}です。レンズの中心を通る相似な三角形から、大きさは距離に比例します。`]],
         };
       }
       const fcm = r.pick([10, 20, 25, 40, 50, -20, -25, -50, -100, 200]), Pd = 100 / fcm;
       return {
         q: [`A ${fcm > 0 ? 'converging' : 'diverging'} lens has focal length $${fcm}$ cm. What is its power in dioptres?`, `焦点距離 $${fcm}$ cm の${fcm > 0 ? '凸' : '凹'}レンズの屈折力は何ディオプトリーですか。`],
         a: { type: 'num', v: Pd, unit: ['D', 'D'] },
-        hint: ['Power is $1/f$ with $f$ in metres.', '屈折力は $f$ をメートルで表したときの $1/f$ です。'],
+        hint: ['Power is $1/f$ with $f$ in meters.', '屈折力は $f$ をメートルで表したときの $1/f$ です。'],
         sol: [[`$P = 1/${n(fcm / 100)}\\ \\text{m} = ${n(Pd, 4)}$ D.`, `$P = 1/${n(fcm / 100)}\\ \\text{m} = ${n(Pd, 4)}$ D です。`], [fcm > 0 ? 'Positive power converges light. Thin lenses in contact simply add their powers, which is why opticians use dioptres.' : 'Negative power spreads light, as in glasses for short sight. Thin lenses in contact add their powers, which is why opticians use dioptres.', fcm > 0 ? '正の屈折力は光を集めます。密着した薄レンズの屈折力は単純に足し算できるので、眼鏡店ではディオプトリーを使います。' : '負の屈折力は光を広げます。近視用の眼鏡がそうです。密着した薄レンズの屈折力は足し算できるので、眼鏡店ではディオプトリーを使います。']],
       };
     },
@@ -197,7 +197,7 @@
           q: [`To resolve ${nm} ($${l1}$ nm and $${l2}$ nm) in order $m = ${m}$, how many slits must a grating have at least?`, `${nj}（$${l1}$ nm と $${l2}$ nm）を $m = ${m}$ 次で分離するには、回折格子には少なくとも何本のスリットが必要ですか。`],
           a: { type: 'int', v: Nmin },
           hint: ['Resolving power: $\\lambda/\\Delta\\lambda = mN$ (Rayleigh: one peak on the first zero of the other).', '分解能は $\\lambda/\\Delta\\lambda = mN$ です（レイリーの基準：一方のピークが他方の最初の零点に重なる）。'],
-          sol: [[`$\\lambda/\\Delta\\lambda = ${n(lam, 5)}/${n(dl, 3)} = ${n(lam / dl, 4)}$.`, `$\\lambda/\\Delta\\lambda = ${n(lam, 5)}/${n(dl, 3)} = ${n(lam / dl, 4)}$ です。`], [`$N \\ge ${n(lam / dl, 4)}/${m} = ${n(lam / dl / m, 4)}$, so at least ${Nmin} slits illuminated.`, `$N \\ge ${n(lam / dl, 4)}/${m} = ${n(lam / dl / m, 4)}$ なので、少なくとも ${Nmin} 本のスリットに光が当たる必要があります。`], ['The width of each principal maximum is about $1/N$ of the spacing between orders, which is why more slits separate nearby colours.', '各主極大の幅は次数間の間隔の約 $1/N$ なので、スリットが多いほど近い色を分けられます。']],
+          sol: [[`$\\lambda/\\Delta\\lambda = ${n(lam, 5)}/${n(dl, 3)} = ${n(lam / dl, 4)}$.`, `$\\lambda/\\Delta\\lambda = ${n(lam, 5)}/${n(dl, 3)} = ${n(lam / dl, 4)}$ です。`], [`$N \\ge ${n(lam / dl, 4)}/${m} = ${n(lam / dl / m, 4)}$, so at least ${Nmin} slits illuminated.`, `$N \\ge ${n(lam / dl, 4)}/${m} = ${n(lam / dl / m, 4)}$ なので、少なくとも ${Nmin} 本のスリットに光が当たる必要があります。`], ['The width of each principal maximum is about $1/N$ of the spacing between orders, which is why more slits separate nearby colors.', '各主極大の幅は次数間の間隔の約 $1/N$ なので、スリットが多いほど近い色を分けられます。']],
         };
       }
       const pairs = [[500, 2.5], [500, 2], [400, 2], [600, 3], [500, 1.5], [400, 1.2], [600, 1.8], [700, 3.5], [500, 4]];
@@ -233,7 +233,7 @@
         return {
           q: [`Unpolarised light of intensity $${Iin}\\ \\text{W/m}^2$ passes a polariser and then an analyser at $${th}^\\circ$ to it. What intensity emerges?`, `強度 $${Iin}\\ \\text{W/m}^2$ の非偏光が偏光子を通り、それと $${th}^\\circ$ をなす検光子を通ります。出てくる強度はいくらですか。`],
           a: { type: 'num', v: I, tol: 0.01, unit: ['W/m²', 'W/m²'] },
-          hint: ['An ideal polariser passes exactly half of unpolarised light, whatever its orientation.', '理想的な偏光子は、向きによらず非偏光のちょうど半分を通します。'],
+          hint: ['An ideal polarizer passes exactly half of unpolarized light, whatever its orientation.', '理想的な偏光子は、向きによらず非偏光のちょうど半分を通します。'],
           sol: [[`After the polariser: $I_0 = ${Iin}/2 = ${n(Iin / 2)}\\ \\text{W/m}^2$, the average of $\\cos^2$ over all directions.`, `偏光子の後では $I_0 = ${Iin}/2 = ${n(Iin / 2)}\\ \\text{W/m}^2$ です。これはあらゆる向きについての $\\cos^2$ の平均です。`], [`After the analyser: $I = ${n(Iin / 2)}\\cos^2 ${th}^\\circ = ${n(I, 4)}\\ \\text{W/m}^2$.`, `検光子の後では $I = ${n(Iin / 2)}\\cos^2 ${th}^\\circ = ${n(I, 4)}\\ \\text{W/m}^2$ です。`]],
           set: { angle: th, middle: 0 },
         };
@@ -255,8 +255,8 @@
         return {
           q: [`Between a polariser at $0^\\circ$ and an analyser at $${th}^\\circ$ a third filter is set at $${ph}^\\circ$. What fraction of $I_0$ (the intensity after the first polariser) emerges? Give three decimals.`, `$0^\\circ$ の偏光子と $${th}^\\circ$ の検光子の間に、3枚目のフィルターを $${ph}^\\circ$ に置きます。$I_0$（最初の偏光子の後の強度）のうちどれだけの割合が出てきますか。小数第3位まで求めてください。`],
           a: { type: 'num', v: frac, tol: 0.0006 },
-          hint: ['Apply Malus at each filter in turn, using the angle between neighbouring filters.', '隣り合うフィルターの間の角度を使って、マリュスの法則を順に当てはめます。'],
-          sol: [[`First step: $\\cos^2 ${ph}^\\circ = ${n(Math.cos(rad(ph)) ** 2, 4)}$. Second: $\\cos^2(${th}^\\circ - ${ph}^\\circ) = ${n(Math.cos(rad(th - ph)) ** 2, 4)}$.`, `一段目は $\\cos^2 ${ph}^\\circ = ${n(Math.cos(rad(ph)) ** 2, 4)}$、二段目は $\\cos^2(${th}^\\circ - ${ph}^\\circ) = ${n(Math.cos(rad(th - ph)) ** 2, 4)}$ です。`], [`$I/I_0 = ${n(frac, 4)}$, compared with $\\cos^2 ${th}^\\circ = ${n(Math.cos(rad(th)) ** 2, 4)}$ without the middle filter.`, `$I/I_0 = ${n(frac, 4)}$ です。中間のフィルターがなければ $\\cos^2 ${th}^\\circ = ${n(Math.cos(rad(th)) ** 2, 4)}$ です。`], ['Each filter re-prepares the polarisation along its own axis, so two small turns lose less than one large turn.', '各フィルターは偏光を自分の軸の向きに作り直すので、小さく二回回す方が大きく一回回すより損失が少なくなります。']],
+          hint: ['Apply Malus at each filter in turn, using the angle between neighboring filters.', '隣り合うフィルターの間の角度を使って、マリュスの法則を順に当てはめます。'],
+          sol: [[`First step: $\\cos^2 ${ph}^\\circ = ${n(Math.cos(rad(ph)) ** 2, 4)}$. Second: $\\cos^2(${th}^\\circ - ${ph}^\\circ) = ${n(Math.cos(rad(th - ph)) ** 2, 4)}$.`, `一段目は $\\cos^2 ${ph}^\\circ = ${n(Math.cos(rad(ph)) ** 2, 4)}$、二段目は $\\cos^2(${th}^\\circ - ${ph}^\\circ) = ${n(Math.cos(rad(th - ph)) ** 2, 4)}$ です。`], [`$I/I_0 = ${n(frac, 4)}$, compared with $\\cos^2 ${th}^\\circ = ${n(Math.cos(rad(th)) ** 2, 4)}$ without the middle filter.`, `$I/I_0 = ${n(frac, 4)}$ です。中間のフィルターがなければ $\\cos^2 ${th}^\\circ = ${n(Math.cos(rad(th)) ** 2, 4)}$ です。`], ['Each filter re-prepares the polarization along its own axis, so two small turns lose less than one large turn.', '各フィルターは偏光を自分の軸の向きに作り直すので、小さく二回回す方が大きく一回回すより損失が少なくなります。']],
           set: half ? { angle: th, middle: 1 } : undefined,
         };
       }
@@ -267,15 +267,15 @@
           q: [`At what angle of incidence is light reflected from ${en} ($n_1 = ${n1}$, $n_2 = ${n2}$) completely polarised? Give one decimal.`, `${ja}（$n_1 = ${n1}$、$n_2 = ${n2}$）への反射光が完全に偏光する入射角は何度ですか。小数第1位まで求めてください。`],
           a: { type: 'num', v: tb, tol: 0.06, unit: ['°', '°'] },
           hint: ['Brewster: $\\tan\\theta_B = n_2/n_1$.', 'ブリュースターの角：$\\tan\\theta_B = n_2/n_1$ です。'],
-          sol: [[`$\\tan\\theta_B = ${n2}/${n1} = ${n(n2 / n1, 4)}$, so $\\theta_B = ${n(tb, 2)}^\\circ$.`, `$\\tan\\theta_B = ${n2}/${n1} = ${n(n2 / n1, 4)}$ より $\\theta_B = ${n(tb, 2)}^\\circ$ です。`], ['There the reflected and refracted rays are at right angles, and the dipoles in the second medium cannot radiate along their own axis, so the polarisation in the plane of incidence is not reflected at all.', 'このとき反射光と屈折光は直交し、第二の媒質の双極子は自分の軸の方向には放射できないので、入射面内の偏光はまったく反射されません。']],
+          sol: [[`$\\tan\\theta_B = ${n2}/${n1} = ${n(n2 / n1, 4)}$, so $\\theta_B = ${n(tb, 2)}^\\circ$.`, `$\\tan\\theta_B = ${n2}/${n1} = ${n(n2 / n1, 4)}$ より $\\theta_B = ${n(tb, 2)}^\\circ$ です。`], ['There the reflected and refracted rays are at right angles, and the dipoles in the second medium cannot radiate along their own axis, so the polarization in the plane of incidence is not reflected at all.', 'このとき反射光と屈折光は直交し、第二の媒質の双極子は自分の軸の方向には放射できないので、入射面内の偏光はまったく反射されません。']],
         };
       }
       const sc = r.int(0, 1);
       return {
-        q: [sc ? 'Glare from a wet road or a lake is partly polarised by reflection. Which way should the transmission axis of polarising sunglasses point to cut it?' : 'Light reflected from a horizontal pane of glass near Brewster\'s angle is mostly polarised in which direction?', sc ? '濡れた道路や湖面のぎらつきは、反射によって部分的に偏光しています。偏光サングラスの透過軸はどちら向きにすればそれを抑えられますか。' : '水平なガラス板でブリュースター角付近で反射した光は、主にどの向きに偏光していますか。'],
-        a: { type: 'choice', v: sc ? 1 : 0, opts: [['Horizontal, parallel to the reflecting surface', '水平、反射面に平行'], ['Vertical, so the horizontally polarised glare is blocked', '鉛直、水平に偏光したぎらつきを遮るため'], ['Along the direction of the reflected beam', '反射光の進む向き'], ['It does not matter: reflection does not polarise light', 'どちらでもよい。反射は光を偏光させない']] },
-        hint: ['Near Brewster\'s angle the polarisation lying in the plane of incidence is hardly reflected at all.', 'ブリュースター角の近くでは、入射面内の偏光はほとんど反射されません。'],
-        sol: [['For a horizontal surface the plane of incidence is vertical, so what survives reflection is polarised perpendicular to it: horizontally.', '水平な面では入射面は鉛直なので、反射で残るのはそれに垂直な、水平方向の偏光です。'], [sc ? 'A vertical transmission axis is crossed with that glare and blocks it, by Malus\'s law with $\\theta = 90^\\circ$.' : 'That is why glare is horizontally polarised, and why polarising sunglasses have vertical axes.', sc ? '鉛直な透過軸はそのぎらつきと直交するので、$\\theta = 90^\\circ$ のマリュスの法則によって遮ります。' : 'そのためぎらつきは水平に偏光しており、偏光サングラスの軸は鉛直になっています。']],
+        q: [sc ? 'Glare from a wet road or a lake is partly polarized by reflection. Which way should the transmission axis of polarizing sunglasses point to cut it?' : 'Light reflected from a horizontal pane of glass near Brewster\'s angle is mostly polarized in which direction?', sc ? '濡れた道路や湖面のぎらつきは、反射によって部分的に偏光しています。偏光サングラスの透過軸はどちら向きにすればそれを抑えられますか。' : '水平なガラス板でブリュースター角付近で反射した光は、主にどの向きに偏光していますか。'],
+        a: { type: 'choice', v: sc ? 1 : 0, opts: [['Horizontal, parallel to the reflecting surface', '水平、反射面に平行'], ['Vertical, so the horizontally polarized glare is blocked', '鉛直、水平に偏光したぎらつきを遮るため'], ['Along the direction of the reflected beam', '反射光の進む向き'], ['It does not matter: reflection does not polarize light', 'どちらでもよい。反射は光を偏光させない']] },
+        hint: ['Near Brewster\'s angle the polarization lying in the plane of incidence is hardly reflected at all.', 'ブリュースター角の近くでは、入射面内の偏光はほとんど反射されません。'],
+        sol: [['For a horizontal surface the plane of incidence is vertical, so what survives reflection is polarized perpendicular to it: horizontally.', '水平な面では入射面は鉛直なので、反射で残るのはそれに垂直な、水平方向の偏光です。'], [sc ? 'A vertical transmission axis is crossed with that glare and blocks it, by Malus\'s law with $\\theta = 90^\\circ$.' : 'That is why glare is horizontally polarized, and why polarizing sunglasses have vertical axes.', sc ? '鉛直な透過軸はそのぎらつきと直交するので、$\\theta = 90^\\circ$ のマリュスの法則によって遮ります。' : 'そのためぎらつきは水平に偏光しており、偏光サングラスの軸は鉛直になっています。']],
         set: { angle: 90, middle: 0 },
       };
     },
@@ -287,16 +287,16 @@
           q: [`A polariser and an analyser are crossed at $90^\\circ$. Between them you insert filters so that the axis turns in $${N}$ equal steps of $${n(90 / N, 3)}^\\circ$. What fraction of $I_0$ now gets through? Give three decimals.`, `偏光子と検光子が $90^\\circ$ で直交しています。その間にフィルターを入れ、軸を $${N}$ 回の等しい $${n(90 / N, 3)}^\\circ$ ずつ回すようにします。$I_0$ のうちどれだけの割合が通りますか。小数第3位まで求めてください。`],
           a: { type: 'num', v: frac, tol: 0.0006 },
           hint: ['Each step multiplies the intensity by the same factor $\\cos^2(90^\\circ/N)$.', '各段で強度は同じ因子 $\\cos^2(90^\\circ/N)$ 倍になります。'],
-          sol: [[`$I/I_0 = \\left(\\cos^2 ${n(90 / N, 3)}^\\circ\\right)^{${N}} = ${n(frac, 4)}$.`, `$I/I_0 = \\left(\\cos^2 ${n(90 / N, 3)}^\\circ\\right)^{${N}} = ${n(frac, 4)}$ です。`], ['As $N \\to \\infty$, $\\cos^{2N}(\\pi/2N) \\approx 1 - \\pi^2/4N \\to 1$: turning the polarisation in many tiny steps loses almost nothing, which is how twisted nematic liquid crystals rotate light.', '$N \\to \\infty$ では $\\cos^{2N}(\\pi/2N) \\approx 1 - \\pi^2/4N \\to 1$ です。偏光をごく小さな段階で回せばほとんど何も失いません。ねじれネマティック液晶が光を回す仕組みです。']],
+          sol: [[`$I/I_0 = \\left(\\cos^2 ${n(90 / N, 3)}^\\circ\\right)^{${N}} = ${n(frac, 4)}$.`, `$I/I_0 = \\left(\\cos^2 ${n(90 / N, 3)}^\\circ\\right)^{${N}} = ${n(frac, 4)}$ です。`], ['As $N \\to \\infty$, $\\cos^{2N}(\\pi/2N) \\approx 1 - \\pi^2/4N \\to 1$: turning the polarization in many tiny steps loses almost nothing, which is how twisted nematic liquid crystals rotate light.', '$N \\to \\infty$ では $\\cos^{2N}(\\pi/2N) \\approx 1 - \\pi^2/4N \\to 1$ です。偏光をごく小さな段階で回せばほとんど何も失いません。ねじれネマティック液晶が光を回す仕組みです。']],
           set: N === 2 ? { angle: 90, middle: 1 } : undefined,
         };
       }
       if (form === 1) {
         const crossed = r.chance(0.5), th = crossed ? 90 : r.pick([60, 120, 70, 110]);
         return {
-          q: [crossed ? 'A polariser at $0^\\circ$ and an analyser at $90^\\circ$ are crossed. A third filter between them is set at angle $p$ (in radians). Write the transmitted fraction $I/I_0$ as a function of $p$.' : `A polariser at $0^\\circ$ and an analyser at $${th}^\\circ$ have a third filter between them at angle $p$ (in radians). Write $I/I_0$ as a function of $p$, using $\\theta = ${n(rad(th), 4)}$ rad.`, crossed ? '$0^\\circ$ の偏光子と $90^\\circ$ の検光子が直交しています。その間の3枚目のフィルターを角度 $p$（ラジアン）に置きます。透過する割合 $I/I_0$ を $p$ の関数として書いてください。' : `$0^\\circ$ の偏光子と $${th}^\\circ$ の検光子の間に、3枚目のフィルターを角度 $p$（ラジアン）に置きます。$\\theta = ${n(rad(th), 4)}$ rad として $I/I_0$ を $p$ の関数で書いてください。`],
+          q: [crossed ? 'A polarizer at $0^\\circ$ and an analyzer at $90^\\circ$ are crossed. A third filter between them is set at angle $p$ (in radians). Write the transmitted fraction $I/I_0$ as a function of $p$.' : `A polariser at $0^\\circ$ and an analyser at $${th}^\\circ$ have a third filter between them at angle $p$ (in radians). Write $I/I_0$ as a function of $p$, using $\\theta = ${n(rad(th), 4)}$ rad.`, crossed ? '$0^\\circ$ の偏光子と $90^\\circ$ の検光子が直交しています。その間の3枚目のフィルターを角度 $p$（ラジアン）に置きます。透過する割合 $I/I_0$ を $p$ の関数として書いてください。' : `$0^\\circ$ の偏光子と $${th}^\\circ$ の検光子の間に、3枚目のフィルターを角度 $p$（ラジアン）に置きます。$\\theta = ${n(rad(th), 4)}$ rad として $I/I_0$ を $p$ の関数で書いてください。`],
           a: { type: 'expr', v: crossed ? 'cos(p)^2*sin(p)^2' : `cos(p)^2*cos(${rad(th)}-p)^2`, vars: ['p'], dom: { p: [0.1, 1.5] }, lhs: ['$I/I_0 =$', '$I/I_0 =$'] },
-          hint: ['Two Malus factors: one for the turn from $0$ to $p$, one for the turn from $p$ to the analyser.', 'マリュスの因子が二つあります。$0$ から $p$ への回転と、$p$ から検光子への回転です。'],
+          hint: ['Two Malus factors: one for the turn from $0$ to $p$, one for the turn from $p$ to the analyzer.', 'マリュスの因子が二つあります。$0$ から $p$ への回転と、$p$ から検光子への回転です。'],
           sol: crossed ? [['$I/I_0 = \\cos^2 p\\,\\cos^2(\\pi/2 - p) = \\cos^2 p\\,\\sin^2 p = \\tfrac14\\sin^2 2p$.', '$I/I_0 = \\cos^2 p\\,\\cos^2(\\pi/2 - p) = \\cos^2 p\\,\\sin^2 p = \\tfrac14\\sin^2 2p$ です。'], ['It is largest at $p = \\pi/4$, where $I = I_0/4$: the best place for the middle filter is halfway.', '最大は $p = \\pi/4$ で $I = I_0/4$ です。中間のフィルターを置く最良の位置はちょうど真ん中です。']] : [[`$I/I_0 = \\cos^2 p\\,\\cos^2(\\theta - p)$ with $\\theta = ${th}^\\circ$.`, `$\\theta = ${th}^\\circ$ として $I/I_0 = \\cos^2 p\\,\\cos^2(\\theta - p)$ です。`], ['By symmetry it peaks at $p = \\theta/2$, giving $\\cos^4(\\theta/2)$, the curve the figure draws for three filters.', '対称性から $p = \\theta/2$ で最大となり、$\\cos^4(\\theta/2)$ を与えます。図で3枚の場合に描かれる曲線です。']],
           set: { angle: th, middle: 1 },
         };

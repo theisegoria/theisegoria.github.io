@@ -318,7 +318,7 @@
         if (k === 3) items.push({ k: T('Bob holds', 'ボブの状態'), v: `${PAULI_NAME[v.outcome]}|ψ⟩`, tone: 'key' }, { k: T('fidelity with |ψ⟩ now', '現在の |ψ⟩ との忠実度'), v: fmt(fidelity(R.psi, R.rhoBob[3]), 3), tone: fidelity(R.psi, R.rhoBob[3]) < 0.999 ? 'warn' : undefined });
         if (k === 4) items.push({ k: T('correction', '補正'), v: `${m1 ? 'Z' : ''}${m2 ? 'X' : ''}${m1 || m2 ? '' : 'I'}` }, { k: T('fidelity ⟨ψ|ρ_B|ψ⟩', '忠実度 ⟨ψ|ρ_B|ψ⟩'), v: fmt(F, 6), tone: 'good' });
         items.push({ k: T('Bob before learning the outcome', '結果を知る前のボブ'), v: `|r| = ${fmt(len3(rBlind), 3)}` });
-        ctx.readout(items, STEP_NAMES[k] + (k === 2 ? T(' The faint arrows are the four states Bob may now hold, one for each outcome, equally likely: they average to the centre.', ' 淡い矢印は、結果ごとにボブが持ち得る四つの状態で、どれも等確率です。平均すると中心になります。') : k === 4 ? T(' The two classical bits, not the qubits, cross the channel; Bob’s state is I/2 until they arrive.', ' 通信路を渡るのは量子ビットではなく古典ビット二つで、届くまでボブの状態は I/2 のままです。') : ''));
+        ctx.readout(items, STEP_NAMES[k] + (k === 2 ? T(' The faint arrows are the four states Bob may now hold, one for each outcome, equally likely: they average to the center.', ' 淡い矢印は、結果ごとにボブが持ち得る四つの状態で、どれも等確率です。平均すると中心になります。') : k === 4 ? T(' The two classical bits, not the qubits, cross the channel; Bob’s state is I/2 until they arrive.', ' 通信路を渡るのは量子ビットではなく古典ビット二つで、届くまでボブの状態は I/2 のままです。') : ''));
       };
       st.redrawStep = () => bob3(st.k ?? v.step, st.k === 4 ? (st.frac ?? 1) : 1);
 

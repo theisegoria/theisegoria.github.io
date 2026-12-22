@@ -154,7 +154,7 @@
       // extend the initial shape to the whole line: odd about each fixed end, even about each free end
       const F = (x) => { let y = ((x % (2 * LEN)) + 2 * LEN) % (2 * LEN); if (y > LEN) y -= 2 * LEN; return y >= 0 ? F0(y) : (free ? F0(-y) : -F0(-y)); };
       const right = (x, t) => 0.5 * F(x - c * t), left = (x, t) => 0.5 * F(x + c * t);
-      L.setText(L.h('p', 'lab-cap', ctx.host), T(tx`The string at time \(t\) and the two travelling halves that add up to it`, tx`時刻 \(t\) の弦と、足し合わせると弦になる2つの進行波`));
+      L.setText(L.h('p', 'lab-cap', ctx.host), T(tx`The string at time \(t\) and the two traveling halves that add up to it`, tx`時刻 \(t\) の弦と、足し合わせると弦になる2つの進行波`));
       const f = L.fig(ctx.host, { x: [0, LEN], y: [-1.1, 1.1], aspect: 0.34, maxH: 270, xlabel: T(tx`position \(x\)`, tx`位置 \(x\)`), ylabel: tx`\(u\)` });
       f.layers.dyn = f.group('main');
       const endMark = (x) => { if (free) f.seg([x, -0.25], [x, 0.25], { c: 'muted', w: 1.4, dash: '2 3' }); else f.rect(x - (x > 0 ? 0 : 0.12), -0.3, 0.12, 0.6, { c: 'ink', fo: 0.8, nostroke: true, layer: 'over' }); };

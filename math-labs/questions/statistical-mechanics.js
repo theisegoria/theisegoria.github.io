@@ -89,7 +89,7 @@
         return {
           q: [`At what temperature is the heat capacity of a two-level system with $\\Delta E = ${n(D)}$ largest ($k_B = 1$)? Give two decimals.`, `$\\Delta E = ${n(D)}$ の二準位系の熱容量が最大になる温度を小数第2位まで求めてください（$k_B = 1$）。`],
           a: { type: 'num', v: D / x, tol: 0.006 },
-          hint: ['Maximise $x^2e^x/(1 + e^x)^2$ over $x = \\Delta E/T$; the condition reduces to $x\\tanh(x/2) = 2$, which you can solve numerically.', '$x = \\Delta E/T$ について $x^2e^x/(1 + e^x)^2$ を最大化します。条件は $x\\tanh(x/2) = 2$ に帰着し、数値的に解けます。'],
+          hint: ['Maximize $x^2e^x/(1 + e^x)^2$ over $x = \\Delta E/T$; the condition reduces to $x\\tanh(x/2) = 2$, which you can solve numerically.', '$x = \\Delta E/T$ について $x^2e^x/(1 + e^x)^2$ を最大化します。条件は $x\\tanh(x/2) = 2$ に帰着し、数値的に解けます。'],
           sol: [['Write $C = (x/2)^2/\\cosh^2(x/2)$; setting $dC/dx = 0$ gives $x\\tanh(x/2) = 2$.', '$C = (x/2)^2/\\cosh^2(x/2)$ と書けます。$dC/dx = 0$ とおくと $x\\tanh(x/2) = 2$ です。'], [`Newton's method gives $x^* = ${n(x, 4)}$, so $T^* = \\Delta E/x^* = ${n(D / x, 4)}$, about $0.417\\,\\Delta E$.`, `ニュートン法で $x^* = ${n(x, 4)}$ となり、$T^* = \\Delta E/x^* = ${n(D / x, 4)}$、およそ $0.417\\,\\Delta E$ です。`], ['This Schottky peak is how a hidden pair of levels shows up in a calorimeter: its position measures $\\Delta E$.', 'これがショットキー・ピークで、隠れた2準位の組は熱量計でこのように現れます。ピークの位置から $\\Delta E$ がわかります。']],
           set: { gap: D, temperature: Math.max(0.2, Math.min(5, Math.round(D / x * 10) / 10)) },
         };

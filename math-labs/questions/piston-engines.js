@@ -40,7 +40,7 @@
       }
       const lam = lamPick(r), l = Rmm / lam;
       return {
-        q: [`A crank of radius 43 mm has rod ratio $\\lambda = r/l = ${n(lam)}$. How long is the connecting rod, centre to centre, in mm?`, `半径 43 mm のクランクのコンロッド比は $\\lambda = r/l = ${n(lam)}$ です。コンロッドの長さ（中心間）は何 mm ですか。`],
+        q: [`A crank of radius 43 mm has rod ratio $\\lambda = r/l = ${n(lam)}$. How long is the connecting rod, center to center, in mm?`, `半径 43 mm のクランクのコンロッド比は $\\lambda = r/l = ${n(lam)}$ です。コンロッドの長さ（中心間）は何 mm ですか。`],
         a: { type: 'num', v: l, tol: 0.05, unit: ['mm', 'mm'] },
         hint: ['Rearrange $\\lambda = r/l$.', '$\\lambda = r/l$ を変形します。'],
         sol: [[`$l = r/\\lambda = 43/${n(lam)} = ${n(l, 2)}$ mm.`, `$l = r/\\lambda = 43/${n(lam)} = ${n(l, 2)}$ mm です。`], ['A shorter rod (larger $\\lambda$) makes a more compact engine but a stronger second harmonic in the piston motion, and more side thrust on the cylinder wall.', 'コンロッドが短い（$\\lambda$ が大きい）とエンジンはコンパクトになりますが、ピストンの運動の二次成分は強くなり、シリンダ壁への横推力も増えます。']],
@@ -53,7 +53,7 @@
         let th; do { th = r.step(10, 350, 5); } while (th === 180);
         const x = xOf(th * DEG, Rmm, lam);
         return {
-          q: [`With $r = 43$ mm and $\\lambda = ${n(lam)}$, how far is the piston from top dead centre when the crank is at $\\theta = ${th}^\\circ$, in mm?`, `$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、クランクが $\\theta = ${th}^\\circ$ にあるとき、ピストンは上死点から何 mm 離れていますか。`],
+          q: [`With $r = 43$ mm and $\\lambda = ${n(lam)}$, how far is the piston from top dead center when the crank is at $\\theta = ${th}^\\circ$, in mm?`, `$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、クランクが $\\theta = ${th}^\\circ$ にあるとき、ピストンは上死点から何 mm 離れていますか。`],
           a: { type: 'num', v: x, tol: 0.05, unit: ['mm', 'mm'] },
           hint: ['$x = r(1 - \\cos\\theta) + l\\big(1 - \\sqrt{1 - \\lambda^2\\sin^2\\theta}\\big)$: the crank’s drop plus the rod’s tilt.', '$x = r(1 - \\cos\\theta) + l\\big(1 - \\sqrt{1 - \\lambda^2\\sin^2\\theta}\\big)$ で、クランクの下がりとコンロッドの傾きの分です。'],
           sol: [[`Crank part: $43(1 - \\cos ${th}^\\circ) = ${n(Rmm * (1 - Math.cos(th * DEG)), 3)}$ mm.`, `クランクの分は $43(1 - \\cos ${th}^\\circ) = ${n(Rmm * (1 - Math.cos(th * DEG)), 3)}$ mm です。`], [`Rod part, with $l = ${n(Rmm / lam, 2)}$ mm: $l\\big(1 - \\sqrt{1 - ${n(lam)}^2\\sin^2 ${th}^\\circ}\\big) = ${n(x - Rmm * (1 - Math.cos(th * DEG)), 3)}$ mm.`, `コンロッドの分は $l = ${n(Rmm / lam, 2)}$ mm として $l\\big(1 - \\sqrt{1 - ${n(lam)}^2\\sin^2 ${th}^\\circ}\\big) = ${n(x - Rmm * (1 - Math.cos(th * DEG)), 3)}$ mm です。`], [`$x = ${n(x, 2)}$ mm. ${th === 90 || th === 270 ? 'At 90° the piston is already past half the stroke (43 mm) because the rod is tilted.' : 'The rod term is always positive: the tilted rod pulls the piston further down than the crank alone would.'}`, `$x = ${n(x, 2)}$ mm です。${th === 90 || th === 270 ? 'コンロッドが傾いているので、90° でピストンはすでに行程の半分（43 mm）を過ぎています。' : 'コンロッドの項は常に正です。傾いたコンロッドは、クランクだけの場合よりピストンを深く引き下げます。'}`]],
@@ -62,15 +62,15 @@
       }
       const rpm = rpmPick(r, 2000, 9000), w = omega(rpm), aT = R * w * w * (1 + lam) / G0, aB = R * w * w * (1 - lam) / G0;
       if (form === 1) return {
-        q: [`At ${rpm} rpm with $r = 43$ mm and $\\lambda = ${n(lam)}$, what are the piston’s accelerations at top and bottom dead centre, in multiples of $g$?`, `${rpm} rpm、$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、上死点と下死点でのピストンの加速度は $g$ の何倍ですか。`],
+        q: [`At ${rpm} rpm with $r = 43$ mm and $\\lambda = ${n(lam)}$, what are the piston’s accelerations at top and bottom dead center, in multiples of $g$?`, `${rpm} rpm、$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、上死点と下死点でのピストンの加速度は $g$ の何倍ですか。`],
         a: { type: 'tuple', v: [aT, aB], labels: [['TDC', '上死点'], ['BDC', '下死点']], tol: Math.max(2, aT * 0.004) },
-        hint: ['At the dead centres the exact acceleration is $r\\omega^2(1 \\pm \\lambda)$ in size.', '死点での厳密な加速度の大きさは $r\\omega^2(1 \\pm \\lambda)$ です。'],
+        hint: ['At the dead centers the exact acceleration is $r\\omega^2(1 \\pm \\lambda)$ in size.', '死点での厳密な加速度の大きさは $r\\omega^2(1 \\pm \\lambda)$ です。'],
         sol: [[`$\\omega = ${n(w, 2)}$ rad/s, $r\\omega^2 = ${n(R * w * w, 0)}\\ \\mathrm{m/s^2} = ${n(R * w * w / G0, 0)}\\,g$.`, `$\\omega = ${n(w, 2)}$ rad/s、$r\\omega^2 = ${n(R * w * w, 0)}\\ \\mathrm{m/s^2} = ${n(R * w * w / G0, 0)}\\,g$ です。`], [`TDC: $\\times(1 + ${n(lam)}) = ${n(aT, 0)}\\,g$; BDC: $\\times(1 - ${n(lam)}) = ${n(aB, 0)}\\,g$.`, `上死点では $\\times(1 + ${n(lam)}) = ${n(aT, 0)}\\,g$、下死点では $\\times(1 - ${n(lam)}) = ${n(aB, 0)}\\,g$ です。`], ['The difference, $2\\lambda r\\omega^2$, is the second harmonic: the piston turns round much harder at the top, where the rod tilt adds to the crank’s motion.', '差の $2\\lambda r\\omega^2$ が二次成分です。コンロッドの傾きがクランクの運動に加わる上側で、ピストンはずっと激しく折り返します。']],
         set: { lam, rpm, th: 0 },
       };
       const m = r.pick([0.3, 0.35, 0.4, 0.45, 0.5, 0.6]), F = m * R * w * w * (1 + lam);
       return {
-        q: [`A piston and pin of ${n(m)} kg, $r = 43$ mm, $\\lambda = ${n(lam)}$, ${rpm} rpm. With no gas pressure (the top of the exhaust stroke), what force does the rod have to pull on the piston at top dead centre, in kN?`, `ピストンとピンの質量 ${n(m)} kg、$r = 43$ mm、$\\lambda = ${n(lam)}$、${rpm} rpm です。ガス圧がない（排気行程の上端）とき、上死点でコンロッドがピストンを引く力は何 kN ですか。`],
+        q: [`A piston and pin of ${n(m)} kg, $r = 43$ mm, $\\lambda = ${n(lam)}$, ${rpm} rpm. With no gas pressure (the top of the exhaust stroke), what force does the rod have to pull on the piston at top dead center, in kN?`, `ピストンとピンの質量 ${n(m)} kg、$r = 43$ mm、$\\lambda = ${n(lam)}$、${rpm} rpm です。ガス圧がない（排気行程の上端）とき、上死点でコンロッドがピストンを引く力は何 kN ですか。`],
         a: { type: 'num', v: F / 1000, rel: 0.005, unit: ['kN', 'kN'] },
         hint: ['Newton’s second law with the TDC acceleration $r\\omega^2(1 + \\lambda)$.', '上死点での加速度 $r\\omega^2(1 + \\lambda)$ にニュートンの第二法則を使います。'],
         sol: [[`$a = r\\omega^2(1 + \\lambda) = 0.043 \\times ${n(w, 2)}^2 \\times ${n(1 + lam)} = ${n(R * w * w * (1 + lam), 0)}\\ \\mathrm{m/s^2}$.`, `$a = r\\omega^2(1 + \\lambda) = 0.043 \\times ${n(w, 2)}^2 \\times ${n(1 + lam)} = ${n(R * w * w * (1 + lam), 0)}\\ \\mathrm{m/s^2}$ です。`], [`$F = ma = ${n(m)} \\times ${n(R * w * w * (1 + lam), 0)} = ${n(F / 1000, 2)}$ kN, ${rpm * 1 / 120} times a second at this speed.`, `$F = ma = ${n(m)} \\times ${n(R * w * w * (1 + lam), 0)} = ${n(F / 1000, 2)}$ kN で、この回転数では毎秒 ${rpm / 120} 回かかります。`], ['This load tries to stretch the rod and its bolts; it is why rod bolts are among the most carefully specified parts of a high-revving engine.', 'この荷重はコンロッドとそのボルトを引き伸ばそうとします。高回転エンジンでコンロッドボルトが最も慎重に仕様を決められる部品の一つなのはこのためです。']],
@@ -83,7 +83,7 @@
         const X = r.pick([1200, 1500, 1800, 2000, 2500, 3000]), w = Math.sqrt(X * G0 / (R * (1 + lam))), rpm = w * 60 / TAU;
         const sr = Math.round(rpm / 100) * 100;
         return {
-          q: [`The piston’s acceleration at top dead centre must not exceed ${X} g. With $r = 43$ mm and $\\lambda = ${n(lam)}$, what is the highest permissible engine speed, in rpm?`, `上死点でのピストンの加速度は ${X} g を超えてはいけません。$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、許される最高回転数は何 rpm ですか。`],
+          q: [`The piston’s acceleration at top dead center must not exceed ${X} g. With $r = 43$ mm and $\\lambda = ${n(lam)}$, what is the highest permissible engine speed, in rpm?`, `上死点でのピストンの加速度は ${X} g を超えてはいけません。$r = 43$ mm、$\\lambda = ${n(lam)}$ のとき、許される最高回転数は何 rpm ですか。`],
           a: { type: 'num', v: rpm, rel: 0.005, unit: ['rpm', 'rpm'] },
           hint: ['Solve $r\\omega^2(1 + \\lambda) = ${X}g$ for $\\omega$, then convert.'.replace('${X}', X), '$r\\omega^2(1 + \\lambda) = ' + X + 'g$ を $\\omega$ について解き、換算します。'],
           sol: [[`$\\omega^2 = \\dfrac{${X} \\times 9.807}{0.043 \\times ${n(1 + lam)}} = ${n(w * w, 0)}$, so $\\omega = ${n(w, 1)}$ rad/s.`, `$\\omega^2 = \\dfrac{${X} \\times 9.807}{0.043 \\times ${n(1 + lam)}} = ${n(w * w, 0)}$ より $\\omega = ${n(w, 1)}$ rad/s です。`], [`$N = 60\\omega/2\\pi = ${n(rpm, 0)}$ rpm. Because the load goes as $N^2$, raising the limit by 20% buys only about 10% more speed.`, `$N = 60\\omega/2\\pi = ${n(rpm, 0)}$ rpm です。荷重は $N^2$ に比例するので、限界を 20% 上げても回転数はおよそ 10% しか上がりません。`]],
@@ -103,7 +103,7 @@
       return {
         q: [`For rod ratio $\\lambda = ${n(lam)}$, at what crank angle (between 0° and 180°) is the piston fastest?`, `コンロッド比 $\\lambda = ${n(lam)}$ のとき、ピストンが最も速くなるのはクランク角何度（0° から 180° の間）のときですか。`],
         a: { type: 'num', v: pk, tol: 0.5, unit: ['°', '°'] },
-        hint: ['Maximise $\\sin\\theta\\,(1 + \\lambda\\cos\\theta/\\sqrt{1 - \\lambda^2\\sin^2\\theta})$; to first order, solve $\\cos\\theta + \\lambda\\cos 2\\theta = 0$.', '$\\sin\\theta\\,(1 + \\lambda\\cos\\theta/\\sqrt{1 - \\lambda^2\\sin^2\\theta})$ を最大にします。一次の近似では $\\cos\\theta + \\lambda\\cos 2\\theta = 0$ を解きます。'],
+        hint: ['Maximize $\\sin\\theta\\,(1 + \\lambda\\cos\\theta/\\sqrt{1 - \\lambda^2\\sin^2\\theta})$; to first order, solve $\\cos\\theta + \\lambda\\cos 2\\theta = 0$.', '$\\sin\\theta\\,(1 + \\lambda\\cos\\theta/\\sqrt{1 - \\lambda^2\\sin^2\\theta})$ を最大にします。一次の近似では $\\cos\\theta + \\lambda\\cos 2\\theta = 0$ を解きます。'],
         sol: [['The speed peaks where the acceleration vanishes. With the two-harmonic form, $\\cos\\theta + \\lambda(2\\cos^2\\theta - 1) = 0$, a quadratic in $\\cos\\theta$.', '速さは加速度が 0 になるところで最大です。二項の形では $\\cos\\theta + \\lambda(2\\cos^2\\theta - 1) = 0$ で、$\\cos\\theta$ の二次方程式です。'], [`$\\cos\\theta = \\dfrac{-1 + \\sqrt{1 + 8\\lambda^2}}{4\\lambda} = ${n((-1 + Math.sqrt(1 + 8 * lam * lam)) / (4 * lam), 4)}$, $\\theta \\approx ${n(Math.acos((-1 + Math.sqrt(1 + 8 * lam * lam)) / (4 * lam)) / DEG, 1)}^\\circ$; the exact maximum is at $${n(pk, 1)}^\\circ$.`, `$\\cos\\theta = \\dfrac{-1 + \\sqrt{1 + 8\\lambda^2}}{4\\lambda} = ${n((-1 + Math.sqrt(1 + 8 * lam * lam)) / (4 * lam), 4)}$、$\\theta \\approx ${n(Math.acos((-1 + Math.sqrt(1 + 8 * lam * lam)) / (4 * lam)) / DEG, 1)}^\\circ$ で、厳密な最大は $${n(pk, 1)}^\\circ$ です。`], ['Well before 90°: at 90° the crank pin moves along the cylinder, but the rod is still swinging and already slowing the piston.', '90° よりかなり手前です。90° ではクランクピンは気筒に沿って動きますが、コンロッドはまだ振れていて、すでにピストンを減速させています。']],
         set: { lam, th: Math.round(pk) },
       };

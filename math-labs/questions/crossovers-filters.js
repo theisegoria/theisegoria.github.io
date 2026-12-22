@@ -260,7 +260,7 @@
       if (form === 1) {
         const dz = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), us = dz / 100 / C * 1e6;
         return {
-          q: [`The tweeter's acoustic centre is $${n(dz)}$ cm behind the woofer's. How many microseconds later does its sound reach a listener on the axis?`, `ツイーターの音響中心はウーファーより $${n(dz)}$ cm 奥にあります。軸上の聴き手に、その音は何マイクロ秒遅れて届きますか。`],
+          q: [`The tweeter's acoustic center is $${n(dz)}$ cm behind the woofer's. How many microseconds later does its sound reach a listener on the axis?`, `ツイーターの音響中心はウーファーより $${n(dz)}$ cm 奥にあります。軸上の聴き手に、その音は何マイクロ秒遅れて届きますか。`],
           a: { type: 'num', v: us, rel: 0.01, unit: ['µs', 'µs'] },
           hint: ['Divide the extra distance by the speed of sound, $343$ m/s.', '余分な距離を音速 $343$ m/s で割ります。'],
           sol: [[`$\\Delta t = ${n(dz / 100)}/343 = ${sig(dz / 100 / C, 3)}$ s.`, `$\\Delta t = ${n(dz / 100)}/343 = ${sig(dz / 100 / C, 3)}$ s です。`], [`That is $${s3(us)}\\ \\mu\\mathrm{s}$, about ${n(us * 2500 / 1e6 * 360, 2)} degrees of phase at 2.5 kHz.`, `これは $${s3(us)}\\ \\mu\\mathrm{s}$ で、2.5 kHz での位相にしておよそ ${n(us * 2500 / 1e6 * 360, 2)} 度です。`]],
@@ -303,10 +303,10 @@
       }
       const h = r.pick([10, 12, 15, 20, 25]), dz = r.pick([1, 2, 3, 4, 5, -1, -2]), tilt = deg(Math.atan2(dz, h));
       return {
-        q: [`The tweeter is $${h}$ cm above the woofer and its acoustic centre is $${n(Math.abs(dz))}$ cm ${dz > 0 ? 'behind' : 'in front of'} it. In which direction does the main lobe point at the crossover frequency? Give degrees above the axis (negative if below), one decimal.`, `ツイーターはウーファーの $${h}$ cm 上にあり、その音響中心は $${n(Math.abs(dz))}$ cm ${dz > 0 ? '奥' : '手前'}にあります。クロスオーバー周波数で主ローブはどの方向を向きますか。軸から上への角度（下なら負）を度で小数第1位まで答えてください。`],
+        q: [`The tweeter is $${h}$ cm above the woofer and its acoustic center is $${n(Math.abs(dz))}$ cm ${dz > 0 ? 'behind' : 'in front of'} it. In which direction does the main lobe point at the crossover frequency? Give degrees above the axis (negative if below), one decimal.`, `ツイーターはウーファーの $${h}$ cm 上にあり、その音響中心は $${n(Math.abs(dz))}$ cm ${dz > 0 ? '奥' : '手前'}にあります。クロスオーバー周波数で主ローブはどの方向を向きますか。軸から上への角度（下なら負）を度で小数第1位まで答えてください。`],
         a: { type: 'num', v: tilt, tol: 0.06, unit: ['°', '°'] },
         hint: ['The main lobe is where the two paths are equal: $\\Delta = 0$.', '主ローブは二つの経路が等しい方向、$\\Delta = 0$ にあります。'],
-        sol: [[`$d_z\\cos\\theta = h\\sin\\theta$ gives $\\tan\\theta = d_z/h = ${n(dz)}/${h}$.`, `$d_z\\cos\\theta = h\\sin\\theta$ より $\\tan\\theta = d_z/h = ${n(dz)}/${h}$ です。`], [`$\\theta = ${n(tilt, 2)}^\\circ$: the lobe tilts ${dz > 0 ? 'up, towards the recessed tweeter, where its shorter path makes up for the recess' : 'down, away from the tweeter, which now sits ahead'}, perpendicular to the line joining the two acoustic centres.`, `$\\theta = ${n(tilt, 2)}^\\circ$ です。ローブは${dz > 0 ? '奥まったツイーターの側、すなわち上に傾きます。そちらではツイーターまでの経路が短く、奥まった分を取り戻すからです' : '前に出たツイーターから離れる側、すなわち下に傾きます'}。向きは二つの音響中心を結ぶ線に垂直です。`]],
+        sol: [[`$d_z\\cos\\theta = h\\sin\\theta$ gives $\\tan\\theta = d_z/h = ${n(dz)}/${h}$.`, `$d_z\\cos\\theta = h\\sin\\theta$ より $\\tan\\theta = d_z/h = ${n(dz)}/${h}$ です。`], [`$\\theta = ${n(tilt, 2)}^\\circ$: the lobe tilts ${dz > 0 ? 'up, towards the recessed tweeter, where its shorter path makes up for the recess' : 'down, away from the tweeter, which now sits ahead'}, perpendicular to the line joining the two acoustic centers.`, `$\\theta = ${n(tilt, 2)}^\\circ$ です。ローブは${dz > 0 ? '奥まったツイーターの側、すなわち上に傾きます。そちらではツイーターまでの経路が短く、奥まった分を取り戻すからです' : '前に出たツイーターから離れる側、すなわち下に傾きます'}。向きは二つの音響中心を結ぶ線に垂直です。`]],
         set: { h, dz, ang: Math.round(tilt) },
       };
     },

@@ -167,7 +167,7 @@
         return {
           q: [`Take $a = ${a0}(T - ${Tc})$ and $b = ${b}$ in $f = a|\\psi|^2 + \\tfrac b2|\\psi|^4$ (arbitrary units). Write $|\\psi|^2$ at the minimum as a function of $T$, for $T < ${Tc}$.`, `$f = a|\\psi|^2 + \\tfrac b2|\\psi|^4$ で $a = ${a0}(T - ${Tc})$、$b = ${b}$ とします（任意の単位）。$T < ${Tc}$ について、最小での $|\\psi|^2$ を $T$ の関数として書いてください。`],
           a: { type: 'expr', v: `${a0}*(${Tc}-T)/${b}`, vars: ['T'], dom: { T: [0.5, Tc - 0.5] }, lhs: ['$|\\psi|^2 =$', '$|\\psi|^2 =$'] },
-          hint: ['Minimise over $m = |\\psi|^2$: $a + bm = 0$.', '$m = |\\psi|^2$ で最小化すると $a + bm = 0$ です。'],
+          hint: ['Minimize over $m = |\\psi|^2$: $a + bm = 0$.', '$m = |\\psi|^2$ で最小化すると $a + bm = 0$ です。'],
           sol: [[`$m = -a/b = -${a0}(T - ${Tc})/${b}$.`, `$m = -a/b = -${a0}(T - ${Tc})/${b}$ です。`], [`$|\\psi|^2 = ${n(a0 / b, 3)}(${Tc} - T)$, linear in $T_c - T$: the order parameter itself grows as $(T_c - T)^{1/2}$, the mean-field exponent $\\beta = 1/2$.`, `$|\\psi|^2 = ${n(a0 / b, 3)}(${Tc} - T)$ で、$T_c - T$ について一次です。秩序パラメータそのものは $(T_c - T)^{1/2}$ で増え、これは平均場の指数 $\\beta = 1/2$ です。`]],
         };
       }
@@ -226,7 +226,7 @@
       if (form === 0) {
         const B = r.pick([0.01, 0.05, 0.1, 0.5, 1, 5]), a = Math.sqrt(2 * PHI0 / (Math.sqrt(3) * B)) * 1e9;
         return {
-          q: [`In a triangular vortex lattice at mean field $${B}$ T, what is the spacing between neighbouring vortices, in nm? Three significant figures.`, `平均磁場 $${B}$ T の三角渦糸格子で、隣りあう渦糸の間隔を nm で求めてください。有効数字三桁で答えてください。`],
+          q: [`In a triangular vortex lattice at mean field $${B}$ T, what is the spacing between neighboring vortices, in nm? Three significant figures.`, `平均磁場 $${B}$ T の三角渦糸格子で、隣りあう渦糸の間隔を nm で求めてください。有効数字三桁で答えてください。`],
           a: { type: 'num', v: a, rel: 0.005, unit: ['nm', 'nm'] },
           hint: ['One flux quantum per unit cell of area $\\tfrac{\\sqrt3}{2}a^2$.', '面積 $\\tfrac{\\sqrt3}{2}a^2$ の単位胞ごとに磁束量子が一つです。'],
           sol: [[`$\\tfrac{\\sqrt3}{2}a^2 B = \\Phi_0$, so $a = \\sqrt{2\\Phi_0/(\\sqrt3 B)}$.`, `$\\tfrac{\\sqrt3}{2}a^2 B = \\Phi_0$ より $a = \\sqrt{2\\Phi_0/(\\sqrt3 B)}$ です。`], [`$a = \\sqrt{2\\times2.068\\times10^{-15}/(1.732\\times${B})} = ${n(a, 4)}$ nm. The spacing shrinks as $B^{-1/2}$.`, `$a = \\sqrt{2\\times2.068\\times10^{-15}/(1.732\\times${B})} = ${n(a, 4)}$ nm です。間隔は $B^{-1/2}$ で縮みます。`]],
@@ -273,7 +273,7 @@
       }
       const lam = r.pick([100, 150, 200, 300, 400]), B = 2 * PHI0 / (Math.sqrt(3) * (lam * 1e-9) ** 2);
       return {
-        q: [`At what mean field does the vortex spacing in a triangular lattice equal the penetration depth $\\lambda = ${lam}$ nm, so that neighbouring vortex fields overlap strongly? In mT, three significant figures.`, `三角格子の渦糸の間隔が侵入長 $\\lambda = ${lam}$ nm に等しくなり、隣りあう渦糸の磁場が強く重なりはじめるのは、平均磁場がいくらのときですか。mT で、有効数字三桁で答えてください。`],
+        q: [`At what mean field does the vortex spacing in a triangular lattice equal the penetration depth $\\lambda = ${lam}$ nm, so that neighboring vortex fields overlap strongly? In mT, three significant figures.`, `三角格子の渦糸の間隔が侵入長 $\\lambda = ${lam}$ nm に等しくなり、隣りあう渦糸の磁場が強く重なりはじめるのは、平均磁場がいくらのときですか。mT で、有効数字三桁で答えてください。`],
         a: { type: 'num', v: B * 1000, rel: 0.005, unit: ['mT', 'mT'] },
         hint: ['Set $a = \\lambda$ in $\\bar B = 2\\Phi_0/(\\sqrt3 a^2)$.', '$\\bar B = 2\\Phi_0/(\\sqrt3 a^2)$ で $a = \\lambda$ とします。'],
         sol: [[`$\\bar B = 2\\Phi_0/(\\sqrt3\\lambda^2) = 2\\times2.068\\times10^{-15}/(1.732\\times(${lam}\\times10^{-9})^2)$.`, `$\\bar B = 2\\Phi_0/(\\sqrt3\\lambda^2) = 2\\times2.068\\times10^{-15}/(1.732\\times(${lam}\\times10^{-9})^2)$ です。`], [`$\\bar B = ${n(B * 1000, 4)}$ mT. Above this the field between vortices barely dips: the modulation shrinks as the vortices crowd.`, `$\\bar B = ${n(B * 1000, 4)}$ mT です。これより上では渦糸の間の磁場はほとんど下がらず、渦糸が密集するにつれて変調は小さくなります。`]],

@@ -58,7 +58,7 @@
           q: [`Reduce the word $w=${rawTeX(w)}$ in the free group $F(a,b)$. How many letters does its reduced form have?`, `自由群 $F(a,b)$ の語 $w=${rawTeX(w)}$ を簡約してください。既約形の文字数はいくつですか。`],
           a: { type: 'int', v: red.length },
           hint: ['Cancel adjacent pairs $xx^{-1}$ and $x^{-1}x$ until none is left; new pairs can appear after a cancellation.', '隣り合う $xx^{-1}$ や $x^{-1}x$ の組を、なくなるまで打ち消します。打ち消したあとに新しい組が現れることがあります。'],
-          sol: [[`$w$ has ${w.length} letters and ${(w.length - red.length) / 2} cancelling pairs.`, `$w$ は ${w.length} 文字で、打ち消し合う組が ${(w.length - red.length) / 2} 個あります。`], [`Cancelling them leaves the reduced word $${wordTeX(red)}$, with ${red.length} letters, the length of the geodesic from $1$ to $w$ in the tree.`, `それらを打ち消すと既約語 $${wordTeX(red)}$ が残り、${red.length} 文字です。これは木の中で $1$ から $w$ への測地線の長さです。`]],
+          sol: [[`$w$ has ${w.length} letters and ${(w.length - red.length) / 2} canceling pairs.`, `$w$ は ${w.length} 文字で、打ち消し合う組が ${(w.length - red.length) / 2} 個あります。`], [`Canceling them leaves the reduced word $${wordTeX(red)}$, with ${red.length} letters, the length of the geodesic from $1$ to $w$ in the tree.`, `それらを打ち消すと既約語 $${wordTeX(red)}$ が残り、${red.length} 文字です。これは木の中で $1$ から $w$ への測地線の長さです。`]],
         };
       }
       if (form === 1) {
