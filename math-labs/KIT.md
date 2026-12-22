@@ -365,7 +365,10 @@ Coordinates are mathematical with **Z up**. `S` provides:
 - `S.arrow(from, vec, {c, r, glow})` with `.set(from, vec)`; `S.sphere(p, r, {c})` with `.at(p)`
 - `S.points(pts, {c, r, max, colours, radii})` instanced spheres, `.update(pts, colours, radii)`
 - `S.axes({len, names, neg, only})`, `S.floor({size, n, z})`, `S.disc(c, n, r)`, `S.box(size, c)`
-- `S.label(text, p, {math, small, c, align:'end'|'middle'})` DOM text pinned to a point, `.set(p, text)`
+- `S.label(text, p, {math, small, c, align:'end'|'middle', to: q})` DOM text pinned to a point, `.set(p, text)`.
+  Give `to`, a point on the part itself, whenever the label sits off the part: the kit joins them with a
+  hairline and a dot, and `.point(q)` moves that end. Labels that would collide are moved apart and labels
+  that hang over the edge are drawn back in, so place them where they read best and leave the rest to the kit
 - `S.handle(p, {plane:[n, q] | sphere:[c, r], bounds, onDrag(vec3) -> p?, c, label})` direct
   manipulation in 3D; onDrag may return the constrained point. Prefer it to sliders where the
   reader would grab the thing itself; call `ctx.set` or `ctx.redraw()` from it.
@@ -396,6 +399,7 @@ Notes from the upgrade:
 - `handle.setPlane(normal, point)` moves a handle's drag plane; `S.look(position, target)` re-aims the camera.
 - `S.surface(..., {side: THREE.FrontSide | THREE.BackSide})` draws one face only (two-coloured ribbons).
 - A `fallback` must not call `ctx.redraw()` synchronously; defer it with `setTimeout`.
+- Scatter particles with independent steps, one per coordinate: `(i * 0.8191725) % 1`, `(i * 0.6710436) % 1`, `(i * 0.5497005) % 1`. Never pair 0.618 with 0.382: they sum to 1, so the points fall on lines.
 - `handle.setColour(token)`, `label.show(bool)`; `S.look(pos, target, true)` also makes that the Reset view position.
 - view3d always uses the newest options when the 3D module finishes loading, so `update` may close over `v`.
 - `S.settle(ms)` keeps rendering while shaders compile (scenes now also settle each time they scroll into view); `S.light(k)` scales every light, for surfaces painted with colour maps; `S.arrow(..., {opacity})`; `handle.enable(bool)`.
