@@ -263,3 +263,12 @@
 .lab3d.is-space{background:#020306}
 .lab3d.is-space .lab3d-label{color:#ecebe6;text-shadow:0 0 3px #000,0 0 6px #000}
 .lab3d.is-space .lab3d-hint,.lab3d.is-space .lab3d-reset{background:rgba(10,12,18,.72);color:#c9c7c0;border-color:rgba(255,255,255,.14)}
+/* Side by side, the captions share one row and the figures the next, so the figures start on one line
+   however the captions wrap. Rows whose columns stack several figures keep their own rhythm. */
+@media(min-width:701px){
+.lab-row:not(:has(> .lab-col > :nth-child(3))):has(> .lab-col > .lab-cap:first-child){grid-template-rows:auto auto;row-gap:0}
+.lab-row:not(:has(> .lab-col > :nth-child(3))):has(> .lab-col > .lab-cap:first-child) > .lab-col{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 2;align-content:start}
+.lab-row:not(:has(> .lab-col > :nth-child(3))) > .lab-col > .lab-cap:first-child{align-self:end}
+.lab-row:not(:has(> .lab-col > :nth-child(3))) > .lab-col > :only-child{grid-row:2}
+.lab-row:not(:has(> .lab-col > :nth-child(3))):has(> .lab-col > .lab-cap:first-child) > .lab-col > :last-child{align-self:start}
+}
