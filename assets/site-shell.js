@@ -146,7 +146,7 @@
   }
   // Long display equations on pages with their own KaTeX: broken over several lines when one does not fit the screen.
   function mathFit(){
-    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=3';document.head.append(x)};
+    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=4';document.head.append(x)};
     addEventListener('load',()=>[0,600,2000].forEach((t)=>setTimeout(look,t)));addEventListener('resize',look);document.addEventListener('toggle',()=>setTimeout(look,60),true);
   }
   /* Phone: a table that would scroll sideways becomes stacked rows, each value beside its column heading. */

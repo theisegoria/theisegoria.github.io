@@ -20,8 +20,8 @@
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
-<script src="/assets/site-shell.js?v=8af87d744c" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
+<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
 </head><body class=" ig-site" data-site-kind="editorial" data-site-route="/explore/counting-probability.html">
 <!-- ISEGORIA:NAV -->
@@ -37,7 +37,7 @@
 <main class="lesson-main" id="main" data-lesson="counting-probability"><section class="lesson-hero"><div><p class="eyebrow">Interactive combinatorics</p><h1>Count by choices,<br><em>then divide by the repeats.</em></h1><p class="lesson-deck">I teach permutations, combinations, Pascal's triangle, the binomial theorem and stars and bars as one sentence wearing five hats. Probability on a finite set is that same counting, divided.</p></div><p class="lesson-promise"><strong>The unifying idea</strong>Describe an object by a sequence of independent choices, multiply the choices, then divide by the number of ways the same object was built twice.</p></section>
 <section class="lesson-workbench" aria-label="Counting and probability laboratory" data-interactive-mount></section>
 <section class="lesson-sections">
-<article class="lesson-card is-wide"><p class="cue">The two rules</p><h2>Everything is a sum or a product</h2><p>Disjoint cases add; independent stages multiply. The word <em>or</em> signals a sum, the word <em>and</em> signals a product. Every formula below is these two rules plus a correction for having counted something twice.</p><span class="formula">|A ∪ B| = |A| + |B| when A ∩ B = ∅ &nbsp;·&nbsp; n₁n₂⋯n<sub>k</sub> for staged choices</span><p>The product rule counts <em>procedures</em>, not objects. If every object arises from exactly d procedures, divide by d. That division is where C(n,k) comes from.</p></article>
+<article class="lesson-card is-wide"><p class="cue">The two rules</p><h2>Everything is a sum or a product</h2><p>Disjoint cases add; independent stages multiply. The word <em>or</em> signals a sum, the word <em>and</em> signals a product. Every formula below is these two rules plus a correction for having counted something twice.</p><span class="formula">|A ∪ B| = |A| + |B| when A ∩ B = ∅</span><span class="formula">n₁n₂⋯n<sub>k</sub> for staged choices</span><p>The product rule counts <em>procedures</em>, not objects. If every object arises from exactly d procedures, divide by d. That division is where C(n,k) comes from.</p></article>
 <article class="lesson-card"><p class="cue">Order matters</p><h2>P(n,k) is a shrinking pool</h2><p>n choices, then n−1, then n−2. Write it as the product, not as a factorial quotient: I find P(9,3) = 9·8·7 = 504 faster and safer than 9!/6!, and it is where I see the least arithmetic go wrong.</p></article>
 <article class="lesson-card"><p class="cue">Order does not</p><h2>C(n,k) divides by k!</h2><p>Each unordered k-set was counted once for every one of its k! orderings, the same number for every set, so the division is exact rather than approximate.</p></article>
 <article class="lesson-card"><p class="cue">Double counting</p><h2>Count one set two ways</h2><p>Pascal's rule, the hockey stick, Vandermonde and the sum of squares all have the same proof: find a set, count it two ways, conclude the counts are equal. I teach it that way because it is shorter, and because it explains rather than merely confirms.</p></article>

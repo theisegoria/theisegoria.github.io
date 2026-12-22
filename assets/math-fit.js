@@ -59,15 +59,15 @@
     let o = src.get(box); if (!o) { const a = box.querySelector('annotation[encoding="application/x-tex"]'); if (!a) return; o = { tex: a.textContent, w: 0, html: box.innerHTML }; src.set(box, o); }
     if (o.w === W) return; o.w = W;
     box.style.fontSize = ''; const size = getComputedStyle(box).fontSize; probe.style.fontSize = size; parent.append(probe);
-    const width = (t) => { try { probe.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore', output: 'html' }); } catch (e) { return 1e9; } return probe.querySelector('.katex-html').getBoundingClientRect().width; };
+    const width = (t) => { try { probe.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore', macros: { '\\iiiint': '\\iint\\!\\!\\iint' }, output: 'html' }); } catch (e) { return 1e9; } return probe.querySelector('.katex-html').getBoundingClientRect().width; };
     try {
-      if (/\\tag/.test(o.tex) || width(o.tex) <= W) { if (box.dataset.fit) { box.innerHTML = o.html; delete box.dataset.fit; } return; }
-      const L = lines(o.tex, (t) => width(t) <= W);
+      if (width(o.tex) <= W && !/\\tag/.test(o.tex) || /\\tag/.test(o.tex) && width(o.tex.replace(/\\tag\{([^}]*)\}/, '\\qquad($1)')) <= W) { if (box.dataset.fit) { box.innerHTML = o.html; delete box.dataset.fit; } return; }
+      const L = lines(o.tex.replace(/\\tag\{([^}]*)\}/, '\\qquad($1)'), (t) => width(t) <= W);
       // One fraction can be wider than the screen by itself: then the type comes down, never below 16 px.
       const settle = (t) => { const w = width(t), px = parseFloat(getComputedStyle(probe.querySelector('.katex')).fontSize); if (w > W) box.style.fontSize = Math.max(16 / px, (W - 1) / w) * parseFloat(size) + 'px'; };
       if (L.length < 2) { settle(o.tex); return; }
       const t = '\\begin{aligned}' + L.map((x) => '&' + x).join('\\\\[2pt]') + '\\end{aligned}'; if (width(t) > 1e8) return; settle(t);
-      const tmp = document.createElement('div'); tmp.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore' }); box.innerHTML = tmp.querySelector('.katex-display').innerHTML; box.dataset.fit = String(L.length);
+      const tmp = document.createElement('div'); tmp.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore', macros: { '\\iiiint': '\\iint\\!\\!\\iint' } }); box.innerHTML = tmp.querySelector('.katex-display').innerHTML; box.dataset.fit = String(L.length);
     } finally { probe.remove(); probe.innerHTML = ''; }
   }
   function fit() { if (!window.katex) return; probe = probe || Object.assign(document.createElement('div'), { className: 'ig-math-probe' }); probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:max-content'; document.querySelectorAll('.katex-display').forEach((b) => { if (b.getClientRects().length) fitOne(b); }); }
