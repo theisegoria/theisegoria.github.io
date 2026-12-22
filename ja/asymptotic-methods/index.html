@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>漸近解析：最急降下法と停留位相法 · Isegoria</title><meta name="description" content="物理や確率に現れる積分の多くは閉じた形では計算できませんが、大きなパラメータがあると、その値はいくつかの点の近くに集中します。その点のまわりで展開すると、問題が難しくなるほど悪くなるのではなく良くなる近似が得られます。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>漸近解析：最急降下法と停留位相法 · Isegoria</title><meta name="description" content="物理や確率に現れる積分の多くは閉じた形では計算できませんが、大きなパラメータがあると、その値はいくつかの点の近くに集中します。その点のまわりで展開すると、問題が難しくなるほど悪くなるのではなく良くなる近似が得られます。
 
 \(\lambda\) が大きいときの積分 \(I(\lambda)=\int g(t)\,e^{\lambda f(t)}\,dt\) は、\(f\) の最大点の近くが支配します。そこでは \(f(t)\approx f(t_0)+\tfrac12f&#x27;&#x27;(t_0)(t-t_0)^2\) で、被積分関数は幅 \(1/\sqrt{\lambda|f&#x27;&#x27;|}\) の細いガウス関数になり、ラプラスの方法により \(I\sim g(t_0)\,e^{\lambda f(t_0)}\sqrt{2\pi/\lambda|f&#x27;&#x27;(t_0)|}\) となります。これを \(n!=\int_0^\infty t^ne^{-t}dt\) に使ったものがスターリングの公式です。
 
@@ -11,13 +12,13 @@
 
 \(f\) が純虚数 \(I=\int g\,e^{i\lambda\phi}\) のときは、速い振動が位相が停留する \(\phi&#x27;=0\) の点以外のいたるところで打ち消し合います。これがケルビンの停留位相の原理で、船の航跡、虹、波の群速度を説明します。これらの方法がつくるのは漸近展開 \(f(x)\sim\sum a_kx^{-k}\) です。項の数を固定すれば \(x\to\infty\) で誤差は最後に残した項より小さくなりますが、\(x\) を固定すると級数はたいてい発散します。ポアンカレが 1886 年にこの概念を厳密にし、ストークスはそれ以前に、このような級数の使い方を見抜いていました。最小の項で止めるのです。そこでの誤差はしばしば指数関数的に小さくなります。
 
-ここでの実験では、\(n!\) の積分がガウス関数へと細くなる様子を見てスターリングの誤差を測り、鞍点が動くのに合わせてエアリー積分の鞍点を越える最急降下路をたどり、発散級数を足していって項を加えると悪くなりはじめる点を見つけます。"><link rel="canonical" href="https://theisegoria.github.io/ja/asymptotic-methods/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/asymptotic-methods/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/asymptotic-methods/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/asymptotic-methods/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、\(n!\) の積分がガウス関数へと細くなる様子を見てスターリングの誤差を測り、鞍点が動くのに合わせてエアリー積分の鞍点を越える最急降下路をたどり、発散級数を足していって項を加えると悪くなりはじめる点を見つけます。"><link rel="canonical" href="https://theisegoria.github.io/ja/asymptotic-methods/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/asymptotic-methods/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/asymptotic-methods/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/asymptotic-methods/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="asymptotic-methods" data-v="1fc85bc170" class="ig-site" data-site-kind="editorial" data-site-route="/ja/asymptotic-methods/">
+</head><body data-topic="asymptotic-methods" data-v="1fc85bc170" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/asymptotic-methods/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

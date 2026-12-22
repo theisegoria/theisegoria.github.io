@@ -1,9 +1,10 @@
-<!doctype html><html lang="en" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="en" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fourier analysis: functions made of waves · Isegoria</title><meta name="description" content="Fourier analysis writes a function as a sum of waves. A \(2\pi\)-periodic function has coefficients \(\hat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx\), one for each frequency \(k\), and the partial sums \(S_Nf(x)=\sum_{|k|\le N}\hat f(k)e^{ikx}\) rebuild \(f\) from its first \(2N+1\) waves.
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Fourier analysis: functions made of waves · Isegoria</title><meta name="description" content="Fourier analysis writes a function as a sum of waves. A \(2\pi\)-periodic function has coefficients \(\hat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx\), one for each frequency \(k\), and the partial sums \(S_Nf(x)=\sum_{|k|\le N}\hat f(k)e^{ikx}\) rebuild \(f\) from its first \(2N+1\) waves.
 
 Three questions run through the subject. In what sense do the partial sums converge? In the mean always, by Parseval&#x27;s identity \(\frac1{2\pi}\int|f|^2=\sum|\hat f(k)|^2\), which says the energy of a function is the sum of the energies of its frequencies; at a point, under smoothness conditions such as Dirichlet&#x27;s, with the midpoint of any jump as the limit; uniformly only when \(f\) is continuous enough, and never across a jump, where the Gibbs overshoot of about \(9\%\) persists.
 
@@ -11,13 +12,13 @@ What does the transform do to operations? It turns convolution, the smoothing an
 
 And what survives sampling? A signal band-limited below half the sampling rate is determined by its samples, and on a finite block of samples the discrete Fourier transform, computed by the fast Fourier transform in \(\tfrac n2\log_2n\) operations instead of \(n^2\), is the version a computer actually uses.
 
-The experiments build a square wave from harmonics, slide one function across another, alias a cosine, compare the Dirichlet and Fejér kernels, measure the Gibbs constant and the energy budget, and take apart the FFT."><link rel="canonical" href="https://theisegoria.github.io/fourier-analysis/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/fourier-analysis/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/fourier-analysis/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/fourier-analysis/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+The experiments build a square wave from harmonics, slide one function across another, alias a cosine, compare the Dirichlet and Fejér kernels, measure the Gibbs constant and the energy budget, and take apart the FFT."><link rel="canonical" href="https://theisegoria.github.io/fourier-analysis/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/fourier-analysis/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/fourier-analysis/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/fourier-analysis/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="fourier-analysis" data-v="8eceb5642c" class="ig-site" data-site-kind="editorial" data-site-route="/fourier-analysis/">
+</head><body data-topic="fourier-analysis" data-v="8eceb5642c" class=" ig-site" data-site-kind="editorial" data-site-route="/fourier-analysis/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">Skip to content</a>
 <header id="ig-header"><div class="ig-nav-inner">

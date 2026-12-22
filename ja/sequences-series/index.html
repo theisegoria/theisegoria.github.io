@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>数列と級数：無限の和が意味をもつとき · Isegoria</title><meta name="description" content="無限の和 \(a_1+a_2+a_3+\cdots\) は、だれも最後まで足し終えることができません。そこで極限によって意味を与えます。最初の \(n\) 項を足して部分和 \(S_n\) をつくり、部分和が \(S\) に落ち着いていくとき \(S\) を和と呼ぶのです。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>数列と級数：無限の和が意味をもつとき · Isegoria</title><meta name="description" content="無限の和 \(a_1+a_2+a_3+\cdots\) は、だれも最後まで足し終えることができません。そこで極限によって意味を与えます。最初の \(n\) 項を足して部分和 \(S_n\) をつくり、部分和が \(S\) に落ち着いていくとき \(S\) を和と呼ぶのです。
 
 したがってすべては一つの定義、極限の定義にかかっています。\(a_n\to L\) とは、どんな許容誤差 \(\varepsilon&gt;0\) に対しても、ある段階 \(N\) があって、それ以降のすべての項が \(L\) から \(\varepsilon\) 以内にあることです。この定義があれば、話は正確になります。調和級数 \(1+\tfrac12+\tfrac13+\cdots\) は項が 0 に縮むのに発散し、\(\sum1/n^2\) は \(\pi^2/6\) に収束します。積分判定法、比較判定法、比判定法、交代級数の判定法は、級数をすでに分かっているものと比べてこうした問いに答えます。
 
 収束はもろいこともあります。交代調和級数の和は \(\ln2\) ですが、リーマンは、その項を並べ替えればどんな数にでも収束させられることを示しました。そしてべき級数 \(\sum c_nx^n\) は円板の内側で収束し、その半径は、関数が壊れる複素平面上の最も近い点で決まります。完全に滑らかな \(1/(1+x^2)\) の級数が \(|x|=1\) で働かなくなるのはそのためです。
 
-ここでの実験では、\(\varepsilon\) と \(N\) のゲームを行い、収束判定法を並べて比べ、級数を並べ替えて目標の値に収束させ、テイラー多項式が円板の内側で収束し外側で発散する様子を見て、関数列の各点収束と一様収束を見分けます。"><link rel="canonical" href="https://theisegoria.github.io/ja/sequences-series/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/sequences-series/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/sequences-series/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/sequences-series/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、\(\varepsilon\) と \(N\) のゲームを行い、収束判定法を並べて比べ、級数を並べ替えて目標の値に収束させ、テイラー多項式が円板の内側で収束し外側で発散する様子を見て、関数列の各点収束と一様収束を見分けます。"><link rel="canonical" href="https://theisegoria.github.io/ja/sequences-series/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/sequences-series/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/sequences-series/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/sequences-series/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="sequences-series" data-v="1480aa2ed7" class="ig-site" data-site-kind="editorial" data-site-route="/ja/sequences-series/">
+</head><body data-topic="sequences-series" data-v="1480aa2ed7" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/sequences-series/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

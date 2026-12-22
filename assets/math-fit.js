@@ -15,6 +15,7 @@
       if (c === '{') { d++; i++; continue; } if (c === '}') { d--; i++; last = 'x'; continue; }
       if (d === 0) {
         if ((m = s.match(/^\\\\(?:\[[^\]]*\])?/))) { out.push({ i, n: m[0].length, k: 'row' }); i += m[0].length; last = ''; continue; }
+        if (!br && last === 'x' && (m = s.match(/^\\[,;:]/))) { out.push({ i, n: m[0].length, k: 'thin' }); i += m[0].length; continue; }
         if ((m = s.match(SEP))) { if (!br) out.push({ i, n: m[0].length, k: 'sep' }); i += m[0].length; continue; }
         if (/[(\[]/.test(c) || /^\\\{/.test(s)) { br++; last = '('; i += c === '\\' ? 2 : 1; continue; }
         if (/[)\]]/.test(c) || /^\\\}/.test(s)) { br = Math.max(0, br - 1); last = 'x'; i += c === '\\' ? 2 : 1; continue; }
@@ -34,13 +35,13 @@
     const L = [];
     for (let eq of split(tex, ['row', 'sep'])) {
       eq = eq.replace(/(^|[^\\])&/g, '$1').trim(); if (!eq || /^[,.;]$/.test(eq)) continue;
-      if (fits(eq)) { L.push(REL.test(eq) && L.length ? '\\quad' + eq : eq); continue; }
-      let cur = ''; const first = L.length, put = (s) => { L.push((L.length > first ? '\\quad ' : '') + s); };
+      const pre0 = REL.test(eq) && L.length ? '\\quad ' : ''; if (fits(pre0 + eq)) { L.push(pre0 + eq); continue; }
+      let cur = ''; const first = pre0 ? L.length - 1 : L.length, put = (s) => { L.push((L.length > first ? '\\quad ' : '') + s); };
       for (const piece of split(eq, ['rel'])) {
         const room = () => L.length > first ? '\\quad ' : '';
         if (fits(room() + cur + ' ' + piece)) { cur = (cur + ' ' + piece).trim(); continue; }
         // Break at + or − first; inside brackets, after commas and between bracketed factors only when that is not enough.
-        let parts = split(piece, ['op']); const alone = fits('\\quad ' + piece); if (!alone && parts.some((q) => !fits('\\quad\\quad ' + q))) parts = split(piece, ['op', 'in']);
+        let parts = split(piece, ['op']); const alone = fits('\\quad ' + piece); if (!alone && parts.some((q) => !fits('\\quad\\quad ' + q))) parts = split(piece, ['op', 'in']); if (!alone && parts.some((q) => !fits('\\quad\\quad ' + q))) parts = parts.flatMap((q) => fits('\\quad\\quad ' + q) ? [q] : split(q, ['thin']).map((x, k) => k ? '\\,' + x : x));
         if (cur && (alone || !fits(room() + cur + ' ' + parts[0]))) { put(cur); cur = ''; }
         if (alone && fits(room() + piece)) { cur = piece; continue; }
         let row = cur, deep = false;
@@ -57,12 +58,15 @@
     let parent = box.parentElement; while (parent && (/^(inline|contents)$/.test(getComputedStyle(parent).display) || parent.matches('.ig-latex-display'))) parent = parent.parentElement; if (!parent) return; const W = Math.floor(parent.clientWidth - parseFloat(getComputedStyle(parent).paddingLeft) - parseFloat(getComputedStyle(parent).paddingRight)); if (W < 120) return;
     let o = src.get(box); if (!o) { const a = box.querySelector('annotation[encoding="application/x-tex"]'); if (!a) return; o = { tex: a.textContent, w: 0, html: box.innerHTML }; src.set(box, o); }
     if (o.w === W) return; o.w = W;
-    const size = getComputedStyle(box).fontSize; probe.style.fontSize = size; parent.append(probe);
+    box.style.fontSize = ''; const size = getComputedStyle(box).fontSize; probe.style.fontSize = size; parent.append(probe);
     const width = (t) => { try { probe.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore', output: 'html' }); } catch (e) { return 1e9; } return probe.querySelector('.katex-html').getBoundingClientRect().width; };
     try {
       if (/\\tag/.test(o.tex) || width(o.tex) <= W) { if (box.dataset.fit) { box.innerHTML = o.html; delete box.dataset.fit; } return; }
-      const L = lines(o.tex, (t) => width(t) <= W); if (L.length < 2) return;
-      const t = '\\begin{aligned}' + L.map((x) => '&' + x).join('\\\\[2pt]') + '\\end{aligned}'; if (width(t) > 1e8) return;
+      const L = lines(o.tex, (t) => width(t) <= W);
+      // One fraction can be wider than the screen by itself: then the type comes down, never below 16 px.
+      const settle = (t) => { const w = width(t), px = parseFloat(getComputedStyle(probe.querySelector('.katex')).fontSize); if (w > W) box.style.fontSize = Math.max(16 / px, (W - 1) / w) * parseFloat(size) + 'px'; };
+      if (L.length < 2) { settle(o.tex); return; }
+      const t = '\\begin{aligned}' + L.map((x) => '&' + x).join('\\\\[2pt]') + '\\end{aligned}'; if (width(t) > 1e8) return; settle(t);
       const tmp = document.createElement('div'); tmp.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: true, strict: 'ignore' }); box.innerHTML = tmp.querySelector('.katex-display').innerHTML; box.dataset.fit = String(L.length);
     } finally { probe.remove(); probe.innerHTML = ''; }
   }

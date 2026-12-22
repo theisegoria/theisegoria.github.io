@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>線形モデル：回帰、分散分析、F検定 · Isegoria</title><meta name="description" content="線形モデルは、各観測値が未知のパラメータの既知の線形結合に雑音を加えたものだと考えます。\(\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon\) で、\(\mathbf y\in\mathbb R^n\) はデータ、\(X\) は説明変数を列にもつ \(n\times p\) の計画行列、誤差 \(\varepsilon_i\) は平均 0、共通の分散 \(\sigma^2\) で、互いに無相関です。直線、多項式、平面の当てはめも、いくつかの群の平均の比較も、すべて同じ問題です。モデルは変数についてではなく、\(\boldsymbol\beta\) について線形だからです。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>線形モデル：回帰、分散分析、F検定 · Isegoria</title><meta name="description" content="線形モデルは、各観測値が未知のパラメータの既知の線形結合に雑音を加えたものだと考えます。\(\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon\) で、\(\mathbf y\in\mathbb R^n\) はデータ、\(X\) は説明変数を列にもつ \(n\times p\) の計画行列、誤差 \(\varepsilon_i\) は平均 0、共通の分散 \(\sigma^2\) で、互いに無相関です。直線、多項式、平面の当てはめも、いくつかの群の平均の比較も、すべて同じ問題です。モデルは変数についてではなく、\(\boldsymbol\beta\) について線形だからです。
 
 最小二乗法は \(|\mathbf y-X\boldsymbol\beta|^2\) を最小にする \(\hat{\boldsymbol\beta}\) を選び、幾何がすべてを語ります。当てはめ値 \(\hat{\mathbf y}=X\hat{\boldsymbol\beta}\) は \(\mathbf y\) の \(X\) の列空間への直交射影で、残差 \(\mathbf e=\mathbf y-\hat{\mathbf y}\) はその空間に垂直であり、正規方程式 \(X^{\mathsf T}X\hat{\boldsymbol\beta}=X^{\mathsf T}\mathbf y\) はまさにそのことを述べています。射影はハット行列 \(H=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) で、対称かつべき等で、トレースは \(p\) です。
 
 \(\mathbb R^n\) でのピタゴラスの定理は、平均のまわりの全変動を説明された部分と説明されない部分に分け、\(\text{SST}=\text{SSR}+\text{SSE}\) となります。回帰と分散分析のどの \(F\) 検定も、それぞれを住んでいる部分空間の次元で割って、この 2 つを比べるものです。モデルのもとで、ガウス・マルコフの定理は最小二乗法を最良線形不偏推定量とし、その共分散は \(\sigma^2(X^{\mathsf T}X)^{-1}\) です。誤差が正規分布なら、コクランの定理により 2 つの平方和は独立なカイ二乗変数になり、そのため \(t\) 統計量と \(F\) 統計量は厳密な分布をもちます。
 
-ここでの実験では、3 次元のデータベクトルを回帰直線の平面に射影し、実験を何百回も繰り返して傾きとその \(t\) 統計量の標本分布を見て、群に分かれたデータの変動を群間と群内に分けて \(F\) 検定を組み立てます。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-models/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-models/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-models/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-models/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、3 次元のデータベクトルを回帰直線の平面に射影し、実験を何百回も繰り返して傾きとその \(t\) 統計量の標本分布を見て、群に分かれたデータの変動を群間と群内に分けて \(F\) 検定を組み立てます。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-models/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-models/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-models/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-models/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="linear-models" data-v="aa94972712" class="ig-site" data-site-kind="editorial" data-site-route="/ja/linear-models/">
+</head><body data-topic="linear-models" data-v="aa94972712" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/linear-models/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

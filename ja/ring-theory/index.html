@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>環とイデアル：整数を超える算術 · Isegoria</title><meta name="description" content="環とは、整数と同じようにふるまう加法と乗法をもつ集合です。加法でアーベル群になり、乗法は結合的で加法に対して分配的で、\(1\) があります。整数 \(\mathbb Z\)、剰余 \(\mathbb Z/n\)、多項式 \(k[x]\)、ガウス整数 \(\mathbb Z[i]=\{a+bi: a,b\in\mathbb Z\}\) は環で、この分野の出発点となった例 \(\mathbb Z[\sqrt{-5}]=\{x+y\sqrt{-5}\}\) も環です。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>環とイデアル：整数を超える算術 · Isegoria</title><meta name="description" content="環とは、整数と同じようにふるまう加法と乗法をもつ集合です。加法でアーベル群になり、乗法は結合的で加法に対して分配的で、\(1\) があります。整数 \(\mathbb Z\)、剰余 \(\mathbb Z/n\)、多項式 \(k[x]\)、ガウス整数 \(\mathbb Z[i]=\{a+bi: a,b\in\mathbb Z\}\) は環で、この分野の出発点となった例 \(\mathbb Z[\sqrt{-5}]=\{x+y\sqrt{-5}\}\) も環です。
 
 環では、\(\mathbb Z\) では一致していた二つの概念が分かれます。元 \(p\) が既約であるとは、単元でなく、\(p=ab\) と分解すると必ず \(a\) か \(b\) が単元になることです。素元であるとは、\(p\mid ab\) なら必ず \(p\mid a\) または \(p\mid b\) となることです。既約元への一意分解が成り立つのは、ちょうどすべての既約元が素元であるときで、\(\mathbb Z[\sqrt{-5}]\) ではこれが成り立ちません。\(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) は既約元への二つの分解で、\(2\) は積 \((1+\sqrt{-5})(1-\sqrt{-5})\) を割るのに、どちらの因子も割りません。
 
@@ -11,13 +12,13 @@
 
 デデキントの定理によれば、代数体の整数環では 0 でないイデアルはどれも、素イデアルの積にただ一通りに分解します。数の分解が一意でなくなるのは、それらの素イデアルの中に単項でないものがあるからにすぎず、その度合いを測るのが類群、つまりイデアルを単項イデアルで割ったものです。この分野にはさらに二つの道具が通っています。一つは中国剰余定理 \(I+J=R\) なら \(R/(I\cap J)\cong R/I\times R/J\) で、剰余の環をより簡単な部分に分けます。もう一つはノルムで、環についての問いを整数についての問いに変えます。
 
-ここでの実験では、\(\mathbb Z[i]\) のイデアルを正方形の部分格子として見て、有理素数が分解し、素数のまま残り、あるいは分岐する様子を見ます。中国剰余定理の写像をトーラスの上でたどり、法が互いに素なときにちょうど同型になる理由を確かめます。そして \(\mathbb Z[\sqrt{-5}]\) のイデアルを二つの元で生成し、素イデアルに分解し、どのイデアルもたった二つの形のどちらかに行き着く様子を見ます。"><link rel="canonical" href="https://theisegoria.github.io/ja/ring-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/ring-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/ring-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ring-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、\(\mathbb Z[i]\) のイデアルを正方形の部分格子として見て、有理素数が分解し、素数のまま残り、あるいは分岐する様子を見ます。中国剰余定理の写像をトーラスの上でたどり、法が互いに素なときにちょうど同型になる理由を確かめます。そして \(\mathbb Z[\sqrt{-5}]\) のイデアルを二つの元で生成し、素イデアルに分解し、どのイデアルもたった二つの形のどちらかに行き着く様子を見ます。"><link rel="canonical" href="https://theisegoria.github.io/ja/ring-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/ring-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/ring-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ring-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="ring-theory" data-v="3186938e62" class="ig-site" data-site-kind="editorial" data-site-route="/ja/ring-theory/">
+</head><body data-topic="ring-theory" data-v="3186938e62" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/ring-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>オートマトンと形式言語：正規言語、文脈自由言語、反復補題 · Isegoria</title><meta name="description" content="形式言語とは有限のアルファベット上の文字列の集合で、計算の理論は、どの機械がどの言語を認識できるかを問うところから始まります。最も単純な機械は有限オートマトンです。有限個の状態、開始状態、いくつかの受理状態、そして各状態と各記号に対する遷移からなります。入力を左から右へ一度だけ読み、現在の状態のほかに記憶はなく、受理状態で読み終えれば受理します。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>オートマトンと形式言語：正規言語、文脈自由言語、反復補題 · Isegoria</title><meta name="description" content="形式言語とは有限のアルファベット上の文字列の集合で、計算の理論は、どの機械がどの言語を認識できるかを問うところから始まります。最も単純な機械は有限オートマトンです。有限個の状態、開始状態、いくつかの受理状態、そして各状態と各記号に対する遷移からなります。入力を左から右へ一度だけ読み、現在の状態のほかに記憶はなく、受理状態で読み終えれば受理します。
 
 認識できる言語が正規言語で、互いに同値な三つの記述をもちます。このような頑健さは自然なクラスのしるしです。決定性オートマトン、非決定性オートマトン（いくつかの動きがあってもなくてもよく、どれかの動きが受理すれば受理する。ラビンとスコット、1959 年）、そして文字から和、連接、スターで作る正規表現（クリーネ、1956 年）です。部分集合構成法は、\(n\) 状態の NFA を、NFA の状態の集合を状態とする DFA に変換します。状態数は高々 \(2^n\) で、この上界は達成されます。
 
@@ -11,13 +12,13 @@
 
 有限の記憶には限界があります。反復補題によれば、正規言語の十分長い語はどれも、その始まり近くに、繰り返しても取り除いても言語から出ない短い部分を含みます。状態数より長い動きは同じ状態を二度訪れるからです。これから直ちに \(\{a^nb^n\}\) が正規でないことがわかります。
 
-\(S\to aSb\mid\varepsilon\) のような書き換え規則である文脈自由文法はもう一歩進みます。入れ子の構造を生成し、スタックをもつオートマトンで認識され、プログラミング言語の構文を記述します。しかしこれも反復でき、今度は二か所で同時に反復するので、\(\{a^nb^nc^n\}\) は生成できません。正規から文脈自由を経てチューリング機械の言語へと至るこの階層は、チョムスキー（1956 年）によるものです。ここでの実験では、割り切れることを判定する DFA を動かして最小化し、NFA を部分集合構成法で変換して状態の増え方を数え、反復補題をゲームとして構文木と並べて遊びます。"><link rel="canonical" href="https://theisegoria.github.io/ja/automata-languages/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/automata-languages/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/automata-languages/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/automata-languages/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+\(S\to aSb\mid\varepsilon\) のような書き換え規則である文脈自由文法はもう一歩進みます。入れ子の構造を生成し、スタックをもつオートマトンで認識され、プログラミング言語の構文を記述します。しかしこれも反復でき、今度は二か所で同時に反復するので、\(\{a^nb^nc^n\}\) は生成できません。正規から文脈自由を経てチューリング機械の言語へと至るこの階層は、チョムスキー（1956 年）によるものです。ここでの実験では、割り切れることを判定する DFA を動かして最小化し、NFA を部分集合構成法で変換して状態の増え方を数え、反復補題をゲームとして構文木と並べて遊びます。"><link rel="canonical" href="https://theisegoria.github.io/ja/automata-languages/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/automata-languages/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/automata-languages/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/automata-languages/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=fce9e60f81">
-<script src="/assets/site-shell.js?v=fce9e60f81" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8af87d744c">
+<script src="/assets/site-shell.js?v=8af87d744c" ></script>
 <!-- /ISEGORIA:HEAD -->
-<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="automata-languages" data-v="896e617735" class="ig-site" data-site-kind="editorial" data-site-route="/ja/automata-languages/">
+</head><body data-topic="automata-languages" data-v="896e617735" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/automata-languages/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

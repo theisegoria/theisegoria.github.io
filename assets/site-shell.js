@@ -146,7 +146,7 @@
   }
   // Long display equations on pages with their own KaTeX: broken over several lines when one does not fit the screen.
   function mathFit(){
-    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=1';document.head.append(x)};
+    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=3';document.head.append(x)};
     addEventListener('load',()=>[0,600,2000].forEach((t)=>setTimeout(look,t)));addEventListener('resize',look);document.addEventListener('toggle',()=>setTimeout(look,60),true);
   }
   /* Phone: a table that would scroll sideways becomes stacked rows, each value beside its column heading. */
@@ -163,6 +163,16 @@
     }};
     fit();addEventListener('load',()=>setTimeout(fit,300));addEventListener('resize',fit);document.addEventListener('toggle',()=>setTimeout(fit,30),true);
   }
-  function start(){ready();try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  // Phone: no running text under 13 px on the older pages. Labels placed over a drawing keep their size.
+  function legible(){
+    if(!matchMedia('(max-width:760px)').matches||document.querySelector('.math-wrap'))return;
+    for(const e of document.querySelectorAll('main *')){
+      if(e.style.fontSize||!e.firstChild||![...e.childNodes].some((n)=>n.nodeType===3&&n.data.trim())||e.closest('svg,canvas,.katex,.ig-canvas-math,script,style,sup,sub,[data-keep-size]'))continue;
+      if(parseFloat(getComputedStyle(e).fontSize)>=13)continue;
+      let a=e,over=false;while(a&&a.tagName!=='MAIN'){if(/absolute|fixed/.test(getComputedStyle(a).position)){over=true;break}a=a.parentElement}
+      if(!over)e.style.fontSize='13px';
+    }
+  }
+  function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

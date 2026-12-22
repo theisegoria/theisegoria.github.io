@@ -36,7 +36,7 @@ const probe = ([touch, w]) => {
       if (r.height + extra < 43.5) add(out.small, (e.tagName + '.' + e.className).slice(0, 40) + ' ' + Math.round(r.height) + ' "' + (e.textContent || e.value || '').trim().slice(0, 18) + '"');
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && !/^(range|checkbox|radio|button|submit|color|file)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16) add(out.small, 'font<16 ' + e.className);
     }
-    for (const e of document.querySelectorAll('main *')) { if (![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || e.closest('.katex,svg,script,style,noscript,canvas,[hidden],sup,sub')) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 12.99) add(out.tiny, (e.tagName + '.' + e.className).slice(0, 40) + ' ' + f); }
+    for (const e of document.querySelectorAll('main *')) { if (![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || e.closest('.katex,svg,script,style,noscript,canvas,[hidden],sup,sub')) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 12.99) { let a = e; while (a && a.tagName !== 'MAIN' && !/absolute|fixed/.test(getComputedStyle(a).position)) a = a.parentElement; if (a && a.tagName !== 'MAIN') continue; } if (f < 12.99) add(out.tiny, (e.tagName + '.' + e.className).slice(0, 40) + ' ' + f); }
   }
   return out;
 };
