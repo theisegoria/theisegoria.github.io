@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>気体分子運動論：分子の速さ・平均自由行程・輸送 · Isegoria</title><meta name="description" content="1 リットルの空気には約 \(2.5\times10^{22}\) 個の分子があり、ライフルの弾丸ほどの速さであらゆる方向に飛び回り、それぞれが毎秒約 70 億回、隣の分子と衝突しています。気体分子運動論は、この描像から気体の大きなスケールでのふるまいを説明します。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>気体分子運動論：分子の速さ・平均自由行程・輸送 · Isegoria</title><meta name="description" content="1 リットルの空気には約 \(2.5\times10^{22}\) 個の分子があり、ライフルの弾丸ほどの速さであらゆる方向に飛び回り、それぞれが毎秒約 70 億回、隣の分子と衝突しています。気体分子運動論は、この描像から気体の大きなスケールでのふるまいを説明します。
 
 圧力は分子が壁に渡す運動量で、温度は分子の平均運動エネルギー、分子 1 個あたり \(\tfrac32kT\) を測るものです。衝突はエネルギーをかき混ぜ、最初がどうであっても、速さはマクスウェル・ボルツマン分布に落ち着きます。
 
 衝突と衝突の間に分子が進む平均自由行程は、分子の数と、各分子が標的としてどれだけ大きいかで決まり、海面の空気では約 70 nm ですが、よい真空では何メートルにもなります。そして分子は、運動量とエネルギーを最後に衝突した場所から次に衝突する場所へ運ぶので、気体はずれに抵抗し、熱を伝えます。マクスウェル自身が驚いたように、その粘性は圧力によりません。
 
-ここでの実験では、剛体球の入った箱がマクスウェルとボルツマンの曲線に緩和するのを見、1 個の分子が混雑の中を進む様子を追い、2 枚の板の間で分子が運動量と熱を運ぶ様子を観察します。"><link rel="canonical" href="https://theisegoria.github.io/ja/kinetic-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/kinetic-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/kinetic-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/kinetic-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、剛体球の入った箱がマクスウェルとボルツマンの曲線に緩和するのを見、1 個の分子が混雑の中を進む様子を追い、2 枚の板の間で分子が運動量と熱を運ぶ様子を観察します。"><link rel="canonical" href="https://theisegoria.github.io/ja/kinetic-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/kinetic-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/kinetic-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/kinetic-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="kinetic-theory" data-v="1592abf4d7" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/kinetic-theory/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="kinetic-theory" data-v="1592abf4d7" class="ig-site" data-site-kind="editorial" data-site-route="/ja/kinetic-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

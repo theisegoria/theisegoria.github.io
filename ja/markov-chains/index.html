@@ -1,10 +1,9 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>マルコフ連鎖：遷移・定常性・吸収 · Isegoria</title><meta name="description" content="マルコフ連鎖とは、次の状態が現在の状態だけで決まる確率過程のことで、\(P(X_{n+1}=j\mid X_n=i,\ X_{n-1},\dots)=P_{ij}\) と表されます。その振る舞いはすべて遷移行列 \(P\) に書き込まれており、\(P\) の各行は確率分布です。状態の上の分布は行列の積 \(\mu_{n+1}=\mu_nP\) によって変化します。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>マルコフ連鎖：遷移・定常性・吸収 · Isegoria</title><meta name="description" content="マルコフ連鎖とは、次の状態が現在の状態だけで決まる確率過程のことで、\(P(X_{n+1}=j\mid X_n=i,\ X_{n-1},\dots)=P_{ij}\) と表されます。その振る舞いはすべて遷移行列 \(P\) に書き込まれており、\(P\) の各行は確率分布です。状態の上の分布は行列の積 \(\mu_{n+1}=\mu_nP\) によって変化します。
 
 問うべきは長期的な振る舞いです。どの状態どうしが行き来でき、どの状態は永久に去られるのか。連鎖は出発点に戻るのか、戻るならどれほど頻繁か。定常分布 \(\pi=\pi P\) は存在してただ1つか、\(\mu_n\) はどれほど速くそれに近づくか。
 
@@ -12,13 +11,13 @@
 
 吸収状態があると、同じ代数が破産確率や期待継続時間についての第1ステップ方程式になります。状態空間が無限のときには、ランダムウォークについてのポーヤの定理が示すように、再帰性は次元の問題になります。
 
-ここでの実験では、2状態の連鎖を反復し、大きな連鎖の状態を分類し、ギャンブラーの資産を追い、1・2・3次元の整数格子の上を歩き、ページランクを計算します。"><link rel="canonical" href="https://theisegoria.github.io/ja/markov-chains/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/markov-chains/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/markov-chains/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/markov-chains/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、2状態の連鎖を反復し、大きな連鎖の状態を分類し、ギャンブラーの資産を追い、1・2・3次元の整数格子の上を歩き、ページランクを計算します。"><link rel="canonical" href="https://theisegoria.github.io/ja/markov-chains/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/markov-chains/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/markov-chains/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/markov-chains/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="markov-chains" data-v="00e769a667" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/markov-chains/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="markov-chains" data-v="00e769a667" class="ig-site" data-site-kind="editorial" data-site-route="/ja/markov-chains/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

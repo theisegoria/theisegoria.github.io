@@ -1,20 +1,19 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>第二量子化：フォック空間と量子化された場 · Isegoria</title><meta name="description" content="同種粒子には名札が付けられないので、どの電子がどこにあるかを問うことに意味はありません。状態が言えるのは、各 1 粒子状態に粒子がいくつ入っているかです。第二量子化は、あらゆる多体状態をこの言葉、つまり占有数の並びで書き、各モードに 2 つの演算子を用いて、すべての状態を真空から組み立てます。量子を 1 つ加える生成演算子と、1 つ取り去る消滅演算子です。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二量子化：フォック空間と量子化された場 · Isegoria</title><meta name="description" content="同種粒子には名札が付けられないので、どの電子がどこにあるかを問うことに意味はありません。状態が言えるのは、各 1 粒子状態に粒子がいくつ入っているかです。第二量子化は、あらゆる多体状態をこの言葉、つまり占有数の並びで書き、各モードに 2 つの演算子を用いて、すべての状態を真空から組み立てます。量子を 1 つ加える生成演算子と、1 つ取り去る消滅演算子です。
 
 統計性はその代数が担います。ボース粒子では \(\sqrt{n}\) と \(\sqrt{n+1}\) の因子によって、混み合ったモードほど量子を引き寄せます。フェルミ粒子では反交換関係が二重占有を禁じ、符号が粒子の並び順を記録します。最も重要な例は電磁場です。共振器の各モードは調和振動子で、その量子が光子です。空の共振器でさえ、すべてのモードに量子の半分のエネルギーが残ります。
 
-ここでの実験では、占有数状態を手で組み立て、数状態・コヒーレント状態・熱的な光の光子統計を位相空間で比べ、2 枚の鏡の間の零点エネルギーを足し合わせてカシミール圧を求めます。"><link rel="canonical" href="https://theisegoria.github.io/ja/second-quantization/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/second-quantization/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/second-quantization/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/second-quantization/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、占有数状態を手で組み立て、数状態・コヒーレント状態・熱的な光の光子統計を位相空間で比べ、2 枚の鏡の間の零点エネルギーを足し合わせてカシミール圧を求めます。"><link rel="canonical" href="https://theisegoria.github.io/ja/second-quantization/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/second-quantization/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/second-quantization/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/second-quantization/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="second-quantization" data-v="3d4f3d2d11" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/second-quantization/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="second-quantization" data-v="3d4f3d2d11" class="ig-site" data-site-kind="editorial" data-site-route="/ja/second-quantization/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

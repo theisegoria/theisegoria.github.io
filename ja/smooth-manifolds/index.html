@@ -1,10 +1,9 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>可微分多様体：座標近傍・接空間・ベクトル場 · Isegoria</title><meta name="description" content="可微分多様体とは、各点の近くでは \(\mathbb R^n\) のように見え、その上で微積分ができるほど滑らかに貼り合わされた空間です。最初の例は球面です。球面全体を平面に平らに写す写像はありませんが、各点には平らに写せる近傍があり、同じ近傍の二通りの写し方は滑らかな座標変換で移り合います。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>可微分多様体：座標近傍・接空間・ベクトル場 · Isegoria</title><meta name="description" content="可微分多様体とは、各点の近くでは \(\mathbb R^n\) のように見え、その上で微積分ができるほど滑らかに貼り合わされた空間です。最初の例は球面です。球面全体を平面に平らに写す写像はありませんが、各点には平らに写せる近傍があり、同じ近傍の二通りの写し方は滑らかな座標変換で移り合います。
 
 正確には、座標近傍（チャート）とは空間の開集合からの同相写像 \(\varphi:U\to\varphi(U)\subset\mathbb R^n\) のことで、空間を覆うチャートの族をアトラスといいます。すべての座標変換 \(\psi\circ\varphi^{-1}\) が定義域で \(C^\infty\) のとき、アトラスは滑らかであるといいます。ハウスドルフかつ第二可算で、極大な滑らかなアトラスをもつ位相空間が可微分多様体です。
 
@@ -12,13 +11,13 @@
 
 ベクトル場は各点で接ベクトルを一つ選びます。その積分曲線 \(\dot\gamma=X(\gamma)\) は流れをなし、コンパクトな多様体では流れはすべての時刻で存在します。ベクトル場が 0 になる点には指数があり、それは小さなループを一周する間にベクトル場がまわる回数です。ポアンカレ・ホップの定理によると、零点が孤立したどのベクトル場でも、指数の和は位相不変量であるオイラー標数に等しくなります。球面では \(\chi=2\) なので、どの接ベクトル場にも零点があり（毛玉の定理）、\(\chi=0\) のトーラスでは毛をきれいにとかすことができます。
 
-ここでの実験では、球面の二枚のチャートのアトラスを作って座標変換の働きを見たり、チャートの曲線とその速度を空間内のトーラスへ写したり、球面とトーラス上の流れを追いながら、動かせるループで零点の指数を数えたりできます。"><link rel="canonical" href="https://theisegoria.github.io/ja/smooth-manifolds/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/smooth-manifolds/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/smooth-manifolds/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/smooth-manifolds/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、球面の二枚のチャートのアトラスを作って座標変換の働きを見たり、チャートの曲線とその速度を空間内のトーラスへ写したり、球面とトーラス上の流れを追いながら、動かせるループで零点の指数を数えたりできます。"><link rel="canonical" href="https://theisegoria.github.io/ja/smooth-manifolds/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/smooth-manifolds/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/smooth-manifolds/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/smooth-manifolds/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="smooth-manifolds" data-v="927f90844f" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/smooth-manifolds/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="smooth-manifolds" data-v="927f90844f" class="ig-site" data-site-kind="editorial" data-site-route="/ja/smooth-manifolds/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

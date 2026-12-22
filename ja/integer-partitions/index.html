@@ -1,10 +1,9 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>分割と母関数 · Isegoria</title><meta name="description" content="正の整数 \(n\) の分割とは、項の順序を区別せずに \(n\) を正の整数の和として書く方法のことです。\(4=3+1=2+2=2+1+1=1+1+1+1\) なので、\(4\) には \((4),(3,1),(2,2),(2,1,1),(1,1,1,1)\) の五つの分割があり、その個数を \(p(4)=5\) と書きます。部分は大きい順に \(\lambda=(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_\ell)\) と並べ、ヤング図形として描きます。第 \(i\) 行に \(\lambda_i\) 個の箱を左詰めで積んだ図です。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>分割と母関数 · Isegoria</title><meta name="description" content="正の整数 \(n\) の分割とは、項の順序を区別せずに \(n\) を正の整数の和として書く方法のことです。\(4=3+1=2+2=2+1+1=1+1+1+1\) なので、\(4\) には \((4),(3,1),(2,2),(2,1,1),(1,1,1,1)\) の五つの分割があり、その個数を \(p(4)=5\) と書きます。部分は大きい順に \(\lambda=(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_\ell)\) と並べ、ヤング図形として描きます。第 \(i\) 行に \(\lambda_i\) 個の箱を左詰めで積んだ図です。
 
 この分野の大部分は二つの道具で進みます。一つ目は全単射です。箱を並べ替えることで二つの分割の族が同じ個数であることを示すもので、図形を使うと和についての主張が形についての主張に変わります。たとえば図形を対角線について折り返せば、部分がちょうど \(k\) 個の分割と、最大の部分が \(k\) の分割が同じ個数であることがすぐにわかります。
 
@@ -12,13 +11,13 @@
 
 解析も同じ級数を通じて入ってきます。\(x\to1\) での \(\prod(1-x^k)^{-1}\) のふるまいから、ハーディとラマヌジャンは漸近式 \(p(n)\sim\frac{1}{4n\sqrt3}e^{\pi\sqrt{2n/3}}\) を得ました。その背後にあるモジュラー対称性は、\(5\mid p(5k+4)\) のようなラマヌジャンの合同式も説明します。分割を積み重ねると平面分割、つまり部屋の隅に積んだ立方体の山になります。マクマホンはどんな箱に入るものも正確に数え上げ、適切な方向から見ると、それは六角形のひし形による敷き詰めになります。
 
-ここでの実験では、全単射が箱を動かす様子を見たり、母関数の因子を一つずつ掛けたり、立方体の積み重ねを 3 次元で作ったりランダムに選んだりできます。"><link rel="canonical" href="https://theisegoria.github.io/ja/integer-partitions/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/integer-partitions/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/integer-partitions/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/integer-partitions/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、全単射が箱を動かす様子を見たり、母関数の因子を一つずつ掛けたり、立方体の積み重ねを 3 次元で作ったりランダムに選んだりできます。"><link rel="canonical" href="https://theisegoria.github.io/ja/integer-partitions/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/integer-partitions/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/integer-partitions/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/integer-partitions/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="integer-partitions" data-v="108d605b43" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/integer-partitions/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="integer-partitions" data-v="108d605b43" class="ig-site" data-site-kind="editorial" data-site-route="/ja/integer-partitions/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

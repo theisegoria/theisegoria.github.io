@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>論理と計算可能性：何が計算できるか · Isegoria</title><meta name="description" content="計算可能性の理論は、時間と記憶が無制限にあるとして、機械的な手続きでそもそもどの問題が解けるかを問います。1936年のチューリングの答えは正確なモデルでした。有限の規則表をもち、無限に長いテープのマスを1つずつ読み書きする機械です。これまでに見つかったどのアルゴリズムもこの機械で実行でき、1台の万能機械が他の機械の表をテープから読んで、すべてを模倣できます。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>論理と計算可能性：何が計算できるか · Isegoria</title><meta name="description" content="計算可能性の理論は、時間と記憶が無制限にあるとして、機械的な手続きでそもそもどの問題が解けるかを問います。1936年のチューリングの答えは正確なモデルでした。有限の規則表をもち、無限に長いテープのマスを1つずつ読み書きする機械です。これまでに見つかったどのアルゴリズムもこの機械で実行でき、1台の万能機械が他の機械の表をテープから読んで、すべてを模倣できます。
 
 同じモデルで、何ができないかも分かります。与えられたプログラムが与えられた入力で停止するかを判定する停止問題は、対角線論法によって解けません。判定器があると仮定すると、それを自分自身に向けることができるのです。そして多対一帰着が決定不能性を広げます。どの停止性の問いも、ある性質についての問いに計算可能な方法で翻訳できるなら、その性質も決定不能です。ライスの定理は、プログラムの振る舞いについての自明でないすべての性質でこれが起きることを述べています。ドミノを合わせるパズルであるポストの対応問題も同じように決定不能です。
 
 ゲーデルはその5年前に、同じ現象を算術の中に見つけていました。式を数として符号化すると、算術は自分自身の証明について語れます。対角化補題によって「自分は証明できない」と自分について述べる文が作れるので、算術を扱える無矛盾で実効的に公理化された理論には、証明できない真の命題が残り、また自分自身の無矛盾性も証明できません。
 
-実験では、チューリング機械とビジービーバーを一歩ずつたどり、停止の表の対角線を反転させ、式を素数のべきで符号化し、ライスの定理の背後にある帰着を追い、実際の文字列でゲーデル文を組み立て、ポストのドミノで遊びます。"><link rel="canonical" href="https://theisegoria.github.io/ja/logic-computability/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/logic-computability/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/logic-computability/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/logic-computability/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+実験では、チューリング機械とビジービーバーを一歩ずつたどり、停止の表の対角線を反転させ、式を素数のべきで符号化し、ライスの定理の背後にある帰着を追い、実際の文字列でゲーデル文を組み立て、ポストのドミノで遊びます。"><link rel="canonical" href="https://theisegoria.github.io/ja/logic-computability/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/logic-computability/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/logic-computability/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/logic-computability/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="logic-computability" data-v="8deb641c5f" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/logic-computability/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="logic-computability" data-v="8deb641c5f" class="ig-site" data-site-kind="editorial" data-site-route="/ja/logic-computability/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>微分形式：循環・カール・引き戻し · Isegoria</title><meta name="description" content="微分形式は積分を組み立てる部品です。\(\omega=P\,dx+Q\,dy\) のような1形式は曲線に沿って、\(f\,dx\wedge dy\) のような2形式は曲面上で、3形式は空間の領域で積分します。ウェッジ積 \(\wedge\) は反対称で \(dx\wedge dy=-dy\wedge dx\) なので、形式は向きを自動的に記録します。変数変換のもとで形式は引き戻しによって変換され、そのときヤコビ行列式が掛かります。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>微分形式：循環・カール・引き戻し · Isegoria</title><meta name="description" content="微分形式は積分を組み立てる部品です。\(\omega=P\,dx+Q\,dy\) のような1形式は曲線に沿って、\(f\,dx\wedge dy\) のような2形式は曲面上で、3形式は空間の領域で積分します。ウェッジ積 \(\wedge\) は反対称で \(dx\wedge dy=-dy\wedge dx\) なので、形式は向きを自動的に記録します。変数変換のもとで形式は引き戻しによって変換され、そのときヤコビ行列式が掛かります。
 
 外微分 \(d\) というただ1つの操作が \(k\) 形式を \((k+1)\) 形式に変え、ベクトル解析の勾配・回転・発散をまとめます。混合偏導関数が等しいので \(d^2=0\) が成り立ち、一般のストークスの定理 \(\int_{\partial M}\omega=\int_Md\omega\) が成り立ちます。領域の境界上での形式の積分は、領域上でのその微分の積分に等しいということです。微積分学の基本定理、グリーンの定理、古典的なストークスの定理、発散定理はすべてこの1つの主張です。
 
 \(d\omega=0\) となる形式を閉形式、\(\omega=d\eta\) と書ける形式を完全形式といいます。完全形式はすべて閉形式で、穴のある領域では完全でない閉形式が穴を検出します。これがド・ラーム・コホモロジーの出発点です。
 
-ここでの実験では、経路に沿って1形式を積分し、円板と球冠でストークスの定理を確かめ、面積形式を引き戻し、\(d^2=0\) が正方形の角を打ち消す様子を見て、穴のあいた平面で回転形式を追い、境界を固定したまま空間で曲面を押し動かします。"><link rel="canonical" href="https://theisegoria.github.io/ja/differential-forms/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/differential-forms/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/differential-forms/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/differential-forms/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+ここでの実験では、経路に沿って1形式を積分し、円板と球冠でストークスの定理を確かめ、面積形式を引き戻し、\(d^2=0\) が正方形の角を打ち消す様子を見て、穴のあいた平面で回転形式を追い、境界を固定したまま空間で曲面を押し動かします。"><link rel="canonical" href="https://theisegoria.github.io/ja/differential-forms/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/differential-forms/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/differential-forms/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/differential-forms/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="differential-forms" data-v="cdb2768502" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/differential-forms/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="differential-forms" data-v="cdb2768502" class="ig-site" data-site-kind="editorial" data-site-route="/ja/differential-forms/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

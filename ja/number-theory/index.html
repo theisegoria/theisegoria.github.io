@@ -1,10 +1,9 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>数論：整数のパターン · Isegoria</title><meta name="description" content="数論は整数とその算術に隠れたパターンを調べます。基本の道具は合同式で、\(n\) が \(a-b\) を割り切るとき \(a\equiv b\pmod n\) と書きます。\(n\) を法とする算術は、\(n\) 時間の時計の上の計算です。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>数論：整数のパターン · Isegoria</title><meta name="description" content="数論は整数とその算術に隠れたパターンを調べます。基本の道具は合同式で、\(n\) が \(a-b\) を割り切るとき \(a\equiv b\pmod n\) と書きます。\(n\) を法とする算術は、\(n\) 時間の時計の上の計算です。
 
 ユークリッドの互除法は割り算を繰り返して2数の最大公約数を求め、逆にたどると公約数を \(xa+yb\) の形に表します。これがベズーの等式です。この等式は1次合同式を解き、中国剰余定理を証明します。互いに素な法についての条件は、いつでも同時に満たせます。素数は乗法の原子です。エラトステネスの篩で素数を見つけることができ、素数定理によれば \(x\) 以下の素数はおよそ \(x/\ln x\) 個です。
 
@@ -12,13 +11,13 @@
 
 RSA 暗号はこれらの事実から作られています。\(N=pq\) を法として公開された指数でべき乗するのは簡単ですが、元に戻すには \(\varphi(N)\) が必要で、それには素因数が必要です。
 
-実験では、整数を時計に巻き付け、篩を動かし、RSA 鍵を分解し、ユークリッドの互除法で連立合同式を解き、乗法が単数を並べ替える様子を見て、原始根のべきを描きます。"><link rel="canonical" href="https://theisegoria.github.io/ja/number-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/number-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/number-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/number-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-<script src="/assets/lang.js"></script>
+実験では、整数を時計に巻き付け、篩を動かし、RSA 鍵を分解し、ユークリッドの互除法で連立合同式を解き、乗法が単数を並べ替える様子を見て、原始根のべきを描きます。"><link rel="canonical" href="https://theisegoria.github.io/ja/number-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/number-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/number-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/number-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
 <script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
-</head><body data-topic="number-theory" data-v="c84713e840" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/number-theory/">
+<script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
+</head><body data-topic="number-theory" data-v="c84713e840" class="ig-site" data-site-kind="editorial" data-site-route="/ja/number-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">
