@@ -10,25 +10,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integrated Medical Foundations</title>
   <meta name="description" content="A bilingual English and Japanese study resource running from MCAT foundations to pre-clinical medicine: 105 expanded chapters, EPUB editions and Anki card exports.">
-  <style>
-    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
-    body { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 5rem; line-height: 1.6; }
-    h1 { line-height: 1.1; }
-    .lead { max-width: 64ch; }
-    .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 2rem 0; }
-    .edition { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .75rem; padding: 1rem; }
-    .edition h2 { margin-top: 0; }
-    .edition a { display: block; margin: .6rem 0; }
-    a { text-underline-offset: .18em; }
-    footer { margin-top: 2.5rem; font-size: .9rem; opacity: .75; }
-  </style>
-<style>.home-bar{font:500 .8125rem/1.2 ui-sans-serif,system-ui,sans-serif;padding:.8rem clamp(1rem,4vw,2rem);border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}.home-bar a{color:inherit;text-decoration:none;opacity:.78}.home-bar a:hover{opacity:1;text-decoration:underline;text-underline-offset:.2em}</style><link rel="canonical" href="https://theisegoria.github.io/medical-textbook/">
+<link rel="canonical" href="https://theisegoria.github.io/medical-textbook/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/medical-textbook/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/medical-textbook/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/medical-textbook/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/medical-textbook/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -42,10 +32,13 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">Integrated Medical Foundations</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-    <h1>Integrated Medical Foundations</h1>
-    <p class="lead">I am building an English–Japanese study resource from MCAT foundations through pre-clinical medicine. The expanded draft now has 105 chapters and 246 corresponding TTS modules per language, alongside an earlier 95-chapter concise edition. Markdown is the canonical text, and each module is meant to be met four ways: read, heard as narration, drilled as cards, and seen as a mindmap. Complete expanded EPUBs preserve that text and pass EPUBCheck; Kobo rendering and Kindle conversion still need testing.</p>
-    <h2>Anki study cards: early draft</h2>
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero"><h1>Integrated Medical Foundations</h1><p class="standfirst">I am building an English–Japanese study resource from MCAT foundations through pre-clinical medicine. The expanded draft now has 105 chapters and 246 corresponding TTS modules per language, alongside an earlier 95-chapter concise edition. Markdown is the canonical text, and each module is meant to be met four ways: read, heard as narration, drilled as cards, and seen as a mindmap. Complete expanded EPUBs preserve that text and pass EPUBCheck; Kobo rendering and Kindle conversion still need testing.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#part-1">Anki study cards: early draft</a></li><li><a href="#part-2">Module mindmaps</a></li><li><a href="#study-packs">Study packs by module</a></li><li><a href="#part-4">Expanded edition preview</a></li><li><a href="#part-5">拡張日本語版</a></li><li><a href="#part-6">Concise editions</a></li><li><a href="#part-7">日本語</a></li><li><a href="#part-8">Audio review modules</a></li><li><a href="#part-9">日本語音声</a></li><li><a href="#premed-heading">GAMSAT / MCAT prerequisite practice · 入学試験の前提知識</a></li></ol></nav>
+<article>
+
+
+    <h2 id="part-1">Anki study cards: early draft</h2>
     <p><!-- COUNT:OBJECTIVES:START -->4406<!-- COUNT:OBJECTIVES:END --> matched learning objectives, which is that many English cards and that many Japanese cards, across <!-- COUNT:CARDED:START -->243<!-- COUNT:CARDED:END --> TTS modules. Coverage remains partial; <!-- COUNT:UNCARDED:START -->3<!-- COUNT:UNCARDED:END --> of the 246 inventoried modules have no cards yet. Native APKG packages are built alongside the TSV imports, from the same source, for the whole deck and for each module. Structural checks pass and the exporter carries its own test suite; actual Anki import and independent editorial review remain pending.</p>
     <p>The exporter that produced the releases before 2026-09-15 was not preserved in this repository, and the module fingerprints it recorded match no contiguous slice of either manuscript under any normalisation I tried. I have rebuilt the exporter with a documented slicing recipe and restamped every fingerprint from the published masters. Treat the earlier fingerprints as unverifiable rather than as evidence.</p>
     <p><a href="anki/import-acceptance.md">Bilingual import and update test protocol</a></p>
@@ -54,7 +47,7 @@
     <details>
       <summary>Anki downloads by chapter and TTS module</summary>
       <p>These contain the same notes and IDs as the combined imports, so importing a module and then the whole deck updates rather than duplicates. Each module also has its own APKG package, named <code>anki/Packages/Modules/IMF-CCC-MM-en.apkg</code> and the matching <code>-ja</code> file, and the module study packs below collect them. I have not tested a real Anki import yet.</p>
-      <ul>
+      <ul class="modules" data-filter>
       <!-- MODULES:ANKI:START -->
         <li>01-1 Homeostasis: <a href="anki/Modules/IMF-001-01-en.tsv">English</a> &middot; <a href="anki/Modules/IMF-001-01-ja.tsv">日本語</a> &middot; <a href="anki/Packages/Modules/IMF-001-01-en.apkg" download>APKG</a> &middot; <a href="anki/Packages/Modules/IMF-001-01-ja.apkg" download>日本語 APKG</a> (20 each)</li>
         <li>01-2 Control and reserve: <a href="anki/Modules/IMF-001-02-en.tsv">English</a> &middot; <a href="anki/Modules/IMF-001-02-ja.tsv">日本語</a> &middot; <a href="anki/Packages/Modules/IMF-001-02-en.apkg" download>APKG</a> &middot; <a href="anki/Packages/Modules/IMF-001-02-ja.apkg" download>日本語 APKG</a> (10 each)</li>
@@ -302,14 +295,14 @@
       <!-- MODULES:ANKI:END -->
       </ul>
     </details>
-    <h2>Module mindmaps</h2>
+    <h2 id="part-2">Module mindmaps</h2>
     <p>Each mindmap is one TTS module compressed to its structure, so the same material can be revised as a
     shape rather than as prose. The canonical form is a constrained Markdown outline in which heading depth
     is node depth, and one build script derives the rest: a PDF to print, a PNG to look at, an OPML file
     that opens in MindNode, XMind, iThoughts or Freeplane, and the SVG behind them. Colour carries branch
     membership, one hue per branch from a colour-blind-safe palette, with depth carried by fill and weight
     instead. <!-- COUNT:MAPPED:START -->243<!-- COUNT:MAPPED:END --> modules are drawn so far, in both languages.</p>
-    <ul>
+    <ul class="modules" data-filter>
     <!-- MODULES:MINDMAPS:START -->
       <li>01-1 Homeostasis: <a href="mindmaps/pdf/IMF-001-01-en.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">English PDF</a> &middot; <a href="mindmaps/pdf/IMF-001-01-ja.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">日本語 PDF</a> &middot; <a href="mindmaps/png/IMF-001-01-en.png" download>PNG</a> &middot; <a href="mindmaps/opml/IMF-001-01-en.opml" download>OPML</a></li>
       <li>01-2 Control and reserve: <a href="mindmaps/pdf/IMF-001-02-en.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">English PDF</a> &middot; <a href="mindmaps/pdf/IMF-001-02-ja.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">日本語 PDF</a> &middot; <a href="mindmaps/png/IMF-001-02-en.png" download>PNG</a> &middot; <a href="mindmaps/opml/IMF-001-02-en.opml" download>OPML</a></li>
@@ -563,7 +556,7 @@
     PDF, PNG, SVG, OPML and outline, and its Anki cards as both APKG packages and TSV imports. Narration is
     linked in each pack's README rather than bundled, because the MP3s run to tens of megabytes.
     <!-- COUNT:PACKED:START -->243<!-- COUNT:PACKED:END --> modules have material so far.</p>
-    <ul>
+    <ul class="modules" data-filter>
     <!-- MODULES:PACKS:START -->
       <li>01-1 Homeostasis: <a href="https://github.com/theisegoria/theisegoria.github.io/releases/download/imf-study-packs/IMF-001-01-study-pack.zip">study pack</a></li>
       <li>01-2 Control and reserve: <a href="https://github.com/theisegoria/theisegoria.github.io/releases/download/imf-study-packs/IMF-001-02-study-pack.zip">study pack</a></li>
@@ -811,42 +804,42 @@
       <!-- MODULES:PACKS:END -->
     </ul>
 
-    <h2>Expanded edition preview</h2>
+    <h2 id="part-4">Expanded edition preview</h2>
     <p>The 2026-09-14 chemistry checkpoint adds Chapter 105 in both languages: amount and concentration, density, limiting reactants and yield, then acid–base equilibria, buffers and titration. Earlier physiology, pathology, anatomy and clinical material is retained. Original worked examples have numerical regression checks and 44 paired retrieval objectives. These remain study drafts, not clinical guidance or a finished curriculum.</p>
     <p>The current complete manuscripts contain 105 chapters and 246 paired explicit narration modules. The new English modules contain 1,293 and 1,344 words, approximately 9–10 minutes at the assumed planning pace. Japanese narration needs voice calibration; timing and independent translation review are not finished across the books. Full corresponding EPUBs include all current text, with 106 content documents each including front matter. Text preservation, navigation and EPUBCheck 5.3.0 pass with zero errors or warnings. Actual Kobo rendering and Kindle conversion remain untested.</p>
     <p><a href="completion-framework.md">Curriculum scope and remaining work</a> · <a href="expanded-reading-status.md">Reading-edition validation limits</a> · <a href="expanded-epub-verification.json">Exact EPUB verification results</a> · <a href="chemistry-release-20260914.md">Batch checks and source links</a></p>
-    <div class="downloads">
-      <section class="edition">
-        <h2>Expanded English</h2>
+    <div class="cards">
+      <section class="card">
+        <h3>Expanded English</h3>
         <a href="integrated-medical-foundations-expanded-english.md">Download expanded Markdown</a>
         <a href="integrated-medical-foundations-expanded-english.epub" download>Download complete expanded EPUB draft</a>
       </section>
       <section class="edition" lang="ja">
-        <h2>拡張日本語版</h2>
+        <h2 id="part-5">拡張日本語版</h2>
         <a href="integrated-medical-foundations-expanded-japanese.md">拡張版Markdownをダウンロード</a>
         <a href="integrated-medical-foundations-expanded-japanese.epub" download>拡張版全文EPUB草稿をダウンロード</a>
       </section>
     </div>
-    <h2>Concise editions</h2>
-    <div class="downloads">
-      <section class="edition">
-        <h2>English</h2>
+    <h2 id="part-6">Concise editions</h2>
+    <div class="cards">
+      <section class="card">
+        <h3>English</h3>
         <a href="integrated-medical-foundations-english.md">Download canonical Markdown</a>
         <a href="integrated-medical-foundations-english.epub">Download Kindle/Kobo EPUB</a>
         <a href="integrated-medical-foundations-english.pdf" target="_blank" rel="noopener" title="PDF, opens in a new tab">Earlier PDF reading edition</a>
       </section>
       <section class="edition" lang="ja">
-        <h2>日本語</h2>
+        <h2 id="part-7">日本語</h2>
         <a href="integrated-medical-foundations-japanese.md">正典Markdownをダウンロード</a>
         <a href="integrated-medical-foundations-japanese.epub">Kindle・Kobo対応EPUBをダウンロード</a>
         <a href="integrated-medical-foundations-japanese.pdf" target="_blank" rel="noopener" title="PDF, opens in a new tab">旧版PDF読書エディション</a>
       </section>
     </div>
-    <h2>Audio review modules</h2>
+    <h2 id="part-8">Audio review modules</h2>
     <p>I generate the narration as ElevenLabs MP3s and publish it in matched English and Japanese pairs. So far I have recorded modules 01-1 through 05-1.</p>
-    <div class="downloads">
-      <section class="edition">
-        <h2>English audio</h2>
+    <div class="cards">
+      <section class="card">
+        <h3>English audio</h3>
         <a href="audio/ElevenLabs_IMF_English_01-1_Homeostasis_and_Physiological_Reserve.mp3">01-1 Homeostasis and physiological reserve</a>
         <a href="audio/ElevenLabs_IMF_English_01-2_Homeostasis_and_Physiological_Reserve.mp3">01-2 Homeostasis and physiological reserve</a>
         <a href="audio/ElevenLabs_IMF_English_02-1_Membranes_Signalling_and_Excitable_Cells.mp3">02-1 Membranes, signalling, and excitable cells</a>
@@ -858,7 +851,7 @@
         <a href="audio/ElevenLabs_IMF_English_05-1_Pharmacokinetics_Pharmacodynamics_and_Safe_Prescribing.mp3">05-1 Pharmacokinetics, pharmacodynamics, and safe prescribing</a>
       </section>
       <section class="edition" lang="ja">
-        <h2>日本語音声</h2>
+        <h2 id="part-9">日本語音声</h2>
         <a href="audio/ElevenLabs_IMF_Japanese_01-1_ホメオスタシスと生理学的予備能.mp3">01-1 ホメオスタシスと生理学的予備能</a>
         <a href="audio/ElevenLabs_IMF_Japanese_01-2_ホメオスタシスと生理学的予備能.mp3">01-2 ホメオスタシスと生理学的予備能</a>
         <a href="audio/ElevenLabs_IMF_Japanese_02-1_膜シグナル伝達興奮性細胞.mp3">02-1 膜・シグナル伝達・興奮性細胞</a>
@@ -881,7 +874,8 @@
         <li><a href="premed/coverage-ledger.md">Coverage and review ledger</a> — planning groups, not a completeness claim.</li>
       </ul>
     </section>
-  </main>
+  </article>
+</main>
   <footer role="none">Study material I am writing as a medical student. Check anything clinical against current local guidance.</footer><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/medical-textbook/" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

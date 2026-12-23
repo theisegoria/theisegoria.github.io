@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>数理論理学：一階述語論理・完全性・コンパクト性 · Isegoria</title><meta name="description" content="一階述語論理は、数学のほとんどすべてを書き下せる言語です。言語は関係記号、関数記号、定数記号を定めます。たとえばグラフの辺を表す \(E\) や、算術の \(&lt;,0,S\) です。論理式は原子的な主張から、結合子 \(\neg,\wedge,\vee,\to\) と量化子 \(\forall x\)、\(\exists x\) を使って組み立てます。量化子が動く範囲は元であって、元の集合ではありません。言語の構造 \(M\) とは、空でない領域と、すべての記号の解釈を合わせたものです。タルスキの定義は、自由変数に元を割り当てたもとで、論理式が \(M\) で真になるのはいつかを条項ごとに定めます。\(\exists x\,\varphi\) が真なのは、ある元、つまり証拠が \(\varphi\) を真にするときで、\(\forall x\,\varphi\) が真なのは、反例となる元がないときです。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>数理論理学：一階述語論理・完全性・コンパクト性 · Isegoria</title><meta name="description" content="一階述語論理は、数学のほとんどすべてを書き下せる言語です。言語は関係記号、関数記号、定数記号を定めます。たとえばグラフの辺を表す \(E\) や、算術の \(&lt;,0,S\) です。論理式は原子的な主張から、結合子 \(\neg,\wedge,\vee,\to\) と量化子 \(\forall x\)、\(\exists x\) を使って組み立てます。量化子が動く範囲は元であって、元の集合ではありません。言語の構造 \(M\) とは、空でない領域と、すべての記号の解釈を合わせたものです。タルスキの定義は、自由変数に元を割り当てたもとで、論理式が \(M\) で真になるのはいつかを条項ごとに定めます。\(\exists x\,\varphi\) が真なのは、ある元、つまり証拠が \(\varphi\) を真にするときで、\(\forall x\,\varphi\) が真なのは、反例となる元がないときです。
 
 文 \(\varphi\) が集合 \(\Gamma\) の論理的帰結である（\(\Gamma\models\varphi\) と書きます）とは、\(\Gamma\) のどのモデルでも \(\varphi\) が真であることで、どの構造でも真なら \(\varphi\) は妥当です。その反対側には証明があります。決まった規則による、有限で機械的に検査できる導出 \(\Gamma\vdash\varphi\) です。健全性は、証明できることはどのモデルでも真であると述べます。ゲーデルの完全性定理（1929 年）はその逆、つまり \(\Gamma\models\varphi\) なら \(\Gamma\vdash\varphi\) であることを述べます。同じことですが、無矛盾な文の集合にはどれもモデルがあり、証明はそのモデルを構文そのものから作ります。どの存在的な主張にも名前つきの証拠が与えられた項モデルです。
 
@@ -11,11 +12,11 @@
 
 完全性は証明が何に届くかを述べます。一方ゲーデルの不完全性定理は、構文を算術の中で符号化することを必要とし、再帰的に公理化された一つの理論が何を決定できないかを述べます。また証明の探索は完全ではあっても、いつも終わるとは限りません。妥当性は半決定可能ですが、決定可能ではありません。ここでの実験では、編集できるグラフの上で量化された文を評価し、理論の有限部分が超準的な元の存在を強いる様子を見て、意味論的タブローを、閉じて証明になるか、反例モデルとなる開いた枝を残すまで走らせます。"><link rel="canonical" href="https://theisegoria.github.io/ja/first-order-logic/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/first-order-logic/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/first-order-logic/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/first-order-logic/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="first-order-logic" data-v="05416a70cb" class="ig-site" data-site-kind="editorial" data-site-route="/ja/first-order-logic/">
+</head><body data-topic="first-order-logic" data-v="05416a70cb" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/first-order-logic/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

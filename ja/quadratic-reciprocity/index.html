@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>平方剰余と相互法則 · Isegoria</title><meta name="description" content="素数 \(p\) を法として、どの数が平方数になるでしょうか。\(x^2\equiv y^2\) なら \(y\equiv\pm x\) となるので、2 乗する写像は 0 でない剰余の上で 2 対 1 です。したがって \(1,\dots,p-1\) のちょうど半分が平方数、つまり平方剰余で、残りの半分はそうではありません。ルジャンドル記号 \(\left(\frac ap\right)\) はその答えを \(+1\) か \(-1\) で表します（\(p\mid a\) なら \(0\) です）。これは \(a\) について乗法的で、平方剰余がちょうど \(x^{(p-1)/2}-1\) の根であることから、オイラーの規準 \(\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p\) により累乗として計算できます。ガウスの補題は組合せ的な第二の公式 \(\left(\frac ap\right)=(-1)^\mu\) を与えます。ここで \(\mu\) は \(a,2a,\dots,\tfrac{p-1}2a\) のうち剰余が \(p/2\) を超えるものの個数です。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>平方剰余と相互法則 · Isegoria</title><meta name="description" content="素数 \(p\) を法として、どの数が平方数になるでしょうか。\(x^2\equiv y^2\) なら \(y\equiv\pm x\) となるので、2 乗する写像は 0 でない剰余の上で 2 対 1 です。したがって \(1,\dots,p-1\) のちょうど半分が平方数、つまり平方剰余で、残りの半分はそうではありません。ルジャンドル記号 \(\left(\frac ap\right)\) はその答えを \(+1\) か \(-1\) で表します（\(p\mid a\) なら \(0\) です）。これは \(a\) について乗法的で、平方剰余がちょうど \(x^{(p-1)/2}-1\) の根であることから、オイラーの規準 \(\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p\) により累乗として計算できます。ガウスの補題は組合せ的な第二の公式 \(\left(\frac ap\right)=(-1)^\mu\) を与えます。ここで \(\mu\) は \(a,2a,\dots,\tfrac{p-1}2a\) のうち剰余が \(p/2\) を超えるものの個数です。
 
 しかし、これらは二つの素数を比べたときに現れる驚くべき規則性を説明しません。\(p\) が \(q\) を法として平方数かどうかと、\(q\) が \(p\) を法として平方数かどうかは無関係な問いに見えますが、オイラーとルジャンドルが予想し、1796 年にガウスが初めて証明した平方剰余の相互法則は \(\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}\) を主張します。二つの答えは、両方の素数が \(4\) を法として \(3\) である場合を除いて一致し、その場合には逆になります。
 
@@ -11,11 +12,11 @@
 
 相互法則は類体論の相互法則の最初の場合です。ガウス整数では、\(p\equiv1\pmod4\) の素数が分解するという事実に現れ、これはそのような素数が二つの平方の和であるというフェルマーの定理です。ここでの実験では、ルジャンドル記号の表を色分けして法則を目に見えるようにし、アイゼンシュタインの格子点を数え、風車 \(x^2+4yz=p\) の上でザギエの対合をたどって \(p=a^2+b^2\) という表し方を見つけます。"><link rel="canonical" href="https://theisegoria.github.io/ja/quadratic-reciprocity/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/quadratic-reciprocity/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/quadratic-reciprocity/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/quadratic-reciprocity/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="quadratic-reciprocity" data-v="67d82c61c4" class="ig-site" data-site-kind="editorial" data-site-route="/ja/quadratic-reciprocity/">
+</head><body data-topic="quadratic-reciprocity" data-v="67d82c61c4" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/quadratic-reciprocity/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

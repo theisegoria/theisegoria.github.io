@@ -15,86 +15,15 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <title>The Gamepad Froze in 2005. The Hardware Did Not.</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8; --accent-soft:#1F5FA814;
-    --blue:#2a78d6; --orange:#c8501f; --aqua:#12805a; --violet:#4a3aa7; --red:#c33a39;
-    --f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#69ABE3; --accent-soft:#69ABE31C;
-      --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#69ABE3; --accent-soft:#69ABE31C;
-    --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(800px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .hero { padding:72px 0 44px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(2rem, 5vw, 3.1rem); line-height:1.08; letter-spacing:-.02em; margin:.3em 0 .35em; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.25; margin:2.6em 0 .7em; letter-spacing:-.01em; }
-  h2 .num { display:block; font-family:var(--f-body); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.5em; }
-  h4 { margin:.2em 0 .45em; font-size:1rem; }
-  .standfirst { font-size:1.14rem; color:var(--muted); font-style:italic; }
-  p { max-width:72ch; }
-  .lede { font-size:1.05rem; }
-  .toc { margin:34px 0 10px; padding:20px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .toc ol { margin:.5em 0 0; padding-left:1.3em; columns:2; column-gap:28px; }
-  .toc li { margin:.28em 0; font-size:.92rem; break-inside:avoid; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  figure { margin:34px 0; }
-  figure svg { display:block; width:100%; height:auto; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:14px 10px; }
-  figcaption { margin-top:10px; font-size:.88rem; color:var(--muted); }
-  figcaption b { color:var(--ink); }
-  .tablewrap { overflow-x:auto; margin:26px 0; }
-  table { border-collapse:collapse; width:100%; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:700; }
-  td.k { font-weight:600; width:30%; }
-  td.n { font-weight:700; white-space:nowrap; width:4.5em; }
-  .verdict { margin:34px 0; padding:22px 24px 8px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .verdict td:nth-child(2) { width:6.5em; }
-  .verdict tr:last-child td { border-bottom:0; }
-  .v { display:inline-block; font-size:.76rem; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
-  .v.hold { color:var(--blue); background:color-mix(in srgb, var(--blue) 14%, transparent); }
-  .v.fail { color:var(--orange); background:color-mix(in srgb, var(--orange) 14%, transparent); }
-  .eras, .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:26px 0; }
-  .era, .card { border:1px solid var(--rule); border-radius:10px; background:var(--surface); padding:16px 18px; }
-  .era.hot { border-color:var(--orange); }
-  .era .label { margin:0; }
-  .era p:not(.label), .card p { margin:0; font-size:.92rem; color:var(--muted); max-width:none; }
-  .aside { border-left:3px solid var(--orange); padding:4px 0 4px 16px; }
-  ol.mech li, ul li { margin-bottom:.7em; }
-  .closer { font-family:var(--f-display); font-size:1.5rem; line-height:1.3; font-weight:600; margin:2.2em 0 0; padding-top:1.1em; border-top:1px solid var(--rule); }
-  .sources { margin-top:60px; padding-top:24px; border-top:1px solid var(--rule); font-size:.86rem; color:var(--muted); }
-  .sources p { max-width:none; }
-  @media (max-width:640px) { figure { overflow-x:auto; } figure svg { min-width:620px; } .toc ol { columns:1; } .eras, .cards { grid-template-columns:1fr; } td.k { width:auto; } }
-
-
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/gamepad-froze-in-2005/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/gamepad-froze-in-2005/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/gamepad-froze-in-2005/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/gamepad-froze-in-2005/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/gamepad-froze-in-2005/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -108,9 +37,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">The Gamepad Froze in 2005. The Hardware Did Not.</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">Essay / 22 September 2026</p>
     <h1>The gamepad froze in 2005. The hardware did not.</h1>
     <p class="standfirst">I tested the claim that game input stagnated after the mid-2000s against fifty-four years of controllers. The layout froze, and games do ignore most of what came after it, but invention never stopped. What stopped is convergence: no feature added since 2005 has reached all three console makers, so multiplatform games treat every new sensor and actuator as optional.</p>
@@ -119,13 +47,13 @@
       <a class="pill" href="gamepad-froze-in-2005-bilingual.pdf" target="_blank" rel="noopener">Bilingual edition (PDF)</a>
       <a class="pill" href="/ja/gamepad-froze-in-2005/" hreflang="ja" lang="ja">日本語版</a>
     </div>
-    <p class="label" style="margin-top:20px">D-pad &middot; analog sticks &middot; gyro and flick stick &middot; voice-coil haptics &middot; adaptive triggers &middot; Steam Input &middot; platform convergence</p>
-  </div>
-  <nav class="toc" aria-label="Contents">
+    <p class="label">D-pad &middot; analog sticks &middot; gyro and flick stick &middot; voice-coil haptics &middot; adaptive triggers &middot; Steam Input &middot; platform convergence</p>
+  </header>
+<nav class="toc" data-spy aria-label="Contents">
     <p class="label">Contents</p>
     <ol><li><a href="#eras">Four eras of input</a></li><li><a href="#grammar">What froze is the control grammar</a></li><li><a href="#sensors">What did not freeze: sensors and actuators</a></li><li><a href="#convergence">The convergence clock</a></li><li><a href="#ignored">Why games ignore the DualSense</a></li><li><a href="#motion">Motion and VR: a boom that did not become standard</a></li><li><a href="#touch">The biggest input change happened on phones</a></li><li><a href="#revised">The thesis I would defend now</a></li></ol>
   </nav>
-  <article>
+<article>
 <p class="lede"><b>I started from a blunt thesis: that game input devices stagnated in the mid-2000s, that the DualSense is the only real innovation since, and that most games ignore even that.</b> I tested it against fifty-four years of hardware, from the Magnavox Odyssey's dials to the 2026 Steam Controller. Half of it held up. The layout of the gamepad really did freeze around 2005, and the games really do ignore most of what has been added since. The other half did not. The hardware never stopped changing. What stopped is that new features no longer spread to all the platforms, and the rest of this essay is about why.</p>
 
 <div class="verdict">
@@ -226,7 +154,7 @@
 </div>
 <p class="closer">The controller did not stop evolving in 2005. It stopped agreeing with itself.</p>
 
-  </article>
+
   <section class="sources">
 <p class="label">Sources</p>
 <p><i><b>History and hardware:</b> Wikipedia entries for Game controller, D-pad, Nintendo 64 controller, DualShock, Sixaxis, Wii, Wii Remote, Kinect, Joy-Con, Xbox Wireless Controller, Xbox Adaptive Controller, DualSense, Steam Controller (1st generation and 2026), Valve Index, PlayStation VR2, Oculus Touch and Nintendo DS; Digital Game Museum, "Saturn 3D Control Pad"; Meikleham, "How Xbox controllers changed over 25 years", Engadget, 25 August 2026; TheSixthAxis (4 April 2025) and PC Gamer (Bentley, 2 April 2025) on Joy-Con 2 mouse mode; Nintendo, Switch 2 launch release, 5 June 2025; TechPowerUp and Engadget on the 2026 Steam Controller launch; Dexerto on Steam Frame pricing; GamesRadar+ on Sony's buttonless haptic controller patent, 2 February 2026; Pure Xbox and The Verge on the 2026 Xbox controller revision; GameSpot on the "Sebile" FTC leak, September 2023.</i></p>
@@ -236,7 +164,7 @@
 <p><i><b>What I did and did not verify:</b> the classification in Figure 1 and the three-platform test in Figure 3 are my own reading of these sources. I could not independently check the PS5 and PC feature counts, the conflicting 2018 PlayStation share, or any rate at which players switch features off. Valve publishes no figure for how many players use gyro.</i></p>
 
   </section>
-</div>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/gamepad-froze-in-2005/" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

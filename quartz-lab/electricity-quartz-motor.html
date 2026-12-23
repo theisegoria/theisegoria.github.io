@@ -10,106 +10,19 @@
 
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <title>Electricity → Quartz → Motor</title>
-<style>
-:root{--ink:#17201d;--paper:#f3f0e7;--dark:#101715;--deep:#25483d;--mint:#9bc9b3;--gold:#c49a54;
-      --sig:#5aa9c8;--hot:#c2685a;--line:rgba(23,32,29,.16);
-      --serif:Georgia,'Times New Roman',serif;
-      --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(18px,4vw,48px) 90px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;
-   letter-spacing:-.03em;margin:.1em 0 .35em}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;
-   margin:0 0 .1em}
-.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:700;margin:0}
-.lede{font-size:1.08rem;max-width:70ch}
-section{padding:38px 0;border-top:1px solid var(--line)}
-section>.kicker{margin-bottom:.5em}
-p{max-width:72ch}
-.fig{margin:26px 0 10px;overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:560px;height:auto}
-figcaption{font-size:.86rem;color:#68716d;max-width:74ch;margin-top:10px}
-.mono{font-family:var(--mono);font-size:.88em}
-.note{background:#e9e3d6;border-left:4px solid var(--gold);padding:16px 20px;margin:26px 0;max-width:76ch}
-.note.deep{border-left-color:var(--deep)}
-.note p{margin:.35em 0}
-.note b{font-family:var(--serif);font-weight:400;font-size:1.12em}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);
-     border:1px solid var(--line);margin:24px 0}
-.row div{background:var(--paper);padding:15px 17px}
-.row small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:.63rem;color:#6c756f}
-.row strong{font-family:var(--serif);font-weight:400;font-size:1.5rem;display:block;margin:.12em 0}
-.row span{font-size:.76rem;color:#6c756f}
-.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:18px 0 4px}
-button{border:0;background:var(--gold);color:var(--dark);padding:9px 16px;font:inherit;font-size:.72rem;
-       font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
-button.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
-label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.72rem;text-transform:uppercase;
-      letter-spacing:.08em;min-width:210px}
-label b{font-family:var(--mono);font-weight:600;text-transform:none;letter-spacing:0}
-label input{grid-column:1/-1;width:100%;accent-color:var(--gold)}
-text{font-family:var(--sans)}
-.lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-anchor:middle;fill:var(--ink)}
-.sub{font-size:10px;text-anchor:middle;fill:#6c756f}
-.val{font-family:var(--mono);font-size:11px;text-anchor:middle;fill:var(--gold)}
-.tick{font-family:var(--mono);font-size:9.5px;fill:#7d867f;text-anchor:middle}
-.ax{stroke:#a9a397;stroke-width:1.4;fill:none}
-.gl{stroke:rgba(169,163,151,.35);stroke-width:1;fill:none}
-@keyframes flow{to{stroke-dashoffset:-30}}
-.pwr{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;opacity:.85}
-.trickle{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round}
-.info{fill:none;stroke:var(--deep);stroke-width:2;stroke-dasharray:6 6;animation:flow 1.1s linear infinite}
-.bx{fill:#e8e2d6;stroke:var(--ink);stroke-width:2}
-@media (max-width:620px){.fig svg{min-width:520px}}
-
-/* ---------- print ---------- */
-@page{size:A4;margin:15mm 14mm 16mm}
-@media print{
-  html,body{background:#f3f0e7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .wrap{max-width:none;padding:0}
-  .ctl{display:none !important}
-  .fig{overflow:visible}
-  .fig svg{min-width:0 !important;width:100% !important}
-  figure,.note,.row,.fig{break-inside:avoid;page-break-inside:avoid}
-  h2{break-after:avoid;page-break-after:avoid}
-  section{break-inside:auto;padding:22px 0}
-  p,figcaption{max-width:none}
-  .printonly{display:block !important}
-  .row{grid-template-columns:repeat(2,1fr) !important}
-  a{color:inherit;text-decoration:none}
-  h1{font-size:2.4rem}
-  h2{font-size:1.55rem}
-  body{font-size:10.5pt;line-height:1.5}
-  .lede{font-size:11pt}
-}
-.printonly{display:none}
-
-
-.sitebar{background:var(--dark);color:#cfd8d4;padding:0 clamp(18px,4vw,48px)}
-.sitebar nav{max-width:1000px;margin:0 auto;height:64px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;flex-wrap:wrap}
-.sitebar .brand{font-family:var(--serif);font-size:1rem;letter-spacing:.04em;color:var(--paper);
-  text-decoration:none;white-space:nowrap}
-.sitebar .links{display:flex;gap:14px;flex-wrap:wrap}
-.sitebar .links a{color:#9ba6a1;text-decoration:none;font-size:.78rem;letter-spacing:.04em}
-.sitebar .links a:hover{color:var(--mint)}
-footer.sitefoot{background:var(--dark);color:#9ba6a1;padding:30px clamp(18px,4vw,48px);
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.76rem}
-footer.sitefoot a{color:var(--mint);text-decoration:none}
-@media(max-width:700px){footer.sitefoot{flex-direction:column;align-items:flex-start}}
-</style>
 
 
 
 <link rel="canonical" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/quartz-lab/electricity-quartz-motor.html">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html"><script src="../watch-lab/watch-art.js" defer></script><script src="eqm-art.js" defer></script><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html"><script src="../watch-lab/watch-art.js" defer></script><script src="eqm-art.js" defer></script><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<link rel="stylesheet" href="/quartz-lab/electricity.css">
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -124,20 +37,13 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><a href="/quartz-lab/">Inside a Quartz Watch</a><span aria-hidden="true">/</span><span aria-current="page">Electricity → Quartz → Motor</span></nav>
 <span id="ig-content" tabindex="-1"></span>
 <!-- /ISEGORIA:NAV --><nav class="ig-page-nav" aria-label="On this page"><a href="/quartz-lab/">Quartz Watch Lab</a><a href="/watch-lab/">Automatic Watch Lab</a><a href="/watch-mechanisms/">Mechanical Watch Atlas</a><a href="electricity-quartz-motor.pdf" target="_blank" rel="noopener" title="PDF, opens in a new tab">PDF</a></nav>
-<div class="wrap">
-
-<div class="printonly" style="border-bottom:1px solid rgba(23,32,29,.16);padding-bottom:8px;margin-bottom:22px;
-     font-size:8.5pt;color:#68716d;overflow:hidden">
-  <span style="float:right">theisegoria.github.io/quartz-lab/</span>Quartz Watch Lab &#183; supplement</div>
-
-<p class="kicker">The part I found actually confusing</p>
-<h1>Electricity → quartz → motor</h1>
-<p class="lede">The block diagram makes it look like a relay race, with something being handed from the crystal to the motor. It is not. Almost nothing crosses that gap. I have drawn the chain again here, at the two places where energy genuinely changes form and the one place where it deliberately does not.</p>
+<main class="article quartz-supplement">
+<header class="hero"><p class="label">The part I found actually confusing</p><h1>Electricity → quartz → motor</h1><p class="standfirst">The block diagram makes it look like a relay race, with something being handed from the crystal to the motor. It is not. Almost nothing crosses that gap. I have drawn the chain again here, at the two places where energy genuinely changes form and the one place where it deliberately does not.</p></header>
+<article>
 
 <!-- ============================================================ 0 -->
 <section>
-<p class="kicker">00 / The correction</p>
-<h2>The crystal never drives anything</h2>
+<h2><span class="num">The correction</span>The crystal never drives anything</h2>
 <p>There are two separate paths out of the battery. A thin one keeps the crystal ringing, at about <span class="mono">4 nanowatts</span>. A fat one drives the motor, at about <span class="mono">0.9 microjoules</span> per second. Between them runs a third line that carries no useful power at all: a logic edge, once a second, saying <em>now</em>.</p>
 
 <figure class="fig">
@@ -183,13 +89,12 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 <figcaption>The battery does all the work in both branches. The crystal's job is to decide <em>when</em> the fat branch is allowed to fire, and it exerts that decision through a gate voltage, not through a force. Energy stored in the vibrating fork is about <span class="mono">1 nJ</span>, roughly one nine-hundredth of a single motor pulse. Even if you could tap it, it could not move a hand.</figcaption>
 </figure>
 
-<div class="note deep"><p><b>The one thing I would keep from all of this:</b> the crystal is a clock, not an engine. Nothing mechanical propagates from the crystal to the hands. The two mechanical systems in the watch, the vibrating fork and the turning rotor, are never connected to each other.</p></div>
+<div class="key"><p><b>The one thing I would keep from all of this:</b> the crystal is a clock, not an engine. Nothing mechanical propagates from the crystal to the hands. The two mechanical systems in the watch, the vibrating fork and the turning rotor, are never connected to each other.</p></div>
 </section>
 
 <!-- ============================================================ 1 -->
 <section>
-<p class="kicker">01 / First transduction</p>
-<h2>How a voltage moves a rock</h2>
+<h2><span class="num">First transduction</span>How a voltage moves a rock</h2>
 <p>Quartz is SiO₂ in a lattice with no centre of symmetry. Push the silicon and oxygen sublattices in opposite directions with an electric field and they do not slide back symmetrically, so the unit cell changes shape. That is the converse piezoelectric effect, and its size for quartz is <span class="mono">d₁₁ ≈ 2.3 pm/V</span>: two picometres of strain per volt, about a hundredth of an atomic diameter.</p>
 
 <div class="ctl">
@@ -219,8 +124,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 
 <!-- ============================================================ 2 -->
 <section>
-<p class="kicker">02 / Turning stretch into bending</p>
-<h2>Four electrodes make a lever</h2>
+<h2><span class="num">Turning stretch into bending</span>Four electrodes make a lever</h2>
 <p>A tine that simply got longer would be no use. The electrodes are patterned so that the field points one way through the left half of the tine's cross-section and the opposite way through the right half. One side elongates while the other contracts, and a bar that does that has no choice but to curve.</p>
 
 <figure class="fig">
@@ -250,8 +154,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 
 <!-- ============================================================ 3 -->
 <section>
-<p class="kicker">03 / The amplifier that is not electronic</p>
-<h2>Q turns picometres into microns</h2>
+<h2><span class="num">The amplifier that is not electronic</span>Q turns picometres into microns</h2>
 <p>A single cycle's push is worth roughly <span class="mono">20 pm</span> at the tine tip. The tip actually travels about <span class="mono">1 µm</span>. The factor of fifty thousand between those numbers is not the transistor. It is <em>Q</em>: because the pushes arrive exactly in step with the motion, each one adds to the last, and amplitude grows until the energy fed in per cycle equals the energy lost per cycle. That balance point is reached at about <span class="mono">Q</span> times the single-push deflection.</p>
 
 <div class="ctl">
@@ -274,15 +177,14 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 <figcaption>Lower <em>Q</em> and the curve settles sooner and lower. A balance wheel sits at <span class="mono">Q ≈ 250</span>, which is the same reason it is both quicker to start and two hundred times easier to knock off frequency.</figcaption>
 </figure>
 
-<div class="note"><p><b>The loop, stated plainly.</b> Bending generates charge on the electrodes. The inverter amplifies that charge signal and returns it to the same electrodes with the phase that makes the tine bend further. Loss removes energy in proportion to amplitude; gain adds it at a fixed rate; the amplitude where those cross is where it lives. The crystal is simultaneously the sensor and the actuator, which is, I think, the only reason a single inverter is enough.</p></div>
+<div class="key"><p><b>The loop, stated plainly.</b> Bending generates charge on the electrodes. The inverter amplifies that charge signal and returns it to the same electrodes with the phase that makes the tine bend further. Loss removes energy in proportion to amplitude; gain adds it at a fixed rate; the amplitude where those cross is where it lives. The crystal is simultaneously the sensor and the actuator, which is, I think, the only reason a single inverter is enough.</p></div>
 </section>
 
 <!-- ============================================================ 4 -->
 <section>
-<p class="kicker">04 / The gap where nothing physical crosses</p>
-<h2>Fifteen flip-flops, one wire, one edge</h2>
+<h2><span class="num">The gap where nothing physical crosses</span>Fifteen flip-flops, one wire, one edge</h2>
 <p>This gap is the part I did not expect. Between the crystal and the motor there is only a divider chain, and a divider does not conduct force, torque, or any meaningful power. It changes the voltage on one wire from low to high, once a second. That transition is the entire output of the timekeeping half of the watch.</p>
-<div class="row">
+<div class="stats is-small">
   <div><small>Crystal stored energy</small><strong>≈ 1 nJ</strong><span>never leaves the fork</span></div>
   <div><small>Power to keep it ringing</small><strong>≈ 4 nW</strong><span>replaces damping losses only</span></div>
   <div><small>Energy in one motor pulse</small><strong>0.88 µJ</strong><span>≈ 900× the crystal's store</span></div>
@@ -293,8 +195,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 
 <!-- ============================================================ 5 -->
 <section>
-<p class="kicker">05 / Second transduction</p>
-<h2>Current → flux → torque</h2>
+<h2><span class="num">Second transduction</span>Current → flux → torque</h2>
 <p>Here the energy genuinely does change form, twice: electrical into magnetic, then magnetic into mechanical. The coil has roughly twelve thousand turns, so even a very small current produces a usable magnetomotive force. The soft-iron stator is there to carry that flux around and squeeze it into the two small faces either side of the rotor.</p>
 
 <div class="ctl">
@@ -339,13 +240,12 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 <figcaption>The rotor is a permanent magnet, so it arrives with its own moment <span class="mono">m</span> already fixed. The coil does not magnetise the rotor; it produces a field <em>across</em> it, and a magnetic moment in an external field feels a torque proportional to the sine of the angle between them. That is the entire electromechanical conversion.</figcaption>
 </figure>
 
-<div class="note"><p><b>The numbers work out, as far as I can check them.</b> The rotor is about <span class="mono">1.4 mm</span> across and <span class="mono">1.5 mm</span> long, so its volume is <span class="mono">2.3 × 10⁻⁹ m³</span>. SmCo with a remanence near <span class="mono">1 T</span> gives a magnetisation of <span class="mono">8 × 10⁵ A/m</span>, hence a moment <span class="mono">m ≈ 1.8 mA·m²</span>. Twelve thousand turns carrying <span class="mono">116 µA</span> give <span class="mono">1.4 ampere-turns</span>, which across a total air gap of a few tenths of a millimetre lands the gap field at a couple of milliteslas once reluctance is accounted for. Then <span class="mono">τ = mB ≈ 3.5 µN·m</span>, which is exactly the peak torque the step simulation on the lab page needs to clear the detent barrier.</p></div>
+<div class="key"><p><b>The numbers work out, as far as I can check them.</b> The rotor is about <span class="mono">1.4 mm</span> across and <span class="mono">1.5 mm</span> long, so its volume is <span class="mono">2.3 × 10⁻⁹ m³</span>. SmCo with a remanence near <span class="mono">1 T</span> gives a magnetisation of <span class="mono">8 × 10⁵ A/m</span>, hence a moment <span class="mono">m ≈ 1.8 mA·m²</span>. Twelve thousand turns carrying <span class="mono">116 µA</span> give <span class="mono">1.4 ampere-turns</span>, which across a total air gap of a few tenths of a millimetre lands the gap field at a couple of milliteslas once reluctance is accounted for. Then <span class="mono">τ = mB ≈ 3.5 µN·m</span>, which is exactly the peak torque the step simulation on the lab page needs to clear the detent barrier.</p></div>
 </section>
 
 <!-- ============================================================ 6 -->
 <section>
-<p class="kicker">06 / Third conversion, and the only ordinary one</p>
-<h2>Torque → half a turn → six degrees</h2>
+<h2><span class="num">Third conversion, and the only ordinary one</span>Torque → half a turn → six degrees</h2>
 <p>Once there is torque on the rotor, the rest is, to my eye, unremarkable watchmaking. The rotor swings 180°, the notches in the stator bore catch it there, and a reduction train divides that half-turn down by sixty to the seconds hand and by another seven hundred and twenty to the hour hand.</p>
 
 <figure class="fig">
@@ -368,22 +268,15 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 
 <!-- ============================================================ 7 -->
 <section>
-<p class="kicker">07 / The chain, restated</p>
-<h2>Five sentences</h2>
+<h2><span class="num">The chain, restated</span>Five sentences</h2>
 <p>A voltage on patterned electrodes distorts the quartz lattice by picometres, and because the field reverses across the tine's mid-plane the distortion appears as bending rather than stretching.</p>
 <p>Because the drive arrives in phase with the motion, roughly fifty thousand of those picometre pushes accumulate before losses catch up, so the tip ends up moving about a micron at exactly 32 768 Hz.</p>
 <p>The bending generates charge on the same electrodes, one inverter amplifies it and sends it back, and the loop sustains itself. The frequency is set by the tine's own geometry, not by anything electrical.</p>
 <p>Fifteen flip-flops divide that frequency to one hertz. The output is a voltage edge on one wire, carrying no meaningful energy: it opens a switch between the battery and the motor coil.</p>
 <p>Current through twelve thousand turns produces a field of a few milliteslas across a permanent-magnet rotor, the rotor turns to line up with it, the notches in the stator catch it half a revolution later, and the train divides that down to six degrees of dial.</p>
 </section>
-
-<div class="printonly" style="border-top:1px solid rgba(23,32,29,.16);margin-top:28px;padding-top:10px;
-     font-size:8.5pt;color:#68716d">
-  Educational schematic. Material constants (d&#8321;&#8321;, quartz E and &#961;, SmCo remanence) are standard values;
-  the currents, gap fields, and per-cycle tip increment are order-of-magnitude reconstructions I have kept consistent with
-  the step simulation in the interactive edition. Companion to <em>Inside a Quartz Watch</em>.
-</div>
-</div>
+</article>
+</main>
 <script>
 (() => {
 'use strict';

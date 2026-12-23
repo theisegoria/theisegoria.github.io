@@ -1,19 +1,20 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>重積分と変数変換 · Isegoria</title><meta name="description" content="一変数の積分は曲線の下の細い帯を足し合わせ、二重積分は曲面の下の細い柱を、三重積分は立体を埋める小さな箱を足し合わせます。定義は同じ考えを一次元上げたものです。領域を小さな小区画に切り、各小区画の標本点での関数の値に小区画の面積を掛けて足し、細かくしていきます。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>重積分と変数変換 · Isegoria</title><meta name="description" content="一変数の積分は曲線の下の細い帯を足し合わせ、二重積分は曲面の下の細い柱を、三重積分は立体を埋める小さな箱を足し合わせます。定義は同じ考えを一次元上げたものです。領域を小さな小区画に切り、各小区画の標本点での関数の値に小区画の面積を掛けて足し、細かくしていきます。
 
 これを計算できるものにするのが二つの事実です。フビニの定理によれば、和は切り口ごとにまとめられるので、二重積分は一変数の積分を二回続けて行うことになり、内側の積分の範囲は外側の変数によってかまいません。そして変数変換の公式によれば、領域を極座標や球座標などほかの座標で表すと、新しい格子の小区画は引き伸ばされ、その伸びの倍率がヤコビ行列式の絶対値になります。極座標では \(dA=r\,dr\,d\theta\)、球座標では \(dV=r^2\sin\theta\,dr\,d\theta\,d\varphi\) です。
 
 ここでの実験では、立体の体積を柱から組み立てて和が落ち着くまで細かくし、一つの小区画にヤコビアンを当てて、それが予言する平行四辺形が本当の曲がった小区画にぴったり近づく様子を見て、極座標を使って原始関数では届かない積分 \(\int e^{-x^2}dx=\sqrt\pi\) を求めます。"><link rel="canonical" href="https://theisegoria.github.io/ja/multiple-integrals/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/multiple-integrals/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/multiple-integrals/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/multiple-integrals/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="multiple-integrals" data-v="6e60c3527f" class="ig-site" data-site-kind="editorial" data-site-route="/ja/multiple-integrals/">
+</head><body data-topic="multiple-integrals" data-v="6e60c3527f" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/multiple-integrals/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

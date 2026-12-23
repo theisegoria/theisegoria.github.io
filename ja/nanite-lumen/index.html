@@ -15,98 +15,15 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <title>Nanite と Lumen：Unreal Engine 5 を支えるアルゴリズム</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#2E6FB7; --nanite:#2E6FB7; --lumen:#C0601A;
-    --nanite-soft:#2E6FB712; --lumen-soft:#E07B2214;
-    --f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#6FA8E6; --nanite:#6FA8E6; --lumen:#F0964A;
-      --nanite-soft:#6FA8E61C; --lumen-soft:#F0964A1C;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#6FA8E6; --nanite:#6FA8E6; --lumen:#F0964A;
-    --nanite-soft:#6FA8E61C; --lumen-soft:#F0964A1C;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(780px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .hero { padding:64px 0 36px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(2rem, 5.4vw, 3.2rem); line-height:1.08; letter-spacing:-.02em; margin:.3em 0 .4em; }
-  h1 .amp { color:#D99A1E; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.25; margin:2.4em 0 .7em; letter-spacing:-.01em; }
-  h2 .num { display:block; font-family:var(--f-body); font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--muted); margin-bottom:.45em; }
-  h3 { font-size:1.06rem; margin:2em 0 .5em; }
-  h4 { font-size:.98rem; margin:1.6em 0 .3em; }
-  .standfirst { font-size:1.12rem; color:var(--muted); }
-  .standfirst p { margin:0; max-width:none; }
-  p, li { max-width:72ch; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  .toc { margin:30px 0 10px; padding:20px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .toc ol { margin:.5em 0 0; padding-left:1.4em; columns:2; column-gap:28px; }
-  .toc li { margin:.28em 0; font-size:.92rem; break-inside:avoid; }
-  .part { margin:3.6em 0 -1em; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding-top:1.2em; border-top:3px solid; }
-  .part-n { color:var(--nanite); border-color:var(--nanite); }
-  .part-l { color:var(--lumen); border-color:var(--lumen); }
-  section.lumen h2, section.lumen h3 { color:inherit; }
-  aside.key { margin:1.8em 0; padding:16px 20px; border-left:3px solid var(--nanite); background:var(--nanite-soft); border-radius:4px 10px 10px 4px; }
-  aside.key.l { border-color:var(--lumen); background:var(--lumen-soft); }
-  aside.key .klabel { margin:0 0 .4em; font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--nanite); }
-  aside.key.l .klabel { color:var(--lumen); }
-  aside.key p:last-child { margin-bottom:0; }
-  figure { margin:32px 0; }
-  figure img { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:14px; }
-  figcaption { margin-top:10px; font-size:.88rem; color:var(--muted); max-width:78ch; }
-  figcaption b { color:var(--ink); }
-  math[display="block"] { margin:1.2em 0; overflow-x:auto; overflow-y:hidden; max-width:100%; font-size:1.06em; }
-  math { font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math; }
-  .algobox { padding:16px 20px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .algocap { margin:0 0 .6em; font-weight:700; color:var(--ink); font-size:.92rem; }
-  ol.algo { margin:0; padding-left:2.2em; font-size:.92rem; }
-  ol.algo li { margin:.2em 0; max-width:none; }
-  ol.algo li.pass { margin-top:.7em; }
-  ol.algo li.i1 { padding-left:1.2em; }
-  ol.algo li.i2 { padding-left:2.4em; }
-  ol.algo .cm { color:var(--muted); font-style:italic; margin-left:.6em; }
-  ol.algo .cm::before { content:"\25B8 "; }
-  .tablewrap { overflow-x:auto; margin:26px 0; }
-  table { border-collapse:collapse; width:100%; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; font-weight:800; }
-  th.tn { color:var(--nanite); } th.tl { color:var(--lumen); }
-  td.k { font-weight:600; width:10em; color:var(--muted); }
-  .sources { margin-top:56px; padding-top:22px; border-top:1px solid var(--rule); font-size:.9rem; color:var(--muted); }
-  .sources p { max-width:84ch; }
-  @media (max-width:640px) { .toc ol { columns:1; } .hero { padding-top:40px; } figure img { padding:8px; border-radius:10px; } }
-
-  :root { --f-display:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif; }
-  body { line-height:1.85; font-size:16.5px; }
-  h1, h2 { letter-spacing:0; }
-  .label, .part, aside.key .klabel, th { letter-spacing:.06em; }
-  em, i { font-style:normal; font-weight:600; }
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ja/nanite-lumen/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/nanite-lumen/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/nanite-lumen/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/nanite-lumen/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/nanite-lumen/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -120,10 +37,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">Nanite と Lumen：Unreal Engine 5 を支えるアルゴリズム</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">解説 / 2026年10月</p>
     <h1>Nanite <span class="amp">と</span> Lumen</h1>
     <div class="standfirst"><p>二つのシステムが相手にしているのは同じ敵である。すなわち、<em>ピクセル数</em>ではなく<em>コンテンツ量</em>に比例して増えるコストだ。Nanite は、あらゆるメッシュを微小なクラスタの階層へ前処理し、毎フレーム「簡略化誤差が1ピクセル未満となるクラスタ」だけを正確に選ぶことで、ジオメトリのコストを画面解像度に比例させる。Lumen は、ピクセルごとにレイを飛ばすことを拒むことで、ライティングのコストを解像度に比例させる。疎に配置したスクリーンプローブから、世界の安価な代理表現（距離場と、メッシュごとに事前にライティング済みの「サーフェス」のキャッシュ）に向けてレイを飛ばし、空間方向にも時間方向にも再利用できるものはすべて再利用する。Nanite が密なジオメトリを供給し、Lumen がそれを照らされたものに見せる。</p>
@@ -133,10 +48,9 @@
       <a class="pill" href="/nanite-lumen/nanite-lumen-bilingual.pdf" target="_blank" rel="noopener">二言語版 PDF &middot; 32 ページ</a>
       <a class="pill" href="/nanite-lumen/" hreflang="en" lang="en">English</a>
     </div>
-    <p class="label" style="margin-top:20px">クラスタ DAG &middot; QEM 簡略化 &middot; HZB オクルージョン &middot; ビジビリティバッファ &middot; 符号付き距離場 &middot; サーフェスキャッシュ &middot; スクリーンプローブ &middot; ラディアンスキャッシュ</p>
-  </div>
-
-  <nav class="toc" aria-label="目次">
+    <p class="label">クラスタ DAG &middot; QEM 簡略化 &middot; HZB オクルージョン &middot; ビジビリティバッファ &middot; 符号付き距離場 &middot; サーフェスキャッシュ &middot; スクリーンプローブ &middot; ラディアンスキャッシュ</p>
+  </header>
+<nav class="toc" data-spy aria-label="目次">
     <p class="label">目次</p>
     <ol>
       <li><a href="#nanite-the-problem">Nanite：問題設定</a></li>
@@ -153,8 +67,7 @@
       <li><a href="#how-the-two-fit-together">二つはどう噛み合うか</a></li>
     </ol>
   </nav>
-
-  <article>
+<article>
 <p class="part part-n">第I部 &middot; Nanite</p>
 <h2 id="nanite-the-problem"><span class="num">1</span>Nanite：問題設定</h2>
 <p>従来のエンジンは、メッシュをハードウェアのドローコールで描き、アーティストが用意した数段階の詳細度（LOD）のうち一つをオブジェクト全体に適用する。素材が映画並みの密度（岩一つに数百万三角形、その岩が数千個）に達すると、この設計は三つの点で破綻する。</p>
@@ -298,14 +211,13 @@ L_i(\mathbf{x},\omega_i) \;=\; L_o\big(\mathrm{trace}(\mathbf{x},\omega_i),\,-\o
 <p>どちらも<em>出力感応型</em>のアルゴリズムである。「世界にどれだけあるか」ではなく「画面はどれだけ見せられるか」を問い、そのうえで、その問いを安く答えられるようにする階層、安い答えが危険な方向に決して間違わないようにする保守的な境界、そして今フレームの答えの大半を前フレームの答えにする時間的一貫性を使う。仮想メモリや仮想テクスチャと同じ型を、三角形と光に当てはめたものである。</p>
 </aside>
 
-  </article>
+
 
   <div class="sources">
 <p><b>出典</b> Brian Karis, Rune Stubbe, Graham Wihlidal, <i>A Deep Dive into Nanite Virtualized Geometry</i>, SIGGRAPH 2021 Advances in Real-Time Rendering。Daniel Wright, Krzysztof Narkowicz, Patrick Kelly, <i>Lumen: Real-time Global Illumination in Unreal Engine 5</i>, SIGGRAPH 2022 Advances。Burns, Hunt, <i>The Visibility Buffer</i>, JCGT 2013。John Hart, <i>Sphere Tracing</i>, The Visual Computer 1996。Cigolle ほか, <i>A Survey of Efficient Representations for Independent Unit Vectors</i>, JCGT 2014。Epic Games, Unreal Engine 5 ドキュメントおよび 5.7 までのリリースノート。</p>
 <p><b>検証したこと、していないこと</b> アルゴリズムは Epic 自身の講演とドキュメントに基づいて記述しており、エンジンを自分でプロファイルしたわけではない。本文中の数値（クラスタあたり128三角形、128 KB のページ、ディスク上で三角形あたり約14バイト、微小三角形でソフトウェアラスタライズが約3倍速いこと、16&times;16 タイルごとに一つのスクリーンプローブと 8&times;8 方向）は Epic が公表した既定値または計測値であり、調整可能である。図は模式図であり、DAG とプローブの配置は簡略化しているが、LOD 誤差の曲線とスフィアトレーシングの図は本文の式から計算している。5.7 のフォリッジ経路は実験的機能であり、ここでは概要にとどめた。</p>
   </div>
-
-</div>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/nanite-lumen/" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

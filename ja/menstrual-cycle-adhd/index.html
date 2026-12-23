@@ -15,102 +15,16 @@
 
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&display=swap">
   <title>月経周期と ADHD</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8;
-    --f-display:"Noto Serif JP","Hiragino Mincho ProN",serif;
-    --f-body:"Inter","Hiragino Sans","Yu Gothic",Meiryo,ui-sans-serif,system-ui,sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237; --accent:#69ABE3;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237; --accent:#69ABE3;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:0; background:var(--ground); color:var(--ink);
-    font-family:var(--f-body); font-size:16.5px; line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-  }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(740px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .wide { width:min(1080px, calc(100% - 40px)); margin-inline:auto; }
-  header.site { border-bottom:1px solid var(--rule); }
-  header.site .wide { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-  header.site .name { font-weight:750; letter-spacing:-.02em; text-decoration:none; color:var(--ink); }
-  header.site nav { display:flex; gap:20px; flex-wrap:wrap; }
-  header.site nav a { color:var(--muted); font-size:.86rem; text-decoration:none; }
-  header.site nav a:hover { color:var(--ink); }
-  .hero { padding:72px 0 44px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; }
-  h1 { font-family:var(--f-display); font-weight:600; margin:14px 0 18px;
-       font-size:clamp(1.9rem,4.6vw,2.8rem); line-height:1.35; letter-spacing:-.01em; }
-  .standfirst { font-size:1.08rem; color:var(--muted); margin:0 0 26px; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
-              font-size:.86rem; color:var(--muted); border-top:1px solid var(--rule); padding-top:18px; }
-  .pill { display:inline-flex; align-items:center; gap:7px; padding:7px 14px;
-    border:1px solid var(--rule); border-radius:999px; background:var(--surface);
-    text-decoration:none; color:var(--ink); font-weight:600; font-size:.85rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  .toc { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:22px 0 24px; margin-bottom:14px; }
-  .toc ol { margin:10px 0 0; padding-left:1.4em; columns:2; column-gap:34px; }
-  .toc li { margin:0 0 6px; color:var(--muted); font-size:.9rem; break-inside:avoid; }
-  .toc a { color:var(--ink); text-decoration:none; }
-  .toc a:hover { color:var(--accent); }
-  article { padding:8px 0 40px; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.5rem; line-height:1.5; margin:58px 0 4px; }
-  h2 .num { color:var(--muted); font-family:var(--f-body); font-size:.78rem;
-            font-weight:700; letter-spacing:.1em; display:block; margin-bottom:10px; }
-  h3 { font-size:1.02rem; margin:34px 0 2px; }
-  p { margin:16px 0; }
-  strong { font-weight:650; }
-  ul, ol.body { padding-left:1.4em; }
-  ul li, ol.body li { margin:9px 0; }
-  .fig { margin:36px 0 30px; }
-  .fig .plate { background:#fff; border:1px solid var(--rule); border-radius:12px; padding:16px 14px; overflow-x:auto; }
-  .fig img { display:block; width:100%; height:auto; min-width:520px; }
-  .fig figcaption { color:var(--muted); font-size:.85rem; line-height:1.8; margin-top:12px; }
-  .fig figcaption b { color:var(--ink); font-weight:650; }
-  .key { background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
-         border-radius:10px; padding:18px 20px; margin:32px 0; }
-  .key .kt { font-size:.74rem; font-weight:700; letter-spacing:.1em; color:var(--accent); }
-  .key p:first-of-type { margin-top:8px; }
-  .key p:last-child { margin-bottom:0; }
-  .tablewrap { overflow-x:auto; margin:30px 0; }
-  table { border-collapse:collapse; width:100%; min-width:620px; font-size:.88rem; line-height:1.7; }
-  th, td { text-align:left; vertical-align:top; padding:11px 12px; border-bottom:1px solid var(--rule); }
-  thead th { border-bottom:2px solid var(--rule); font-size:.76rem; letter-spacing:.05em; color:var(--muted); }
-  td.h { font-weight:650; color:var(--ink); }
-  caption { caption-side:bottom; text-align:left; color:var(--muted); font-size:.84rem; padding-top:12px; line-height:1.8; }
-  .kicker { font-family:var(--f-display); font-size:1.2rem; line-height:1.85;
-            border-top:1px solid var(--rule); padding-top:34px; margin-top:52px; }
-  .sources { border-top:1px solid var(--rule); margin-top:46px; padding-top:26px;
-             font-size:.82rem; color:var(--muted); line-height:1.8; }
-  .sources h2 { font-size:1.05rem; margin:0 0 12px; }
-  .sources b { color:var(--ink); }
-  footer.site { border-top:1px solid var(--rule); margin-top:56px; }
-  footer.site .wide { display:flex; justify-content:space-between; gap:20px;
-                      padding:26px 0 46px; color:var(--muted); font-size:.85rem; flex-wrap:wrap; }
-  footer.site a { color:var(--muted); }
-  @media (max-width:700px) { body { font-size:16px; } .hero { padding:52px 0 34px; } .toc ol { columns:1; } .fig .plate { padding:10px 8px; } }
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ja/menstrual-cycle-adhd/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/menstrual-cycle-adhd/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/menstrual-cycle-adhd/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/menstrual-cycle-adhd/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/menstrual-cycle-adhd/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -124,12 +38,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">月経周期と ADHD</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><nav class="ig-page-nav" aria-label="このページの目次"><a href="#exposure">ホルモン曝露</a><a href="#catecholamines">カテコールアミン</a><a href="#adhd">直接的エビデンス</a><a href="#hypotheses">競合する仮説</a></nav>
-
-<main>
-<div class="wrap">
-
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">批判的ナラティブレビュー / 2026年9月5日</p>
     <h1>月経周期と ADHD。<br>神経伝達物質の近道を使わずに。</h1>
     <p class="standfirst">卵巣ステロイドが神経シグナル伝達に影響することは明らかであり、注意、情動調節、薬物治療の便益が周期とともに変動するという報告も多い。しかし、そこから「エストロゲンの低下がドパミンを減らし、ADHD を悪化させる」へ進む一歩は、エビデンスが支持していない。ここでは、測定の各階層で実際に何が確立されているのかを順にたどり、決着をつけるには何を測る必要があるのかを考える。</p>
@@ -138,10 +48,9 @@
       <a class="pill" href="/menstrual-cycle-adhd/menstrual-cycle-adhd-review-en.pdf" hreflang="en" lang="en" target="_blank" rel="noopener" title="PDF、新しいタブで開く">English PDF</a>
       <a class="pill" href="/menstrual-cycle-adhd/menstrual-cycle-adhd-review-bilingual.pdf" target="_blank" rel="noopener" title="PDF、新しいタブで開く">英日対訳版 &middot; 40 ページ</a>
     </div>
-    <p class="label" style="margin-top:18px">エストラジオール ・ プロゲステロン ・ ドパミン ・ ノルアドレナリン ・ PMDD ・ 精神刺激薬の曝露</p>
-  </div>
-
-  <nav class="toc" aria-label="目次">
+    <p class="label">エストラジオール ・ プロゲステロン ・ ドパミン ・ ノルアドレナリン ・ PMDD ・ 精神刺激薬の曝露</p>
+  </header>
+<nav class="toc" data-spy aria-label="目次">
     <p class="label">目次</p>
     <ol>
       <li><a href="#question">問いを正確に立てる</a></li>
@@ -156,10 +65,8 @@
       <li><a href="#limits">限界と結論</a></li>
     </ol>
   </nav>
-
-  <article>
-
-  <p><strong>月経周期と ADHD が論じられるとき、3 つの説明がしばしば一括して扱われる。</strong>卵巣ステロイドの変動が ADHD の神経生物学的機序を変化させるのか、部分的に独立した負担を加えるのか、あるいは機能障害の認識と対処のあり方を変えるのか。これらが必要とする測定と介入はそれぞれ異なり、現時点の文献はこの 3 つを区別できていない。文献が支持するのは、卵巣ホルモンの状態に対する異質な感受性であり、それを媒介する経路は未解明のままである。ヒトの ADHD に関する観察に対して、あらかじめ神経伝達物質による説明を付与することはせず、機序研究および相反する知見と併せて読んでいく。</p>
+<article>
+<p><strong>月経周期と ADHD が論じられるとき、3 つの説明がしばしば一括して扱われる。</strong>卵巣ステロイドの変動が ADHD の神経生物学的機序を変化させるのか、部分的に独立した負担を加えるのか、あるいは機能障害の認識と対処のあり方を変えるのか。これらが必要とする測定と介入はそれぞれ異なり、現時点の文献はこの 3 つを区別できていない。文献が支持するのは、卵巣ホルモンの状態に対する異質な感受性であり、それを媒介する経路は未解明のままである。ヒトの ADHD に関する観察に対して、あらかじめ神経伝達物質による説明を付与することはせず、機序研究および相反する知見と併せて読んでいく。</p>
 
   <h2 id="question"><span class="num">第 1 節</span>問いを正確に立てる</h2>
 
@@ -348,9 +255,7 @@
     <p>完全な参考文献リスト（DOI 付き）と 2 つの補足資料（検索戦略と検索件数の内訳、および提案する実験デザイン）は、PDF 版に収載している。参考文献リストとその番号は英語版と日本語版で同一であり、日本語版は同一レビューの翻訳であって独立した研究ではない。</p>
     <p><b>範囲。</b>本レビューは査読を受けていない。本レビューのために独自のヒト参加者データは収集していない。本ページは研究レビューであり、臨床上の助言ではない。</p>
   </div>
-
-  </article>
-</div>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/menstrual-cycle-adhd/" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

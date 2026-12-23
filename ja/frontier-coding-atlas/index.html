@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
 <!-- /ISEGORIA:TOKENS -->
-<meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><title>フロンティアコーディングアトラス - イセゴリア</title><meta content="ソフトウェアエンジニアリング、論理的労力、超オーケストレーションのための最前線モデルに関する、信頼できるソースをもとにした比較。" name="description"/><link href="/frontier-coding-atlas/style.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><title>フロンティアコーディングアトラス - イセゴリア</title><meta content="ソフトウェアエンジニアリング、論理的労力、超オーケストレーションのための最前線モデルに関する、信頼できるソースをもとにした比較。" name="description"/><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
 
 
 
@@ -14,8 +15,8 @@
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/frontier-coding-atlas/">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/frontier-coding-atlas/"><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head><body class=" ig-site" data-site-kind="editorial" data-site-route="/ja/frontier-coding-atlas/">
@@ -28,13 +29,18 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">フロンティアコーディングアトラス - イセゴリア</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><nav aria-label="このページで" class="ig-page-nav"><a href="#evidence">証拠</a><a href="#effort">努力</a><a href="#ultra">Ultra</a><a data-document-language="en" href="/frontier-coding-atlas/frontier-coding-models-software-engineering.pdf" rel="noopener" target="_blank" title="PDF、新しいタブで開きます">PDF（英語PDF）</a></nav><main>
-<section class="hero"><p class="kicker">ソフトウェアエンジニアリング · 2026年9月</p><h1>作品の形状を表すモデルを選択してください。</h1><p>Claude Opus 5、Claude Fable 5、およびすべてのGPT-5.6の階層および努力レベルを比較しました。ベンダーのベンチマーキングが完全なランキングを形成するとは言っていません。</p><aside><b>私の結論</b><strong>最も難しいタスクではSol maxを使用し、野心的な自動化プロジェクトではFableを使用し、デフォルトのキューではTerraを使用します。</strong></aside></section>
-<section id="evidence"><p class="kicker">測定された証拠</p><h2>公表されたコーディングエージェントインデックス</h2><p>これらはOpenAIの共有Artificial Analysis表で報告されたハイエンド構成です。Opus 5については測定データがありません。そのモデルは含まれていませんでした。</p><div class="bars"><div><span>GPT-5.6 Sol</span><i style="--v:100%"></i><b>80.0</b></div><div><span>GPT-5.6 Terra</span><i style="--v:78%"></i><b>77.4</b></div><div><span>Claude Fable 5</span><i style="--v:77%"></i><b>77.2</b></div><div><span>GPT-5.5</span><i style="--v:70%"></i><b>76.4</b></div><div><span>GPT-5.6 Luna</span><i style="--v:55%"></i><b>74.6</b></div></div></section>
-<section id="effort"><p class="kicker">運用ガイド</p><h2>推論の努力は職務プロファイルを変化させます。</h2><div class="grid"><article><b>低</b><p>小さな修正やスコープ内のサブエージェントの存在</p></article><article><b>中</b><p>通常機能とテスト修復。</p></article><article><b>高</b><p>曖昧なバグと複数ファイル作業。</p></article><article><b>極高</b><p>大きな移行と深い検証。</p></article><article><b>最大</b><p>最も深い単一エージェントの推論。</p></article><article><b>超</b><p>並列研究、実装、および検証。</p></article></div><p>SolとTerraは現在のCodexラインアップでUltraをサポート。Luna、Opus 5、およびFable 5は最大まで止まる。</p></section>
-<section class="dark" id="ultra"><p class="kicker">Ultraを詳細に検証</p><h2>より多くのエージェントがトポロジーを変更する。</h2><p>OpenAIはTerminal-Bench 2.1で、Solが最大時88.8%からUltra時91.9%に上昇、3.1ポイントの改善を報告している。</p><div class="delta"><b>88.8%</b><span>Sol max</span><em>+3.1 pp</em><b>91.9%</b><span>Sol 超</span></div><p>ブランチが独立して進む場合や、インターフェース、衝突、最終証明を1つの統合者が担当する場合にUltraを使用する。緊密に結合されたホットスポットでは最大版を使用する。</p></section>
-<section><p class="kicker">ルーティングガイド</p><h2>どこから始めたいか</h2><div class="routes"><article><span>高速ループ</span><b>Luna 中</b></article><article><span>日次デフォルト</span><b>Terra 高</b></article><article><span>最も難しい作業</span><b>Sol max</b></article><article><span>大規模プロジェクト</span><b>ファンブルハイ／xハイ</b></article></div><a class="button" data-document-language="en" href="/frontier-coding-atlas/frontier-coding-models-software-engineering.pdf" rel="noopener" target="_blank" title="PDF、新しいタブで開きます">6ページのレポートをダウンロード（英語PDF）</a></section>
-<section class="sources"><p class="kicker">主要な出典</p><p><a href="https://openai.com/index/gpt-5-6/">OpenAI GPT-5.6</a> · <a href="https://www.anthropic.com/claude/fable">Anthropic Fable 5</a> · <a href="https://platform.claude.com/docs/en/models/opus-5/whats-new-opus-5">Anthropic Opus 5</a></p></section></main><footer role="none"><a href="/ja/">イセゴリア指数</a><span>測定できた場所では測定し、測定できなかった場所では明示的に推論した。</span></footer>
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero"><p class="label">ソフトウェア開発 · 2026年9月</p><h1>仕事の形に合わせてモデルを選ぶ</h1><p class="standfirst">Claude Opus 5、Claude Fable 5、そして GPT-5.6 のすべての階層と推論の強さを比べた。ベンダーの公表値だけで完全な順位表ができる、とは主張しない。</p><div class="herometa"><a class="pill" data-document-language="en" href="/frontier-coding-atlas/frontier-coding-models-software-engineering.pdf" rel="noopener" target="_blank" title="PDF、新しいタブで開きます">6ページのレポート（英語 PDF）</a></div></header>
+<nav class="toc" data-spy aria-label="目次"><p class="label">目次</p><ol><li><a href="#evidence">公表されている Coding Agent Index</a></li><li><a href="#effort">推論の強さで、任せられる仕事が変わる</a></li><li><a href="#ultra">エージェントを増やすと、作業の形が変わる</a></li><li><a href="#routing">どこから始めるか</a></li><li><a href="#sources">主な出典</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">私の結論</p><p>もっとも難しいターミナル作業には Sol max、大きな自律型プロジェクトには Fable、普段の作業には Terra を使う。</p></div>
+<h2 id="evidence"><span class="num">測定された結果</span>公表されている Coding Agent Index</h2><p>OpenAI が共有した Artificial Analysis の表にある、上位の設定の結果である。Opus 5 はこの表に含まれておらず、測定値がない。</p><div class="bars"><div><span>GPT-5.6 Sol</span><i style="--v:80.0%"></i><b>80.0</b></div><div><span>GPT-5.6 Terra</span><i style="--v:77.4%"></i><b>77.4</b></div><div><span>Claude Fable 5</span><i style="--v:77.2%"></i><b>77.2</b></div><div><span>GPT-5.5</span><i style="--v:76.4%"></i><b>76.4</b></div><div><span>GPT-5.6 Luna</span><i style="--v:74.6%"></i><b>74.6</b></div></div>
+<h2 id="effort"><span class="num">使い分け</span>推論の強さで、任せられる仕事が変わる</h2><div class="cards"><div class="card"><h3>low</h3><p>小さな修正と、範囲を絞ったサブエージェントの作業。</p></div><div class="card"><h3>medium</h3><p>日常的な機能追加とテストの修復。</p></div><div class="card"><h3>high</h3><p>原因のはっきりしないバグと、複数のファイルにまたがる作業。</p></div><div class="card"><h3>xhigh</h3><p>大規模な移行と、念入りな検証。</p></div><div class="card"><h3>max</h3><p>一つのエージェントによるもっとも深い推論。</p></div><div class="card"><h3>ultra</h3><p>調査、実装、監査の並列作業。</p></div></div><p>現在の Codex で Ultra を使えるのは Sol と Terra である。Luna、Opus 5、Fable 5 は max が上限になる。</p>
+<h2 id="ultra"><span class="num">Ultra を詳しく見る</span>エージェントを増やすと、作業の形が変わる</h2><p>OpenAI によれば、Terminal-Bench 2.1 での Sol の成績は max の 88.8% から Ultra の 91.9% へ、3.1 ポイント上がった。</p><div class="stats"><div><b>88.8%</b><span>Sol max</span></div><div><b>91.9%</b><span>Sol Ultra</span></div><div><b>+3.1 pt</b><span>差</span></div></div><p>作業の枝が互いに独立して進められ、インターフェース、衝突の解消、最終確認を一人の統合役が受け持てるときに Ultra を使う。密に絡み合った箇所では max にとどめる。</p>
+<h2 id="routing"><span class="num">選び方</span>どこから始めるか</h2><div class="tablewrap"><table><thead><tr><th>仕事</th><th>最初に試すもの</th></tr></thead><tbody><tr><td class="h">素早い反復</td><td>Luna medium</td></tr><tr><td class="h">普段の作業</td><td>Terra high</td></tr><tr><td class="h">もっとも難しい作業</td><td>Sol max</td></tr><tr><td class="h">大きなプロジェクト</td><td>Fable high / xhigh</td></tr></tbody></table></div>
+<section class="sources" id="sources"><h2>主な出典</h2><p><a href="https://openai.com/index/gpt-5-6/">OpenAI GPT-5.6</a> · <a href="https://www.anthropic.com/claude/fable">Anthropic Fable 5</a> · <a href="https://platform.claude.com/docs/en/models/opus-5/whats-new-opus-5">Anthropic Opus 5</a></p></section>
+</article>
+</main>
 <p class="ig-translation-note"><a href="/frontier-coding-atlas/" hreflang="en" lang="en">英語原文</a></p><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/frontier-coding-atlas/" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

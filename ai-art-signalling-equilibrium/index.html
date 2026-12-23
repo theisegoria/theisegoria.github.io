@@ -12,83 +12,15 @@
   <meta name="theme-color" content="#f7f7f5">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <title>The Dislike of AI Art Is Not Aesthetic</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8; --accent-soft:#1F5FA814;
-    --blue:#2a78d6; --orange:#c8501f; --aqua:#12805a; --violet:#4a3aa7; --red:#c33a39;
-    --f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-    --f-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#69ABE3; --accent-soft:#69ABE31C;
-      --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#69ABE3; --accent-soft:#69ABE31C;
-    --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(760px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .wide { width:min(1080px, calc(100% - 40px)); margin-inline:auto; }
-  .hero { padding:72px 0 44px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(2rem, 5vw, 3.1rem); line-height:1.08; letter-spacing:-.02em; margin:.3em 0 .35em; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.25; margin:2.6em 0 .7em; letter-spacing:-.01em; }
-  h2 .num { display:block; font-family:var(--f-body); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.5em; }
-  h3 { font-size:1.02rem; margin:2em 0 .5em; }
-  .standfirst { font-size:1.16rem; color:var(--muted); }
-  p { max-width:70ch; }
-  .lede { font-size:1.05rem; }
-  blockquote { margin:1.6em 0; padding-left:1.1em; border-left:2px solid var(--rule); color:var(--muted); font-style:italic; }
-  .toc { margin:34px 0 10px; padding:20px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .toc ol { margin:.5em 0 0; padding-left:1.3em; columns:2; column-gap:28px; }
-  .toc li { margin:.28em 0; font-size:.92rem; break-inside:avoid; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  figure { margin:34px 0; }
-  figure svg { display:block; width:100%; height:auto; background:var(--surface); border:1px solid var(--rule); border-radius:12px; }
-  figcaption { margin-top:10px; font-size:.88rem; color:var(--muted); max-width:78ch; }
-  figcaption b { color:var(--ink); }
-  .eq { margin:1.5em 0; text-align:center; font-family:var(--f-display); font-size:1.12rem; }
-  .eq .small { font-size:.86rem; color:var(--muted); display:block; margin-top:.5em; font-family:var(--f-body); }
-  .tablewrap { overflow-x:auto; margin:26px 0; }
-  table { border-collapse:collapse; width:100%; font-size:.93rem; }
-  th, td { text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:700; }
-  td.k { font-weight:600; width:11em; }
-  td.n { width:2.2em; color:var(--muted); }
-  .layers { margin:28px 0; display:grid; gap:12px; }
-  .layer { border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface); padding:16px 20px; }
-  .layer h4 { margin:0 0 .35em; font-size:1rem; }
-  .layer p { margin:0; font-size:.93rem; color:var(--muted); max-width:none; }
-  .sources { margin-top:60px; padding-top:24px; border-top:1px solid var(--rule); font-size:.9rem; color:var(--muted); }
-  .sources p { max-width:82ch; }
-  footer.site { margin:60px 0 40px; color:var(--muted); font-size:.85rem; }
-  .fig-t { font-family:var(--f-body); font-size:11px; fill:var(--muted); }
-  .fig-l { font-family:var(--f-body); font-size:12px; fill:var(--ink); }
-  .fig-ax { stroke:var(--rule); stroke-width:1.2; fill:none; }
-  @media (max-width:640px) { .toc ol { columns:1; } }
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/ai-art-signalling-equilibrium/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -102,10 +34,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">The Dislike of AI Art Is Not Aesthetic</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">Essay / 15 September 2026</p>
     <h1>The dislike of AI art is not aesthetic.</h1>
     <p class="standfirst">It is the collapse of a signalling equilibrium. An argument in three layers. Algorithmic complexity relative to a public compressor bounds what an artifact can tell you about a particular mind; the non-transferability of human attention is what made that information trustworthy; and the loss of trustworthiness destroys a shared asset rather than merely devaluing individual works. The third layer is where the anger comes from, and it is the layer a purely cognitive account leaves out.</p>
@@ -113,9 +43,9 @@
       <a class="pill" href="ai-art-signalling-equilibrium.pdf" target="_blank" rel="noopener" title="PDF, opens in a new tab">PDF &middot; 9 pages</a>
       <a class="pill" href="/ja/ai-art-signalling-equilibrium/" hreflang="ja" lang="ja">日本語版</a>
     </div>
-    <p class="label" style="margin-top:20px">Kolmogorov complexity &middot; logical depth &middot; Spence signalling &middot; single-crossing &middot; pooling equilibrium &middot; forgery &middot; essentialism</p>
-  </div>
-  <nav class="toc" aria-label="Contents">
+    <p class="label">Kolmogorov complexity &middot; logical depth &middot; Spence signalling &middot; single-crossing &middot; pooling equilibrium &middot; forgery &middot; essentialism</p>
+  </header>
+<nav class="toc" data-spy aria-label="Contents">
     <p class="label">Contents</p>
     <ol>
       <li><a href="#inference">Viewing art is inference over generating minds</a></li>
@@ -131,10 +61,8 @@
       <li><a href="#residue">The residue</a></li>
     </ol>
   </nav>
-
-  <article>
-
-  <p class="lede">Looking at art is inference about a mind, and the reaction against generated images is what happens when that inference stops being possible and stops being safe at the same time. The common framings both fail. Quality arguments fail because the devaluation is triggered by attribution rather than by anything visible on the surface. Pure labour-displacement arguments fail because they predict envy, and what is actually observed is rage. What follows is a theory with three separable layers, two of which I take to be correct and one of which I hold more loosely.</p>
+<article>
+<p class="lede">Looking at art is inference about a mind, and the reaction against generated images is what happens when that inference stops being possible and stops being safe at the same time. The common framings both fail. Quality arguments fail because the devaluation is triggered by attribution rather than by anything visible on the surface. Pure labour-displacement arguments fail because they predict envy, and what is actually observed is rage. What follows is a theory with three separable layers, two of which I take to be correct and one of which I hold more loosely.</p>
 
   <h2 id="inference"><span class="num">Section one</span>Viewing art is Bayesian inference over generating minds</h2>
 
@@ -382,15 +310,14 @@
 
   <blockquote>Generated images are not disliked because they are bad; they are disliked because there is nobody on the other end of them, and because their existence makes it harder to tell that there ever was.</blockquote>
 
-  </article>
+
 
   <div class="sources">
     <h2 style="font-size:1.1rem;margin-top:0">Sources</h2>
     <p>Bennett, "Logical Depth and Physical Complexity," 1988; Gell-Mann and Lloyd, "Information Measures, Effective Complexity, and Total Information," 1996; Koppel, "Complexity, Depth, and Sophistication," 1987; Spence, "Job Market Signaling," 1973; Zahavi, "Mate Selection: A Selection for a Handicap," 1975; Kruger, Wirtz, Van Boven and Altermatt, "The Effort Heuristic," 2004; Chamberlain, Mullin, Scheerlinck and Wagemans, "Putting the Art in Artificial," 2018; Bellaiche et al., "Humans versus AI: whether and why we prefer human-created compared to AI-created artwork," 2023; Newman and Bloom, "Art and Authenticity: The Importance of Originals in Judgments of Value," 2012; Bloom, <i>How Pleasure Works</i>, 2010; Baudelaire, "The Modern Public and Photography," Salon of 1859; Bredius, authentication of <i>Supper at Emmaus</i>, <i>The Burlington Magazine</i>, 1937.</p>
     <p>The figures are illustrative constructions rather than measurements, and the five studies in section nine are proposals: to my knowledge the graded-provenance version has not been run.</p>
   </div>
-
-</div>
+</article>
 </main>
 <footer class="site" role="none">
   <div class="wrap">Benjamin Haire &middot; Melbourne &middot; <a href="/">Home</a> &middot; <a href="/ja/ai-art-signalling-equilibrium/" hreflang="ja" lang="ja">日本語</a></div>

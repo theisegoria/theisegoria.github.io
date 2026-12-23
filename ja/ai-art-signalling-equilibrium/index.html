@@ -12,80 +12,15 @@
   <meta name="theme-color" content="#f7f7f5">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <title>AI アートへの嫌悪は美的なものではない</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8; --accent-soft:#1F5FA814;
-    --blue:#2a78d6; --orange:#c8501f; --aqua:#12805a; --violet:#4a3aa7; --red:#c33a39;
-    --f-display:"Hiragino Mincho ProN","Yu Mincho","Iowan Old Style",Georgia,serif;
-    --f-body:"Hiragino Sans","Yu Gothic","Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#69ABE3; --accent-soft:#69ABE31C;
-      --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#69ABE3; --accent-soft:#69ABE31C;
-    --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(760px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .hero { padding:72px 0 44px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(1.8rem, 4.4vw, 2.7rem); line-height:1.3; margin:.3em 0 .35em; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.5rem; line-height:1.45; margin:2.6em 0 .7em; }
-  h2 .num { display:block; font-family:var(--f-body); font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--muted); margin-bottom:.5em; }
-  h3 { font-size:1.02rem; margin:2em 0 .5em; }
-  .standfirst { font-size:1.08rem; color:var(--muted); }
-  p { max-width:42em; }
-  .lede { font-size:1.02rem; }
-  blockquote { margin:1.6em 0; padding-left:1.1em; border-left:2px solid var(--rule); color:var(--muted); }
-  .toc { margin:34px 0 10px; padding:20px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .toc ol { margin:.5em 0 0; padding-left:1.4em; columns:2; column-gap:28px; }
-  .toc li { margin:.28em 0; font-size:.9rem; break-inside:avoid; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  figure { margin:34px 0; }
-  figure svg { display:block; width:100%; height:auto; background:var(--surface); border:1px solid var(--rule); border-radius:12px; }
-  figcaption { margin-top:10px; font-size:.86rem; color:var(--muted); max-width:46em; line-height:1.8; }
-  figcaption b { color:var(--ink); }
-  .eq { margin:1.5em 0; text-align:center; font-family:"Iowan Old Style",Georgia,serif; font-size:1.12rem; }
-  .tablewrap { overflow-x:auto; margin:26px 0; }
-  table { border-collapse:collapse; width:100%; font-size:.9rem; }
-  th, td { text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.72rem; letter-spacing:.09em; color:var(--muted); font-weight:700; }
-  td.k { font-weight:600; width:11em; }
-  td.n { width:2.2em; color:var(--muted); }
-  .layers { margin:28px 0; display:grid; gap:12px; }
-  .layer { border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface); padding:16px 20px; }
-  .layer h4 { margin:0 0 .35em; font-size:1rem; }
-  .layer p { margin:0; font-size:.92rem; color:var(--muted); max-width:none; }
-  .sources { margin-top:60px; padding-top:24px; border-top:1px solid var(--rule); font-size:.88rem; color:var(--muted); }
-  .sources p { max-width:48em; }
-  footer.site { margin:60px 0 40px; color:var(--muted); font-size:.85rem; }
-  .fig-t { font-family:var(--f-body); font-size:11px; fill:var(--muted); }
-  .fig-l { font-family:var(--f-body); font-size:12px; fill:var(--ink); }
-  .fig-ax { stroke:var(--rule); stroke-width:1.2; fill:none; }
-  @media (max-width:640px) { .toc ol { columns:1; } }
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ja/ai-art-signalling-equilibrium/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/ai-art-signalling-equilibrium/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/ai-art-signalling-equilibrium/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -99,10 +34,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">AI アートへの嫌悪は美的なものではない</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">エッセイ / 2026年9月15日</p>
     <h1>AI アートへの嫌悪は美的なものではない。</h1>
     <p class="standfirst">それはシグナリング均衡の崩壊である。三つの層からなる議論。公開された圧縮器に対する相対的なアルゴリズム的複雑性は、ある人工物が特定の心について語りうることの上限を定める。人間の注意が譲渡不可能であることが、その情報を信頼に足るものにしていた。そして信頼性の喪失は、個々の作品の価値を下げるにとどまらず、共有された資産そのものを破壊する。怒りが生じるのは第三の層であり、純粋に認知的な説明が取りこぼすのもこの層である。</p>
@@ -110,9 +43,9 @@
       <a class="pill" href="../../ai-art-signalling-equilibrium/ai-art-signalling-equilibrium.pdf" target="_blank" rel="noopener">英語版 PDF · 9ページ</a>
       <a class="pill" href="/ai-art-signalling-equilibrium/" hreflang="en" lang="en">English</a>
     </div>
-    <p class="label" style="margin-top:20px">コルモゴロフ複雑性 · 論理的深さ · スペンスのシグナリング · 単一交差条件 · 一括均衡 · 贋作 · 本質主義</p>
-  </div>
-  <nav class="toc" aria-label="目次">
+    <p class="label">コルモゴロフ複雑性 · 論理的深さ · スペンスのシグナリング · 単一交差条件 · 一括均衡 · 贋作 · 本質主義</p>
+  </header>
+<nav class="toc" data-spy aria-label="目次">
     <p class="label">目次</p>
     <ol>
       <li><a href="#inference">芸術を見ることは生成する心についての推論である</a></li>
@@ -128,10 +61,8 @@
       <li><a href="#residue">残余</a></li>
     </ol>
   </nav>
-
-  <article>
-
-  <p class="lede">芸術を見ることは、ある心についての推論である。生成画像に対する反応は、その推論が不可能になると同時に安全でもなくなったときに起こることである。よくある二つの説明はいずれも失敗する。質を持ち出す議論が失敗するのは、価値の下落が表面に見えるものではなく帰属によって引き起こされるからである。純粋な労働代替の議論が失敗するのは、それが嫉妬を予測するのに対し、実際に観察されるのは憤怒だからである。以下に示すのは、分離可能な三つの層からなる理論であり、そのうち二つを私は正しいと考え、一つについてはより緩やかに保持している。</p>
+<article>
+<p class="lede">芸術を見ることは、ある心についての推論である。生成画像に対する反応は、その推論が不可能になると同時に安全でもなくなったときに起こることである。よくある二つの説明はいずれも失敗する。質を持ち出す議論が失敗するのは、価値の下落が表面に見えるものではなく帰属によって引き起こされるからである。純粋な労働代替の議論が失敗するのは、それが嫉妬を予測するのに対し、実際に観察されるのは憤怒だからである。以下に示すのは、分離可能な三つの層からなる理論であり、そのうち二つを私は正しいと考え、一つについてはより緩やかに保持している。</p>
 
   <h2 id="inference"><span class="num">第一節</span>芸術を見ることは、生成する心についてのベイズ推論である</h2>
 
@@ -379,15 +310,14 @@
 
   <blockquote>生成画像が嫌われるのは、それが悪いからではない。その向こう側に誰もいないからであり、そして、かつて確かに誰かがいたということを見分けるのを、その存在が難しくするからである。</blockquote>
 
-  </article>
+
 
   <div class="sources">
     <h2 style="font-size:1.1rem;margin-top:0">出典</h2>
     <p>Bennett, "Logical Depth and Physical Complexity," 1988; Gell-Mann and Lloyd, "Information Measures, Effective Complexity, and Total Information," 1996; Koppel, "Complexity, Depth, and Sophistication," 1987; Spence, "Job Market Signaling," 1973; Zahavi, "Mate Selection: A Selection for a Handicap," 1975; Kruger, Wirtz, Van Boven and Altermatt, "The Effort Heuristic," 2004; Chamberlain, Mullin, Scheerlinck and Wagemans, "Putting the Art in Artificial," 2018; Bellaiche et al., "Humans versus AI: whether and why we prefer human-created compared to AI-created artwork," 2023; Newman and Bloom, "Art and Authenticity: The Importance of Originals in Judgments of Value," 2012; Bloom, <i>How Pleasure Works</i>, 2010; Baudelaire, "The Modern Public and Photography," Salon of 1859; Bredius, authentication of <i>Supper at Emmaus</i>, <i>The Burlington Magazine</i>, 1937.</p>
     <p>図はいずれも測定値ではなく説明のための構成である。第九節の五つの研究は提案であり、私の知るかぎり段階的来歴の版は実施されていない。日本語版は英語版と同一の論考の翻訳である。</p>
   </div>
-
-</div>
+</article>
 </main>
 <footer class="site" role="none">
   <div class="wrap">Benjamin Haire · メルボルン · <a href="/ja/">ホーム</a> · <a href="/ai-art-signalling-equilibrium/" hreflang="en" lang="en">English</a></div>

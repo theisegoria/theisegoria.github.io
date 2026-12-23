@@ -10,106 +10,19 @@
 <meta content="水晶時計の電池から時計の針までエネルギーが実際に形を変える場所：2つの変換、1つのギャップ（物理的に通過しないもの）、そして最終段階のLavetステッパー。" name="description"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <title>電気 → クォーツ → モーター</title>
-<style>
-:root{--ink:#17201d;--paper:#f3f0e7;--dark:#101715;--deep:#25483d;--mint:#9bc9b3;--gold:#c49a54;
-      --sig:#5aa9c8;--hot:#c2685a;--line:rgba(23,32,29,.16);
-      --serif:Georgia,'Times New Roman',serif;
-      --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(18px,4vw,48px) 90px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;
-   letter-spacing:-.03em;margin:.1em 0 .35em}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;
-   margin:0 0 .1em}
-.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:700;margin:0}
-.lede{font-size:1.08rem;max-width:70ch}
-section{padding:38px 0;border-top:1px solid var(--line)}
-section>.kicker{margin-bottom:.5em}
-p{max-width:72ch}
-.fig{margin:26px 0 10px;overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:560px;height:auto}
-figcaption{font-size:.86rem;color:#68716d;max-width:74ch;margin-top:10px}
-.mono{font-family:var(--mono);font-size:.88em}
-.note{background:#e9e3d6;border-left:4px solid var(--gold);padding:16px 20px;margin:26px 0;max-width:76ch}
-.note.deep{border-left-color:var(--deep)}
-.note p{margin:.35em 0}
-.note b{font-family:var(--serif);font-weight:400;font-size:1.12em}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);
-     border:1px solid var(--line);margin:24px 0}
-.row div{background:var(--paper);padding:15px 17px}
-.row small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:.63rem;color:#6c756f}
-.row strong{font-family:var(--serif);font-weight:400;font-size:1.5rem;display:block;margin:.12em 0}
-.row span{font-size:.76rem;color:#6c756f}
-.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:18px 0 4px}
-button{border:0;background:var(--gold);color:var(--dark);padding:9px 16px;font:inherit;font-size:.72rem;
-       font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
-button.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
-label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.72rem;text-transform:uppercase;
-      letter-spacing:.08em;min-width:210px}
-label b{font-family:var(--mono);font-weight:600;text-transform:none;letter-spacing:0}
-label input{grid-column:1/-1;width:100%;accent-color:var(--gold)}
-text{font-family:var(--sans)}
-.lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-anchor:middle;fill:var(--ink)}
-.sub{font-size:10px;text-anchor:middle;fill:#6c756f}
-.val{font-family:var(--mono);font-size:11px;text-anchor:middle;fill:var(--gold)}
-.tick{font-family:var(--mono);font-size:9.5px;fill:#7d867f;text-anchor:middle}
-.ax{stroke:#a9a397;stroke-width:1.4;fill:none}
-.gl{stroke:rgba(169,163,151,.35);stroke-width:1;fill:none}
-@keyframes flow{to{stroke-dashoffset:-30}}
-.pwr{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;opacity:.85}
-.trickle{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round}
-.info{fill:none;stroke:var(--deep);stroke-width:2;stroke-dasharray:6 6;animation:flow 1.1s linear infinite}
-.bx{fill:#e8e2d6;stroke:var(--ink);stroke-width:2}
-@media (max-width:620px){.fig svg{min-width:520px}}
-
-/* ---------- print ---------- */
-@page{size:A4;margin:15mm 14mm 16mm}
-@media print{
-  html,body{background:#f3f0e7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .wrap{max-width:none;padding:0}
-  .ctl{display:none !important}
-  .fig{overflow:visible}
-  .fig svg{min-width:0 !important;width:100% !important}
-  figure,.note,.row,.fig{break-inside:avoid;page-break-inside:avoid}
-  h2{break-after:avoid;page-break-after:avoid}
-  section{break-inside:auto;padding:22px 0}
-  p,figcaption{max-width:none}
-  .printonly{display:block !important}
-  .row{grid-template-columns:repeat(2,1fr) !important}
-  a{color:inherit;text-decoration:none}
-  h1{font-size:2.4rem}
-  h2{font-size:1.55rem}
-  body{font-size:10.5pt;line-height:1.5}
-  .lede{font-size:11pt}
-}
-.printonly{display:none}
-
-
-.sitebar{background:var(--dark);color:#cfd8d4;padding:0 clamp(18px,4vw,48px)}
-.sitebar nav{max-width:1000px;margin:0 auto;height:64px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;flex-wrap:wrap}
-.sitebar .brand{font-family:var(--serif);font-size:1rem;letter-spacing:.04em;color:var(--paper);
-  text-decoration:none;white-space:nowrap}
-.sitebar .links{display:flex;gap:14px;flex-wrap:wrap}
-.sitebar .links a{color:#9ba6a1;text-decoration:none;font-size:.78rem;letter-spacing:.04em}
-.sitebar .links a:hover{color:var(--mint)}
-footer.sitefoot{background:var(--dark);color:#9ba6a1;padding:30px clamp(18px,4vw,48px);
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.76rem}
-footer.sitefoot a{color:var(--mint);text-decoration:none}
-@media(max-width:700px){footer.sitefoot{flex-direction:column;align-items:flex-start}}
-</style>
 
 
 
 <link rel="canonical" href="https://theisegoria.github.io/ja/quartz-lab/electricity-quartz-motor.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/quartz-lab/electricity-quartz-motor.html">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html"><script src="../../watch-lab/watch-art.js" defer></script><script src="../../quartz-lab/eqm-art.js" defer></script><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/quartz-lab/electricity-quartz-motor.html"><script src="../../watch-lab/watch-art.js" defer></script><script src="../../quartz-lab/eqm-art.js" defer></script><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<link rel="stylesheet" href="/quartz-lab/electricity.css">
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -124,17 +37,12 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><a href="/ja/quartz-lab/">クオーツ時計の内部</a><span aria-hidden="true">/</span><span aria-current="page">電気 → クォーツ → モーター</span></nav>
 <span id="ig-content" tabindex="-1"></span>
 <!-- /ISEGORIA:NAV --><nav aria-label="このページで" class="ig-page-nav"><a href="/ja/quartz-lab/">クォーツ時計実験室</a><a href="/ja/watch-lab/">自動巻き時計実験室</a><a href="/watch-mechanisms/ja/">機械時計図解</a><a data-document-language="en" href="/quartz-lab/electricity-quartz-motor.pdf" rel="noopener" target="_blank" title="PDF、新しいタブで開きます">PDF（英語PDF）</a></nav>
-<div class="wrap">
-<div class="printonly" style="border-bottom:1px solid rgba(23,32,29,.16);padding-bottom:8px;margin-bottom:22px;
-     font-size:8.5pt;color:#68716d;overflow:hidden">
-<span style="float:right">theisegoria.github.io/quartz-lab/</span>クォーツ時計実験室 · 補足資料</div>
-<p class="kicker">実際にわからなかった部分</p>
-<h1>電気 → クォーツ → モーター</h1>
-<p class="lede">ブロック図は、水晶からモーターへ何かが渡されるレリーフェースのように見えますが、実際にはそうではありません。そのギャップを越えるものはほとんどありません。ここでは、エネルギーが実際に形を変える場所の2か所と、意図的に変化しない1か所を再描画しています。</p>
+<main class="article quartz-supplement">
+<header class="hero"><p class="label">実際にわからなかった部分</p><h1>電気 → クォーツ → モーター</h1><p class="standfirst">ブロック図は、水晶からモーターへ何かが渡されるレリーフェースのように見えますが、実際にはそうではありません。そのギャップを越えるものはほとんどありません。ここでは、エネルギーが実際に形を変える場所の2か所と、意図的に変化しない1か所を再描画しています。</p></header>
+<article>
 <!-- ============================================================ 0 -->
 <section>
-<p class="kicker">00 / 修正</p>
-<h2>水晶は何かを動かすことはありません</h2>
+<h2><span class="num">修正</span>水晶は何かを動かすことはありません</h2>
 <p>電池から2つの別々の経路が出ます。細い経路は水晶を振動させ続け、約 <span class="mono">4 ナノワット</span> を維持します。一方、太い経路はモーターを駆動し、約 <span class="mono">0.9 マイクロジュール</span> ごとに駆動します。それらの間には、有用な電力を持たない3番目の線があります。それは1秒ごとに1回だけ発生する論理信号、<em>now</em> です。</p>
 <figure class="fig">
 <svg aria-label="電池から2つの電力経路と1つの情報経路が存在する" role="img" viewbox="0 0 940 340">
@@ -170,12 +78,11 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </svg>
 <figcaption>電池が両方の経路ですべての作業を行います。水晶の役割は、<em>いつ</em> フット経路が動作できるかを決定することであり、その決定はゲート電圧を通じて行われ、力ではなく、エネルギーが振動するフォークに蓄えられている量は約 <span class="mono">1 nJ</span> で、1モーターのパルスの1/900に相当します。そのエネルギーをすべて取り出しても、手を動かすことはできません。</figcaption>
 </figure>
-<div class="note deep"><p><b>このすべての内容から残すべき1つのこと:</b> クォーツは時計であり、エンジンではありません。機械的な要素が水晶から時計の手に伝わることはありません。時計内の2つの機械的システム、振動するフォークと回転するローターは、互いに接続されていません。</p></div>
+<div class="key"><p><b>このすべての内容から残すべき1つのこと:</b> クォーツは時計であり、エンジンではありません。機械的な要素が水晶から時計の手に伝わることはありません。時計内の2つの機械的システム、振動するフォークと回転するローターは、互いに接続されていません。</p></div>
 </section>
 <!-- ============================================================ 1 -->
 <section>
-<p class="kicker">01 / 最初のエネルギー変換</p>
-<h2>電圧が岩を動かす方法</h2>
+<h2><span class="num">最初のエネルギー変換</span>電圧が岩を動かす方法</h2>
 <p>クォーツは、中心対称性を持たない格子構造にSiO₂が存在しています。電場でシリコンと酸素のサブラットを逆方向に押し、それらが対称に戻らないため、単位セルの形状が変化します。これは逆ピエゾ電気効果であり、クォーツにおけるその大きさは <span class="mono">d₁₁ ≈ 2.3 pm/V</span> で、1ボルトあたり2ピコメートルの変形、原子直径の100分の1程度です。</p>
 <div class="ctl">
 <button id="latt-btn">電場の停止</button>
@@ -202,8 +109,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </section>
 <!-- ============================================================ 2 -->
 <section>
-<p class="kicker">02 / ストレッチを曲げに変える</p>
-<h2>4つの電極でレバーを構成</h2>
+<h2><span class="num">ストレッチを曲げに変える</span>4つの電極でレバーを構成</h2>
 <p>単に長さが増えるだけのチネは役に立ちません。電極はパターン化されており、チネの断面の左半分では電場が一方に、右半分ではその反対方向に作用しています。一方が伸びて、もう一方が収縮し、そのようなバーは曲がるしかないのです。</p>
 <figure class="fig">
 <svg aria-label="断面における電極配置とその結果としての針の曲げ" id="bend" role="img" viewbox="0 0 940 330">
@@ -230,8 +136,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </section>
 <!-- ============================================================ 3 -->
 <section>
-<p class="kicker">03 / 電子的なものではないアンプ</p>
-<h2>Qがピコメートルをマイクメートルに変換</h2>
+<h2><span class="num">電子的なものではないアンプ</span>Qがピコメートルをマイクメートルに変換</h2>
 <p>1サイクルの推力は、チネ先端で約 <span class="mono">20 pm</span> に相当します。実際の移動距離は約 <span class="mono">1 µm</span> です。その5万倍の差はトランジスタではありません。それは <em>Q</em> によるものです。なぜなら、推力は動きに正確に同期して届き、それぞれが前の動きに加わって、サイクルごとの投入エネルギーがサイクルごとの損失エネルギーと等しくなるまで増幅されます。そのバランス点は、約 <span class="mono">Q</span> 倍の単一推力の変位に達するのです。</p>
 <div class="ctl">
 <button id="ring-btn">リプレイの増幅</button>
@@ -251,14 +156,13 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </svg>
 <figcaption><em>Q</em> を下げると、曲線はより早く、より低い値に落ち着きます。テンプでは <span class="mono">Q ≈ 250</span> であり、同じ理由から、始動が速い一方、周波数を乱されやすさは約 200 倍になります。</figcaption>
 </figure>
-<div class="note"><p><b>ループを明確に述べる。</b> 電極に電荷が発生する。インバータはその電荷信号を増幅し、同じ電極へ戻すが、その位相は、歯がさらに曲がるようにする。損失は振幅に比例してエネルギーを除去し、増益は一定の割合でエネルギーを追加する。その両者が交わる振幅が、その動作の定常状態である。結晶は同時にセンサとアクチュエータであり、これは、単一のインバータで十分であると考えられる理由だ。</p></div>
+<div class="key"><p><b>ループを明確に述べる。</b> 電極に電荷が発生する。インバータはその電荷信号を増幅し、同じ電極へ戻すが、その位相は、歯がさらに曲がるようにする。損失は振幅に比例してエネルギーを除去し、増益は一定の割合でエネルギーを追加する。その両者が交わる振幅が、その動作の定常状態である。結晶は同時にセンサとアクチュエータであり、これは、単一のインバータで十分であると考えられる理由だ。</p></div>
 </section>
 <!-- ============================================================ 4 -->
 <section>
-<p class="kicker">04 / 物理的に何が通過するかないギャップ</p>
-<h2>十五個のフリップフロップ、一つのワイヤ、一つのエッジ</h2>
+<h2><span class="num">物理的に何が通過するかないギャップ</span>十五個のフリップフロップ、一つのワイヤ、一つのエッジ</h2>
 <p>このギャップは予想外だった。結晶とモーターの間には、ただのディビデーションチェーンしか存在せず、ディビデーションは力、トルク、または意味のあるエネルギーを伝達しない。電圧は1秒間に1回、低い状態から高い状態に変化する。その変化が、時計の時間測定部分の唯一の出力である。</p>
-<div class="row">
+<div class="stats is-small">
 <div><small>結晶内の蓄えられたエネルギー</small><strong>≈ 1 nJ</strong><span>フォークから離れない</span></div>
 <div><small>振動を維持するためのエネルギー</small><strong>≈ 4 nW</strong><span>減衰損失を補うだけ</span></div>
 <div><small>1つのモーターのパルス内のエネルギー</small><strong>0.88 µJ</strong><span>結晶の蓄えられたエネルギーの約900倍</span></div>
@@ -268,8 +172,7 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </section>
 <!-- ============================================================ 5 -->
 <section>
-<p class="kicker">05 / 2秒間の変換</p>
-<h2>電流 → フラックス → タービン</h2>
+<h2><span class="num">2秒間の変換</span>電流 → フラックス → タービン</h2>
 <p>ここではエネルギーが実際に2回、形を変える。電気エネルギーから磁気エネルギー、そして磁気エネルギーから機械エネルギーへ。コイルは約12,000回の巻きで、非常に小さな電流でも利用可能な磁動力を作り出す。軟鉄のスタターは、そのフラックスを運び、ロータの両端の小さな面に集中させるために存在する。</p>
 <div class="ctl">
 <button id="mot-btn">一時停止</button>
@@ -309,12 +212,11 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </svg>
 <figcaption>ロータは永久磁石なので、すでにそのモーメント <span class="mono">m</span> が決まっている。コイルはロータを磁化しない。コイルはその上に電場 <em>across</em> を生成し、外部電場中の磁気モーメントは、その間の角度の正弦に比例してトルクを感じる。これが完全な電気・機械変換である。</figcaption>
 </figure>
-<div class="note"><p><b>数値の計算は、できるだけ確認した結果、正しいようです。</b> ロータは約 <span class="mono">1.4 mm</span> の幅で、<span class="mono">1.5 mm</span> の長さなので、その体積は <span class="mono">2.3 × 10⁻⁹ m³</span> です。SmCoで、残留磁気約 <span class="mono">1 T</span> をもつと、磁化は <span class="mono">8 × 10⁵ A/m</span> となり、モーメントは <span class="mono">m ≈ 1.8 mA·m²</span> になります。一万二千回の巻きで、<span class="mono">116 µA</span> を流すと、<span class="mono">1.4 安ペア（アンペア・ターン）</span> となり、総空隙が数tenths of a millimetre（ミリメートルの数分）の場合、反発を考慮した結果、空隙磁場は数ミリテスラに達します。その結果、<span class="mono">τ = mB ≈ 3.5 µN·m</span> となり、これは実験ページのステップシミュレーションが、ダンテントバリアを越えるために必要なピークトルクと一致します。</p></div>
+<div class="key"><p><b>数値の計算は、できるだけ確認した結果、正しいようです。</b> ロータは約 <span class="mono">1.4 mm</span> の幅で、<span class="mono">1.5 mm</span> の長さなので、その体積は <span class="mono">2.3 × 10⁻⁹ m³</span> です。SmCoで、残留磁気約 <span class="mono">1 T</span> をもつと、磁化は <span class="mono">8 × 10⁵ A/m</span> となり、モーメントは <span class="mono">m ≈ 1.8 mA·m²</span> になります。一万二千回の巻きで、<span class="mono">116 µA</span> を流すと、<span class="mono">1.4 安ペア（アンペア・ターン）</span> となり、総空隙が数tenths of a millimetre（ミリメートルの数分）の場合、反発を考慮した結果、空隙磁場は数ミリテスラに達します。その結果、<span class="mono">τ = mB ≈ 3.5 µN·m</span> となり、これは実験ページのステップシミュレーションが、ダンテントバリアを越えるために必要なピークトルクと一致します。</p></div>
 </section>
 <!-- ============================================================ 6 -->
 <section>
-<p class="kicker">06 / 3回目の変換で、唯一の普通の変換</p>
-<h2>トルク → 半回転 → 6度</h2>
+<h2><span class="num">3回目の変換で、唯一の普通の変換</span>トルク → 半回転 → 6度</h2>
 <p>ロータにトルクが生じると、私の目には、その以降は、時計作りの普通の作業に過ぎません。ロータは180°まで振動し、ステータのボア内の溝がそれをその位置に保持し、減速機構によりその半回転は60倍に縮められて秒針に、さらに720倍に縮められて時針に変換されます。</p>
 <figure class="fig">
 <svg aria-label="1秒間の動作におけるエネルギー記録" id="ledger" role="img" viewbox="0 0 940 250">
@@ -335,20 +237,15 @@ footer.sitefoot a{color:var(--mint);text-decoration:none}
 </section>
 <!-- ============================================================ 7 -->
 <section>
-<p class="kicker">07 / チェーン、再確認</p>
-<h2>5文</h2>
+<h2><span class="num">チェーン、再確認</span>5文</h2>
 <p>パターン電極に電圧を印加すると、水晶格子がピコメートル（10⁻¹² m）の範囲で歪み、そして、針の中央面で磁場が反転するため、その歪みは伸びではなく、湾曲として現れます。</p>
 <p>駆動信号が運動と同相に到達するため、約5万回のそのピコメートルの推力が累積され、損失が追いつくまで、最終的に先端はちょうど32 768 Hzで約1マイクロメートルの移動を実現します。</p>
 <p>その湾曲によって、同じ電極に電荷が発生し、1つのインバータがそれを増幅して戻し、そのループは自立して維持されます。周波数は、針の幾何学的構造によって決まり、電気的な要素とは無関係です。</p>
 <p>15段のフリップフロップでその周波数を1Hzに分割します。出力は1本の線に電圧のエッジとして現れ、意味のあるエネルギーを含んでいません。それは電池とモーターコイルの間のスイッチを開放するための信号になります。</p>
 <p>12,000回の巻き上げによる電流は、永久磁石ロータに数ミリテスラの磁場を生じ、ロータはその磁場と一致するように回転し、ステータの溝はその半回転後にそのロータを捕らえ、そして電車はその値を6度のダイアルに分割する。</p>
 </section>
-<div class="printonly" style="border-top:1px solid rgba(23,32,29,.16);margin-top:28px;padding-top:10px;
-     font-size:8.5pt;color:#68716d">  教育用回路図。材料定数（d₁₁、水晶の誘電率Eおよびρ、SmCoの残留磁気）は標準値である；
-  電流、ギャップ磁場、および周期あたりの先端変位は、インタラクティブ版のシミュレーションと整合性を保つために、順量的再構築されたものである。
-  『Inside a Quartz Watch』の補足資料。<em>『Quartz Watch の内部』</em>.
-</div>
-</div>
+</article>
+</main>
 <script>
 (() => {
 'use strict';

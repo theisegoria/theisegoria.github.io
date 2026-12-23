@@ -109,6 +109,15 @@ boxes, and figures given room.
   Nowhere else.
 - **Fonts.** Newsreader and Inter come from `assets/fonts/` (SIL Open Font License,
   texts beside the files). No request to another site for a font.
+- **Articles.** A page that is read from top to bottom uses `assets/article.css` and
+  `assets/article.js`: `<main class="article">` holds `<header class="hero">`,
+  `<nav class="toc" data-spy>` and `<article>`. The sheet gives the 40rem column, the
+  contents rail (a sticky bar on a phone), `.key` for the short answer, `.stats`,
+  `.cards`, `.bars`, `.tablewrap` and `.sources`. The script draws SVG figures in the
+  reader's theme and opens a figure larger when it is tapped. Put page-specific rules
+  in one small sheet beside the page, never in a `<style>` block.
+- **Drawings on a cream plate** (the watch labs) set `color-scheme: light` on the
+  drawing, so its labels stay dark in both themes.
 - **Equations fit the screen.** One equation per line, broken to fit 350 px, no
   smaller type and no sideways scrolling: rules in `math-labs/KIT.md`, check
   with `tools/check-fit.cjs`. On pages with their own KaTeX, `assets/math-fit.js`

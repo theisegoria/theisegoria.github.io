@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>リーマン幾何：測地線と曲率 · Isegoria</title><meta name="description" content="滑らかな多様体 \(M\) 上のリーマン計量とは、各接空間 \(T_pM\) 上の内積 \(g_p\) で、\(p\) について滑らかに変わるものです。局所座標では対称な正定値行列 \(g_{ij}(x)\) で表され、これがすべてを測ります。曲線の長さ \(\int\sqrt{g_{ij}\dot x^i\dot x^j}\,dt\)、角度、体積、そして長さの下限としての距離です。空間内の曲面は周りの内積から計量を受け継ぎますが、1854 年の講演でのリーマンの主張は、計量だけで幾何が決まり、次元はいくつでもよく、周りの空間はいらないということでした。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>リーマン幾何：測地線と曲率 · Isegoria</title><meta name="description" content="滑らかな多様体 \(M\) 上のリーマン計量とは、各接空間 \(T_pM\) 上の内積 \(g_p\) で、\(p\) について滑らかに変わるものです。局所座標では対称な正定値行列 \(g_{ij}(x)\) で表され、これがすべてを測ります。曲線の長さ \(\int\sqrt{g_{ij}\dot x^i\dot x^j}\,dt\)、角度、体積、そして長さの下限としての距離です。空間内の曲面は周りの内積から計量を受け継ぎますが、1854 年の講演でのリーマンの主張は、計量だけで幾何が決まり、次元はいくつでもよく、周りの空間はいらないということでした。
 
 曲線に沿ってベクトル場を微分するには、異なる点の接空間を比べる方法が必要です。レヴィ・チヴィタ接続 \(\nabla\) は、計量を保ちねじれのないただ一つの接続で、座標ではクリストッフェル記号 \(\Gamma^k_{ij}=\tfrac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})\) で与えられます。曲線に沿ったベクトル場 \(V\) は \(\nabla_{\dot\gamma}V=0\) のとき平行であるといい、速度が平行な曲線、つまり \(\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0\) を満たす曲線が測地線です。局所的には最短の道で、多様体が許す最もまっすぐな曲線です。指数写像 \(\exp_p\) は、接ベクトル \(v\) を、初速度 \(v\) の測地線に沿って時間 1 だけ進んだ点へ送ります。
 
@@ -13,11 +14,11 @@
 
 ここでの実験では、楕円面とトーラス上の 1 点から測地線を放って指数写像が共役点で折れ重なる様子を見、球面と円錐のループに沿ってベクトルを運んでホロノミーを測り、こぶ・くぼみ・鞍を横切る測地線のビームでヤコビ方程式の働きを見ます。"><link rel="canonical" href="https://theisegoria.github.io/ja/riemannian-geometry/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/riemannian-geometry/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/riemannian-geometry/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/riemannian-geometry/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="riemannian-geometry" data-v="d53d39a5bb" class="ig-site" data-site-kind="editorial" data-site-route="/ja/riemannian-geometry/">
+</head><body data-topic="riemannian-geometry" data-v="d53d39a5bb" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/riemannian-geometry/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

@@ -1,0 +1,15 @@
+/* Drawings of the electricity, quartz, motor supplement; the page itself is /assets/article.css. */
+.quartz-supplement{--gold:light-dark(#9a6e22,#dcb266);--deep:light-dark(#2c6352,#8fcab4);--mint:light-dark(#3f8b70,#9bd4bc);--sig:light-dark(#2b7fa0,#74c0dc);--hot:light-dark(#b0503f,#e59283);--dark:var(--c-ink);--line:var(--c-rule);--sans:var(--f-sans);--serif:var(--f-serif);--mono:var(--f-sans)}
+.quartz-supplement .fig svg text{font-family:var(--f-sans)}
+.quartz-supplement .lbl{font-size:12px;font-weight:600;text-anchor:middle;fill:var(--c-ink)}.quartz-supplement .sub{font-size:11px;text-anchor:middle;fill:var(--c-muted)}
+.quartz-supplement .val{font-size:12px;font-weight:600;text-anchor:middle;fill:var(--gold)}.quartz-supplement .tick{font-size:11px;fill:var(--c-muted);text-anchor:middle}
+.quartz-supplement .ax{stroke:var(--c-faint);stroke-width:1.4;fill:none}.quartz-supplement .gl{stroke:var(--c-rule);stroke-width:1;fill:none}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.quartz-supplement .pwr{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;opacity:.85}.quartz-supplement .trickle{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round}
+.quartz-supplement .info{fill:none;stroke:var(--deep);stroke-width:2;stroke-dasharray:6 6;animation:flow 1.1s linear infinite}.quartz-supplement .bx{fill:var(--c-surface);stroke:var(--c-ink);stroke-width:1.5}
+.quartz-supplement .mono{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.quartz-supplement .ctl{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6);align-items:center;margin:var(--s-4) 0}
+.quartz-supplement .ctl button{min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-control);border-radius:6px;background:none;color:var(--c-ink);font:500 var(--t-ui)/1.2 var(--f-sans);cursor:pointer}
+.quartz-supplement .ctl label{display:grid;grid-template-columns:1fr auto;gap:0 var(--s-3);min-width:min(260px,100%);font:var(--t-ui)/1.4 var(--f-sans)}.quartz-supplement .ctl label b{color:var(--c-accent);font-variant-numeric:tabular-nums}.quartz-supplement .ctl input{grid-column:1/-1;width:100%;accent-color:var(--c-accent)}
+.quartz-supplement .stats small{display:block;font:500 var(--t-label)/1.4 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--c-faint)}.quartz-supplement .stats strong{display:block;font:400 1.5rem/1.2 var(--f-serif)}
+@media(prefers-reduced-motion:reduce){.quartz-supplement .info{animation:none}}

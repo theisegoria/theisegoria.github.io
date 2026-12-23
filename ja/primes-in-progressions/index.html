@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>算術級数中の素数：ディリクレの定理 · Isegoria</title><meta name="description" content="ユークリッドの議論は素数が無限に存在することを示し、その小さな変形で等差数列 \(4n+3\) や \(6n+5\) も扱えます。しかし \(\gcd(a,q)=1\) である一般の等差数列 \(a,\ a+q,\ a+2q,\dots\) に対しては、そのような工夫がうまくいくことは知られていません。それでもディリクレは 1837 年に、これら \(\varphi(q)\) 本の等差数列のどれもが素数を無限に含むことを証明しました。実際には \(\sum_{p\equiv a}1/p\) が発散します。この証明が解析的整数論を生みました。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>算術級数中の素数：ディリクレの定理 · Isegoria</title><meta name="description" content="ユークリッドの議論は素数が無限に存在することを示し、その小さな変形で等差数列 \(4n+3\) や \(6n+5\) も扱えます。しかし \(\gcd(a,q)=1\) である一般の等差数列 \(a,\ a+q,\ a+2q,\dots\) に対しては、そのような工夫がうまくいくことは知られていません。それでもディリクレは 1837 年に、これら \(\varphi(q)\) 本の等差数列のどれもが素数を無限に含むことを証明しました。実際には \(\sum_{p\equiv a}1/p\) が発散します。この証明が解析的整数論を生みました。
 
 証明は、素数が無限にあることのオイラーによる証明を、剰余類ごとに一回ずつ実行するものです。オイラーは、\(\zeta(s)\) が \(s=1\) に極をもつことから、\(s\to1^+\) で \(\sum_p p^{-s}\) が \(\ln\frac1{s-1}\) のようにふるまうことを示しました。一つの類を取り出すために、ディリクレは指標を導入しました。指標とは、単元群 \((\mathbb Z/q\mathbb Z)^\times\) から絶対値 \(1\) の複素数への準同型 \(\chi\) で、\(n\) が \(q\) と共通因数をもつときは \(\chi(n)=0\) と延長したものです。指標は \(\varphi(q)\) 個あり、直交関係 \(\frac1{\varphi(q)}\sum_\chi\overline{\chi(a)}\chi(n)=1\)（\(n\equiv a\pmod q\) のとき）、それ以外は \(0\) を満たします。これは群 \((\mathbb Z/q\mathbb Z)^\times\) 上の有限フーリエ解析です。
 
@@ -13,11 +14,11 @@
 
 ここでの実験では、これらの素数の競争を \(10^6\) まで走らせ、\(q\) を法とする指標とその直交性を 1 の冪根の歩みとして描き、部分和から \(L(1,\chi)\) が現れる様子と、各類にわたる \(1/p\) の和が共通の傾き \(1/\varphi(q)\) で上がっていく様子を観察します。"><link rel="canonical" href="https://theisegoria.github.io/ja/primes-in-progressions/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/primes-in-progressions/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/primes-in-progressions/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/primes-in-progressions/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="primes-in-progressions" data-v="f6874816bb" class="ig-site" data-site-kind="editorial" data-site-route="/ja/primes-in-progressions/">
+</head><body data-topic="primes-in-progressions" data-v="f6874816bb" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/primes-in-progressions/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

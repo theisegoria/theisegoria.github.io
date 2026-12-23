@@ -15,86 +15,15 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <title>ゲームパッドは2005年に凍結した。ハードウェアは凍結していない。</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8; --accent-soft:#1F5FA814;
-    --blue:#2a78d6; --orange:#c8501f; --aqua:#12805a; --violet:#4a3aa7; --red:#c33a39;
-    --f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#69ABE3; --accent-soft:#69ABE31C;
-      --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#69ABE3; --accent-soft:#69ABE31C;
-    --blue:#5c9ce8; --orange:#f08050; --aqua:#3cc493; --violet:#9085e9; --red:#e66767;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(800px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .hero { padding:72px 0 44px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(2rem, 5vw, 3.1rem); line-height:1.08; letter-spacing:-.02em; margin:.3em 0 .35em; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.25; margin:2.6em 0 .7em; letter-spacing:-.01em; }
-  h2 .num { display:block; font-family:var(--f-body); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.5em; }
-  h4 { margin:.2em 0 .45em; font-size:1rem; }
-  .standfirst { font-size:1.14rem; color:var(--muted); font-style:italic; }
-  p { max-width:72ch; }
-  .lede { font-size:1.05rem; }
-  .toc { margin:34px 0 10px; padding:20px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .toc ol { margin:.5em 0 0; padding-left:1.3em; columns:2; column-gap:28px; }
-  .toc li { margin:.28em 0; font-size:.92rem; break-inside:avoid; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  figure { margin:34px 0; }
-  figure svg { display:block; width:100%; height:auto; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:14px 10px; }
-  figcaption { margin-top:10px; font-size:.88rem; color:var(--muted); }
-  figcaption b { color:var(--ink); }
-  .tablewrap { overflow-x:auto; margin:26px 0; }
-  table { border-collapse:collapse; width:100%; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:700; }
-  td.k { font-weight:600; width:30%; }
-  td.n { font-weight:700; white-space:nowrap; width:4.5em; }
-  .verdict { margin:34px 0; padding:22px 24px 8px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
-  .verdict td:nth-child(2) { width:6.5em; }
-  .verdict tr:last-child td { border-bottom:0; }
-  .v { display:inline-block; font-size:.76rem; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
-  .v.hold { color:var(--blue); background:color-mix(in srgb, var(--blue) 14%, transparent); }
-  .v.fail { color:var(--orange); background:color-mix(in srgb, var(--orange) 14%, transparent); }
-  .eras, .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:26px 0; }
-  .era, .card { border:1px solid var(--rule); border-radius:10px; background:var(--surface); padding:16px 18px; }
-  .era.hot { border-color:var(--orange); }
-  .era .label { margin:0; }
-  .era p:not(.label), .card p { margin:0; font-size:.92rem; color:var(--muted); max-width:none; }
-  .aside { border-left:3px solid var(--orange); padding:4px 0 4px 16px; }
-  ol.mech li, ul li { margin-bottom:.7em; }
-  .closer { font-family:var(--f-display); font-size:1.5rem; line-height:1.3; font-weight:600; margin:2.2em 0 0; padding-top:1.1em; border-top:1px solid var(--rule); }
-  .sources { margin-top:60px; padding-top:24px; border-top:1px solid var(--rule); font-size:.86rem; color:var(--muted); }
-  .sources p { max-width:none; }
-  @media (max-width:640px) { figure { overflow-x:auto; } figure svg { min-width:620px; } .toc ol { columns:1; } .eras, .cards { grid-template-columns:1fr; } td.k { width:auto; } }
-
-:root{--f-display:"Hiragino Mincho ProN","Noto Serif CJK JP",serif;--f-body:"Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif} body{line-height:1.85} p{max-width:none} .standfirst{font-style:normal}
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ja/gamepad-froze-in-2005/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/gamepad-froze-in-2005/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/gamepad-froze-in-2005/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/gamepad-froze-in-2005/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/gamepad-froze-in-2005/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -108,9 +37,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">ゲームパッドは2005年に凍結した。ハードウェアは凍結していない。</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">エッセイ / 2026年9月22日</p>
     <h1>ゲームパッドは2005年に凍結した。ハードウェアは凍結していない。</h1>
     <p class="standfirst">ゲームの入力は2000年代半ばに停滞したという主張を、54年分のコントローラーで検証した。レイアウトは凍結し、ゲームはその後に加わったものの大半を実際に使っていない。しかし発明は止まっていない。止まったのは収束である。2005年以降に加わった機能はどれもコンソール3社すべてには届かず、マルチプラットフォームのゲームは新しいセンサーやアクチュエーターをすべてオプションとして扱う。</p>
@@ -119,13 +47,13 @@
       <a class="pill" href="/gamepad-froze-in-2005/gamepad-froze-in-2005-bilingual.pdf" target="_blank" rel="noopener">対訳版 PDF</a>
       <a class="pill" href="/gamepad-froze-in-2005/" hreflang="en" lang="en">English</a>
     </div>
-    <p class="label" style="margin-top:20px">十字キー &middot; アナログスティック &middot; ジャイロとフリックスティック &middot; ボイスコイル触覚 &middot; アダプティブトリガー &middot; Steam Input &middot; プラットフォームの収束</p>
-  </div>
-  <nav class="toc" aria-label="目次">
+    <p class="label">十字キー &middot; アナログスティック &middot; ジャイロとフリックスティック &middot; ボイスコイル触覚 &middot; アダプティブトリガー &middot; Steam Input &middot; プラットフォームの収束</p>
+  </header>
+<nav class="toc" data-spy aria-label="目次">
     <p class="label">目次</p>
     <ol><li><a href="#eras">四つの時代</a></li><li><a href="#grammar">凍結したのは操作の文法である</a></li><li><a href="#sensors">凍結しなかったもの：センサーとアクチュエーター</a></li><li><a href="#convergence">収束の時計</a></li><li><a href="#ignored">ゲームがDualSenseを無視する理由</a></li><li><a href="#motion">モーションとVR：標準にならなかったブーム</a></li><li><a href="#touch">最大の入力の変化はスマートフォンで起きた</a></li><li><a href="#revised">いま擁護する命題</a></li></ol>
   </nav>
-  <article>
+<article>
 <p class="lede"><b>出発点にした命題は単純なものである。ゲームの入力デバイスは2000年代半ばに停滞し、それ以降の本当の革新はDualSenseだけで、しかもほとんどのゲームはそれすら使っていない、というものだ。</b>この命題を、Magnavox Odysseyのダイヤルから2026年のSteam Controllerまで、54年分のハードウェアに照らして検証した。半分は持ちこたえた。ゲームパッドのレイアウトは実際に2005年ごろに固定され、その後に追加された機能の大半を実際にゲームは使っていない。残りの半分は崩れた。ハードウェアは変わり続けていた。止まったのは、新しい機能が全プラットフォームに広まることのほうであり、本稿の残りはその理由を論じる。</p>
 
 <div class="verdict">
@@ -226,7 +154,7 @@
 </div>
 <p class="closer">コントローラーは2005年に進化をやめたのではない。自分自身と足並みを揃えるのをやめたのである。</p>
 
-  </article>
+
   <section class="sources">
 <p class="label">出典</p>
 <p><i><b>歴史とハードウェア：</b> Wikipedia entries for Game controller, D-pad, Nintendo 64 controller, DualShock, Sixaxis, Wii, Wii Remote, Kinect, Joy-Con, Xbox Wireless Controller, Xbox Adaptive Controller, DualSense, Steam Controller (1st generation and 2026), Valve Index, PlayStation VR2, Oculus Touch and Nintendo DS; Digital Game Museum, "Saturn 3D Control Pad"; Meikleham, "How Xbox controllers changed over 25 years", Engadget, 25 August 2026; TheSixthAxis (4 April 2025) and PC Gamer (Bentley, 2 April 2025) on Joy-Con 2 mouse mode; Nintendo, Switch 2 launch release, 5 June 2025; TechPowerUp and Engadget on the 2026 Steam Controller launch; Dexerto on Steam Frame pricing; GamesRadar+ on Sony's buttonless haptic controller patent, 2 February 2026; Pure Xbox and The Verge on the 2026 Xbox controller revision; GameSpot on the "Sebile" FTC leak, September 2023.</i></p>
@@ -236,7 +164,7 @@
 <p><i><b>検証できたこととできなかったこと：</b>図1の分類と図3の3社テストは、これらの出典に対する筆者の読みである。PS5とPCの機能対応数、2018年のPlayStationの割合の食い違い、プレイヤーが機能を切る割合は独立に確認できなかった。Valveはジャイロ利用者の数を公表していない。</i></p>
 
   </section>
-</div>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/gamepad-froze-in-2005/" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

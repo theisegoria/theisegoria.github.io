@@ -90,7 +90,7 @@ html.ig-editorial .pill:hover{border-color:var(--c-rule-strong);color:var(--c-ac
 .ig-site .mechanics-visual,.ig-site .chapter-nav{top:calc(var(--header-h) + 12px)}
 .ig-site .experience{background:var(--c-paper)}
 .ig-site .mechanics-heading,.ig-site .navigation{background:var(--c-paper)}
-.ig-site[data-site-route="/medical-textbook/"]>main,.ig-site[data-site-route="/medical-textbook/"]>footer:not(#ig-footer){max-width:var(--w-text);margin:var(--s-6) auto;padding:0}
+.ig-site[data-site-route="/medical-textbook/"]>main:not(.article),.ig-site[data-site-route="/medical-textbook/"]>footer:not(#ig-footer){max-width:var(--w-text);margin:var(--s-6) auto;padding:0}
 .ig-site[data-site-kind="embed"]>#root,.ig-site[data-site-kind="embed"]>iframe{max-width:1260px;width:calc(100% - 36px);margin:18px auto;display:block;border:0}
 .ig-site[data-site-kind="embed"]>iframe{height:calc(100dvh - 165px);min-height:500px}
 html:not(.ig-embedded) .ig-site[data-site-kind="embed"]>:not(#ig-header):not(#ig-breadcrumb):not(#ig-footer):not(script):not(style):not(.ig-skip):not(#ig-content){width:var(--grid);margin-inline:auto}
@@ -178,6 +178,6 @@ html[lang="ja"] .lab-heading p,html[lang="ja"] .lab-explanation p{line-height:1.
  main :is(select,textarea){font-size:max(1em,16px)}
  main input[type=range]{min-height:44px}
  main :is(nav,.links,.tail) a{min-height:44px;display:inline-flex;align-items:center}
- main :is(label:has(> input[type=checkbox]),label:has(> input[type=radio])){min-height:44px;display:inline-flex;align-items:center;gap:.5em}
+ :where(main label:has(> input[type=checkbox]),main label:has(> input[type=radio])){min-height:44px;display:inline-flex;align-items:center;gap:.5em}
 }
 

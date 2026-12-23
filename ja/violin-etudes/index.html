@@ -12,63 +12,15 @@
   <meta name="theme-color" content="#f7f7f5">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <title>ヴァイオリンのための練習曲集</title>
-<style>
-  :root {
-    --ground:#F7F7F5; --surface:#FFFFFF; --surface-2:#F0F1EC;
-    --ink:#17191B; --muted:#63686D; --rule:#DEE0DC;
-    --accent:#1F5FA8; --accent-soft:#1F5FA814;
-    --f-display:"Hiragino Mincho ProN","Iowan Old Style",Georgia,serif;
-    --f-body:"Hiragino Sans","Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-      --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-      --accent:#69ABE3; --accent-soft:#69ABE31C;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground:#101214; --surface:#181B1E; --surface-2:#1F2327;
-    --ink:#EDEFF1; --muted:#9BA3AA; --rule:#2C3237;
-    --accent:#69ABE3; --accent-soft:#69ABE31C;
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { width:min(820px, var(--grid)); margin-left:max(var(--gutter), calc((100% - var(--w-page)) / 2)); margin-right:auto; }
-  .hero { padding:64px 0 36px; }
-  .label { color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  h1 { font-family:var(--f-display); font-weight:600; font-size:clamp(1.8rem, 4vw, 2.6rem); line-height:1.25; margin:.3em 0 .4em; }
-  h2 { font-family:var(--f-display); font-weight:600; font-size:1.45rem; margin:2.2em 0 .6em; }
-  h3 { font-size:1.05rem; margin:1.8em 0 .5em; }
-  .standfirst { font-size:1.08rem; color:var(--muted); max-width:40em; }
-  .herometa { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
-  .pill { display:inline-block; padding:8px 14px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.9rem; }
-  .pill:hover { border-color:var(--accent); color:var(--accent); }
-  p { max-width:42em; }
-  .etudes { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:20px 0 6px; }
-  .etude { border:1px solid var(--rule); border-radius:12px; background:var(--surface); padding:16px 18px; text-decoration:none; color:var(--ink); display:block; }
-  .etude:hover { border-color:var(--accent); }
-  .etude .n { font-family:var(--f-display); font-size:1.3rem; }
-  .etude .t { display:block; color:var(--muted); font-size:.9rem; margin-top:4px; }
-  .etude .k { display:block; font-size:.8rem; margin-top:8px; color:var(--accent); }
-  table { border-collapse:collapse; width:100%; font-size:.92rem; margin:12px 0 4px; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--rule); }
-  th { font-size:.74rem; letter-spacing:.08em; color:var(--muted); font-weight:700; }
-  td.n { width:2.4em; color:var(--muted); }
-  td.w { width:4em; white-space:nowrap; }
-  .tablewrap { overflow-x:auto; }
-  ol.rules li { margin:.4em 0; }
-  .sources { margin-top:56px; padding-top:22px; border-top:1px solid var(--rule); font-size:.92rem; color:var(--muted); }
-  footer.site { margin:60px 0 40px; color:var(--muted); font-size:.85rem; }
-</style>
 <link rel="canonical" href="https://theisegoria.github.io/ja/violin-etudes/">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/violin-etudes/">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/violin-etudes/">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/violin-etudes/"><script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/violin-etudes/"><link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -82,10 +34,8 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">ヴァイオリンのための練習曲集</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main>
-<div class="wrap">
-
-  <div class="hero">
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero">
     <p class="label">音楽 / 2026年9月15日</p>
     <h1>ヴァイオリンのための練習曲集、第一段階。</h1>
     <p class="standfirst">ミシェル・ソニーのピアノ練習曲集は、一曲ごとに一つの技術目標を掲げ、練習変奏を記譜した二か国語の準備練習の指示ページを添え、最低練習週数を定めている。私はこれと同じ構造で、内容をヴァイオリン初学者が実際に学ぶべきもの、すなわち左手の形、弦ごとの弓の腕の高さ、弓の配分、耳による音程に置き換えたヴァイオリン版を書いている。このページには完成した練習曲を順次掲載する。</p>
@@ -93,10 +43,11 @@
       <a class="pill" href="../../violin-etudes/violin-etudes-01-04.pdf" target="_blank" rel="noopener">練習曲1〜4 · PDF一冊</a>
       <a class="pill" href="#principles">原則</a>
     </div>
-    <p class="label" style="margin-top:18px">手の形 · 弦の高さ · 弓の配分 · 耳による音程 · AMEB予備級〜2級</p>
-  </div>
+    <p class="label">手の形 · 弦の高さ · 弓の配分 · 耳による音程 · AMEB予備級〜2級</p>
+  </header>
 
-  <h2 id="etudes">完成した練習曲</h2>
+<article>
+<h2 id="etudes">完成した練習曲</h2>
   <p>各PDFは2ページで、英語と日本語の指示ページと楽譜からなる。すべての音に運指を記し、弦が変わる箇所には丸囲みの弦名を付してあるので、ページだけで指示が完結する。</p>
   <div class="etudes">
     <a class="etude" href="../../violin-etudes/violin-etude-01.pdf" target="_blank" rel="noopener"><span class="n">練習曲 1</span><span class="t">D線とA線上のニ長調の手の形、弓の配分、肘から導く移弦</span><span class="k">ニ長調、2/4、Andante con calma · 2週間</span></a>
@@ -126,8 +77,7 @@
     <h2 style="font-size:1.1rem;margin-top:0">出典と方法</h2>
     <p>範としたのは Michel Sogny『48 Études de perfectionnement (Premier Niveau) pour piano』（Éditions Musicales Artchipel、2020年2月27日版、ISMN 9790560254876）で、その形式を自分の所蔵本から学んだ。その音楽はここに一切転載していない。技術の順序はAMEBヴァイオリン予備級〜2級のシラバスに従う。音楽は創作である。日本語はまだ日本語を母語とする指導者の校閲を受けておらず、この曲集は完成した課程からではなく一曲ずつ書き進めている。</p>
   </div>
-
-</div>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/violin-etudes/" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

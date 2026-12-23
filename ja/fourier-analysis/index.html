@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>フーリエ解析：波で関数を作る · Isegoria</title><meta name="description" content="フーリエ解析は、関数を波の和として書き表します。周期 \(2\pi\) の関数は周波数 \(k\) ごとに係数 \(\hat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx\) をもち、部分和 \(S_Nf(x)=\sum_{|k|\le N}\hat f(k)e^{ikx}\) ははじめの \(2N+1\) 個の波から \(f\) を組み立て直します。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>フーリエ解析：波で関数を作る · Isegoria</title><meta name="description" content="フーリエ解析は、関数を波の和として書き表します。周期 \(2\pi\) の関数は周波数 \(k\) ごとに係数 \(\hat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx\) をもち、部分和 \(S_Nf(x)=\sum_{|k|\le N}\hat f(k)e^{ikx}\) ははじめの \(2N+1\) 個の波から \(f\) を組み立て直します。
 
 この分野には3つの問いが通っています。部分和はどんな意味で収束するのか。平均の意味では常に収束し、それを述べるのがパーセバルの等式 \(\frac1{2\pi}\int|f|^2=\sum|\hat f(k)|^2\) です。関数のエネルギーは各周波数のエネルギーの和だというのです。各点では、ディリクレの条件のような滑らかさの条件のもとで収束し、跳躍点での極限は中点です。一様収束は \(f\) が十分に連続なときに限られ、跳躍をまたいでは決して起こらず、約 \(9\%\) のギブスの行き過ぎが残ります。
 
@@ -13,11 +14,11 @@
 
 ここでの実験では、調和波から矩形波を作り、関数を別の関数の上で滑らせ、余弦波を折り返し、ディリクレ核とフェイエール核を比べ、ギブス定数とエネルギーの収支を測り、FFT を分解します。"><link rel="canonical" href="https://theisegoria.github.io/ja/fourier-analysis/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/fourier-analysis/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/fourier-analysis/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/fourier-analysis/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="fourier-analysis" data-v="8eceb5642c" class="ig-site" data-site-kind="editorial" data-site-route="/ja/fourier-analysis/">
+</head><body data-topic="fourier-analysis" data-v="8eceb5642c" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/fourier-analysis/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

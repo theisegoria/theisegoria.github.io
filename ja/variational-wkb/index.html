@@ -1,19 +1,20 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>近似法：変分原理とWKB · Isegoria</title><meta name="description" content="厳密に解けるシュレーディンガー方程式はほとんどないので、量子力学は近似の上に成り立っています。その中で最も古い 2 つの方法が今も最も役に立つのは、それぞれが独自の保証を備えているからです。変分原理によれば、どんな試行状態のエネルギー \(\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle\) も、真の基底エネルギー以上です。波動関数の族を推測し、そのパラメーターについて最小化すれば上界が得られ、族を大きくすればそれは良くなる一方です。1929 年のヒレラースから現代の量子化学まで、ヘリウム、分子、固体の基底状態はこうして計算されています。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>近似法：変分原理とWKB · Isegoria</title><meta name="description" content="厳密に解けるシュレーディンガー方程式はほとんどないので、量子力学は近似の上に成り立っています。その中で最も古い 2 つの方法が今も最も役に立つのは、それぞれが独自の保証を備えているからです。変分原理によれば、どんな試行状態のエネルギー \(\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle\) も、真の基底エネルギー以上です。波動関数の族を推測し、そのパラメーターについて最小化すれば上界が得られ、族を大きくすればそれは良くなる一方です。1929 年のヒレラースから現代の量子化学まで、ヘリウム、分子、固体の基底状態はこうして計算されています。
 
 1926 年のヴェンツェル、クラマース、ブリルアンにちなむ WKB 法は反対側から攻めます。ポテンシャルが 1 波長の間にゆっくりとしか変わらないところでは、波は平面波で、その局所的な運動量 \(p(x)=\sqrt{2m(E-V)}\) は古典的な運動量に従います。量子化は昔のボーア・ゾンマーフェルトの規則 \(\oint p\,dx=2\pi\hbar(n+\tfrac12)\) になり、今度はその補正まで導かれます。そして禁止された領域では、同じ推論から、あらゆるトンネル率の背後にある指数関数 \(e^{-\int|p|\,dx/\hbar}\) が得られます。
 
 ここでの実験では、2 パラメーターの試行関数のエネルギー地形を床の上で探り、ある族の井戸でボーア・ゾンマーフェルトの準位を厳密な準位と比べ、二重井戸の障壁を行き来してトンネルする粒子の時間を測ります。"><link rel="canonical" href="https://theisegoria.github.io/ja/variational-wkb/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/variational-wkb/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/variational-wkb/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/variational-wkb/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
-<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
+<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="variational-wkb" data-v="1dfb5107de" class="ig-site" data-site-kind="editorial" data-site-route="/ja/variational-wkb/">
+</head><body data-topic="variational-wkb" data-v="1dfb5107de" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/variational-wkb/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

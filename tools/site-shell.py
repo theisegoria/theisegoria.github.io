@@ -25,15 +25,8 @@ TOKENS=f'''{TOKENS_START}
 {TOKENS_END}'''
 
 def strip_page_fonts(s):
-    """Drop per-page Newsreader and Inter loads (the shell loads them once); keep any other family."""
-    def link(m):
-        tag=m[0]
-        if 'fonts.googleapis.com/css' not in tag:return tag
-        fams=re.findall(r'family=([^&"\']+)',tag)
-        keep=[f for f in fams if not re.match(r'(Newsreader|Inter)(:|$)',f)]
-        if not keep:return ''
-        return re.sub(r'(href=["\'][^"\']*?\?)[^"\']*',lambda h:h[1]+'&'.join('family='+f for f in keep)+'&display=swap',tag)
-    s=re.sub(r'[ \t]*<link\b[^>]*fonts\.googleapis\.com/css[^>]*>[ \t]*\n?',link,s,flags=re.I)
+    """The site serves its own Newsreader and Inter (/assets/fonts/); no page asks Google for a font."""
+    s=re.sub(r'[ \t]*<link\b[^>]*fonts\.googleapis\.com/css[^>]*>[ \t]*\n?','',s,flags=re.I)
     s=re.sub(r'[ \t]*<link\b[^>]*rel=["\']preconnect["\'][^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>[ \t]*\n?','',s,flags=re.I)
     s=re.sub(r'[ \t]*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com["\'][^>]*rel=["\']preconnect["\'][^>]*>[ \t]*\n?','',s,flags=re.I)
     return s
