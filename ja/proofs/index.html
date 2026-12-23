@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>証明：数学者はどう論じるか · Isegoria</title><meta name="description" content="証明とは、有限個の文の列です。各文は仮定、定義、すでに証明された定理のいずれかか、それより前の行から論理の規則で導かれるもので、列は証明すべき命題で終わります。ほとんどの定理は \(\forall x\,(P(x)\Rightarrow Q(x))\) という形をしています。仮定 \(P\) を満たすどの対象についても、結論 \(Q\) が成り立つということです。証明を読むときはそこから始めます。仮定と結論を見つけ、どの対象について「すべての」と言っているのかを確かめ、最初の行を読む前に、どの種類の証明が来るのかを考えます。最初の一文が戦略を告げるからです。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>証明：数学者はどう論じるか · Isegoria</title><meta name="description" content="証明とは、有限個の文の列です。各文は仮定、定義、すでに証明された定理のいずれかか、それより前の行から論理の規則で導かれるもので、列は証明すべき命題で終わります。ほとんどの定理は \(\forall x\,(P(x)\Rightarrow Q(x))\) という形をしています。仮定 \(P\) を満たすどの対象についても、結論 \(Q\) が成り立つということです。証明を読むときはそこから始めます。仮定と結論を見つけ、どの対象について「すべての」と言っているのかを確かめ、最初の行を読む前に、どの種類の証明が来るのかを考えます。最初の一文が戦略を告げるからです。
 
 直接証明は「\(P(x)\) を満たす \(x\) をとる」で始まり、前向きに \(Q(x)\) まで進みます。対偶による証明は「\(Q(x)\) が偽だと仮定する」で始まり、\(\neg P(x)\) を目指します。\(P\Rightarrow Q\) と \(\neg Q\Rightarrow\neg P\) はまったく同じ場合にだけ偽になるので、これで同じ定理が証明されます。背理法は「矛盾を導くために、定理が成り立たないと仮定する」で始まり、ありえないことを導きます。帰納法は基底を確かめ、次に各場合を次の場合へ移す段階を証明します。すべての \(x\) についての命題を否定するには、反例が一つあれば十分で、しかも十分なのはそれだけです。主張に合う例をいくら集めても、全称命題の証明にはなりません。
 
 証明を書くときも同じ文法を使います。変数は使う前に必ず導入し（「\(n\) を奇数とする。すると、ある整数 \(k\) について \(n=2k+1\) である」）、どの戦略を使うかを述べ、各段階がどの定義や結果に基づくかを示し、何を仮定していて何がまだ示されていないのかを読者に伝え続け、最後に目標に達したことを述べます。書かれた証明の試金石は、定義を知っている疑い深い読者が、意図を推測することなくすべての行を確かめられることです。
 
-三つの実験では、初めての証明の大半が使う三つの手を練習します。整数についての本物の命題を使った含意とその仲間の論理、敷き詰めと切手の問題の上でドミノが倒れていく様子として見る通常の帰納法と強い帰納法、そして縮み続ける正方形として描いた、\(\sqrt2\) が無理数であることの最古の証明である無限降下による背理法です。"><link rel="canonical" href="https://theisegoria.github.io/ja/proofs/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/proofs/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/proofs/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/proofs/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+三つの実験では、初めての証明の大半が使う三つの手を練習します。整数についての本物の命題を使った含意とその仲間の論理、敷き詰めと切手の問題の上でドミノが倒れていく様子として見る通常の帰納法と強い帰納法、そして縮み続ける正方形として描いた、\(\sqrt2\) が無理数であることの最古の証明である無限降下による背理法です。"><link rel="canonical" href="https://theisegoria.github.io/ja/proofs/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/proofs/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/proofs/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/proofs/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=cac751c844"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="proofs" data-v="c6bd37a0da" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/proofs/">
+</head><body data-topic="proofs" data-v="c6bd37a0da" class="ig-site" data-site-kind="editorial" data-site-route="/ja/proofs/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

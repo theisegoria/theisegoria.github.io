@@ -418,4 +418,390 @@
       };
     },
   ];
+
+  /* ---------- helpers for experiments 4 to 6 ---------- */
+  // a string plucked to height 1 at a: b_n = 2 sin(n pi a) / (n^2 pi^2 a (1 - a)); the share of the energy in mode n
+  const pluckB = (nn, a) => (2 * Math.sin(nn * PI * a)) / (nn * nn * PI * PI * a * (1 - a));
+  const pluckShare = (nn, a) => (2 * Math.sin(nn * PI * a) ** 2) / (nn * nn * PI * PI * a * (1 - a));
+  const pluckShape = (a, x) => { let y = ((x % 2) + 2) % 2; const s = y > 1 ? -1 : 1; if (y > 1) y = 2 - y; return s * (y <= a ? y / a : (1 - y) / (1 - a)); };   // odd, period 2
+  const NOTE = [[82.41, 'E2'], [110, 'A2'], [146.8, 'D3'], [196, 'G3'], [246.9, 'B3'], [329.6, 'E4'], [440, 'A4'], [659.3, 'E5']];
+  // Gamma on the real axis (Lanczos, g = 7) with the reflection formula
+  const LAN = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  const gam = (x) => { if (x < 0.5) return PI / (Math.sin(PI * x) * gam(1 - x)); let s = LAN[0]; for (let i = 1; i < 9; i++) s += LAN[i] / (x - 1 + i); const t = x + 6.5; return Math.sqrt(TAU) * Math.pow(t, x - 0.5) * Math.exp(-t) * s; };
+  // Gamma(m + 1/2) = (p / q) sqrt(pi), p / q in lowest terms (both are powers of 2 against odd products)
+  const halfGam = (m) => { let p = 1, q = 1; for (let k = 0; k < m; k++) { p *= 2 * k + 1; q *= 2; } for (let k = 0; k > m; k--) { p *= -2; q *= 1 - 2 * k; } return [p, q]; };
+  const rootPi = ([p, q]) => (q === 1 ? `${p === 1 ? '' : p === -1 ? '-' : p}\\sqrt{\\pi}` : `${frac(p, q)}\\sqrt{\\pi}`);
+  const halfTeX = (m) => frac(2 * m + 1, 2);
+  // Ai(x) from its Maclaurin series (good to about 1e-5 at x = -11 and far better nearer 0) and its zeros; WKB levels of the bouncer
+  const airy = (x) => { let f = 1, g = x, sf = 1, sg = x; for (let k = 1; k < 90; k++) { f *= (x * x * x) / ((3 * k - 1) * (3 * k)); g *= (x * x * x) / ((3 * k) * (3 * k + 1)); sf += f; sg += g; } return 0.355028053887817239 * sf - 0.258819403792806798 * sg; };
+  const wkbLev = (nn) => Math.pow(1.5 * PI * (nn - 0.25), 2 / 3);
+  const airyLev = (nn) => { const w = wkbLev(nn); return bisect((e) => airy(-e), w - 0.05, w + 0.05, 80); };
+  const PEV = 0.6016, L0 = 5.87, PLANCK = 4.13567e-15;    // neutron: m g l0 in peV, l0 in micrometers, h in eV s
+
+  /* ---------------- 4. the plucked string ---------------- */
+  Q['specfn-plucked-string'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const [p, q] = r.pick([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [1, 3], [2, 3], [1, 6], [5, 6], [1, 7], [2, 7], [1, 8], [3, 8]]), a = p / q, on = Math.abs(a * 100 - Math.round(a * 100)) < 1e-9;
+        return {
+          q: [`A string of length $1$ is plucked at $a = ${frac(p, q)}$. What is the lowest harmonic number $n$ that does not sound at all?`, `長さ $1$ の弦を $a = ${frac(p, q)}$ ではじきます。まったく鳴らない倍音のうち、最も低いものの番号 $n$ を求めてください。`],
+          a: { type: 'int', v: q },
+          hint: ['Mode $n$ is silent when it has a node at the plucking point, $\\sin(n\\pi a) = 0$.', 'はじいた点に節があるとき、つまり $\\sin(n\\pi a) = 0$ のとき、第 $n$ モードは鳴りません。'],
+          sol: [['The coefficient is $b_n \\propto \\sin(n\\pi a)/n^2$, which vanishes exactly when $na$ is a whole number.', '係数は $b_n \\propto \\sin(n\\pi a)/n^2$ で、$na$ が整数のときにちょうど 0 になります。'],
+            [`$n\\cdot${frac(p, q)}$ is a whole number first at $n = ${q}$. Its multiples $${2 * q}, ${3 * q}, \\dots$ are missing too, and that gap is what the ear hears as the color of this plucking position.`, `$n\\cdot${frac(p, q)}$ が初めて整数になるのは $n = ${q}$ です。その倍数 $${2 * q}, ${3 * q}, \\dots$ も欠け、この欠け方がこのはじく位置の音色になります。`]],
+          set: on ? { kind: 0, a: Math.round(a * 100) / 100, t: 0 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const [f0, nm] = r.pick(NOTE), k = r.int(2, 9), v = k * f0;
+        return {
+          q: [`An ideal string sounds the note ${nm} with fundamental $${n(f0)}\\ \\text{Hz}$. At what frequency does its mode $\\sin(${k}\\pi x)$ vibrate?`, `理想的な弦が ${nm}（基本音 $${n(f0)}\\ \\text{Hz}$）で鳴っています。モード $\\sin(${k}\\pi x)$ の振動数はいくつですか。`],
+          a: { type: 'num', v, rel: 2e-3, unit: ['Hz', 'Hz'] },
+          hint: ['Mode $n$ oscillates as $\\cos(n\\pi t)$: its frequency is $n$ times the fundamental.', '第 $n$ モードは $\\cos(n\\pi t)$ で振動するので、振動数は基本音の $n$ 倍です。'],
+          sol: [[`The eigenvalue is $\\lambda_{${k}} = (${k}\\pi)^2$ and the frequency goes with $\\sqrt{\\lambda}$, so it is $${k}$ times the fundamental.`, `固有値は $\\lambda_{${k}} = (${k}\\pi)^2$ で、振動数は $\\sqrt{\\lambda}$ に比例するので、基本音の $${k}$ 倍です。`],
+            [`$${k}\\times${n(f0)} = ${n(v)}\\ \\text{Hz}$. Whole-number ratios are what make a string sound pitched; a drum, whose eigenvalues are Bessel zeros, has none.`, `$${k}\\times${n(f0)} = ${n(v)}\\ \\text{Hz}$ です。整数比だから弦の音には高さがはっきり聞こえます。固有値がベッセル関数の零点である太鼓には、この整数比がありません。`]],
+          set: { kind: 0, N: k },
+        };
+      }
+      const kind = r.int(0, 2), P3 = [2, 1, 3], nm = [['a triangular pluck, with one corner', '角が一つある三角形のはじき'], ['a block, with two jumps', '跳びが二つある箱形'], ['a smooth bump whose slope is continuous but whose curvature jumps', '傾きは連続で曲率が跳ぶ滑らかなこぶ']][kind];
+      return {
+        q: [`The initial shape is ${nm[0]}. How fast do its sine coefficients $b_n$ fall for large $n$?`, `初期の形は${nm[1]}です。正弦の係数 $b_n$ は、大きな $n$ でどのくらい速く減りますか。`],
+        a: { type: 'choice', opts: [['like $n^{-1}$', '$n^{-1}$ のように'], ['like $n^{-2}$', '$n^{-2}$ のように'], ['like $n^{-3}$', '$n^{-3}$ のように'], ['like $e^{-n}$', '$e^{-n}$ のように']], v: P3[kind] - 1, fixed: true },
+        hint: ['Integrate $\\int f\\sin(n\\pi x)\\,dx$ by parts until a jump appears; each step gains a factor $1/n$.', '$\\int f\\sin(n\\pi x)\\,dx$ を跳びが現れるまで部分積分します。1 回ごとに $1/n$ がつきます。'],
+        sol: [['Integrating by parts moves the derivative onto $f$ and brings out a factor $1/(n\\pi)$ each time; the process stops at the first derivative that jumps.', '部分積分のたびに微分が $f$ に移り、$1/(n\\pi)$ が前に出ます。初めて跳びをもつ導関数のところで止まります。'],
+          [['Here $f$ is continuous and $f\'$ jumps at the corner, so $b_n\\sim n^{-2}$.', 'ここでは $f$ は連続で、$f\'$ が角で跳ぶので $b_n\\sim n^{-2}$ です。'], ['Here $f$ itself jumps, so $b_n\\sim n^{-1}$ and the partial sums overshoot at the edges (Gibbs).', 'ここでは $f$ 自身が跳ぶので $b_n\\sim n^{-1}$ で、部分和は縁で行き過ぎます（ギブス現象）。'], ['Here $f$ and $f\'$ are continuous and $f\'\'$ jumps, so $b_n\\sim n^{-3}$: a few modes are enough.', 'ここでは $f$ と $f\'$ が連続で $f\'\'$ が跳ぶので $b_n\\sim n^{-3}$ で、少ないモードで足ります。']][kind]],
+        set: { kind, N: 20, t: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2), a = r.int(2, 18) * 0.05, A = n(a, 2), aS = Math.round(a * 100) / 100;
+      if (form === 0) {
+        let k; do { k = r.int(1, 7); } while (Math.abs(Math.sin(k * PI * a)) < 1e-9);
+        const v = pluckB(k, a);
+        return {
+          q: [`A string is plucked to height $1$ at $a = ${A}$. Find the coefficient $b_{${k}}$ in $u(x,0) = \\sum b_n\\sin(n\\pi x)$, to four decimals.`, `弦を $a = ${A}$ で高さ $1$ まではじきます。$u(x,0) = \\sum b_n\\sin(n\\pi x)$ の係数 $b_{${k}}$ を小数第 4 位まで求めてください。`],
+          a: { type: 'num', v, tol: 1.01e-4 },
+          hint: ['$b_n = \\dfrac{2\\sin(n\\pi a)}{n^2\\pi^2\\,a(1-a)}$.', '$b_n = \\dfrac{2\\sin(n\\pi a)}{n^2\\pi^2\\,a(1-a)}$ です。'],
+          sol: [[`Two integrations by parts leave only the corner, where the slope drops from $1/a$ to $-1/(1-a)$, so $b_n = 2\\sin(n\\pi a)/\\bigl(n^2\\pi^2a(1-a)\\bigr)$.`, `部分積分を 2 回行うと、傾きが $1/a$ から $-1/(1-a)$ へ落ちる角だけが残り、$b_n = 2\\sin(n\\pi a)/\\bigl(n^2\\pi^2a(1-a)\\bigr)$ です。`],
+            [`$\\sin(${n(k * a, 2)}\\pi) = ${n(Math.sin(k * PI * a), 4)}$ and $${k * k}\\pi^2\\cdot${A}\\cdot${n(1 - a, 2)} = ${n(k * k * PI * PI * a * (1 - a), 4)}$.`, `$\\sin(${n(k * a, 2)}\\pi) = ${n(Math.sin(k * PI * a), 4)}$、$${k * k}\\pi^2\\cdot${A}\\cdot${n(1 - a, 2)} = ${n(k * k * PI * PI * a * (1 - a), 4)}$ です。`],
+            [`$b_{${k}} = ${n(v, 4)}$. ${v < 0 ? 'The minus sign means this mode starts with its first loop below the axis.' : 'A positive sign means this mode starts with its first loop above the axis.'}`, `$b_{${k}} = ${n(v, 4)}$ です。${v < 0 ? '負の符号は、このモードの最初の山が軸の下から始まることを表します。' : '正の符号は、このモードの最初の山が軸の上から始まることを表します。'}`]],
+          set: { kind: 0, a: aS, N: k, t: 0 },
+        };
+      }
+      if (form === 1) {
+        let k; do { k = r.int(1, 4); } while (Math.abs(Math.sin(k * PI * a)) < 1e-9);
+        const v = 100 * pluckShare(k, a);
+        return {
+          q: [`A string is plucked at $a = ${A}$. What percentage of its energy is in mode $${k}$?`, `弦を $a = ${A}$ ではじきます。エネルギーの何パーセントが第 $${k}$ モードにありますか。`],
+          a: { type: 'num', v, tol: Math.max(0.02, 0.005 * v), unit: ['%', '%'] },
+          hint: ['Mode $n$ holds $(n\\pi b_n)^2/4$; the whole string holds $\\tfrac12\\int f\'^2\\,dx = \\dfrac{1}{2a(1-a)}$.', '第 $n$ モードは $(n\\pi b_n)^2/4$ を、弦全体は $\\tfrac12\\int f\'^2\\,dx = \\dfrac{1}{2a(1-a)}$ をもちます。'],
+          sol: [[`$b_{${k}} = ${n(pluckB(k, a), 4)}$, so the mode holds $(${k}\\pi b_{${k}})^2/4 = ${n(Math.pow(k * PI * pluckB(k, a), 2) / 4, 4)}$.`, `$b_{${k}} = ${n(pluckB(k, a), 4)}$ なので、このモードは $(${k}\\pi b_{${k}})^2/4 = ${n(Math.pow(k * PI * pluckB(k, a), 2) / 4, 4)}$ をもちます。`],
+            [`The total is $\\dfrac{1}{2\\cdot${A}\\cdot${n(1 - a, 2)}} = ${n(1 / (2 * a * (1 - a)), 4)}$, the work done in pulling the string aside.`, `全体は $\\dfrac{1}{2\\cdot${A}\\cdot${n(1 - a, 2)}} = ${n(1 / (2 * a * (1 - a)), 4)}$ で、弦を引くのにした仕事です。`],
+            [`The share is $${n(v, 2)}\\%$. It stays there forever: in the ideal string the modes never exchange energy.`, `割合は $${n(v, 2)}\\%$ です。理想的な弦ではモードはエネルギーをやりとりしないので、この割合はずっと変わりません。`]],
+          set: { kind: 0, a: aS, N: k, t: 0 },
+        };
+      }
+      const x = r.int(2, 18) * 0.05, t = r.int(1, 19) * 0.05, p = pluckShape(a, x - t), q = pluckShape(a, x + t), v = 0.5 * (p + q), xm = Math.round((x - t) * 100) / 100, xp = Math.round((x + t) * 100) / 100;
+      return {
+        q: [`A string is plucked to height $1$ at $a = ${A}$ and released at $t = 0$ (wave speed $1$, length $1$). Where is the point $x = ${n(x, 2)}$ at time $t = ${n(t, 2)}$? Give $u$ to three decimals.`, `弦を $a = ${A}$ で高さ $1$ まではじき、$t = 0$ に放します（波の速さ $1$、長さ $1$）。時刻 $t = ${n(t, 2)}$ での点 $x = ${n(x, 2)}$ の変位 $u$ を小数第 3 位まで求めてください。`],
+        a: { type: 'num', v, tol: 1.1e-3 },
+        hint: ['Use $u = \\tfrac12\\bigl(F(x-t)+F(x+t)\\bigr)$, where $F$ continues the shape as an odd function of period $2$.', '$u = \\tfrac12\\bigl(F(x-t)+F(x+t)\\bigr)$ を使います。$F$ は形を周期 $2$ の奇関数として延ばしたものです。'],
+        sol: [[`The two copies are read at $x-t = ${n(xm, 2)}$ and $x+t = ${n(xp, 2)}$${xm < 0 || xp > 1 ? '; outside $[0,1]$ use $F(-x) = -F(x)$ and $F(2-x) = -F(x)$' : ''}.`, `二つのコピーを $x-t = ${n(xm, 2)}$ と $x+t = ${n(xp, 2)}$ で読みます。${xm < 0 || xp > 1 ? '$[0,1]$ の外では $F(-x) = -F(x)$ と $F(2-x) = -F(x)$ を使います。' : ''}`],
+          [`$F(${n(xm, 2)}) = ${n(p, 4)}$ and $F(${n(xp, 2)}) = ${n(q, 4)}$.`, `$F(${n(xm, 2)}) = ${n(p, 4)}$、$F(${n(xp, 2)}) = ${n(q, 4)}$ です。`],
+          [`$u = ${n(v, 4)}$. The infinite sum $\\sum b_n\\sin(n\\pi x)\\cos(n\\pi t)$ gives exactly this number, because $\\sin A\\cos B$ is half a sum of two sines.`, `$u = ${n(v, 4)}$ です。$\\sin A\\cos B$ は二つの正弦の和の半分なので、無限和 $\\sum b_n\\sin(n\\pi x)\\cos(n\\pi t)$ もちょうどこの値になります。`]],
+        set: { kind: 0, a: aS, t: Math.round(t * 100) / 100, N: 40 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const a = r.pick([0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]), rat = Math.cos(PI * a) / 2, R = Number(rat.toFixed(4)), v = Math.acos(2 * R) / PI;
+        return {
+          q: [`A recording of an ideal plucked string gives $b_2/b_1 = ${n(R, 4)}$. Where was it plucked? Give $a$ to two decimals.`, `理想的な弦をはじいた録音から $b_2/b_1 = ${n(R, 4)}$ がわかりました。はじいた位置 $a$ を小数第 2 位まで求めてください。`],
+          a: { type: 'num', v, tol: 5.1e-3 },
+          hint: ['Take the ratio of the two coefficients and use $\\sin2\\theta = 2\\sin\\theta\\cos\\theta$.', '二つの係数の比をとり、$\\sin2\\theta = 2\\sin\\theta\\cos\\theta$ を使います。'],
+          sol: [['$\\dfrac{b_2}{b_1} = \\dfrac{\\sin(2\\pi a)}{4\\sin(\\pi a)} = \\tfrac12\\cos(\\pi a)$: the unknown height of the pluck cancels.', '$\\dfrac{b_2}{b_1} = \\dfrac{\\sin(2\\pi a)}{4\\sin(\\pi a)} = \\tfrac12\\cos(\\pi a)$ で、未知のはじきの高さは消えます。'],
+            [`So $\\cos(\\pi a) = ${n(2 * R, 4)}$ and $a = \\arccos(${n(2 * R, 4)})/\\pi = ${n(v, 3)}$.`, `したがって $\\cos(\\pi a) = ${n(2 * R, 4)}$、$a = \\arccos(${n(2 * R, 4)})/\\pi = ${n(v, 3)}$ です。`],
+            [`${a < 0.5 ? 'A positive ratio means the pluck was nearer $x = 0$.' : 'A negative ratio means the pluck was nearer $x = 1$.'} The sign is lost if only loudness $|b_n|$ is recorded, and then $a$ and $1-a$ sound the same.`, `${a < 0.5 ? '比が正なので、はじいた位置は $x = 0$ の側です。' : '比が負なので、はじいた位置は $x = 1$ の側です。'}音の大きさ $|b_n|$ だけを録ると符号は失われ、$a$ と $1-a$ は同じ音になります。`]],
+          set: { kind: 0, a, N: 2, t: 0 },
+        };
+      }
+      if (form === 1) {
+        const c = r.int(1, 9);
+        return {
+          q: [`The string starts from the parabola $f(x) = ${c === 1 ? '' : c}x(1-x)$. Find $b_n$ for odd $n$, as a formula in $n$.`, `弦が放物線 $f(x) = ${c === 1 ? '' : c}x(1-x)$ から動き始めます。奇数の $n$ に対する $b_n$ を $n$ の式で求めてください。`],
+          a: { type: 'expr', v: `${8 * c}/(n^3*pi^3)`, vars: ['n'], dom: { n: [1, 9] }, lhs: ['$b_n =$', '$b_n =$'] },
+          hint: ['Integrate by parts twice: $f$ vanishes at both ends and $f\'\'$ is constant.', '部分積分を 2 回行います。$f$ は両端で 0、$f\'\'$ は定数です。'],
+          sol: [[`Since $f(0) = f(1) = 0$, two integrations by parts give $b_n = -\\dfrac{2}{n^2\\pi^2}\\int_0^1 f\'\'\\sin(n\\pi x)\\,dx$ with $f\'\' = ${-2 * c}$.`, `$f(0) = f(1) = 0$ なので、部分積分を 2 回行うと $f\'\' = ${-2 * c}$ として $b_n = -\\dfrac{2}{n^2\\pi^2}\\int_0^1 f\'\'\\sin(n\\pi x)\\,dx$ です。`],
+            [`$\\int_0^1\\sin(n\\pi x)\\,dx = \\dfrac{1-\\cos n\\pi}{n\\pi}$, which is $\\dfrac{2}{n\\pi}$ for odd $n$ and $0$ for even $n$.`, `$\\int_0^1\\sin(n\\pi x)\\,dx = \\dfrac{1-\\cos n\\pi}{n\\pi}$ で、奇数の $n$ では $\\dfrac{2}{n\\pi}$、偶数では $0$ です。`],
+            [`So $b_n = \\dfrac{${8 * c}}{n^3\\pi^3}$. The cube comes from the ends: continued as an odd function, the parabola has a jump in curvature at $x = 0$ and $x = 1$.`, `したがって $b_n = \\dfrac{${8 * c}}{n^3\\pi^3}$ です。3 乗になるのは端のためです。奇関数として延ばすと、放物線の曲率は $x = 0$ と $x = 1$ で跳びます。`]],
+        };
+      }
+      let a, pct, N, s0, s1;
+      do { a = r.int(2, 18) * 0.05; pct = r.pick([75, 80, 85, 90, 92, 94, 95, 96]); let s = 0; N = 0; s1 = 0; while (100 * s1 < pct) { N++; s0 = s1; s1 += pluckShare(N, a); } } while (100 * s1 - pct < 0.08 || pct - 100 * s0 < 0.08 || N > 30);
+      return {
+        q: [`A string is plucked at $a = ${n(a, 2)}$. What is the smallest $N$ for which the first $N$ modes hold at least $${pct}\\%$ of the energy?`, `弦を $a = ${n(a, 2)}$ ではじきます。最初の $N$ 個のモードがエネルギーの $${pct}\\%$ 以上をもつ、最小の $N$ を求めてください。`],
+        a: { type: 'int', v: N },
+        hint: ['The share of mode $n$ is $\\dfrac{2\\sin^2(n\\pi a)}{n^2\\pi^2a(1-a)}$; add the shares up.', '第 $n$ モードの割合は $\\dfrac{2\\sin^2(n\\pi a)}{n^2\\pi^2a(1-a)}$ です。これを足していきます。'],
+        sol: [[`Dividing $(n\\pi b_n)^2/4$ by the total $\\dfrac{1}{2a(1-a)}$ gives the share $\\dfrac{2\\sin^2(n\\pi a)}{n^2\\pi^2a(1-a)}$, and Parseval says the shares add up to $1$.`, `$(n\\pi b_n)^2/4$ を全体 $\\dfrac{1}{2a(1-a)}$ で割ると割合 $\\dfrac{2\\sin^2(n\\pi a)}{n^2\\pi^2a(1-a)}$ になり、パーセバルの等式から割合の和は $1$ です。`],
+          [N > 1 ? `The first $${N - 1}$ mode${N === 2 ? ' holds' : 's hold'} $${n(100 * s0, 2)}\\%$, and adding mode $${N}$ makes it $${n(100 * s1, 2)}\\%$.` : `The fundamental alone holds $${n(100 * s1, 2)}\\%$.`, N > 1 ? `最初の $${N - 1}$ 個で $${n(100 * s0, 2)}\\%$、第 $${N}$ モードを加えると $${n(100 * s1, 2)}\\%$ になります。` : `基本音だけで $${n(100 * s1, 2)}\\%$ をもちます。`],
+          [`So $N = ${N}$. The missing energy falls only like $1/N$, more slowly than the mean error, because energy weighs each mode by $n^2$.`, `したがって $N = ${N}$ です。エネルギーは各モードに $n^2$ の重みをつけるので、足りない分は $1/N$ のようにしか減らず、平均誤差より遅くなります。`]],
+        set: { kind: 0, a: Math.round(a * 100) / 100, N, t: 0 },
+      };
+    },
+  ];
+
+  /* ---------------- 5. the Gamma function ---------------- */
+  Q['specfn-gamma'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const m = r.int(2, 8), v = fact(m - 1);
+        return {
+          q: [`What is $\\Gamma(${m})$?`, `$\\Gamma(${m})$ はいくつですか。`],
+          a: { type: 'int', v },
+          hint: ['$\\Gamma(n+1) = n!$, so the argument is one more than the factorial.', '$\\Gamma(n+1) = n!$ なので、引数は階乗より 1 大きくなります。'],
+          sol: [['Starting from $\\Gamma(1) = 1$, the recurrence $\\Gamma(z+1) = z\\,\\Gamma(z)$ gives $\\Gamma(n) = (n-1)!$.', '$\\Gamma(1) = 1$ から漸化式 $\\Gamma(z+1) = z\\,\\Gamma(z)$ を使うと $\\Gamma(n) = (n-1)!$ です。'],
+            [`$\\Gamma(${m}) = ${m - 1}! = ${v}$. The shift by one is a convention, but it puts the first pole of $\\Gamma$ at $0$.`, `$\\Gamma(${m}) = ${m - 1}! = ${v}$ です。1 だけずれるのは慣習ですが、そのおかげで $\\Gamma$ の最初の極が $0$ に来ます。`]],
+          set: m <= 4 ? { view: 0, zx: m, zy: 0 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const x = r.pick([1.2, 1.3, 1.4, 1.6, 1.7, 1.8, 2.2, 2.3, 2.4, 2.6, 2.7, 3.2]), G = Number(gam(x).toFixed(4)), v = x * G;
+        return {
+          q: [`Given $\\Gamma(${n(x)}) = ${n(G, 4)}$, find $\\Gamma(${n(x + 1)})$ to three decimals.`, `$\\Gamma(${n(x)}) = ${n(G, 4)}$ を使って、$\\Gamma(${n(x + 1)})$ を小数第 3 位まで求めてください。`],
+          a: { type: 'num', v, tol: 1.2e-3 },
+          hint: ['Use $\\Gamma(z+1) = z\\,\\Gamma(z)$.', '$\\Gamma(z+1) = z\\,\\Gamma(z)$ を使います。'],
+          sol: [[`$\\Gamma(${n(x + 1)}) = ${n(x)}\\cdot\\Gamma(${n(x)})$.`, `$\\Gamma(${n(x + 1)}) = ${n(x)}\\cdot\\Gamma(${n(x)})$ です。`],
+            [`$${n(x)}\\cdot${n(G, 4)} = ${n(v, 4)}$. A table of $\\Gamma$ on one interval of length $1$ is therefore a table for the whole real line.`, `$${n(x)}\\cdot${n(G, 4)} = ${n(v, 4)}$ です。長さ $1$ の区間の数表があれば、実数全体の値がわかることになります。`]],
+          set: x + 1 <= 4.5 ? { view: 0, zx: Math.round((x + 1) * 20) / 20, zy: 0 } : undefined,
+        };
+      }
+      const k = r.int(0, 4), wrong = r.shuffle([[k + 1, ''], [-(2 * k + 1) / 2, ''], [k + 1.5, '']]).map(([x]) => x);
+      return {
+        q: ['At which of these points does $\\Gamma$ have a pole?', '次のうち、$\\Gamma$ が極をもつ点はどれですか。'],
+        a: { type: 'choice', opts: [[`$z = ${-k}$`, `$z = ${-k}$`], ...wrong.map((x) => [`$z = ${n(x)}$`, `$z = ${n(x)}$`])], v: 0 },
+        hint: ['Run $\\Gamma(z) = \\Gamma(z+1)/z$ backward and see where a division by zero happens.', '$\\Gamma(z) = \\Gamma(z+1)/z$ を逆向きに使い、0 で割ることになる場所を探します。'],
+        sol: [['$\\Gamma(z) = \\Gamma(z+1)/z$ is infinite at $z = 0$, and each step to the left repeats the pole at $-1, -2, \\dots$.', '$\\Gamma(z) = \\Gamma(z+1)/z$ は $z = 0$ で無限大になり、左へ 1 進むごとに $-1, -2, \\dots$ で極がくり返されます。'],
+          [`So $z = ${-k}$ is a pole, with residue $(-1)^{${k}}/${k}! = ${frac(k % 2 ? -1 : 1, fact(k))}$. Halfway between two poles the value is finite, and at positive integers it is a factorial.`, `したがって $z = ${-k}$ が極で、留数は $(-1)^{${k}}/${k}! = ${frac(k % 2 ? -1 : 1, fact(k))}$ です。二つの極の中間では有限で、正の整数では階乗です。`]],
+        set: { view: 0, zx: -k, zy: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 3);
+      if (form === 0) {
+        const m = r.pick([-4, -3, -2, -1, 1, 2, 3, 4]), c = halfGam(m), v = (c[0] / c[1]) * Math.sqrt(PI), x = m + 0.5;
+        const steps = m > 0 ? Array.from({ length: m }, (_, i) => frac(2 * (m - i) - 1, 2)).join('\\cdot') : null;
+        return {
+          q: [`Find $\\Gamma\\bigl(${halfTeX(m)}\\bigr)$ exactly.`, `$\\Gamma\\bigl(${halfTeX(m)}\\bigr)$ の厳密な値を求めてください。`],
+          a: { type: 'num', v, rel: 2e-3, show: rootPi(c) },
+          hint: ['Start from $\\Gamma(\\tfrac12) = \\sqrt\\pi$ and use the recurrence.', '$\\Gamma(\\tfrac12) = \\sqrt\\pi$ から始めて漸化式を使います。'],
+          sol: [m > 0 ? [`Step down with $\\Gamma(z) = (z-1)\\,\\Gamma(z-1)$: $\\Gamma\\bigl(${halfTeX(m)}\\bigr) = ${steps}\\cdot\\sqrt\\pi$.`, `$\\Gamma(z) = (z-1)\\,\\Gamma(z-1)$ で下がると $\\Gamma\\bigl(${halfTeX(m)}\\bigr) = ${steps}\\cdot\\sqrt\\pi$ です。`]
+            : [`Step to the left with $\\Gamma(z) = \\Gamma(z+1)/z$, dividing by $${Array.from({ length: -m }, (_, i) => frac(-2 * i - 1, 2)).join('$, $')}$ in turn.`, `$\\Gamma(z) = \\Gamma(z+1)/z$ で左へ進み、$${Array.from({ length: -m }, (_, i) => frac(-2 * i - 1, 2)).join('$、$')}$ で順に割ります。`],
+          [`This is $${rootPi(c)} \\approx ${n(v, 4)}$. ${m > 0 ? 'Half-integer values like this give the volumes of balls in odd dimensions.' : `The sign is $(-1)^{${-m}}$, because each pole passed on the way flips it.`}`, `これは $${rootPi(c)} \\approx ${n(v, 4)}$ です。${m > 0 ? 'このような半整数での値から、奇数次元の球の体積が求まります。' : `極を一つ越えるごとに符号が変わるので、符号は $(-1)^{${-m}}$ です。`}`]],
+          set: Math.abs(x) <= 4.5 ? { view: 0, zx: x, zy: 0 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const y = r.int(4, 30) * 0.05, v = Math.sqrt(PI / (y * Math.sinh(PI * y)));
+        return {
+          q: [`Find $|\\Gamma(${n(y, 2)}\\,i)|$ from $|\\Gamma(iy)|^2 = \\dfrac{\\pi}{y\\sinh\\pi y}$, to three decimals.`, `$|\\Gamma(iy)|^2 = \\dfrac{\\pi}{y\\sinh\\pi y}$ を使って、$|\\Gamma(${n(y, 2)}\\,i)|$ を小数第 3 位まで求めてください。`],
+          a: { type: 'num', v, tol: Math.max(1.1e-3, 1e-3 * v) },
+          hint: ['$\\sinh x = \\tfrac12(e^x - e^{-x})$. Do not forget the square root.', '$\\sinh x = \\tfrac12(e^x - e^{-x})$ です。平方根を忘れないでください。'],
+          sol: [[`$\\sinh(${n(PI * y, 4)}) = ${n(Math.sinh(PI * y), 4)}$, so $|\\Gamma|^2 = \\pi/${n(y * Math.sinh(PI * y), 4)} = ${n(v * v, 4)}$.`, `$\\sinh(${n(PI * y, 4)}) = ${n(Math.sinh(PI * y), 4)}$ なので $|\\Gamma|^2 = \\pi/${n(y * Math.sinh(PI * y), 4)} = ${n(v * v, 4)}$ です。`],
+            [`$|\\Gamma(${n(y, 2)}\\,i)| = ${n(v, 4)}$. Near $0$ this is $1/y$, the pole; far up the axis it dies like $e^{-\\pi y/2}$.`, `$|\\Gamma(${n(y, 2)}\\,i)| = ${n(v, 4)}$ です。$0$ の近くでは極の $1/y$ で、軸を上へ進むと $e^{-\\pi y/2}$ のように消えます。`]],
+          set: { view: 0, zx: 0, zy: Math.round(y * 100) / 100 },
+        };
+      }
+      if (form === 2) {
+        const s = r.int(2, 6), k = r.int(2, 5), v = fact(s - 1) / Math.pow(k, s);
+        return {
+          q: [`Evaluate $\\displaystyle\\int_0^\\infty t^{${s - 1}}e^{-${k}t}\\,dt$.`, `$\\displaystyle\\int_0^\\infty t^{${s - 1}}e^{-${k}t}\\,dt$ を求めてください。`],
+          a: { type: 'num', v, rel: 2e-3, show: frac(fact(s - 1), Math.pow(k, s)) },
+          hint: ['Substitute $u = at$ to bring the integral to the definition of $\\Gamma$.', '$u = at$ と置換して $\\Gamma$ の定義に直します。'],
+          sol: [[`With $u = ${k}t$ the integral becomes $${k}^{-${s}}\\int_0^\\infty u^{${s - 1}}e^{-u}\\,du = \\Gamma(${s})/${k}^{${s}}$.`, `$u = ${k}t$ とおくと、積分は $${k}^{-${s}}\\int_0^\\infty u^{${s - 1}}e^{-u}\\,du = \\Gamma(${s})/${k}^{${s}}$ になります。`],
+            [`$\\Gamma(${s}) = ${fact(s - 1)}$, so the value is $${frac(fact(s - 1), Math.pow(k, s))}$. This is the Laplace transform of $t^{${s - 1}}$ at $${k}$, and the constant that normalizes a gamma distribution.`, `$\\Gamma(${s}) = ${fact(s - 1)}$ なので、値は $${frac(fact(s - 1), Math.pow(k, s))}$ です。これは $t^{${s - 1}}$ のラプラス変換の $${k}$ での値で、ガンマ分布を規格化する定数でもあります。`]],
+        };
+      }
+      const k = r.int(0, 5), v = (k % 2 ? -1 : 1) / fact(k);
+      return {
+        q: [`What is the residue of $\\Gamma$ at its pole $z = ${-k}$?`, `極 $z = ${-k}$ での $\\Gamma$ の留数を求めてください。`],
+        a: { type: 'num', v, rel: 2e-3, show: frac(k % 2 ? -1 : 1, fact(k)) },
+        hint: ['Write $\\Gamma(z) = \\dfrac{\\Gamma(z+k+1)}{z(z+1)\\cdots(z+k)}$ and look at the last factor.', '$\\Gamma(z) = \\dfrac{\\Gamma(z+k+1)}{z(z+1)\\cdots(z+k)}$ と書いて、最後の因子に注目します。'],
+        sol: [[`Applying the recurrence $${k + 1}$ time${k ? 's' : ''} isolates the factor that vanishes at $z = ${-k}$; the numerator there is $\\Gamma(1) = 1$.`, `漸化式を $${k + 1}$ 回使うと、$z = ${-k}$ で 0 になる因子が分離できます。そこでの分子は $\\Gamma(1) = 1$ です。`],
+          [k ? `The other factors are $(-${k})(-${k}+1)\\cdots(-1) = (-1)^{${k}}\\,${k}!$, so the residue is $${frac(k % 2 ? -1 : 1, fact(k))}$. The towers in the figure get thinner to the left because of this factorial.` : 'No other factor is left, so the residue is $1$: near the origin $\\Gamma(z)\\approx1/z$.', k ? `残りの因子は $(-${k})(-${k}+1)\\cdots(-1) = (-1)^{${k}}\\,${k}!$ なので、留数は $${frac(k % 2 ? -1 : 1, fact(k))}$ です。図の塔が左へ行くほど細くなるのは、この階乗のためです。` : 'ほかの因子はないので、留数は $1$ です。原点の近くでは $\\Gamma(z)\\approx1/z$ です。']],
+        set: k <= 4 ? { view: 0, zx: -k, zy: 0 } : undefined,
+      };
+    },
+    (r) => {
+      const form = r.int(0, 3);
+      if (form === 0) {
+        const m = r.int(0, 3), [p, q] = halfGam(m), c = p / (2 * q);
+        return {
+          q: [`For $a > 0$, find $\\displaystyle\\int_0^\\infty ${m === 0 ? '' : `x^{${2 * m}}`}e^{-ax^2}\\,dx$ as a formula in $a$.`, `$a > 0$ とします。$\\displaystyle\\int_0^\\infty ${m === 0 ? '' : `x^{${2 * m}}`}e^{-ax^2}\\,dx$ を $a$ の式で求めてください。`],
+          a: { type: 'expr', v: `${p}/${2 * q}*sqrt(pi)/a^(${2 * m + 1}/2)`, vars: ['a'] },
+          hint: ['Substitute $t = ax^2$; the integral becomes a Gamma function at a half-integer.', '$t = ax^2$ と置換すると、半整数でのガンマ関数になります。'],
+          sol: [[`With $t = ax^2$, $dx = \\dfrac{dt}{2\\sqrt{at}}$, so the integral is $\\dfrac{1}{2a^{${frac(2 * m + 1, 2)}}}\\,\\Gamma\\bigl(${halfTeX(m)}\\bigr)$.`, `$t = ax^2$、$dx = \\dfrac{dt}{2\\sqrt{at}}$ なので、積分は $\\dfrac{1}{2a^{${frac(2 * m + 1, 2)}}}\\,\\Gamma\\bigl(${halfTeX(m)}\\bigr)$ です。`],
+            [`$\\Gamma\\bigl(${halfTeX(m)}\\bigr) = ${rootPi([p, q])}$ gives $${frac(p, 2 * q)}\\,\\sqrt\\pi\\;a^{-${2 * m + 1}/2}$; at $a = 1$ it is $${n(c * Math.sqrt(PI), 4)}$. ${m === 0 ? 'The bell curve integrates to $\\sqrt\\pi$ over the whole line because $\\Gamma(\\tfrac12) = \\sqrt\\pi$.' : 'At $a = \\tfrac12$ these integrals give the even moments of the normal distribution.'}`, `$\\Gamma\\bigl(${halfTeX(m)}\\bigr) = ${rootPi([p, q])}$ から $${frac(p, 2 * q)}\\,\\sqrt\\pi\\;a^{-${2 * m + 1}/2}$ で、$a = 1$ では $${n(c * Math.sqrt(PI), 4)}$ です。${m === 0 ? '釣鐘形の曲線の実数全体での積分が $\\sqrt\\pi$ になるのは、$\\Gamma(\\tfrac12) = \\sqrt\\pi$ だからです。' : '$a = \\tfrac12$ とすると、正規分布の偶数次のモーメントが求まります。'}`]],
+        };
+      }
+      if (form === 1) {
+        let N, lg; do { N = r.int(15, 200); lg = 0; for (let k = 2; k <= N; k++) lg += Math.log10(k); } while (lg % 1 < 0.05 || lg % 1 > 0.95);
+        const st = (N * Math.log(N) - N + 0.5 * Math.log(TAU * N)) / Math.LN10, v = Math.floor(lg) + 1;
+        return {
+          q: [`Use Stirling's formula to find how many decimal digits $${N}!$ has.`, `スターリングの公式を使って、$${N}!$ が 10 進法で何桁の数かを求めてください。`],
+          a: { type: 'int', v },
+          hint: ['$N! \\approx \\sqrt{2\\pi N}\\,(N/e)^N$. Take $\\log_{10}$; the number of digits is one more than its integer part.', '$N! \\approx \\sqrt{2\\pi N}\\,(N/e)^N$ の $\\log_{10}$ をとります。桁数はその整数部分に 1 を足したものです。'],
+          sol: [[`$\\log_{10}(${N}/e) = ${n(Math.log10(N / Math.E), 5)}$ and $${N}$ times that is $${n(N * Math.log10(N / Math.E), 3)}$.`, `$\\log_{10}(${N}/e) = ${n(Math.log10(N / Math.E), 5)}$ で、その $${N}$ 倍は $${n(N * Math.log10(N / Math.E), 3)}$ です。`],
+            [`Adding $\\tfrac12\\log_{10}(2\\pi\\cdot${N}) = ${n(0.5 * Math.log10(TAU * N), 3)}$ gives $\\log_{10}${N}! \\approx ${n(st, 3)}$, so $${N}!$ has $${v}$ digits.`, `$\\tfrac12\\log_{10}(2\\pi\\cdot${N}) = ${n(0.5 * Math.log10(TAU * N), 3)}$ を加えると $\\log_{10}${N}! \\approx ${n(st, 3)}$ なので、$${N}!$ は $${v}$ 桁です。`],
+            [`The formula is low by a factor of about $1 + \\tfrac{1}{12\\cdot${N}}$, which moves the logarithm by only $${sig(1 / (12 * N * Math.LN10), 2)}$: far too little to change the digit count.`, `公式はおよそ $1 + \\tfrac{1}{12\\cdot${N}}$ 倍だけ小さい値を与えますが、対数のずれは $${sig(1 / (12 * N * Math.LN10), 2)}$ にすぎず、桁数は変わりません。`]],
+        };
+      }
+      if (form === 2) {
+        const x = r.pick([0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 1.2, 1.3, 1.4, 1.6, 1.7, 2.3, 2.4, 2.6]), G = Number(gam(1 + x).toFixed(4)), v = -PI / (Math.sin(PI * x) * G);
+        return {
+          q: [`Given $\\Gamma(${n(1 + x)}) = ${n(G, 4)}$, use the reflection formula to find $\\Gamma(${n(-x)})$, to three significant figures.`, `$\\Gamma(${n(1 + x)}) = ${n(G, 4)}$ と反転公式を使って、$\\Gamma(${n(-x)})$ を有効数字 3 桁で求めてください。`],
+          a: { type: 'num', v, rel: 6e-3 },
+          hint: [`Put $z = ${n(-x)}$ in $\\Gamma(z)\\,\\Gamma(1-z) = \\pi/\\sin\\pi z$.`, `$\\Gamma(z)\\,\\Gamma(1-z) = \\pi/\\sin\\pi z$ に $z = ${n(-x)}$ を入れます。`],
+          sol: [[`$1 - z = ${n(1 + x)}$ and $\\sin(${n(-x)}\\pi) = ${n(-Math.sin(PI * x), 4)}$.`, `$1 - z = ${n(1 + x)}$、$\\sin(${n(-x)}\\pi) = ${n(-Math.sin(PI * x), 4)}$ です。`],
+            [`So $\\Gamma(${n(-x)}) = \\dfrac{\\pi}{(${n(-Math.sin(PI * x), 4)})(${n(G, 4)})} = ${n(v, 4)}$.`, `したがって $\\Gamma(${n(-x)}) = \\dfrac{\\pi}{(${n(-Math.sin(PI * x), 4)})(${n(G, 4)})} = ${n(v, 4)}$ です。`],
+            [`The sign agrees with the picture: $\\Gamma$ is ${v < 0 ? 'negative' : 'positive'} on $(${-Math.ceil(x)},${-Math.floor(x)})$, and it changes sign at every pole.`, `符号も図と合います。$\\Gamma$ は $(${-Math.ceil(x)},${-Math.floor(x) || 0})$ で${v < 0 ? '負' : '正'}で、極を越えるたびに符号が変わります。`]],
+          set: { view: 0, zx: -x, zy: 0 },
+        };
+      }
+      const a = r.int(2, 6), b = r.int(2, 6), num = fact(a - 1) * fact(b - 1), den = fact(a + b - 1);
+      return {
+        q: [`Evaluate $\\displaystyle\\int_0^1 x^{${a - 1}}(1-x)^{${b - 1}}\\,dx$ with Gamma functions.`, `ガンマ関数を使って $\\displaystyle\\int_0^1 x^{${a - 1}}(1-x)^{${b - 1}}\\,dx$ を求めてください。`],
+        a: { type: 'num', v: num / den, rel: 2e-3, show: frac(num, den) },
+        hint: ['This is the Beta function: $B(a,b) = \\dfrac{\\Gamma(a)\\,\\Gamma(b)}{\\Gamma(a+b)}$.', 'これはベータ関数で、$B(a,b) = \\dfrac{\\Gamma(a)\\,\\Gamma(b)}{\\Gamma(a+b)}$ です。'],
+        sol: [[`Compare the exponents: $a = ${a}$, $b = ${b}$, so the integral is $\\dfrac{\\Gamma(${a})\\,\\Gamma(${b})}{\\Gamma(${a + b})}$.`, `指数を比べると $a = ${a}$、$b = ${b}$ なので、積分は $\\dfrac{\\Gamma(${a})\\,\\Gamma(${b})}{\\Gamma(${a + b})}$ です。`],
+          [`$= \\dfrac{${a - 1}!\\,${b - 1}!}{${a + b - 1}!} = ${frac(num, den)} \\approx ${n(num / den, 5)}$.`, `$= \\dfrac{${a - 1}!\\,${b - 1}!}{${a + b - 1}!} = ${frac(num, den)} \\approx ${n(num / den, 5)}$ です。`],
+          ['The formula comes from writing $\\Gamma(a)\\,\\Gamma(b)$ as a double integral over the quarter plane and integrating first along the lines $s + t = \\text{const}$.', 'この公式は、$\\Gamma(a)\\,\\Gamma(b)$ を四分平面での 2 重積分と見て、直線 $s + t = \\text{一定}$ に沿って先に積分すると得られます。']],
+      };
+    },
+  ];
+
+  /* ---------------- 6. Airy functions and the quantum bouncer ---------------- */
+  const E2 = (x) => Math.round(clampE(x) * 100) / 100;
+  function clampE(x) { return Math.min(10, Math.max(0.2, x)); }
+  Q['specfn-airy'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const k = r.int(1, 6), e = airyLev(k);
+        return {
+          q: [`The quantum bouncer is in its level $E_{${k}} = ${n(e, 3)}$ (in units of $mg\\ell_0$). How many nodes does $\\psi$ have above the mirror, not counting $z = 0$?`, `量子バウンサーが準位 $E_{${k}} = ${n(e, 3)}$（単位は $mg\\ell_0$）にあります。鏡より上に $\\psi$ の節はいくつありますか（$z = 0$ は数えません）。`],
+          a: { type: 'int', v: k - 1 },
+          hint: ['This is a Sturm–Liouville problem on the half line: use the oscillation theorem.', '半直線上のスツルム・リウヴィル問題です。振動定理を使います。'],
+          sol: [['By Sturm\'s oscillation theorem the $n$-th eigenfunction has $n-1$ zeros inside the interval.', 'スツルムの振動定理により、第 $n$ 固有関数は区間の内部に $n-1$ 個の零点をもちます。'],
+            [`So level $${k}$ has $${k - 1}$ node${k === 2 ? '' : 's'}. In terms of $\\operatorname{Ai}(z - E_{${k}})$: the mirror sits at the zero number $${k}$ of $\\operatorname{Ai}$, and the $${k - 1}$ earlier zeros lie above it.`, `したがって第 $${k}$ 準位の節は $${k - 1}$ 個です。$\\operatorname{Ai}(z - E_{${k}})$ で見ると、鏡は $\\operatorname{Ai}$ の第 $${k}$ 零点にあり、それより前の $${k - 1}$ 個の零点が鏡の上に来ます。`]],
+          set: { E: E2(e) },
+        };
+      }
+      if (form === 1) {
+        const k = r.int(1, 6), e = Number(airyLev(k).toFixed(3)), v = e * L0;
+        return {
+          q: [`A neutron above a mirror has energy $E_{${k}} = ${n(e, 3)}\\,mg\\ell_0$, with $\\ell_0 = ${L0}\\ \\mu\\text{m}$. How high would a classical particle with this energy rise?`, `鏡の上の中性子がエネルギー $E_{${k}} = ${n(e, 3)}\\,mg\\ell_0$ をもち、$\\ell_0 = ${L0}\\ \\mu\\text{m}$ です。同じエネルギーの古典的な粒子はどの高さまで上がりますか。`],
+          a: { type: 'num', v, rel: 6e-3, unit: ['μm', 'μm'] },
+          hint: ['At the turning point all the energy is potential: $mgz = E$.', '折り返し点ではエネルギーがすべて位置エネルギーです。$mgz = E$ とおきます。'],
+          sol: [[`$mgz = ${n(e, 3)}\\,mg\\ell_0$ gives $z = ${n(e, 3)}\\,\\ell_0$.`, `$mgz = ${n(e, 3)}\\,mg\\ell_0$ から $z = ${n(e, 3)}\\,\\ell_0$ です。`],
+            [`$${n(e, 3)}\\cdot${L0} = ${n(v, 1)}\\ \\mu\\text{m}$, far larger than a bacterium: gravity quantizes the motion on a scale that a microscope can show.`, `$${n(e, 3)}\\cdot${L0} = ${n(v, 1)}\\ \\mu\\text{m}$ で、細菌よりずっと大きい長さです。重力による量子化が、顕微鏡で見えるほどの長さに現れます。`]],
+          set: { E: E2(e) },
+        };
+      }
+      const x = r.pick([-9, -7, -6, -5, -4, 3, 4, 5, 6, 8]), osc = x < 0;
+      return {
+        q: [`Near $x = ${x}$, how do the solutions of $y'' = xy$ behave?`, `$x = ${x}$ の近くで、$y'' = xy$ の解はどうふるまいますか。`],
+        a: { type: 'choice', opts: [[`They oscillate with wavenumber about $${n(Math.sqrt(Math.abs(x)), 2)}$`, `波数およそ $${n(Math.sqrt(Math.abs(x)), 2)}$ で振動します`], [`They grow or decay like $e^{\\pm${n(Math.sqrt(Math.abs(x)), 2)}x}$`, `$e^{\\pm${n(Math.sqrt(Math.abs(x)), 2)}x}$ のように増えるか減ります`], [`They oscillate with wavenumber about $${Math.abs(x)}$`, `波数およそ $${Math.abs(x)}$ で振動します`], ['They are nearly straight lines', 'ほとんど直線です']], v: osc ? 0 : 1 },
+        hint: ['Freeze the coefficient: compare with $y\'\' = cy$ for a constant $c$.', '係数を固定して、定数 $c$ の $y\'\' = cy$ と比べます。'],
+        sol: [[`Over a short stretch the equation is $y'' \\approx ${x}\\,y$ with a constant coefficient.`, `短い区間では、方程式は定数係数の $y'' \\approx ${x}\\,y$ です。`],
+          osc ? [`The coefficient is negative, so the solutions are sines and cosines of wavenumber $\\sqrt{${-x}} = ${n(Math.sqrt(-x), 2)}$. The farther left, the faster they wiggle.`, `係数が負なので、解は波数 $\\sqrt{${-x}} = ${n(Math.sqrt(-x), 2)}$ の正弦と余弦です。左へ行くほど細かく振動します。`]
+            : [`The coefficient is positive, so the solutions are $e^{\\pm${n(Math.sqrt(x), 2)}x}$. $\\operatorname{Ai}$ is the one combination that only decays.`, `係数が正なので、解は $e^{\\pm${n(Math.sqrt(x), 2)}x}$ です。$\\operatorname{Ai}$ は、減衰だけをするただ一つの組み合わせです。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const k = r.int(1, 8), v = wkbLev(k), ex = airyLev(k);
+        return {
+          q: [`Estimate the bouncer level $E_{${k}}$ from the WKB rule $E_n \\approx \\bigl(\\tfrac{3\\pi}{2}(n-\\tfrac14)\\bigr)^{2/3}$, to three decimals.`, `WKB の規則 $E_n \\approx \\bigl(\\tfrac{3\\pi}{2}(n-\\tfrac14)\\bigr)^{2/3}$ で、量子バウンサーの準位 $E_{${k}}$ を小数第 3 位まで見積もってください。`],
+          a: { type: 'num', v, tol: 1.2e-3 },
+          hint: ['Compute the bracket first, then square it and take the cube root.', 'まずかっこの中を計算し、2 乗して 3 乗根をとります。'],
+          sol: [[`$\\tfrac{3\\pi}{2}\\cdot${n(k - 0.25, 2)} = ${n(1.5 * PI * (k - 0.25), 4)}$.`, `$\\tfrac{3\\pi}{2}\\cdot${n(k - 0.25, 2)} = ${n(1.5 * PI * (k - 0.25), 4)}$ です。`],
+            [`$${n(1.5 * PI * (k - 0.25), 4)}^{2/3} = ${n(v, 4)}$.`, `$${n(1.5 * PI * (k - 0.25), 4)}^{2/3} = ${n(v, 4)}$ です。`],
+            [`The exact level is $${n(ex, 4)}$, so the rule is only $${sig((100 * (ex - v)) / ex, 2)}\\%$ low, and it gets better as $n$ grows.`, `厳密な準位は $${n(ex, 4)}$ なので、規則のずれは $${sig((100 * (ex - v)) / ex, 2)}\\%$ だけ小さい側で、$n$ が大きいほどよくなります。`]],
+          set: v <= 10 ? { E: E2(v), wkb: 1 } : undefined,
+        };
+      }
+      if (form === 1) {
+        const s = r.int(4, 18) / 2, ph = (2 / 3) * Math.pow(s, 1.5) + PI / 4, v = Math.sin(ph) / (Math.sqrt(PI) * Math.pow(s, 0.25));
+        return {
+          q: [`Use the WKB form $\\operatorname{Ai}(-s) \\approx \\dfrac{\\sin(\\tfrac23 s^{3/2} + \\tfrac\\pi4)}{\\sqrt\\pi\\,s^{1/4}}$ to estimate $\\operatorname{Ai}(${n(-s)})$, to three decimals.`, `WKB の形 $\\operatorname{Ai}(-s) \\approx \\dfrac{\\sin(\\tfrac23 s^{3/2} + \\tfrac\\pi4)}{\\sqrt\\pi\\,s^{1/4}}$ を使って、$\\operatorname{Ai}(${n(-s)})$ を小数第 3 位まで見積もってください。`],
+          a: { type: 'num', v, tol: 1.2e-3 },
+          hint: ['Work in radians and compute the phase first.', 'ラジアンで計算し、まず位相を求めます。'],
+          sol: [[`The phase is $\\tfrac23\\cdot${n(s)}^{3/2} + \\tfrac\\pi4 = ${n(ph, 4)}$, whose sine is $${n(Math.sin(ph), 4)}$.`, `位相は $\\tfrac23\\cdot${n(s)}^{3/2} + \\tfrac\\pi4 = ${n(ph, 4)}$ で、その正弦は $${n(Math.sin(ph), 4)}$ です。`],
+            [`The amplitude is $\\pi^{-1/2}\\cdot${n(s)}^{-1/4} = ${n(1 / (Math.sqrt(PI) * Math.pow(s, 0.25)), 4)}$, so the estimate is $${n(v, 4)}$.`, `振幅は $\\pi^{-1/2}\\cdot${n(s)}^{-1/4} = ${n(1 / (Math.sqrt(PI) * Math.pow(s, 0.25)), 4)}$ なので、見積もりは $${n(v, 4)}$ です。`],
+            [`The true value is $${n(airy(-s), 4)}$. This number is also the miss at the mirror when the bouncer has energy $E = ${n(s)}$.`, `真の値は $${n(airy(-s), 4)}$ です。これは、バウンサーのエネルギーが $E = ${n(s)}$ のときの鏡でのずれでもあります。`]],
+          set: { E: s, wkb: 1 },
+        };
+      }
+      const i = r.int(1, 4), j = r.int(i + 1, 6), ei = Number(airyLev(i).toFixed(3)), ej = Number(airyLev(j).toFixed(3)), dE = (ej - ei) * PEV, v = (dE * 1e-12) / PLANCK;
+      return {
+        q: [`For neutrons $mg\\ell_0 = ${PEV}\\ \\text{peV}$. The levels are $E_{${i}} = ${n(ei, 3)}$ and $E_{${j}} = ${n(ej, 3)}$ in these units. At what frequency must the mirror shake to drive the transition $${i}\\to${j}$? Take $h = 4.1357\\times10^{-15}\\ \\text{eV s}$.`, `中性子では $mg\\ell_0 = ${PEV}\\ \\text{peV}$ です。この単位で準位は $E_{${i}} = ${n(ei, 3)}$、$E_{${j}} = ${n(ej, 3)}$ です。遷移 $${i}\\to${j}$ を起こすには、鏡をどの振動数で揺らせばよいですか。$h = 4.1357\\times10^{-15}\\ \\text{eV s}$ とします。`],
+        a: { type: 'num', v, rel: 6e-3, unit: ['Hz', 'Hz'] },
+        hint: ['Resonance: $hf = E_j - E_i$. One peV is $10^{-12}$ eV.', '共鳴の条件は $hf = E_j - E_i$ です。1 peV は $10^{-12}$ eV です。'],
+        sol: [[`The gap is $(${n(ej, 3)} - ${n(ei, 3)})\\cdot${PEV} = ${n(dE, 4)}\\ \\text{peV}$.`, `準位の差は $(${n(ej, 3)} - ${n(ei, 3)})\\cdot${PEV} = ${n(dE, 4)}\\ \\text{peV}$ です。`],
+          [`$f = \\Delta E/h = ${n(v, 1)}\\ \\text{Hz}$, an audible frequency. Experiments with vibrating mirrors use exactly this resonance to measure gravity with neutrons.`, `$f = \\Delta E/h = ${n(v, 1)}\\ \\text{Hz}$ で、耳に聞こえる振動数です。鏡を振動させる実験では、この共鳴を使って中性子で重力を測っています。`]],
+        set: { E: E2(ej) },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 3);
+      if (form === 0) {
+        const [en, ja, g] = r.pick([['the Moon', '月', 1.625], ['Mars', '火星', 3.728], ['Jupiter', '木星', 24.79], ['Saturn', '土星', 10.44], ['Venus', '金星', 8.87], ['Mercury', '水星', 3.703], ['Neptune', '海王星', 11.15]]), up = r.chance(0.5), q0 = g / 9.807, v = up ? Math.pow(q0, 2 / 3) : Math.pow(q0, -1 / 3);
+        return {
+          q: [`The neutron bouncer is moved to ${en}, where $g = ${g}\\ \\text{m/s}^2$ instead of $9.807$. By what factor does ${up ? 'the ground-state energy $E_1$' : 'the length scale $\\ell_0$'} change?`, `中性子のバウンサーを${ja}へ運びます。$g$ は $9.807$ から $${g}\\ \\text{m/s}^2$ に変わります。${up ? '基底状態のエネルギー $E_1$' : '長さの尺度 $\\ell_0$'} は何倍になりますか。`],
+          a: { type: 'num', v, rel: 6e-3 },
+          hint: ['$\\ell_0 = (\\hbar^2/2m^2g)^{1/3}$ and $E_1 = 2.338\\,mg\\ell_0$. Which power of $g$ is left?', '$\\ell_0 = (\\hbar^2/2m^2g)^{1/3}$、$E_1 = 2.338\\,mg\\ell_0$ です。$g$ の何乗が残りますか。'],
+          sol: [[`$\\ell_0\\propto g^{-1/3}$, and so $E_1\\propto g\\cdot g^{-1/3} = g^{2/3}$.`, `$\\ell_0\\propto g^{-1/3}$ なので $E_1\\propto g\\cdot g^{-1/3} = g^{2/3}$ です。`],
+            [`The ratio is $${g}/9.807 = ${n(q0, 4)}$, and $${n(q0, 4)}^{${up ? '2/3' : '-1/3'}} = ${n(v, 4)}$.`, `比は $${g}/9.807 = ${n(q0, 4)}$ で、$${n(q0, 4)}^{${up ? '2/3' : '-1/3'}} = ${n(v, 4)}$ です。`],
+            [`${q0 < 1 ? 'Weaker gravity makes a taller, lower-energy state' : 'Stronger gravity squeezes the state against the mirror and raises its energy'}; the shape $\\operatorname{Ai}$ and the ratios between the levels do not change.`, `${q0 < 1 ? '重力が弱いと、状態は高く広がり、エネルギーは下がります' : '重力が強いと、状態は鏡に押しつけられ、エネルギーは上がります'}。$\\operatorname{Ai}$ の形と準位どうしの比は変わりません。`]],
+        };
+      }
+      if (form === 1) {
+        let e, N, fr; do { e = r.int(4, 60); fr = (2 / (3 * PI)) * Math.pow(e, 1.5) + 0.25; N = Math.floor(fr); } while (fr % 1 < 0.06 || fr % 1 > 0.94);
+        return {
+          q: [`About how many bouncer levels lie below $E = ${e}$ (in units of $mg\\ell_0$)? Use the WKB rule.`, `量子バウンサーの準位は、$E = ${e}$（単位は $mg\\ell_0$）より下にいくつありますか。WKB の規則を使ってください。`],
+          a: { type: 'int', v: N },
+          hint: ['Solve $\\bigl(\\tfrac{3\\pi}{2}(n-\\tfrac14)\\bigr)^{2/3} \\le E$ for $n$.', '$\\bigl(\\tfrac{3\\pi}{2}(n-\\tfrac14)\\bigr)^{2/3} \\le E$ を $n$ について解きます。'],
+          sol: [[`The condition is $n \\le \\tfrac{2}{3\\pi}E^{3/2} + \\tfrac14$, and $E^{3/2} = ${n(Math.pow(e, 1.5), 3)}$.`, `条件は $n \\le \\tfrac{2}{3\\pi}E^{3/2} + \\tfrac14$ で、$E^{3/2} = ${n(Math.pow(e, 1.5), 3)}$ です。`],
+            [`The right side is $${n(fr, 3)}$, so there are $${N}$ levels.`, `右辺は $${n(fr, 3)}$ なので、準位は $${N}$ 個です。`],
+            ['The count grows like $E^{3/2}$, faster than the $E^{1/2}$ of a box, because the region the particle can reach grows with its energy.', '個数は $E^{3/2}$ のように増え、箱の $E^{1/2}$ より速く増えます。粒子が届く領域がエネルギーとともに広がるからです。']],
+          set: e <= 10 ? { E: e, wkb: 1 } : undefined,
+        };
+      }
+      if (form === 2) {
+        const k = r.int(1, 3), A = Number(airyLev(k).toFixed(3));
+        return {
+          q: [`For a linear potential of slope $F > 0$, solve $-\\psi'' + Fz\\,\\psi = E\\psi$ with $\\psi(0) = 0$ and $\\psi\\to0$ as $z\\to\\infty$. With $a_{${k}} = ${n(-A, 3)}$, give level $${k}$ as a formula in $F$.`, `傾き $F > 0$ の線形ポテンシャルで、$\\psi(0) = 0$、$z\\to\\infty$ で $\\psi\\to0$ として $-\\psi'' + Fz\\,\\psi = E\\psi$ を解きます。$a_{${k}} = ${n(-A, 3)}$ を使って、第 $${k}$ 準位を $F$ の式で表してください。`],
+          a: { type: 'expr', v: `${A}*F^(2/3)`, vars: ['F'], lhs: [`$E_{${k}} =$`, `$E_{${k}} =$`] },
+          hint: ['Rescale $z = s\\,\\zeta$ and choose $s$ so that the equation becomes $\\psi\'\' = (\\zeta - \\varepsilon)\\psi$.', '$z = s\\,\\zeta$ と置き換え、方程式が $\\psi\'\' = (\\zeta - \\varepsilon)\\psi$ になるように $s$ を選びます。'],
+          sol: [['With $z = s\\zeta$ the equation is $\\psi_{\\zeta\\zeta} = (Fs^3\\zeta - Es^2)\\psi$. The choice $s = F^{-1/3}$ makes the first coefficient $1$.', '$z = s\\zeta$ とすると $\\psi_{\\zeta\\zeta} = (Fs^3\\zeta - Es^2)\\psi$ です。$s = F^{-1/3}$ と選ぶと最初の係数が $1$ になります。'],
+            [`Then $\\varepsilon = Es^2 = E\\,F^{-2/3}$ must equal $-a_{${k}} = ${n(A, 3)}$.`, `このとき $\\varepsilon = Es^2 = E\\,F^{-2/3}$ が $-a_{${k}} = ${n(A, 3)}$ に等しくなければなりません。`],
+            [`So $E_{${k}} = ${n(A, 3)}\\,F^{2/3}$. The same formula gives the levels of an electron pressed against a semiconductor surface by an electric field.`, `したがって $E_{${k}} = ${n(A, 3)}\\,F^{2/3}$ です。電場で半導体の表面に押しつけられた電子の準位も、同じ式で与えられます。`]],
+          set: { E: E2(A) },
+        };
+      }
+      const c = r.int(2, 9);
+      return {
+        q: [`A particle of energy $E$ moves in $V(z) = ${c}z$ above a mirror, with $-\\psi'' + V\\psi = E\\psi$. Find the action $\\displaystyle\\int_0^{z_t}\\sqrt{E - ${c}z}\\,dz$ up to the turning point, as a formula in $E$.`, `エネルギー $E$ の粒子が鏡の上のポテンシャル $V(z) = ${c}z$ の中を動き、$-\\psi'' + V\\psi = E\\psi$ に従います。折り返し点までの作用 $\\displaystyle\\int_0^{z_t}\\sqrt{E - ${c}z}\\,dz$ を $E$ の式で求めてください。`],
+        a: { type: 'expr', v: `2/${3 * c}*E^(3/2)`, vars: ['E'] },
+        hint: [`The turning point is where $E = ${c}z_t$; substitute $u = E - ${c}z$.`, `折り返し点は $E = ${c}z_t$ となるところです。$u = E - ${c}z$ と置換します。`],
+        sol: [[`$z_t = E/${c}$, and with $u = E - ${c}z$ the integral is $\\tfrac{1}{${c}}\\int_0^E\\sqrt u\\,du$.`, `$z_t = E/${c}$ で、$u = E - ${c}z$ とおくと積分は $\\tfrac{1}{${c}}\\int_0^E\\sqrt u\\,du$ です。`],
+          [`This equals $${frac(2, 3 * c)}\\,E^{3/2}$.`, `これは $${frac(2, 3 * c)}\\,E^{3/2}$ に等しくなります。`],
+          ['Setting the action equal to $(n - \\tfrac14)\\pi$ gives the WKB levels. A reflection costs the wave a phase of $\\pi$ at the hard mirror but only $\\tfrac\\pi2$ at the soft turning point, and that is where the $\\tfrac14$ comes from.', '作用を $(n - \\tfrac14)\\pi$ とおくと WKB の準位が得られます。反射で失う位相は、硬い鏡では $\\pi$、緩やかな折り返し点では $\\tfrac\\pi2$ だけで、これが $\\tfrac14$ の由来です。']],
+      };
+    },
+  ];
 })();

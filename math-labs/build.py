@@ -32,27 +32,234 @@ def topic(slug,en,ja,desc,jdesc,group,prereq,jpre,source,url):
 def lab(t,id,en,ja,body,jbody,formula,example,jexample,caution,jcaution,question,jquestion,answer,janswer,params):
  t['labs'].append(dict(id=id,title=[en,ja],body=[body,jbody],formula=formula,example=[example,jexample],caution=[caution,jcaution],question=[question,jquestion],answer=[answer,janswer],params=params))
 def p(key,en,ja,lo,hi,step,value):return [key,en,ja,lo,hi,step,value]
-t=topic('linear-algebra','Linear algebra: the geometry of transformations','線形代数：変換の幾何','Coordinates, area, eigenvectors, projection, and singular values.','座標・面積・固有ベクトル・射影・特異値を実験します。','foundations','Vectors and elementary algebra','ベクトルと初等代数','MIT OpenCourseWare · Linear Algebra','https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/')
-lab(t,'basis','1. Basis and coordinates','1. 基底と座標',r"""The highlighted physical vector stays at (1,1), while its coordinates in the new basis change. The columns of a matrix are the images of the standard basis.
+t=topic('linear-algebra','Linear algebra: the geometry of transformations','線形代数：変換の幾何',r"""Linear algebra studies maps that respect addition and scaling. Once a basis is chosen, such a map is a matrix, and the columns of the matrix are the images of the basis vectors. Everything else is a question about what the map does to space.
 
-Try: Drag the two circular basis handles or use the sliders.""",r"""強調したベクトル (1,1) は動きませんが、新しい基底での座標は変わります。行列の列は標準基底の像です。
+The determinant says by how much it multiplies volumes, and its sign says whether it turns space inside out. The kernel is what it crushes to zero and the image is what it can reach, and the rank–nullity theorem says that the dimensions of the two always add up to the dimension of the space you started from.
 
-試す：円形のハンドルをドラッグするか、スライダーで基底を変えてください。""",[r"\begin{aligned}B[v]_B&=v\\ [v]_B&=B^{-1}v\end{aligned}"],'For B=diag(2,1), the coordinates of (1,1) are (1/2,1).','B=diag(2,1) なら (1,1) の座標は (1/2,1) です。','Dependent columns do not form a basis; an inverse does not exist.','列が一次従属なら基底ではなく、逆行列は存在しません。','What happens when the two columns coincide?','2つの列が一致するとどうなりますか？','The plane collapses to a line. Coordinates are no longer unique when a solution exists.','平面が直線に潰れます。解が存在しても座標は一意に定まりません。',[p('a','First basis x','第1基底 x',-2,2,.1,1),p('b','First basis y','第1基底 y',-2,2,.1,0),p('c','Second basis x','第2基底 x',-2,2,.1,.5),p('d','Second basis y','第2基底 y',-2,2,.1,1)])
-lab(t,'det','2. Determinant and rank','2. 行列式と階数','The unit square becomes a parallelogram. Its area is the absolute determinant; the sign records orientation. Set one scale to zero to see rank fall.','単位正方形は平行四辺形になります。面積は行列式の絶対値で、符号は向きを表します。倍率を0にして階数の低下を観察します。',r'\det A=ad-bc,\qquad \operatorname{area}(A(S))=|\det A|\operatorname{area}(S)','For diag(-2,1), area doubles and orientation reverses.','diag(-2,1) は面積を2倍にし、向きを反転します。','A determinant of one preserves area, but need not preserve lengths or angles.','行列式が1でも、長さや角度を保つとは限りません。','Can a shear change shape without changing area?','せん断は面積を変えずに形を変えられますか？','Yes. The matrix with rows (1,s) and (0,1) has determinant one for every s.','はい。行が (1,s)、(0,1) の行列は、どの s でも行列式が1です。',[p('a','Horizontal scale','横方向の倍率',-2,2,.1,1),p('d','Vertical scale','縦方向の倍率',-2,2,.1,1),p('c','Shear','せん断',-2,2,.1,.7)])
-lab(t,'eigen','3. Eigenvectors and iteration','3. 固有ベクトルと反復',r"""Repeated application scales each eigenvector component separately. Dashed lines mark the invariant directions.
+Eigenvectors are the directions that the map only stretches; they explain what happens when the map is repeated, and in a basis made of them the matrix becomes diagonal. When an equation \(Ax=b\) has no solution, projecting \(b\) onto the image gives the best substitute, which is least squares. The singular value decomposition says that every matrix, square or not, is a rotation, a stretch along perpendicular axes and another rotation (one of the two may include a reflection), and the sizes of the stretches measure how close the matrix is to losing rank.
 
-Try: Rotate the eigenbasis and change its two eigenvalues.""",r"""反復で各固有ベクトル成分が別々に伸縮します。破線は不変な方向です。
+The experiments change a basis, turn a cube into its image, follow an eigenvector, drop a perpendicular onto a plane, take a matrix apart by its singular values, collapse a cube along its kernel, compare one map in two bases, and watch a matrix satisfy its own characteristic equation.""",r"""線形代数は、足し算と定数倍を保つ写像を調べます。基底を1つ決めると、そのような写像は行列になり、行列の列は基底ベクトルの像です。あとはすべて、その写像が空間に何をするかという問いです。
 
-試す：固有基底を回転させ、2つの固有値を変えます。""",[('Diagonal form','対角化',r"A=Q\operatorname{diag}(\lambda_1,\lambda_2)Q^T"),
-  ('Repeated application','反復',r"A^nv=Q\operatorname{diag}(\lambda_1^n,\lambda_2^n)Q^Tv")],'With eigenvalues 1.2 and 0.5, one component grows while the other decays.','固有値が1.2と0.5なら、一方の成分は増大し、他方は減衰します。','This laboratory uses real symmetric matrices. A real rotation need not have a real eigenvector.','この実験は実対称行列に限定しています。実数の回転行列に実固有ベクトルがあるとは限りません。','If both eigenvalues have magnitude below one, where does every orbit go?','両方の固有値の絶対値が1未満なら、軌道はどこへ向かいますか？','To the origin, because both scalar powers tend to zero.','両方の固有値の累乗が0に近づくため、原点へ向かいます。',[p('l1','Eigenvalue 1','固有値1',-.9,1.4,.1,1.2),p('l2','Eigenvalue 2','固有値2',-.9,1.4,.1,.5),p('angle','Basis angle (degrees)','基底の角度（度）',0,180,5,30),p('n','Iterations','反復回数',0,8,1,3)])
-lab(t,'projection','4. Least squares as projection','4. 射影としての最小二乗法','Rotate a line through the origin. The closest point on it to v=(2,1) is the orthogonal projection. The residual is perpendicular to the line.','原点を通る直線を回転させます。v=(2,1) に最も近い直線上の点は直交射影です。残差は直線に垂直です。',r'\hat v=u(u^Tv),\quad \|u\|=1,\qquad u^T(v-\hat v)=0','Projecting (2,1) onto the x-axis gives (2,0), with residual (0,1).','(2,1) の x 軸への射影は (2,0)、残差は (0,1) です。','A fitted projection minimizes squared error, not necessarily every other loss function.','射影が最小化するのは二乗誤差で、すべての損失関数ではありません。','When is the residual zero?','残差が0になるのはいつですか？','When the vector lies on the chosen line.','ベクトルが選んだ直線上にあるときです。',[p('angle','Line angle (degrees)','直線の角度（度）',0,180,1,20)])
-lab(t,'svd','5. Singular values and rank','5. 特異値と階数',r"""Rotate the input, stretch along two perpendicular axes, then rotate the output. The image of the unit circle is an ellipse. Removing the smaller stretch gives a rank-one approximation.
+行列式は体積を何倍にするかを、その符号は空間を裏返すかどうかを表します。核は \(0\) に潰れるもの、像は到達できるもので、階数・退化次数の定理は、この2つの次元の和が必ず元の空間の次元に等しいと述べます。
 
-Try: Watch the unit circle turn into an ellipse as the matrix rotates, stretches and rotates it.""",r"""入力を回転し、直交する2方向に伸縮させ、出力を回転します。単位円の像は楕円です。小さい方の伸縮を除くと階数1の近似になります。
+固有ベクトルは写像が伸縮するだけの方向です。写像を繰り返したときに何が起こるかを説明し、それらで作った基底では行列が対角になります。方程式 \(Ax=b\) に解がないとき、\(b\) を像に射影すると最良の代わりが得られます。これが最小二乗法です。特異値分解によれば、正方かどうかにかかわらず、どの行列も回転、直交する軸に沿った伸縮、もう1つの回転（どちらかは鏡映を含むことがあります）に分かれ、伸縮の大きさは行列が階数を失うまでの近さを測ります。
 
-試す：行列による回転、伸縮、回転で、単位円が楕円に変わる様子を見てください。""",[('Singular value decomposition','特異値分解',r"A=U\Sigma V^T"),
-  ('Best rank-one approximation','最良の階数1近似',r"A_1=\sigma_1u_1v_1^T"),
-  ('Error','誤差',r"\|A-A_1\|_2=\sigma_2")],'For diag(2,0.5), the best rank-one approximation is diag(2,0), with operator-norm error 0.5.','diag(2,0.5) の最良の階数1近似は diag(2,0) で、作用素ノルムの誤差は0.5です。','Singular values are nonnegative; they are not generally the eigenvalues of A.','特異値は非負ですが、一般には A の固有値とは異なります。','What happens when the second singular value is zero?','第2特異値が0だとどうなりますか？','The ellipse collapses to a segment and the rank is one.','楕円は線分に潰れ、階数は1になります。',[p('s1','First singular value','第1特異値',1,3,.1,2),p('s2','Second singular value','第2特異値',0,1,.05,.5),p('angle','Output rotation (degrees)','出力の回転（度）',0,180,5,30),p('input','Input rotation (degrees)','入力の回転（度）',0,180,5,20),p('rank','Retained rank','残す階数',1,2,1,2)])
+実験では、基底を変え、立方体をその像に変え、固有ベクトルをたどり、平面に垂線を下ろし、行列を特異値で分解し、立方体を核に沿って潰し、1つの写像を2つの基底で比べ、行列が自分自身の特性方程式を満たす様子を見ます。""",'foundations','Vectors and elementary algebra','ベクトルと初等代数','MIT OpenCourseWare · Linear Algebra','https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/')
+lab(t,'basis','1. Basis and coordinates','1. 基底と座標',
+ r"""A basis of the plane is a pair of vectors \(b_1,b_2\) from which every vector can be built in exactly one way, \(v=\alpha b_1+\beta b_2\). The two numbers \(\alpha,\beta\) are the coordinates of \(v\) in that basis. Uniqueness comes from independence: if two different pairs gave the same \(v\), subtracting them would express \(0\) as a nontrivial combination, and the two basis vectors would be parallel.
+
+Try: Make \(b_1\) twice as long and its coordinate halves, because fewer steps are needed: coordinates change in the opposite way to the basis.
+
+Put the basis vectors side by side as the columns of a matrix \(B\). Then \(B[v]_B=v\), so \(B\) turns coordinates into the vector itself, and the inverse \(B^{-1}\) reads the coordinates off. This is the basic fact about matrices: the columns are the images of the standard basis vectors, and multiplying by a column of coordinates combines them.
+
+In the figure the gold vector \(v=(1,1)\) stays where it is, and only the grid used to describe it changes. The dashed path walks \(\alpha\) steps along \(b_1\) and then \(\beta\) steps along \(b_2\). Push the two handles onto one line and the grid collapses, \(\det B=0\), and there is no way to reach a general vector.""",
+ r"""平面の基底とは、どのベクトルも \(v=\alpha b_1+\beta b_2\) とちょうど1通りに作れる2つのベクトル \(b_1,b_2\) の組です。2つの数 \(\alpha,\beta\) を、その基底での \(v\) の座標といいます。一意性は独立性から来ます。異なる2組が同じ \(v\) を与えるなら、差をとると \(0\) が自明でない組み合わせで表され、2つの基底ベクトルは平行になってしまいます。
+
+試す：\(b_1\) を2倍の長さにすると必要な歩数が減るので座標は半分になります。座標は基底と逆向きに変わるのです。
+
+基底ベクトルを並べて行列 \(B\) の列とします。すると \(B[v]_B=v\) で、\(B\) は座標をベクトルそのものに変え、逆行列 \(B^{-1}\) は座標を読み取ります。これが行列の基本的な事実です。列は標準基底ベクトルの像で、座標の列を掛けるとそれらが組み合わされます。
+
+図では金色のベクトル \(v=(1,1)\) は動かず、それを表す格子だけが変わります。破線の経路は \(b_1\) に沿って \(\alpha\) 歩、次に \(b_2\) に沿って \(\beta\) 歩進みます。2つのハンドルを1本の直線上に置くと格子が潰れて \(\det B=0\) となり、一般のベクトルには到達できません。""",
+ [('Vector from coordinates','座標からベクトルへ',r"v=\alpha b_1+\beta b_2=B[v]_B"),
+  ('Basis matrix','基底の行列',r"B=\begin{pmatrix}b_1&b_2\end{pmatrix}"),
+  ('Coordinates','座標',r"[v]_B=B^{-1}v")],
+ r"Take \(b_1=(1,0)\) and \(b_2=(0.5,1)\). To reach \(v=(1,1)\) the second coordinate must supply all of the height, so \(\beta=1\), and then \(\alpha+0.5=1\) gives \(\alpha=0.5\): \([v]_B=(0.5,1)\). With \(B=\operatorname{diag}(2,1)\) the first basis vector is twice as long and the coordinates of \((1,1)\) are \((0.5,1)\) again, for a different reason.",
+ r"\(b_1=(1,0)\)、\(b_2=(0.5,1)\) とします。\(v=(1,1)\) に着くには高さをすべて第2座標でまかなうので \(\beta=1\)、すると \(\alpha+0.5=1\) から \(\alpha=0.5\) で、\([v]_B=(0.5,1)\) です。\(B=\operatorname{diag}(2,1)\) では第1基底ベクトルが2倍の長さなので、\((1,1)\) の座標はやはり \((0.5,1)\) ですが、理由は異なります。",
+ r"Coordinates belong to a vector together with a basis, never to a vector alone. The same pair of numbers names different vectors in different bases, so a change of basis has to be announced.",
+ r"座標はベクトルと基底の組に対して決まるもので、ベクトルだけでは決まりません。同じ2つの数でも、基底が違えば違うベクトルを表すので、基底を変えるときは明示しなければなりません。",
+ r'What happens when the two columns of \(B\) become parallel?',r'\(B\) の2つの列が平行になるとどうなりますか？',
+ r"The plane of combinations collapses to a line. A vector off that line has no coordinates at all, and a vector on it has infinitely many, so the pair is no longer a basis.",
+ r"組み合わせの平面が1本の直線に潰れます。その直線の外のベクトルには座標がまったくなく、直線上のベクトルには無数にあるので、この組はもう基底ではありません。",
+ [p('a',r'\(b_1\), horizontal',r'\(b_1\) の横成分',-2,2,.1,1),p('b',r'\(b_1\), vertical',r'\(b_1\) の縦成分',-2,2,.1,0),p('c',r'\(b_2\), horizontal',r'\(b_2\) の横成分',-2,2,.1,.5),p('d',r'\(b_2\), vertical',r'\(b_2\) の縦成分',-2,2,.1,1)])
+lab(t,'det','2. Determinant, volume and eigen-directions','2. 行列式、体積、固有方向',
+ r"""The columns of \(A\) are the images of the basis vectors, so \(A\) sends the unit cube to the solid spanned by \(Ae_1\), \(Ae_2\) and \(Ae_3\). The determinant is the signed volume of that solid.
+
+Try: Slide the top vector sideways with \(p\) and \(q\) and check that the volume does not change.
+
+It is the only function of the three columns that is linear in each, vanishes when two are equal, and gives \(1\) for the identity, and those three rules already imply \(\det(AB)=\det A\,\det B\), because both sides say how much volume is multiplied.
+
+In the matrix used here the first two columns lie in the floor, so the volume is simply base times height, \(\det A=(ad)k\). Sliding the top vector sideways with \(p\) and \(q\) is a shear, which moves the top face without changing base or height. A negative sign means that the solid has been turned inside out, and a zero factor means that it has been flattened, so \(A\) has no inverse.
+
+The same map can be read in another way. Switch the figure to its eigen-directions, the lines that \(A\) carries into themselves, \(Au=\lambda u\). For a triangular matrix the eigenvalues stand on the diagonal, \(\lambda=a,d,k\). Along these three lines the map only stretches, so the volume is multiplied by \(\lambda_1\lambda_2\lambda_3\), the same number again: the determinant is the product of the eigenvalues.""",
+ r"""\(A\) の列は基底ベクトルの像なので、\(A\) は単位立方体を \(Ae_1\)、\(Ae_2\)、\(Ae_3\) の張る立体に移します。行列式はその立体の符号付き体積です。
+
+試す：\(p\) と \(q\) で上のベクトルを横に動かし、体積が変わらないことを確かめてください。
+
+3つの列の関数のうち、各列について線形で、2つの列が等しいと \(0\) になり、単位行列で \(1\) になるものは行列式だけです。この3つの規則から \(\det(AB)=\det A\,\det B\) も従います。両辺とも体積が何倍になるかを表すからです。
+
+ここで使う行列では最初の2つの列が床の上にあるので、体積は底面積と高さの積 \(\det A=(ad)k\) です。\(p\) と \(q\) で上のベクトルを横に動かすのはせん断で、底面も高さも変えずに上の面を動かします。負の符号は立体が裏返ったことを、因子の \(0\) は立体が平らに潰れて \(A\) が逆行列をもたないことを意味します。
+
+同じ写像を別の見方で読むこともできます。図を固有方向に切り替えてください。\(A\) がそれ自身に移す直線、\(Au=\lambda u\) です。三角行列では固有値は対角に並び、\(\lambda=a,d,k\) です。この3本の直線に沿って写像は伸縮するだけなので、体積は \(\lambda_1\lambda_2\lambda_3\) 倍になります。これも同じ数で、行列式は固有値の積です。""",
+ [('Matrix','行列',r"A=\begin{pmatrix}a&c&p\\0&d&q\\0&0&k\end{pmatrix}"),
+  ('Determinant','行列式',r"\det A=a\,d\,k=\lambda_1\lambda_2\lambda_3"),
+  ('Volume of the image','像の体積',r"\operatorname{vol}A(C)=|\det A|\operatorname{vol}C")],
+ r"With \(a=1.5\), \(d=0.7\), \(k=1.2\) the volume is \(1.5\cdot0.7\cdot1.2=1.26\), whatever \(c\), \(p\) and \(q\) are. For \(c=0.4\), \(p=-0.5\), \(q=0.4\), take \(u=(0.6,0.8,1)\): the rows give \(0.9+0.32-0.5=0.72\), \(0.56+0.4=0.96\) and \(1.2\), so \(Au=1.2\,u\). It is an eigenvector for \(\lambda=k\). For \(\operatorname{diag}(-2,1,1)\) the volume doubles and the orientation reverses.",
+ r"\(a=1.5\)、\(d=0.7\)、\(k=1.2\) では、\(c\)、\(p\)、\(q\) が何であっても体積は \(1.5\cdot0.7\cdot1.2=1.26\) です。\(c=0.4\)、\(p=-0.5\)、\(q=0.4\) のとき \(u=(0.6,0.8,1)\) をとると、各行から \(0.9+0.32-0.5=0.72\)、\(0.56+0.4=0.96\)、\(1.2\) が得られ、\(Au=1.2\,u\) です。これは \(\lambda=k\) の固有ベクトルです。\(\operatorname{diag}(-2,1,1)\) では体積が2倍になり、向きが反転します。",
+ r"A determinant of \(1\) preserves volume, not lengths or angles: a strong shear has determinant \(1\) and distorts the cube badly. Equal diagonal entries can leave too few eigen-directions for a basis, and a general matrix, such as a rotation, may have eigenvalues that are not real.",
+ r"行列式が \(1\) でも保たれるのは体積で、長さや角度ではありません。強いせん断は行列式が \(1\) でも立方体を大きくゆがめます。対角成分が等しいと固有方向が基底を作るには足りなくなることがあり、回転のような一般の行列では固有値が実数とは限りません。",
+ r'Can a shear change the shape of the cube without changing its volume?',r'せん断は体積を変えずに立方体の形を変えられますか？',
+ r"Yes. With \(a=d=k=1\) every choice of \(c\), \(p\) and \(q\) gives \(\det A=1\). Each layer of the cube slides over the one below, and stacks of sliding cards keep their volume (Cavalieri's principle).",
+ r"はい。\(a=d=k=1\) なら \(c\)、\(p\)、\(q\) をどう選んでも \(\det A=1\) です。立方体の各層は下の層の上を滑るだけで、カードの束をずらしても体積は変わりません（カヴァリエリの原理）。",
+ [p('a',r'Diagonal entry \(a\)',r'対角成分 \(a\)',-2,2,.1,1.5),p('d',r'Diagonal entry \(d\)',r'対角成分 \(d\)',-2,2,.1,.7),p('c',r'Shear \(c\)',r'せん断 \(c\)',-2,2,.1,.4),p('p',r'Third column, \(p\)',r'第3列の \(p\)',-1.5,1.5,.1,-.5),p('q',r'Third column, \(q\)',r'第3列の \(q\)',-1.5,1.5,.1,.4),p('k',r'Height \(k\)',r'高さ \(k\)',-2,2,.1,1.2),['show','Show','表示',0,1,1,0,[['columns','列'],['eigen-directions','固有方向']]]])
+lab(t,'eigen','3. Eigenvectors and iteration','3. 固有ベクトルと反復',
+ r"""An eigenvector of \(A\) is a nonzero vector whose direction the map does not change: \(Av=\lambda v\), where the number \(\lambda\) is the eigenvalue. A symmetric matrix has a complete set of them, and they are perpendicular. If \(Au=\lambda u\) and \(Aw=\mu w\) with \(\lambda\ne\mu\), then \(\lambda\,u\cdot w=Au\cdot w=u\cdot Aw=\mu\,u\cdot w\), which forces \(u\cdot w=0\). That is the spectral theorem in the plane, and it gives \(A=Q\Lambda Q^{\mathsf T}\) with a rotation \(Q\).
+
+Try: Turn the eigenbasis, change the two eigenvalues, and count the steps.
+
+The point of the decomposition is repetition. Write \(v\) as a sum of its components along the two eigen-directions. Each application of \(A\) multiplies one component by \(\lambda_1\) and the other by \(\lambda_2\), and the two never mix, so \(A^nv\) is known at once, without multiplying matrices.
+
+In the figure the orbit \(v,Av,A^2v,\dots\) starts away from both lines. The component with the larger \(|\lambda|\) soon dominates and the orbit turns toward that line. This is the power method, the idea behind ranking web pages and finding the main axis of a cloud of data. When both eigenvalues are smaller than \(1\) in size everything decays to the origin, and a negative one makes its component change sign at every step.""",
+ r"""\(A\) の固有ベクトルとは、写像によって向きが変わらない \(0\) でないベクトルです。\(Av=\lambda v\) で、数 \(\lambda\) が固有値です。対称行列には固有ベクトルが十分にあり、しかも互いに直交します。\(Au=\lambda u\)、\(Aw=\mu w\)、\(\lambda\ne\mu\) なら \(\lambda\,u\cdot w=Au\cdot w=u\cdot Aw=\mu\,u\cdot w\) なので、\(u\cdot w=0\) でなければなりません。これが平面でのスペクトル定理で、回転 \(Q\) を使って \(A=Q\Lambda Q^{\mathsf T}\) と書けます。
+
+試す：固有基底を回し、2つの固有値を変え、ステップ数を数えてください。
+
+この分解の意味は繰り返しにあります。\(v\) を2つの固有方向の成分の和に書きます。\(A\) を1回掛けるごとに一方の成分は \(\lambda_1\) 倍、もう一方は \(\lambda_2\) 倍になり、互いに混ざりません。したがって \(A^nv\) は行列を掛けなくてもすぐにわかります。
+
+図の軌道 \(v,Av,A^2v,\dots\) はどちらの直線からも離れたところから始まります。\(|\lambda|\) の大きい方の成分がすぐに支配的になり、軌道はその直線の方へ向きます。これがべき乗法で、ウェブページの順位付けや、データの集まりの主軸を見つける方法の基礎です。両方の固有値の大きさが \(1\) 未満ならすべて原点に減衰し、負の固有値の成分は毎回符号が変わります。""",
+ [('Diagonal form','対角化',r"A=Q\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}Q^{\mathsf T}"),
+  ('Repeated application','反復',r"\begin{aligned}A^nv={}&\lambda_1^n(q_1\cdot v)\,q_1\\&{}+\lambda_2^n(q_2\cdot v)\,q_2\end{aligned}")],
+ r"With \(\lambda_1=1.2\), \(\lambda_2=0.5\) and the eigenbasis turned by \(30^\circ\), the starting vector \((-0.35,1)\) has components \(0.197\) and \(1.041\): it points mostly along the weaker direction. After three steps they are \(1.2^3\cdot0.197=0.340\) and \(0.5^3\cdot1.041=0.130\), and after eight \(0.847\) and \(0.004\). The ratio shrinks by the factor \(0.5/1.2\approx0.417\) at every step.",
+ r"\(\lambda_1=1.2\)、\(\lambda_2=0.5\) で固有基底を \(30^\circ\) 回したとき、初めのベクトル \((-0.35,1)\) の成分は \(0.197\) と \(1.041\) で、ほとんど弱い方の方向を向いています。3ステップ後には \(1.2^3\cdot0.197=0.340\) と \(0.5^3\cdot1.041=0.130\)、8ステップ後には \(0.847\) と \(0.004\) です。比は1ステップごとに \(0.5/1.2\approx0.417\) 倍に縮みます。",
+ r"This experiment uses real symmetric matrices. In general eigenvectors need not be perpendicular, there may be too few of them, and a rotation of the plane has no real ones at all. The power method also needs a starting vector with some component along the winner.",
+ r"この実験は実対称行列に限っています。一般には固有ベクトルが直交するとは限らず、足りないこともあり、平面の回転には実固有ベクトルがまったくありません。またべき乗法では、勝つ方向の成分を少しでももつベクトルから始める必要があります。",
+ r'If both eigenvalues have size below \(1\), where does every orbit go?',r'両方の固有値の大きさが \(1\) 未満のとき、どの軌道もどこへ向かいますか？',
+ r"To the origin: both components are multiplied by numbers of size below \(1\) again and again, so both tend to \(0\). It still approaches along the direction of the larger one.",
+ r"原点です。2つの成分に大きさ \(1\) 未満の数が繰り返し掛けられるので、どちらも \(0\) に近づきます。近づく向きはやはり大きい方の固有値の方向です。",
+ [p('l1',r'Eigenvalue \(\lambda_1\)',r'固有値 \(\lambda_1\)',-.9,1.4,.1,1.2),p('l2',r'Eigenvalue \(\lambda_2\)',r'固有値 \(\lambda_2\)',-.9,1.4,.1,.5),p('angle','Angle of the eigenbasis (degrees)','固有基底の角度（度）',0,180,5,30),p('n',r'Steps \(n\)',r'ステップ数 \(n\)',0,8,1,3)])
+lab(t,'projection','4. Least squares as projection','4. 射影としての最小二乗法',
+ r"""Fit a line \(y=x_0+x_1t\) to three data points at \(t=0,1,2\). No line passes through all three in general, so the system \(Ax=b\) has three equations, two unknowns and no solution.
+
+Try: The two views are the same calculation: drag a data point and the vector \(b\) moves parallel to one axis, or drag \(b\) in space and the points move.
+
+Seen in \(\mathbb R^3\), with one axis per data point, the reason is plain. The vectors \(Ax\) fill a plane, the column space of \(A\), spanned by \((1,1,1)\) and \((0,1,2)\), and the data vector \(b\) lies off that plane. Least squares replaces \(b\) by the point \(p=A\hat x\) of the plane closest to it. The closest point is the foot of the perpendicular, by Pythagoras: any other point \(Ax\) of the plane is at squared distance \(\|b-p\|^2+\|p-Ax\|^2\) from \(b\).
+
+So the residual \(e=b-p\) is perpendicular to both columns, \(A^{\mathsf T}(b-A\hat x)=0\), and rearranged that is the normal equation \(A^{\mathsf T}A\hat x=A^{\mathsf T}b\). The three components of \(e\) are the vertical misses in the data plot, and the smallest possible sum of their squares is \(\|e\|^2\). Regression, signal filtering and the fitting of orbits to observations, for which Gauss used the method, are this picture in more dimensions.""",
+ r"""直線 \(y=x_0+x_1t\) を \(t=0,1,2\) の3つのデータ点に当てはめます。一般に3点すべてを通る直線はないので、連立方程式 \(Ax=b\) は方程式が3つ、未知数が2つで、解がありません。
+
+試す：2つの図は同じ計算です。データ点をドラッグすると \(b\) が1つの軸に平行に動き、空間で \(b\) をドラッグすると点が動きます。
+
+データ点ごとに1つの軸をとった \(\mathbb R^3\) で見ると理由は明らかです。ベクトル \(Ax\) の全体は \((1,1,1)\) と \((0,1,2)\) の張る平面、つまり \(A\) の列空間を埋め、データのベクトル \(b\) はその外にあります。最小二乗法は \(b\) を、平面上で最も近い点 \(p=A\hat x\) に置き換えます。最も近い点が垂線の足であることはピタゴラスの定理からわかります。平面上のほかの点 \(Ax\) と \(b\) の距離の2乗は \(\|b-p\|^2+\|p-Ax\|^2\) だからです。
+
+したがって残差 \(e=b-p\) は両方の列に垂直で \(A^{\mathsf T}(b-A\hat x)=0\)、整理すると正規方程式 \(A^{\mathsf T}A\hat x=A^{\mathsf T}b\) になります。\(e\) の3つの成分はデータの図での縦のずれで、その2乗の和の最小値が \(\|e\|^2\) です。回帰、信号のフィルタ、そしてガウスがこの方法を使った観測への軌道の当てはめは、この図をより高い次元で行うものです。""",
+ [('Matrix','行列',r"A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}"),
+  ('Normal equation','正規方程式',r"A^{\mathsf T}A\,\hat x=A^{\mathsf T}b"),
+  ('Projection','射影',r"p=A\hat x"),
+  ('Residual','残差',r"A^{\mathsf T}(b-p)=0")],
+ r"For \(b=(0.6,2.4,1.8)\), \(A^{\mathsf T}b=(4.8,6)\) and \(A^{\mathsf T}A=\begin{pmatrix}3&3\\3&5\end{pmatrix}\). Subtracting the two equations gives \(2\hat x_1=1.2\), so \(\hat x=(1,0.6)\). Then \(p=(1,1.6,2.2)\) and \(e=(-0.4,0.8,-0.4)\), which is perpendicular to \((1,1,1)\) and to \((0,1,2)\), and \(\|e\|^2=0.96\).",
+ r"\(b=(0.6,2.4,1.8)\) のとき \(A^{\mathsf T}b=(4.8,6)\)、\(A^{\mathsf T}A=\begin{pmatrix}3&3\\3&5\end{pmatrix}\) です。2つの式の差から \(2\hat x_1=1.2\) なので \(\hat x=(1,0.6)\) です。すると \(p=(1,1.6,2.2)\)、\(e=(-0.4,0.8,-0.4)\) で、\(e\) は \((1,1,1)\) とも \((0,1,2)\) とも直交し、\(\|e\|^2=0.96\) です。",
+ r"Least squares minimizes the sum of squared vertical misses. It is not the line closest to the points in perpendicular distance, and because misses are squared, a single outlier pulls it strongly.",
+ r"最小二乗法が最小にするのは縦のずれの2乗の和です。点との垂直距離が最小の直線ではありません。またずれを2乗するので、外れ値が1つあるだけで大きく引っ張られます。",
+ r'When is the residual zero?',r'残差が \(0\) になるのはいつですか？',
+ r"When \(b\) already lies in the column space, that is, when the three points are collinear. The condition is \(b_1-2b_2+b_3=0\), since \((1,-2,1)\) is perpendicular to both columns.",
+ r"\(b\) がはじめから列空間にあるとき、つまり3点が一直線上にあるときです。\((1,-2,1)\) は両方の列に垂直なので、条件は \(b_1-2b_2+b_3=0\) です。",
+ [p('b1',r'Data at \(t=0\), \(b_1\)',r'\(t=0\) のデータ \(b_1\)',0,3,.1,.6),p('b2',r'Data at \(t=1\), \(b_2\)',r'\(t=1\) のデータ \(b_2\)',0,3,.1,2.4),p('b3',r'Data at \(t=2\), \(b_3\)',r'\(t=2\) のデータ \(b_3\)',0,3,.1,1.8)])
+lab(t,'svd','5. Singular values and rank','5. 特異値と階数',
+ r"""Every matrix, whatever its shape, sends some set of perpendicular directions to perpendicular directions. Take the unit vector \(v_1\) that \(A\) stretches most, and call the stretch \(\sigma_1\) and the image direction \(u_1\), so \(Av_1=\sigma_1u_1\).
+
+Try: Play the three steps and watch the unit circle turn, stretch into an ellipse and turn again.
+
+A vector perpendicular to \(v_1\) must go to a vector perpendicular to \(u_1\); otherwise tilting \(v_1\) slightly toward it would stretch even more. Repeating the argument in the space that is left gives the singular value decomposition \(A=U\Sigma V^{\mathsf T}\): rotate the input so that \(v_1,v_2\) lie on the axes, stretch by \(\sigma_1\ge\sigma_2\ge0\), and rotate the output onto \(u_1,u_2\) (with a reflection if \(\det A<0\)). The figure plays these three steps. The unit circle becomes an ellipse with semi-axes \(\sigma_1u_1\) and \(\sigma_2u_2\).
+
+The singular values are the square roots of the eigenvalues of \(A^{\mathsf T}A\), and the number of nonzero ones is the rank. They also say how close \(A\) is to a matrix of lower rank. Dropping \(\sigma_2\) leaves \(A_1=\sigma_1u_1v_1^{\mathsf T}\), whose image is a line, and by the Eckart–Young theorem no matrix of rank one is closer to \(A\) than that: the error is exactly \(\sigma_2\). Keeping only the large singular values is how principal component analysis, image compression and recommendation systems reduce a big table to a few directions.""",
+ r"""どんな形の行列も、ある直交する方向の組を直交する方向に移します。\(A\) が最も大きく伸ばす単位ベクトルを \(v_1\) とし、その倍率を \(\sigma_1\)、像の向きを \(u_1\) とすると \(Av_1=\sigma_1u_1\) です。
+
+試す：3段階を再生し、単位円が回り、楕円に伸び、もう一度回る様子を見てください。
+
+\(v_1\) に垂直なベクトルは \(u_1\) に垂直なベクトルに移らなければなりません。そうでなければ、\(v_1\) をその方向に少し傾けるとさらに伸びてしまうからです。残った空間で同じ議論を繰り返すと、特異値分解 \(A=U\Sigma V^{\mathsf T}\) が得られます。入力を回して \(v_1,v_2\) を軸に合わせ、\(\sigma_1\ge\sigma_2\ge0\) 倍に伸縮し、出力を \(u_1,u_2\) に回すのです（\(\det A<0\) なら鏡映も加わります）。図はこの3段階を再生します。単位円は、半軸が \(\sigma_1u_1\) と \(\sigma_2u_2\) の楕円になります。
+
+特異値は \(A^{\mathsf T}A\) の固有値の平方根で、\(0\) でないものの個数が階数です。特異値は \(A\) が低い階数の行列にどれだけ近いかも表します。\(\sigma_2\) を除くと \(A_1=\sigma_1u_1v_1^{\mathsf T}\) が残り、その像は直線です。エッカート・ヤングの定理によれば、これより \(A\) に近い階数1の行列はなく、誤差はちょうど \(\sigma_2\) です。大きな特異値だけを残すことで、主成分分析、画像圧縮、推薦システムは大きな表を少数の方向に縮約します。""",
+ [('Singular value decomposition','特異値分解',r"\begin{aligned}A&=U\Sigma V^{\mathsf T}\\&=\sigma_1u_1v_1^{\mathsf T}+\sigma_2u_2v_2^{\mathsf T}\end{aligned}"),
+  ('Best rank-one approximation','最良の階数1近似',r"A_1=\sigma_1u_1v_1^{\mathsf T}"),
+  ('Error','誤差',r"\|A-A_1\|_2=\sigma_2")],
+ r"For \(A=\begin{pmatrix}3&0\\4&5\end{pmatrix}\), \(A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}\) has eigenvalues \(45\) and \(5\), with eigenvectors \((1,1)\) and \((1,-1)\). So \(\sigma_1=\sqrt{45}\approx6.708\) and \(\sigma_2=\sqrt5\approx2.236\), and their product \(\sqrt{225}=15\) is \(\det A\). The eigenvalues of \(A\) itself are \(3\) and \(5\), which are different numbers. The best rank-one approximation misses \(A\) by \(2.236\).",
+ r"\(A=\begin{pmatrix}3&0\\4&5\end{pmatrix}\) では、\(A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}\) の固有値は \(45\) と \(5\)、固有ベクトルは \((1,1)\) と \((1,-1)\) です。よって \(\sigma_1=\sqrt{45}\approx6.708\)、\(\sigma_2=\sqrt5\approx2.236\) で、その積 \(\sqrt{225}=15\) は \(\det A\) です。\(A\) 自身の固有値は \(3\) と \(5\) で、これらとは別の数です。階数1の最良近似と \(A\) の差は \(2.236\) です。",
+ r"Singular values are never negative and always exist, but they are not in general the eigenvalues of \(A\). The two agree in size exactly for normal matrices, symmetric ones among them, where the stretching directions are the eigenvectors.",
+ r"特異値は負にならず必ず存在しますが、一般に \(A\) の固有値とは異なります。大きさが一致するのはちょうど正規行列（対称行列を含む）のときで、そのとき伸縮の方向は固有ベクトルです。",
+ r'What happens when \(\sigma_2=0\)?',r'\(\sigma_2=0\) だとどうなりますか？',
+ r"The ellipse collapses to a segment and the rank is one: \(A=A_1\), and \(v_2\) spans the kernel. Any tiny change of the entries makes \(\sigma_2\) positive again, which is why numerical rank is judged by the size of \(\sigma_2\), not by whether it is exactly zero.",
+ r"楕円は線分に潰れ、階数は1です。\(A=A_1\) で、\(v_2\) が核を張ります。成分をわずかに変えるだけで \(\sigma_2\) は再び正になるので、数値計算での階数は、\(\sigma_2\) がちょうど \(0\) かどうかではなくその大きさで判断します。",
+ [p('s1',r'First singular value \(\sigma_1\)',r'第1特異値 \(\sigma_1\)',1,3,.1,2),p('s2',r'Second singular value \(\sigma_2\)',r'第2特異値 \(\sigma_2\)',0,1,.05,.5),p('angle',r'Output direction \(u_1\) (degrees)',r'出力の向き \(u_1\)（度）',0,180,5,30),p('input',r'Input direction \(v_1\) (degrees)',r'入力の向き \(v_1\)（度）',0,180,5,20),p('rank','Singular values kept','残す特異値の個数',1,2,1,2)])
+lab(t,'la-rank-nullity','6. Rank and nullity','6. 階数と退化次数',
+ r"""A linear map \(A\) has two natural subspaces. The kernel is the set of vectors it sends to \(0\), and its dimension is the nullity; the image is the set of vectors it can produce, and its dimension is the rank. The rank–nullity theorem says that together they account for every dimension of the space you start from.
+
+Try: Slide \(x\) along its line and \(Ax\) does not move. Then lift the third column out of the plane: the kernel shrinks to \(0\) and the image swells to all of space at the same moment.
+
+The proof is short. Choose a basis \(u_1,\dots,u_k\) of the kernel and extend it to a basis \(u_1,\dots,u_n\) of the whole space. The vectors \(Au_{k+1},\dots,Au_n\) span the image, because \(A\) kills the first \(k\). They are also independent: if \(\sum c_iAu_i=0\), then \(\sum c_iu_i\) is in the kernel, so it is a combination of \(u_1,\dots,u_k\) as well, and a vector has only one expression in a basis, which forces every \(c_i=0\). So the image has dimension \(n-k\).
+
+The figure shows what this means. The third column is made from the first two, so a whole violet line of vectors goes to \(0\), and every line parallel to it goes to a single point: two inputs have the same image exactly when they differ by an element of the kernel. The cube is squeezed along these lines onto a flat plate.""",
+ r"""線形写像 \(A\) には2つの自然な部分空間があります。核は \(0\) に移るベクトルの全体で、その次元が退化次数です。像は作り出せるベクトルの全体で、その次元が階数です。階数・退化次数の定理は、この2つで元の空間のすべての次元が説明されると述べます。
+
+試す：\(x\) を直線に沿って滑らせても \(Ax\) は動きません。次に第3列を平面から持ち上げると、核が \(0\) に縮むと同時に像が空間全体に広がります。
+
+証明は短いものです。核の基底 \(u_1,\dots,u_k\) をとり、全体の基底 \(u_1,\dots,u_n\) に延長します。\(A\) は最初の \(k\) 個を消すので、\(Au_{k+1},\dots,Au_n\) が像を張ります。これらは独立でもあります。\(\sum c_iAu_i=0\) なら \(\sum c_iu_i\) は核の元なので \(u_1,\dots,u_k\) の組み合わせでもありますが、ベクトルを基底で表す方法は1通りなので、すべての \(c_i\) が \(0\) になります。したがって像の次元は \(n-k\) です。
+
+図はその意味を示します。第3列は最初の2列から作られているので、紫の直線上のベクトルがすべて \(0\) に移り、それに平行な直線はどれも1点に移ります。2つの入力の像が等しいのは、差が核に入るとき、そのときに限ります。立方体はこれらの直線に沿って押しつぶされ、平らな板になります。""",
+ [('Rank–nullity theorem','階数・退化次数の定理',r"\begin{aligned}\dim V&=\dim\ker A+\dim\operatorname{im}A\\&=\text{nullity}+\text{rank}\end{aligned}"),
+  ('Same image','像が等しい条件',r"Ax=Ay\iff x-y\in\ker A")],
+ r"With \(a_3=0.6a_1-0.5a_2\), \(A(0.6,-0.5,-1)=0.6a_1-0.5a_2-a_3=0\). The kernel is the line through \((0.6,-0.5,-1)\), so the nullity is \(1\), and \(a_1,a_2\) are independent, so the rank is \(2\): \(1+2=3\). With two dependent columns, \(a_2=0.6a_1\) and \(a_3=-0.5a_1\), the kernel is the plane spanned by \((0.6,-1,0)\) and \((-0.5,0,-1)\), and \(2+1=3\). For a \(3\times5\) matrix of rank \(3\) the nullity must be \(5-3=2\).",
+ r"\(a_3=0.6a_1-0.5a_2\) のとき \(A(0.6,-0.5,-1)=0.6a_1-0.5a_2-a_3=0\) です。核は \((0.6,-0.5,-1)\) を通る直線なので退化次数は \(1\)、\(a_1,a_2\) は独立なので階数は \(2\) で、\(1+2=3\) です。2つの列が従属で \(a_2=0.6a_1\)、\(a_3=-0.5a_1\) のとき、核は \((0.6,-1,0)\) と \((-0.5,0,-1)\) の張る平面で、\(2+1=3\) です。階数 \(3\) の \(3\times5\) 行列なら、退化次数は \(5-3=2\) でなければなりません。",
+ r"The theorem adds dimensions, not spaces: the kernel lives in the space \(A\) acts on and the image in the space it maps into. Even when the two are the same space, kernel and image can overlap, as for a matrix with \(A^2=0\).",
+ r"この定理が足しているのは次元で、空間ではありません。核は \(A\) が作用する空間に、像は移る先の空間にあります。両者が同じ空間のときでも、\(A^2=0\) となる行列のように核と像が重なることがあります。",
+ r'Why can a \(3\times3\) matrix with independent columns always solve \(Ax=b\)?',r'列が独立な \(3\times3\) 行列で \(Ax=b\) が必ず解けるのはなぜですか？',
+ r"Independent columns mean that the kernel is \(0\), so the rank is \(3-0=3\) and the image is all of \(\mathbb R^3\): every \(b\) is reached. Solutions are unique as well, since two of them would differ by an element of the kernel.",
+ r"列が独立なら核は \(0\) なので、階数は \(3-0=3\) で像は \(\mathbb R^3\) 全体です。どの \(b\) にも届きます。2つの解の差は核の元なので、解は1つだけです。",
+ [['dep','Dependent columns','従属する列',0,1,1,0,[['one','1本'],['two','2本']]],p('al',r'Coefficient \(\alpha\)',r'係数 \(\alpha\)',-1.5,1.5,.1,.6),p('be',r'Coefficient \(\beta\)',r'係数 \(\beta\)',-1.5,1.5,.1,-.5),p('de',r'Lift \(\delta\) out of the span',r'張る空間からの持ち上げ \(\delta\)',0,1,.05,0),p('s',r'Slide \(x\) along the kernel',r'核に沿った \(x\) の移動',-1,1,.05,0)])
+lab(t,'la-change-of-basis','7. One map, two bases','7. 1つの写像、2つの基底',
+ r"""A matrix describes a map only after a basis has been chosen, so the same map has many matrices. Let the columns of \(P\) be the new basis vectors \(b_1,b_2\). A vector has coordinates \([v]_B=P^{-1}v\), and its image has coordinates \([Av]_B=P^{-1}Av=(P^{-1}AP)[v]_B\). Reading from the right: turn new coordinates into the vector, apply the map, and turn the result back. So the matrix in the new basis is \(P^{-1}AP\), and two matrices related in this way are called similar.
+
+Try: Drag the basis onto the dashed lines and watch the image on the right become an upright rectangle.
+
+They are the same map seen from two places, and anything that belongs to the map itself must agree. The characteristic polynomial does, because \(P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P\) and determinants multiply, and so do the eigenvalues, the determinant and the trace.
+
+The entries do not, and this is an opportunity: choose the basis that makes them simple. If \(b_1\) and \(b_2\) are eigenvectors, the map sends each to a multiple of itself and \(P^{-1}AP\) is diagonal. On the left the tile spanned by the basis is carried to its image; on the right the same picture is redrawn with \(b_1,b_2\) as axes. Drag the basis onto the dashed lines and the right-hand image becomes an upright rectangle. A shear has only one such line and a quarter turn has none, so for them no real basis does the job.""",
+ r"""行列が写像を表すのは基底を選んでからなので、同じ写像にも多くの行列があります。\(P\) の列を新しい基底ベクトル \(b_1,b_2\) とします。ベクトルの座標は \([v]_B=P^{-1}v\)、その像の座標は \([Av]_B=P^{-1}Av=(P^{-1}AP)[v]_B\) です。右から読むと、新しい座標をベクトルに変え、写像を施し、結果を座標に戻しています。したがって新しい基底での行列は \(P^{-1}AP\) で、このように結ばれる2つの行列を相似といいます。
+
+試す：基底を破線の上にドラッグし、右の像がまっすぐな長方形になる様子を見てください。
+
+これらは同じ写像を2か所から見たものなので、写像そのものに属する量は一致しなければなりません。特性多項式は、\(P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P\) と行列式の乗法性から一致し、固有値、行列式、トレースも一致します。
+
+成分は一致しませんが、これは好機です。成分が簡単になる基底を選べばよいのです。\(b_1\) と \(b_2\) が固有ベクトルなら、写像はそれぞれを自分自身の定数倍に移すので \(P^{-1}AP\) は対角です。左では基底の張るタイルがその像に移り、右では同じ図を \(b_1,b_2\) を軸として描き直しています。基底を破線の上にドラッグすると、右の像はまっすぐな長方形になります。せん断にはそのような直線が1本しかなく、90度回転には1本もないので、実数の基底ではうまくいきません。""",
+ [('New basis','新しい基底',r"P=\begin{pmatrix}b_1&b_2\end{pmatrix}"),
+  ('Map in the new basis','新しい基底での写像',r"[Av]_B=(P^{-1}AP)\,[v]_B"),
+  ('Same characteristic polynomial','特性多項式の一致',r"\det(P^{-1}AP-\lambda I)=\det(A-\lambda I)")],
+ r"For \(A=\begin{pmatrix}1.25&0.75\\0.75&1.25\end{pmatrix}\), \(A(1,1)=(2,2)\) and \(A(-1,1)=(-0.5,0.5)\). With \(b_1=(1,1)\) and \(b_2=(-1,1)\) the matrix becomes \(\operatorname{diag}(2,0.5)\): the trace is \(2.5\) and the determinant \(1\) on both sides. The vector \(v=(1,0)\) has coordinates \((0.5,-0.5)\) and its image has \((1,-0.25)\). Back in standard coordinates that is \((1,1)-0.25\,(-1,1)=(1.25,0.75)\), the first column of \(A\).",
+ r"\(A=\begin{pmatrix}1.25&0.75\\0.75&1.25\end{pmatrix}\) では \(A(1,1)=(2,2)\)、\(A(-1,1)=(-0.5,0.5)\) です。\(b_1=(1,1)\)、\(b_2=(-1,1)\) とすると行列は \(\operatorname{diag}(2,0.5)\) になり、どちらの側でもトレースは \(2.5\)、行列式は \(1\) です。ベクトル \(v=(1,0)\) の座標は \((0.5,-0.5)\)、その像の座標は \((1,-0.25)\) です。標準座標に戻すと \((1,1)-0.25\,(-1,1)=(1.25,0.75)\)、つまり \(A\) の第1列です。",
+ r"Equal trace and determinant are necessary for similarity but not sufficient: the identity and the shear \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) agree in both, and no basis turns one into the other. Lengths and angles are not preserved either, unless the new basis is orthonormal.",
+ r"トレースと行列式が等しいことは相似の必要条件ですが、十分条件ではありません。単位行列とせん断 \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) は両方とも一致しますが、どの基底でも互いに移り合いません。また、新しい基底が正規直交でない限り、長さや角度は保たれません。",
+ r'Why is \(A^n\) easy to compute in an eigenbasis?',r'固有基底では \(A^n\) が簡単に計算できるのはなぜですか？',
+ r"\((P^{-1}AP)^n=P^{-1}A^nP\), because every inner \(PP^{-1}\) cancels. If \(P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2)\), its powers are \(\operatorname{diag}(\lambda_1^n,\lambda_2^n)\), so \(A^n=P\operatorname{diag}(\lambda_1^n,\lambda_2^n)P^{-1}\).",
+ r"途中の \(PP^{-1}\) がすべて打ち消し合うので \((P^{-1}AP)^n=P^{-1}A^nP\) です。\(P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2)\) ならそのべきは \(\operatorname{diag}(\lambda_1^n,\lambda_2^n)\) なので、\(A^n=P\operatorname{diag}(\lambda_1^n,\lambda_2^n)P^{-1}\) です。",
+ [['map',r'Map \(A\)',r'写像 \(A\)',0,3,1,0,[['stretch','伸縮'],['averaging','平均'],['shear','せん断'],['quarter turn','90度回転']]],p('u1',r'\(b_1\), horizontal',r'\(b_1\) の横成分',-2,2,.1,1.4),p('u2',r'\(b_1\), vertical',r'\(b_1\) の縦成分',-2,2,.1,.3),p('w1',r'\(b_2\), horizontal',r'\(b_2\) の横成分',-2,2,.1,-.4),p('w2',r'\(b_2\), vertical',r'\(b_2\) の縦成分',-2,2,.1,1.2),p('x',r'\(v\), horizontal',r'\(v\) の横成分',-2,2,.1,-1.2),p('y',r'\(v\), vertical',r'\(v\) の縦成分',-2,2,.1,-.6)])
+lab(t,'la-cayley-hamilton','8. A matrix satisfies its own equation','8. 行列は自分自身の方程式を満たす',
+ r"""The characteristic polynomial \(p(\lambda)=\det(\lambda I-A)\) is built so that its roots are the eigenvalues. The Cayley–Hamilton theorem says more: put the matrix itself into it and the result is the zero matrix.
+
+Try: Follow the violet path and check that its three legs end exactly at \(A^3v\).
+
+For a \(3\times3\) matrix, with \(t\) the trace, \(s\) the sum of the three principal \(2\times2\) minors and \(d\) the determinant, this reads \(A^3=tA^2-sA+dI\). The third power is no new information. For any vector \(v\), the point \(A^3v\) is reached by walking \(d\) times \(v\), then \(-s\) times \(Av\), then \(t\) times \(A^2v\), which is the violet path in the figure.
+
+The proof uses the adjugate, the transposed matrix of cofactors: \((\lambda I-A)\operatorname{adj}(\lambda I-A)=p(\lambda)I\) for every number \(\lambda\). The entries of the adjugate are polynomials of degree at most \(2\) in \(\lambda\), so it equals \(B_0+B_1\lambda+B_2\lambda^2\) with constant matrices \(B_i\). Compare the coefficients of \(1,\lambda,\lambda^2,\lambda^3\) on both sides, multiply the four equations on the left by \(I,A,A^2,A^3\) and add: on the left everything cancels, and on the right stands \(p(A)\).
+
+No eigenvector is used, so the theorem also covers matrices that cannot be diagonalized. It follows that every power of \(A\), and its inverse when \(d\ne0\), is a combination of \(I\), \(A\) and \(A^2\).""",
+ r"""特性多項式 \(p(\lambda)=\det(\lambda I-A)\) は、根が固有値になるように作られています。ケイリー・ハミルトンの定理はさらに強く、行列そのものを代入すると零行列になると述べます。
+
+試す：紫の経路をたどり、三つの区間の終点がちょうど \(A^3v\) になることを確かめてください。
+
+\(3\times3\) 行列では、\(t\) をトレース、\(s\) を3つの \(2\times2\) 主小行列式の和、\(d\) を行列式として \(A^3=tA^2-sA+dI\) です。3乗は新しい情報ではないのです。どのベクトル \(v\) についても、点 \(A^3v\) は \(v\) の \(d\) 倍、次に \(Av\) の \(-s\) 倍、次に \(A^2v\) の \(t\) 倍を進むと着きます。これが図の紫の経路です。
+
+証明には余因子を並べて転置した行列（余因子行列）を使います。どの数 \(\lambda\) についても \((\lambda I-A)\operatorname{adj}(\lambda I-A)=p(\lambda)I\) です。余因子行列の成分は \(\lambda\) の2次以下の多項式なので、定数の行列 \(B_i\) を使って \(B_0+B_1\lambda+B_2\lambda^2\) と書けます。両辺の \(1,\lambda,\lambda^2,\lambda^3\) の係数を比べ、4つの等式に左から \(I,A,A^2,A^3\) を掛けて足します。左辺はすべて打ち消し合い、右辺には \(p(A)\) が残ります。
+
+固有ベクトルは使わないので、対角化できない行列でも成り立ちます。したがって \(A\) のどのべきも、\(d\ne0\) のときの逆行列も、\(I\)、\(A\)、\(A^2\) の組み合わせです。""",
+ [('Characteristic polynomial','特性多項式',r"\begin{aligned}p(\lambda)&=\det(\lambda I-A)\\&=\lambda^3-t\lambda^2+s\lambda-d\end{aligned}"),
+  ('Cayley–Hamilton theorem','ケイリー・ハミルトンの定理',r"p(A)=A^3-tA^2+sA-dI=0"),
+  ('Inverse','逆行列',r"A^{-1}=\tfrac1d\,(A^2-tA+sI)")],
+ r"For \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) the polynomial is \(\lambda^2-3\lambda+1\), and indeed \(A^2=\begin{pmatrix}5&3\\3&2\end{pmatrix}=3A-I\). So \(A^3=3A^2-A=8A-3I\) without another matrix product, and \(A^{-1}=3I-A=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\). In three dimensions, eigenvalues \(1.2,-0.8,0.5\) give \(t=0.9\), \(s=-0.96+0.6-0.4=-0.76\) and \(d=-0.48\).",
+ r"\(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) の多項式は \(\lambda^2-3\lambda+1\) で、確かに \(A^2=\begin{pmatrix}5&3\\3&2\end{pmatrix}=3A-I\) です。したがって行列の積をこれ以上計算しなくても \(A^3=3A^2-A=8A-3I\)、\(A^{-1}=3I-A=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\) です。3次元では、固有値 \(1.2,-0.8,0.5\) から \(t=0.9\)、\(s=-0.96+0.6-0.4=-0.76\)、\(d=-0.48\) です。",
+ r"Writing \(\det(A-A)=0\) is not a proof: in \(\det(\lambda I-A)\) the letter \(\lambda\) stands for a number, and the claim is about a matrix, not about a determinant. For a diagonalizable matrix the theorem is easy to see, since \(p\) kills each eigenvector, but that argument does not cover the last setting of the figure.",
+ r"\(\det(A-A)=0\) と書くだけでは証明になりません。\(\det(\lambda I-A)\) の \(\lambda\) は数を表す文字で、主張は行列についてのもの、行列式についてのものではないからです。対角化できる行列なら、\(p\) が各固有ベクトルを消すので定理は容易に確かめられますが、その議論では図の最後の設定を扱えません。",
+ r'How does the theorem give \(A^{-1}\) without elimination?',r'この定理を使うと、消去法なしで \(A^{-1}\) が得られるのはなぜですか？',
+ r"Move \(dI\) to the other side: \(A(A^2-tA+sI)=dI\). If \(d=\det A\ne0\), dividing by \(d\) shows that \(\tfrac1d(A^2-tA+sI)\) is the inverse.",
+ r"\(dI\) を移項すると \(A(A^2-tA+sI)=dI\) です。\(d=\det A\ne0\) なら \(d\) で割って、\(\tfrac1d(A^2-tA+sI)\) が逆行列だとわかります。",
+ [['kind','Eigenvalues','固有値',0,2,1,1,[['three real','実数3つ'],['one real, one complex pair','実数1つと複素共役の組'],['a repeated one, too few eigenvectors','重複し固有ベクトルが不足']]],p('l1',r'\(\lambda_1\), or the real part of the pair',r'\(\lambda_1\)、または組の実部',-1.5,1.5,.05,.3),p('l2',r'\(\lambda_2\), or the imaginary part of the pair',r'\(\lambda_2\)、または組の虚部',-1.5,1.5,.05,.95),p('l3',r'\(\lambda_3\)',r'\(\lambda_3\)',-1.5,1.5,.05,.8)])
 t=topic('fourier-analysis','Fourier analysis: functions made of waves','フーリエ解析：波で関数を作る',r"""Fourier analysis writes a function as a sum of waves. A \(2\pi\)-periodic function has coefficients \(\hat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx\), one for each frequency \(k\), and the partial sums \(S_Nf(x)=\sum_{|k|\le N}\hat f(k)e^{ikx}\) rebuild \(f\) from its first \(2N+1\) waves.
 
 Three questions run through the subject. In what sense do the partial sums converge? In the mean always, by Parseval's identity \(\frac1{2\pi}\int|f|^2=\sum|\hat f(k)|^2\), which says the energy of a function is the sum of the energies of its frequencies; at a point, under smoothness conditions such as Dirichlet's, with the midpoint of any jump as the limit; uniformly only when \(f\) is continuous enough, and never across a jump, where the Gibbs overshoot of about \(9\%\) persists.

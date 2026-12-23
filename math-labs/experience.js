@@ -233,6 +233,7 @@
       return `;stroke-dasharray:${pat}` + (first > Math.max(1.5, w * 1.2) ? ';stroke-linecap:butt' : '');
     };
     const ARROW_PULL = 5.4;  // = (9 - 1.3) / 10 * 7, the marker's tip distance from its ref point
+    const boxed = (node, o2) => { if (o2.layer === 'over' && !opt.noclip) node.setAttribute('clip-path', `url(#${id}c)`); return node; };
     const f = {
       svg, wrap, W, H, pad, pw, ph, X, Y, IX, IY, layers, x: [x0, x1], y: [y0, y1], small,
       line(pts, o2 = {}) {
@@ -266,8 +267,9 @@
         t.textContent = s;
         return t;
       },
-      vline(x, o2 = {}) { return f.line([[x, y0 - 2 * (y1 - y0)], [x, y1 + 2 * (y1 - y0)]], Object.assign({ w: 1.2, c: 'muted', dash: '4 4' }, o2)); },
-      hline(y, o2 = {}) { return f.line([[x0 - 2 * (x1 - x0), y], [x1 + 2 * (x1 - x0), y]], Object.assign({ w: 1.2, c: 'muted', dash: '4 4' }, o2)); },
+      // these run past the box on purpose; the 'over' layer has no clip of its own, so there the line carries one
+      vline(x, o2 = {}) { return boxed(f.line([[x, y0 - 2 * (y1 - y0)], [x, y1 + 2 * (y1 - y0)]], Object.assign({ w: 1.2, c: 'muted', dash: '4 4' }, o2)), o2); },
+      hline(y, o2 = {}) { return boxed(f.line([[x0 - 2 * (x1 - x0), y], [x1 + 2 * (x1 - x0), y]], Object.assign({ w: 1.2, c: 'muted', dash: '4 4' }, o2)), o2); },
       /* Heatmaps and fields. A coarse draft (one sample per res CSS px) is drawn at once so dragging stays
          instant; when calls stop for a moment the same function is re-sampled at device-pixel resolution
          (capped, time-sliced, never blocking input) onto a second canvas laid over the draft.

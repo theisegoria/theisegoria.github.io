@@ -44,7 +44,7 @@ module.exports = (Q, { ok, near }) => {
     near(Q.speed(N, 0.5) / Om, Q.nlerpMidRatio(Om / 2), 1e-6);
     ok(Q.speed(N, 0.02) < Om && Q.speed(N, 0.5) > Om, 'nlerp is slow at the ends and fast in the middle');
     const mid = Q.slerp(qA, qB, 0.5), half = Q.qunit(qA.map((x, n) => x + qB[n]));
-    ok(eq(mid, half, 1e-12), 'slerp at 1/2 is the normalised sum');
+    ok(eq(mid, half, 1e-12), 'slerp at 1/2 is the normalized sum');
     // the long way round: interpolating to -qB turns through 2 pi - Om
     near(Q.turned((t) => Q.slerp(qA, qB.map((x) => -x), t)), 2 * Math.PI - Om, 1e-9);
     // interpolating Euler angles never beats the geodesic
@@ -67,4 +67,41 @@ module.exports = (Q, { ok, near }) => {
     const qp = Q.fromEuler(...e0.map((x, n) => x + h * rates[n])), qm = Q.fromEuler(...e0.map((x, n) => x - h * rates[n])), q0 = Q.fromEuler(...e0);
     const dq = qp.map((x, n) => (x - qm[n]) / (2 * h)), om = Q.vec(Q.qmul(dq, Q.qconj(q0))).map((x) => 2 * x), J = Q.eulerRateJacobian(e0[0], e0[1]);
     [0, 1, 2].forEach((r) => near(om[r], J[r][0] * rates[0] + J[r][1] * rates[1] + J[r][2] * rates[2], 1e-8)); }
+
+  // 4. the division algebra: unit products, conjugate inverse, multiplicative norm, and the failed three-dimensional attempt
+  ok(Q.unitProduct(1, 2).join() === '1,3' && Q.unitProduct(2, 1).join() === '-1,3' && Q.unitProduct(2, 3).join() === '1,1' && Q.unitProduct(3, 1).join() === '1,2' && Q.unitProduct(1, 1).join() === '-1,0', 'ij = k, ji = -k, jk = i, ki = j, ii = -1');
+  { const p = [1, 1, 0, 0], q = [1, 2, 2, 4], r = Q.qmul(p, q); ok(r.join() === '-1,3,-2,6', '(1 + i)(1 + 2i + 2j + 4k) = -1 + 3i - 2j + 6k'); near(Q.qdot(r, r), Q.qdot(p, p) * Q.qdot(q, q), 1e-12); near(Q.qdot(r, r), 50, 1e-12); Q.qinv(q).forEach((x, i) => near(x, [1, -2, -2, -4][i] / 25, 1e-15)); }
+  for (const [a, b, g] of [[0.5, -0.5, 0.8], [0, 0, 0], [-2, 2, 2]]) { const t = Q.trial3(a, b, g); near(t.lhs[0], a * g - b, 1e-12); near(t.lhs[1], a + b * g, 1e-12); near(t.res[2], g * g + 1, 1e-12); ok(t.res[2] >= 1, 'the j component of the residue is at least 1'); }
+
+  // 5. SU(2): products, determinant 1, unitarity, the ball picture, and the binary polyhedral groups covering the solids 2 to 1
+  { const a = Q.fromAxisAngle([1, 2, -1], 1.1), b = Q.fromAxisAngle([0.3, -1, 2], 2.7), A = Q.su2(a), B = Q.su2(b), AB = Q.su2mul(A, B), C = Q.su2(Q.qmul(a, b));
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) near(AB[i][j][k], C[i][j][k], 1e-12);
+    const d = Q.su2det(A); near(d[0], 1, 1e-12); near(d[1], 0, 1e-12);
+    const H = [[[A[0][0][0], -A[0][0][1]], [A[1][0][0], -A[1][0][1]]], [[A[0][1][0], -A[0][1][1]], [A[1][1][0], -A[1][1][1]]]], I = Q.su2mul(A, H); near(I[0][0][0], 1, 1e-12); near(I[0][1][0], 0, 1e-12); near(I[0][1][1], 0, 1e-12);
+    const p = Q.ballPt(a), m = Q.ballPt(a.map((x) => -x)); near(Math.hypot(...p), 1.1 / (2 * Math.PI), 1e-12); near(Math.hypot(...p) + Math.hypot(...m), 1, 1e-12); near(Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2]), 1, 1e-12); }
+  [24, 48, 120].forEach((n, k) => {
+    const G = Q.binaryGroup(k), key = (q) => q.map((x) => Math.round(x * 1e6) + 0).join(), set = new Set(G.map(key)), S = Q.SOLIDS[k], vkey = (v) => v.map((x) => Math.round(x * 1e6) + 0).join(), Vs = new Set(S.V.map(vkey));
+    ok(G.length === n && set.size === n, `the binary group has ${n} elements`);
+    ok(G.every((q) => Math.abs(Q.qnorm(q) - 1) < 1e-12 && set.has(key(q.map((x) => -x)))), 'unit quaternions, closed under q -> -q');
+    ok(G.slice(0, 40).every((a, i) => set.has(key(Q.qmul(a, G[(7 * i + 11) % n])))), 'closed under products');
+    ok(G.every((q) => S.V.every((v) => Vs.has(vkey(Q.rotate(q, v))))), 'every element maps the solid to itself');
+    ok(new Set(G.map((q) => S.V.map((v) => vkey(Q.rotate(q, v))).join('|'))).size === n / 2, `they give exactly ${n / 2} rotations, each twice`);
+    ok(S.N.length === S.faces, 'one normal per face');
+    const size = { 4: 3, 6: 4, 12: 5 }[S.faces]; S.N.forEach((m) => { const h = S.V.map((v) => Q.dot(v, m)), t = Math.max(...h); ok(h.filter((x) => x > t - 1e-9).length === size, 'each normal picks out one face'); });
+    S.axes.forEach(([a, o], j) => { const g = Q.fromAxisAngle(a, 2 * Math.PI / o); ok(set.has(key(g)), `axis ${j} has order ${o}`); const c = Q.coverData(k, j, 360 / o); ok(c.coincide && !c.home, 'one step of the axis brings the solid onto itself with faces moved'); ok(Q.coverData(k, j, 360).home && !Q.coverData(k, j, 360).id && Q.coverData(k, j, 720).id, 'home after 360 degrees, q = 1 only after 720'); near(Q.coverData(k, j, 360).q[0], -1, 1e-12); });
+  });
+
+  // 6. composition: Rodrigues' formula for the product, the triangle angles, the area, and the two routes of a test point
+  const D2 = Math.PI / 180;
+  for (const [t1, t2, sep, o] of [[120, 90, 70, 0], [120, 90, 70, 1], [90, 90, 90, 0], [180, 180, 40, 0], [37, 151, 128, 0]]) {
+    const c = Q.compose(t1, t2, sep, o), AB = Q.dot(c.A, c.B); near(AB, Math.cos(sep * D2), 1e-12);
+    near(Math.cos(c.gamma), Math.cos(c.alpha) * Math.cos(c.beta) - Math.sin(c.alpha) * Math.sin(c.beta) * AB, 1e-12);
+    near(Q.sphAngle(c.A, c.B, c.C), c.alpha, 1e-9); near(Q.sphAngle(c.B, c.A, c.C), c.beta, 1e-9); near(Q.sphAngle(c.C, c.A, c.B), Math.PI - c.gamma, 1e-7);
+    ok(o ? c.C[2] < 0 : c.C[2] > 0, 'swapping the order reflects C across the great circle through A and B');
+    // area by the half-side formula of a spherical triangle (l'Huilier), against alpha + beta - gamma
+    const sd = (P, R) => Math.acos(Math.max(-1, Math.min(1, Q.dot(P, R)))), a = sd(c.B, c.C), b = sd(c.A, c.C), e = sd(c.A, c.B), s = (a + b + e) / 2;
+    near(4 * Math.atan(Math.sqrt(Math.max(0, Math.tan(s / 2) * Math.tan((s - a) / 2) * Math.tan((s - b) / 2) * Math.tan((s - e) / 2)))), c.alpha + c.beta - c.gamma, 1e-7);
+    const X = [0.36, 0.48, 0.8], one = Q.rodrigues(c.C, 2 * c.gamma, X), two = o ? Q.rodrigues(c.A, t1 * D2, Q.rodrigues(c.B, t2 * D2, X)) : Q.rodrigues(c.B, t2 * D2, Q.rodrigues(c.A, t1 * D2, X)); one.forEach((x, i) => near(x, two[i], 1e-9));
+  }
+  { const c = Q.compose(90, 90, 90, 0); near(2 * c.gamma / D2, 120, 1e-9); near(Math.abs(c.C[0]), 1 / Math.sqrt(3), 1e-12); }
 };

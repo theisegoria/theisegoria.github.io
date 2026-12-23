@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>フーリエ変換：プランシュレルの定理、不確定性原理、ポアソン和公式 · Isegoria</title><meta name="description" content="フーリエ変換は、直線上の関数を純粋な周波数の重ね合わせ \(f(x)=\int\hat f(\xi)e^{2\pi ix\xi}\,d\xi\) として書き表し、それによって微分を掛け算に、畳み込みを積に、平行移動を位相に変えます。\(\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}\,dx\) という規約では \(2\pi\) の因子が残りません。\(e^{-\pi x^2}\) の変換はそれ自身で、反転公式は変換と同じ形をしています。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>フーリエ変換：プランシュレルの定理、不確定性原理、ポアソン和公式 · Isegoria</title><meta name="description" content="フーリエ変換は、直線上の関数を純粋な周波数の重ね合わせ \(f(x)=\int\hat f(\xi)e^{2\pi ix\xi}\,d\xi\) として書き表し、それによって微分を掛け算に、畳み込みを積に、平行移動を位相に変えます。\(\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}\,dx\) という規約では \(2\pi\) の因子が残りません。\(e^{-\pi x^2}\) の変換はそれ自身で、反転公式は変換と同じ形をしています。
 
 変換はまず可積分関数の上で定義され、プランシュレルの定理によって \(L^2(\mathbb R)\) からそれ自身へのユニタリ写像 \(\|\hat f\|_2=\|f\|_2\) に拡張されます。エネルギーは時間で数えても周波数で数えても同じで、これはフーリエ級数のパーセバルの等式の連続版です。変換の働きは 3 つの事実で整理できます。縮尺：\(f\) を \(a\) 倍に縮めると \(\hat f\) は \(a\) 倍に伸び、不確定性原理はこの交換を \(\sigma_x\sigma_\xi\ge\tfrac1{4\pi}\) と精密にします。等号はガウス関数のときだけです。量子力学で \(p=h\xi\) とおくと、これはハイゼンベルクの \(\Delta x\,\Delta p\ge\hbar/2\) です。
 
 滑らかさと減衰：\(f\) の導関数が 1 つ増えるごとに \(\hat f\) の減衰に \(1/\xi\) の因子が加わるので、跳びがあると変換はゆっくり減衰し、解析関数の変換は指数的に小さくなります。標本化：\(f\) を整数ずつ平行移動して足すと周期関数ができ、そのフーリエ係数は標本 \(\hat f(k)\) です。これがポアソン和公式で、標本化定理、エイリアシング、リーマンゼータ関数の関数等式の土台です。
 
-2 次元では、開口の変換がその遠方での回折像になります。ここでの実験では、ガウス関数、箱型、チャープを不確定性の下限に押しつけ、ポアソン和公式とヤコビのテータ恒等式を計算機の精度で確かめ、開口の回折像を FFT で曲面として計算して、両側のエネルギーが等しいことを読み取ります。"><link rel="canonical" href="https://theisegoria.github.io/ja/fourier-transform/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/fourier-transform/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/fourier-transform/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/fourier-transform/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+2 次元では、開口の変換がその遠方での回折像になります。ここでの実験では、ガウス関数、箱型、チャープを不確定性の下限に押しつけ、ポアソン和公式とヤコビのテータ恒等式を計算機の精度で確かめ、開口の回折像を FFT で曲面として計算して、両側のエネルギーが等しいことを読み取ります。"><link rel="canonical" href="https://theisegoria.github.io/ja/fourier-transform/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/fourier-transform/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/fourier-transform/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/fourier-transform/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=cac751c844"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="fourier-transform" data-v="38079e6b11" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/fourier-transform/">
+</head><body data-topic="fourier-transform" data-v="38079e6b11" class="ig-site" data-site-kind="editorial" data-site-route="/ja/fourier-transform/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

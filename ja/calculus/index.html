@@ -1,22 +1,21 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>微積分：極限、微分、積分 · Isegoria</title><meta name="description" content="微積分は変化と蓄積の数学で、そのすべてが一つの考え、極限の上に成り立っています。\(x\) が \(a\) に近づくとき \(f(x)\) が \(L\) に近づくとは、\(x\) を \(a\) からある距離 \(\delta\) 以内にとどめれば、\(f(x)\) を \(L\) から任意の許容誤差 \(\varepsilon\) 以内にとどめられる、という約束です。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>微積分：極限、微分、積分 · Isegoria</title><meta name="description" content="微積分は変化と蓄積の数学で、そのすべてが一つの考え、極限の上に成り立っています。\(x\) が \(a\) に近づくとき \(f(x)\) が \(L\) に近づくとは、\(x\) を \(a\) からある距離 \(\delta\) 以内にとどめれば、\(f(x)\) を \(L\) から任意の許容誤差 \(\varepsilon\) 以内にとどめられる、という約束です。
 
 この定義があれば、関係がなさそうに見える二つの問題が正確になります。点における曲線の傾きは、近くの点を通る割線の傾きの極限、つまり微分係数 \(f\prime(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\) です。曲線の下の面積は、細い長方形の和の極限、つまり積分 \(\int_a^bf(x)\,dx\) です。
 
 微積分学の基本定理は、この二つが互いに逆の操作であることを述べます。面積 \(A(x)=\int_a^xf(t)\,dt\) の増える速さは、曲線の高さ \(f(x)\) なのです。これを支える定理には仮定が必要で、仮定が崩れるとそれぞれに反例があります。跳びがあると中間値の定理は成り立たず、角があると微分係数も平均値の定理も成り立たず、被積分関数に跳びがあるとその蓄積関数に角ができます。
 
-ここでの実験では、連続な関数と行儀の悪い関数を相手に \(\varepsilon\) と \(\delta\) のゲームを行い、割線を接線へと滑らせながらその傾きが描く曲線を見て、リーマン和を細かくしながら、そのそばに面積関数とその傾きを描きます。数列と級数、微分方程式、ベクトル解析は、この土台の上に築かれています。"><link rel="canonical" href="https://theisegoria.github.io/ja/calculus/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/calculus/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/calculus/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/calculus/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、連続な関数と行儀の悪い関数を相手に \(\varepsilon\) と \(\delta\) のゲームを行い、割線を接線へと滑らせながらその傾きが描く曲線を見て、リーマン和を細かくしながら、そのそばに面積関数とその傾きを描きます。数列と級数、微分方程式、ベクトル解析は、この土台の上に築かれています。"><link rel="canonical" href="https://theisegoria.github.io/ja/calculus/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/calculus/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/calculus/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/calculus/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=cac751c844"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="calculus" data-v="abd305c555" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/calculus/">
+</head><body data-topic="calculus" data-v="abd305c555" class="ig-site" data-site-kind="editorial" data-site-route="/ja/calculus/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

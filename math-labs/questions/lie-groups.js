@@ -202,7 +202,7 @@
         const k = r.int(1, 6), m = r.chance(0.5) ? r.int(1, 3) : 0, tot = k + m, ok = tot % 2 === 0;
         const qtxt = m ? [`a loop that turns the block $${k}$ full turn${k > 1 ? 's' : ''} about the $x$ axis and then $${m}$ full turn${m > 1 ? 's' : ''} about the $z$ axis`, `ブロックを $x$ 軸まわりに $${k}$ 回転させ、続けて $z$ 軸まわりに $${m}$ 回転させるループ`] : [`the loop in $SO(3)$ that turns the block through $${k}$ full turn${k > 1 ? 's' : ''} about one axis`, `ブロックを1つの軸のまわりに $${k}$ 回転させる $SO(3)$ のループ`];
         return {
-          q: [`Can ${qtxt[0]} be shrunk to the constant loop (the ribbon untangled with the block held still)?`, `${qtxt[1]}は、定値ループに縮められますか（ブロックを止めたままリボンをほどけますか）。`],
+          q: [`Can ${qtxt[0]} be shrunk to the constant loop (the ribbon untwisted without ever turning the block)?`, `${qtxt[1]}は、定値ループに縮められますか（ブロックの向きを変えずにリボンをほどけますか）。`],
           a: { type: 'choice', opts: [['Yes: the lift to $SU(2)$ closes at $+1$.', 'はい。$SU(2)$ への持ち上げが $+1$ で閉じます。'], ['No: the lift to $SU(2)$ ends at $-1$.', 'いいえ。$SU(2)$ への持ち上げが $-1$ で終わります。']], v: ok ? 0 : 1, fixed: true },
           hint: ['Each full turn, about any axis, multiplies the lifted endpoint by $-1$.', 'どの軸のまわりでも、1回転ごとに持ち上げの終点に $-1$ が掛かります。'],
           sol: [[`A full turn lifts to a path from $q$ to $-q$. After ${m ? `$${k} + ${m} = ${tot}$` : `$${k}$`} turn${tot > 1 ? 's' : ''} the endpoint is $(-1)^{${tot}} = ${ok ? '+1' : '-1'}$.`, `1回転は $q$ から $-q$ への経路に持ち上がります。${m ? `$${k} + ${m} = ${tot}$` : `$${k}$`} 回転後の終点は $(-1)^{${tot}} = ${ok ? '+1' : '-1'}$ です。`], [`$SU(2)$ is a 3-sphere, which is simply connected, so a loop in $SO(3)$ shrinks exactly when its lift closes. Hence $\\pi_1(SO(3)) = \\mathbb Z/2$: only the parity of the number of turns matters, ${ok ? 'and it is even here.' : 'and it is odd here.'}`, `$SU(2)$ は単連結な3次元球面なので、$SO(3)$ のループは持ち上げが閉じるときにちょうど縮められます。よって $\\pi_1(SO(3)) = \\mathbb Z/2$ で、回転数の偶奇だけが意味をもちます。ここでは${ok ? '偶数です。' : '奇数です。'}`]],
@@ -330,6 +330,216 @@
         a: { type: 'expr', v: `${isSq ? rt : `sqrt(${s2})`}*epsilon^2`, vars: ['epsilon'], dom: { epsilon: [0.05, 1] }, lhs: ['gap $\\approx$', '隙間 $\\approx$'] },
         hint: ['Find the bracket $[Z, X]$ from the cross product, then the speed of $\\mathbf v$ under that rotation.', '外積から括弧積 $[Z, X]$ を求め、その回転のもとでの $\\mathbf v$ の速さを考えます。'],
         sol: [['The leftover is $e^{\\varepsilon^2[Z, X]}$, and $[Z, X] \\leftrightarrow \\mathbf e_z \\times \\mathbf e_x = \\mathbf e_y$: a turn by $\\varepsilon^2$ about $+\\mathbf e_y$.', '残りは $e^{\\varepsilon^2[Z, X]}$ で、$[Z, X] \\leftrightarrow \\mathbf e_z \\times \\mathbf e_x = \\mathbf e_y$ なので、$+\\mathbf e_y$ のまわりの $\\varepsilon^2$ の回転です。'], [`$|\\mathbf e_y \\times \\mathbf v| = \\sqrt{v_x^2 + v_z^2} = ${isSq ? rt : `\\sqrt{${s2}}`}$.`, `$|\\mathbf e_y \\times \\mathbf v| = \\sqrt{v_x^2 + v_z^2} = ${isSq ? rt : `\\sqrt{${s2}}`}$ です。`], [`Gap $\\approx ${isSq ? rt : `\\sqrt{${s2}}`}\\,\\varepsilon^2$. The $y$ component of $\\mathbf v$ does not matter: it lies on the leftover axis.`, `隙間 $\\approx ${isSq ? rt : `\\sqrt{${s2}}`}\\,\\varepsilon^2$ です。$\\mathbf v$ の $y$ 成分は関係ありません。残りの回転の軸上にあるからです。`]],
+      };
+    },
+  ];
+})();
+
+/* ---------- practice for experiments 4 to 6 ---------- */
+(() => {
+  const Q = (typeof window !== 'undefined' ? window : globalThis).LabQuestions ||= {};
+  const P = (typeof window !== 'undefined' && window.Practice) || globalThis.Practice;
+  const { fmtNum: n, mat, frac } = P.util;
+  const PI = Math.PI;
+  const m2 = (A, B) => [[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]], [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]];
+  const br = (A, B) => { const a = m2(A, B), b = m2(B, A); return a.map((r, i) => r.map((x, j) => x - b[i][j])); };
+  const AXES = [['\\mathbf e_x', 'x'], ['\\mathbf e_y', 'y'], ['\\mathbf e_z', 'z']];
+  const YESNO = [['Yes', 'はい'], ['No', 'いいえ']];
+
+  // 4. the ball of rotations and the lift to SU(2)
+  Q['lie-so3-ball'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const th = r.pick([30, 45, 60, 90, 120, 135, 150, 210, 240, 270, 300, 330]), ax = r.pick(AXES), d = Math.min(th, 360 - th);
+        return {
+          q: [`In the ball model of $SO(3)$ (radius $\\pi$), how far from the center is the point that represents the rotation by $${th}^\\circ$ about $${ax[0]}$? Give the distance in radians.`, `$SO(3)$ の球体モデル（半径 $\\pi$）で、$${ax[0]}$ のまわりの $${th}^\\circ$ の回転を表す点は中心からどれだけ離れていますか。ラジアンで答えてください。`],
+          a: { type: 'num', v: d * PI / 180, show: `${frac(d, 180)}\\pi` },
+          hint: ['A turn by more than $180^\\circ$ is a shorter turn about the opposite axis.', '$180^\\circ$ を超える回転は、逆向きの軸のまわりのもっと小さな回転です。'],
+          sol: th <= 180 ? [[`The rotation is the point $\\theta\\mathbf n$ with $\\theta=${th}^\\circ$, already in $[0,\\pi]$.`, `回転は点 $\\theta\\mathbf n$ で、$\\theta=${th}^\\circ$ はすでに $[0,\\pi]$ にあります。`], [`Its distance from the center is $\\theta=${n(d * PI / 180, 4)}$ rad: the farther the point, the larger the turn.`, `中心からの距離は $\\theta=${n(d * PI / 180, 4)}$ rad です。点が遠いほど回転が大きくなります。`]]
+            : [[`A turn by $${th}^\\circ$ about $${ax[0]}$ equals a turn by $${360 - th}^\\circ$ about $-${ax[0]}$.`, `$${ax[0]}$ のまわりの $${th}^\\circ$ の回転は、$-${ax[0]}$ のまわりの $${360 - th}^\\circ$ の回転と同じです。`], [`So the point is $${n(d * PI / 180, 4)}$ rad from the center, on the $-${ax[1]}$ side: every rotation has an angle in $[0,\\pi]$.`, `したがって点は $-${ax[1]}$ の側で中心から $${n(d * PI / 180, 4)}$ rad の位置にあります。どの回転の角も $[0,\\pi]$ に収まります。`]],
+        };
+      }
+      const m = r.int(1, 7);
+      return {
+        q: [`A loop of rotations starts and ends at the identity and crosses the sphere of turns by $\\pi$ exactly $${m}$ times. Where does its lift to $SU(2)$, starting at $q=1$, end?`, `恒等変換から出て恒等変換に戻る回転のループが、角 $\\pi$ の回転の球面をちょうど $${m}$ 回横切ります。$q=1$ から始まる $SU(2)$ への持ち上げはどこで終わりますか。`],
+        a: { type: 'choice', opts: [['$q=1$', '$q=1$'], ['$q=-1$', '$q=-1$']], v: m % 2, fixed: true },
+        hint: ['Each crossing is a zero of the real part $w$ of the lift.', '横切るたびに、持ち上げの実部 $w$ が0になります。'],
+        sol: [[`Each crossing is a turn by $\\pi$, where $w=\\cos(\\theta/2)$ changes sign, so the lift picks up a factor $-1$.`, `横切るたびに角 $\\pi$ の回転になり、$w=\\cos(\\theta/2)$ の符号が変わるので、持ち上げは $-1$ 倍されます。`], [`After $${m}$ crossings it ends at $(-1)^{${m}}=${m % 2 ? '-1' : '1'}$, so the loop is ${m % 2 ? 'not contractible' : 'contractible'}.`, `$${m}$ 回後の終点は $(-1)^{${m}}=${m % 2 ? '-1' : '1'}$ で、ループは${m % 2 ? '縮められません' : '縮められます'}。`]],
+        set: { turns: m % 2 ? 1 : 2 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const phi = r.pick([60, 90, 120, 240, 270, 300, 420, 480, 600]), ax = r.pick(AXES), sg = r.sign();
+        const w = sg * Math.cos(phi * PI / 360), s = sg * Math.sin(phi * PI / 360), th = 2 * Math.acos(Math.abs(w)) * 180 / PI;
+        return {
+          q: [`The unit quaternion $q=${n(w, 4)}${s < 0 ? '' : '+'}${n(s, 4)}\\,${ax[0] === '\\mathbf e_x' ? '\\mathbf i' : ax[0] === '\\mathbf e_y' ? '\\mathbf j' : '\\mathbf k'}$ rotates space. By what angle $\\theta\\in[0^\\circ,180^\\circ]$? (Answer in degrees.)`, `単位四元数 $q=${n(w, 4)}${s < 0 ? '' : '+'}${n(s, 4)}\\,${ax[0] === '\\mathbf e_x' ? '\\mathbf i' : ax[0] === '\\mathbf e_y' ? '\\mathbf j' : '\\mathbf k'}$ は空間を回転させます。その角 $\\theta\\in[0^\\circ,180^\\circ]$ を度で答えてください。`],
+          a: { type: 'num', v: th, tol: 0.5, unit: ['°', '°'] },
+          hint: ['$q$ and $-q$ give the same rotation, and $|w|=\\cos(\\theta/2)$.', '$q$ と $-q$ は同じ回転を与え、$|w|=\\cos(\\theta/2)$ です。'],
+          sol: [[`Write $|w|=${n(Math.abs(w), 4)}=\\cos(\\theta/2)$, so $\\theta/2=${n(th / 2, 4)}^\\circ$.`, `$|w|=${n(Math.abs(w), 4)}=\\cos(\\theta/2)$ なので $\\theta/2=${n(th / 2, 4)}^\\circ$ です。`], [`Hence $\\theta=${n(th, 4)}^\\circ$, a point at distance $${n(th * PI / 180, 4)}$ from the center of the ball. Taking $|w|$ chooses the representative with $w\\ge0$, which is the same rotation.`, `よって $\\theta=${n(th, 4)}^\\circ$ で、球体の中心から $${n(th * PI / 180, 4)}$ の点です。$|w|$ を取ることは $w\\ge0$ の代表を選ぶことで、同じ回転を表します。`]],
+        };
+      }
+      const k = r.int(1, 6);
+      return {
+        q: [`Turn steadily about a fixed axis through $${k}\\times360^\\circ$. How many times does the path cross the sphere of turns by $\\pi$ in the ball of rotations?`, `固定した軸のまわりに一定の速さで $${k}\\times360^\\circ$ 回します。回転の球体の中で、経路は角 $\\pi$ の回転の球面を何回横切りますか。`],
+        a: { type: 'int', v: k },
+        hint: ['The rotation angle reaches $\\pi$ modulo $2\\pi$ once per turn.', '回転角は1回転ごとに1回、$2\\pi$ を法として $\\pi$ に達します。'],
+        sol: [[`The angle $\\theta$ runs from $0$ to $${2 * k}\\pi$ and passes an odd multiple of $\\pi$ at $\\theta=\\pi,3\\pi,\\dots$, once per full turn.`, `角 $\\theta$ は $0$ から $${2 * k}\\pi$ まで動き、$\\theta=\\pi,3\\pi,\\dots$ で $\\pi$ の奇数倍を通ります。1回転に1回です。`], [`So there are $${k}$ crossings and the lift ends at $(-1)^{${k}}=${k % 2 ? '-1' : '1'}$: ${k % 2 ? 'an odd number of turns can never be undone continuously' : 'an even number of turns can be shrunk away'}.`, `横切る回数は $${k}$ で、持ち上げは $(-1)^{${k}}=${k % 2 ? '-1' : '1'}$ で終わります。${k % 2 ? '奇数回の回転は連続的に元に戻せません' : '偶数回の回転は縮めて消せます'}。`]],
+        set: k <= 2 ? { turns: k, untwist: 0 } : undefined,
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(1, 5), b = r.int(1, 5), ax1 = r.pick(AXES), ax2 = r.pick(AXES.filter((x) => x !== ax1)), ev = (a + b) % 2 === 0;
+        return {
+          q: [`A loop turns $${a}$ full times about $${ax1[0]}$ and then $${b}$ full times about $${ax2[0]}$. Can it be shrunk to the constant loop in $SO(3)$?`, `ループが $${ax1[0]}$ のまわりに $${a}$ 回転し、続いて $${ax2[0]}$ のまわりに $${b}$ 回転します。$SO(3)$ の中で定数ループに縮められますか。`],
+          a: { type: 'choice', opts: YESNO, v: ev ? 0 : 1, fixed: true },
+          hint: ['Track where the lift to $SU(2)$ ends: each full turn multiplies it by $-1$.', '$SU(2)$ への持ち上げの終点を追います。1回転ごとに $-1$ 倍されます。'],
+          sol: [[`A full turn about any axis lifts to a path from $q$ to $-q$, so the lift of the whole loop ends at $(-1)^{${a}+${b}}=${ev ? '1' : '-1'}$.`, `どの軸のまわりの1回転も $q$ から $-q$ への経路に持ち上がるので、ループ全体の持ち上げは $(-1)^{${a}+${b}}=${ev ? '1' : '-1'}$ で終わります。`], [ev ? [`The lift is a closed loop in the simply connected $SU(2)=S^3$, so it shrinks, and with it the loop: yes. The axes do not matter, only the parity of $${a + b}$.`, `持ち上げは単連結な $SU(2)=S^3$ の閉じたループなので縮められ、元のループも縮みます。答えは「はい」です。軸は関係なく、$${a + b}$ の偶奇だけが効きます。`] : [`A contractible loop would lift to a closed loop, but this lift ends at $-1$: no. Its class in $\\pi_1(SO(3))=\\mathbb Z/2$ is $${a + b}\\bmod2=1$.`, `縮められるループの持ち上げは閉じるはずですが、この持ち上げは $-1$ で終わります。答えは「いいえ」です。$\\pi_1(SO(3))=\\mathbb Z/2$ での類は $${a + b}\\bmod2=1$ です。`]][0]],
+          set: { turns: (a + b) % 2 ? 1 : 2 },
+        };
+      }
+      const k = r.int(1, 4), j = r.int(1, k);
+      return {
+        q: [`Turn about $\\mathbf e_z$ through $${k}\\times360^\\circ$, starting from the identity. At what total angle (in degrees) does the path cross the sphere of turns by $\\pi$ for the $${j}$${j === 1 ? 'st' : j === 2 ? 'nd' : j === 3 ? 'rd' : 'th'} time?`, `恒等変換から $\\mathbf e_z$ のまわりに $${k}\\times360^\\circ$ 回します。経路が角 $\\pi$ の回転の球面を $${j}$ 回目に横切るのは、回した角の合計が何度のときですか。`],
+        a: { type: 'int', v: 360 * (j - 1) + 180 },
+        hint: ['Crossings happen when the quaternion real part $\\cos(\\phi/2)$ vanishes.', '四元数の実部 $\\cos(\\phi/2)$ が0になるときに横切ります。'],
+        sol: [[`After turning through $\\phi$, the lift is $q=\\cos(\\phi/2)+\\sin(\\phi/2)\\mathbf k$, and $\\cos(\\phi/2)=0$ when $\\phi=180^\\circ,540^\\circ,900^\\circ,\\dots$`, `角 $\\phi$ だけ回した後の持ち上げは $q=\\cos(\\phi/2)+\\sin(\\phi/2)\\mathbf k$ で、$\\cos(\\phi/2)=0$ となるのは $\\phi=180^\\circ,540^\\circ,900^\\circ,\\dots$ のときです。`], [`The $${j}$-th of these is $\\phi=360^\\circ\\cdot${j - 1}+180^\\circ=${360 * (j - 1) + 180}^\\circ$: the path leaves through the north pole and re-enters at the south pole.`, `その $${j}$ 番目は $\\phi=360^\\circ\\cdot${j - 1}+180^\\circ=${360 * (j - 1) + 180}^\\circ$ で、経路は北極から出て南極から戻ります。`]],
+      };
+    },
+  ];
+
+  // 5. one-parameter subgroups and BCH
+  const SMALL = [-2, -1, 0, 1, 2, 3];
+  const tl = (r) => { const a = r.pick([-2, -1, 1, 2]), b = r.pick(SMALL), c = r.pick(SMALL); return [[a, b], [c, -a]]; };
+  Q['lie-bch'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        let X, Y, Z; do { X = tl(r); Y = tl(r); Z = br(X, Y); } while (Z.flat().every((x) => x === 0));
+        return {
+          q: [`Compute the bracket $[X,Y]=XY-YX$ for $X=${mat(X)}$ and $Y=${mat(Y)}$.`, `$X=${mat(X)}$、$Y=${mat(Y)}$ の括弧積 $[X,Y]=XY-YX$ を計算してください。`],
+          a: { type: 'tuple', v: Z.flat(), labels: ['$z_{11}$', '$z_{12}$', '$z_{21}$', '$z_{22}$'] },
+          hint: ['Multiply both ways and subtract; the result is again traceless.', '両方の順で掛けて引きます。結果もまたトレース0です。'],
+          sol: [[`$XY=${mat(m2(X, Y))}$ and $YX=${mat(m2(Y, X))}$.`, `$XY=${mat(m2(X, Y))}$、$YX=${mat(m2(Y, X))}$ です。`], [`So $[X,Y]=${mat(Z)}$. Its trace is $0$, as every bracket's is: brackets of $\\mathfrak{sl}_2$ stay in $\\mathfrak{sl}_2$.`, `よって $[X,Y]=${mat(Z)}$ です。どの括弧積でもトレースは $0$ で、$\\mathfrak{sl}_2$ の括弧積は $\\mathfrak{sl}_2$ にとどまります。`]],
+        };
+      }
+      const a = r.int(2, 9), b = r.int(2, 9), c = r.pick([2, 3, 4]);
+      return {
+        q: [`For a fixed matrix $W$, simplify $e^{${a}W}\\,e^{${b}W}\\,e^{-${c}W}=e^{kW}$. What is $k$?`, `固定した行列 $W$ について $e^{${a}W}\\,e^{${b}W}\\,e^{-${c}W}=e^{kW}$ と簡単にします。$k$ はいくつですか。`],
+        a: { type: 'int', v: a + b - c },
+        hint: ['Multiples of one matrix commute with each other.', '同じ行列の定数倍どうしは可換です。'],
+        sol: [[`All three exponents are multiples of $W$, so they commute and $t\\mapsto e^{tW}$ is a one-parameter subgroup: $e^{sW}e^{tW}=e^{(s+t)W}$.`, `3つの指数はどれも $W$ の倍数なので可換で、$t\\mapsto e^{tW}$ は1パラメータ部分群です。$e^{sW}e^{tW}=e^{(s+t)W}$ が成り立ちます。`], [`Hence $k=${a}+${b}-${c}=${a + b - c}$. For two different matrices that do not commute, this simple addition would fail.`, `よって $k=${a}+${b}-${c}=${a + b - c}$ です。可換でない2つの異なる行列では、この単純な足し算は成り立ちません。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        let A, B, C; do { A = tl(r); B = tl(r); C = br(A, B); } while (C[0][1] === 0);
+        const s = r.pick([0.1, 0.05, 0.02]), v = 0.5 * s * s * C[0][1];
+        return {
+          q: [`Let $X=sA$ and $Y=sB$ with $A=${mat(A)}$, $B=${mat(B)}$ and $s=${s}$. To second order in $s$, what is the $(1,2)$ entry of $\\log(e^Xe^Y)-(X+Y)$?`, `$A=${mat(A)}$、$B=${mat(B)}$、$s=${s}$ として $X=sA$、$Y=sB$ とします。$s$ の二次までで、$\\log(e^Xe^Y)-(X+Y)$ の $(1,2)$ 成分はいくつですか。`],
+          a: { type: 'num', v, rel: 0.01 },
+          hint: ['The first BCH correction is $\\tfrac12[X,Y]=\\tfrac12s^2[A,B]$.', 'BCH の最初の補正は $\\tfrac12[X,Y]=\\tfrac12s^2[A,B]$ です。'],
+          sol: [[`$[A,B]=AB-BA=${mat(C)}$.`, `$[A,B]=AB-BA=${mat(C)}$ です。`], [`The correction is $\\tfrac12s^2[A,B]$, whose $(1,2)$ entry is $\\tfrac12\\cdot${s}^2\\cdot(${C[0][1]})=${n(v, 6)}$.`, `補正は $\\tfrac12s^2[A,B]$ で、その $(1,2)$ 成分は $\\tfrac12\\cdot${s}^2\\cdot(${C[0][1]})=${n(v, 6)}$ です。`], ['The next correction is of order $s^3$, so at this scale it changes only later digits.', '次の補正は $s^3$ の次数なので、この大きさでは下の桁しか変えません。']],
+        };
+      }
+      const k = r.int(1, 3), e0 = r.pick([0.008, 0.012, 0.004, 0.02]), f = r.pick([2, 4]), v = e0 / Math.pow(f, k + 1);
+      return {
+        q: [`At scale $s=0.2$ the BCH partial sum $Z_${k}$ misses $\\log(e^{sA}e^{sB})$ by $${e0}$. Its error falls like $s^{${k + 1}}$. Estimate the error at $s=${n(0.2 / f, 3)}$.`, `スケール $s=0.2$ で BCH の部分和 $Z_${k}$ は $\\log(e^{sA}e^{sB})$ から $${e0}$ ずれます。誤差は $s^{${k + 1}}$ のように減ります。$s=${n(0.2 / f, 3)}$ での誤差を見積もってください。`],
+        a: { type: 'num', v, rel: 0.01 },
+        hint: ['Dividing $s$ by $f$ divides an error of order $s^p$ by $f^p$.', '$s$ を $f$ で割ると、$s^p$ の次数の誤差は $f^p$ で割られます。'],
+        sol: [[`$s$ shrinks by a factor $${f}$, so the error shrinks by $${f}^{${k + 1}}=${Math.pow(f, k + 1)}$.`, `$s$ は $${f}$ 分の1になるので、誤差は $${f}^{${k + 1}}=${Math.pow(f, k + 1)}$ 分の1になります。`], [`Estimate: $${e0}/${Math.pow(f, k + 1)}=${n(v, 6)}$. On the log-log plot this is a straight line of slope $${k + 1}$.`, `見積もりは $${e0}/${Math.pow(f, k + 1)}=${n(v, 6)}$ です。両対数グラフでは傾き $${k + 1}$ の直線になります。`]],
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const kind = r.int(0, 2); let W, d;
+        do { W = tl(r); d = W[0][0] * W[0][0] + W[0][1] * W[1][0]; } while ((kind === 0 && d >= 0) || (kind === 1 && d !== 0) || (kind === 2 && d <= 0));
+        const opts = [['ellipses around the origin', '原点を囲む楕円'], ['straight lines (or fixed points)', '直線（または不動点）'], ['hyperbolas', '双曲線']];
+        return {
+          q: [`What shape are the orbits $t\\mapsto e^{tW}p$ of the one-parameter subgroup generated by $W=${mat(W)}$?`, `$W=${mat(W)}$ が生成する1パラメータ部分群の軌道 $t\\mapsto e^{tW}p$ はどんな形ですか。`],
+          a: { type: 'choice', opts, v: kind },
+          hint: ['For traceless $W$, Cayley-Hamilton gives $W^2=-\\det(W)\\,I$.', 'トレース0の $W$ ではケーリー・ハミルトンの定理から $W^2=-\\det(W)\\,I$ です。'],
+          sol: [[`$W^2=dI$ with $d=-\\det W=${d}$.`, `$W^2=dI$ で、$d=-\\det W=${d}$ です。`], [kind === 0 ? `$d<0$: $e^{tW}=\\cos(\\omega t)I+\\tfrac{\\sin(\\omega t)}{\\omega}W$ with $\\omega=\\sqrt{${-d}}$, periodic, so the orbits are closed ellipses.` : kind === 1 ? `$d=0$: $W$ is nilpotent and $e^{tW}=I+tW$, linear in $t$, so the orbits are straight lines (points with $Wp=0$ stay fixed).` : `$d>0$: $e^{tW}=\\cosh(\\lambda t)I+\\tfrac{\\sinh(\\lambda t)}{\\lambda}W$ with $\\lambda=\\sqrt{${d}}$, so the orbits are hyperbolas between the two eigenlines.`, kind === 0 ? `$d<0$ なので $\\omega=\\sqrt{${-d}}$ として $e^{tW}=\\cos(\\omega t)I+\\tfrac{\\sin(\\omega t)}{\\omega}W$ は周期的で、軌道は閉じた楕円です。` : kind === 1 ? `$d=0$ なので $W$ は冪零で $e^{tW}=I+tW$ は $t$ について1次です。軌道は直線です（$Wp=0$ の点は動きません）。` : `$d>0$ なので $\\lambda=\\sqrt{${d}}$ として $e^{tW}=\\cosh(\\lambda t)I+\\tfrac{\\sinh(\\lambda t)}{\\lambda}W$ となり、軌道は2本の固有直線の間の双曲線です。`]],
+        };
+      }
+      const k = r.pick([1, 2, 3, 4]), sgn = r.int(0, 1);
+      // W = [[0, +-p], [q, 0]] with p q = k^2, so that W^2 = -+k^2 I
+      const divs = [];for (let t = 1; t <= k * k; t++) if ((k * k) % t === 0) divs.push(t);
+      const pp = r.pick(divs), qq = k * k / pp;
+      const W = sgn ? [[0, -pp], [qq, 0]] : [[0, pp], [qq, 0]], d = sgn ? -k * k : k * k;
+      const v = sgn ? Math.cos(k) : Math.cosh(k);
+      return {
+        q: [`Compute the $(1,1)$ entry of $e^W$ for $W=${mat(W)}$.`, `$W=${mat(W)}$ について、$e^W$ の $(1,1)$ 成分を求めてください。`],
+        a: { type: 'num', v, show: sgn ? `\\cos ${k}` : `\\cosh ${k}` },
+        hint: ['Use $W^2=-\\det(W)\\,I$ to sum the series in closed form.', '$W^2=-\\det(W)\\,I$ を使って級数を閉じた形で足します。'],
+        sol: [[`Here $W^2=${d}I$, so the even powers give $\\sum_j \\tfrac{(${d})^j}{(2j)!}I$ and the odd powers a multiple of $W$.`, `ここでは $W^2=${d}I$ なので、偶数乗の和は $\\sum_j \\tfrac{(${d})^j}{(2j)!}I$、奇数乗の和は $W$ の倍数です。`], [`Thus $e^W=${sgn ? `\\cos ${k}\\,I+\\tfrac{\\sin ${k}}{${k}}W` : `\\cosh ${k}\\,I+\\tfrac{\\sinh ${k}}{${k}}W`}$, and since $W_{11}=0$ the $(1,1)$ entry is $${sgn ? `\\cos ${k}` : `\\cosh ${k}`}\\approx${n(v, 4)}$.`, `したがって $e^W=${sgn ? `\\cos ${k}\\,I+\\tfrac{\\sin ${k}}{${k}}W` : `\\cosh ${k}\\,I+\\tfrac{\\sinh ${k}}{${k}}W`}$ で、$W_{11}=0$ なので $(1,1)$ 成分は $${sgn ? `\\cos ${k}` : `\\cosh ${k}`}\\approx${n(v, 4)}$ です。`]],
+      };
+    },
+  ];
+
+  // 6. representations of sl(2)
+  Q['lie-sl2-reps'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const nn = r.int(1, 9), k = r.int(0, nn);
+        return {
+          q: [`In the irreducible representation $V_{${nn}}$ of $\\mathfrak{sl}_2$, with $v_k=F^kv_0$, what is the weight of $v_{${k}}$?`, `$\\mathfrak{sl}_2$ の既約表現 $V_{${nn}}$ で $v_k=F^kv_0$ とするとき、$v_{${k}}$ のウェイトはいくつですか。`],
+          a: { type: 'int', v: nn - 2 * k },
+          hint: ['$F$ lowers the weight by $2$ each time.', '$F$ は作用するたびにウェイトを $2$ 下げます。'],
+          sol: [[`$v_0$ has the highest weight $${nn}$, and each $F$ lowers it by $2$.`, `$v_0$ は最高ウェイト $${nn}$ をもち、$F$ のたびに $2$ 下がります。`], [`So $v_{${k}}$ has weight $${nn}-2\\cdot${k}=${nn - 2 * k}$; the weights run symmetrically from $${nn}$ to $-${nn}$.`, `よって $v_{${k}}$ のウェイトは $${nn}-2\\cdot${k}=${nn - 2 * k}$ です。ウェイトは $${nn}$ から $-${nn}$ まで対称に並びます。`]],
+          set: nn <= 8 ? { n: nn, op: 0 } : undefined,
+        };
+      }
+      const d = r.int(1, 10);
+      return {
+        q: [`An irreducible representation of $\\mathfrak{sl}_2$ has dimension $${d}$. What is its highest weight?`, `$\\mathfrak{sl}_2$ の既約表現の次元が $${d}$ です。その最高ウェイトはいくつですか。`],
+        a: { type: 'int', v: d - 1 },
+        hint: ['$V_n$ has the $n+1$ weights $n,n-2,\\dots,-n$.', '$V_n$ には $n+1$ 個のウェイト $n,n-2,\\dots,-n$ があります。'],
+        sol: [[`$\\dim V_n=n+1$, so $n+1=${d}$.`, `$\\dim V_n=n+1$ なので $n+1=${d}$ です。`], [`The highest weight is $n=${d - 1}$${d === 3 ? ': this is the adjoint representation' : ''}.`, `最高ウェイトは $n=${d - 1}$ です${d === 3 ? '。これは随伴表現です' : ''}。`]],
+        set: d <= 9 ? { n: d - 1 } : undefined,
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const nn = r.int(2, 9), k = r.int(1, nn);
+        return {
+          q: [`In $V_{${nn}}$ with $v_k=F^kv_0$, find $c$ in $Ev_{${k}}=c\\,v_{${k - 1}}$.`, `$v_k=F^kv_0$ とする $V_{${nn}}$ で、$Ev_{${k}}=c\\,v_{${k - 1}}$ の $c$ を求めてください。`],
+          a: { type: 'int', v: k * (nn - k + 1) },
+          hint: ['Use $EF=FE+H$ repeatedly, or the formula $k(n-k+1)$.', '$EF=FE+H$ を繰り返し使うか、公式 $k(n-k+1)$ を使います。'],
+          sol: [[`From $[E,F]=H$, $Ev_k=\\bigl(\\sum_{j=0}^{k-1}(n-2j)\\bigr)v_{k-1}=k(n-k+1)\\,v_{k-1}$.`, `$[E,F]=H$ から $Ev_k=\\bigl(\\sum_{j=0}^{k-1}(n-2j)\\bigr)v_{k-1}=k(n-k+1)\\,v_{k-1}$ です。`], [`With $n=${nn}$, $k=${k}$: $c=${k}\\cdot${nn - k + 1}=${k * (nn - k + 1)}$, the label on that arrow of the ladder.`, `$n=${nn}$、$k=${k}$ では $c=${k}\\cdot${nn - k + 1}=${k * (nn - k + 1)}$ で、はしごのその矢印のラベルです。`]],
+          set: nn <= 8 ? { n: nn, op: 1 } : undefined,
+        };
+      }
+      const nn = r.int(1, 10), v = nn * (nn + 2) / 2;
+      return {
+        q: [`On $V_{${nn}}$ the Casimir $C=EF+FE+\\tfrac12H^2$ is a multiple of the identity. Which multiple?`, `$V_{${nn}}$ 上でカシミール元 $C=EF+FE+\\tfrac12H^2$ は単位行列の定数倍です。何倍ですか。`],
+        a: { type: 'num', v },
+        hint: ['Apply $C$ to the highest weight vector, where $Ev_0=0$.', '$Ev_0=0$ となる最高ウェイトベクトルに $C$ を作用させます。'],
+        sol: [[`On $v_0$: $FEv_0=0$, $EFv_0=Ev_1=${nn}v_0$ and $\\tfrac12H^2v_0=\\tfrac12\\cdot${nn * nn}\\,v_0$.`, `$v_0$ に対して $FEv_0=0$、$EFv_0=Ev_1=${nn}v_0$、$\\tfrac12H^2v_0=\\tfrac12\\cdot${nn * nn}\\,v_0$ です。`], [`Total $${nn}+${n(nn * nn / 2, 4)}=\\tfrac12n(n+2)=${n(v, 4)}$. By Schur's lemma $C$ acts as this scalar on all of $V_{${nn}}$.`, `合計は $${nn}+${n(nn * nn / 2, 4)}=\\tfrac12n(n+2)=${n(v, 4)}$ です。シューアの補題により、$C$ は $V_{${nn}}$ 全体でこの定数として作用します。`]],
+        set: nn <= 8 ? { n: nn, op: 3 } : undefined,
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const parts = r.sample([0, 1, 2, 3, 4, 5, 6], r.int(2, 3)).sort((a, b) => b - a);
+        const w = []; parts.forEach((p) => { for (let k = 0; k <= p; k++) w.push(p - 2 * k); });
+        w.sort((a, b) => b - a);
+        const cnt = {}; w.forEach((x) => { cnt[x] = (cnt[x] || 0) + 1; });
+        const list = Object.keys(cnt).map(Number).sort((a, b) => b - a).map((x) => (cnt[x] > 1 ? `${x}\\,(\\times${cnt[x]})` : `${x}`)).join(',\\ ');
+        return {
+          q: [`A representation of $\\mathfrak{sl}_2$ has the weights $${list}$ (multiplicities in brackets). Into how many irreducible pieces does it split?`, `$\\mathfrak{sl}_2$ の表現のウェイトが $${list}$（括弧内は重複度）です。いくつの既約成分に分かれますか。`],
+          a: { type: 'int', v: parts.length },
+          hint: ['Every $V_n$ contains exactly one of the weights $0$ and $1$.', 'どの $V_n$ もウェイト $0$ と $1$ のどちらか一方をちょうど1つ含みます。'],
+          sol: [[`Each $V_n$ has weights $n,n-2,\\dots,-n$, which include $0$ once if $n$ is even and $1$ once if $n$ is odd.`, `$V_n$ のウェイト $n,n-2,\\dots,-n$ には、$n$ が偶数なら $0$ が1回、奇数なら $1$ が1回含まれます。`], [`The weights $0$ and $1$ occur $${(cnt[0] || 0) + (cnt[1] || 0)}$ times in total, so there are $${parts.length}$ pieces: $${parts.map((p) => `V_{${p}}`).join('\\oplus ')}$.`, `ウェイト $0$ と $1$ は合わせて $${(cnt[0] || 0) + (cnt[1] || 0)}$ 回現れるので、成分は $${parts.length}$ 個で、$${parts.map((p) => `V_{${p}}`).join('\\oplus ')}$ です。`]],
+        };
+      }
+      const nn = r.int(1, 8), v = nn * (nn + 1) * (nn + 2) / 6;
+      return {
+        q: [`Compute the trace of $EF$ on $V_{${nn}}$.`, `$V_{${nn}}$ 上での $EF$ のトレースを求めてください。`],
+        a: { type: 'int', v },
+        hint: ['$EF$ is diagonal in the basis $v_k$: $EFv_k=Ev_{k+1}$.', '$EF$ は基底 $v_k$ で対角です。$EFv_k=Ev_{k+1}$ です。'],
+        sol: [[`$EFv_k=Ev_{k+1}=(k+1)(n-k)\\,v_k$, so $\\operatorname{tr}(EF)=\\sum_{k=0}^{n}(k+1)(n-k)$.`, `$EFv_k=Ev_{k+1}=(k+1)(n-k)\\,v_k$ なので $\\operatorname{tr}(EF)=\\sum_{k=0}^{n}(k+1)(n-k)$ です。`], [`For $n=${nn}$ this is $${Array.from({ length: nn }, (_, k) => (k + 1) * (nn - k)).join('+')}=${v}=\\tfrac{n(n+1)(n+2)}6$. As a check, $\\operatorname{tr}(EF)=\\operatorname{tr}(FE)$ because $\\operatorname{tr}H=0$.`, `$n=${nn}$ では $${Array.from({ length: nn }, (_, k) => (k + 1) * (nn - k)).join('+')}=${v}=\\tfrac{n(n+1)(n+2)}6$ です。確認として、$\\operatorname{tr}H=0$ なので $\\operatorname{tr}(EF)=\\operatorname{tr}(FE)$ です。`]],
+        set: { n: nn, op: 1 },
       };
     },
   ];

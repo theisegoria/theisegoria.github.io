@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const mG = (k, g = 'G') => (k === 1 ? g : k === -1 ? `-${g}` : `${k}${g}`);
   const Q = (typeof window !== 'undefined' ? window : globalThis).LabQuestions ||= {};
   const P = (typeof window !== 'undefined' && window.Practice) || globalThis.Practice;
   const { fmtNum: n, frac, terms } = P.util;
@@ -283,7 +284,7 @@
       let a, b, G, mult;
       do { ({ a, b } = pickCurve(r, p)); G = r.pick(ptsP(a, b, p).filter(([, y]) => y)); mult = multiples(G, a, p); } while (mult.length < (kind === 1 ? 5 : 3) || mult.length > 18);
       const ord = mult.length + 1, NE = ptsP(a, b, p).length + 1;
-      const list = mult.map((M, i) => `${i + 1}G = (${M[0]}, ${M[1]})`);
+      const list = mult.map((M, i) => `${mG(i + 1)} = (${M[0]}, ${M[1]})`);
       if (kind === 0) {
         return {
           q: [`On $${curveP(a, b, p)}$ over $${over(p)}$, find the order of $G = (${G[0]}, ${G[1]})$. The curve has $${NE}$ points.`, `$${over(p)}$ 上の $${curveP(a, b, p)}$ で、$G = (${G[0]}, ${G[1]})$ の位数を求めてください。曲線は $${NE}$ 個の点をもちます。`],
@@ -398,6 +399,242 @@
         a: { type: 'num', v, rel: 0.002 },
         hint: ['$g_2 = 60\\sum\\omega^{-4}$ and $g_3 = 140\\sum\\omega^{-6}$; scale every $\\omega$.', '$g_2 = 60\\sum\\omega^{-4}$、$g_3 = 140\\sum\\omega^{-6}$ です。すべての $\\omega$ を拡大します。'],
         sol: [[`Replacing $\\omega$ by $\\lambda\\omega$ multiplies $g_2$ by $\\lambda^{-4}$ and $g_3$ by $\\lambda^{-6}$.`, `$\\omega$ を $\\lambda\\omega$ に置き換えると、$g_2$ は $\\lambda^{-4}$ 倍、$g_3$ は $\\lambda^{-6}$ 倍になります。`], [which ? `$g_3 = ${g3}\\cdot ${n(lamb)}^{-6} = ${n(v, 5)}$.` : `$g_2 = ${g2}\\cdot ${n(lamb)}^{-4} = ${n(v, 5)}$.`, which ? `$g_3 = ${g3}\\cdot ${n(lamb)}^{-6} = ${n(v, 5)}$ です。` : `$g_2 = ${g2}\\cdot ${n(lamb)}^{-4} = ${n(v, 5)}$ です。`], ['Then $g_2^3$ and $g_3^2$ both scale by $\\lambda^{-12}$, so $j = 1728g_2^3/(g_2^3 - 27g_3^2)$ is unchanged: scaling the lattice does not change the curve up to isomorphism.', 'すると $g_2^3$ と $g_3^2$ はどちらも $\\lambda^{-12}$ 倍になるので、$j = 1728g_2^3/(g_2^3 - 27g_3^2)$ は変わりません。格子の拡大は、同型を除いて曲線を変えないのです。']],
+      };
+    },
+  ];
+
+  /* ---------- 4. associativity and the Mordell-Weil group on y^2 = x^3 - 16x + 16 ---------- */
+  const MWa = -16, MWb = 16, G0 = [F(0), F(4)];
+  // k G for k = -8..8 (index k + 8), exact; 0 G = O
+  const MWM = (() => { const pos = [null]; let R = null; for (let k = 1; k <= 8; k++) { R = addF(R, G0, MWa).S; pos.push(R); } return (k) => (k >= 0 ? pos[k] : pos[-k] && [pos[-k][0], F(-pos[-k][1][0], pos[-k][1][1])]); })();
+  const MWint = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6].filter((k) => isInt(MWM(k)[0]) && isInt(MWM(k)[1]));
+  const mwSet = (pts) => { const s = {}; const keys = [['px', 'ps'], ['qx', 'qs'], ['rx', 'rs']]; for (let i = 0; i < pts.length; i++) { const x = fv(pts[i][0]); if (x < -4.4 || x > 9) return undefined; s[keys[i][0]] = x; s[keys[i][1]] = fv(pts[i][1]) < 0 ? 1 : 0; } return s; };
+  const MWT = 'y^2 = x^3 - 16x + 16';
+  const negF = (Pt) => Pt && [Pt[0], F(-Pt[1][0], Pt[1][1])];
+  Q['ec-mordell-weil'] = [
+    (r) => {
+      const kind = r.int(0, 2);
+      if (kind === 0) {
+        let i, j; do { i = r.pick(MWint); j = r.pick(MWint); } while (i === j || i === -j || fv(MWM(i)[0]) === fv(MWM(j)[0]));
+        const A = MWM(i), B = MWM(j), lam = fdiv(fsub(B[1], A[1]), fsub(B[0], A[0]));
+        return {
+          q: [`On $${MWT}$, find the slope of the line through $P = ${ptT(A)}$ and $Q = ${ptT(B)}$.`, `$${MWT}$ 上で、$P = ${ptT(A)}$ と $Q = ${ptT(B)}$ を通る直線の傾きを求めてください。`],
+          a: { type: 'num', v: fv(lam), show: fT(lam) },
+          hint: ['Rise over run between the two points.', '2点の間の、縦の変化を横の変化で割ります。'],
+          sol: [[`$\\lambda = \\dfrac{${fT(B[1])} - (${fT(A[1])})}{${fT(B[0])} - (${fT(A[0])})} = ${fT(lam)}$.`, `$\\lambda = \\dfrac{${fT(B[1])} - (${fT(A[1])})}{${fT(B[0])} - (${fT(A[0])})} = ${fT(lam)}$ です。`], [`This slope is the first step of the chord law; the third intersection then has $x = \\lambda^2 - x_P - x_Q$.`, `この傾きが弦の規則の第一歩で、3つ目の交点は $x = \\lambda^2 - x_P - x_Q$ です。`]],
+          set: mwSet([A, B]),
+        };
+      }
+      if (kind === 1) {
+        const rk = r.int(0, 3), tor = r.pick([[1], [2], [3], [5], [2, 2], [2, 4], [7]]);
+        const tT = tor.length === 2 ? `\\mathbb Z/${tor[0]}\\times\\mathbb Z/${tor[1]}` : tor[0] === 1 ? '0' : `\\mathbb Z/${tor[0]}`;
+        return {
+          q: [`A curve has $E(\\mathbb Q) \\cong \\mathbb Z^{${rk}} \\oplus ${tT}$. How many rational points of finite order does it have, counting $\\mathcal O$?`, `ある曲線で $E(\\mathbb Q) \\cong \\mathbb Z^{${rk}} \\oplus ${tT}$ です。有限位数の有理点は $\\mathcal O$ を含めていくつありますか。`],
+          a: { type: 'int', v: tor.reduce((s, x) => s * x, 1) },
+          hint: ['The free part $\\mathbb Z^r$ contributes only its zero to the torsion.', '自由部分 $\\mathbb Z^r$ がねじれに寄与するのは零元だけです。'],
+          sol: [[`An element $(v, t)$ has finite order only if $v = 0$, since a nonzero vector in $\\mathbb Z^{${rk}}$ never returns to $0$.`, `$(v, t)$ が有限位数になるのは $v = 0$ のときだけです。$\\mathbb Z^{${rk}}$ の0でないベクトルは決して $0$ に戻らないからです。`], [`So the torsion points are exactly the elements of $${tT}$: there are $${tor.reduce((s, x) => s * x, 1)}$ of them, and the rank ${rk} says how many independent points of infinite order there are.`, `よってねじれ点はちょうど $${tT}$ の元で、$${tor.reduce((s, x) => s * x, 1)}$ 個です。階数 ${rk} は、独立な無限位数の点の個数を表します。`]],
+        };
+      }
+      const k = r.pick([2, 3, 4, 6, 7, 8]), X = MWM(k)[0], h = Math.log(Math.max(Math.abs(fv(X) * X[1]), X[1], 1));
+      return {
+        q: [`On $${MWT}$, the point $${k}G$ has $x = ${fT(X)}$. Compute its height $h = \\log\\max(|m|, d)$ for $x = m/d$, to 3 decimals.`, `$${MWT}$ で点 $${k}G$ の $x$ 座標は $${fT(X)}$ です。$x = m/d$ に対する高さ $h = \\log\\max(|m|, d)$ を小数第3位まで求めてください。`],
+        a: { type: 'num', v: h, tol: 0.002 },
+        hint: ['Use the natural logarithm of the larger of $|m|$ and $d$.', '$|m|$ と $d$ の大きい方の自然対数です。'],
+        sol: [[`Here $m = ${X[0]}$ and $d = ${X[1]}$, so $\\max(|m|, d) = ${Math.max(Math.abs(X[0]), X[1], 1)}$.`, `$m = ${X[0]}$、$d = ${X[1]}$ なので $\\max(|m|, d) = ${Math.max(Math.abs(X[0]), X[1], 1)}$ です。`], [`$h = \\log ${Math.max(Math.abs(X[0]), X[1], 1)} \\approx ${n(h, 3)}$, so $h/n^2 \\approx ${n(h / (k * k), 4)}$; for large $n$ this ratio settles near $0.0511$.`, `$h = \\log ${Math.max(Math.abs(X[0]), X[1], 1)} \\approx ${n(h, 3)}$ で、$h/n^2 \\approx ${n(h / (k * k), 4)}$ です。$n$ が大きいとき、この比は $0.0511$ 付近に落ち着きます。`]],
+        set: { n: Math.max(2, k) },
+      };
+    },
+    (r) => {
+      let i, j; do { i = r.pick(MWint); j = r.pick(MWint); } while (i + j === 0 || Math.abs(i + j) > 8);
+      const A = MWM(i), B = MWM(j), res = addF(A, B, MWa), S = res.S, dbl = i === j;
+      return {
+        q: [`On $${MWT}$, compute $P + Q$ for $P = ${ptT(A)}$ and $Q = ${ptT(B)}$.`, `$${MWT}$ 上で、$P = ${ptT(A)}$、$Q = ${ptT(B)}$ に対して $P + Q$ を求めてください。`],
+        a: { type: 'tuple', v: [fv(S[0]), fv(S[1])], labels: ['$x$', '$y$'], tol: 0.002 },
+        hint: [dbl ? 'The points coincide: use the tangent slope $(3x^2 + a)/(2y)$.' : 'Slope, then $x_3 = \\lambda^2 - x_P - x_Q$, then reflect.', dbl ? '2点が一致するので、接線の傾き $(3x^2 + a)/(2y)$ を使います。' : '傾きを求め、$x_3 = \\lambda^2 - x_P - x_Q$ を計算し、折り返します。'],
+        sol: [[`${dbl ? `Tangent slope $\\lambda = (3\\cdot${fT(A[0])}^2 - 16)/(2\\cdot ${fT(A[1])})` : `$\\lambda = (${fT(B[1])} - (${fT(A[1])}))/(${fT(B[0])} - (${fT(A[0])}))`} = ${fT(res.lam)}$.`, `${dbl ? `接線の傾きは $\\lambda = (3\\cdot${fT(A[0])}^2 - 16)/(2\\cdot ${fT(A[1])})` : `$\\lambda = (${fT(B[1])} - (${fT(A[1])}))/(${fT(B[0])} - (${fT(A[0])}))`} = ${fT(res.lam)}$ です。`],
+          [`$x = \\lambda^2 - x_P - x_Q = ${fT(S[0])}$ and $y = \\lambda(x_P - x) - y_P = ${fT(S[1])}$.`, `$x = \\lambda^2 - x_P - x_Q = ${fT(S[0])}$、$y = \\lambda(x_P - x) - y_P = ${fT(S[1])}$ です。`],
+          [`With $G = (0, 4)$ these points are $P = ${mG(i)}$ and $Q = ${mG(j)}$, so the sum is $${mG(i + j)}$: adding points adds the multiples.`, `$G = (0, 4)$ とすると $P = ${mG(i)}$、$Q = ${mG(j)}$ なので、和は $${mG(i + j)}$ です。点を足すことは倍数を足すことです。`]],
+        set: mwSet([A, B]),
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        let i, j; do { i = r.pick(MWint); j = r.pick(MWint); } while (i + j === 0 || i === j || Math.abs(i + j) > 8 || !isInt(MWM(i + j)[0]));
+        const P1 = MWM(i), S = MWM(i + j), Qx = MWM(j), res = addF(S, negF(P1), MWa);
+        return {
+          q: [`On $${MWT}$, the points $P = ${ptT(P1)}$ and $Q$ satisfy $P + Q = ${ptT(S)}$. Find $Q$.`, `$${MWT}$ 上の点 $P = ${ptT(P1)}$ と $Q$ が $P + Q = ${ptT(S)}$ を満たします。$Q$ を求めてください。`],
+          a: { type: 'tuple', v: [fv(Qx[0]), fv(Qx[1])], labels: ['$x$', '$y$'], tol: 0.002 },
+          hint: ['Subtract: $Q = (P + Q) + (-P)$, and $-P$ is the reflection of $P$.', '引き算します。$Q = (P + Q) + (-P)$ で、$-P$ は $P$ の折り返しです。'],
+          sol: [[`$-P = ${ptT(negF(P1))}$, and $Q = (P + Q) + (-P)$ by associativity, since $(P + Q) + (-P) = Q + (P + (-P)) = Q$.`, `$-P = ${ptT(negF(P1))}$ で、結合法則から $(P + Q) + (-P) = Q + (P + (-P)) = Q$ なので $Q = (P + Q) + (-P)$ です。`],
+            [`The line through $${ptT(S)}$ and $${ptT(negF(P1))}$ has slope $${fT(res.lam)}$, giving $x = ${fT(res.S[0])}$ and $y = ${fT(res.S[1])}$.`, `$${ptT(S)}$ と $${ptT(negF(P1))}$ を通る直線の傾きは $${fT(res.lam)}$ で、$x = ${fT(res.S[0])}$、$y = ${fT(res.S[1])}$ です。`],
+            ['Without associativity this subtraction would not be justified: it is what makes the points a group.', '結合法則がなければ、この引き算は正当化できません。点が群をなすのは結合法則のおかげです。']],
+          set: mwSet([P1, Qx]),
+        };
+      }
+      let i, j, k; do { i = r.pick(MWint); j = r.pick(MWint); k = r.pick(MWint); } while (i === j || j === k || i === k || i + j === 0 || j + k === 0 || i + j + k === 0 || Math.abs(i + j) > 8 || Math.abs(i + j + k) > 8 || Math.abs(j + k) > 8 || i + j === k || j + k === i);
+      const A = MWM(i), B = MWM(j), C = MWM(k), AB = addF(A, B, MWa).S, S1 = addF(AB, C, MWa).S, BC = addF(B, C, MWa).S, S2 = addF(A, BC, MWa).S;
+      return {
+        q: [`On $${MWT}$, let $P = ${ptT(A)}$, $Q = ${ptT(B)}$, $R = ${ptT(C)}$. Compute $(P + Q) + R$.`, `$${MWT}$ 上で $P = ${ptT(A)}$、$Q = ${ptT(B)}$、$R = ${ptT(C)}$ とします。$(P + Q) + R$ を求めてください。`],
+        a: { type: 'tuple', v: [fv(S1[0]), fv(S1[1])], labels: ['$x$', '$y$'], tol: 0.002 },
+        hint: ['Two chord steps; you may check the answer by computing $P + (Q + R)$ instead.', '弦の計算を2回します。$P + (Q + R)$ を計算して確かめることもできます。'],
+        sol: [[`$P + Q = ${ptT(AB)}$, then $(P + Q) + R = ${ptT(S1)}$.`, `$P + Q = ${ptT(AB)}$、次に $(P + Q) + R = ${ptT(S1)}$ です。`], [`The other order gives $Q + R = ${ptT(BC)}$ and $P + (Q + R) = ${ptT(S2)}$, the same point, as associativity demands.`, `逆の順では $Q + R = ${ptT(BC)}$、$P + (Q + R) = ${ptT(S2)}$ で、結合法則のとおり同じ点です。`], [`With $G = (0, 4)$ the points are $P = ${mG(i)}$, $Q = ${mG(j)}$ and $R = ${mG(k)}$, so the answer is $${mG(i + j + k)}$.`, `$G = (0, 4)$ とすると $P = ${mG(i)}$、$Q = ${mG(j)}$、$R = ${mG(k)}$ なので、答えは $${mG(i + j + k)}$ です。`]],
+        set: mwSet([A, B, C]),
+      };
+    },
+  ];
+
+  /* ---------- 5. torsion points: Nagell-Lutz and Mazur ---------- */
+  const TORC = [[0, 1], [-1, 0], [0, 4], [4, 0], [-432, 8208], [-43, 166], [0, 8], [0, -2]];
+  const TORG = [[6], [2, 2], [3], [4], [5], [7], [2], [1]];
+  const gT = (g) => (g.length === 2 ? `\\mathbb Z/${g[0]}\\times\\mathbb Z/${g[1]}` : g[0] === 1 ? '0' : `\\mathbb Z/${g[0]}`);
+  // candidates sorted as on the page (x ascending, then y descending) with their orders
+  function nlCands(a, b) {
+    const D = 4 * a * a * a + 27 * b * b, out = [];
+    for (let y = 0; y * y <= Math.abs(D); y++) {
+      if (y && D % (y * y)) continue;
+      for (let x = -60; x <= 60; x++) if (x * x * x + a * x + b === y * y) for (const s of y ? [1, -1] : [1]) out.push({ x, y: s * y, order: y ? orderOf([x, s * y], a).order : 2 });
+    }
+    return out.sort((p, q) => p.x - q.x || q.y - p.y);
+  }
+  const NLC = TORC.map(([a, b]) => nlCands(a, b));
+  const torSet = (ci, x, y) => { const k = NLC[ci].findIndex((c) => c.x === x && c.y === y); return k >= 0 ? { cv: ci, pt: k + 1 } : { cv: ci }; };
+  Q['ec-torsion'] = [
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const ci = r.int(0, 7), [a, b] = TORC[ci], D = 4 * a * a * a + 27 * b * b;
+        return {
+          q: [`For $${curveT(a, b)}$, compute $D = 4a^3 + 27b^2$, the number whose square divisors Nagell–Lutz uses.`, `$${curveT(a, b)}$ について、ナゲル・ルッツの定理で平方の約数を調べる数 $D = 4a^3 + 27b^2$ を求めてください。`],
+          a: { type: 'int', v: D },
+          hint: ['Substitute $a$ and $b$; mind the sign of $a^3$.', '$a$ と $b$ を代入します。$a^3$ の符号に注意してください。'],
+          sol: [[`$4a^3 = 4\\cdot(${a * a * a}) = ${4 * a * a * a}$ and $27b^2 = 27\\cdot ${b * b} = ${27 * b * b}$.`, `$4a^3 = 4\\cdot(${a * a * a}) = ${4 * a * a * a}$、$27b^2 = 27\\cdot ${b * b} = ${27 * b * b}$ です。`], [`So $D = ${D}$; a torsion point with $y \\ne 0$ must have $y^2 \\mid ${D}$.`, `よって $D = ${D}$ で、$y \\ne 0$ のねじれ点は $y^2 \\mid ${D}$ を満たさなければなりません。`]],
+          set: { cv: ci },
+        };
+      }
+      const D = r.pick([27, 108, 432, 1728, 4352, 425984, 256, 3456]), y = r.int(1, 12), ok = D % (y * y) === 0;
+      return {
+        q: [`Nagell–Lutz test: with $D = ${D}$, can a torsion point have $y = ${y}$?`, `ナゲル・ルッツの判定：$D = ${D}$ のとき、ねじれ点が $y = ${y}$ をもつことはあり得ますか。`],
+        a: { type: 'choice', opts: [['Yes, $y^2$ divides $D$', 'はい、$y^2$ は $D$ を割り切ります'], ['No, $y^2$ does not divide $D$', 'いいえ、$y^2$ は $D$ を割り切りません']], v: ok ? 0 : 1, fixed: true },
+        hint: ['Divide $D$ by $y^2$.', '$D$ を $y^2$ で割ります。'],
+        sol: [[`$y^2 = ${y * y}$ and $${D} / ${y * y} = ${n(D / (y * y), 4)}$${ok ? ', an integer' : ', not an integer'}.`, `$y^2 = ${y * y}$ で、$${D} / ${y * y} = ${n(D / (y * y), 4)}$ は${ok ? '整数です' : '整数ではありません'}。`], [ok ? 'So the value is allowed; whether a point actually has it, and whether it is torsion, needs the next steps.' : 'So no torsion point has this $y$: any point with it has infinite order.', ok ? 'よってこの値は許されます。実際にその点があるか、ねじれ点かどうかは次の段階で調べます。' : 'よってこの $y$ をもつねじれ点はなく、この $y$ をもつ点の位数は無限です。']],
+      };
+    },
+    (r) => {
+      const ci = r.pick([0, 1, 2, 3, 4, 5]), cs = NLC[ci].filter((c) => c.order > 0), c = r.pick(cs), [a, b] = TORC[ci];
+      const seq = [[c.x, c.y]]; let R0 = [F(c.x), F(c.y)];
+      for (let k = 2; k < c.order; k++) { R0 = addF(R0, [F(c.x), F(c.y)], a).S; seq.push([fv(R0[0]), fv(R0[1])]); }
+      return {
+        q: [`On $${curveT(a, b)}$, find the order of the point $(${c.x}, ${c.y})$.`, `$${curveT(a, b)}$ 上の点 $(${c.x}, ${c.y})$ の位数を求めてください。`],
+        a: { type: 'int', v: c.order },
+        hint: ['Keep adding the point to itself until you reach $\\mathcal O$, which happens when a multiple equals the negative of the point.', '$\\mathcal O$ に着くまで点を足し続けます。ある倍数が点の符号を変えたものに等しくなったとき、その次が $\\mathcal O$ です。'],
+        sol: [[c.order === 2 ? 'Here $y = 0$, so the tangent is vertical and $2P = \\mathcal O$.' : `The multiples are ${seq.map((s, i) => `$${mG(i + 1, 'P')} = (${s[0]}, ${s[1]})$`).join(', ')}.`, c.order === 2 ? 'ここでは $y = 0$ なので接線は垂直で、$2P = \\mathcal O$ です。' : `倍数は ${seq.map((s, i) => `$${mG(i + 1, 'P')} = (${s[0]}, ${s[1]})$`).join('、')} です。`],
+          [c.order === 2 ? 'So the order is $2$.' : `The last one is $-P$, so $${c.order}P = \\mathcal O$; every multiple stayed integral, as Nagell–Lutz requires of torsion points.`, c.order === 2 ? 'よって位数は $2$ です。' : `最後の点は $-P$ なので $${c.order}P = \\mathcal O$ です。ナゲル・ルッツの定理がねじれ点に要求するとおり、倍数はすべて整数点でした。`]],
+        set: torSet(ci, c.x, c.y),
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 1);
+      if (kind === 0) {
+        const c = r.pick(FREE), S2 = c.seq[c.seq.length - 1], k = c.seq.length;
+        return {
+          q: [`On $${curveT(c.a, c.b)}$, the integer point $P = (${c.p[0]}, ${c.p[1]})$ passes the Nagell–Lutz divisibility test. Compute the $x$ coordinate of $${k}P$ and decide whether $P$ is torsion.`, `$${curveT(c.a, c.b)}$ 上の整数点 $P = (${c.p[0]}, ${c.p[1]})$ はナゲル・ルッツの割り算の判定を通過します。$${k}P$ の $x$ 座標を求め、$P$ がねじれ点かどうか判断してください。`],
+          a: { type: 'num', v: fv(S2[0]), show: fT(S2[0]) },
+          hint: ['Run the chord law exactly; one non-integral multiple settles the question.', '弦の規則を正確に計算します。整数でない倍数が1つあれば結論が出ます。'],
+          sol: [[`$${k}P = ${ptT(S2)}$.`, `$${k}P = ${ptT(S2)}$ です。`], [`Its $x$ coordinate $${fT(S2[0])}$ is not an integer, so $${k}P$ is not a torsion point by Nagell–Lutz. If $P$ had finite order, so would $${k}P$; hence $P$ has infinite order, and the test is only a necessary condition.`, `$x$ 座標 $${fT(S2[0])}$ は整数でないので、ナゲル・ルッツの定理により $${k}P$ はねじれ点ではありません。$P$ が有限位数なら $${k}P$ もそうなので、$P$ の位数は無限です。この判定は必要条件にすぎません。`]],
+          set: c.a === 0 && c.b === 8 ? torSet(6, c.p[0], c.p[1]) : undefined,
+        };
+      }
+      const ci = r.int(0, 7), [a, b] = TORC[ci], g = TORG[ci], size = g.reduce((s, x) => s * x, 1);
+      const cands = NLC[ci], tor = cands.filter((c) => c.order > 0), two = tor.filter((c) => c.order === 2).length;
+      const MZ = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [12], [2, 2], [2, 4], [2, 6], [2, 8]], okG = (x) => MZ.some((m) => m.join() === x.join());
+      const opts = [g, [cands.length + 1], [size + 1], [size - 1], size % 2 === 0 && size > 2 ? [2, size / 2] : [size * 2], [2, 2], [size + 2]].filter((x, i, A) => okG(x) && A.findIndex((y) => y.join() === x.join()) === i).slice(0, 4);
+      return {
+        q: [`Using Nagell–Lutz and Mazur, which group is the torsion subgroup of $E(\\mathbb Q)$ for $${curveT(a, b)}$?`, `ナゲル・ルッツとメイザーの定理を使うと、$${curveT(a, b)}$ の $E(\\mathbb Q)$ のねじれ部分群はどの群ですか。`],
+        a: { type: 'choice', opts: opts.map((x) => [`$${gT(x)}$`, `$${gT(x)}$`]), v: 0 },
+        hint: ['List the candidates with $y = 0$ or $y^2 \\mid D$, find their orders, and count the torsion points with $\\mathcal O$.', '$y = 0$ または $y^2 \\mid D$ の候補を挙げて位数を求め、$\\mathcal O$ を含めてねじれ点を数えます。'],
+        sol: [[`$D = ${4 * a * a * a + 27 * b * b}$; the integer candidates are ${cands.length ? cands.map((c) => `$(${c.x}, ${c.y})$`).join(', ') : 'none'}.`, `$D = ${4 * a * a * a + 27 * b * b}$ で、整数の候補は ${cands.length ? cands.map((c) => `$(${c.x}, ${c.y})$`).join('、') : 'ありません'}。`],
+          [`Of these, ${tor.length} have finite order${two ? `, ${two} of them of order $2$` : ''}; with $\\mathcal O$ the torsion group has $${size}$ elements.`, `そのうち有限位数のものは ${tor.length} 個${two ? `（位数 $2$ のものは ${two} 個）` : ''}で、$\\mathcal O$ を含めてねじれ群の元は $${size}$ 個です。`],
+          [two === 3 ? 'Three points of order 2 rule out a cyclic group, so it is $\\mathbb Z/2\\times\\mathbb Z/2m$.' : `At most one point of order 2 means the group is cyclic: $${gT(g)}$, one of Mazur's fifteen.`, two === 3 ? '位数2の点が3つあるので巡回群ではなく、$\\mathbb Z/2\\times\\mathbb Z/2m$ の形です。' : `位数2の点が高々1つなので巡回群で、メイザーの15個の群の1つ $${gT(g)}$ です。`]],
+        set: { cv: ci },
+      };
+    },
+  ];
+
+  /* ---------- 6. elliptic-curve Diffie-Hellman over F_p, checked by Hasse ---------- */
+  const EP = [47, 61, 83, 97, 101, 151, 199, 263];
+  const EC = (() => { const m = new Map(); return (p) => { if (!m.has(p)) { const pts = ptsP(2, 3, p); let G = null, nn = 1; for (const q of pts) { const o = multiples(q, 2, p).length + 1; if (o > nn) { nn = o; G = q; } } m.set(p, { G, n: nn, N: pts.length + 1 }); } return m.get(p); }; })();
+  const mulK = (k, G, a, p) => { let R = null; for (let i = 0; i < k; i++) R = addP(R, G, a, p).S; return R; };
+  const ecT = 'y^2 = x^3 + 2x + 3';
+  const pT = (X) => (X ? `(${X[0]}, ${X[1]})` : '\\mathcal O');
+  Q['ec-ecdh'] = [
+    (r) => {
+      const kind = r.int(0, 1), p = r.pick(EP);
+      if (kind === 0) {
+        const up = r.chance(0.5), v = p + 1 + (up ? 2 : -2) * Math.sqrt(p);
+        return {
+          q: [`Hasse's bound for a curve over $\\mathbb F_{${p}}$: give the ${up ? 'upper' : 'lower'} end of the interval for $\\#E$, to 2 decimals.`, `$\\mathbb F_{${p}}$ 上の曲線に対するハッセの限界：$\\#E$ の区間の${up ? '上端' : '下端'}を小数第2位まで求めてください。`],
+          a: { type: 'num', v, tol: 0.01 },
+          hint: ['The interval is $p + 1 \\pm 2\\sqrt p$.', '区間は $p + 1 \\pm 2\\sqrt p$ です。'],
+          sol: [[`$2\\sqrt{${p}} \\approx ${n(2 * Math.sqrt(p), 3)}$, so the end is $${p + 1} ${up ? '+' : '-'} ${n(2 * Math.sqrt(p), 3)} \\approx ${n(v, 2)}$.`, `$2\\sqrt{${p}} \\approx ${n(2 * Math.sqrt(p), 3)}$ なので、端は $${p + 1} ${up ? '+' : '-'} ${n(2 * Math.sqrt(p), 3)} \\approx ${n(v, 2)}$ です。`], ['Every curve over this field has its number of points, $\\mathcal O$ included, in that interval.', 'この体上のどの曲線でも、$\\mathcal O$ を含めた点の個数はこの区間に入ります。']],
+          set: { pk: EP.indexOf(p) },
+        };
+      }
+      const x = r.int(0, p - 1), rhs = md(x * x * x + 2 * x + 3, p), on = r.chance(0.5);
+      let y = r.int(1, p - 1); const roots = []; for (let t = 0; t < p; t++) if (md(t * t, p) === rhs) roots.push(t);
+      if (on && roots.length) y = r.pick(roots); else if (!on) while (roots.includes(y)) y = (y % (p - 1)) + 1;
+      const yes = md(y * y, p) === rhs;
+      return {
+        q: [`Is $(${x}, ${y})$ a point of $${ecT}$ over $\\mathbb F_{${p}}$?`, `$(${x}, ${y})$ は $\\mathbb F_{${p}}$ 上の $${ecT}$ の点ですか。`],
+        a: { type: 'choice', opts: [['Yes', 'はい'], ['No', 'いいえ']], v: yes ? 0 : 1, fixed: true },
+        hint: ['Compare $y^2$ and $x^3 + 2x + 3$ modulo $p$.', '$p$ を法として $y^2$ と $x^3 + 2x + 3$ を比べます。'],
+        sol: [[`$y^2 = ${y * y} \\equiv ${md(y * y, p)}$ and $x^3 + 2x + 3 = ${x * x * x + 2 * x + 3} \\equiv ${rhs} \\pmod{${p}}$.`, `$y^2 = ${y * y} \\equiv ${md(y * y, p)}$、$x^3 + 2x + 3 = ${x * x * x + 2 * x + 3} \\equiv ${rhs} \\pmod{${p}}$ です。`], [yes ? 'They agree, so it is a point; a public base point must pass exactly this check.' : 'They differ, so it is not on the curve; software must reject such a point, or invalid-curve attacks become possible.', yes ? '一致するので曲線上の点です。公開する基点はまさにこの確認に合格しなければなりません。' : '一致しないので曲線上の点ではありません。ソフトウェアはこのような点を拒否しなければならず、さもないと不正曲線攻撃が可能になります。']],
+        set: { pk: EP.indexOf(p) },
+      };
+    },
+    (r) => {
+      const p = r.pick([47, 61, 83, 97]), E = EC(p), k = r.int(2, 3);
+      const G = E.G, res2 = addP(G, G, 2, p), R = k === 2 ? res2.S : addP(res2.S, G, 2, p).S;
+      const res3 = k === 3 ? addP(res2.S, G, 2, p) : null;
+      return {
+        q: [`On $${ecT}$ over $\\mathbb F_{${p}}$ with $G = ${pT(G)}$, compute $${k}G$.`, `$\\mathbb F_{${p}}$ 上の $${ecT}$ で $G = ${pT(G)}$ のとき、$${k}G$ を求めてください。`],
+        a: { type: 'tuple', v: R, labels: ['$x$', '$y$'], tol: 0 },
+        hint: ['Doubling uses $\\lambda = (3x^2 + 2)/(2y)$, with division as multiplication by an inverse modulo $p$.', '2倍では $\\lambda = (3x^2 + 2)/(2y)$ を使い、割り算は $p$ を法とする逆元の掛け算にします。'],
+        sol: addSol(res2, G, G, p, true).slice(0, 2).concat(k === 3 ? [[`Then $3G = 2G + G$ with $2G = ${pT(res2.S)}$: $\\lambda \\equiv ${res3.lam}$, so $3G = ${pT(R)}$.`, `次に $2G = ${pT(res2.S)}$ として $3G = 2G + G$ を計算すると $\\lambda \\equiv ${res3.lam}$ で、$3G = ${pT(R)}$ です。`]] : [[`So $2G = ${pT(R)}$, the first step of double and add.`, `よって $2G = ${pT(R)}$ で、これが「2倍と加算」の最初の一歩です。`]]),
+        set: { pk: EP.indexOf(p), a: k },
+      };
+    },
+    (r) => {
+      const kind = r.int(0, 2);
+      if (kind === 0) {
+        const p = r.pick(EP), E = EC(p), lo = p + 1 - 2 * Math.sqrt(p), hi = p + 1 + 2 * Math.sqrt(p);
+        const ms = []; for (let m = E.n; m <= hi; m += E.n) if (m >= lo) ms.push(m);
+        return {
+          q: [`A point on a curve over $\\mathbb F_{${p}}$ has order $n = ${E.n}$. Use Hasse's bound to find the number of points $\\#E$.`, `$\\mathbb F_{${p}}$ 上の曲線の点の位数が $n = ${E.n}$ です。ハッセの限界を使って点の個数 $\\#E$ を求めてください。`],
+          a: { type: 'int', v: E.N },
+          hint: ['$n$ divides $\\#E$, and $\\#E$ lies in $p + 1 \\pm 2\\sqrt p$.', '$n$ は $\\#E$ を割り切り、$\\#E$ は $p + 1 \\pm 2\\sqrt p$ の中にあります。'],
+          sol: [[`The Hasse interval is $[${n(lo, 2)}, ${n(hi, 2)}]$, of length $4\\sqrt{${p}} \\approx ${n(4 * Math.sqrt(p), 2)}$.`, `ハッセの区間は $[${n(lo, 2)}, ${n(hi, 2)}]$ で、長さは $4\\sqrt{${p}} \\approx ${n(4 * Math.sqrt(p), 2)}$ です。`], [`By Lagrange, $\\#E$ is a multiple of ${E.n}; the only one in the interval is $${ms[0]}$.`, `ラグランジュの定理により $\\#E$ は ${E.n} の倍数で、区間に入るのは $${ms[0]}$ だけです。`], ['So the order of one point fixes $\\#E$ without counting, because $n$ exceeds the length of the interval.', '$n$ が区間の長さより大きいので、点1つの位数から数えずに $\\#E$ が決まります。']],
+          set: { pk: EP.indexOf(p) },
+        };
+      }
+      if (kind === 1) {
+        const a = r.int(9, 200), bl = Math.floor(Math.log2(a)), pc = a.toString(2).split('').filter((d) => d === '1').length;
+        return {
+          q: [`Double and add computes $aG$ by reading the binary digits of $a$. How many group operations (doublings plus additions) does it use for $a = ${a}$?`, `「2倍と加算」は $a$ の2進数の各桁を読んで $aG$ を計算します。$a = ${a}$ のとき、群演算（2倍と加算の合計）は何回ですか。`],
+          a: { type: 'int', v: bl + pc - 1 },
+          hint: ['Start from $G$; each further binary digit costs a doubling, and each further $1$ an addition.', '$G$ から始め、それ以降の2進数の桁ごとに2倍を1回、1の桁ごとに加算を1回行います。'],
+          sol: [[`$${a} = ${a.toString(2)}_2$ has ${bl + 1} digits, ${pc} of them equal to $1$.`, `$${a} = ${a.toString(2)}_2$ は ${bl + 1} 桁で、そのうち ${pc} 個が $1$ です。`], [`Starting from $G$ for the leading $1$: ${bl} doublings and ${pc - 1} additions, ${bl + pc - 1} operations in all, against ${a - 1} additions for the naive sum.`, `先頭の $1$ に対して $G$ から始めると、2倍が ${bl} 回、加算が ${pc - 1} 回で合計 ${bl + pc - 1} 回です。単純に足すと ${a - 1} 回かかります。`], ['For a 256-bit secret this is at most about 510 operations, while undoing it takes about $2^{128}$ steps.', '256ビットの秘密でも高々約510回ですが、元に戻すには約 $2^{128}$ ステップかかります。']],
+          set: a <= 60 ? { a } : undefined,
+        };
+      }
+      const p = r.pick([47, 61, 83, 97]), E = EC(p); let a, b; do { a = r.int(2, 9); b = r.int(2, 9); } while (a === b || (a * b) % E.n === 0 || (a * b - b) % E.n === 0 || (a * b - a) % E.n === 0);
+      const B = mulK(b, E.G, 2, p), S = mulK(a, B, 2, p), A = mulK(a, E.G, 2, p);
+      return {
+        q: [`ECDH on $${ecT}$ over $\\mathbb F_{${p}}$ with $G = ${pT(E.G)}$: Alice's secret is $a = ${a}$ and Bob publishes $B = ${pT(B)}$. Which point is the shared secret? Give it as $(x, y)$.`, `$\\mathbb F_{${p}}$ 上の $${ecT}$、$G = ${pT(E.G)}$ での ECDH です。アリスの秘密は $a = ${a}$、ボブが公開した点は $B = ${pT(B)}$ です。共有される秘密の点を $(x, y)$ で答えてください。`],
+        a: { type: 'tuple', v: S, labels: ['$x$', '$y$'], tol: 0 },
+        hint: ['Alice computes $aB$ with her own secret and Bob\'s public point.', 'アリスは自分の秘密とボブの公開点から $aB$ を計算します。'],
+        sol: [[`Alice adds up ${a} copies of $B$ (in practice by double and add): $${a}B = ${pT(S)}$.`, `アリスは ${a} 個の $B$ を足し合わせます（実際には2倍と加算を使います）。$${a}B = ${pT(S)}$ です。`], [`Bob gets the same point from $A = ${a}G = ${pT(A)}$ as $${b}A$, since both equal $${a * b}G$.`, `ボブは $A = ${a}G = ${pT(A)}$ から $${b}A$ として同じ点を得ます。どちらも $${a * b}G$ に等しいからです。`]],
+        set: { pk: EP.indexOf(p), a, b },
       };
     },
   ];

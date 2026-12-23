@@ -1,10 +1,9 @@
-<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>極限定理：大数の法則と中心極限定理 · Isegoria</title><meta name="description" content="確率論の極限定理は、独立な確率的な量をたくさん足したときに何が確実になるかを述べます。平均は期待値に落ち着き（大数の法則）、そのまわりのゆらぎは \(\sqrt n\) で縮尺すると正規分布になります（中心極限定理）。これを述べるには、確率変数が収束するとはどういうことかをまず言う必要があり、4 つの標準的な答えがあります（強さを比べられない組もあります）。
+<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>極限定理：大数の法則と中心極限定理 · Isegoria</title><meta name="description" content="確率論の極限定理は、独立な確率的な量をたくさん足したときに何が確実になるかを述べます。平均は期待値に落ち着き（大数の法則）、そのまわりのゆらぎは \(\sqrt n\) で縮尺すると正規分布になります（中心極限定理）。これを述べるには、確率変数が収束するとはどういうことかをまず言う必要があり、4 つの標準的な答えがあります（強さを比べられない組もあります）。
 
 概収束は、確率 0 の集合の外のすべての結果 \(\omega\) で \(X_n(\omega)\to X(\omega)\) となることを求めます。確率収束は、各 \(\varepsilon&gt;0\) について \(P(|X_n-X|&gt;\varepsilon)\to0\) となることだけを求めます。\(L^p\) 収束は \(E|X_n-X|^p\to0\) を求めます。分布収束は、連続点で \(P(X_n\le x)\to P(X\le x)\) となること、つまり法則どうしが近づくことだけを求め、確率変数そのものについては何も述べません。概収束と \(L^p\) 収束はそれぞれ確率収束を導き、確率収束は分布収束を導きますが、一般にはそれ以外の含意は成り立ちません。
 
@@ -12,13 +11,13 @@
 
 中心極限定理は分布収束についての主張で、自然な証明は特性関数を通ります。独立な変数の和の特性関数はそれぞれの特性関数の積で、レヴィの連続性定理が特性関数の各点収束を分布収束に変えます。そしてベリー–エシーンの定理が、収束の速さが \(1/\sqrt n\) で、その定数が 3 次モーメントで決まることを示します。
 
-ここでの実験では、\([0,1]\) 上の具体的な列で 4 つの収束の様式を区別し、特性関数を掛け合わせて正確な分布をベリー–エシーンの上界と比べ、たくさんの移動平均が縮んでいく帯の中へ入っていくのを追います。"><link rel="canonical" href="https://theisegoria.github.io/ja/limit-theorems/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/limit-theorems/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/limit-theorems/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/limit-theorems/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=0462236fd4"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、\([0,1]\) 上の具体的な列で 4 つの収束の様式を区別し、特性関数を掛け合わせて正確な分布をベリー–エシーンの上界と比べ、たくさんの移動平均が縮んでいく帯の中へ入っていくのを追います。"><link rel="canonical" href="https://theisegoria.github.io/ja/limit-theorems/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/limit-theorems/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/limit-theorems/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/limit-theorems/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=cac751c844"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="limit-theorems" data-v="a7fb7a9659" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/limit-theorems/">
+</head><body data-topic="limit-theorems" data-v="a7fb7a9659" class="ig-site" data-site-kind="editorial" data-site-route="/ja/limit-theorems/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

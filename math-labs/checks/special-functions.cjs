@@ -7,7 +7,8 @@
 // Bessel zeros match published values, J_m satisfies Bessel's equation and the norm J_{m+1}(j)^2 / 2; spherical
 // harmonics are orthonormal on the sphere and P_l^m(cos theta) has l - m interior zeros. Y_m matches published values and the
 // Wronskian 2/(pi x); J_{1/2}, J_{3/2} match their closed forms; the asymptotic form and the zero spacing pi are approached;
-// the zero curves j_{nu,n} pass through the integer-order zeros; J_m(j_{mn} r) are orthogonal with weight r only.
+// the zero curves j_{nu,n} pass through the integer-order zeros; J_m(j_{mn} r) are orthogonal with weight r only. Plucked string,
+// Gamma in the complex plane and Airy functions: see their sections below.
 module.exports = (M, { ok, near }) => {
   const PI = Math.PI;
   const rel = (a, b, tol, msg) => ok(Math.abs(a - b) <= tol * Math.abs(b), `${msg}: ${a} vs ${b}`);
@@ -104,4 +105,68 @@ module.exports = (M, { ok, near }) => {
   near(sph((t, p) => M.ylm(2, 1, t, p) * M.ylm(4, 1, t, p)), 0, 1e-12); near(sph((t, p) => M.ylm(3, 1, t, p) * M.ylm(3, 2, t, p)), 0, 1e-12);
   near(M.ylm(1, 0, 0, 0), Math.sqrt(3 / (4 * PI)), 1e-14); near(M.ylm(2, 2, PI / 2, 0), Math.sqrt(15 / (16 * PI)), 1e-12);
   for (let l = 0; l <= 6; l++) for (let m = 0; m <= l; m++) ok(M.legendreZeros(l, m).length === l - m, `P_${l}^${m}(cos theta) has ${l - m} interior zeros`);
+  // 4. the plucked string: closed-form coefficients against quadrature, the silent harmonics, Parseval for f and for f'
+  // (the energy), and the eigenfunction series against d'Alembert's traveling waves
+  {
+    const quad = (kind, a, n) => { let s = 0; const K = 20000; for (let i = 0; i < K; i++) { const x = (i + 0.5) / K; s += M.profile(kind, a, x) * Math.sin(n * PI * x); } return (2 * s) / K; };
+    for (const [kind, a] of [[0, 0.3], [1, 0.45], [2, 0.6]]) { const b = M.stringCoeffs(kind, a, 12); for (const n of [1, 2, 5, 12]) near(b[n], quad(kind, a, n), kind === 1 ? 2e-4 : 2e-7); }
+    const b3 = M.stringCoeffs(0, 1 / 3, 30); for (const n of [3, 6, 9, 30]) near(b3[n], 0, 1e-14); ok(Math.abs(b3[4]) > 0.01, 'n = 4 is excited by a pluck at 1/3');
+    const b2 = M.stringCoeffs(0, 0.5, 20); for (const n of [2, 4, 20]) near(b2[n], 0, 1e-14);
+    near(b3[1], (9 * Math.sin(PI / 3)) / (PI * PI), 1e-14);
+    for (const [kind, a] of [[0, 0.3], [2, 0.5]]) { const b = M.stringCoeffs(kind, a, 4000); let s = 0, e = 0; for (let n = 1; n <= 4000; n++) { s += b[n] * b[n] / 2; e += M.modeEnergy(b, n); } rel(s, M.stringNorm2(kind, a), 1e-5, 'Parseval for f'); rel(e, M.stringEnergy(kind, a), kind === 0 ? 2e-4 : 1e-6, 'mode energies add up to the energy'); }
+    near(M.stringEnergy(0, 1 / 3), 9 / 4, 1e-14);
+    const b = M.stringCoeffs(0, 0.3, 4000); for (const [x, t] of [[0.37, 0.41], [0.8, 1.3], [0.1, 1.9]]) near(M.stringSum(b, 4000, x, t), M.stringExact(0, 0.3, x, t), 2e-4);
+    near(M.stringExact(0, 0.3, 0.6, 2), M.profile(0, 0.3, 0.6), 1e-14);   // period 2
+    near(M.stringExact(0, 0.3, 0.6, 1), -M.profile(0, 0.3, 0.4), 1e-14);  // half a period later the shape is reflected and inverted
+    ok(M.stringL2Err(b, 40, 0, 0.3) < M.stringL2Err(b, 10, 0, 0.3), 'the mean error falls with N');
+  }
+
+  // 5. Gamma: factorials, Gamma(1/2), reflection, the imaginary axis, a published complex value, Stirling, |Gamma(x+iy)| <= Gamma(x)
+  {
+    for (let n = 1; n <= 10; n++) { let f = 1; for (let k = 2; k < n; k++) f *= k; rel(M.gammaR(n), f, 1e-13, `Gamma(${n}) = (${n} - 1)!`); }
+    rel(M.gammaR(0.5), Math.sqrt(PI), 1e-14, 'Gamma(1/2)'); rel(M.gammaR(-1.5), (4 / 3) * Math.sqrt(PI), 1e-13, 'Gamma(-3/2)'); rel(M.gammaR(-0.5), -2 * Math.sqrt(PI), 1e-13, 'Gamma(-1/2)');
+    const g = M.cgamma([1, 1]); near(g[0], 0.4980156681183560, 1e-13); near(g[1], -0.1549498283018106, 1e-13);
+    for (const y of [0.3, 1, 2.5]) { rel(Math.hypot(...M.cgamma([0, y])) ** 2, PI / (y * Math.sinh(PI * y)), 1e-12, '|Gamma(iy)|^2'); rel(Math.hypot(...M.cgamma([0.5, y])) ** 2, PI / Math.cosh(PI * y), 1e-12, '|Gamma(1/2 + iy)|^2'); }
+    for (const z of [[0.3, 0.7], [-2.6, 1.1], [3.2, -2]]) { const p = M.cmul(M.cmul(M.cgamma(z), M.cgamma([1 - z[0], -z[1]])), [Math.sin(PI * z[0]) * Math.cosh(PI * z[1]), Math.cos(PI * z[0]) * Math.sinh(PI * z[1])]); near(p[0], PI, 1e-11); near(p[1], 0, 1e-11); }
+    const zp = [2.3, 1.4], a = M.cgamma([zp[0] + 1, zp[1]]), b = M.cmul(zp, M.cgamma(zp)); near(a[0], b[0], 1e-12); near(a[1], b[1], 1e-12);
+    for (const x of [5, 20, 60]) { const r = Math.hypot(...M.cdiv(M.cstirling([x, 1]), M.cgamma([x, 1]))); ok(Math.abs(r - 1) < 1 / (10 * x), `Stirling at ${x} + i`); }
+    for (const [x, y] of [[0.4, 0.5], [2, 1.7], [4, 3]]) ok(Math.hypot(...M.cgamma([x, y])) < M.gammaR(x), '|Gamma(x+iy)| < Gamma(x)');
+    ok(!Number.isFinite(M.cgamma([-2, 0])[0]), 'pole at -2');
+  }
+
+  // 5b. the solid in the 3D view: exact normals need psi = Gamma'/Gamma; every tower must reach the cut with radius about 1 / (6 k!)
+  {
+    const EUL = 0.5772156649015329, { GSX, GSY, GCLIP, gcut, gsz } = M.GAMMA3D;
+    near(M.cdigamma([1, 0])[0], -EUL, 1e-9); near(M.cdigamma([0.5, 0])[0], -EUL - 2 * Math.LN2, 1e-9);   // the series stops at 1 / (252 z^6), so about 2.5e-10 is left out
+    for (const z of [[0.7, 1.1], [-2.4, 0.3], [3.1, -2.2]]) {
+      const h = 1e-5, g = M.cgamma(z), p = M.cgamma([z[0] + h, z[1]]), q = M.cgamma([z[0] - h, z[1]]), d = M.cdiv([(p[0] - q[0]) / (2 * h), (p[1] - q[1]) / (2 * h)], g), e = M.cdigamma(z);
+      near(e[0], d[0], 1e-7); near(e[1], d[1], 1e-7);
+    }
+    const R = M.relief(false, () => ({ r: 0, g: 0, b: 0 })), area = [0, 0, 0, 0, 0];
+    for (let i = 0; i < R.cap.p.length; i += 9) {
+      const p = R.cap.p, x = (p[i] + p[i + 3] + p[i + 6]) / 3 / GSX, k = Math.round(-x); if (x > 0.5) continue;
+      area[k] += Math.abs((p[i + 3] - p[i]) * (p[i + 7] - p[i + 1]) - (p[i + 6] - p[i]) * (p[i + 4] - p[i + 1])) / 2 / (GSX * GSY);
+      near(p[i + 2], GCLIP * gsz(false), 1e-12);
+    }
+    [1, 1, 2, 6, 24].forEach((f, k) => rel(Math.sqrt(area[k] / PI), 1 / (GCLIP * f), 0.03, `radius of the tower at -${k}`));
+    for (const rec of [false, true]) {
+      const S = M.relief(rec, () => ({ r: 0, g: 0, b: 0 })).surf.p; let worst = 0;
+      for (let i = 0; i < S.length; i += 3 * 97) { const m = Math.hypot(...M.cgamma([S[i] / GSX, S[i + 1] / GSY])), h = rec ? (Number.isFinite(m) ? 1 / m : 0) : m; worst = Math.max(worst, Math.abs(Math.min(h, gcut(rec)) * gsz(rec) - S[i + 2])); }
+      ok(worst < 0.012, `surface vertices sit on |${rec ? '1/' : ''}Gamma|, worst ${worst}`);
+    }
+    ok(M.sliceRuns(false, 0).length === 6, 'the real axis is cut into six pieces by the five poles');
+  }
+
+  // 6. Airy: values and slopes at 0, published zeros, the equation y'' = x y, the integral over the half line, WKB levels
+  {
+    near(M.airyAi(0), 0.355028053887817, 1e-9); near(M.airyAiP(0), -0.258819403792807, 1e-9);
+    near(M.airyAi(2), 0.0349241304232744, 1e-10); near(M.airyAi(-5), 0.3507610090241142, 1e-8);
+    const pub = [-2.338107410459767, -4.087949444130970, -5.520559828095551, -6.786708090071759, -7.944133587120853, -9.022650853340980];
+    M.airyZeros(6).forEach((z, i) => near(z, pub[i], 1e-8));
+    for (const x of [-6.3, -1.2, 0.7, 3.4]) { const h = 1e-3, d2 = (M.airyAi(x + h) - 2 * M.airyAi(x) + M.airyAi(x - h)) / (h * h); near(d2, x * M.airyAi(x), 1e-5); }
+    { let s = 0; const K = 16000, X = 16; for (let i = 0; i < K; i++) s += M.airyAi(((i + 0.5) * X) / K); near((s * X) / K, 1 / 3, 1e-6); }
+    for (let n = 1; n <= 6; n++) { const e = M.bouncerE(n), w = M.wkbE(n); ok(Math.abs(w - e) / e < 0.01 / n, `WKB level ${n}`); }
+    for (const s of [6, 9]) { near(M.airyWKB(-s), M.airyAi(-s), 4e-3); near(M.airyWKB(s) / M.airyAi(s), 1, 0.02); }
+    rel(M.NL0, 5.87e-6, 2e-3, 'neutron length scale'); rel((M.bouncerE(1) * M.NE0) / M.EV, 1.407e-12, 3e-3, 'neutron ground level in eV');
+  }
 };

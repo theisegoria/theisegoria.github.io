@@ -524,4 +524,202 @@
       };
     },
   ];
+
+  // ---------- 6. rank and nullity ----------
+  const M2 = (A) => `\\begin{pmatrix}${A[0].join('&')}\\\\${A[1].join('&')}\\end{pmatrix}`;
+  const M3 = (rows) => `\\begin{pmatrix}${rows.map((w) => w.join('&')).join('\\\\')}\\end{pmatrix}`;
+  const lin2 = (a, b, u = 'A', w = 'I') => { const f = (c, s, first) => (c === 0 ? '' : `${c < 0 ? (first ? '-' : ' - ') : first ? '' : ' + '}${Math.abs(c) === 1 ? '' : Math.abs(c)}${s}`); const x = f(a, u, true); return (x + f(b, w, !x)) || '0'; };
+  // two independent integer columns with small entries
+  const twoCols = (r) => { let a, b; do { a = [r.int(-2, 3), r.int(-2, 3), r.int(-2, 3)]; b = [r.int(-2, 3), r.int(-2, 3), r.int(-2, 3)]; } while ([a[0] * b[1] - a[1] * b[0], a[1] * b[2] - a[2] * b[1], a[0] * b[2] - a[2] * b[0]].every((x) => x === 0)); return [a, b]; };
+  Q['la-rank-nullity'] = [
+    (r) => {
+      const n1 = r.int(3, 9), m = r.int(2, 8), rk = r.int(1, Math.min(m, n1) - (m >= n1 ? 1 : 0)), nul = n1 - rk;
+      if (r.chance(0.5)) return {
+        q: [`A $${m}\\times${n1}$ matrix has rank $${rk}$. What is its nullity?`, `$${m}\\times${n1}$ 行列の階数は $${rk}$ です。退化次数はいくつですか。`],
+        a: { type: 'int', v: nul },
+        hint: ['The matrix acts on vectors with as many entries as it has columns.', '行列は、列の数だけ成分をもつベクトルに作用します。'],
+        sol: [[`It maps $\\mathbb R^{${n1}}$ into $\\mathbb R^{${m}}$, so rank and nullity add to $${n1}$, the number of columns.`, `$\\mathbb R^{${n1}}$ から $\\mathbb R^{${m}}$ への写像なので、階数と退化次数の和は列の数 $${n1}$ です。`], [`Nullity $= ${n1} - ${rk} = ${nul}$. The number of rows plays no part.`, `退化次数 $= ${n1} - ${rk} = ${nul}$ です。行の数は関係しません。`]],
+      };
+      return {
+        q: [`A linear map from $\\mathbb R^{${n1}}$ to $\\mathbb R^{${m}}$ has a kernel of dimension $${nul}$. What is the dimension of its image?`, `$\\mathbb R^{${n1}}$ から $\\mathbb R^{${m}}$ への線形写像の核の次元は $${nul}$ です。像の次元はいくつですか。`],
+        a: { type: 'int', v: rk },
+        hint: ['Kernel and image account for every dimension of the space the map starts from.', '核と像で、写像の出発する空間のすべての次元が説明されます。'],
+        sol: [[`$\\dim\\operatorname{im} = ${n1} - ${nul} = ${rk}$.`, `$\\dim\\operatorname{im} = ${n1} - ${nul} = ${rk}$ です。`], [rk === m ? `That is all of $\\mathbb R^{${m}}$, so the map is onto.` : `That is less than $${m}$, so the map does not reach every vector of $\\mathbb R^{${m}}$.`, rk === m ? `これは $\\mathbb R^{${m}}$ の全体なので、写像は全射です。` : `$${m}$ より小さいので、$\\mathbb R^{${m}}$ のすべてのベクトルには届きません。`]],
+      };
+    },
+    (r) => {
+      const [a1, a2] = twoCols(r);
+      if (r.chance(0.55)) {
+        const al = r.nz(-3, 3), be = r.nz(-3, 3), a3 = a1.map((x, i) => al * x + be * a2[i]);
+        return {
+          q: [`The columns of $A = ${M3([0, 1, 2].map((i) => [a1[i], a2[i], a3[i]]))}$ are dependent. Find $\\alpha$ and $\\beta$ such that $(\\alpha, \\beta, -1)$ spans the kernel.`, `$A = ${M3([0, 1, 2].map((i) => [a1[i], a2[i], a3[i]]))}$ の列は従属です。$(\\alpha, \\beta, -1)$ が核を張るような $\\alpha$ と $\\beta$ を求めてください。`],
+          a: { type: 'tuple', v: [al, be], labels: ['$\\alpha$', '$\\beta$'], tol: 0.001 },
+          hint: ['$A(\\alpha, \\beta, -1) = \\alpha a_1 + \\beta a_2 - a_3$, so write the third column as a combination of the first two.', '$A(\\alpha, \\beta, -1) = \\alpha a_1 + \\beta a_2 - a_3$ なので、第3列を最初の2列の組み合わせで表します。'],
+          sol: [[`Solve $\\alpha\\,${vec(a1)} + \\beta\\,${vec(a2)} = ${vec(a3)}$ from two of the rows and check it in the third.`, `$\\alpha\\,${vec(a1)} + \\beta\\,${vec(a2)} = ${vec(a3)}$ を2つの行から解き、残りの行で確かめます。`], [`This gives $\\alpha = ${al}$ and $\\beta = ${be}$, so $A(${al}, ${be}, -1) = 0$.`, `$\\alpha = ${al}$、$\\beta = ${be}$ となり、$A(${al}, ${be}, -1) = 0$ です。`], ['The first two columns are independent, so the rank is $2$ and the nullity is exactly $1$: nothing else is in the kernel.', '最初の2列は独立なので階数は $2$、退化次数はちょうど $1$ です。核にはほかに何も入りません。']],
+          ...(Math.abs(al) <= 1 && Math.abs(be) <= 1 ? { set: { dep: 0, al, be, de: 0 } } : {}),
+        };
+      }
+      const kind = r.int(0, 2), k = r.nz(-3, 3), l = r.nz(-3, 3), other = [r.int(-2, 3), r.int(-2, 3), r.int(-2, 3)];
+      const cols = kind === 0 ? [a1, a1.map((x) => k * x), a1.map((x) => l * x), a1.map((x) => (k + l) * x)] : kind === 1 ? [a1, a2, a1.map((x, i) => x + a2[i]), a1.map((x, i) => x - k * a2[i])] : [a1, a2, other, a1.map((x, i) => k * x + a2[i])];
+      const rows = [0, 1, 2].map((i) => cols.map((c) => c[i])), rk = Math.max(...[[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].map((s) => rank3([0, 1, 2].map((i) => s.map((j) => cols[j][i])))));
+      return {
+        q: [`Find the rank and the nullity of $A = ${M3(rows)}$.`, `$A = ${M3(rows)}$ の階数と退化次数を求めてください。`],
+        a: { type: 'tuple', v: [rk, 4 - rk], labels: [['rank', '階数'], ['nullity', '退化次数']], tol: 0 },
+        hint: ['Look for columns that are combinations of earlier ones; the rest are the pivot columns.', '前の列の組み合わせになっている列を探します。残りがピボット列です。'],
+        sol: [[`The number of columns that are not combinations of earlier ones is $${rk}$: that is the rank.`, `前の列の組み合わせでない列は $${rk}$ 本で、これが階数です。`], [`The map acts on $\\mathbb R^4$, so the nullity is $4 - ${rk} = ${4 - rk}$, one kernel vector for each dependent column.`, `写像は $\\mathbb R^4$ に作用するので、退化次数は $4 - ${rk} = ${4 - rk}$ です。従属する列ごとに核のベクトルが1つ得られます。`]],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const [a1, a2] = twoCols(r), cr = [a1[1] * a2[2] - a1[2] * a2[1], a1[2] * a2[0] - a1[0] * a2[2], a1[0] * a2[1] - a1[1] * a2[0]];
+        const j = [0, 1, 2].filter((i) => cr[i] !== 0)[0], al = r.int(-2, 2), be = r.nz(-2, 2), a3 = a1.map((x, i) => al * x + be * a2[i]), v = a3[j], rows = [0, 1, 2].map((i) => [a1[i], a2[i], i === j ? 'k' : a3[i]]);
+        return {
+          q: [`For which value of $k$ does $A = ${M3(rows)}$ have a nonzero kernel?`, `$A = ${M3(rows)}$ の核が $0$ でなくなるのは $k$ がいくつのときですか。`],
+          a: { type: 'num', v, tol: 0.001 },
+          hint: ['The kernel is nonzero exactly when the columns are dependent, that is when $\\det A = 0$.', '核が $0$ でないのは列が従属のとき、つまり $\\det A = 0$ のとき、そのときに限ります。'],
+          sol: [['$\\det A$ is linear in $k$, and it vanishes when the third column lies in the plane of the first two.', '$\\det A$ は $k$ の1次式で、第3列が最初の2列の平面に入るとき $0$ になります。'], [`That happens for $k = ${v}$, when the third column is $${lin2(al, be, 'a_1', 'a_2')}$.`, `それは $k = ${v}$ のときで、第3列は $${lin2(al, be, 'a_1', 'a_2')}$ になります。`], ['For every other $k$ the rank is $3$, the kernel is $0$, and $Ax = b$ has exactly one solution for every $b$.', 'それ以外の $k$ では階数が $3$、核は $0$ で、$Ax = b$ はどの $b$ に対してもちょうど1つの解をもちます。']],
+        };
+      }
+      if (form === 1) {
+        const n1 = r.int(4, 9), m = r.int(2, n1 - 1), rk = r.int(1, m), free = n1 - rk;
+        return {
+          q: [`$Ax = b$ has $${m}$ equations in $${n1}$ unknowns, $A$ has rank $${rk}$, and at least one solution exists. How many free parameters does the general solution have?`, `$Ax = b$ は未知数 $${n1}$ 個、方程式 $${m}$ 本で、$A$ の階数は $${rk}$、解が少なくとも1つあります。一般解に含まれる自由なパラメータはいくつですか。`],
+          a: { type: 'int', v: free },
+          hint: ['Two solutions differ by an element of the kernel.', '2つの解の差は核の元です。'],
+          sol: [['The solution set is one solution plus the kernel, so its dimension is the nullity.', '解の全体は1つの解に核を加えたものなので、その次元は退化次数です。'], [`Nullity $= ${n1} - ${rk} = ${free}$.`, `退化次数 $= ${n1} - ${rk} = ${free}$ です。`], [rk < m ? `${m - rk === 1 ? "One equation is a combination of the others and restricts" : `Of the equations, $${m - rk}$ are combinations of the others and restrict`} $b$, not $x$.` : 'All the equations are independent, so each one removes one parameter.', rk < m ? `残りの $${m - rk}$ 本の方程式はほかの方程式の組み合わせで、$x$ ではなく $b$ を制限します。` : '方程式はすべて独立なので、1本ごとにパラメータが1つ減ります。']],
+        };
+      }
+      const n1 = r.int(3, 8), m = r.pick([n1 - 2, n1 - 1, n1, n1 + 1, n1 + 2].filter((x) => x >= 2)), v = m < n1 ? 0 : m > n1 ? 1 : 2;
+      return {
+        q: [`What can be said about every linear map $A:\\mathbb R^{${n1}}\\to\\mathbb R^{${m}}$?`, `どの線形写像 $A:\\mathbb R^{${n1}}\\to\\mathbb R^{${m}}$ についても言えることはどれですか。`],
+        a: { type: 'choice', opts: [['It cannot be one-to-one', '単射ではあり得ない'], ['It cannot be onto', '全射ではあり得ない'], ['It is one-to-one exactly when it is onto', '単射であることと全射であることが同値である'], ['It is always one-to-one and onto', '常に単射かつ全射である']], v, fixed: true },
+        hint: ['Compare the largest possible rank with both dimensions.', '可能な最大の階数を両方の次元と比べてください。'],
+        sol: [[`The rank is at most $\\min(${n1}, ${m}) = ${Math.min(n1, m)}$, and rank plus nullity is $${n1}$.`, `階数は高々 $\\min(${n1}, ${m}) = ${Math.min(n1, m)}$ で、階数と退化次数の和は $${n1}$ です。`], [v === 0 ? `So the nullity is at least $${n1 - m}$: some nonzero vector always goes to $0$.` : v === 1 ? `So the image has dimension at most $${n1} < ${m}$ and misses some vector.` : `So nullity $0$ means rank $${n1}$, which is all of the target, and the other way round.`, v === 0 ? `したがって退化次数は $${n1 - m}$ 以上で、$0$ でないベクトルが必ず $0$ に移ります。` : v === 1 ? `したがって像の次元は高々 $${n1} < ${m}$ で、届かないベクトルがあります。` : `したがって退化次数が $0$ であることは階数が $${n1}$、つまり像が行き先の全体であることと同じです。`]],
+      };
+    },
+  ];
+
+  // ---------- 7. change of basis ----------
+  const mm = (A, B) => [0, 1].map((i) => [0, 1].map((j) => A[i][0] * B[0][j] + A[i][1] * B[1][j]));
+  const invI = (P) => { const d = det2(P); return [[P[1][1] / d, -P[0][1] / d], [-P[1][0] / d, P[0][0] / d]].map((w) => w.map((x) => (x === 0 ? 0 : x))); };
+  const unimod = (r) => { let P; do { P = [[r.int(-2, 2), r.int(-2, 2)], [r.int(-2, 2), r.int(-2, 2)]]; } while (Math.abs(det2(P)) !== 1 || P.flat().filter((x) => x === 0).length > 1); return P; };
+  Q['la-change-of-basis'] = [
+    (r) => {
+      if (r.chance(0.5)) {
+        const A = [[r.int(-4, 5), r.int(-4, 5)], [r.int(-4, 5), r.int(-4, 5)]];
+        return {
+          q: [`$P$ is an invertible matrix and $A = ${M2(A)}$. Find the trace and the determinant of $P^{-1}AP$.`, `$P$ は可逆な行列、$A = ${M2(A)}$ です。$P^{-1}AP$ のトレースと行列式を求めてください。`],
+          a: { type: 'tuple', v: [A[0][0] + A[1][1], det2(A)], labels: [['trace', 'トレース'], ['determinant', '行列式']], tol: 0 },
+          hint: ['Both belong to the map, not to the basis.', 'どちらも基底ではなく写像に属する量です。'],
+          sol: [['Similar matrices have the same characteristic polynomial, so $P$ does not matter.', '相似な行列の特性多項式は同じなので、$P$ は関係しません。'], [`Trace $${A[0][0]} + ${pn(A[1][1])} = ${A[0][0] + A[1][1]}$, determinant $${A[0][0]}\\cdot${pn(A[1][1])} - ${pn(A[0][1])}\\cdot${pn(A[1][0])} = ${det2(A)}$.`, `トレースは $${A[0][0]} + ${pn(A[1][1])} = ${A[0][0] + A[1][1]}$、行列式は $${A[0][0]}\\cdot${pn(A[1][1])} - ${pn(A[0][1])}\\cdot${pn(A[1][0])} = ${det2(A)}$ です。`]],
+        };
+      }
+      const P = unimod(r), y = [r.nz(-3, 3), r.nz(-3, 3)], x = [P[0][0] * y[0] + P[0][1] * y[1], P[1][0] * y[0] + P[1][1] * y[1]];
+      return {
+        q: [`In the basis $b_1 = ${vec([P[0][0], P[1][0]])}$, $b_2 = ${vec([P[0][1], P[1][1]])}$ the image of a vector has coordinates $[Av]_B = ${vec(y)}$. Find $Av$ in standard coordinates.`, `基底 $b_1 = ${vec([P[0][0], P[1][0]])}$、$b_2 = ${vec([P[0][1], P[1][1]])}$ で、あるベクトルの像の座標は $[Av]_B = ${vec(y)}$ です。標準座標での $Av$ を求めてください。`],
+        a: { type: 'tuple', v: x, labels: ['$x$', '$y$'], tol: 0.001 },
+        hint: ['The columns of $P$ are the basis vectors, and $Av = P[Av]_B$.', '$P$ の列が基底ベクトルで、$Av = P[Av]_B$ です。'],
+        sol: [[`$Av = ${lin2(y[0], y[1], 'b_1', 'b_2')}$.`, `$Av = ${lin2(y[0], y[1], 'b_1', 'b_2')}$ です。`], [`$= ${vec(x)}$: this is the last step in reading $P^{-1}AP$ from right to left.`, `$= ${vec(x)}$ です。`]],
+      };
+    },
+    (r) => {
+      if (r.chance(0.6)) {
+        const P = unimod(r); let A; do { A = [[r.int(-2, 3), r.int(-2, 3)], [r.int(-2, 3), r.int(-2, 3)]]; } while (A.flat().filter((x) => x === 0).length > 1);
+        const AP = mm(A, P), B = mm(invI(P), AP).map((w) => w.map((x) => Math.round(x) || 0));
+        return {
+          q: [`Find $P^{-1}AP$ for $A = ${M2(A)}$ and $P = ${M2(P)}$.`, `$A = ${M2(A)}$、$P = ${M2(P)}$ のとき $P^{-1}AP$ を求めてください。`],
+          a: { type: 'tuple', v: B.flat(), labels: ['$b_{11}$', '$b_{12}$', '$b_{21}$', '$b_{22}$'], tol: 0.001 },
+          hint: ['Column $j$ of the answer is the image $Ab_j$ written in the new basis.', '答えの第 $j$ 列は、像 $Ab_j$ を新しい基底で表したものです。'],
+          sol: [[`$AP = ${M2(AP)}$: its columns are $Ab_1$ and $Ab_2$.`, `$AP = ${M2(AP)}$ で、列は $Ab_1$ と $Ab_2$ です。`], [`$\\det P = ${det2(P)}$ and $P^{-1} = ${M2(invI(P))}$, so $P^{-1}AP = ${M2(B)}$.`, `$\\det P = ${det2(P)}$、$P^{-1} = ${M2(invI(P))}$ なので $P^{-1}AP = ${M2(B)}$ です。`], [`Check: both matrices have trace $${A[0][0] + A[1][1]}$ and determinant $${det2(A)}$.`, `確認：どちらの行列もトレースは $${A[0][0] + A[1][1]}$、行列式は $${det2(A)}$ です。`]],
+        };
+      }
+      const a = r.int(1, 4), b = r.nz(-3, 3), l1 = a + b, l2 = a - b;
+      return {
+        q: [`In the basis $b_1 = (1, 1)$, $b_2 = (-1, 1)$, the map $A = ${M2([[a, b], [b, a]])}$ has a diagonal matrix. Find its two diagonal entries, in that order.`, `基底 $b_1 = (1, 1)$、$b_2 = (-1, 1)$ では、写像 $A = ${M2([[a, b], [b, a]])}$ の行列は対角になります。2つの対角成分をこの順に求めてください。`],
+        a: { type: 'tuple', v: [l1, l2], labels: ['$\\lambda_1$', '$\\lambda_2$'], tol: 0.001 },
+        hint: ['Apply $A$ to each basis vector and see what multiple comes out.', '各基底ベクトルに $A$ を施し、何倍になるかを見ます。'],
+        sol: [[`$A(1, 1) = (${a + b}, ${a + b}) = ${l1}\\,(1, 1)$.`, `$A(1, 1) = (${a + b}, ${a + b}) = ${l1}\\,(1, 1)$ です。`], [`$A(-1, 1) = (${b - a}, ${a - b}) = ${l2}\\,(-1, 1)$.`, `$A(-1, 1) = (${b - a}, ${a - b}) = ${l2}\\,(-1, 1)$ です。`], [`So $P^{-1}AP = \\operatorname{diag}(${l1}, ${l2})$, with trace $${2 * a}$ and determinant $${l1 * l2}$, as for $A$.`, `よって $P^{-1}AP = \\operatorname{diag}(${l1}, ${l2})$ で、トレース $${2 * a}$ と行列式 $${l1 * l2}$ は $A$ と同じです。`]],
+        set: { map: 0, u1: 1, u2: 1, w1: -1, w2: 1 },
+      };
+    },
+    (r) => {
+      if (r.chance(0.5)) {
+        const a = r.int(1, 3), b = r.pick([1, 2, -1]), k = r.int(4, 7), p1 = (a + b) ** k, p2 = (a - b) ** k, v = [(p1 + p2) / 2, (p1 - p2) / 2];
+        return {
+          q: [`Let $A = ${M2([[a, b], [b, a]])}$. Find the first row of $A^{${k}}$.`, `$A = ${M2([[a, b], [b, a]])}$ とします。$A^{${k}}$ の第1行を求めてください。`],
+          a: { type: 'tuple', v, labels: ['$a_{11}$', '$a_{12}$'], tol: 0.001 },
+          hint: ['Change to the eigenbasis $(1, 1)$, $(-1, 1)$, take powers there, and change back.', '固有基底 $(1, 1)$、$(-1, 1)$ に移り、そこでべきをとって戻します。'],
+          sol: [[`The eigenvalues are $${a + b}$ and $${a - b}$, so $A^{${k}} = P\\operatorname{diag}(${p1}, ${p2})P^{-1}$ with $P = ${M2([[1, -1], [1, 1]])}$.`, `固有値は $${a + b}$ と $${a - b}$ なので、$P = ${M2([[1, -1], [1, 1]])}$ として $A^{${k}} = P\\operatorname{diag}(${p1}, ${p2})P^{-1}$ です。`], [`Multiplying out, the first row is $\\bigl(\\tfrac{${p1} + ${pn(p2)}}{2},\\ \\tfrac{${p1} - ${pn(p2)}}{2}\\bigr) = (${v[0]}, ${v[1]})$.`, `展開すると第1行は $\\bigl(\\tfrac{${p1} + ${pn(p2)}}{2},\\ \\tfrac{${p1} - ${pn(p2)}}{2}\\bigr) = (${v[0]}, ${v[1]})$ です。`], ['Two powers of numbers have replaced a chain of matrix products.', '行列の積の連鎖が、数のべき2つに置き換わりました。']],
+        };
+      }
+      const A = [[r.int(-3, 4), r.nz(-3, 3)], [r.nz(-3, 3), r.int(-3, 4)]], t = A[0][0] + A[1][1], d = det2(A); let b11, b12; do { b11 = r.int(-3, 5); b12 = r.nz(-3, 3); } while (b11 === A[0][0]);
+      const b22 = t - b11, b21 = (b11 * b22 - d) / b12;
+      return {
+        q: [`The matrices $${M2(A)}$ and $${M2([[b11, b12], ['x', 'y']])}$ represent the same map in two bases. Find $x$ and $y$.`, `行列 $${M2(A)}$ と $${M2([[b11, b12], ['x', 'y']])}$ は、同じ写像を2つの基底で表したものです。$x$ と $y$ を求めてください。`],
+        a: { type: 'tuple', v: [b21, b22], labels: ['$x$', '$y$'], tol: 0.004 },
+        hint: ['Use the trace first, then the determinant.', 'まずトレース、次に行列式を使います。'],
+        sol: [[`Equal traces: $${b11} + y = ${t}$, so $y = ${b22}$.`, `トレースが等しいので $${b11} + y = ${t}$、$y = ${b22}$ です。`], [`Equal determinants: $${b11}\\cdot${pn(b22)} - ${pn(b12)}\\,x = ${d}$, so $x = ${frac(b11 * b22 - d, b12)}$.`, `行列式が等しいので $${b11}\\cdot${pn(b22)} - ${pn(b12)}\\,x = ${d}$、$x = ${frac(b11 * b22 - d, b12)}$ です。`], ['Neither matrix is a multiple of the identity, so for $2\\times2$ matrices these two conditions are also enough.', 'どちらも単位行列の定数倍ではないので、$2\\times2$ 行列ではこの2つの条件で十分でもあります。']],
+      };
+    },
+  ];
+
+  // ---------- 8. Cayley-Hamilton ----------
+  const small2 = (r) => { let A; do { A = [[r.int(-3, 4), r.nz(-3, 3)], [r.nz(-3, 3), r.int(-3, 4)]]; } while (det2(A) === 0); return A; };
+  Q['la-cayley-hamilton'] = [
+    (r) => {
+      if (r.chance(0.5)) {
+        const A = small2(r), t = A[0][0] + A[1][1], d = det2(A);
+        return {
+          q: [`The characteristic polynomial of $A = ${M2(A)}$ is $\\lambda^2 - t\\lambda + d$. Find $t$ and $d$.`, `$A = ${M2(A)}$ の特性多項式は $\\lambda^2 - t\\lambda + d$ です。$t$ と $d$ を求めてください。`],
+          a: { type: 'tuple', v: [t, d], labels: ['$t$', '$d$'], tol: 0 },
+          hint: ['Expand $\\det(\\lambda I - A)$.', '$\\det(\\lambda I - A)$ を展開します。'],
+          sol: [[`$t = \\operatorname{tr}A = ${A[0][0]} + ${pn(A[1][1])} = ${t}$.`, `$t = \\operatorname{tr}A = ${A[0][0]} + ${pn(A[1][1])} = ${t}$ です。`], [`$d = \\det A = ${A[0][0] * A[1][1]} - ${pn(A[0][1] * A[1][0])} = ${d}$. The theorem then says $A^2 = ${lin2(t, -d)}$.`, `$d = \\det A = ${A[0][0] * A[1][1]} - ${pn(A[0][1] * A[1][0])} = ${d}$ です。定理によれば $A^2 = ${lin2(t, -d)}$ です。`]],
+        };
+      }
+      const l = [r.step(-1.5, 1.5, 0.5), r.step(-1.5, 1.5, 0.5), r.step(-1.5, 1.5, 0.5)], t = l[0] + l[1] + l[2], s = l[0] * l[1] + l[0] * l[2] + l[1] * l[2], d = l[0] * l[1] * l[2];
+      return {
+        q: [`A $3\\times3$ matrix has eigenvalues $${l.map((x) => n(x)).join(',\\ ')}$. Find $t$, $s$ and $d$ in $p(\\lambda) = \\lambda^3 - t\\lambda^2 + s\\lambda - d$.`, `$3\\times3$ 行列の固有値は $${l.map((x) => n(x)).join(',\\ ')}$ です。$p(\\lambda) = \\lambda^3 - t\\lambda^2 + s\\lambda - d$ の $t$、$s$、$d$ を求めてください。`],
+        a: { type: 'tuple', v: [t, s, d], labels: ['$t$', '$s$', '$d$'], tol: 0.002 },
+        hint: ['Expand $(\\lambda - \\lambda_1)(\\lambda - \\lambda_2)(\\lambda - \\lambda_3)$.', '$(\\lambda - \\lambda_1)(\\lambda - \\lambda_2)(\\lambda - \\lambda_3)$ を展開します。'],
+        sol: [[`$t = \\lambda_1 + \\lambda_2 + \\lambda_3 = ${n(t)}$.`, `$t = \\lambda_1 + \\lambda_2 + \\lambda_3 = ${n(t)}$ です。`], [`$s = \\lambda_1\\lambda_2 + \\lambda_1\\lambda_3 + \\lambda_2\\lambda_3 = ${n(s)}$ and $d = \\lambda_1\\lambda_2\\lambda_3 = ${n(d)}$.`, `$s = \\lambda_1\\lambda_2 + \\lambda_1\\lambda_3 + \\lambda_2\\lambda_3 = ${n(s)}$、$d = \\lambda_1\\lambda_2\\lambda_3 = ${n(d)}$ です。`]],
+        set: { kind: 0, l1: l[0], l2: l[1], l3: l[2] },
+      };
+    },
+    (r) => {
+      const A = small2(r), t = A[0][0] + A[1][1], d = det2(A);
+      if (r.chance(0.5)) return {
+        q: [`$A = ${M2(A)}$. Use the Cayley–Hamilton theorem to write $A^3 = \\alpha A + \\beta I$, and find $\\alpha$ and $\\beta$.`, `$A = ${M2(A)}$ とします。ケイリー・ハミルトンの定理を使って $A^3 = \\alpha A + \\beta I$ と書き、$\\alpha$ と $\\beta$ を求めてください。`],
+        a: { type: 'tuple', v: [t * t - d, -t * d || 0], labels: ['$\\alpha$', '$\\beta$'], tol: 0 },
+        hint: ['Start from $A^2 = tA - dI$, multiply by $A$, and substitute for $A^2$ again.', '$A^2 = tA - dI$ から始めて $A$ を掛け、$A^2$ をもう一度置き換えます。'],
+        sol: [[`$t = ${t}$ and $d = ${d}$, so $A^2 = ${lin2(t, -d)}$.`, `$t = ${t}$、$d = ${d}$ なので $A^2 = ${lin2(t, -d)}$ です。`], [`$A^3 = tA^2 - dA = (t^2 - d)A - tdI = ${lin2(t * t - d, -t * d || 0)}$.`, `$A^3 = tA^2 - dA = (t^2 - d)A - tdI = ${lin2(t * t - d, -t * d || 0)}$ です。`], ['Every higher power comes out the same way, as a combination of $A$ and $I$ alone.', 'さらに高いべきも同じように、$A$ と $I$ だけの組み合わせになります。']],
+      };
+      const inv = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]].map((w) => w.map((x) => (x || 0)));
+      return {
+        q: [`$A = ${M2(A)}$. Write $A^{-1} = \\alpha A + \\beta I$ and find $\\alpha$ and $\\beta$.`, `$A = ${M2(A)}$ とします。$A^{-1} = \\alpha A + \\beta I$ と書き、$\\alpha$ と $\\beta$ を求めてください。`],
+        a: { type: 'tuple', v: [-1 / d, t / d || 0], labels: ['$\\alpha$', '$\\beta$'], tol: 0.003 },
+        hint: ['Rearrange $A^2 - tA + dI = 0$ into $A(\\dots) = I$.', '$A^2 - tA + dI = 0$ を $A(\\dots) = I$ の形に直します。'],
+        sol: [[`$t = ${t}$ and $d = ${d}$, so $A(tI - A) = dI$.`, `$t = ${t}$、$d = ${d}$ なので $A(tI - A) = dI$ です。`], [`$A^{-1} = \\tfrac1d(tI - A)$, that is $\\alpha = ${frac(-1, d)}$ and $\\beta = ${frac(t, d)}$.`, `$A^{-1} = \\tfrac1d(tI - A)$、つまり $\\alpha = ${frac(-1, d)}$、$\\beta = ${frac(t, d)}$ です。`], [`Check: $tI - A = ${M2(inv)}$ is the adjugate of $A$.`, `確認：$tI - A = ${M2(inv)}$ は $A$ の余因子行列です。`]],
+      };
+    },
+    (r) => {
+      const t = r.int(-3, 3), s = r.int(-3, 3), d = r.nz(-3, 3), p = `\\lambda^3${t ? ` ${-t < 0 ? '-' : '+'} ${Math.abs(t) === 1 ? '' : Math.abs(t)}\\lambda^2` : ''}${s ? ` ${s < 0 ? '-' : '+'} ${Math.abs(s) === 1 ? '' : Math.abs(s)}\\lambda` : ''} ${-d < 0 ? '-' : '+'} ${Math.abs(d)}`;
+      if (r.chance(0.5)) {
+        const v = [t * t - s, d - t * s, t * d].map((x) => x || 0);
+        return {
+          q: [`A $3\\times3$ matrix $A$ has characteristic polynomial $${p}$. Write $A^4 = \\alpha A^2 + \\beta A + \\gamma I$ and find $\\alpha$, $\\beta$, $\\gamma$.`, `$3\\times3$ 行列 $A$ の特性多項式は $${p}$ です。$A^4 = \\alpha A^2 + \\beta A + \\gamma I$ と書き、$\\alpha$、$\\beta$、$\\gamma$ を求めてください。`],
+          a: { type: 'tuple', v, labels: ['$\\alpha$', '$\\beta$', '$\\gamma$'], tol: 0 },
+          hint: ['$A^3 = tA^2 - sA + dI$. Multiply by $A$ and substitute once more.', '$A^3 = tA^2 - sA + dI$ に $A$ を掛け、もう一度代入します。'],
+          sol: [[`Here $t = ${t}$, $s = ${s}$ and $d = ${d}$.`, `$t = ${t}$、$s = ${s}$、$d = ${d}$ です。`], ['$A^4 = tA^3 - sA^2 + dA = (t^2 - s)A^2 + (d - ts)A + tdI$.', '$A^4 = tA^3 - sA^2 + dA = (t^2 - s)A^2 + (d - ts)A + tdI$ です。'], [`So $(\\alpha, \\beta, \\gamma) = ${vec(v)}$. The matrix itself was never needed, only its characteristic polynomial.`, `よって $(\\alpha, \\beta, \\gamma) = ${vec(v)}$ です。行列そのものは必要なく、特性多項式だけで足りました。`]],
+        };
+      }
+      const t2 = t * t - 2 * s, t3 = t * t2 - s * t + 3 * d;
+      return {
+        q: [`A $3\\times3$ matrix $A$ has characteristic polynomial $${p}$. Find $\\operatorname{tr}A^2$ and $\\operatorname{tr}A^3$.`, `$3\\times3$ 行列 $A$ の特性多項式は $${p}$ です。$\\operatorname{tr}A^2$ と $\\operatorname{tr}A^3$ を求めてください。`],
+        a: { type: 'tuple', v: [t2 || 0, t3 || 0], labels: ['$\\operatorname{tr}A^2$', '$\\operatorname{tr}A^3$'], tol: 0 },
+        hint: ['$\\operatorname{tr}A^2 = \\sum\\lambda_i^2 = t^2 - 2s$. For $A^3$, take the trace of the Cayley–Hamilton equation.', '$\\operatorname{tr}A^2 = \\sum\\lambda_i^2 = t^2 - 2s$ です。$A^3$ には、ケイリー・ハミルトンの等式のトレースをとります。'],
+        sol: [[`$t = ${t}$, $s = ${s}$, $d = ${d}$, so $\\operatorname{tr}A^2 = ${t}^2 - 2\\cdot${pn(s)} = ${t2}$.`.replace(`${t}^2`, `${pn(t)}^2`), `$t = ${t}$、$s = ${s}$、$d = ${d}$ なので $\\operatorname{tr}A^2 = ${pn(t)}^2 - 2\\cdot${pn(s)} = ${t2}$ です。`], [`$\\operatorname{tr}A^3 = t\\operatorname{tr}A^2 - s\\operatorname{tr}A + 3d = ${t * t2} - ${pn(s * t)} + ${pn(3 * d)} = ${t3}$, because $\\operatorname{tr}I = 3$.`, `$\\operatorname{tr}I = 3$ なので $\\operatorname{tr}A^3 = t\\operatorname{tr}A^2 - s\\operatorname{tr}A + 3d = ${t * t2} - ${pn(s * t)} + ${pn(3 * d)} = ${t3}$ です。`], ['These are Newton\'s identities, read off from a matrix equation.', 'これは行列の等式から読み取ったニュートンの恒等式です。']],
+      };
+    },
+  ];
 })();

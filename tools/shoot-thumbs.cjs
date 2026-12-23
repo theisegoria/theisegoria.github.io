@@ -44,7 +44,8 @@ const CLEAN = '.lab3d button,.lab3d [class*="hint"],.lab3d [class*="help"]{visib
           const has3d = await p.$eval('#' + id, (s) => !!s.querySelector('.lab3d'));
           if (pass === '3d' && has3d) {
             await p.waitForFunction((i) => { const c = document.querySelector('#' + i + ' .lab3d-canvas'); return !document.querySelector('#' + i + ' .lab3d.is-loading') && (!c || c.dataset.backend); }, id, { timeout: 25000 }).catch(() => {});
-            await p.waitForTimeout(1800); await p.locator('#' + id + ' .lab3d').first().screenshot({ path: file, timeout: 15000 }); done = true; break;
+            // scenes draw only while on screen: bring the figure itself into view before waiting, not just its section
+            await p.locator('#' + id + ' .lab3d').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(3000); await p.locator('#' + id + ' .lab3d').first().screenshot({ path: file, timeout: 15000 }); done = true; break;
           }
           if (pass === '2d' && !has3d) {
             const h = await p.$$('#' + id + ' .plot svg'); let best = null, area = 0;

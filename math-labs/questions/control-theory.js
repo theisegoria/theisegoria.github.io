@@ -35,9 +35,9 @@
       const v = s < 0 ? 0 : s === 0 ? 1 : 2;
       return {
         q: [`A system has poles $${pole(s, w)}$. How does its step response behave?`, `系の極が $${pole(s, w)}$ です。ステップ応答はどうなりますか。`],
-        a: { type: 'choice', opts: [['It settles to its final value', '最終値に落ち着く'], ['It oscillates for ever without settling or growing', '落ち着きも増大もせず永遠に振動する'], ['It grows without bound', '限りなく大きくなる']], v, fixed: true },
+        a: { type: 'choice', opts: [['It settles to its final value', '最終値に落ち着く'], ['It oscillates forever without settling or growing', '落ち着きも増大もせず永遠に振動する'], ['It grows without bound', '限りなく大きくなる']], v, fixed: true },
         hint: ['Only the sign of the real part decides stability.', '安定性を決めるのは実部の符号だけです。'],
-        sol: [[`The real part is $\\sigma = ${n(s)}$, and every term of the response carries the factor $e^{\\sigma t}$${w ? ` times $\\cos ${n(w)}t$ or $\\sin ${n(w)}t$` : ''}.`, `実部は $\\sigma = ${n(s)}$ で、応答のどの項にも因子 $e^{\\sigma t}$${w ? ` と $\\cos ${n(w)}t$ または $\\sin ${n(w)}t$` : ''} がかかります。`], [s < 0 ? 'Negative: every transient decays, the system is stable.' : s > 0 ? 'Positive: the transients grow exponentially, the system is unstable.' : 'Zero: the oscillation neither grows nor decays, a marginally stable system that rings for ever.', s < 0 ? '負なのですべての過渡成分は減衰し、系は安定です。' : s > 0 ? '正なので過渡成分は指数的に増え、系は不安定です。' : '0 なので振動は増えも減りもせず、永遠に鳴り続ける安定限界の系です。']],
+        sol: [[`The real part is $\\sigma = ${n(s)}$, and every term of the response carries the factor $e^{\\sigma t}$${w ? ` times $\\cos ${n(w)}t$ or $\\sin ${n(w)}t$` : ''}.`, `実部は $\\sigma = ${n(s)}$ で、応答のどの項にも因子 $e^{\\sigma t}$${w ? ` と $\\cos ${n(w)}t$ または $\\sin ${n(w)}t$` : ''} がかかります。`], [s < 0 ? 'Negative: every transient decays, the system is stable.' : s > 0 ? 'Positive: the transients grow exponentially, the system is unstable.' : 'Zero: the oscillation neither grows nor decays, a marginally stable system that rings forever.', s < 0 ? '負なのですべての過渡成分は減衰し、系は安定です。' : s > 0 ? '正なので過渡成分は指数的に増え、系は不安定です。' : '0 なので振動は増えも減りもせず、永遠に鳴り続ける安定限界の系です。']],
         set: { sigma: s, omega: w },
       };
     },
@@ -305,6 +305,241 @@
         hint: ['Phases of a product add; $\\arg(1 + i\\omega) = \\arctan\\omega$ and $\\arg e^{-i\\omega\\tau} = -\\omega\\tau$.', '積の位相は足し算です。$\\arg(1 + i\\omega) = \\arctan\\omega$、$\\arg e^{-i\\omega\\tau} = -\\omega\\tau$ です。'],
         sol: [[`$\\varphi(\\omega) = -3\\arctan\\omega${tau ? ` - ${n(tau)}\\omega` : ''}$.`, `$\\varphi(\\omega) = -3\\arctan\\omega${tau ? ` - ${n(tau)}\\omega` : ''}$ です。`], [tau ? 'The lag of the three poles saturates at $-270^\\circ$, but the delay term grows without bound: that is why the Nyquist curve of a delayed loop spirals into the origin.' : 'Without delay the phase tends to $-270^\\circ$, so the Nyquist curve crosses the negative real axis exactly once, at $\\omega = \\sqrt3$.', tau ? '三つの極による遅れは $-270^\\circ$ で頭打ちになりますが、遅れの項は限りなく増えます。遅れのあるループのナイキスト曲線が原点へ渦を巻いて入るのはこのためです。' : '遅れがなければ位相は $-270^\\circ$ に近づくので、ナイキスト曲線は負の実軸を $\\omega = \\sqrt3$ でちょうど一回横切ります。']],
         set: { delay: tau },
+      };
+    },
+  ];
+
+  /* ---------- 4. state space: controllability and observability ---------- */
+  const mat2 = (a, b, c, d) => `\\begin{pmatrix}${n(a)} & ${n(b)}\\\\ ${n(c)} & ${n(d)}\\end{pmatrix}`, col2 = (a, b) => `\\begin{pmatrix}${n(a)}\\\\ ${n(b)}\\end{pmatrix}`;
+  const par = (x) => (x < 0 ? `(${n(x)})` : n(x));
+  Q['ct-state-space'] = [
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(-4, 3), b = r.int(-3, 3), c = r.int(-3, 3), d = r.int(-4, 3), B = [r.int(-2, 2), r.nz(-2, 2)];
+        const AB = [a * B[0] + b * B[1], c * B[0] + d * B[1]], det = B[0] * AB[1] - B[1] * AB[0];
+        return {
+          q: [`Let $A = ${mat2(a, b, c, d)}$ and $B = ${col2(B[0], B[1])}$. Compute $\\det[B\\ \\ AB]$, the test for controllability.`, `$A = ${mat2(a, b, c, d)}$、$B = ${col2(B[0], B[1])}$ とします。可制御性を判定する $\\det[B\\ \\ AB]$ を計算してください。`],
+          a: { type: 'int', v: det },
+          hint: ['First multiply $AB$, then put $B$ and $AB$ side by side.', 'まず $AB$ を計算し、$B$ と $AB$ を並べます。'],
+          sol: [[`$AB = ${col2(AB[0], AB[1])}$.`, `$AB = ${col2(AB[0], AB[1])}$ です。`], [`$\\det[B\\ \\ AB] = ${par(B[0])}\\cdot${par(AB[1])} - ${par(B[1])}\\cdot${par(AB[0])} = ${n(det)}$.`, `$\\det[B\\ \\ AB] = ${par(B[0])}\\cdot${par(AB[1])} - ${par(B[1])}\\cdot${par(AB[0])} = ${n(det)}$ です。`], [det ? 'It is not zero, so $B$ and $AB$ span the plane and the input can steer the state anywhere.' : 'It is zero, so $AB$ is parallel to $B$: the input can never push the state off that line.', det ? '0 ではないので、$B$ と $AB$ が平面を張り、入力で状態をどこへでも導けます。' : '0 なので $AB$ は $B$ と平行で、入力は状態をその直線の外へ押し出せません。']],
+        };
+      }
+      const [B, ev] = r.pick([[[1, 0], -1], [[0, 1], 0], [[-4, 5], -2], [[4, -5], -2], [[1, 1], 0], [[5, 4], 0], [[-1, 0], -1], [[4, 5], 0], [[1, -1], 0]]);
+      let be = Math.round(deg(Math.atan2(B[1], B[0]))); if (be < 0) be += 180;
+      const AB = [-B[0] + 0.8 * B[1], -2 * B[1]];
+      return {
+        q: [`For the figure's system, $A = ${mat2(-1, 0.8, 0, -2)}$, take $B = ${col2(B[0], B[1])}$. Is the system controllable?`, `図の系 $A = ${mat2(-1, 0.8, 0, -2)}$ で $B = ${col2(B[0], B[1])}$ とします。この系は可制御ですか。`],
+        a: { type: 'choice', opts: [['Yes', 'はい'], ['No', 'いいえ']], v: ev ? 1 : 0, fixed: true },
+        hint: ['Compute $AB$ and see whether it is a multiple of $B$.', '$AB$ を計算し、$B$ の定数倍かどうかを調べます。'],
+        sol: [[`$AB = ${col2(AB[0], AB[1])}$.`, `$AB = ${col2(AB[0], AB[1])}$ です。`], ev ? [`This is $${ev}\\,B$: $B$ is an eigenvector for $\\lambda = ${ev}$, so the input excites only that mode and the system is not controllable.`, `これは $${ev}\\,B$ です。$B$ は $\\lambda = ${ev}$ の固有ベクトルなので、入力はそのモードしか励起せず、系は可制御ではありません。`] : ['This is not a multiple of $B$, so $B$ and $AB$ span the plane and the system is controllable.', 'これは $B$ の定数倍ではないので、$B$ と $AB$ が平面を張り、系は可制御です。']],
+        set: { beta: be },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const a = r.int(-5, 2), gap = r.pick([-3, -2, -1, 1, 2, 3]), d = a + gap, k = r.nz(-4, 4), b = k * gap;
+        return {
+          q: [`Let $A = ${mat2(a, b, 0, d)}$ and $B = \\begin{pmatrix}k\\\\ 1\\end{pmatrix}$. For which $k$ does the system lose controllability?`, `$A = ${mat2(a, b, 0, d)}$、$B = \\begin{pmatrix}k\\\\ 1\\end{pmatrix}$ とします。系が可制御でなくなる $k$ はいくつですか。`],
+          a: { type: 'num', v: k },
+          hint: ['It happens when $B$ is an eigenvector of $A$, or equivalently when $\\det[B\\ \\ AB] = 0$.', '$B$ が $A$ の固有ベクトルになるとき、つまり $\\det[B\\ \\ AB] = 0$ のときに起こります。'],
+          sol: [[`$AB = \\begin{pmatrix}${n(a)}k ${b < 0 ? '-' : '+'} ${n(Math.abs(b))}\\\\ ${n(d)}\\end{pmatrix}$.`, `$AB = \\begin{pmatrix}${n(a)}k ${b < 0 ? '-' : '+'} ${n(Math.abs(b))}\\\\ ${n(d)}\\end{pmatrix}$ です。`], [`$\\det[B\\ \\ AB] = ${n(d)}k - (${n(a)}k ${b < 0 ? '-' : '+'} ${n(Math.abs(b))}) = ${gap === 1 ? '' : gap === -1 ? '-' : n(gap)}k ${b < 0 ? '+' : '-'} ${n(Math.abs(b))}$, which vanishes at $k = ${n(k)}$.`, `$\\det[B\\ \\ AB] = ${n(d)}k - (${n(a)}k ${b < 0 ? '-' : '+'} ${n(Math.abs(b))}) = ${gap === 1 ? '' : gap === -1 ? '-' : n(gap)}k ${b < 0 ? '+' : '-'} ${n(Math.abs(b))}$ で、$k = ${n(k)}$ のとき 0 になります。`], [`Then $AB = ${n(d)}B$: the input pushes along the eigenvector of $\\lambda = ${n(d)}$ and leaves the mode of $\\lambda = ${n(a)}$ untouched.`, `このとき $AB = ${n(d)}B$ で、入力は $\\lambda = ${n(d)}$ の固有ベクトルに沿って押すだけで、$\\lambda = ${n(a)}$ のモードには触れません。`]],
+        };
+      }
+      const a = r.int(-4, 2), b = r.nz(-3, 3), c = r.int(-3, 3), d = r.int(-4, 2), C = [r.nz(-2, 2), r.int(-2, 2)];
+      const CA = [C[0] * a + C[1] * c, C[0] * b + C[1] * d], det = C[0] * CA[1] - C[1] * CA[0];
+      return {
+        q: [`Let $A = ${mat2(a, b, c, d)}$ and $C = (${n(C[0])},\\ ${n(C[1])})$. Compute $\\det\\begin{bmatrix}C\\\\ CA\\end{bmatrix}$, the test for observability.`, `$A = ${mat2(a, b, c, d)}$、$C = (${n(C[0])},\\ ${n(C[1])})$ とします。可観測性を判定する $\\det\\begin{bmatrix}C\\\\ CA\\end{bmatrix}$ を計算してください。`],
+        a: { type: 'int', v: det },
+        hint: ['$CA$ is the row $C$ times the matrix $A$.', '$CA$ は行ベクトル $C$ と行列 $A$ の積です。'],
+        sol: [[`$CA = (${n(CA[0])},\\ ${n(CA[1])})$.`, `$CA = (${n(CA[0])},\\ ${n(CA[1])})$ です。`], [`The determinant is $${par(C[0])}\\cdot${par(CA[1])} - ${par(C[1])}\\cdot${par(CA[0])} = ${n(det)}$.`, `行列式は $${par(C[0])}\\cdot${par(CA[1])} - ${par(C[1])}\\cdot${par(CA[0])} = ${n(det)}$ です。`], [det ? 'It is not zero: $y(0)$ and $\\dot y(0)$ together determine the initial state.' : 'It is zero: some initial state gives no output at all, so it can never be told apart from rest.', det ? '0 ではないので、$y(0)$ と $\\dot y(0)$ から初期状態が決まります。' : '0 なので、出力がまったく現れない初期状態があり、静止状態と区別できません。']],
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const a = r.pick([0.5, 1, 2, 3, 4]), b = r.pick([1, 2, 0.5, 3]), x1 = r.pick([1, 2, 3, 0.5]), E = 2 * a * x1 * x1 / (b * b);
+        return {
+          q: [`For $\\dot x = -${a === 1 ? '' : n(a)}x + ${b === 1 ? '' : n(b)}u$, what is the least input energy $\\int u^2\\,dt$ that brings the state from $0$ to $x = ${n(x1)}$, with as much time as you like?`, `$\\dot x = -${a === 1 ? '' : n(a)}x + ${b === 1 ? '' : n(b)}u$ で、状態を $0$ から $x = ${n(x1)}$ へ運ぶのに必要な入力エネルギー $\\int u^2\\,dt$ の最小値はいくつですか。時間はいくらかけてもかまいません。`],
+          a: { type: 'num', v: E },
+          hint: ['The least energy is $x^{\\mathsf T}W_c^{-1}x$, and in one dimension $W_c = \\int_0^\\infty b^2e^{-2at}\\,dt$.', '最小のエネルギーは $x^{\\mathsf T}W_c^{-1}x$ で、1次元では $W_c = \\int_0^\\infty b^2e^{-2at}\\,dt$ です。'],
+          sol: [[`$W_c = b^2/(2a) = ${n(b * b)}/${n(2 * a)} = ${n(b * b / (2 * a), 4)}$.`, `$W_c = b^2/(2a) = ${n(b * b)}/${n(2 * a)} = ${n(b * b / (2 * a), 4)}$ です。`], [`The least energy is $x^2/W_c = ${n(x1 * x1)}/${n(b * b / (2 * a), 4)} = ${n(E, 4)}$. Doubling the target costs four times as much.`, `最小のエネルギーは $x^2/W_c = ${n(x1 * x1)}/${n(b * b / (2 * a), 4)} = ${n(E, 4)}$ です。目標を2倍にすると4倍かかります。`]],
+        };
+      }
+      if (form === 1) {
+        const a = r.pick([1, 2, 3, 4]);
+        return {
+          q: [`Two decoupled modes share one input: $\\dot x_1 = -${a === 1 ? '' : a}x_1 + u$ and $\\dot x_2 = -s\\,x_2 + u$ with $s > 0$. Write $\\det W_c$ as a function of $s$.`, `独立な2つのモードが1つの入力を共有します。$\\dot x_1 = -${a === 1 ? '' : a}x_1 + u$、$\\dot x_2 = -s\\,x_2 + u$（$s > 0$）です。$\\det W_c$ を $s$ の関数で表してください。`],
+          a: { type: 'expr', v: `1/(${4 * a}*s)-1/(${a}+s)^2`, vars: ['s'], dom: { s: [a + 0.4, a + 3] }, lhs: ['$\\det W_c =$', '$\\det W_c =$'] },
+          hint: ['The entries are $W_{ij} = \\int_0^\\infty e^{-(\\lambda_i+\\lambda_j)t}\\,dt = 1/(\\lambda_i+\\lambda_j)$.', '成分は $W_{ij} = \\int_0^\\infty e^{-(\\lambda_i+\\lambda_j)t}\\,dt = 1/(\\lambda_i+\\lambda_j)$ です。'],
+          sol: [[`$W_{11} = \\tfrac1{${2 * a}}$, $W_{22} = \\tfrac1{2s}$ and $W_{12} = \\tfrac1{${a}+s}$.`, `$W_{11} = \\tfrac1{${2 * a}}$、$W_{22} = \\tfrac1{2s}$、$W_{12} = \\tfrac1{${a}+s}$ です。`], [`$\\det W_c = \\tfrac1{${4 * a}s} - \\tfrac1{(${a}+s)^2} = \\tfrac{(${a}-s)^2}{${4 * a}s(${a}+s)^2}$.`, `$\\det W_c = \\tfrac1{${4 * a}s} - \\tfrac1{(${a}+s)^2} = \\tfrac{(${a}-s)^2}{${4 * a}s(${a}+s)^2}$ です。`], [`It vanishes only at $s = ${a}$: two identical modes driven by the same input always move together, so they cannot be steered apart.`, `0 になるのは $s = ${a}$ のときだけです。同じ入力で動く同一のモードはいつも一緒に動くので、別々に導くことはできません。`]],
+        };
+      }
+      const a = r.int(-4, 1), gap = r.pick([-2, -1, 1, 2]), d = a + gap, b = r.pick([1, 2, -1, -2, 4, -4]), c = -gap / b;
+      return {
+        q: [`Let $A = ${mat2(a, b, 0, d)}$ and $C = (c,\\ 1)$. For which $c$ does the mode of $\\lambda = ${n(d)}$ never appear in the output?`, `$A = ${mat2(a, b, 0, d)}$、$C = (c,\\ 1)$ とします。$\\lambda = ${n(d)}$ のモードが出力に決して現れない $c$ はいくつですか。`],
+        a: { type: 'num', v: c },
+        hint: ['A mode is invisible when $Cv = 0$ for its eigenvector $v$.', 'モードが見えないのは、その固有ベクトル $v$ について $Cv = 0$ のときです。'],
+        sol: [[`The eigenvector for $${n(d)}$ is $v = ${col2(b / gap, 1)}$, since $${n(a)}\\cdot${par(b / gap)} ${b < 0 ? '-' : '+'} ${n(Math.abs(b))} = ${n(d * b / gap)}$.`, `$${n(d)}$ の固有ベクトルは $v = ${col2(b / gap, 1)}$ です。実際 $${n(a)}\\cdot${par(b / gap)} ${b < 0 ? '-' : '+'} ${n(Math.abs(b))} = ${n(d * b / gap)}$ です。`], [`$Cv = ${n(b / gap)}c + 1 = 0$ gives $c = ${n(c)}$. An observer watching only $y$ could then never reconstruct that mode, however long it waits.`, `$Cv = ${n(b / gap)}c + 1 = 0$ より $c = ${n(c)}$ です。このとき $y$ だけを見る観測器は、どれだけ待ってもそのモードを復元できません。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. LQR on the double integrator ---------- */
+  const lq = (q) => (Math.abs(Math.log10(q) * 20 - Math.round(Math.log10(q) * 20)) < 1e-9 ? { logq: snap(Math.log10(q), 0.05) } : null);
+  Q['ct-lqr'] = [
+    (r) => {
+      const q = r.pick([1, 4, 9, 16, 25, 100, 10]), K1 = Math.sqrt(q), K2 = Math.sqrt(2 * K1);
+      if (r.int(0, 1) === 0) {
+        return {
+          q: [`For $\\ddot x = u$ with cost $\\int(${q === 1 ? '' : q}x^2 + u^2)\\,dt$, find the optimal gains in $u = -K_1x - K_2\\dot x$.`, `$\\ddot x = u$ でコスト $\\int(${q === 1 ? '' : q}x^2 + u^2)\\,dt$ のとき、$u = -K_1x - K_2\\dot x$ の最適なゲインを求めてください。`],
+          a: { type: 'tuple', v: [K1, K2], labels: ['$K_1$', '$K_2$'], tol: 0.005 },
+          hint: ['$K_1 = \\sqrt q$ and $K_2 = \\sqrt{q_v + 2\\sqrt q}$, here with $q_v = 0$.', '$K_1 = \\sqrt q$、$K_2 = \\sqrt{q_v + 2\\sqrt q}$ で、ここでは $q_v = 0$ です。'],
+          sol: [[`$K_1 = \\sqrt{${q}} = ${n(K1, 4)}$.`, `$K_1 = \\sqrt{${q}} = ${n(K1, 4)}$ です。`], [`$K_2 = \\sqrt{2\\cdot${n(K1, 4)}} = ${n(K2, 4)}$. The spring part $K_1$ pulls the mass back and the damper part $K_2$ stops it ringing.`, `$K_2 = \\sqrt{2\\cdot${n(K1, 4)}} = ${n(K2, 4)}$ です。ばねに当たる $K_1$ が質点を引き戻し、ダンパーに当たる $K_2$ が振動を止めます。`]],
+          set: { ...(lq(q) || {}), qv: 0 },
+        };
+      }
+      const x0 = r.pick([1, 2, 0.5, 1.5, -1, -2]), J = K1 * K2 * x0 * x0;
+      return {
+        q: [`A mass with $\\ddot x = u$ starts at rest at $x_0 = ${n(x0)}$. With cost $\\int(${q === 1 ? '' : q}x^2 + u^2)\\,dt$ and $P_{11} = K_1K_2$, what is the smallest possible cost?`, `$\\ddot x = u$ に従う質点が $x_0 = ${n(x0)}$ で静止しています。コストが $\\int(${q === 1 ? '' : q}x^2 + u^2)\\,dt$、$P_{11} = K_1K_2$ のとき、コストの最小値はいくつですか。`],
+        a: { type: 'num', v: J },
+        hint: ['The minimum cost is $x_0^{\\mathsf T}Px_0$; from rest only $P_{11}$ matters.', '最小コストは $x_0^{\\mathsf T}Px_0$ で、静止状態からは $P_{11}$ だけが効きます。'],
+        sol: [[`$K_1 = \\sqrt{${q}} = ${n(K1, 4)}$ and $K_2 = \\sqrt{2K_1} = ${n(K2, 4)}$, so $P_{11} = ${n(K1 * K2, 4)}$.`, `$K_1 = \\sqrt{${q}} = ${n(K1, 4)}$、$K_2 = \\sqrt{2K_1} = ${n(K2, 4)}$ なので $P_{11} = ${n(K1 * K2, 4)}$ です。`], [`The minimum cost is $${n(K1 * K2, 4)}\\cdot${par(x0)}^2 = ${n(J, 4)}$; no other controller, linear or not, can do better.`, `最小コストは $${n(K1 * K2, 4)}\\cdot${par(x0)}^2 = ${n(J, 4)}$ です。線形でもそうでなくても、これより良い制御器はありません。`]],
+        set: { ...(lq(q) || {}), qv: 0, x0, v0: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const q = r.pick([1, 4, 9, 16, 100]), qv = r.pick([1, 2, 3, 4]), K1 = Math.sqrt(q), K2 = Math.sqrt(qv + 2 * K1), z = K2 / (2 * Math.sqrt(K1));
+        return {
+          q: [`For $\\ddot x = u$ with cost $\\int(${q === 1 ? '' : q}x^2 + ${qv === 1 ? '' : qv}\\dot x^2 + u^2)\\,dt$, what is the damping ratio of the optimal closed loop?`, `$\\ddot x = u$ でコスト $\\int(${q === 1 ? '' : q}x^2 + ${qv === 1 ? '' : qv}\\dot x^2 + u^2)\\,dt$ のとき、最適な閉ループの減衰比はいくつですか。`],
+          a: { type: 'num', v: z, tol: 0.003 },
+          hint: ['The closed loop is $s^2 + K_2s + K_1$, so $\\omega_n^2 = K_1$ and $2\\zeta\\omega_n = K_2$.', '閉ループは $s^2 + K_2s + K_1$ なので $\\omega_n^2 = K_1$、$2\\zeta\\omega_n = K_2$ です。'],
+          sol: [[`$K_1 = ${n(K1)}$ and $K_2 = \\sqrt{${qv} + 2\\cdot${n(K1)}} = ${n(K2, 4)}$.`, `$K_1 = ${n(K1)}$、$K_2 = \\sqrt{${qv} + 2\\cdot${n(K1)}} = ${n(K2, 4)}$ です。`], [`$\\zeta = K_2/(2\\sqrt{K_1}) = ${n(z, 4)}$, above the value $1/\\sqrt2 \\approx 0.707$ that $q_v = 0$ always gives.`, `$\\zeta = K_2/(2\\sqrt{K_1}) = ${n(z, 4)}$ で、$q_v = 0$ のときにいつも得られる $1/\\sqrt2 \\approx 0.707$ より大きくなります。`]],
+          set: { ...(lq(q) || {}), qv },
+        };
+      }
+      if (form === 1) {
+        const w = r.pick([1, 2, 3, 1.5, 0.8, 2.5]), q = w ** 4;
+        return {
+          q: [`You want the LQR loop for $\\ddot x = u$, with $q_v = 0$, to have natural frequency $\\omega_n = ${n(w)}$. Which position weight $q$ do you choose?`, `$\\ddot x = u$、$q_v = 0$ の LQR ループの固有振動数を $\\omega_n = ${n(w)}$ にしたいとします。位置の重み $q$ をいくつにすればよいですか。`],
+          a: { type: 'num', v: q },
+          hint: ['$\\omega_n^2 = K_1 = \\sqrt q$.', '$\\omega_n^2 = K_1 = \\sqrt q$ です。'],
+          sol: [[`$\\sqrt q = \\omega_n^2 = ${n(w * w)}$, so $q = \\omega_n^4 = ${n(q, 4)}$.`, `$\\sqrt q = \\omega_n^2 = ${n(w * w)}$ なので $q = \\omega_n^4 = ${n(q, 4)}$ です。`], ['The fourth power is the price of speed: a loop twice as fast needs a weight sixteen times larger.', '4乗は速さの代償です。2倍速いループには16倍の重みが必要です。']],
+          set: q >= 0.1 && q <= 100 ? { logq: snap(Math.log10(q), 0.05), qv: 0 } : undefined,
+        };
+      }
+      const q = r.pick([1, 4, 9, 16]), K1 = Math.sqrt(q), K2 = Math.sqrt(2 * K1), re = -K2 / 2, im = Math.sqrt(4 * K1 - K2 * K2) / 2;
+      return {
+        q: [`With $q = ${q}$ and $q_v = 0$ the optimal closed loop of $\\ddot x = u$ has poles $\\alpha \\pm i\\beta$. Find $\\alpha$ and $\\beta > 0$.`, `$q = ${q}$、$q_v = 0$ のとき、$\\ddot x = u$ の最適な閉ループの極は $\\alpha \\pm i\\beta$ です。$\\alpha$ と $\\beta > 0$ を求めてください。`],
+        a: { type: 'tuple', v: [re, im], labels: ['$\\alpha$', '$\\beta$'], tol: 0.005 },
+        hint: ['Solve $s^2 + K_2s + K_1 = 0$.', '$s^2 + K_2s + K_1 = 0$ を解きます。'],
+        sol: [[`$K_1 = ${n(K1)}$, $K_2 = \\sqrt{${n(2 * K1)}} = ${n(K2, 4)}$, so the polynomial is $s^2 + ${n(K2, 4)}s + ${n(K1)}$.`, `$K_1 = ${n(K1)}$、$K_2 = \\sqrt{${n(2 * K1)}} = ${n(K2, 4)}$ なので、多項式は $s^2 + ${n(K2, 4)}s + ${n(K1)}$ です。`], [`$\\alpha = -K_2/2 = ${n(re, 4)}$ and $\\beta = \\sqrt{K_1 - K_2^2/4} = ${n(im, 4)}$. They are equal in size: the poles sit on the $45^\\circ$ lines forevery $q$.`, `$\\alpha = -K_2/2 = ${n(re, 4)}$、$\\beta = \\sqrt{K_1 - K_2^2/4} = ${n(im, 4)}$ です。大きさは等しく、どの $q$ でも極は $45^\\circ$ の直線上にあります。`]],
+        set: { ...(lq(q) || {}), qv: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const [a, q, s] = r.pick([[1, 3, 2], [2, 5, 3], [3, 7, 4], [1, 8, 3], [2, 12, 4], [4, 9, 5], [-1, 3, 2], [-3, 7, 4], [-2, 5, 3], [0, 4, 2], [0, 9, 3]]), K = a + s;
+        return {
+          q: [`For $\\dot x = ${a === 0 ? '' : a === 1 ? 'x + ' : a === -1 ? '-x + ' : `${n(a)}x + `}u$ minimize $\\int(${q}x^2 + u^2)\\,dt$. What is the optimal gain $K$ in $u = -Kx$?`, `$\\dot x = ${a === 0 ? '' : a === 1 ? 'x + ' : a === -1 ? '-x + ' : `${n(a)}x + `}u$ で $\\int(${q}x^2 + u^2)\\,dt$ を最小にします。$u = -Kx$ の最適なゲイン $K$ はいくつですか。`],
+          a: { type: 'num', v: K },
+          hint: ['In one dimension the Riccati equation is $2ap - p^2 + q = 0$, and the solution needed is the positive one.', '1次元のリカッチ方程式は $2ap - p^2 + q = 0$ で、必要なのは正の解です。'],
+          sol: [[`$p^2 ${a === 0 ? '' : a > 0 ? `- ${2 * a}p ` : `+ ${-2 * a}p `}- ${q} = 0$ gives $p = ${n(a)} \\pm \\sqrt{${a * a} + ${q}} = ${n(a)} \\pm ${s}$, so $K = p = ${K}$.`, `$p^2 ${a === 0 ? '' : a > 0 ? `- ${2 * a}p ` : `+ ${-2 * a}p `}- ${q} = 0$ から $p = ${n(a)} \\pm \\sqrt{${a * a} + ${q}} = ${n(a)} \\pm ${s}$ なので、$K = p = ${K}$ です。`], [`The closed loop is $\\dot x = ${n(a)}x - ${K}x = -${s}x$, that is $-\\sqrt{a^2 + q}$: stable whatever the sign of $a$.`, `閉ループは $\\dot x = ${n(a)}x - ${K}x = -${s}x$、つまり $-\\sqrt{a^2 + q}$ で、$a$ の符号によらず安定です。`]],
+        };
+      }
+      if (form === 1) {
+        const q = r.pick([1, 16, 81]), w = Math.pow(q, 0.25), w2 = w * w;
+        return {
+          q: [`For $\\ddot x = u$ with cost $\\int(${q === 1 ? '' : q}x^2 + c\\,\\dot x^2 + u^2)\\,dt$, write the damping ratio $\\zeta$ of the optimal loop as a function of $c$.`, `$\\ddot x = u$ でコスト $\\int(${q === 1 ? '' : q}x^2 + c\\,\\dot x^2 + u^2)\\,dt$ のとき、最適なループの減衰比 $\\zeta$ を $c$ の関数で表してください。`],
+          a: { type: 'expr', v: `sqrt(c+${2 * w2})/${2 * w}`, vars: ['c'], dom: { c: [0, 6] }, lhs: ['$\\zeta(c) =$', '$\\zeta(c) =$'] },
+          hint: ['$\\zeta = K_2/(2\\sqrt{K_1})$ with $K_1 = \\sqrt q$ and $K_2 = \\sqrt{c + 2\\sqrt q}$.', '$\\zeta = K_2/(2\\sqrt{K_1})$ で、$K_1 = \\sqrt q$、$K_2 = \\sqrt{c + 2\\sqrt q}$ です。'],
+          sol: [[`$K_1 = ${w2}$ and $K_2 = \\sqrt{c + ${2 * w2}}$.`, `$K_1 = ${w2}$、$K_2 = \\sqrt{c + ${2 * w2}}$ です。`], [`$\\zeta(c) = \\dfrac{\\sqrt{c + ${2 * w2}}}{${2 * w}}$. At $c = 0$ it is $1/\\sqrt2$, and it only grows: LQR never returns an underdamped loop with $\\zeta < 0.707$ for this plant.`, `$\\zeta(c) = \\dfrac{\\sqrt{c + ${2 * w2}}}{${2 * w}}$ です。$c = 0$ で $1/\\sqrt2$ となり、そこから増える一方です。このプラントの LQR が $\\zeta < 0.707$ のループを返すことはありません。`]],
+          set: { ...(lq(q) || {}) },
+        };
+      }
+      const q = r.pick([1, 4, 9, 16, 25, 0.25]), qv = 2 * Math.sqrt(q);
+      return {
+        q: [`For $\\ddot x = u$ and position weight $q = ${n(q)}$, which velocity weight $q_v$ makes the optimal loop critically damped?`, `$\\ddot x = u$ で位置の重みが $q = ${n(q)}$ のとき、最適なループが臨界減衰になる速度の重み $q_v$ はいくつですか。`],
+        a: { type: 'num', v: qv },
+        hint: ['Critical damping of $s^2 + K_2s + K_1$ means $K_2^2 = 4K_1$.', '$s^2 + K_2s + K_1$ の臨界減衰は $K_2^2 = 4K_1$ を意味します。'],
+        sol: [[`$K_2^2 = q_v + 2\\sqrt q$ and $4K_1 = 4\\sqrt q$.`, `$K_2^2 = q_v + 2\\sqrt q$、$4K_1 = 4\\sqrt q$ です。`], [`Setting them equal gives $q_v = 2\\sqrt q = ${n(qv)}$. Both poles then sit at $-\\sqrt{K_1} = ${n(-Math.sqrt(Math.sqrt(q)), 4)}$.`, `両者を等しくおくと $q_v = 2\\sqrt q = ${n(qv)}$ です。このとき極は2つとも $-\\sqrt{K_1} = ${n(-Math.sqrt(Math.sqrt(q)), 4)}$ にあります。`]],
+        set: qv <= 4 && lq(q) ? { ...lq(q), qv } : undefined,
+      };
+    },
+  ];
+
+  /* ---------- 6. the inverted pendulum on a cart ---------- */
+  const g = 9.81;
+  Q['ct-cart-pole'] = [
+    (r) => {
+      if (r.int(0, 2) > 0) {
+        const M = r.pick([1, 1, 2, 0.5]), m = r.pick([0.25, 0.1, 0.5, 0.2]), l = r.pick([0.5, 0.3, 0.8, 1, 0.25]), a = Math.sqrt((M + m) * g / (M * l));
+        return {
+          q: [`A cart of mass $M = ${n(M)}$ kg carries a pole of length $\\ell = ${n(l)}$ m with a mass $m = ${n(m)}$ kg at its tip. Find the unstable pole $+\\sqrt{(M+m)g/(M\\ell)}$ of the upright position, with $g = 9.81\\ \\mathrm{m/s^2}$.`, `質量 $M = ${n(M)}$ kg の台車に、先端に質量 $m = ${n(m)}$ kg のおもりがついた長さ $\\ell = ${n(l)}$ m の棒が立っています。直立状態の不安定な極 $+\\sqrt{(M+m)g/(M\\ell)}$ を求めてください（$g = 9.81\\ \\mathrm{m/s^2}$）。`],
+          a: { type: 'num', v: a, rel: 0.006, unit: ['1/s', '1/s'] },
+          hint: ['Put the numbers under the root; the unit is one over seconds.', '根号の中に数値を入れます。単位は1/秒です。'],
+          sol: [[`$(M+m)g/(M\\ell) = ${n(M + m)}\\cdot9.81/(${n(M)}\\cdot${n(l)}) = ${n(a * a, 4)}$.`, `$(M+m)g/(M\\ell) = ${n(M + m)}\\cdot9.81/(${n(M)}\\cdot${n(l)}) = ${n(a * a, 4)}$ です。`], [`The root is $${n(a, 3)}\\ \\mathrm{s}^{-1}$, so a small tilt grows by a factor $e$ every $${n(1 / a, 3)}$ s. A longer pole falls more slowly.`, `平方根は $${n(a, 3)}\\ \\mathrm{s}^{-1}$ で、小さな傾きは $${n(1 / a, 3)}$ s ごとに $e$ 倍になります。長い棒ほどゆっくり倒れます。`]],
+          set: M === 1 && m === 0.25 && l === 0.5 ? { ctrl: 1 } : undefined,
+        };
+      }
+      const right = r.chance(0.5), th = (right ? 1 : -1) * r.int(5, 25);
+      return {
+        q: [`The pole leans $${Math.abs(th)}^\\circ$ to the ${right ? 'right' : 'left'} and everything is at rest. Which way does a stabilizing controller push the cart first?`, `棒が${right ? '右' : '左'}へ $${Math.abs(th)}^\\circ$ 傾き、すべてが静止しています。安定化する制御器は、最初に台車をどちらへ押しますか。`],
+        a: { type: 'choice', opts: [['To the right', '右へ'], ['To the left', '左へ'], ['It waits until the pole falls back', '棒が戻るまで待つ']], v: right ? 0 : 1, fixed: true },
+        hint: ['Think of balancing a broom on your hand.', '手のひらでほうきを立てる場面を思い浮かべてください。'],
+        sol: [['Accelerating the pivot toward the lean carries the base back under the bob.', '支点を傾いた側へ加速すると、棒の根元がおもりの下へ戻ります。'], [`So the cart first moves to the ${right ? 'right' : 'left'}, the same side as the lean, and only then returns to the middle.`, `したがって台車はまず傾いた側と同じ${right ? '右' : '左'}へ動き、それから中央へ戻ります。`]],
+        set: { theta0: th, ctrl: 0 },
+      };
+    },
+    (r) => {
+      if (r.int(0, 1) === 0) {
+        const th = r.pick([-15, -10, -8, -5, 5, 8, 10, 12, 15]), x = r.pick([0, 0.1, 0.2, -0.1, -0.2, 0.3]), u = 3.16 * x + 41.4 * th * PI / 180;
+        return {
+          q: [`The controller is $u = -Kx$ with $K = (-3.16,\\ -4.33,\\ -41.4,\\ -8.47)$ on the state $(x, \\dot x, \\theta, \\dot\\theta)$ in meters and radians. What force does it apply at rest with $x = ${n(x)}$ m and $\\theta = ${n(th)}^\\circ$?`, `制御器は $u = -Kx$、$K = (-3.16,\\ -4.33,\\ -41.4,\\ -8.47)$ で、状態は $(x, \\dot x, \\theta, \\dot\\theta)$（単位はメートルとラジアン）です。静止状態で $x = ${n(x)}$ m、$\\theta = ${n(th)}^\\circ$ のとき、加える力はいくつですか。`],
+          a: { type: 'num', v: u, tol: 0.05, unit: ['N', 'N'] },
+          hint: ['Convert the tilt to radians; the two velocities are zero.', '傾きをラジアンに直します。2つの速度は0です。'],
+          sol: [[`$\\theta = ${n(th)}^\\circ = ${n(th * PI / 180, 4)}$ rad.`, `$\\theta = ${n(th)}^\\circ = ${n(th * PI / 180, 4)}$ rad です。`], [`$u = 3.16\\cdot${par(x)} + 41.4\\cdot${par(Number((th * PI / 180).toFixed(4)))} = ${n(u, 2)}$ N, a push ${u > 0 ? 'to the right' : 'to the left'}. The tilt dominates: $10^\\circ$ counts for more than two meters of cart position.`, `$u = 3.16\\cdot${par(x)} + 41.4\\cdot${par(Number((th * PI / 180).toFixed(4)))} = ${n(u, 2)}$ N で、${u > 0 ? '右' : '左'}向きの力です。傾きの寄与が支配的で、$10^\\circ$ は台車の位置の2メートル分より効きます。`]],
+          set: x === 0 ? { theta0: th, logR: -1, ctrl: 0 } : undefined,
+        };
+      }
+      const a = Math.sqrt(1.25 * g / 0.5), t0 = r.pick([1, 2, 3, 0.5]), k = r.pick([5, 8, 10, 4, 6]), t1 = t0 * k, t = Math.acosh(k) / a;
+      return {
+        q: [`With the controller off, a small tilt released from rest follows $\\theta(t) = \\theta_0\\cosh(4.95\\,t)$. How long does it take to grow from $${n(t0)}^\\circ$ to $${n(t1)}^\\circ$?`, `制御を切ると、静止状態から放した小さな傾きは $\\theta(t) = \\theta_0\\cosh(4.95\\,t)$ に従います。$${n(t0)}^\\circ$ から $${n(t1)}^\\circ$ になるまで何秒かかりますか。`],
+        a: { type: 'num', v: t, tol: 0.004, unit: ['s', 's'] },
+        hint: ['$\\operatorname{arccosh}k = \\ln\\bigl(k + \\sqrt{k^2 - 1}\\bigr)$.', '$\\operatorname{arccosh}k = \\ln\\bigl(k + \\sqrt{k^2 - 1}\\bigr)$ です。'],
+        sol: [[`$\\cosh(4.95\\,t) = ${n(k)}$, so $4.95\\,t = \\ln(${n(k)} + \\sqrt{${n(k * k - 1)}}) = ${n(Math.acosh(k), 4)}$.`, `$\\cosh(4.95\\,t) = ${n(k)}$ なので $4.95\\,t = \\ln(${n(k)} + \\sqrt{${n(k * k - 1)}}) = ${n(Math.acosh(k), 4)}$ です。`], [`$t = ${n(t, 3)}$ s. The time depends only on the ratio, so starting ten times closer to upright buys less than half a second.`, `$t = ${n(t, 3)}$ s です。時間は比だけで決まるので、10倍直立に近い状態から始めても稼げるのは0.5秒足らずです。`]],
+        set: { theta0: Math.max(1, Math.round(t0)), ctrl: 1 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const th = r.pick([5, 10, 12, 15, 20, 25, 30]), acc = g * Math.tan(th * PI / 180), F = 1.25 * acc, wantF = r.chance(0.5);
+        return {
+          q: [`The cart ($M = 1$ kg, $m = 0.25$ kg) accelerates so that the pole keeps a constant lean of $${th}^\\circ$ without falling or rising. What is ${wantF ? 'the motor force $u$' : 'the acceleration $\\ddot x$'}?`, `台車（$M = 1$ kg、$m = 0.25$ kg）が加速し、棒は $${th}^\\circ$ の傾きを保ったまま倒れも起き上がりもしません。${wantF ? 'モーターの力 $u$' : '加速度 $\\ddot x$'} はいくつですか。`],
+          a: { type: 'num', v: wantF ? F : acc, tol: 0.02, unit: wantF ? ['N', 'N'] : ['m/s²', 'm/s²'] },
+          hint: ['Put $\\ddot\\theta = \\dot\\theta = 0$ in $\\ell\\ddot\\theta + \\ddot x\\cos\\theta = g\\sin\\theta$.', '$\\ell\\ddot\\theta + \\ddot x\\cos\\theta = g\\sin\\theta$ で $\\ddot\\theta = \\dot\\theta = 0$ とします。'],
+          sol: [[`$\\ddot x = g\\tan\\theta = 9.81\\cdot${n(Math.tan(th * PI / 180), 4)} = ${n(acc, 3)}\\ \\mathrm{m/s^2}$.`, `$\\ddot x = g\\tan\\theta = 9.81\\cdot${n(Math.tan(th * PI / 180), 4)} = ${n(acc, 3)}\\ \\mathrm{m/s^2}$ です。`], [`With $\\theta$ constant the first equation reads $u = (M+m)\\ddot x = ${n(F, 3)}$ N. To bring the pole up the controller must push harder than this, which is why the cart overtakes the bob.`, `$\\theta$ が一定なら第1の式は $u = (M+m)\\ddot x = ${n(F, 3)}$ N となります。棒を起こすには制御器はこれより強く押さなければならず、だから台車はおもりを追い越します。`]],
+          set: { theta0: th, ctrl: 0 },
+        };
+      }
+      if (form === 1) {
+        const M = r.pick([1, 2, 4]), m = r.pick([0.25, 0.5, 1]), c = (M + m) * g / M;
+        return {
+          q: [`For $M = ${n(M)}$ kg, $m = ${n(m)}$ kg and $g = 9.81$, write the unstable pole of the upright position as a function of the rod length $\\ell$.`, `$M = ${n(M)}$ kg、$m = ${n(m)}$ kg、$g = 9.81$ のとき、直立状態の不安定な極を棒の長さ $\\ell$ の関数で表してください。`],
+          a: { type: 'expr', v: `sqrt(${Number(c.toFixed(6))}/l)`, vars: ['l'], dom: { l: [0.2, 2] }, lhs: ['$\\lambda(l) =$', '$\\lambda(l) =$'] },
+          hint: ['With no force, the linearized equations give $M\\ell\\,\\ddot\\theta = (M+m)g\\,\\theta$. Write $l$ for $\\ell$.', '力がないとき、線形化した式は $M\\ell\\,\\ddot\\theta = (M+m)g\\,\\theta$ となります。$\\ell$ は $l$ と書いてください。'],
+          sol: [[`$\\ddot\\theta = \\lambda^2\\theta$ with $\\lambda^2 = (M+m)g/(M\\ell) = ${n(c, 4)}/\\ell$.`, `$\\ddot\\theta = \\lambda^2\\theta$、$\\lambda^2 = (M+m)g/(M\\ell) = ${n(c, 4)}/\\ell$ です。`], [`$\\lambda = \\sqrt{${n(c, 4)}/\\ell}$. Making the rod four times longer halves the rate, so a broom is easier to balance than a pencil.`, `$\\lambda = \\sqrt{${n(c, 4)}/\\ell}$ です。棒を4倍長くすると速さは半分になるので、ほうきは鉛筆より立てやすいのです。`]],
+        };
+      }
+      const M = r.pick([1, 2, 0.5]), m = r.pick([0.25, 0.1, 0.5]), k = (M + m) * g;
+      return {
+        q: [`Feed back the tilt alone, $u = k\\theta$, with $M = ${n(M)}$ kg and $m = ${n(m)}$ kg. Above which $k$ does the linearized pole stop falling?`, `傾きだけを $u = k\\theta$ とフィードバックします（$M = ${n(M)}$ kg、$m = ${n(m)}$ kg）。線形化した棒が倒れなくなるのは $k$ がいくつを超えたときですか。`],
+        a: { type: 'num', v: k, rel: 0.006, unit: ['N/rad', 'N/rad'] },
+        hint: ['Eliminate $\\ddot x$: $M\\ell\\,\\ddot\\theta = (M+m)g\\,\\theta - u$.', '$\\ddot x$ を消去すると $M\\ell\\,\\ddot\\theta = (M+m)g\\,\\theta - u$ です。'],
+        sol: [[`With $u = k\\theta$ this becomes $M\\ell\\,\\ddot\\theta = \\bigl((M+m)g - k\\bigr)\\theta$.`, `$u = k\\theta$ とすると $M\\ell\\,\\ddot\\theta = \\bigl((M+m)g - k\\bigr)\\theta$ となります。`], [`The bracket is negative once $k > (M+m)g = ${n(M + m)}\\cdot9.81 = ${n(k, 3)}$ N/rad. The pole then swings about the vertical without settling: damping needs the $\\dot\\theta$ term, and the drifting cart needs the $x$ and $\\dot x$ terms.`, `$k > (M+m)g = ${n(M + m)}\\cdot9.81 = ${n(k, 3)}$ N/rad になると括弧は負になります。すると棒は鉛直のまわりを揺れ続け、落ち着きません。減衰には $\\dot\\theta$ の項が、流れていく台車には $x$ と $\\dot x$ の項が必要です。`]],
       };
     },
   ];

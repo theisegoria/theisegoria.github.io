@@ -4,49 +4,183 @@
 
 def c(key,en,ja,lo,hi,step,value,options):return [key,en,ja,lo,hi,step,value,options]
 
-add_expansion('lie-groups','Lie groups and Lie algebras: continuous symmetry','リー群とリー代数：連続的な対称性','Exponentials of rotations, the double cover, and why the bracket measures failure to commute.','回転の指数写像・二重被覆・交換子が非可換性を測る理由を見ます。','geometry','Linear algebra and group theory','線形代数と群論','MIT OpenCourseWare · Introduction to Lie Groups','https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/',[
+add_expansion('lie-groups','Lie groups and Lie algebras: continuous symmetry','リー群とリー代数：連続的な対称性',r"""A Lie group is a group that is also a smooth manifold, so its elements can be varied continuously: the rotations of space form \(SO(3)\), the unit quaternions form \(SU(2)\), and the matrices of determinant one form \(SL(n)\). Near the identity such a group is almost flat, and its tangent space there, the Lie algebra, describes it to first order. The exponential map carries the algebra back into the group: a skew-symmetric matrix \(K\) exponentiates to a rotation, and \(t\mapsto e^{tX}\) is a one-parameter subgroup.
+
+The algebra is more than a vector space. Its bracket \([X,Y]=XY-YX\) records how far the group is from commuting, and the Baker–Campbell–Hausdorff formula rebuilds the product \(e^Xe^Y\) from brackets alone.
+
+Groups with the same algebra can still differ globally: \(SU(2)\) is a 3-sphere that covers \(SO(3)\) twice, and \(SO(3)\) is a ball with opposite boundary points glued, whose loops fall into two classes. Representations turn a group or algebra into matrices; those of \(\mathfrak{sl}_2\) are classified by one whole number, and the adjoint representation lets the algebra act on itself.
+
+The experiments sum the exponential series of a rotation, untwist a ribbon after two turns, measure the bracket with a loop of small rotations, draw loops in the ball of rotations, test the BCH series, and climb the weight ladders of \(\mathfrak{sl}_2\).""",r"""リー群とは、なめらかな多様体でもある群のことで、元を連続的に動かせます。空間の回転は \(SO(3)\)、単位四元数は \(SU(2)\)、行列式 1 の行列は \(SL(n)\) をなします。単位元の近くではこうした群はほとんど平らで、そこでの接空間であるリー代数が群を一次の近似で表します。指数写像は代数を群へ戻します。反対称行列 \(K\) の指数関数は回転になり、\(t\mapsto e^{tX}\) は1パラメータ部分群です。
+
+代数は単なるベクトル空間ではありません。括弧積 \([X,Y]=XY-YX\) は群がどれだけ非可換かを記録し、ベイカー・キャンベル・ハウスドルフの公式は積 \(e^Xe^Y\) を括弧積だけから組み立て直します。
+
+同じ代数をもつ群でも大域的には違うことがあります。\(SU(2)\) は \(SO(3)\) を二重に覆う3次元球面で、\(SO(3)\) は境界の対蹠点を貼り合わせた球体であり、そのループは2つの類に分かれます。表現は群や代数を行列に変えます。\(\mathfrak{sl}_2\) の表現は1つの0以上の整数で分類され、随伴表現では代数が自分自身に作用します。
+
+実験では、回転の指数級数を足し上げ、2回転したリボンをほどき、小さな回転のループで括弧積を測り、回転の球の中にループを描き、BCH 級数を確かめ、\(\mathfrak{sl}_2\) のウェイトのはしごを上り下りします。""",'geometry','Linear algebra and group theory','線形代数と群論','MIT OpenCourseWare · Introduction to Lie Groups','https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/',[
 L('exp-map','1. The exponential map','1. 指数写像',
- r'A rotation is the exponential of an infinitesimal one. Choose an axis and an angle, then add terms of the power series one at a time. The true rotation moves a point around a circle; each truncated series lands off that circle, and the gap closes as terms are added. Drag in the figure to turn the view.',
- r'回転は無限小回転の指数関数です。軸と角度を選び、べき級数の項を一つずつ加えてください。本当の回転は点を円に沿って動かしますが、打ち切った級数はその円から外れ、項を増やすとずれが縮みます。図をドラッグすると視点を回せます。',
+ r"""A rotation of space by an angle \(\theta\) about a unit axis \(\mathbf n\) is the exponential of an infinitesimal rotation. The infinitesimal rotation is the skew-symmetric matrix \(K\) with \(K\mathbf v=\mathbf n\times\mathbf v\): it moves every point at right angles to the axis and to its own position vector, which is exactly the velocity field of a rigid turn.
+
+Try: Drag the gold point around its circle to change \(\theta\), and drag anywhere else to turn the view.
+
+Following this velocity for a time \(\theta\) solves \(\dot{\mathbf v}=K\mathbf v\), and the solution is \(\mathbf v(\theta)=e^{\theta K}\mathbf v(0)\). The matrix exponential is defined by the same power series as for numbers. Because \(K^3=-K\), the odd powers collect into \(\sin\theta\,K\) and the even ones into \((1-\cos\theta)K^2\), which is Rodrigues' formula.
+
+In the figure the gold point travels the true circle, while the orange point is the partial sum \(S_N\mathbf v\) of the first \(N\) terms. With few terms the partial sum is not a rotation at all: it changes lengths, so the orange point leaves the sphere. Adding terms pulls it back, and the plot on the right shows the error falling faster than any geometric rate once \(N\) passes about \(\theta\), as the factorials take over.""",
+ r"""空間の単位軸 \(\mathbf n\) のまわりの角 \(\theta\) の回転は、無限小回転の指数関数です。無限小回転は \(K\mathbf v=\mathbf n\times\mathbf v\) となる反対称行列 \(K\) で、どの点も軸と自分の位置ベクトルの両方に直角に動かします。これはちょうど剛体回転の速度場です。
+
+試す：金色の点を円に沿ってドラッグすると \(\theta\) が変わり、それ以外の場所をドラッグすると視点が回ります。
+
+この速度に時間 \(\theta\) だけ従うことは \(\dot{\mathbf v}=K\mathbf v\) を解くことで、解は \(\mathbf v(\theta)=e^{\theta K}\mathbf v(0)\) です。行列の指数関数は数の場合と同じべき級数で定義されます。\(K^3=-K\) なので奇数乗は \(\sin\theta\,K\) に、偶数乗は \((1-\cos\theta)K^2\) にまとまり、これがロドリゲスの公式です。
+
+図では金色の点が本当の円をたどり、橙の点は最初の \(N\) 項の部分和 \(S_N\mathbf v\) です。項が少ないと部分和はそもそも回転ではありません。長さを変えるので、橙の点は球面から離れます。項を足すと点は引き戻され、右のグラフでは \(N\) がおよそ \(\theta\) を超えると、階乗が効いてどんな等比的な速さよりも速く誤差が減ります。""",
  [r"\begin{aligned}R(\theta)&=e^{\theta K}=\sum_{n=0}^{\infty}\frac{(\theta K)^n}{n!}\\&=I+\sin\theta\,K+(1-\cos\theta)\,K^2\end{aligned}"],
- r'For a unit axis \(\mathbf n\), \(K\mathbf v=\mathbf n\times\mathbf v\) and \(K^3=-K\), so the whole series collapses to Rodrigues’ formula. The trace of \(R\) is \(1+2\cos\theta\).',
- r'単位軸 \(\mathbf n\) について \(K\mathbf v=\mathbf n\times\mathbf v\)、\(K^3=-K\) なので、級数全体がロドリゲスの公式にまとまります。\(R\) のトレースは \(1+2\cos\theta\) です。',
- r'A truncated series is not a rotation: it stretches lengths, so \(R^{\mathsf T}R\neq I\). Only the full sum lies in the group.',
- r'打ち切った級数は回転ではありません。長さを伸縮させるので \(R^{\mathsf T}R\neq I\) です。群に属するのは級数の和全体だけです。',
- 'Why does a skew-symmetric K give an orthogonal exponential?','なぜ反対称な K の指数関数は直交行列になるのですか？',
+ r"Take \(\mathbf n=\mathbf e_z\) and \(\theta=\pi/2\). Then \(K\mathbf e_x=\mathbf e_y\) and \(K^2\mathbf e_x=-\mathbf e_x\), so Rodrigues gives \(R\mathbf e_x=\mathbf e_x+\mathbf e_y-\mathbf e_x=\mathbf e_y\), a quarter turn. The three-term sum \(I+\theta K+\tfrac12\theta^2K^2\) instead sends \(\mathbf e_x\) to \((1-\pi^2/8,\ \pi/2,\ 0)\approx(-0.23,\ 1.57,\ 0)\), a vector of length about \(1.59\). The trace of \(R\) is \(1+2\cos\theta\), here \(1\).",
+ r"\(\mathbf n=\mathbf e_z\)、\(\theta=\pi/2\) とします。\(K\mathbf e_x=\mathbf e_y\)、\(K^2\mathbf e_x=-\mathbf e_x\) なので、ロドリゲスの公式から \(R\mathbf e_x=\mathbf e_x+\mathbf e_y-\mathbf e_x=\mathbf e_y\) となり、四分の一回転です。一方、3項の和 \(I+\theta K+\tfrac12\theta^2K^2\) は \(\mathbf e_x\) を \((1-\pi^2/8,\ \pi/2,\ 0)\approx(-0.23,\ 1.57,\ 0)\) に送り、その長さはおよそ \(1.59\) です。\(R\) のトレースは \(1+2\cos\theta\) で、ここでは \(1\) です。",
+ r'A truncated series is not a rotation: it stretches lengths, so \(S_N^{\mathsf T}S_N\neq I\). Only the full sum lies in the group.',
+ r'打ち切った級数は回転ではありません。長さを伸縮させるので \(S_N^{\mathsf T}S_N\neq I\) です。群に属するのは級数の和全体だけです。',
+ r'Why does a skew-symmetric \(K\) give an orthogonal exponential?',r'なぜ反対称な \(K\) の指数関数は直交行列になるのですか？',
  r'Because \((e^{\theta K})^{\mathsf T}=e^{\theta K^{\mathsf T}}=e^{-\theta K}\), which is the inverse of \(e^{\theta K}\).',
  r'\((e^{\theta K})^{\mathsf T}=e^{\theta K^{\mathsf T}}=e^{-\theta K}\) が \(e^{\theta K}\) の逆行列だからです。',
- [p('theta','Rotation angle θ (degrees)','回転角 θ（度）',0,360,1,150),p('terms','Series terms N','級数の項数 N',1,16,1,3),p('tilt','Axis tilt from z (degrees)','z 軸からの軸の傾き（度）',0,90,1,35)]),
+ [p('theta',r'Rotation angle \(\theta\) (degrees)',r'回転角 \(\theta\)（度）',0,360,1,150),p('terms',r'Series terms \(N\)',r'級数の項数 \(N\)',1,16,1,5),p('tilt',r'Axis tilt from \(z\) (degrees)',r'\(z\) 軸からの軸の傾き（度）',0,90,1,35)]),
 L('double-cover','2. The double cover: 720° to come home','2. 二重被覆：戻るのに 720°',
- r'Turn an object about a fixed axis. Its orientation returns after 360°, but the unit quaternion that produced it has only reached −1; it needs a second full turn to return to +1. The ribbon tied to the wall records the same fact. At 720°, drag Untwist: the double twist straightens while the block stays still. At 360° no such move exists.',
- r'物体を固定軸のまわりに回します。姿勢は 360° で元に戻りますが、それを生む単位四元数はまだ −1 にしか達していません。+1 に戻るにはもう一回転が必要です。壁に結んだリボンも同じことを記録します。720° で「ほどく」をドラッグすると、ブロックは静止したまま二重のねじれがまっすぐになります。360° ではそのような動かし方はありません。',
+ r"""Every unit quaternion \(q=\cos\tfrac\theta2+\sin\tfrac\theta2\,\mathbf n\) rotates space by \(\mathbf v\mapsto q\mathbf v\bar q\), a turn by \(\theta\) about \(\mathbf n\). The half angle is the whole story.
+
+Try: At \(720^\circ\), drag Untwist or press Play and watch the twisted ribbon come back flat.
+
+As \(\theta\) runs from \(0\) to \(360^\circ\) the rotation returns to the identity, but \(q\) has gone only half way round its circle, from \(1\) to \(-1\), and a second full turn is needed to bring it back to \(1\). So the unit quaternions, which form the group \(SU(2)\) and fill out a 3-sphere, cover the rotation group \(SO(3)\) twice: \(q\) and \(-q\) give the same rotation.
+
+The ribbon makes this visible. One end is clamped to a stand and the other to a block, so the ribbon records the whole path of rotations, not only where it ends. Now forbid the block to turn, but let it slide wherever you like. After one turn the ribbon carries a twist that no such motion can remove. After two turns one can.
+
+At \(720^\circ\), drag Untwist or press Play: the block is carried once around behind the stand, always facing the same way, and the ribbon comes back flat. The figure on the right follows the rotation angle \(\theta\) of \(SO(3)\) and the quaternion angle \(\theta/2\) of \(SU(2)\) together, so you can see the inner one stop half way.""",
+ r"""単位四元数 \(q=\cos\tfrac\theta2+\sin\tfrac\theta2\,\mathbf n\) はどれも \(\mathbf v\mapsto q\mathbf v\bar q\) によって空間を回転させ、これは \(\mathbf n\) のまわりの角 \(\theta\) の回転です。すべては半角にあります。
+
+試す：\(720^\circ\) で「ほどく」をドラッグするか再生を押し、ねじれたリボンが平らに戻る様子を見てください。
+
+\(\theta\) が \(0\) から \(360^\circ\) まで動くと回転は恒等変換に戻りますが、\(q\) は円を半周して \(1\) から \(-1\) に来ただけで、\(1\) に戻るにはもう一回転が必要です。つまり、群 \(SU(2)\) をなし3次元球面を埋める単位四元数は、回転群 \(SO(3)\) を二重に覆います。\(q\) と \(-q\) は同じ回転を与えます。
+
+リボンはこれを目に見えるようにします。一端をスタンドに、もう一端をブロックに留めているので、リボンは終点だけでなく回転の経路全体を記録します。ここで、ブロックは自由に平行移動できるものの、向きは変えられないとします。1回転の後では、そのような動かし方でねじれを取ることはできません。2回転の後なら取れます。
+
+\(720^\circ\) で「ほどく」をドラッグするか再生を押すと、ブロックが同じ向きのままスタンドの後ろを一周し、リボンは平らになって戻ってきます。右の図は \(SO(3)\) の回転角 \(\theta\) と \(SU(2)\) の四元数の角 \(\theta/2\) を並べて追うので、内側が半分で止まる様子が見えます。""",
  [('Unit quaternion','単位四元数',r"\begin{aligned}q(\theta)={}&\cos\tfrac{\theta}{2}\\&{}+\sin\tfrac{\theta}{2}\,(n_x\mathbf i+n_y\mathbf j+n_z\mathbf k)\end{aligned}"),
-  ('Rotation of a vector','ベクトルの回転',r"R_q(\mathbf v)=q\,\mathbf v\,\bar q")],
- r'Both \(q\) and \(-q\) give the same rotation, so the map \(SU(2)\to SO(3)\) is two to one. At \(\theta=360^\circ\), \(q=-1\) yet \(R_q=I\).',
- r'\(q\) と \(-q\) は同じ回転を与えるので、写像 \(SU(2)\to SO(3)\) は二対一です。\(\theta=360^\circ\) で \(q=-1\) ですが \(R_q=I\) です。',
+  ('Rotation','回転',r"R_q(\mathbf v)=q\,\mathbf v\,\bar q")],
+ r"A turn by \(360^\circ\) about \(\mathbf e_z\) has \(q=\cos180^\circ+\sin180^\circ\,\mathbf k=-1\), and \(q\mathbf v\bar q=(-1)\mathbf v(-1)=\mathbf v\). The quarter turn has \(q=\tfrac1{\sqrt2}(1+\mathbf k)\), and \(q\,\mathbf i\,\bar q=\tfrac12(1+\mathbf k)\,\mathbf i\,(1-\mathbf k)=\tfrac12(\mathbf i+\mathbf j)(1-\mathbf k)=\mathbf j\), so \(\mathbf e_x\mapsto\mathbf e_y\).",
+ r"\(\mathbf e_z\) のまわりの \(360^\circ\) の回転は \(q=\cos180^\circ+\sin180^\circ\,\mathbf k=-1\) で、\(q\mathbf v\bar q=(-1)\mathbf v(-1)=\mathbf v\) です。四分の一回転は \(q=\tfrac1{\sqrt2}(1+\mathbf k)\) で、\(q\,\mathbf i\,\bar q=\tfrac12(1+\mathbf k)\,\mathbf i\,(1-\mathbf k)=\tfrac12(\mathbf i+\mathbf j)(1-\mathbf k)=\mathbf j\) なので \(\mathbf e_x\mapsto\mathbf e_y\) です。",
  r'The ribbon picture is a faithful statement about loops in \(SO(3)\), whose fundamental group is \(\mathbb Z/2\); it is not a claim that physical ribbons carry spin.',
  r'リボンの図は、基本群が \(\mathbb Z/2\) である \(SO(3)\) のループについての正確な主張です。現実のリボンがスピンを持つという主張ではありません。',
- 'Which loop in SO(3) can be shrunk to a point?','SO(3) のどのループが一点に縮められますか？',
- r'The 720° loop. The 360° loop cannot, because its lift to \(SU(2)\) ends at \(-1\) instead of closing.',
- r'720° のループです。360° のループは縮められません。\(SU(2)\) への持ち上げが閉じずに \(-1\) で終わるためです。',
+ r'Which loop in \(SO(3)\) can be shrunk to a point?',r'\(SO(3)\) のどのループが一点に縮められますか？',
+ r'The \(720^\circ\) loop. The \(360^\circ\) loop cannot, because its lift to \(SU(2)\) ends at \(-1\) instead of closing.',
+ r'\(720^\circ\) のループです。\(360^\circ\) のループは縮められません。\(SU(2)\) への持ち上げが閉じずに \(-1\) で終わるためです。',
  [p('angle','Rotation angle (degrees)','回転角（度）',0,720,1,360)]),
 L('commutator','3. The bracket measures failure to commute','3. 括弧積は非可換性を測る',
- r"""Rotate by ε about x, then y, then undo x, then undo y. If rotations commuted you would return to the start. You do not: the loop leaves a gap, and the leftover rotation is a turn of about ε² about the z axis (clockwise seen from above). The log–log plot shows the gap shrinking with slope 2.
+ r"""Rotations about different axes do not commute, and the bracket of the Lie algebra measures by how much. Rotate by a small angle \(\varepsilon\) about the \(x\) axis, then about the \(y\) axis, then undo the first, then undo the second. If rotations commuted the four steps would cancel and every point would come home. They do not: a point traces a small loop that fails to close.
 
-Try: Shrink ε and watch the gap close much faster than the angle itself.""",
- r"""x 軸まわりに ε、次に y 軸まわりに ε 回し、それから x、y の順に戻します。回転が可換なら出発点に戻りますが、戻りません。ループには隙間が残り、残った回転は z 軸まわりのおよそ ε² の回転（上から見て時計回り）です。両対数グラフでは隙間が傾き 2 で縮みます。
+Try: Make \(\varepsilon\) smaller and watch the curve on the right level off at a constant as the gap in the loop shrinks.
 
-試す：ε を小さくし、隙間が角度そのものよりずっと速く縮む様子を見てください。""",
- [('Loop of four rotations','四つの回転のループ',r"\begin{aligned}&e^{-\varepsilon Y}e^{-\varepsilon X}e^{\varepsilon Y}e^{\varepsilon X}\\&\quad{}=e^{\varepsilon^2[Y,X]+O(\varepsilon^3)}\end{aligned}"),
+To see why, expand each factor to second order, \(e^{\varepsilon X}=I+\varepsilon X+\tfrac12\varepsilon^2X^2+O(\varepsilon^3)\), and multiply the four out. Every first-order term cancels because each rotation is undone, the squares cancel as well, and the only survivor is \(\varepsilon^2(YX-XY)=\varepsilon^2[Y,X]\).
+
+For the generators of \(\mathfrak{so}(3)\) the bracket is \([X,Y]=Z\), the generator of turns about the \(z\) axis, so the leftover is a turn by about \(\varepsilon^2\) about \(-z\), clockwise seen from above. In other words, the Lie algebra of rotations is \(\mathbb R^3\) with the cross product as its bracket.
+
+On the right the gap is divided by \(\varepsilon^2\) and plotted against \(\varepsilon\): the curve levels off at a constant as \(\varepsilon\to0\), the signature of a second-order effect. The constant is \(\lvert\hat{\mathbf z}\times\mathbf v\rvert\), the speed at which a turn about \(z\) moves the point. At large \(\varepsilon\) third-order terms tilt the leftover axis away from \(z\).""",
+ r"""異なる軸のまわりの回転は可換ではなく、リー代数の括弧積はその度合いを測ります。\(x\) 軸のまわりに小さな角 \(\varepsilon\) だけ回し、次に \(y\) 軸のまわりに回し、それから最初の回転を戻し、次に2番目を戻します。回転が可換なら4つの手順は打ち消し合い、どの点も元に戻ります。実際には戻らず、点は閉じない小さなループを描きます。
+
+試す：\(\varepsilon\) を小さくし、ループの隙間が縮むにつれて右の曲線が一定値に落ち着く様子を見てください。
+
+理由を見るため、各因子を二次まで展開して \(e^{\varepsilon X}=I+\varepsilon X+\tfrac12\varepsilon^2X^2+O(\varepsilon^3)\) とし、4つを掛け合わせます。各回転が戻されるので一次の項はすべて消え、二乗の項も消えて、残るのは \(\varepsilon^2(YX-XY)=\varepsilon^2[Y,X]\) だけです。
+
+\(\mathfrak{so}(3)\) の生成子では括弧積は \([X,Y]=Z\) で、\(Z\) は \(z\) 軸まわりの回転の生成子です。したがって残りは \(-z\) のまわりのおよそ \(\varepsilon^2\) の回転、つまり上から見て時計回りの回転です。言いかえると、回転のリー代数は外積を括弧積とする \(\mathbb R^3\) です。
+
+右の図では隙間を \(\varepsilon^2\) で割った比を \(\varepsilon\) に対して描いています。\(\varepsilon\to0\) で曲線が一定値に落ち着くことが、二次の効果のしるしです。その値は \(\lvert\hat{\mathbf z}\times\mathbf v\rvert\) で、\(z\) 軸まわりの回転がその点を動かす速さです。\(\varepsilon\) が大きいと三次の項が残りの回転軸を \(z\) から傾けます。""",
+ [('Four small rotations','4つの小さな回転',r"\begin{aligned}&e^{-\varepsilon Y}e^{-\varepsilon X}e^{\varepsilon Y}e^{\varepsilon X}\\&\quad{}=e^{\varepsilon^2[Y,X]+O(\varepsilon^3)}\end{aligned}"),
   ('Bracket','括弧積',r"[Y,X]=YX-XY=-Z")],
- r'For the rotation generators of \(\mathfrak{so}(3)\), \([X,Y]=Z\): the Lie algebra of rotations is \(\mathbb R^3\) with the cross product. The product is read right to left, so the first rotation is \(e^{\varepsilon X}\).',
- r'\(\mathfrak{so}(3)\) の回転生成子では \([X,Y]=Z\) です。回転のリー代数は外積を備えた \(\mathbb R^3\) です。積は右から左へ読むので、最初の回転は \(e^{\varepsilon X}\) です。',
+ r"With \(\varepsilon=0.1\) the leftover rotation turns by about \(0.01\) rad \(\approx0.57^\circ\) about \(-z\). Halving \(\varepsilon\) to \(0.05\) divides it by four, to about \(0.0025\) rad. The product is read right to left, so the first rotation is \(e^{\varepsilon X}\).",
+ r"\(\varepsilon=0.1\) のとき、残りの回転は \(-z\) のまわりにおよそ \(0.01\) rad \(\approx0.57^\circ\) です。\(\varepsilon\) を半分の \(0.05\) にすると四分の一の約 \(0.0025\) rad になります。積は右から左へ読むので、最初の回転は \(e^{\varepsilon X}\) です。",
  r'The \(\varepsilon^2\) law is asymptotic. At large \(\varepsilon\) the third-order terms tilt the leftover axis away from \(z\), which the readout shows.',
  r'\(\varepsilon^2\) の法則は漸近的なものです。\(\varepsilon\) が大きいと三次の項が残りの回転軸を \(z\) から傾けます。読み取り欄で確認できます。',
  'Why is the gap second order rather than first?','隙間が一次ではなく二次なのはなぜですか？',
  r'All first-order terms cancel because each step is undone; the first survivor is the commutator term \(\varepsilon^2[Y,X]\).',
  r'各手順が打ち消されるので一次の項はすべて消え、最初に残るのが交換子の項 \(\varepsilon^2[Y,X]\) だからです。',
- [p('eps','Step size ε (radians)','刻み ε（ラジアン）',0.05,1.2,0.01,0.5)])])
+ [p('eps',r'Step size \(\varepsilon\) (radians)',r'刻み \(\varepsilon\)（ラジアン）',0.05,1.2,0.01,0.5)]),
+L('lie-so3-ball','4. SO(3) as a ball, SU(2) as a sphere','4. 球体としての SO(3)、球面としての SU(2)',
+ r"""Every rotation is a turn by some angle \(\theta\in[0,\pi]\) about some unit axis \(\mathbf n\), so it can be drawn as the point \(\theta\mathbf n\) of a solid ball of radius \(\pi\). The center is the identity.
+
+Try: Press Play to travel the loop: the small frame at the gold point is the rotated body.
+
+Points on the boundary sphere are turns by \(\pi\), and a turn by \(\pi\) about \(\mathbf n\) is the same rotation as a turn by \(\pi\) about \(-\mathbf n\), so opposite boundary points must be glued together. That gluing is the whole topology of \(SO(3)\). A path that reaches the sphere leaves the picture there and re-enters at the opposite point, as the orange pairs show.
+
+The group \(SU(2)\) of unit quaternions is the 3-sphere \(w^2+x^2+y^2+z^2=1\), and it covers the ball twice, since \(q\) and \(-q\) are the same rotation. A loop of rotations lifts to a path in \(SU(2)\) that starts at \(1\). Each time the real part \(w=\cos(\theta/2)\) of the lift passes through zero, the rotation is a turn by \(\pi\) and the ball path crosses the sphere, so after \(m\) crossings the lift ends at \((-1)^m\).
+
+One full turn crosses once and ends at \(-1\); deform it with the slider as much as you like and the crossings change only in pairs. Two full turns cross twice, the two crossings can annihilate, and the loop shrinks to the identity.""",
+ r"""どの回転も、ある単位軸 \(\mathbf n\) のまわりのある角 \(\theta\in[0,\pi]\) の回転なので、半径 \(\pi\) の球体の点 \(\theta\mathbf n\) として描けます。中心は恒等変換です。
+
+試す：再生を押すとループをたどります。金色の点にある小さな座標枠が、回転した物体です。
+
+境界の球面上の点は角 \(\pi\) の回転で、\(\mathbf n\) のまわりの角 \(\pi\) の回転は \(-\mathbf n\) のまわりの角 \(\pi\) の回転と同じなので、境界の対蹠点どうしを貼り合わせる必要があります。この貼り合わせが \(SO(3)\) の位相のすべてです。球面に達した経路はそこで図から出て、反対側の点から戻ってきます。橙の点の組がそれを示します。
+
+単位四元数の群 \(SU(2)\) は3次元球面 \(w^2+x^2+y^2+z^2=1\) で、\(q\) と \(-q\) が同じ回転なので球体を二重に覆います。回転のループは、\(1\) から出発する \(SU(2)\) の経路に持ち上がります。持ち上げの実部 \(w=\cos(\theta/2)\) が0を通るたびに回転は角 \(\pi\) となり、球体の経路は球面を横切ります。したがって \(m\) 回横切った後の持ち上げの終点は \((-1)^m\) です。
+
+1回転は1回横切って \(-1\) で終わります。スライダーでどれだけ変形しても、横切る回数は2つずつしか変わりません。2回転は2回横切り、その2つが打ち消し合ってループは恒等変換へ縮みます。""",
+ [('From quaternion to ball','四元数から球体へ',r"q=\cos\tfrac\theta2+\sin\tfrac\theta2\,\mathbf n\ \longmapsto\ \theta\mathbf n"),
+  ('Fundamental group','基本群',r"\pi_1\bigl(SO(3)\bigr)=\mathbb Z/2")],
+ r"The quarter turn about \(\mathbf e_z\) is the point \((0,0,\pi/2)\), half way to the top of the ball, and it lifts to \(\pm(\cos45^\circ+\sin45^\circ\,\mathbf k)\). A full turn about \(\mathbf e_z\) runs from the center to the north pole \((0,0,\pi)\), re-enters at the south pole \((0,0,-\pi)\) and returns to the center: one crossing, and the lift ends at \(\cos180^\circ=-1\).",
+ r"\(\mathbf e_z\) のまわりの四分の一回転は点 \((0,0,\pi/2)\) で、球体の頂上までの中間にあり、\(\pm(\cos45^\circ+\sin45^\circ\,\mathbf k)\) に持ち上がります。\(\mathbf e_z\) のまわりの1回転は中心から北極 \((0,0,\pi)\) へ進み、南極 \((0,0,-\pi)\) から戻って中心に帰ります。横切るのは1回で、持ち上げは \(\cos180^\circ=-1\) で終わります。",
+ r"The ball is a picture of the group, not of space: the small frame is drawn at the gold point only to show which rotation that point stands for. Radii are scaled so that the sphere of turns by \(\pi\) has radius \(1\) on the screen.",
+ r"この球体は群の絵であり、空間の絵ではありません。小さな座標枠は、金色の点がどの回転を表すかを示すためにその位置に描いているだけです。角 \(\pi\) の回転の球面が画面上で半径 \(1\) になるように縮尺しています。",
+ r'Can a loop in \(SO(3)\) cross the boundary sphere exactly twice and still be impossible to shrink?',r'境界の球面をちょうど2回横切るのに、一点に縮められない \(SO(3)\) のループはありますか？',
+ r'No. Two crossings mean the lift ends at \((-1)^2=1\), so it is a closed loop in \(SU(2)\), which is simply connected; shrinking the lift shrinks the loop.',
+ r'ありません。2回横切るなら持ち上げは \((-1)^2=1\) で終わるので \(SU(2)\) の閉じたループになり、\(SU(2)\) は単連結です。持ち上げを縮めれば元のループも縮みます。',
+ [c('turns','Loop','ループ',1,2,1,1,[['one full turn','1回転'],['two full turns','2回転']]),p('untwist',r'Deformation \(u\)',r'変形 \(u\)',0,1,0.01,0.35),p('pos',r'Position along the loop \(s\) (%)',r'ループ上の位置 \(s\)（%）',0,100,1,30)]),
+L('lie-bch','5. One-parameter subgroups and the BCH formula','5. 1パラメータ部分群と BCH 公式',
+ r"""For any square matrix \(W\), the curve \(t\mapsto e^{tW}\) is a one-parameter subgroup: \(e^{sW}e^{tW}=e^{(s+t)W}\), and every continuous homomorphism from \(\mathbb R\) into a matrix group has this form. Its orbits \(t\mapsto e^{tW}p\) are the flow lines of the linear vector field \(\mathbf x\mapsto W\mathbf x\): ellipses when \(W\) generates a rotation, straight lines for a shear, hyperbolas for a boost.
+
+Try: Drag \(p\), change the scale, and switch the second generator.
+
+Products of exponentials are harder. For numbers \(e^xe^y=e^{x+y}\), but for matrices that holds when \(X\) and \(Y\) commute and fails in general. The Baker–Campbell–Hausdorff formula gives the \(Z\) with \(e^Xe^Y=e^Z\) as a series in which every correction to \(X+Y\) is built from brackets. So near the identity the bracket alone determines the group product, which is why the Lie algebra knows the group locally.
+
+The experiment works in \(\mathfrak{sl}_2(\mathbb R)\), the traceless \(2\times2\) matrices, with \(X=sA\) and \(Y=sB\); there the exact logarithm of \(e^Xe^Y\) has a closed form, so every error is measured, not estimated. On the left, the orbit of \(e^{tY}\) followed by the orbit of \(e^{tX}\) carries \(p\) to \(e^Xe^Yp\), while the single orbits of the partial sums \(Z_1\), \(Z_2\), \(Z_3\) try to reach the same point in one step. On the right their errors fall like \(s^2\), \(s^3\) and \(s^4\).""",
+ r"""どの正方行列 \(W\) についても、曲線 \(t\mapsto e^{tW}\) は1パラメータ部分群です。\(e^{sW}e^{tW}=e^{(s+t)W}\) が成り立ち、\(\mathbb R\) から行列群への連続な準同型はすべてこの形をしています。その軌道 \(t\mapsto e^{tW}p\) は線形ベクトル場 \(\mathbf x\mapsto W\mathbf x\) の流線で、\(W\) が回転を生成するなら楕円、シアーなら直線、ブーストなら双曲線になります。
+
+試す：\(p\) をドラッグし、スケールを変え、2つ目の生成子を切り替えてください。
+
+指数関数の積はもっと難しくなります。数では \(e^xe^y=e^{x+y}\) ですが、行列では \(X\) と \(Y\) が可換なら成り立つものの、一般には成り立ちません。ベイカー・キャンベル・ハウスドルフの公式は \(e^Xe^Y=e^Z\) となる \(Z\) を級数で与え、\(X+Y\) へのどの補正も括弧積でできています。つまり単位元の近くでは括弧積だけで群の積が決まり、これがリー代数が群を局所的に知っている理由です。
+
+実験はトレース0の \(2\times2\) 行列 \(\mathfrak{sl}_2(\mathbb R)\) で、\(X=sA\)、\(Y=sB\) として行います。そこでは \(e^Xe^Y\) の厳密な対数が閉じた式で求まるので、どの誤差も推定ではなく実測です。左では、\(e^{tY}\) の軌道に続く \(e^{tX}\) の軌道が \(p\) を \(e^Xe^Yp\) に運び、部分和 \(Z_1\)、\(Z_2\)、\(Z_3\) の1本の軌道が同じ点に一度で届こうとします。右ではそれらの誤差が \(s^2\)、\(s^3\)、\(s^4\) のように減ります。""",
+ [('Product of exponentials','指数関数の積',r"e^Xe^Y=e^Z"),
+  ('BCH series','BCH 級数',r"\begin{aligned}Z&=X+Y+\tfrac12[X,Y]\\&\quad{}+\tfrac1{12}\bigl([X,[X,Y]]+[Y,[Y,X]]\bigr)+\cdots\end{aligned}")],
+ r"With \(A=\begin{pmatrix}0.5&0.4\\0&-0.5\end{pmatrix}\) and the rotation generator \(B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), the bracket is \([A,B]=\begin{pmatrix}0.4&-1\\-1&-0.4\end{pmatrix}\), of norm \(\sqrt{2.32}\approx1.52\). At \(s=0.1\) the first guess \(X+Y\) misses \(Z\) by about \(\tfrac12(0.1)^2\cdot1.52\approx0.0076\), and halving \(s\) divides that error by four.",
+ r"\(A=\begin{pmatrix}0.5&0.4\\0&-0.5\end{pmatrix}\) と回転の生成子 \(B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) では、括弧積は \([A,B]=\begin{pmatrix}0.4&-1\\-1&-0.4\end{pmatrix}\) で、そのノルムは \(\sqrt{2.32}\approx1.52\) です。\(s=0.1\) では最初の近似 \(X+Y\) は \(Z\) からおよそ \(\tfrac12(0.1)^2\cdot1.52\approx0.0076\) ずれ、\(s\) を半分にするとこの誤差は四分の一になります。",
+ r"The series converges only for \(X\) and \(Y\) small enough, and far from the identity \(e^Xe^Y\) need not have a real logarithm at all (in \(SL_2(\mathbb R)\), none exists once the trace is below \(-2\)). For the shear \(B=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) both matrices are upper triangular, the fourth-order term vanishes, and the error of \(Z_3\) falls like \(s^5\).",
+ r"級数が収束するのは \(X\) と \(Y\) が十分小さいときだけで、単位元から遠いと \(e^Xe^Y\) が実の対数をもたないこともあります（\(SL_2(\mathbb R)\) ではトレースが \(-2\) より小さければ存在しません）。シアー \(B=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) では両方の行列が上三角なので四次の項が消え、\(Z_3\) の誤差は \(s^5\) のように減ります。",
+ r'When is \(e^Xe^Y=e^{X+Y}\) guaranteed?',r'\(e^Xe^Y=e^{X+Y}\) が保証されるのはどんなときですか？',
+ r'Whenever \(X\) and \(Y\) commute: every correction in the series is built from brackets, so all of them vanish and \(Z=X+Y\).',
+ r'\(X\) と \(Y\) が可換なときです。級数のどの補正も括弧積でできているので、すべて消えて \(Z=X+Y\) となります。',
+ [c('kind',r'Second generator \(B\)',r'2つ目の生成子 \(B\)',0,2,1,0,[['rotation','回転'],['shear','シアー'],['boost','ブースト']]),p('s',r'Scale \(s\)',r'スケール \(s\)',0.05,1.5,0.01,1)]),
+L('lie-sl2-reps','6. Representations of sl(2) and the adjoint representation','6. sl(2) の表現と随伴表現',
+ r"""A representation of a Lie algebra assigns a matrix to each element so that brackets become commutators of matrices. The algebra \(\mathfrak{sl}_2\) of traceless \(2\times2\) matrices has the basis \(H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\), \(E=\begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(F=\begin{pmatrix}0&0\\1&0\end{pmatrix}\), with \([H,E]=2E\), \([H,F]=-2F\) and \([E,F]=H\).
+
+Try: Choose \(n\) and an operator, and watch \(E\) climb the ladder of weights and \(F\) step down it.
+
+In every finite-dimensional representation \(H\) can be diagonalized, and its eigenvalues are called weights. The first relation says that \(E\) raises a weight by \(2\), and the second that \(F\) lowers it by \(2\).
+
+Start from a vector \(v_0\) of highest weight \(n\) and apply \(F\) again and again: \(v_k=F^kv_0\) has weight \(n-2k\), and the third relation forces \(Ev_k=k(n-k+1)v_{k-1}\). The chain must stop, and it can stop only if \(n\) is a whole number, at \(v_n\). So for each \(n=0,1,2,\dots\) there is exactly one irreducible representation \(V_n\), of dimension \(n+1\), with weights \(n,n-2,\dots,-n\).
+
+The algebra also acts on itself by \(\operatorname{ad}_X(Y)=[X,Y]\), the adjoint representation; its weights are \(2\), \(0\), \(-2\), so it is \(V_2\). Choose \(n\) and an operator. The matrices of \(E\) and \(F\) sit just above and just below the diagonal, and the Casimir element \(C\) is a multiple of the identity, as Schur's lemma requires of anything that commutes with the whole representation.""",
+ r"""リー代数の表現とは、括弧積が行列の交換子になるように各元に行列を対応させることです。トレース0の \(2\times2\) 行列の代数 \(\mathfrak{sl}_2\) には基底 \(H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)、\(E=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)、\(F=\begin{pmatrix}0&0\\1&0\end{pmatrix}\) があり、\([H,E]=2E\)、\([H,F]=-2F\)、\([E,F]=H\) を満たします。
+
+試す：\(n\) と作用素を選び、\(E\) がウェイトのはしごを上り、\(F\) が下りる様子を見てください。
+
+有限次元の表現ではいつも \(H\) を対角化でき、その固有値をウェイトと呼びます。第1の関係式は \(E\) がウェイトを \(2\) 上げること、第2の関係式は \(F\) が \(2\) 下げることを意味します。
+
+最高ウェイト \(n\) のベクトル \(v_0\) から始めて \(F\) を繰り返し作用させると、\(v_k=F^kv_0\) のウェイトは \(n-2k\) で、第3の関係式から \(Ev_k=k(n-k+1)v_{k-1}\) が決まります。この鎖はどこかで止まらなければならず、止まれるのは \(n\) が0以上の整数のときだけで、\(v_n\) で止まります。したがって \(n=0,1,2,\dots\) ごとに、次元 \(n+1\)、ウェイト \(n,n-2,\dots,-n\) の既約表現 \(V_n\) がちょうど1つあります。
+
+代数は \(\operatorname{ad}_X(Y)=[X,Y]\) によって自分自身にも作用し、これが随伴表現です。そのウェイトは \(2\)、\(0\)、\(-2\) なので、随伴表現は \(V_2\) です。\(n\) と作用素を選んでください。\(E\) と \(F\) の行列は対角線のすぐ上とすぐ下に並び、カシミール元 \(C\) は単位行列の定数倍です。表現全体と可換なものはそうでなければならない、というシューアの補題のとおりです。""",
+ [r"\begin{aligned}Hv_k&=(n-2k)\,v_k\\Fv_k&=v_{k+1}\\Ev_k&=k(n-k+1)\,v_{k-1}\end{aligned}"],
+ r"In \(V_3\) the weights are \(3,1,-1,-3\), and \(Ev_1=3v_0\), \(Ev_2=4v_1\), \(Ev_3=3v_2\). The Casimir \(C=EF+FE+\tfrac12H^2\) acts as \(\tfrac12\cdot3\cdot5=7.5\). Check it on \(v_0\): \(EFv_0=Ev_1=3v_0\), \(FEv_0=0\) and \(\tfrac12H^2v_0=4.5\,v_0\), which add up to \(7.5\,v_0\).",
+ r"\(V_3\) のウェイトは \(3,1,-1,-3\) で、\(Ev_1=3v_0\)、\(Ev_2=4v_1\)、\(Ev_3=3v_2\) です。カシミール元 \(C=EF+FE+\tfrac12H^2\) は \(\tfrac12\cdot3\cdot5=7.5\) 倍として作用します。\(v_0\) で確かめると、\(EFv_0=Ev_1=3v_0\)、\(FEv_0=0\)、\(\tfrac12H^2v_0=4.5\,v_0\) で、合わせて \(7.5\,v_0\) です。",
+ r"The coefficients depend on the basis: with \(v_k\) rescaled to \(F^kv_0/k!\) the factors are shared differently between \(E\) and \(F\). What does not depend on any choice is the set of weights and the value of the Casimir.",
+ r"係数は基底の取り方によります。\(v_k\) を \(F^kv_0/k!\) に取り直すと、係数の \(E\) と \(F\) への配分が変わります。どんな選び方にもよらないのは、ウェイトの集合とカシミール元の値です。",
+ r'Why must the highest weight \(n\) be a whole number?',r'最高ウェイト \(n\) が整数でなければならないのはなぜですか？',
+ r'The chain stops at the first \(k\) with \(v_k=0\), and then \(0=Ev_k=k(n-k+1)v_{k-1}\) with \(v_{k-1}\neq0\) forces \(k=n+1\). So \(n=k-1\) is a non-negative integer.',
+ r'鎖は \(v_k=0\) となる最初の \(k\) で止まり、そのとき \(v_{k-1}\neq0\) なので \(0=Ev_k=k(n-k+1)v_{k-1}\) から \(k=n+1\) となります。したがって \(n=k-1\) は0以上の整数です。',
+ [p('n',r'Highest weight \(n\)',r'最高ウェイト \(n\)',0,8,1,2),c('op','Operator','作用素',0,3,1,1,[[r'\(H\)',r'\(H\)'],[r'\(E\)',r'\(E\)'],[r'\(F\)',r'\(F\)'],[r'Casimir \(C\)',r'カシミール \(C\)']])])])
 
 add_expansion('hamiltonian-mechanics','Hamiltonian mechanics: phase space and its geometry','ハミルトン力学：相空間とその幾何','Liouville’s theorem, symplectic integrators, and Noether’s link between symmetry and conservation.','リウヴィルの定理・シンプレクティック積分法・対称性と保存則を結ぶネーターの定理を扱います。','physics','Classical mechanics and calculus of variations','古典力学と変分法','David Tong · Classical Dynamics (Cambridge lecture notes)','https://www.damtp.cam.ac.uk/user/tong/dynamics.html',[
 L('phase-flow','1. Liouville: the flow keeps area','1. リウヴィル：流れは面積を保つ',
@@ -319,42 +453,91 @@ Try: Drag the second lattice vector and compare the shapes and the areas of the 
  'どのゾーンの破片も逆格子ベクトルで平行移動すれば、ちょうど一つの第一ゾーンに組み直せるからです。',
  [p('len','Length of a₂','a₂ の長さ',0.6,1.6,0.01,1),p('ang','Angle between a₁ and a₂ (degrees)','a₁ と a₂ のなす角（度）',40,140,1,60),p('zones','Zones shown','表示するゾーン数',1,8,1,6)])])
 
-add_expansion('control-theory','Control theory: feedback, poles, and stability','制御理論：フィードバック・極・安定性','Pole locations and step responses, PID feedback, and Bode and Nyquist diagrams.','極の位置とステップ応答・PID フィードバック・ボード線図とナイキスト線図を扱います。','applications','Dynamical systems and complex analysis','力学系と複素解析','Åström and Murray · Feedback Systems (FBSwiki)','https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers',[
+add_expansion('control-theory','Control theory: feedback, poles, and stability','制御理論：フィードバック・極・安定性',r"""Control theory designs inputs that make a dynamical system do what we want despite uncertainty and disturbances. Its central device is feedback: measure the output, compare it with the goal, and act on the difference.
+
+For a linear system the behavior is governed by the poles of its transfer function \(H(s)\), the roots of the characteristic polynomial. Poles in the left half-plane give decaying responses, poles in the right half-plane growing ones, and feedback moves them.
+
+Classical design works in the frequency domain, where the Nyquist criterion reads closed-loop stability off the open-loop curve and the gain and phase margins measure how close a loop is to oscillation. Modern control writes the system in state space, \(\dot x=Ax+Bu\), \(y=Cx\), and asks which states the input can reach (controllability) and which the output reveals (observability). Optimal control then chooses the feedback \(u=-Kx\) that minimizes a quadratic cost; this linear quadratic regulator takes its gain from an algebraic Riccati equation.
+
+The experiments drag poles over the \(s\)-plane, tune a PID controller, trace Bode and Nyquist diagrams, test controllability and observability with Gramians, design an LQR for a mass pushed by a force, and balance an inverted pendulum on a cart.""",r"""制御理論は、不確かさや外乱があっても動的システムを思いどおりに動かす入力を設計します。中心にある仕組みはフィードバックです。出力を測り、目標と比べ、その差に応じて操作します。
+
+線形システムのふるまいは伝達関数 \(H(s)\) の極、つまり特性多項式の根で決まります。左半平面の極は減衰する応答を、右半平面の極は増大する応答を生み、フィードバックはその極を動かします。
+
+古典的な設計は周波数領域で行い、ナイキスト判定は開ループの曲線から閉ループの安定性を読み取り、ゲイン余裕と位相余裕はループが振動にどれだけ近いかを測ります。現代制御は系を状態空間 \(\dot x=Ax+Bu\)、\(y=Cx\) で書き、入力がどの状態に到達できるか（可制御性）、出力がどの状態を明らかにするか（可観測性）を問います。最適制御は二次のコストを最小にするフィードバック \(u=-Kx\) を選びます。この線形二次レギュレータは、ゲインを代数リカッチ方程式から得ます。
+
+実験では、\(s\) 平面上で極をドラッグし、PID 制御器を調整し、ボード線図とナイキスト線図を描き、グラミアンで可制御性と可観測性を調べ、力で押される質点の LQR を設計し、台車の上の倒立振子を立てます。""",'applications','Dynamical systems and complex analysis','力学系と複素解析','Åström and Murray · Feedback Systems (FBSwiki)','https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers',[
 L('poles','1. Poles decide the response','1. 極が応答を決める',
- r'A second-order system has a pair of poles in the complex s-plane. Drag the upper pole (its mirror follows). Moving it left makes the response settle faster; moving it up makes it oscillate faster; crossing into the right half-plane makes it blow up.',
- r'二次系は複素 s 平面に一対の極を持ちます。上の極をドラッグしてください（鏡像の極もついてきます）。左へ動かすと応答は速く落ち着き、上へ動かすと速く振動し、右半平面へ入ると発散します。',
+ r"""A linear system responds to inputs through its transfer function \(H(s)\), and the shape of every response is set by the poles, the values of \(s\) where \(H\) blows up. A second-order system has a pair of complex conjugate poles \(\sigma\pm i\omega\).
+
+Try: Drag the upper pole; its mirror image follows, because a physical system has real coefficients.
+
+Each pole contributes a term \(e^{(\sigma+i\omega)t}\) to the response, so the real part \(\sigma\) sets how fast oscillations decay or grow, and the imaginary part \(\omega\) sets how fast they oscillate. Moving the pole left makes the step response settle faster, moving it up makes it ring faster, and crossing into the right half-plane turns decay into exponential growth, which is instability.
+
+The 3D view shows why poles carry their name: \(\lvert H(s)\rvert\) rises without bound at each one, lifting the surface like a tent pole. The profile of the surface along the imaginary axis is the frequency response \(\lvert H(i\omega)\rvert\), the factor by which the system scales a sinusoid of frequency \(\omega\), and as a pole approaches the axis this profile grows a sharp resonance peak. The steady-state gain is normalized to one, so every stable response climbs toward \(1\).""",
+ r"""線形システムは伝達関数 \(H(s)\) を通して入力に応答し、どの応答の形も極、つまり \(H\) が無限大になる \(s\) の値で決まります。二次系には互いに共役な一対の複素数の極 \(\sigma\pm i\omega\) があります。
+
+試す：上の極をドラッグしてください。物理的な系の係数は実数なので、鏡像の極もついてきます。
+
+各極は応答に項 \(e^{(\sigma+i\omega)t}\) を与えるので、実部 \(\sigma\) は振動がどれだけ速く減衰または増大するかを、虚部 \(\omega\) はどれだけ速く振動するかを決めます。極を左へ動かすとステップ応答は速く落ち着き、上へ動かすと速く振動し、右半平面へ入ると減衰が指数的な増大に変わります。これが不安定です。
+
+3D の図は極という名前の由来を示します。\(\lvert H(s)\rvert\) はそれぞれの極で限りなく大きくなり、テントの支柱のように曲面を持ち上げます。虚軸に沿った曲面の断面が周波数応答 \(\lvert H(i\omega)\rvert\) で、系が周波数 \(\omega\) の正弦波を何倍にするかを表します。極が虚軸に近づくと、この断面に鋭い共振のピークが育ちます。定常ゲインは 1 に正規化しているので、安定な応答はどれも \(1\) に向かって上がっていきます。""",
  [('Transfer function','伝達関数',r"H(s)=\frac{\sigma^2+\omega^2}{(s-\sigma)^2+\omega^2}"),
   ('Step response','ステップ応答',r"y(t)=1-e^{\sigma t}\Bigl(\cos\omega t-\frac{\sigma}{\omega}\sin\omega t\Bigr)")],
- r'For \(\sigma<0\) the overshoot is \(e^{\pi\sigma/\omega}\), which depends only on the angle of the pole from the imaginary axis, and the envelope decays like \(e^{\sigma t}\).',
- r'\(\sigma<0\) ではオーバーシュートは \(e^{\pi\sigma/\omega}\) で、虚軸から見た極の角度だけで決まります。包絡線は \(e^{\sigma t}\) のように減衰します。',
+ r"Poles at \(-1\pm2i\) have \(\sigma=-1\) and \(\omega=2\). The envelope decays like \(e^{-t}\), the oscillation has period \(2\pi/2\approx3.14\), and the overshoot is \(e^{\pi\sigma/\omega}=e^{-\pi/2}\approx0.21\): the step response peaks at about \(1.21\) at \(t=\pi/\omega\approx1.57\).",
+ r"極 \(-1\pm2i\) では \(\sigma=-1\)、\(\omega=2\) です。包絡線は \(e^{-t}\) のように減衰し、振動の周期は \(2\pi/2\approx3.14\)、オーバーシュートは \(e^{\pi\sigma/\omega}=e^{-\pi/2}\approx0.21\) です。ステップ応答は \(t=\pi/\omega\approx1.57\) でおよそ \(1.21\) の最大値に達します。",
  r'The steady-state gain is normalized to one. Real systems have zeros and more poles, which change the shape but not the rule that right-half-plane poles mean instability.',
  r'定常ゲインは 1 に正規化しています。実際の系には零点や他の極があり形は変わりますが、右半平面の極が不安定を意味するという規則は変わりません。',
  'Which pole positions give the same overshoot?','どの極の位置が同じオーバーシュートを与えますか？',
- r'Every pole on the same ray from the origin, since the overshoot depends only on \(\sigma/\omega\).',
- r'原点から出る同じ半直線上のすべての極です。オーバーシュートは \(\sigma/\omega\) だけで決まるからです。',
- [p('sigma','Real part σ','実部 σ',-3,1,0.05,-0.8),p('omega','Imaginary part ω','虚部 ω',0,6,0.05,2.5)]),
+ r'Every pole on the same ray from the origin, since the overshoot \(e^{\pi\sigma/\omega}\) depends only on \(\sigma/\omega\).',
+ r'原点から出る同じ半直線上のすべての極です。オーバーシュート \(e^{\pi\sigma/\omega}\) は \(\sigma/\omega\) だけで決まるからです。',
+ [p('sigma',r'Real part \(\sigma\)',r'実部 \(\sigma\)',-3,1,0.05,-0.8),p('omega',r'Imaginary part \(\omega\)',r'虚部 \(\omega\)',0,6,0.05,2.5)]),
 L('pid','2. PID feedback','2. PID フィードバック',
- r"""A sluggish third-order plant must follow a step in its set-point, and at t = 15 a load disturbance hits it. The small plot shows the four closed-loop poles, so you can see why a tuning rings or goes unstable.
+ r"""A proportional, integral and derivative controller is the workhorse of feedback: \(u=K_pe+K_i\int e\,dt-K_d\dot y\), where \(e=r-y\) is the error between the set-point \(r\) and the output \(y\). The proportional term pushes against the present error, the integral term against the accumulated past, and the derivative term against the predicted future.
 
-Try: Tune the proportional, integral and derivative gains.""",
- r"""鈍い三次のプラントが目標値のステップに追従しなければならず、t = 15 で負荷外乱が加わります。小さな図は閉ループの四つの極を示すので、ある調整がなぜ振動したり不安定になったりするのかが分かります。
+Try: Set \(K_i=0\) and watch the disturbance leave a permanent error, then raise \(K_i\) a little and watch the error disappear.
 
-試す：比例・積分・微分ゲインを調整してください。""",
- [('Control law','制御則',r"u=K_pe+K_i\!\int e\,dt-K_d\dot y"),
+Here a sluggish third-order plant \(G(s)=1/(s+1)^3\) must follow a unit step in its set-point, and at \(t=15\) a constant load disturbance hits its input. Tune the three gains. With \(K_i=0\) the disturbance leaves a permanent error, because a proportional controller needs a nonzero error to produce the force that cancels the load; any \(K_i>0\) that keeps the loop stable removes it, since the integral keeps growing until the error is zero. Too much proportional gain makes the loop ring and, beyond a limit, go unstable; the derivative term adds damping and lets the gain go higher.
+
+The small plot shows the four closed-loop poles, the roots of the quartic below, so you can see why a tuning rings or diverges: a pole near the imaginary axis means a slowly decaying oscillation, and a pole across it means growth.""",
+ r"""比例・積分・微分制御器はフィードバックの主力です。\(u=K_pe+K_i\int e\,dt-K_d\dot y\) で、\(e=r-y\) は目標値 \(r\) と出力 \(y\) の誤差です。比例項は現在の誤差に、積分項は積み重なった過去に、微分項は予測される未来に逆らって押します。
+
+試す：\(K_i=0\) にして外乱が恒久的な誤差を残す様子を見てから、\(K_i\) を少し上げて誤差が消えることを確かめてください。
+
+ここでは鈍い三次のプラント \(G(s)=1/(s+1)^3\) が目標値の単位ステップに追従しなければならず、\(t=15\) で入力に一定の負荷外乱が加わります。3つのゲインを調整してください。\(K_i=0\) では外乱が恒久的な誤差を残します。比例制御器は負荷を打ち消す力を出すのに0でない誤差を必要とするからです。ループが安定である限り、\(K_i>0\) ならどんな値でもこの誤差は消えます。誤差が0になるまで積分が増え続けるからです。比例ゲインが大きすぎるとループは振動し、限界を超えると不安定になります。微分項は減衰を加え、ゲインをより高くできるようにします。
+
+小さな図は閉ループの4つの極、つまり下の四次式の根を示すので、ある調整がなぜ振動したり発散したりするのかが分かります。虚軸に近い極はゆっくり減衰する振動を、虚軸を越えた極は増大を意味します。""",
+ [('Controller','制御器',r"u=K_pe+K_i\!\int e\,dt-K_d\dot y"),
   ('Plant','プラント',r"G(s)=\frac1{(s+1)^3}"),
   ('Closed-loop poles','閉ループの極',r"\begin{aligned}&s^4+3s^3+(3+K_d)s^2\\&\quad{}+(1+K_p)s+K_i=0\end{aligned}")],
- r'Without the integral term a constant disturbance leaves a permanent error; any \(K_i>0\) drives it to zero, as long as the loop stays stable.',
- r'積分項がなければ一定の外乱は恒久的な誤差を残します。ループが安定である限り、\(K_i>0\) ならその誤差は 0 になります。',
+ r"With \(K_i=K_d=0\) the closed loop is \(s^3+3s^2+3s+1+K_p\). Routh's test says it is stable when \(3\cdot3>1+K_p\), that is \(K_p<8\). At \(K_p=8\) two poles sit on the imaginary axis at \(\pm i\sqrt3\), and the loop oscillates with period \(2\pi/\sqrt3\approx3.6\).",
+ r"\(K_i=K_d=0\) のとき閉ループは \(s^3+3s^2+3s+1+K_p\) です。ラウスの判定法によれば、安定なのは \(3\cdot3>1+K_p\)、つまり \(K_p<8\) のときです。\(K_p=8\) では2つの極が虚軸上の \(\pm i\sqrt3\) にあり、ループは周期 \(2\pi/\sqrt3\approx3.6\) で振動します。",
  r'The derivative acts on the measurement, not on the error, so a set-point step does not cause a derivative kick. Actuator limits are not modeled.',
  r'微分は誤差ではなく測定値にかけているので、目標値のステップで微分キックは起きません。アクチュエータの制限はモデル化していません。',
  'Why can too much gain destabilize a stable plant?','なぜゲインが大きすぎると安定なプラントが不安定になるのですか？',
- r'The plant lags by up to 270°; at the frequency where the lag reaches 180°, enough gain turns negative feedback into positive feedback.',
- r'プラントの位相遅れは最大 270° に達します。遅れが 180° になる周波数で十分なゲインがあると、負帰還が正帰還に変わります。',
- [p('kp','Proportional gain Kₚ','比例ゲイン Kₚ',0,6,0.05,1.5),p('ki','Integral gain Kᵢ','積分ゲイン Kᵢ',0,3,0.05,0.6),p('kd','Derivative gain K_d','微分ゲイン K_d',0,4,0.05,1)]),
+ r'The plant lags by up to \(270^\circ\); at the frequency where the lag reaches \(180^\circ\), enough gain turns negative feedback into positive feedback.',
+ r'プラントの位相遅れは最大 \(270^\circ\) に達します。遅れが \(180^\circ\) になる周波数で十分なゲインがあると、負帰還が正帰還に変わります。',
+ [p('kp',r'Proportional gain \(K_p\)',r'比例ゲイン \(K_p\)',0,6,0.05,1.5),p('ki',r'Integral gain \(K_i\)',r'積分ゲイン \(K_i\)',0,3,0.05,0.6),p('kd',r'Derivative gain \(K_d\)',r'微分ゲイン \(K_d\)',0,4,0.05,1)]),
 L('bode-nyquist','3. Bode and Nyquist','3. ボード線図とナイキスト線図',
- r'The loop transfer function is traced two ways: as gain and phase against frequency, and as a single curve in the complex plane. Raise the gain or add delay; when the Nyquist curve wraps around −1 the closed loop is unstable, exactly when the Bode plot shows gain above 1 at a phase of −180°.',
- r'ループ伝達関数を二通りに描きます。周波数に対するゲインと位相として、そして複素平面上の一本の曲線としてです。ゲインを上げたり遅れを加えたりしてください。ナイキスト曲線が −1 を囲むと閉ループは不安定になります。これはボード線図で位相 −180° のときにゲインが 1 を超えるのとちょうど同じ時です。',
- r'L(i\omega)=\frac{K\,e^{-i\omega\tau}}{(1+i\omega)^3},\qquad \text{closed loop stable}\iff\text{the curve does not encircle }-1',
+ r"""The loop transfer function \(L(s)\) is what a signal meets on one trip around the feedback loop, and the closed loop \(L/(1+L)\) is unstable exactly when \(1+L(s)\) has a zero in the right half-plane. Nyquist's idea is to decide this from \(L\) alone, by following \(L(i\omega)\) as \(\omega\) runs over all frequencies.
+
+Try: Raise the gain or add delay and watch when the curve wraps around \(-1\).
+
+The figure traces this loop two ways: as gain and phase against frequency (the Bode plot), and as a single curve in the complex plane (the Nyquist plot). By the argument principle, the number \(N\) of clockwise encirclements of \(-1\) equals \(Z-P\), where \(Z\) counts closed-loop and \(P\) open-loop poles in the right half-plane. This plant is stable, so \(P=0\), and the closed loop is stable exactly when the curve does not encircle \(-1\).
+
+Raise the gain or add delay. The curve wraps around \(-1\) exactly when the Bode plot shows a gain above \(1\) at the frequency where the phase reaches \(-180^\circ\): a signal that comes back inverted and amplified feeds itself.
+
+The gain margin is how far the gain could rise before that happens, and the phase margin is how much extra lag the loop could take at the frequency where the gain is \(1\). Delay is the classic enemy, because it adds lag \(\omega\tau\) without changing the gain.""",
+ r"""ループ伝達関数 \(L(s)\) は信号がフィードバックループを一周するときに受けるもので、閉ループ \(L/(1+L)\) が不安定になるのは、\(1+L(s)\) が右半平面に零点をもつときにちょうど一致します。ナイキストの発想は、\(\omega\) をすべての周波数にわたって動かしながら \(L(i\omega)\) をたどり、\(L\) だけからこれを判定することです。
+
+試す：ゲインを上げたり遅れを加えたりして、曲線がいつ \(-1\) を囲むかを見てください。
+
+図はこのループを二通りに描きます。周波数に対するゲインと位相（ボード線図）と、複素平面上の一本の曲線（ナイキスト線図）です。偏角の原理により、\(-1\) を時計回りに囲む回数 \(N\) は \(Z-P\) に等しくなります。\(Z\) は閉ループの、\(P\) は開ループの右半平面の極の数です。このプラントは安定なので \(P=0\) で、閉ループが安定なのは曲線が \(-1\) を囲まないときにほかなりません。
+
+ゲインを上げたり遅れを加えたりしてください。曲線が \(-1\) を囲むのは、ボード線図で位相が \(-180^\circ\) に達する周波数のゲインが \(1\) を超えるときとちょうど同じです。反転して増幅されて戻ってきた信号は、自分自身を養うからです。
+
+ゲイン余裕はそうなるまでにゲインをどれだけ上げられるか、位相余裕はゲインが \(1\) になる周波数でループがあとどれだけ遅れに耐えられるかです。遅れはゲインを変えずに位相遅れ \(\omega\tau\) を加えるので、典型的な敵です。""",
+ [('Loop transfer function','ループ伝達関数',r"L(i\omega)=\frac{K\,e^{-i\omega\tau}}{(1+i\omega)^3}"),
+  ('Nyquist criterion','ナイキスト判定',r"Z=N+P,\quad P=0")],
  r'With no delay the phase crosses \(-180^\circ\) at \(\omega=\sqrt3\), where \(|L|=K/8\): the gain margin is \(8/K\), so \(K=8\) is the edge of stability.',
  r'遅れがないとき位相は \(\omega=\sqrt3\) で \(-180^\circ\) を横切り、そこで \(|L|=K/8\) です。ゲイン余裕は \(8/K\) なので、\(K=8\) が安定の境界です。',
  r'This plant is itself stable, so the simple no-encirclement rule applies. An unstable plant needs the full Nyquist criterion with counted encirclements.',
@@ -362,7 +545,91 @@ L('bode-nyquist','3. Bode and Nyquist','3. ボード線図とナイキスト線�
  'Why does delay spiral the Nyquist curve?','なぜ遅れはナイキスト曲線を渦巻きにするのですか？',
  r'Delay adds phase \(-\omega\tau\) without changing gain, so as \(\omega\) grows the curve keeps winding while its radius shrinks.',
  r'遅れはゲインを変えずに位相 \(-\omega\tau\) を加えるので、\(\omega\) が増えると曲線は半径を縮めながら回り続けます。',
- [p('gain','Loop gain K','ループゲイン K',0.5,12,0.1,4),p('delay','Delay τ','遅れ τ',0,2,0.02,0)])])
+ [p('gain',r'Loop gain \(K\)',r'ループゲイン \(K\)',0.5,12,0.1,4),p('delay',r'Delay \(\tau\)',r'遅れ \(\tau\)',0,2,0.02,0)]),
+L('ct-state-space','4. State space: controllability and observability','4. 状態空間：可制御性と可観測性',
+ r"""In state space a linear system is written \(\dot x=Ax+Bu\), \(y=Cx\): the state \(x\) collects everything needed to predict the future, \(u\) is the input we choose and \(y\) is what we measure. Here \(x\) has two components and \(A=\begin{pmatrix}-1&0.8\\0&-2\end{pmatrix}\), with eigenvalues \(-1\) and \(-2\); the dashed lines are its eigenvector directions, the two modes of the system.
+
+Try: Drag \(B\) onto an eigenvector line and watch the ellipse collapse; drag \(C^{\mathsf T}\) perpendicular to one and watch the observability curve open into two parallel lines.
+
+Controllability asks whether the input can steer the state anywhere. Kalman's test is the rank of \([B\ \ AB]\): the input pushes along \(B\), the dynamics turn that push toward \(AB\), and if the two are parallel the state can never leave their line. That happens exactly when \(B\) lies along an eigenvector, so that the input excites only one mode.
+
+The controllability Gramian \(W_c=\int_0^\infty e^{At}BB^{\mathsf T}e^{A^{\mathsf T}t}\,dt\) says more than yes or no: the states reachable with unit input energy fill the ellipse \(x^{\mathsf T}W_c^{-1}x\le1\), and a thin ellipse means that some directions cost enormous effort.
+
+Observability is the mirror question: can the initial state be recovered from the output? The test is the rank of \(\begin{bmatrix}C\\CA\end{bmatrix}\), and it fails when \(C\) is perpendicular to an eigenvector, because that mode then moves without ever appearing in \(y\).""",
+ r"""状態空間では線形システムを \(\dot x=Ax+Bu\)、\(y=Cx\) と書きます。状態 \(x\) は未来を予測するのに必要なすべてを集めたもの、\(u\) は私たちが選ぶ入力、\(y\) は測る量です。ここでは \(x\) は2成分で、\(A=\begin{pmatrix}-1&0.8\\0&-2\end{pmatrix}\) の固有値は \(-1\) と \(-2\) です。破線はその固有ベクトルの方向、つまり系の2つのモードです。
+
+試す：\(B\) を固有ベクトルの直線に重ねると楕円がつぶれ、\(C^{\mathsf T}\) を固有ベクトルと直交させると可観測性の曲線が2本の平行線に開きます。
+
+可制御性は、入力で状態をどこへでも導けるかを問います。カルマンの判定は \([B\ \ AB]\) の階数です。入力は \(B\) の方向に押し、系の動きがその押しを \(AB\) の方向へ曲げます。2つが平行なら、状態はその直線から決して出られません。これは \(B\) が固有ベクトルの方向にあり、入力が1つのモードしか励起しないときにちょうど起こります。
+
+可制御性グラミアン \(W_c=\int_0^\infty e^{At}BB^{\mathsf T}e^{A^{\mathsf T}t}\,dt\) は可否以上のことを教えます。エネルギー1の入力で到達できる状態は楕円 \(x^{\mathsf T}W_c^{-1}x\le1\) を埋め、細い楕円はある方向に莫大な労力がかかることを意味します。
+
+可観測性はその鏡像の問いで、出力から初期状態を復元できるかを問います。判定は \(\begin{bmatrix}C\\CA\end{bmatrix}\) の階数で、\(C\) が固有ベクトルと直交すると成り立ちません。そのモードは \(y\) に一度も現れずに動くからです。""",
+ [('Controllability','可制御性',r"\operatorname{rank}[B\ \ AB]=2"),
+  ('Observability','可観測性',r"\operatorname{rank}\begin{bmatrix}C\\CA\end{bmatrix}=2"),
+  ('Controllability Gramian','可制御性グラミアン',r"AW_c+W_cA^{\mathsf T}+BB^{\mathsf T}=0")],
+ r"Take \(B=(1,0)\), along the eigenvector of \(-1\). Then \(AB=(-1,0)\) is parallel to \(B\), \(\det[B\ \ AB]=0\), and the input can only move \(x_1\): starting from rest, \(x_2\) stays \(0\) forever. Turn \(B\) to \((0,1)\) instead. Now \(AB=(0.8,-2)\) and \(\det[B\ \ AB]=0\cdot(-2)-1\cdot0.8=-0.8\neq0\), so the system is controllable.",
+ r"\(B=(1,0)\) を固有値 \(-1\) の固有ベクトルの方向に取ります。すると \(AB=(-1,0)\) は \(B\) と平行で \(\det[B\ \ AB]=0\) となり、入力は \(x_1\) しか動かせません。静止状態から始めると \(x_2\) はずっと \(0\) のままです。代わりに \(B\) を \((0,1)\) に向けると、\(AB=(0.8,-2)\)、\(\det[B\ \ AB]=0\cdot(-2)-1\cdot0.8=-0.8\neq0\) なので系は可制御です。",
+ r"Both sets are rescaled to fit the figure: the reachable ellipse is drawn \(1.7\) times larger and the observability curve at a quarter of its size; their shapes and directions are exact. The rank tests are all or nothing, while the Gramians show how close a system is to losing the property, which is what matters in practice.",
+ r"どちらの集合も図に収まるように縮尺を変えています。到達可能な楕円は \(1.7\) 倍に、可観測性の曲線は四分の一の大きさで描いていますが、形と向きは正確です。階数の判定は可か否かしか言いませんが、グラミアンは系がその性質を失うのにどれだけ近いかを示し、実際にはそれが重要です。",
+ r'Why can an input along an eigenvector reach only that line?',r'固有ベクトルの方向の入力がその直線にしか到達できないのはなぜですか？',
+ r'Because \(A\) maps that line to itself: if \(B=v\) with \(Av=\lambda v\), then \(e^{At}B=e^{\lambda t}v\) stays on the line, so every reachable state \(\int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\) is a multiple of \(v\).',
+ r'\(A\) がその直線を自分自身に写すからです。\(Av=\lambda v\) となる \(B=v\) なら \(e^{At}B=e^{\lambda t}v\) は直線上にとどまるので、到達できる状態 \(\int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\) はすべて \(v\) の倍数です。',
+ [p('beta',r'Direction of \(B\) (degrees)',r'\(B\) の向き（度）',0,180,1,30),p('gamma',r'Direction of \(C^{\mathsf T}\) (degrees)',r'\(C^{\mathsf T}\) の向き（度）',0,180,1,150)]),
+L('ct-lqr','5. The linear quadratic regulator','5. 線形二次レギュレータ（LQR）',
+ r"""Instead of placing poles by hand, the linear quadratic regulator chooses the feedback that is best for a stated cost. For \(\dot x=Ax+Bu\) it minimizes \(J=\int_0^\infty\bigl(x^{\mathsf T}Qx+Ru^2\bigr)\,dt\), where \(Q\) says how much state errors hurt and \(R\) how much control effort costs.
+
+Try: Raise \(q\) to demand a faster return at the price of larger forces, add \(q_v\) to slow it down, and drag the starting state.
+
+The answer is linear state feedback \(u=-Kx\) with \(K=R^{-1}B^{\mathsf T}P\), where \(P\) solves the algebraic Riccati equation, and the minimum cost from a start \(x_0\) is exactly \(x_0^{\mathsf T}Px_0\). That quadratic form is a Lyapunov function: it decreases along every closed-loop trajectory, which is why the path in the phase plane crosses each ellipse \(x^{\mathsf T}Px=c\) inward, and why the loop is guaranteed to be stable.
+
+The example is the simplest mechanical system, a mass pushed by a force, \(\ddot x=u\), with running cost \(qx^2+q_v\dot x^2+u^2\). Its Riccati equation can be solved by hand, giving \(K_1=\sqrt q\) and \(K_2=\sqrt{q_v+2\sqrt q}\). With \(q_v=0\) the damping ratio is \(1/\sqrt2\) for every \(q\): the optimum is never sluggish and never ringing. The readout compares \(x_0^{\mathsf T}Px_0\) with the cost added up along the simulated path.""",
+ r"""線形二次レギュレータは、極を手で配置する代わりに、与えたコストに対して最良のフィードバックを選びます。\(\dot x=Ax+Bu\) に対して \(J=\int_0^\infty\bigl(x^{\mathsf T}Qx+Ru^2\bigr)\,dt\) を最小にします。\(Q\) は状態の誤差がどれだけ痛いかを、\(R\) は制御の労力がどれだけ高くつくかを表します。
+
+試す：\(q\) を上げると、より大きな力と引き換えに速い復帰を求めることになり、\(q_v\) を加えると動きが穏やかになります。始めの状態もドラッグしてください。
+
+答えは線形の状態フィードバック \(u=-Kx\)、\(K=R^{-1}B^{\mathsf T}P\) で、\(P\) は代数リカッチ方程式の解です。始点 \(x_0\) からの最小コストはちょうど \(x_0^{\mathsf T}Px_0\) です。この二次形式はリャプノフ関数で、閉ループのどの軌道に沿っても減少します。だから相平面の経路はどの楕円 \(x^{\mathsf T}Px=c\) も内向きに横切り、ループの安定性が保証されます。
+
+例は最も簡単な力学系、力で押される質点 \(\ddot x=u\) で、時々刻々のコストは \(qx^2+q_v\dot x^2+u^2\) です。そのリカッチ方程式は手で解けて、\(K_1=\sqrt q\)、\(K_2=\sqrt{q_v+2\sqrt q}\) となります。\(q_v=0\) では、どの \(q\) でも減衰比は \(1/\sqrt2\) です。最適解は鈍すぎることも振動することもありません。読み取り欄では \(x_0^{\mathsf T}Px_0\) と、シミュレーションの経路に沿って足し上げたコストを比べます。""",
+ [('Optimal feedback','最適フィードバック',r"\begin{aligned}u&=-Kx\\K&=R^{-1}B^{\mathsf T}P\end{aligned}"),
+  ('Riccati equation','リカッチ方程式',r"A^{\mathsf T}P+PA-PBR^{-1}B^{\mathsf T}P+Q=0")],
+ r"With \(q=4\) and \(q_v=0\): \(K_1=2\) and \(K_2=\sqrt{2\cdot2}=2\), so the closed loop is \(s^2+2s+2\), with poles \(-1\pm i\) and damping \(1/\sqrt2\). Starting from \(x_0=1\) at rest, the minimum cost is \(P_{11}=K_1K_2=4\).",
+ r"\(q=4\)、\(q_v=0\) では \(K_1=2\)、\(K_2=\sqrt{2\cdot2}=2\) なので閉ループは \(s^2+2s+2\) で、極は \(-1\pm i\)、減衰比は \(1/\sqrt2\) です。静止した \(x_0=1\) から始めると、最小コストは \(P_{11}=K_1K_2=4\) です。",
+ r"Optimal means optimal for this cost: the weights are a design choice. LQR also assumes that the whole state is measured; with only some outputs it is paired with an observer such as a Kalman filter, which works only if the system is observable.",
+ r"最適とはこのコストに対して最適という意味で、重みは設計者の選択です。また LQR は状態全体が測れることを前提にしています。一部の出力しかないときはカルマンフィルタのような観測器と組み合わせますが、それが働くのは系が可観測なときだけです。",
+ r'Why does the trajectory cross every level set of \(x^{\mathsf T}Px\) inward?',r'軌道が \(x^{\mathsf T}Px\) のどの等高線も内向きに横切るのはなぜですか？',
+ r'Along the closed loop \(\tfrac{d}{dt}\,x^{\mathsf T}Px=-\bigl(x^{\mathsf T}Qx+Ru^2\bigr)\le0\): the cost still to come can only fall, and it falls by exactly the running cost.',
+ r'閉ループに沿って \(\tfrac{d}{dt}\,x^{\mathsf T}Px=-\bigl(x^{\mathsf T}Qx+Ru^2\bigr)\le0\) だからです。残りのコストは減るだけで、減る量はちょうどその時点のコストです。',
+ [p('logq',r'Position weight \(\log_{10}q\)',r'位置の重み \(\log_{10}q\)',-1,2,0.05,0),p('qv',r'Velocity weight \(q_v\)',r'速度の重み \(q_v\)',0,4,0.1,0),p('x0',r'Initial position \(x_0\)',r'初期位置 \(x_0\)',-2,2,0.05,1.5),p('v0',r'Initial velocity \(\dot x_0\)',r'初期速度 \(\dot x_0\)',-2,2,0.05,0)]),
+L('ct-cart-pole','6. Balancing an inverted pendulum on a cart','6. 台車の上の倒立振子を立てる',
+ r"""A pole balanced on a cart is the standard test of feedback: left alone it falls, and the only way to keep it up is to move the cart under it, as when you balance a broom on your hand. The cart has mass \(M=1\) kg, the pole is a mass \(m=0.25\) kg on a light rod of length \(\ell=0.5\) m, and a motor pushes the cart with a force \(u\).
+
+Try: Drag the bob to set the starting tilt and press Play.
+
+Near upright, with a small tilt \(\theta\), the equations linearize to \(\ddot x=(u-mg\theta)/M\) and \(\ell\ddot\theta=g\theta-\ddot x\). The upright position has an unstable pole at \(+\sqrt{(M+m)g/(M\ell)}\approx4.95\ \mathrm{s}^{-1}\), so without control a small tilt grows by a factor \(e\) about every \(0.2\) s.
+
+The state is \((x,\dot x,\theta,\dot\theta)\), the linearization is controllable, and an LQR with weights on cart position and tilt and a control cost \(R\) gives the gain \(K\) in \(u=-Kx\). The simulation then uses the full nonlinear equations, not the linearization.
+
+Notice the counterintuitive first move: to recover a pole that leans right, the cart first accelerates to the right, getting under the pole, before it brings both back to the middle. A cheap controller (small \(R\)) acts hard and fast; an expensive one (large \(R\)) pushes gently and lets the cart wander further. Switch the controller off and the pendulum falls.""",
+ r"""台車の上で棒を立てることはフィードバックの標準的な試験です。放っておくと棒は倒れ、立て続ける唯一の方法は、手のひらでほうきを立てるときのように台車を棒の下へ動かすことです。台車の質量は \(M=1\) kg、棒は長さ \(\ell=0.5\) m の軽い棒の先についた質量 \(m=0.25\) kg のおもりで、モーターが力 \(u\) で台車を押します。
+
+試す：おもりをドラッグして最初の傾きを決め、再生を押してください。
+
+直立に近く傾き \(\theta\) が小さいとき、運動方程式は \(\ddot x=(u-mg\theta)/M\)、\(\ell\ddot\theta=g\theta-\ddot x\) と線形化されます。直立状態には \(+\sqrt{(M+m)g/(M\ell)}\approx4.95\ \mathrm{s}^{-1}\) に不安定な極があり、制御しなければ小さな傾きはおよそ \(0.2\) s ごとに \(e\) 倍になります。
+
+状態は \((x,\dot x,\theta,\dot\theta)\) で、線形化した系は可制御です。台車の位置と傾きに重みをかけ、制御コストを \(R\) とした LQR から、\(u=-Kx\) のゲイン \(K\) が得られます。シミュレーションは線形化ではなく、非線形の方程式そのものを使います。
+
+直観に反する最初の動きに注目してください。右に傾いた棒を立て直すには、台車はまず右へ加速して棒の下に入り、それから両方を中央へ戻します。安い制御器（\(R\) が小さい）は強く速く動き、高い制御器（\(R\) が大きい）は穏やかに押して台車を遠くまで動かします。制御を切ると振子は倒れます。""",
+ [('Cart','台車',r"\begin{aligned}&(M+m)\ddot x+m\ell\ddot\theta\cos\theta\\&\quad{}-m\ell\dot\theta^2\sin\theta=u\end{aligned}"),
+  ('Pole','棒',r"\ell\ddot\theta+\ddot x\cos\theta=g\sin\theta")],
+ r"Without control the linearization has poles \(0,0,\pm4.95\). With \(R=0.1\) the LQR gain is about \(K=(-3.16,\ -4.33,\ -41.4,\ -8.47)\), so a tilt of \(0.1\) rad alone calls for a push of about \(4.1\) N toward the lean. Starting from \(12^\circ\), the cart travels about \(0.36\) m and the pole is upright again within a few seconds.",
+ r"制御がないとき、線形化した系の極は \(0,0,\pm4.95\) です。\(R=0.1\) では LQR ゲインはおよそ \(K=(-3.16,\ -4.33,\ -41.4,\ -8.47)\) なので、傾き \(0.1\) rad だけでも傾いた方向へおよそ \(4.1\) N の押しが必要です。\(12^\circ\) から始めると、台車はおよそ \(0.36\) m 動き、棒は数秒のうちに再び直立します。",
+ r"The model has no friction, no motor dynamics and no force limit, and the track is drawn \(8.8\) m long so that no run leaves it. The arrow for \(u\) is scaled to the largest force of the run. A real cart has a short track and a saturating motor, which the linear design knows nothing about; large starting tilts are caught here only because the force is unlimited.",
+ r"このモデルには摩擦もモーターの動特性も力の上限もなく、軌道はどの場合にも台車がはみ出さないよう \(8.8\) m の長さで描いています。力 \(u\) の矢印は、その回の最大の力に合わせて縮尺しています。実際の台車の軌道は短く、モーターの力は飽和しますが、線形の設計はそれを知りません。ここで大きな傾きから立て直せるのは、力に上限がないからにすぎません。",
+ 'Why must the cart first move toward the side the pole leans?','台車がまず棒の傾いた側へ動かなければならないのはなぜですか？',
+ r'The only way to rotate the pole back is to accelerate its pivot toward the lean: in the frame of the cart that acceleration acts like a force \(-m\ddot x\) on the bob, whose torque opposes the torque \(mg\ell\sin\theta\) of gravity.',
+ r'棒を元へ回す唯一の方法は、支点を傾いた方向へ加速することだからです。台車とともに動く座標系では、その加速度はおもりに力 \(-m\ddot x\) として働き、そのトルクが重力のトルク \(mg\ell\sin\theta\) に逆らいます。',
+ [p('theta0',r'Initial tilt \(\theta_0\) (degrees)',r'最初の傾き \(\theta_0\)（度）',-40,40,1,12),p('logR',r'Control cost \(\log_{10}R\)',r'制御コスト \(\log_{10}R\)',-2,1,0.1,-1),c('ctrl','Controller','制御器',0,1,1,0,[['LQR on','LQR あり'],['off','なし']])])])
 
 add_expansion('logic-computability','Logic and computability: what can be computed','論理と計算可能性：何が計算できるか',r"""Computability theory asks which problems a mechanical procedure can solve at all, given unlimited time and memory. Turing's answer in 1936 was a precise model: a machine with a finite table of rules, reading and writing one cell of an unbounded tape at a time. Every algorithm anyone has found can be run on such a machine, and one universal machine can simulate all the others by reading their tables from its tape.
 

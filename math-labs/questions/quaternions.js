@@ -412,4 +412,243 @@
       };
     },
   ];
+
+  /* ---------- 4. the division algebra ---------- */
+  const U4 = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], ULAB = ['1', '\\mathbf i', '\\mathbf j', '\\mathbf k'];
+  const n2 = (q) => q.reduce((s, x) => s + x * x, 0);
+  const small = (r, lo = -3, hi = 3) => { let q; do { q = [r.int(lo, hi), r.int(lo, hi), r.int(lo, hi), r.int(lo, hi)]; } while (q.filter((x) => x).length < 2); return q; };
+  const LAB4 = ['$1$', '$\\mathbf i$', '$\\mathbf j$', '$\\mathbf k$'];
+  const sumSq = (q) => q.filter((x) => x).map((x) => `${Math.abs(x)}^2`).join(' + ');
+  const fr = (a, b) => { const g = P.util.gcd(Math.abs(a), b) || 1; a /= g; b /= g; return b === 1 ? String(a) : `${a < 0 ? '-' : ''}\\tfrac{${Math.abs(a)}}{${b}}`; };
+  // alpha + beta i + gamma j with zero and unit coefficients tidied
+  const trialT = (al, be, ga) => { let o = al ? n(al) : ''; for (const [c, u] of [[be, '\\mathbf i'], [ga, '\\mathbf j']]) { if (!c) continue; const m = Math.abs(c) === 1 ? u : `${n(Math.abs(c))}\\,${u}`; o += o ? (c < 0 ? ' - ' : ' + ') + m : (c < 0 ? '-' : '') + m; } return o || '0'; };
+  Q['quat-frobenius'] = [
+    (r) => {
+      if (r.chance(0.5)) {
+        const q = small(r, -4, 4);
+        return {
+          q: [`Find $|q|^2$ for $q = ${qTeX(q)}$.`, `$q = ${qTeX(q)}$ の $|q|^2$ を求めてください。`],
+          a: { type: 'int', v: n2(q) },
+          hint: ['$|q|^2 = qq^* = w^2 + x^2 + y^2 + z^2$.', '$|q|^2 = qq^* = w^2 + x^2 + y^2 + z^2$ です。'],
+          sol: [[`$|q|^2 = ${sumSq(q)} = ${n2(q)}$.`, `$|q|^2 = ${sumSq(q)} = ${n2(q)}$ です。`], [`It is not zero, so $q$ has the inverse $q^*/${n2(q)}$: in $\\mathbb H$ every nonzero element can be divided by.`, `$0$ ではないので $q$ には逆元 $q^*/${n2(q)}$ があります。$\\mathbb H$ では $0$ でない元はすべて割り算に使えます。`]],
+        };
+      }
+      const a = r.int(1, 3), b = r.pick([1, 2, 3].filter((x) => x !== a)), c = r.int(1, 3), ab = qmul(U4[a], U4[b]), p = qmul(ab, U4[c]), k = p.findIndex((x) => Math.abs(x) > 0.5), s = p[k];
+      const k1 = ab.findIndex((x) => Math.abs(x) > 0.5), s1 = ab[k1], lab = (sg, i) => `${sg < 0 ? '-' : ''}${ULAB[i]}`;
+      const other = [1, 2, 3].filter((x) => x !== k)[0], opts = [[s, k], [-s, k], [s, other], [-s, other]];
+      return {
+        q: [`Compute $${ULAB[a]}\\,${ULAB[b]}\\,${ULAB[c]}$.`, `$${ULAB[a]}\\,${ULAB[b]}\\,${ULAB[c]}$ を計算してください。`],
+        a: { type: 'choice', opts: opts.map(([sg, i]) => [`$${lab(sg, i)}$`, `$${lab(sg, i)}$`]), v: 0 },
+        hint: ['Multiply the first two using $\\mathbf{ij} = \\mathbf k$, $\\mathbf{jk} = \\mathbf i$, $\\mathbf{ki} = \\mathbf j$; the reverse order changes the sign.', '$\\mathbf{ij} = \\mathbf k$、$\\mathbf{jk} = \\mathbf i$、$\\mathbf{ki} = \\mathbf j$ を使って最初の2つを掛けます。逆の順序では符号が変わります。'],
+        sol: [[`$${ULAB[a]}${ULAB[b]} = ${lab(s1, k1)}$.`, `$${ULAB[a]}${ULAB[b]} = ${lab(s1, k1)}$ です。`], [`Then $(${lab(s1, k1)})\\,${ULAB[c]} = ${lab(s, k)}$. The bracketing does not matter, because the product is associative, but the order does.`, `次に $(${lab(s1, k1)})\\,${ULAB[c]} = ${lab(s, k)}$ です。積は結合的なので括弧の付け方は関係ありませんが、順序は関係します。`]],
+        set: { u: a, w: b },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const q = small(r), N = n2(q), inv = [q[0], -q[1], -q[2], -q[3]].map((x) => clean(x / N));
+        return {
+          q: [`Find $q^{-1}$ for $q = ${qTeX(q)}$.`, `$q = ${qTeX(q)}$ の $q^{-1}$ を求めてください。`],
+          a: { type: 'tuple', v: inv, labels: LAB4, tol: 0.002 },
+          hint: ['$q^{-1} = q^*/|q|^2$.', '$q^{-1} = q^*/|q|^2$ です。'],
+          sol: [[`$q^* = ${qTeX(conj(q))}$ and $|q|^2 = ${sumSq(q)} = ${N}$.`, `$q^* = ${qTeX(conj(q))}$、$|q|^2 = ${sumSq(q)} = ${N}$ です。`], [`So $q^{-1}$ has components $${inv.map((_, i) => fr([q[0], -q[1], -q[2], -q[3]][i], N)).join(',\\ ')}$.`, `よって $q^{-1}$ の成分は $${inv.map((_, i) => fr([q[0], -q[1], -q[2], -q[3]][i], N)).join(',\\ ')}$ です。`], ['Check: $qq^* = |q|^2$ is real, so dividing by it gives $qq^{-1} = 1$.', '確認：$qq^* = |q|^2$ は実数なので、それで割ると $qq^{-1} = 1$ になります。']],
+        };
+      }
+      if (form === 1) {
+        const p = small(r), q = small(r), N = n2(p) * n2(q);
+        return {
+          q: [`Without multiplying them out, find $|pq|^2$ for $p = ${qTeX(p)}$ and $q = ${qTeX(q)}$.`, `$p = ${qTeX(p)}$、$q = ${qTeX(q)}$ の $|pq|^2$ を、積を展開せずに求めてください。`],
+          a: { type: 'int', v: N },
+          hint: ['The norm is multiplicative.', 'ノルムは乗法的です。'],
+          sol: [[`$|p|^2 = ${n2(p)}$ and $|q|^2 = ${n2(q)}$.`, `$|p|^2 = ${n2(p)}$、$|q|^2 = ${n2(q)}$ です。`], [`$|pq|^2 = |p|^2|q|^2 = ${n2(p)}\\cdot${n2(q)} = ${N}$.`, `$|pq|^2 = |p|^2|q|^2 = ${n2(p)}\\cdot${n2(q)} = ${N}$ です。`], [`Written out, the four components of $pq$ are integers whose squares add to $${N}$: this is Euler's four-square identity.`, `展開すると $pq$ の4つの成分は整数で、その2乗の和が $${N}$ です。これがオイラーの四平方恒等式です。`]],
+        };
+      }
+      const p = small(r, -2, 3), q = small(r, -2, 3), m = qmul(p, q).map(clean), rev = qmul(q, p).map(clean);
+      return {
+        q: [`Compute $pq$ for $p = ${qTeX(p)}$ and $q = ${qTeX(q)}$.`, `$p = ${qTeX(p)}$、$q = ${qTeX(q)}$ の積 $pq$ を計算してください。`],
+        a: { type: 'tuple', v: m, labels: LAB4, tol: 0 },
+        hint: ['Expand with $\\mathbf{ij} = \\mathbf k = -\\mathbf{ji}$ and its cyclic versions, or use $(a, u)(b, v) = (ab - u\\cdot v,\\ av + bu + u\\times v)$.', '$\\mathbf{ij} = \\mathbf k = -\\mathbf{ji}$ とその巡回版で展開するか、$(a, u)(b, v) = (ab - u\\cdot v,\\ av + bu + u\\times v)$ を使います。'],
+        sol: [[`Real part: $${p[0]}\\cdot${q[0] < 0 ? `(${q[0]})` : q[0]} - u\\cdot v = ${p[0] * q[0]} - (${p[1] * q[1] + p[2] * q[2] + p[3] * q[3]}) = ${m[0]}$, with $u = (${p.slice(1).join(', ')})$ and $v = (${q.slice(1).join(', ')})$.`, `実部：$u = (${p.slice(1).join(', ')})$、$v = (${q.slice(1).join(', ')})$ として $${p[0] * q[0]} - (${p[1] * q[1] + p[2] * q[2] + p[3] * q[3]}) = ${m[0]}$ です。`], [`Vector part: $av + bu + u\\times v = (${m.slice(1).join(', ')})$, so $pq = ${qTeX(m)}$.`, `ベクトル部：$av + bu + u\\times v = (${m.slice(1).join(', ')})$ なので $pq = ${qTeX(m)}$ です。`], [`In the other order, $qp = ${qTeX(rev)}$: only the cross product changes sign.`, `逆の順では $qp = ${qTeX(rev)}$ で、符号が変わるのは外積だけです。`]],
+      };
+    },
+    (r) => {
+      if (r.chance(0.5)) {
+        const al = r.step(-2, 2, 0.5), be = r.step(-2, 2, 0.5), ga = r.step(-2, 2, 0.5), v = [al * ga - be, al + be * ga, ga * ga + 1].map(clean);
+        return {
+          q: [`Suppose $1, \\mathbf i, \\mathbf j$ spanned an associative algebra with $\\mathbf i^2 = -1$ and $\\mathbf{ij} = ${trialT(al, be, ga)}$. Find the components of $\\mathbf i(\\mathbf{ij}) + \\mathbf j$, which associativity requires to vanish.`, `$1, \\mathbf i, \\mathbf j$ が $\\mathbf i^2 = -1$ と $\\mathbf{ij} = ${trialT(al, be, ga)}$ を満たす結合的な代数を張ると仮定します。結合法則から $0$ でなければならない $\\mathbf i(\\mathbf{ij}) + \\mathbf j$ の成分を求めてください。`],
+          a: { type: 'tuple', v, labels: LAB4.slice(0, 3), tol: 0.002 },
+          hint: ['Expand $\\mathbf i(\\alpha + \\beta\\mathbf i + \\gamma\\mathbf j)$ and substitute for $\\mathbf{ij}$ once more.', '$\\mathbf i(\\alpha + \\beta\\mathbf i + \\gamma\\mathbf j)$ を展開し、$\\mathbf{ij}$ をもう一度代入します。'],
+          sol: [['$\\mathbf i(\\mathbf{ij}) = \\alpha\\mathbf i - \\beta + \\gamma(\\alpha + \\beta\\mathbf i + \\gamma\\mathbf j) = (\\alpha\\gamma - \\beta) + (\\alpha + \\beta\\gamma)\\mathbf i + \\gamma^2\\mathbf j$.', '$\\mathbf i(\\mathbf{ij}) = \\alpha\\mathbf i - \\beta + \\gamma(\\alpha + \\beta\\mathbf i + \\gamma\\mathbf j) = (\\alpha\\gamma - \\beta) + (\\alpha + \\beta\\gamma)\\mathbf i + \\gamma^2\\mathbf j$ です。'], [`With the numbers, and adding $\\mathbf j$, the components are $${v.map((x) => n(x, 4)).join(',\\ ')}$.`, `数値を代入して $\\mathbf j$ を加えると、成分は $${v.map((x) => n(x, 4)).join(',\\ ')}$ です。`], [`The last one is $\\gamma^2 + 1 = ${n(v[2], 4)} \\ge 1$ whatever $\\gamma$ is, so no such algebra exists in dimension $3$.`, `最後の成分 $\\gamma^2 + 1 = ${n(v[2], 4)}$ は $\\gamma$ が何であっても $1$ 以上なので、3次元にはそのような代数は存在しません。`]],
+          set: { al, be, ga },
+        };
+      }
+      const p = small(r, -2, 2), x = small(r, -3, 3), m = qmul(p, x).map(clean), num = qmul(conj(p), m).map(clean), wrong = r.chance(0.5);
+      return {
+        q: [`Solve $p\\,x = m$ for the quaternion $x$, where $p = ${qTeX(p)}$ and $m = ${qTeX(m)}$.`, `$p = ${qTeX(p)}$、$m = ${qTeX(m)}$ のとき、$p\\,x = m$ を満たす四元数 $x$ を求めてください。`],
+        a: { type: 'tuple', v: x, labels: LAB4, tol: 0.002 },
+        hint: [wrong ? 'Divide on the correct side: $x = p^{-1}m$, not $mp^{-1}$.' : 'Multiply both sides on the left by $p^{-1} = p^*/|p|^2$.', wrong ? '割る側に注意します。$mp^{-1}$ ではなく $x = p^{-1}m$ です。' : '両辺に左から $p^{-1} = p^*/|p|^2$ を掛けます。'],
+        sol: [[`$|p|^2 = ${n2(p)}$, so $x = p^{-1}m = \\tfrac{1}{${n2(p)}}\\,p^*m$.`, `$|p|^2 = ${n2(p)}$ なので $x = p^{-1}m = \\tfrac{1}{${n2(p)}}\\,p^*m$ です。`], [`$p^*m = (${qTeX(conj(p))})(${qTeX(m)}) = ${qTeX(num)}$.`, `$p^*m = (${qTeX(conj(p))})(${qTeX(m)}) = ${qTeX(num)}$ です。`], [`Dividing by $${n2(p)}$ gives $x = ${qTeX(x)}$. Every linear equation with $p \\ne 0$ has exactly one solution: that is what division algebra means.`, `$${n2(p)}$ で割ると $x = ${qTeX(x)}$ です。$p \\ne 0$ なら一次方程式の解はちょうど1つです。これが可除代数ということの意味です。`]],
+      };
+    },
+  ];
+
+  /* ---------- 5. the double cover ---------- */
+  const SOL = [{ en: 'regular tetrahedron', ja: '正四面体', rot: 12, ord: [3, 2, 3], cls: [['\\tfrac12', 0.5, 8, 120, 4, 3], ['0', 0, 6, 180, 3, 2]] },
+    { en: 'cube', ja: '立方体', rot: 24, ord: [3, 2, 4], cls: [['\\tfrac{\\sqrt2}{2}', Math.SQRT1_2, 6, 90, 3, 4], ['\\tfrac12', 0.5, 8, 120, 4, 3]] },
+    { en: 'regular dodecahedron', ja: '正十二面体', rot: 60, ord: [3, 2, 5], cls: [['\\cos36^\\circ', Math.cos(PI / 5), 12, 72, 6, 5], ['\\tfrac12', 0.5, 20, 120, 10, 3], ['\\cos72^\\circ', Math.cos(2 * PI / 5), 12, 144, 6, 5], ['0', 0, 30, 180, 15, 2]] }];
+  const gcd = P.util.gcd;
+  Q['quat-double-cover'] = [
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const s = r.pick([60, 90, 120, 180, 240, 270, 300, 360, 420, 450, 480, 540, 600, 630, 660, 720]), w = clean(Math.cos(rad(s / 2)));
+        return {
+          q: [`A die is turned steadily by $${s}^\\circ$ about a fixed axis $\\mathbf n$, starting from $q = 1$. What is the real part of $q$ at the end?`, `さいころを $q = 1$ から始めて、固定した軸 $\\mathbf n$ のまわりに連続的に $${s}^\\circ$ 回します。終わりの $q$ の実部はいくつですか。`],
+          a: { type: 'num', v: w, tol: 0.002, show: nice(w) },
+          hint: ['Follow $q = \\cos\\tfrac s2 + \\sin\\tfrac s2\\,\\mathbf n$ all the way; do not reduce $s$ modulo $360^\\circ$ first.', '$q = \\cos\\tfrac s2 + \\sin\\tfrac s2\\,\\mathbf n$ を最後までたどります。先に $s$ を $360^\\circ$ で割った余りにしてはいけません。'],
+          sol: [[`$w = \\cos\\tfrac{${s}^\\circ}{2} = \\cos${s / 2}^\\circ = ${nice(w)}$.`, `$w = \\cos\\tfrac{${s}^\\circ}{2} = \\cos${s / 2}^\\circ = ${nice(w)}$ です。`], [s === 360 ? 'The die is back at the start but $q = -1$: the quaternion has only gone half way round.' : s === 720 ? 'After two full turns $q$ is back at $1$.' : s > 360 ? `The die looks as if it had turned by $${s - 360}^\\circ$, for which $w$ would be $${nice(clean(Math.cos(rad((s - 360) / 2))))}$: one full turn changes the sign of $q$.` : 'The quaternion turns at half the speed of the die.', s === 360 ? 'さいころは初めの姿勢に戻りますが $q = -1$ です。四元数はまだ半周しただけです。' : s === 720 ? '2回転すると $q$ は $1$ に戻ります。' : s > 360 ? `さいころは $${s - 360}^\\circ$ 回ったのと同じに見え、そのときの $w$ は $${nice(clean(Math.cos(rad((s - 360) / 2))))}$ のはずです。1回転で $q$ の符号が変わっています。` : '四元数はさいころの半分の速さで回ります。']],
+          set: { turn: s },
+        };
+      }
+      if (form === 1) {
+        const k = r.int(0, 2), S = SOL[k];
+        return {
+          q: [`A ${S.en} has ${S.rot} rotations that carry it onto itself. How many unit quaternions give these rotations?`, `${S.ja}を自分自身に重ねる回転は ${S.rot} 個あります。それらを与える単位四元数はいくつありますか。`],
+          a: { type: 'int', v: 2 * S.rot },
+          hint: ['$q$ and $-q$ give the same rotation.', '$q$ と $-q$ は同じ回転を与えます。'],
+          sol: [[`Each rotation comes from exactly two unit quaternions, $q$ and $-q$, so there are $2\\cdot${S.rot} = ${2 * S.rot}$.`, `どの回転もちょうど2つの単位四元数 $q$、$-q$ から得られるので、$2\\cdot${S.rot} = ${2 * S.rot}$ 個です。`], ['They are closed under multiplication and form a group: the binary cover of the rotation group of the solid.', 'これらは掛け算で閉じていて群をなします。立体の回転群の二重の被覆です。']],
+          set: { grp: k },
+        };
+      }
+      const th = r.pick([36, 45, 60, 72, 90, 108, 120, 135, 144, 150, 180, 240, 270, 300]);
+      return {
+        q: [`In the ball picture of $S^3$, the center is $1$ and the outer surface, at radius $1$, is $-1$. How far from the center is $q = \\cos\\tfrac\\theta2 + \\sin\\tfrac\\theta2\\,\\mathbf n$ for a turn by $\\theta = ${th}^\\circ$?`, `$S^3$ の球の図では、中心が $1$、半径 $1$ の外側の表面が $-1$ です。$\\theta = ${th}^\\circ$ の回転の $q = \\cos\\tfrac\\theta2 + \\sin\\tfrac\\theta2\\,\\mathbf n$ は中心からどれだけ離れていますか。`],
+        a: { type: 'num', v: th / 360, tol: 0.002, show: fr(th, 360) },
+        hint: ['The distance is $\\psi/180^\\circ$ with $\\psi = \\theta/2$.', '距離は $\\psi/180^\\circ$ で、$\\psi = \\theta/2$ です。'],
+        sol: [[`$\\psi = ${th / 2}^\\circ$, so the distance is $${th / 2}/180 = ${fr(th, 360)}$ of the radius.`, `$\\psi = ${th / 2}^\\circ$ なので、距離は半径の $${th / 2}/180 = ${fr(th, 360)}$ です。`], [`Its partner $-q$ lies on the other side, $${fr(360 - th, 360)}$ of the radius from the center, so the two are always one radius apart.`, `相手の $-q$ は反対側に、中心から半径の $${fr(360 - th, 360)}$ だけ離れてあり、2つの間隔は常にちょうど半径です。`]],
+        set: { turn: th },
+      };
+    },
+    (r) => {
+      if (r.chance(0.55)) {
+        const s = r.pick([200, 210, 225, 240, 260, 270, 300, 320, 400, 420, 450, 480, 500, 560, 600, 640]), m = s % 360, ang = m > 180 ? 360 - m : m, plus = m <= 180;
+        return {
+          q: [`The quaternion $q = \\cos${s / 2}^\\circ + \\sin${s / 2}^\\circ\\,\\mathbf n$ gives a rotation. Describe it as a turn by an angle between $0^\\circ$ and $180^\\circ$: which angle, about $+\\mathbf n$ (enter $1$) or $-\\mathbf n$ (enter $-1$)?`, `四元数 $q = \\cos${s / 2}^\\circ + \\sin${s / 2}^\\circ\\,\\mathbf n$ が与える回転を、$0^\\circ$ から $180^\\circ$ の角度で表してください。角度はいくつで、軸は $+\\mathbf n$（$1$ と入力）と $-\\mathbf n$（$-1$ と入力）のどちらですか。`],
+          a: { type: 'tuple', v: [ang, plus ? 1 : -1], labels: [['angle (°)', '角度（°）'], ['axis sign', '軸の符号']], tol: 0.01 },
+          hint: ['The turn is twice the angle in $q$; remove full turns, then reverse the axis if more than half a turn is left.', '回転角は $q$ の中の角度の2倍です。1回転分を取り除き、半回転より多く残れば軸を逆にします。'],
+          sol: [[`The angle in $q$ is half the turn, so the turn is $${s}^\\circ$${s > 360 ? `, the same rotation as $${m}^\\circ$` : ''}.`, `$q$ の中の角度は回転角の半分なので、回転角は $${s}^\\circ$ です${s > 360 ? `。これは $${m}^\\circ$ と同じ回転です` : ''}。`], [plus ? `That is at most $180^\\circ$, so it is a turn by $${ang}^\\circ$ about $+\\mathbf n$. The quaternion used here is minus the one with angle $${m / 2}^\\circ$.` : `A turn by $${m}^\\circ$ about $\\mathbf n$ equals a turn by $360^\\circ - ${m}^\\circ = ${ang}^\\circ$ about $-\\mathbf n$.`, plus ? `$180^\\circ$ 以下なので、$+\\mathbf n$ のまわりの $${ang}^\\circ$ の回転です。ここでの四元数は、角度 $${m / 2}^\\circ$ の四元数の符号を変えたものです。` : `$\\mathbf n$ のまわりの $${m}^\\circ$ の回転は、$-\\mathbf n$ のまわりの $360^\\circ - ${m}^\\circ = ${ang}^\\circ$ の回転に等しくなります。`]],
+          set: { turn: s },
+        };
+      }
+      const th = r.pick([60, 72, 90, 120, 144, 180, 240, 270]), tr = clean(2 * Math.cos(rad(th / 2))), ax = r.pick(AX);
+      return {
+        q: [`Find the trace of the $SU(2)$ matrix $U$ for a turn by $${th}^\\circ$ about ${ax.name[0]}, taking the quaternion with $q = \\cos\\tfrac\\theta2 + \\sin\\tfrac\\theta2\\,${ax.t}$.`, `${ax.name[1]}のまわりの $${th}^\\circ$ の回転について、四元数 $q = \\cos\\tfrac\\theta2 + \\sin\\tfrac\\theta2\\,${ax.t}$ に対応する $SU(2)$ 行列 $U$ のトレースを求めてください。`],
+        a: { type: 'num', v: tr, tol: 0.002 },
+        hint: ['The diagonal entries are $w + xi$ and $w - xi$.', '対角成分は $w + xi$ と $w - xi$ です。'],
+        sol: [[`$\\operatorname{tr}U = (w + xi) + (w - xi) = 2w$, whatever the axis.`, `軸が何であっても $\\operatorname{tr}U = (w + xi) + (w - xi) = 2w$ です。`], [`$w = \\cos${th / 2}^\\circ$, so $\\operatorname{tr}U = 2\\cos${th / 2}^\\circ = ${n(tr, 4)}$.`, `$w = \\cos${th / 2}^\\circ$ なので $\\operatorname{tr}U = 2\\cos${th / 2}^\\circ = ${n(tr, 4)}$ です。`], [`The rotation matrix has trace $1 + 2\\cos${th}^\\circ = ${n(1 + 2 * Math.cos(rad(th)), 4)} = (\\operatorname{tr}U)^2 - 1$, which does not see the sign of $U$.`, `回転行列のトレースは $1 + 2\\cos${th}^\\circ = ${n(1 + 2 * Math.cos(rad(th)), 4)} = (\\operatorname{tr}U)^2 - 1$ で、$U$ の符号を区別しません。`]],
+        set: { turn: th },
+      };
+    },
+    (r) => {
+      if (r.chance(0.5)) {
+        const N = r.int(3, 12); let k; do { k = r.int(1, N - 1); } while (gcd(k, N) === N); const o1 = N / gcd(k, N), o2 = 2 * N / gcd(k, 2 * N), th = 360 * k / N, kT = k === 1 ? '' : String(k);
+        return {
+          q: [`$R$ is the rotation by $\\tfrac{${k}}{${N}}$ of a full turn and $q = \\cos\\tfrac{${kT}\\pi}{${N}} + \\sin\\tfrac{${kT}\\pi}{${N}}\\,\\mathbf n$. Find the order of $R$ in $SO(3)$ and the order of $q$ among the unit quaternions.`, `$R$ は1回転の $\\tfrac{${k}}{${N}}$ の回転で、$q = \\cos\\tfrac{${kT}\\pi}{${N}} + \\sin\\tfrac{${kT}\\pi}{${N}}\\,\\mathbf n$ です。$SO(3)$ での $R$ の位数と、単位四元数の群での $q$ の位数を求めてください。`],
+          a: { type: 'tuple', v: [o1, o2], labels: [['order of $R$', '$R$ の位数'], ['order of $q$', '$q$ の位数']], tol: 0 },
+          hint: ['$q^m = \\cos\\tfrac{mk\\pi}{N} + \\sin\\tfrac{mk\\pi}{N}\\,\\mathbf n$ is $1$ only when $mk/N$ is an even integer.', '$q^m = \\cos\\tfrac{mk\\pi}{N} + \\sin\\tfrac{mk\\pi}{N}\\,\\mathbf n$ が $1$ になるのは $mk/N$ が偶数のときだけです。'],
+          sol: [[`$R^m = I$ needs $${kT}m/${N}$ to be an integer, so the order of $R$ is $${N}/\\gcd(${k}, ${N}) = ${o1}$.`, `$R^m = I$ には $${kT}m/${N}$ が整数であることが必要なので、$R$ の位数は $${N}/\\gcd(${k}, ${N}) = ${o1}$ です。`], [`$q^m = 1$ needs $${kT}m/${N}$ to be even, so the order of $q$ is $${2 * N}/\\gcd(${k}, ${2 * N}) = ${o2}$.`, `$q^m = 1$ には $${kT}m/${N}$ が偶数であることが必要なので、$q$ の位数は $${2 * N}/\\gcd(${k}, ${2 * N}) = ${o2}$ です。`], [o2 === 2 * o1 ? `Here $q^{${o1}} = -1$, so $q$ needs twice as many steps.` : `Here $q^{${o1}} = +1$ already, because $R^{${o1}}$ makes an even number of full turns. The other lift $-q$ has order $${2 * o1}$.`, o2 === 2 * o1 ? `ここでは $q^{${o1}} = -1$ なので、$q$ には2倍の歩数が必要です。` : `ここでは $R^{${o1}}$ がちょうど偶数回転になるので、すでに $q^{${o1}} = +1$ です。もう一方の持ち上げ $-q$ の位数は $${2 * o1}$ です。`]],
+          ...(Number.isInteger(th) ? { set: { turn: th } } : {}),
+        };
+      }
+      const k = r.int(0, 2), S = SOL[k], [wT, , cnt, ang, axes, ord] = r.pick(S.cls), neg = wT !== '0' && r.chance(0.4), half = wT === '0';
+      return {
+        q: [`Among the $${2 * S.rot}$ unit quaternions that carry a ${S.en} onto itself, how many have real part $w = ${neg ? '-' : ''}${wT}$?`, `${S.ja}を自分自身に重ねる $${2 * S.rot}$ 個の単位四元数のうち、実部が $w = ${neg ? '-' : ''}${wT}$ のものはいくつありますか。`],
+        a: { type: 'int', v: cnt },
+        hint: [`$w = \\cos\\tfrac\\theta2$, so find the rotations with that angle and count the axes, with both directions.`, `$w = \\cos\\tfrac\\theta2$ なので、その角度の回転を見つけ、軸を両方の向きで数えます。`],
+        sol: [[half ? '$w = 0$ means $\\theta = 180^\\circ$, a half turn.' : `$w = ${wT}$ means $\\theta = ${ang}^\\circ$, a turn about ${ord === 3 ? 'a vertex axis' : 'a face axis'}.${neg ? ' The quaternions with $-w$ are the negatives of these.' : ''}`, half ? '$w = 0$ は $\\theta = 180^\\circ$、つまり半回転です。' : `$w = ${wT}$ は $\\theta = ${ang}^\\circ$、つまり${ord === 3 ? '頂点を通る軸' : '面を通る軸'}のまわりの回転です。${neg ? '$-w$ の四元数はこれらの符号を変えたものです。' : ''}`],
+          [half ? (k === 1 ? '' : `There are $${axes}$ axes of half turns, and each gives $\\mathbf n$ and $-\\mathbf n$ as two different quaternions: $2\\cdot${axes} = ${cnt}$.`) : `There are $${axes}$ such axes, and $+\\mathbf n$ and $-\\mathbf n$ give different rotations: $2\\cdot${axes} = ${cnt}$.`, half ? `半回転の軸は $${axes}$ 本で、それぞれ $\\mathbf n$ と $-\\mathbf n$ が別の四元数になります。$2\\cdot${axes} = ${cnt}$ 個です。` : `そのような軸は $${axes}$ 本あり、$+\\mathbf n$ と $-\\mathbf n$ は別の回転を与えます。$2\\cdot${axes} = ${cnt}$ 個です。`],
+          ['In the ball picture they all lie on one sphere about the center, since the distance depends only on $w$.', '球の図では、距離が $w$ だけで決まるので、これらはすべて中心のまわりの1つの球面上にあります。']],
+        set: { grp: k },
+      };
+    },
+  ];
+
+  /* ---------- 6. composing rotations ---------- */
+  // composite angle 2 gamma (degrees) of turns t1, t2 (degrees) about axes sep degrees apart
+  const cosG = (t1, t2, sep) => Math.cos(rad(t1 / 2)) * Math.cos(rad(t2 / 2)) - Math.sin(rad(t1 / 2)) * Math.sin(rad(t2 / 2)) * Math.cos(rad(sep));
+  const comp = (t1, t2, sep) => 2 * deg(Math.acos(Math.max(-1, Math.min(1, cosG(t1, t2, sep)))));
+  Q['quat-composition'] = [
+    (r) => {
+      if (r.chance(0.5)) {
+        const t1 = r.step(20, 180, 10), t2 = r.step(20, 180, 10), atA = r.chance(0.5);
+        return {
+          q: [`Turn by $${t1}^\\circ$ about $A$, then by $${t2}^\\circ$ about $B$. In the spherical triangle $ABC$ that gives the composite, what is the angle at $${atA ? 'A' : 'B'}$, in degrees?`, `$A$ のまわりに $${t1}^\\circ$、次に $B$ のまわりに $${t2}^\\circ$ 回します。合成を与える球面三角形 $ABC$ で、頂点 $${atA ? 'A' : 'B'}$ の角は何度ですか。`],
+          a: { type: 'num', v: (atA ? t1 : t2) / 2, tol: 0.05 },
+          hint: ['Quaternions carry half-angles, and so do the corners of the triangle.', '四元数には半角が入り、三角形の頂点の角も半角です。'],
+          sol: [[`The corner at $${atA ? 'A' : 'B'}$ is half of the turn there: $${atA ? t1 : t2}^\\circ/2 = ${(atA ? t1 : t2) / 2}^\\circ$.`, `$${atA ? 'A' : 'B'}$ の角はそこでの回転の半分で、$${atA ? t1 : t2}^\\circ/2 = ${(atA ? t1 : t2) / 2}^\\circ$ です。`], [`The third corner $C$ is where the two sides meet, and it is the axis of the composite.`, '2つの辺が交わる3つ目の頂点 $C$ が、合成の軸です。']],
+          set: { t1, t2 },
+        };
+      }
+      const t1 = r.pick([60, 90, 120, 180]), t2 = r.pick([60, 90, 120, 180]), w = clean(cosG(t1, t2, 90));
+      return {
+        q: [`Turn by $${t1}^\\circ$ about the $x$ axis, then by $${t2}^\\circ$ about the $z$ axis. Find the real part of the composite quaternion $q_zq_x$.`, `$x$ 軸のまわりに $${t1}^\\circ$、次に $z$ 軸のまわりに $${t2}^\\circ$ 回します。合成の四元数 $q_zq_x$ の実部を求めてください。`],
+        a: { type: 'num', v: w, tol: 0.002 },
+        hint: ['For perpendicular axes $A\\cdot B = 0$, so only $\\cos\\alpha\\cos\\beta$ is left.', '軸が直交するとき $A\\cdot B = 0$ なので、$\\cos\\alpha\\cos\\beta$ だけが残ります。'],
+        sol: [[`Half-angles $\\alpha = ${t1 / 2}^\\circ$ and $\\beta = ${t2 / 2}^\\circ$, and $A\\cdot B = 0$.`, `半角は $\\alpha = ${t1 / 2}^\\circ$、$\\beta = ${t2 / 2}^\\circ$ で、$A\\cdot B = 0$ です。`], [`$\\cos\\gamma = \\cos${t1 / 2}^\\circ\\cos${t2 / 2}^\\circ = ${n(w, 4)}$, so the composite turns by $2\\gamma = ${n(comp(t1, t2, 90), 5)}^\\circ$.`, `$\\cos\\gamma = \\cos${t1 / 2}^\\circ\\cos${t2 / 2}^\\circ = ${n(w, 4)}$ なので、合成の回転角は $2\\gamma = ${n(comp(t1, t2, 90), 5)}^\\circ$ です。`]],
+        set: { t1, t2, sep: 90, ord: 0 },
+      };
+    },
+    (r) => {
+      if (r.chance(0.6)) {
+        const t1 = r.pick([60, 80, 90, 100, 120, 140, 180]), t2 = r.pick([60, 80, 90, 100, 120, 140, 180]), sep = r.pick([30, 45, 60, 90, 120, 135, 150]), c = clean(cosG(t1, t2, sep)), g2 = comp(t1, t2, sep);
+        return {
+          q: [`Two axes make an angle of $${sep}^\\circ$. Turn by $${t1}^\\circ$ about the first, then by $${t2}^\\circ$ about the second. Find the angle $2\\gamma$ of the composite rotation, in degrees to 1 decimal ($0^\\circ \\le 2\\gamma \\le 360^\\circ$).`, `2つの軸のなす角は $${sep}^\\circ$ です。1つ目のまわりに $${t1}^\\circ$、次に2つ目のまわりに $${t2}^\\circ$ 回します。合成の回転角 $2\\gamma$ を小数第1位まで度で求めてください（$0^\\circ \\le 2\\gamma \\le 360^\\circ$）。`],
+          a: { type: 'num', v: g2, tol: 0.15 },
+          hint: ['$\\cos\\gamma = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta\\,A\\cdot B$ with the half-angles.', '半角を使って $\\cos\\gamma = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta\\,A\\cdot B$ です。'],
+          sol: [[`$\\alpha = ${t1 / 2}^\\circ$, $\\beta = ${t2 / 2}^\\circ$ and $A\\cdot B = \\cos${sep}^\\circ = ${n(clean(Math.cos(rad(sep))), 4)}$.`, `$\\alpha = ${t1 / 2}^\\circ$、$\\beta = ${t2 / 2}^\\circ$、$A\\cdot B = \\cos${sep}^\\circ = ${n(clean(Math.cos(rad(sep))), 4)}$ です。`], [`$\\cos\\gamma = ${n(clean(Math.cos(rad(t1 / 2)) * Math.cos(rad(t2 / 2))), 4)} - ${n(Math.sin(rad(t1 / 2)) * Math.sin(rad(t2 / 2)), 4)}\\cdot(${n(clean(Math.cos(rad(sep))), 4)}) = ${n(c, 4)}$.`, `$\\cos\\gamma = ${n(clean(Math.cos(rad(t1 / 2)) * Math.cos(rad(t2 / 2))), 4)} - ${n(Math.sin(rad(t1 / 2)) * Math.sin(rad(t2 / 2)), 4)}\\cdot(${n(clean(Math.cos(rad(sep))), 4)}) = ${n(c, 4)}$ です。`], [`$\\gamma = ${n(g2 / 2, 5)}^\\circ$, so $2\\gamma = ${n(g2, 5)}^\\circ$, less than the sum $${t1 + t2}^\\circ$.`, `$\\gamma = ${n(g2 / 2, 5)}^\\circ$ なので $2\\gamma = ${n(g2, 5)}^\\circ$ で、和 $${t1 + t2}^\\circ$ より小さくなります。`]],
+          set: { t1, t2, sep, ord: 0 },
+        };
+      }
+      const order = r.sample([0, 1, 2], 2), [i, j] = order, t1 = r.pick([60, 90, 120, 180]), t2 = r.pick([60, 90, 120, 180]), q = qmul(axisAngle(AX[j].v, rad(t2)), axisAngle(AX[i].v, rad(t1))).map(clean), l = Math.hypot(q[1], q[2], q[3]), ax = [q[1] / l, q[2] / l, q[3] / l].map(clean);
+      return {
+        q: [`Turn by $${t1}^\\circ$ about ${AX[i].name[0]}, then by $${t2}^\\circ$ about ${AX[j].name[0]}. Find the unit axis of the composite, with the sign that goes with $q = q_2q_1$ (3 decimals).`, `${AX[i].name[1]}のまわりに $${t1}^\\circ$、次に${AX[j].name[1]}のまわりに $${t2}^\\circ$ 回します。$q = q_2q_1$ に対応する符号で、合成の単位軸を小数第3位まで求めてください。`],
+        a: { type: 'tuple', v: ax, labels: ['$x$', '$y$', '$z$'], tol: 0.003 },
+        hint: ['Multiply the quaternions with the first rotation on the right, then normalize the vector part.', '最初の回転を右に置いて四元数を掛け、ベクトル部を正規化します。'],
+        sol: [[`$q_1 = \\cos${t1 / 2}^\\circ + \\sin${t1 / 2}^\\circ\\,${AX[i].t}$ and $q_2 = \\cos${t2 / 2}^\\circ + \\sin${t2 / 2}^\\circ\\,${AX[j].t}$.`, `$q_1 = \\cos${t1 / 2}^\\circ + \\sin${t1 / 2}^\\circ\\,${AX[i].t}$、$q_2 = \\cos${t2 / 2}^\\circ + \\sin${t2 / 2}^\\circ\\,${AX[j].t}$ です。`], [`$q_2q_1$ has real part $${n(q[0], 4)}$ and vector part $(${q.slice(1).map((x) => n(x, 4)).join(', ')})$, of length $${n(l, 4)}$.`, `$q_2q_1$ の実部は $${n(q[0], 4)}$、ベクトル部は $(${q.slice(1).map((x) => n(x, 4)).join(', ')})$ で長さは $${n(l, 4)}$ です。`], [`Dividing gives the axis $(${ax.map((x) => n(x, 3)).join(', ')})$. In the other order the component along $${AX[j].t}\\times${AX[i].t}$ changes sign.`, `割ると軸は $(${ax.map((x) => n(x, 3)).join(', ')})$ です。逆の順では $${AX[j].t}\\times${AX[i].t}$ 方向の成分の符号が変わります。`]],
+        set: { t1, t2, sep: 90, ord: 0 },
+      };
+    },
+    (r) => {
+      const form = r.int(0, 2);
+      if (form === 0) {
+        const d = r.step(10, 90, 5);
+        return {
+          q: [`Two half turns are made about axes at an angle $\\delta$. Together they turn space by $${2 * d}^\\circ$. Find $\\delta$ in degrees, with $\\delta \\le 90^\\circ$.`, `なす角 $\\delta$ の2つの軸のまわりに半回転を続けて行うと、空間は全体で $${2 * d}^\\circ$ 回ります。$\\delta \\le 90^\\circ$ として $\\delta$ を度で求めてください。`],
+          a: { type: 'num', v: d, tol: 0.05 },
+          hint: ['With $\\alpha = \\beta = 90^\\circ$ the real part of the product is $-\\cos\\delta$.', '$\\alpha = \\beta = 90^\\circ$ のとき、積の実部は $-\\cos\\delta$ です。'],
+          sol: [['A half turn is the pure quaternion of its axis, so $q_Bq_A = BA = -\\cos\\delta + B\\times A$.', '半回転はその軸の純四元数なので、$q_Bq_A = BA = -\\cos\\delta + B\\times A$ です。'], [`This is a turn by $360^\\circ - 2\\delta$ about $B\\times A$, that is by $2\\delta$ about $A\\times B$. So $2\\delta = ${2 * d}^\\circ$ and $\\delta = ${d}^\\circ$.`, `これは $B\\times A$ のまわりの $360^\\circ - 2\\delta$ の回転、つまり $A\\times B$ のまわりの $2\\delta$ の回転です。$2\\delta = ${2 * d}^\\circ$ なので $\\delta = ${d}^\\circ$ です。`], ['Every rotation is therefore a product of two half turns, just as every plane rotation is a product of two reflections.', 'したがってどの回転も2つの半回転の積です。平面の回転がどれも2つの鏡映の積であるのと同じです。']],
+          set: { t1: 180, t2: 180, sep: d, ord: 0 },
+        };
+      }
+      if (form === 1) {
+        const t1 = r.step(60, 180, 20), t2 = r.step(60, 180, 20), sep = r.step(40, 140, 10), E = t1 / 2 + t2 / 2 - comp(t1, t2, sep) / 2;
+        return {
+          q: [`For turns by $${t1}^\\circ$ about $A$ and $${t2}^\\circ$ about $B$, with the axes $${sep}^\\circ$ apart, find the area of the spherical triangle $ABC$ on the unit sphere, in steradians (3 decimals).`, `$A$ のまわりの $${t1}^\\circ$ と $B$ のまわりの $${t2}^\\circ$ の回転で、軸のなす角が $${sep}^\\circ$ のとき、単位球面上の球面三角形 $ABC$ の面積をステラジアンで小数第3位まで求めてください。`],
+          a: { type: 'num', v: rad(E), tol: 0.004 },
+          hint: ['Girard: the area is the angle sum minus $\\pi$. The angles are $\\alpha$, $\\beta$ and $180^\\circ - \\gamma$.', 'ジラールの定理：面積は内角の和から $\\pi$ を引いたものです。角は $\\alpha$、$\\beta$、$180^\\circ - \\gamma$ です。'],
+          sol: [[`$\\cos\\gamma = \\cos${t1 / 2}^\\circ\\cos${t2 / 2}^\\circ - \\sin${t1 / 2}^\\circ\\sin${t2 / 2}^\\circ\\cos${sep}^\\circ = ${n(cosG(t1, t2, sep), 4)}$, so $\\gamma = ${n(comp(t1, t2, sep) / 2, 5)}^\\circ$.`, `$\\cos\\gamma = \\cos${t1 / 2}^\\circ\\cos${t2 / 2}^\\circ - \\sin${t1 / 2}^\\circ\\sin${t2 / 2}^\\circ\\cos${sep}^\\circ = ${n(cosG(t1, t2, sep), 4)}$ なので $\\gamma = ${n(comp(t1, t2, sep) / 2, 5)}^\\circ$ です。`], [`Area $= \\alpha + \\beta + (180^\\circ - \\gamma) - 180^\\circ = \\alpha + \\beta - \\gamma = ${n(E, 5)}^\\circ = ${n(rad(E), 4)}$ sr.`, `面積 $= \\alpha + \\beta + (180^\\circ - \\gamma) - 180^\\circ = \\alpha + \\beta - \\gamma = ${n(E, 5)}^\\circ = ${n(rad(E), 4)}$ sr です。`], ['So the composite turn falls short of the sum of the two turns by exactly twice this area.', 'つまり合成の回転角は、2つの回転角の和よりちょうどこの面積の2倍だけ小さくなります。']],
+          set: { t1, t2, sep, ord: 0 },
+        };
+      }
+      const [t1, t2] = r.pick([[90, 90], [90, 120], [120, 90], [120, 120], [100, 140], [140, 100], [150, 60], [60, 150], [150, 90], [90, 150], [120, 150], [150, 150]]), c = clean(1 / (Math.tan(rad(t1 / 2)) * Math.tan(rad(t2 / 2)))), sep = deg(Math.acos(Math.min(1, c)));
+      return {
+        q: [`Turns by $${t1}^\\circ$ about $A$ and $${t2}^\\circ$ about $B$ are to combine into a half turn. What must the angle between the axes be, in degrees to 1 decimal?`, `$A$ のまわりの $${t1}^\\circ$ と $B$ のまわりの $${t2}^\\circ$ の回転を合成して半回転にしたいとき、軸のなす角は何度でなければなりませんか。小数第1位まで求めてください。`],
+        a: { type: 'num', v: sep, tol: 0.12 },
+        hint: ['A half turn has real part $\\cos\\gamma = 0$.', '半回転の実部は $\\cos\\gamma = 0$ です。'],
+        sol: [['$\\cos\\alpha\\cos\\beta = \\sin\\alpha\\sin\\beta\\cos\\delta$, so $\\cos\\delta = \\cot\\alpha\\cot\\beta$.', '$\\cos\\alpha\\cos\\beta = \\sin\\alpha\\sin\\beta\\cos\\delta$ なので $\\cos\\delta = \\cot\\alpha\\cot\\beta$ です。'], [`$\\cot${t1 / 2}^\\circ\\cot${t2 / 2}^\\circ = ${n(c, 4)}$, so $\\delta = ${n(sep, 4)}^\\circ$.`, `$\\cot${t1 / 2}^\\circ\\cot${t2 / 2}^\\circ = ${n(c, 4)}$ なので $\\delta = ${n(sep, 4)}^\\circ$ です。`], ['In the triangle this is a right angle at $C$, and the relation is one of Napier\'s rules for right spherical triangles.', '三角形では $C$ が直角になる場合で、この関係は直角球面三角形についてのネイピアの規則の1つです。']],
+        ...(sep >= 5 && Math.abs(sep - Math.round(sep)) < 1e-6 ? { set: { t1, t2, sep: Math.round(sep), ord: 0 } } : {}),
+      };
+    },
+  ];
 })();
