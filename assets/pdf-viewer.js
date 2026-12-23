@@ -14,20 +14,25 @@ const root=document.querySelector('[data-pdfv]');
 const params=new URLSearchParams(location.search);
 let file=params.get('f')||'';
 try{file=new URL(file,location.origin).pathname}catch{file=''}
-const valid=/^\/[^?#]*\.pdf$/i.test(file)&&!file.includes('..')&&!file.startsWith('//');
 const embedded=window.self!==window.top;
+// The friends area hands over a document it has just decrypted, as a blob on
+// this origin, through its own window. Nothing about it goes in the address.
+let handed=null;
+if(embedded&&params.get('d')==='parent')try{const h=window.parent.isegoriaDocument;if(h&&h.url.startsWith('blob:'+location.origin+'/'))handed=h}catch{}
+if(handed)file=handed.url;
+const valid=!!handed||(/^\/[^?#]*\.pdf$/i.test(file)&&!file.includes('..')&&!file.startsWith('//'));
 
 const icon=d=>`<svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
 const I={back:icon('<path d="M12 4 6 10l6 6"/>'),prev:icon('<path d="M5 12l5-5 5 5"/>'),next:icon('<path d="M5 8l5 5 5-5"/>'),minus:icon('<path d="M5 10h10"/>'),plus:icon('<path d="M5 10h10M10 5v10"/>'),fit:icon('<path d="M3 7V4h3M17 7V4h-3M3 13v3h3M17 13v3h-3"/>'),down:icon('<path d="M10 3v10M6 9l4 4 4-4M4 16h12"/>'),ext:icon('<path d="M11 4h5v5M16 4l-7 7M14 12v4H4V6h4"/>')};
 
 function prettyName(p){return decodeURIComponent(p.split('/').pop()).replace(/\.pdf$/i,'').replace(/[-_](?:bilingual|en|ja|english|japanese)$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/,c=>c.toUpperCase())}
 const langTag=(()=>{const s=file.toLowerCase();if(/[-_]bilingual\.pdf$/.test(s))return ja?'日英対訳':'English and Japanese';if(/[-_](ja|japanese)\.pdf$/.test(s))return ja?'日本語':'Japanese';return ''})();
-const given=(params.get('t')||'').slice(0,200);
-const fileName=decodeURIComponent(file.split('/').pop()||'document.pdf');
+const given=(handed?handed.title:params.get('t')||'').slice(0,200);
+const fileName=(handed?handed.name:decodeURIComponent(file.split('/').pop()||'document.pdf')).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 
 // Keep the language switch on the same document.
 const lang=document.querySelector('#ig-header .ig-language');
-if(lang&&valid)lang.href=(ja?'/pdf/':'/ja/pdf/')+'?f='+encodeURIComponent(file);
+if(lang&&valid&&!handed)lang.href=(ja?'/pdf/':'/ja/pdf/')+'?f='+encodeURIComponent(file);
 
 let backHref=ja?'/ja/':'/';
 try{const r=new URL(document.referrer);if(r.origin===location.origin&&!r.pathname.match(/^\/(ja\/)?pdf\//))backHref=r.pathname+r.search+r.hash}catch{}
@@ -56,8 +61,8 @@ try{doc=await task.promise}catch(e){console.error(e);fail(T.fail);throw e}
 const n=doc.numPages;
 $('[data-count]').textContent=`${T.of} ${n}`;
 try{const meta=await doc.getMetadata();const t=(meta.info&&meta.info.Title||'').trim();if(!given&&t&&!/^(untitled|microsoft word|document)/i.test(t)&&!/\.(tex|dvi|pdf)$/i.test(t))$('[data-title]').textContent=t}catch{}
-document.title=$('[data-title]').textContent+' · '+(ja?'PDF':'PDF reader')+' · Isegoria';
-$('[data-sub]').textContent=[langTag,T.pages(n),fileName].filter(Boolean).join(' · ');
+if(!handed)document.title=$('[data-title]').textContent+' · '+(ja?'PDF':'PDF reader')+' · Isegoria';
+$('[data-sub]').textContent=[langTag,T.pages(n),handed?handed.name:fileName].filter(Boolean).join(' · ');
 
 const first=await doc.getPage(1);const v1=first.getViewport({scale:1});base={w:v1.width,h:v1.height};
 status.remove();

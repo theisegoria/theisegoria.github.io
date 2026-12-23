@@ -79,7 +79,7 @@ def is_research(route):
 
 def category(route,ja=False):
     r=route.removeprefix('/ja')
-    if r in ['/math-encyclopedia/','/','/index.html','/about.html','/projects.html','/library.html','/404.html','/software/','/research/'] or r.startswith('/pdf/'):return None
+    if r in ['/math-encyclopedia/','/','/index.html','/about.html','/projects.html','/library.html','/404.html','/software/','/research/'] or r.startswith(('/pdf/','/friends/')):return None
     # Reference sheets is its own section, checked before the encyclopedia so only one nav item is current.
     if r.startswith('/sheets/'):return ('参考シート' if ja else 'Reference sheets',('/ja' if ja else '')+'/sheets/')
     if is_math(route):return ('数学百科事典' if ja else 'Math encyclopedia',('/ja' if ja else '')+'/math-encyclopedia/')
