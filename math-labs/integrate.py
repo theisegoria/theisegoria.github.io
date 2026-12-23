@@ -26,12 +26,14 @@ for t in data:
     route = '/' + t['slug'] + '/'
     if not any(e['route'] == route for e in entries):
         e = dict(title=t['title'][0], title_ja=t['title'][1], route=route, route_ja='/ja' + route,
-                 description=t['description'][0], description_ja=t['description'][1], group=t['group'])
+                 description=t['description'][0].split('\n\n')[0], description_ja=t['description'][1].split('\n\n')[0], group=t['group'])
         part = t.get('part') or queued_part.get(t['slug'])
-        if t['group'] == 'physics' and part:
+        if part:
             e['part'] = part
         e['added'] = datetime.datetime.now().astimezone().isoformat(timespec='seconds')[:19]
-        entries.append(e)
+        # beside its subgroup: this order is also Previous and Next
+        near = [i for i, x in enumerate(entries) if x['group'] == e['group'] and x.get('part') == e.get('part')] or [i for i, x in enumerate(entries) if x['group'] == e['group']]
+        entries.insert(near[-1] + 1 if near else len(entries), e)
         added += 1
 p.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n')
 

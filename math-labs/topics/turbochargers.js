@@ -116,7 +116,7 @@
         { k: T('density: without, with intercooler', '密度：インタークーラーなし、あり'), v: tx`\(\times${fmt(d0, 2)},\ \times${fmt(d1, 2)}\)`, tone: 'key' },
         { k: T('the intercooler adds', 'インタークーラーによる増加'), v: tx`\(${fmt(100 * (d1 / d0 - 1), 0)}\ \%\)`, tone: 'good' },
         { k: T('work to compress each kilogram', '1 kg を圧縮する仕事'), v: tx`\(${fmt(work(v.pr, v.eta) / 1000, 0)}\ \mathrm{kJ}\)` },
-      ], T('Cooler charge is also safer charge: petrol and air that start hotter are more likely to ignite by themselves before the spark, which is the limit on how much boost an engine can use.', '冷たい混合気は、安全な混合気でもあります。最初から熱いガソリンと空気は、点火の前にひとりでに燃えやすくなります。これが、エンジンが使える過給圧の限界を決めます。'));
+      ], T('Cooler charge is also safer charge: gasoline and air that start hotter are more likely to ignite by themselves before the spark, which is the limit on how much boost an engine can use.', '冷たい混合気は、安全な混合気でもあります。最初から熱いガソリンと空気は、点火の前にひとりでに燃えやすくなります。これが、エンジンが使える過給圧の限界を決めます。'));
     },
   };
 

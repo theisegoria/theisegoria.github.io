@@ -60,7 +60,7 @@
     const actions=header.querySelector('.ig-header-actions');let mobile=null;
     if(actions){mobile=button.cloneNode(true);mobile.classList.add('ig-search-compact');mobile.setAttribute('aria-label',t('Search','検索'));actions.prepend(mobile)}
     const dialog=document.createElement('dialog');dialog.className='ig-search-dialog';dialog.setAttribute('aria-label',t('Search this site','サイト内検索'));
-    dialog.innerHTML='<form method="dialog" class="ig-search-form"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="'+t('Search every page: a topic, a device, a word','すべてのページから探す：分野、機器、ことば')+'" aria-label="'+t('Search','検索')+'" aria-controls="ig-search-results"><button class="ig-search-close" value="close" aria-label="'+t('Close','閉じる')+'">Esc</button></form><div class="ig-search-status" role="status"></div><ul id="ig-search-results" role="listbox"></ul><p class="ig-search-foot">'+t('↑ ↓ to move · Enter to open · <a href="'+home+'library.html">Browse the whole library</a>','↑ ↓ で移動 · Enter で開く · <a href="'+home+'library.html">全コンテンツの一覧</a>')+'</p>';
+    dialog.innerHTML='<form method="dialog" class="ig-search-form"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="'+(matchMedia('(max-width:760px)').matches?t('Search every page','すべてのページから探す'):t('Search every page: a topic, a device, a word','すべてのページから探す：分野、機器、ことば'))+'" aria-label="'+t('Search','検索')+'" aria-controls="ig-search-results"><button class="ig-search-close" value="close" aria-label="'+t('Close','閉じる')+'">Esc<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form><div class="ig-search-status" role="status"></div><ul id="ig-search-results" role="listbox"></ul><p class="ig-search-foot">'+t('↑ ↓ to move · Enter to open · <a href="'+home+'library.html">Browse the whole library</a>','↑ ↓ で移動 · Enter で開く · <a href="'+home+'library.html">全コンテンツの一覧</a>')+'</p>';
     document.body.append(dialog);
     const input=dialog.querySelector('input'),list=dialog.querySelector('ul'),status=dialog.querySelector('.ig-search-status');
     const quick=[[t('Math encyclopedia','数学百科事典'),t('Every subject, with experiments','すべての分野と実験'),home+'math-encyclopedia/'],[t('Knowledge graph','知識グラフ'),t('How the topics connect','項目どうしのつながり'),home+'math-encyclopedia/graph.html'],[t('Reference sheets','参考シート'),t('Print-and-keep summaries','印刷して手元に置く要約'),home+'sheets/'],[t('Software','ソフトウェア'),t('My open-source projects','オープンソースのプロジェクト'),home+'projects.html'],[t('Library','全コンテンツ'),t('Everything, filterable','すべてを絞り込んで探す'),home+'library.html']];
@@ -144,6 +144,35 @@
     const fit=()=>navs.forEach(n=>n.toggleAttribute('data-overflow',n.scrollWidth>n.clientWidth+1&&n.scrollLeft+n.clientWidth<n.scrollWidth-4));
     fit();addEventListener('resize',fit);navs.forEach(n=>n.addEventListener('scroll',fit,{passive:true}));
   }
-  function start(){ready();try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  // Long display equations on pages with their own KaTeX: broken over several lines when one does not fit the screen.
+  function mathFit(){
+    let on=false;const look=()=>{if(on||!window.katex)return;const wide=[...document.querySelectorAll('.katex-display')].some((e)=>!e.closest('[data-tex]')&&(e.scrollWidth>e.clientWidth+1||e.querySelector('.katex-html')?.getBoundingClientRect().width>e.clientWidth+1));if(!wide)return;on=true;const x=document.createElement('script');x.src='/assets/math-fit.js?v=4';document.head.append(x)};
+    addEventListener('load',()=>[0,600,2000].forEach((t)=>setTimeout(look,t)));addEventListener('resize',look);document.addEventListener('toggle',()=>setTimeout(look,60),true);
+  }
+  /* Phone: a table that would scroll sideways becomes stacked rows, each value beside its column heading. */
+  function tables(){
+    const m=matchMedia('(max-width:760px)');
+    const heads=(t)=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r&&r.cells.length>1?[...r.cells]:null};
+    const fit=()=>{for(const t of document.querySelectorAll('main table')){
+      if(!m.matches){t.classList.remove('ig-stack');continue}
+      if(t.classList.contains('ig-stack')||!t.getClientRects().length||t.closest('.katex,[data-no-stack]')||t.querySelector('[rowspan]:not([rowspan="1"])'))continue;
+      let e=t,wide=t.getBoundingClientRect().right>innerWidth+2;while(!wide&&e&&e!==document.body){wide=e.scrollWidth>e.clientWidth+2&&/auto|scroll|hidden|clip/.test(getComputedStyle(e).overflowX);e=e.parentElement}
+      const h=wide&&heads(t);if(!h)continue;const row=h[0].parentElement;row.classList.add('ig-stack-head');
+      for(const r of t.rows){if(r===row)continue;let i=0;for(const c of r.cells){const n=c.colSpan,k=i;i+=n;if(c.dataset.label!==undefined)continue;c.dataset.label=n>=h.length?'':h.slice(k,k+n).map((x)=>x.textContent.trim().replace(/\s+/g,' ')).join(', ');if(c.childNodes.length>1){const d=document.createElement('div');d.append(...c.childNodes);c.append(d)}c.setAttribute('role',c.tagName==='TH'?'rowheader':'cell')}r.setAttribute('role','row')}
+      t.setAttribute('role','table');t.classList.add('ig-stack');
+    }};
+    fit();addEventListener('load',()=>setTimeout(fit,300));addEventListener('resize',fit);document.addEventListener('toggle',()=>setTimeout(fit,30),true);
+  }
+  // Phone: no running text under 13 px on the older pages. Labels placed over a drawing keep their size.
+  function legible(){
+    if(!matchMedia('(max-width:760px)').matches||document.querySelector('.math-wrap'))return;
+    for(const e of document.querySelectorAll('main *')){
+      if(e.style.fontSize||!e.firstChild||![...e.childNodes].some((n)=>n.nodeType===3&&n.data.trim())||e.closest('svg,canvas,.katex,.ig-canvas-math,script,style,sup,sub,[data-keep-size]'))continue;
+      if(parseFloat(getComputedStyle(e).fontSize)>=13)continue;
+      let a=e,over=false;while(a&&a.tagName!=='MAIN'){if(/absolute|fixed/.test(getComputedStyle(a).position)){over=true;break}a=a.parentElement}
+      if(!over)e.style.fontSize='13px';
+    }
+  }
+  function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

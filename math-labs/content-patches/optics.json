@@ -1,8 +1,8 @@
 {
  "lens": {
   "body": [
-   "Drag the object arrow along the axis, or drag the focal point F′. Three principal rays are traced from the tip of the object, each bent by the thin-lens rule, and a faint fan of other rays shows that every ray from that point meets again at the image. Move the object inside the focal length and the outgoing rays diverge: the image becomes virtual, found by extending them backwards. The graph below follows the image distance as the object moves.",
-   "物体の矢印を軸に沿ってドラッグするか、焦点 F′ をドラッグしてください。物体の先端から3本の主要な光線を薄レンズの規則で曲げて描き、薄い光線の束で、その点から出たすべての光線が像で再び集まることを示します。物体を焦点距離より内側に入れると出ていく光線は広がり、逆向きに延長して得られる虚像になります。下のグラフは物体を動かしたときの像距離を追います。"
+   "Three principal rays are traced from the tip of the object, each bent by the thin-lens rule, and a faint fan of other rays shows that every ray from that point meets again at the image.\n\nTry: Drag the object arrow along the axis, or drag the focal point F′.\n\nMove the object inside the focal length and the outgoing rays diverge: the image becomes virtual, found by extending them backwards. The graph below follows the image distance as the object moves.",
+   "物体の先端から3本の主要な光線を薄レンズの規則で曲げて描き、薄い光線の束で、その点から出たすべての光線が像で再び集まることを示します。\n\n試す：物体の矢印を軸に沿ってドラッグするか、焦点 F′ をドラッグしてください。\n\n物体を焦点距離より内側に入れると出ていく光線は広がり、逆向きに延長して得られる虚像になります。下のグラフは物体を動かしたときの像距離を追います。"
   ],
   "example": [
    "With f = 2 and d_o = 5, d_i = 10/3 ≈ 3.33 and m ≈ −0.67: beyond 2f the image is real, inverted and reduced.",
@@ -58,10 +58,26 @@
    "2. スリットの干渉"
   ],
   "body": [
-   "Light of one wavelength passes through N narrow slits. The upper picture adds the waves from every slit and shows the time-averaged intensity: bright bands leave the slits along the directions where the path difference is a whole number of wavelengths. The graph shows the exact far-field intensity, the product of the multi-slit factor and the single-slit envelope, and the strip above it is what a distant screen would show. Change the wavelength, the slit spacing, the slit width and the number of slits.",
-   "単一波長の光が N 本の細いスリットを通ります。上の図は各スリットからの波を足し合わせた時間平均強度で、光路差が波長の整数倍になる方向に明るい帯が伸びます。グラフは多スリット因子と単スリットの包絡線の積である厳密な遠方強度で、その上の帯は遠くのスクリーンに映る模様です。波長、スリット間隔、スリット幅、スリットの数を変えてください。"
+   "Light of one wavelength passes through N narrow slits. The upper picture adds the waves from every slit and shows the time-averaged intensity: bright bands leave the slits along the directions where the path difference is a whole number of wavelengths. The graph shows the exact far-field intensity, the product of the multi-slit factor and the single-slit envelope, and the strip above it is what a distant screen would show.\n\nTry: Change the wavelength, the slit spacing, the slit width and the number of slits.",
+   "単一波長の光が N 本の細いスリットを通ります。上の図は各スリットからの波を足し合わせた時間平均強度で、光路差が波長の整数倍になる方向に明るい帯が伸びます。グラフは多スリット因子と単スリットの包絡線の積である厳密な遠方強度で、その上の帯は遠くのスクリーンに映る模様です。\n\n試す：波長、スリット間隔、スリット幅、スリットの数を変えてください。"
   ],
-  "formula": "d\\sin\\theta=m\\lambda,\\qquad \\frac{I}{I_0}=\\Big(\\frac{\\sin\\beta}{\\beta}\\Big)^2\\Big(\\frac{\\sin(N\\varphi/2)}{N\\sin(\\varphi/2)}\\Big)^2,\\quad \\varphi=\\frac{2\\pi d\\sin\\theta}{\\lambda},\\ \\beta=\\frac{\\pi a\\sin\\theta}{\\lambda}",
+  "formula": [
+   [
+    "Bright directions",
+    "明るい方向",
+    "d\\sin\\theta=m\\lambda"
+   ],
+   [
+    "Far-field intensity",
+    "遠方の強度",
+    "\\frac{I}{I_0}=\\Big(\\frac{\\sin\\beta}{\\beta}\\Big)^2\\Big(\\frac{\\sin(N\\varphi/2)}{N\\sin(\\varphi/2)}\\Big)^2"
+   ],
+   [
+    "Phases",
+    "位相",
+    "\\begin{aligned}\\varphi&=\\frac{2\\pi d\\sin\\theta}{\\lambda}\\\\\\ \\beta&=\\frac{\\pi a\\sin\\theta}{\\lambda}\\end{aligned}"
+   ]
+  ],
   "example": [
    "With λ = 550 nm and d = 2.5 µm, sin θ₁ = 0.22, so the first bright order is at about 12.7°.",
    "λ = 550 nm、d = 2.5 µm なら sin θ₁ = 0.22 で、1次の明線は約 12.7° です。"
@@ -137,10 +153,21 @@
  },
  "polarization": {
   "body": [
-   "Unpolarized light passes a vertical polarizer and then an analyzer at angle θ. Drag the analyzer's handle. The field that survives the first filter is projected onto the analyzer axis, so its amplitude is multiplied by cos θ and the intensity by cos²θ, which is Malus’s law. Then insert a third filter halfway between them: crossed filters that block everything start passing light again.",
-   "非偏光の光が鉛直な偏光子を通り、次に角度 θ の検光子を通ります。検光子のハンドルをドラッグしてください。最初のフィルターを通った電場は検光子の軸に射影されるので、振幅は cos θ 倍、強度は cos²θ 倍になります。これがマリュスの法則です。次に2枚の間に3枚目のフィルターを入れると、すべてを遮っていた直交フィルターが再び光を通します。"
+   "Unpolarized light passes a vertical polarizer and then an analyzer at angle θ.\n\nTry: Drag the analyzer's handle.\n\nThe field that survives the first filter is projected onto the analyzer axis, so its amplitude is multiplied by cos θ and the intensity by cos²θ, which is Malus’s law. Then insert a third filter halfway between them: crossed filters that block everything start passing light again.",
+   "非偏光の光が鉛直な偏光子を通り、次に角度 θ の検光子を通ります。\n\n試す：検光子のハンドルをドラッグしてください。\n\n最初のフィルターを通った電場は検光子の軸に射影されるので、振幅は cos θ 倍、強度は cos²θ 倍になります。これがマリュスの法則です。次に2枚の間に3枚目のフィルターを入れると、すべてを遮っていた直交フィルターが再び光を通します。"
   ],
-  "formula": "I=I_0\\cos^2\\theta,\\qquad I_{\\text{3 filters}}=I_0\\cos^4(\\theta/2)",
+  "formula": [
+   [
+    "Malus's law",
+    "マリュスの法則",
+    "I=I_0\\cos^2\\theta"
+   ],
+   [
+    "With a third filter",
+    "3枚目を入れた場合",
+    "I_{\\text{3 filters}}=I_0\\cos^4(\\theta/2)"
+   ]
+  ],
   "example": [
    "Crossed polarizers transmit no light in the ideal model; with a third filter at 45° between them, I = I₀/4.",
    "理想的には直交した偏光子は光を通しません。間に 45° の3枚目を入れると I = I₀/4 になります。"

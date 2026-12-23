@@ -125,9 +125,22 @@ html[lang="ja"] .lab-heading p,html[lang="ja"] .lab-explanation p{line-height:1.
 .ig-search-dialog li[aria-selected=true] .ig-search-title{color:var(--c-accent)}
 .ig-search-title{font:17px/1.3 var(--f-serif)}
 .ig-search-desc{grid-column:1/-1;font:var(--t-small)/1.45 var(--f-serif);color:var(--c-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ig-search-tag{grid-row:1;grid-column:2;align-self:center;font:10px var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c-faint);border:1px solid var(--c-rule);border-radius:999px;padding:2px 8px}
+.ig-search-tag{grid-row:1;grid-column:2;align-self:center;font:11px var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c-faint);border:1px solid var(--c-rule);border-radius:999px;padding:2px 8px}
 .ig-search-foot{margin:0;padding:10px 18px;border-top:1px solid var(--c-rule);font:var(--t-meta) var(--f-sans);color:var(--c-muted)}
 .ig-search-foot a{color:inherit}
+.ig-search-close svg{display:none}
+/* phone: the whole screen, the field on top, large rows, no keyboard hints */
+@media (max-width:760px){
+ .ig-search-dialog{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+ .ig-search-form{padding:var(--s-2) var(--s-2) var(--s-2) var(--s-4);gap:var(--s-2)}
+ .ig-search-form input{min-height:48px;font-size:19px}
+ .ig-search-close{width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;font-size:0;color:var(--c-ink)}.ig-search-close svg{display:block}
+ .ig-search-status{padding:var(--s-3) var(--s-4) var(--s-1);font-size:13px}
+ .ig-search-dialog ul{padding:0 var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom))}
+ .ig-search-dialog li a{min-height:64px;align-content:center;padding:var(--s-3) 0;border-radius:0;border-bottom:1px solid var(--c-rule)}
+ .ig-search-dialog li[aria-selected=true] a{background:none}.ig-search-dialog li[aria-selected=true] .ig-search-title{color:inherit}
+ .ig-search-title{font-size:18px}.ig-search-desc{font-size:15px}.ig-search-tag,.ig-search-foot{display:none}
+}
 
 /* ---------- page-to-page transitions ---------- */
 @view-transition{navigation:auto}
@@ -142,3 +155,29 @@ html[lang="ja"] .lab-heading p,html[lang="ja"] .lab-explanation p{line-height:1.
 @keyframes ig-vt-in{from{opacity:0;transform:translateY(6px)}}
 
 @media print{#ig-header,#ig-breadcrumb,#ig-footer,.ig-skip,.ig-page-nav{display:none!important}html.ig-spy .ig-page-nav{position:static}}
+
+/* ---------- phone: tables as stacked rows, touch targets, smallest text ---------- */
+@media (max-width:760px){
+ main table.ig-stack,main table.ig-stack :is(tbody,thead,tfoot){display:block;width:100%;min-width:0;max-width:none}
+ main table.ig-stack>caption{display:block;width:auto;text-align:left;padding-bottom:var(--s-3)}
+ main table.ig-stack{border:0;background:none;overflow:visible}
+ main table.ig-stack .ig-stack-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ main table.ig-stack tr{display:block;padding:var(--s-3) 0;border:0;border-top:1px solid var(--c-rule);background:none}
+ main table.ig-stack tr:last-child{border-bottom:1px solid var(--c-rule)}
+ main table.ig-stack :is(td,th){display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:var(--s-3);width:auto;min-width:0;max-width:none;padding:var(--s-1) 0;border:0;text-align:left;white-space:normal;position:static;background:none;font-size:max(1rem,16px);line-height:1.5;overflow-wrap:anywhere}
+ main table.ig-stack :is(td,th)::before{content:attr(data-label);font:var(--t-meta)/1.6 var(--f-sans);color:inherit;opacity:.74;text-transform:none;letter-spacing:0;overflow-wrap:break-word}
+ main table.ig-stack :is(td,th)>*{justify-self:start;min-width:0}
+ main table.ig-stack :is(td,th)[data-label=""]{display:block}main table.ig-stack :is(td,th)[data-label=""]::before{display:none}
+ main table.ig-stack tr>:first-child{display:block;font-weight:500;color:inherit;opacity:1;padding-bottom:var(--s-2)}
+ main table.ig-stack tr>:first-child::before{display:none}
+ main table.ig-stack td:empty{display:none}
+}
+@media (pointer:coarse){
+ main :is(button,select,summary,[role=tab]):not(.lab3d-reset,.katex *,.lab-seg button){min-height:44px}
+ main input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]){min-height:44px;font-size:max(1em,16px)}
+ main :is(select,textarea){font-size:max(1em,16px)}
+ main input[type=range]{min-height:44px}
+ main :is(nav,.links,.tail) a{min-height:44px;display:inline-flex;align-items:center}
+ main :is(label:has(> input[type=checkbox]),label:has(> input[type=radio])){min-height:44px;display:inline-flex;align-items:center;gap:.5em}
+}
+

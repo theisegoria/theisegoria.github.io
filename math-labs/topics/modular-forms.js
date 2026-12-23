@@ -384,7 +384,7 @@
         : T(tx`\(y^{${k / 2}}\,${F0.tex}(iy)\) against \(\log y\), summed straight from the \(q\)-series. Weight \(${k}\) and \(S\) give \(${F0.tex}(i/y)=(iy)^{${k}}${F0.tex}(iy)\), so the curve is ${fi === 1 ? 'antisymmetric' : 'symmetric'} about \(y=1\)${fi === 1 ? tx`, which forces \(E_6(i)=0\)` : ''}.`, tx`\(q\) 級数から直接計算した \(y^{${k / 2}}\,${F0.tex}(iy)\) を \(\log y\) に対して描いたものです。重さ \(${k}\) と \(S\) から \(${F0.tex}(i/y)=(iy)^{${k}}${F0.tex}(iy)\) となるので、曲線は \(y=1\) について${fi === 1 ? '反対称で、そのため \\(E_6(i)=0\\) となります' : '対称です'}。`));
       const g2 = L.h('div', '', c2), leg = L.h('div', '', ctx.host);
 
-      // domain colouring
+      // domain coloring
       const col = (w) => { const m = cabs(w); return Number.isFinite(m) ? L.cmaps.phase(Math.atan2(w[1], w[0]), m) : [128, 128, 128]; };
       let f;
       if (view === 0) {

@@ -378,7 +378,7 @@
           const [a, b] = st.run.at(st.tStatic), F = hoopForces(a, b, R, Om), p = [Math.sin(a), -Math.cos(a)];
           f.arrow(p, [p[0] + p[0] * F.Nr * st.fs, p[1] + p[1] * F.Nr * st.fs], { c: 'c1', w: 2.6 });
           f.handle(p[0], p[1], { c: 'hl', label: tx`\(\theta\)`, onDrag: (x, y) => ctx.set('th0', Math.round(clamp(Math.atan2(x, -y) / DEG, -175, 175))) });
-          L.h('p', 'lab-cap', st.v3, T('The hoop seen face on, in its own rotating plane.', '輪を正面から、輪とともに回る面の中で見た図です。'));
+          L.setText(st.cap1, T(tx`The hoop seen face on, in its own rotating plane; the dashed line is the vertical axis it turns about. Teal dots are the equilibria, hollow where unstable. The gold point is the bead at one instant of its motion, and the blue arrow is \(N_r\), the hoop's force on it in this plane. Drag the bead to release it somewhere else.`, tx`輪を正面から、輪とともに回る面の中で見た図です。破線は回転の鉛直軸です。青緑の点は平衡点で、不安定なものは白抜きです。金色の点は運動のある瞬間のビーズ、青い矢印はこの面内で輪がビーズに及ぼす力 \(N_r\) です。ビーズをドラッグすると別の位置から放せます。`));
         },
       });
       if (!st.__v3 && st.run) st.dot2d(...st.run.at(st.tStatic));

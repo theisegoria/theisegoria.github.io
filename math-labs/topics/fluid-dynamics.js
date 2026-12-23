@@ -97,7 +97,7 @@
           for (const s of [-0.66, -0.33, 0, 0.33, 0.66]) f.dot(x, s * A(x), { c: 'hl', r: 3.2, layer: 'dyn' });
         }
       }, { autoplay: true });
-      L.h('p', 'lab-cap', ctx.host, T('Along the centreline: static pressure falls exactly as the dynamic pressure rises', '中心線に沿って：静圧は動圧が増えた分だけ下がります'));
+      L.h('p', 'lab-cap', ctx.host, T('Along the centerline: static pressure falls exactly as the dynamic pressure rises', '中心線に沿って：静圧は動圧が増えた分だけ下がります'));
       const dp = Math.abs(p1 - p2), ym = Math.max(1, dp * 1.25);
       const g = L.fig(ctx.host, { x: [0, 10], y: [-ym, ym], aspect: 0.34, maxH: 260, xlabel: T('position along the pipe', '管に沿った位置'), ylabel: T('change from inlet (kPa)', '入口からの変化 (kPa)') });
       g.hline(0, { c: 'ink', w: 1.8, dash: '6 4' });

@@ -16,12 +16,11 @@ VERSION=hashlib.sha256((ROOT/'assets/site-shell.css').read_bytes()+(ROOT/'assets
 TOKENS_VERSION=hashlib.sha256((ROOT/'assets/tokens.css').read_bytes()).hexdigest()[:10]
 HEAD_START='<!-- ISEGORIA:HEAD -->'; HEAD_END='<!-- /ISEGORIA:HEAD -->'
 TOKENS_START='<!-- ISEGORIA:TOKENS -->'; TOKENS_END='<!-- /ISEGORIA:TOKENS -->'
-# The site's two web fonts, loaded once, with the axes actually used.
-FONTS='https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap'
+# The site's two web fonts, served from /assets/fonts/ (no request to another site).
+FONTS_VERSION=hashlib.sha256((ROOT/'assets/fonts/fonts.css').read_bytes()).hexdigest()[:10]
 TOKENS=f'''{TOKENS_START}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v={FONTS_VERSION}">
 <link rel="stylesheet" href="/assets/tokens.css?v={TOKENS_VERSION}">
 {TOKENS_END}'''
 

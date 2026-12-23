@@ -128,6 +128,27 @@ point, the moving particle), `ink`, `muted`, `plate` (figure background),
 `pos`/`neg` (warm/cool for signed quantities). A legend for every figure with
 more than one series.
 
+## Equations, paragraphs and order (December 2026)
+
+Every experiment reads in this order: the opening paragraph, a "Try this" line, the figure, its readouts, the controls,
+the rest of the argument, the equations, worked example, watch out, practice, source. `formula.py` writes it.
+
+- **Text.** `body` and `description` are split at blank lines into paragraphs, 40 to 110 words each, broken where an idea
+  ends. The first paragraph is the opening idea, 30 to 80 words. A paragraph that starts with `Try: ` (Japanese `試す：`)
+  is one or two sentences telling the reader what to do with the figure; it is printed above the figure.
+- **Equations.** `formula` is one TeX string, or a list with one item per equation: `r'\TeX'` or
+  `('Energy', 'エネルギー', r'\TeX')`. One equation per line, never chained with `\quad`. A condition such as \(n\ge1\)
+  stays with its equation. Steps of one derivation, and sister equations, go in one item as
+  `\begin{aligned} a&=b\\&=c \end{aligned}`, lined up on the relation sign. Names are one to four plain words.
+- **Fit.** Every equation fits 350 px at phone size (about 38 plain characters). Break a longer one by hand before a
+  relation sign or a + or −, and indent the continuation (`\\&\quad{}-...`). No smaller type, no sideways scrolling.
+- An inline formula too long for a phone line goes in `formula`. Write `'` for a prime, never a bare `\prime`.
+- `python3 -m http.server 8785 & NODE_PATH=$(npm root -g) node tools/check-fit.cjs <slug>` must report 0 and 0: it opens
+  the page at 390 and 1280 px in both languages and lists any equation or page wider than its box. Add `--touch` for
+  44 px targets and the 13 px minimum.
+- Captions (`p.lab-cap`) are moved under their figure. An object that is really black (a black hole, an opaque screen)
+  uses the color `void`, not `ink`, which turns white in the dark theme.
+
 ## Controls and content
 
 Controls, texts and formulas come from the page HTML, which is generated from
@@ -137,8 +158,8 @@ change an experiment's text, formula or controls, write
 
 ```json
 { "lab-id": {
-    "body": ["English text.", "日本語の本文です。"],
-    "formula": "\\TeX",
+    "body": ["Opening idea.\n\nTry: Drag the gold point.\n\nThe rest.", "導入。\n\n試す：金色の点をドラッグしてください。\n\n続き。"],
+    "formula": [["Energy", "エネルギー", "\\TeX"], "\\TeX"],
     "params": [["key","English label","日本語ラベル",min,max,step,default],
                ["mode","Mode","モード",0,2,1,0,[["Euler","オイラー"],["RK4","RK4"],["Exact","厳密解"]]]]
 } }

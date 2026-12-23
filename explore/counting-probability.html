@@ -1,10 +1,9 @@
 <!doctype html><html lang="en" class="no-js ig-document ig-editorial"><head>
 <meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/tokens.css?v=a56bd3cf11">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
+<link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
 <!-- /ISEGORIA:TOKENS -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counting &amp; Probability - Interactive textbook | Benjamin Michael Haire</title><meta name="description" content="Permutations, combinations, Pascal's triangle, the binomial theorem, stars and bars, and the discrete distributions they generate. Interactive lab plus a 38-page PDF.">
@@ -12,7 +11,7 @@
   <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/explore/counting-probability.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/counting-probability.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/counting-probability.html">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/counting-probability.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261221c"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/counting-probability.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
 <link rel="stylesheet" href="/math-labs/labs.css?v=20261028">
 <link rel="stylesheet" href="/explore/m3d.css?v=20261028">
 <script defer src="/math-labs/practice.js?v=20261028"></script>
@@ -20,8 +19,8 @@
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=5cebfa764e">
-<script src="/assets/site-shell.js?v=5cebfa764e" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
+<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head><body class=" ig-site" data-site-kind="editorial" data-site-route="/explore/counting-probability.html">
@@ -38,7 +37,7 @@
 <main class="lesson-main" id="main" data-lesson="counting-probability"><section class="lesson-hero"><div><p class="eyebrow">Interactive combinatorics</p><h1>Count by choices,<br><em>then divide by the repeats.</em></h1><p class="lesson-deck">I teach permutations, combinations, Pascal's triangle, the binomial theorem and stars and bars as one sentence wearing five hats. Probability on a finite set is that same counting, divided.</p></div><p class="lesson-promise"><strong>The unifying idea</strong>Describe an object by a sequence of independent choices, multiply the choices, then divide by the number of ways the same object was built twice.</p></section>
 <section class="lesson-workbench" aria-label="Counting and probability laboratory" data-interactive-mount></section>
 <section class="lesson-sections">
-<article class="lesson-card is-wide"><p class="cue">The two rules</p><h2>Everything is a sum or a product</h2><p>Disjoint cases add; independent stages multiply. The word <em>or</em> signals a sum, the word <em>and</em> signals a product. Every formula below is these two rules plus a correction for having counted something twice.</p><span class="formula">|A ∪ B| = |A| + |B| when A ∩ B = ∅ &nbsp;·&nbsp; n₁n₂⋯n<sub>k</sub> for staged choices</span><p>The product rule counts <em>procedures</em>, not objects. If every object arises from exactly d procedures, divide by d. That division is where C(n,k) comes from.</p></article>
+<article class="lesson-card is-wide"><p class="cue">The two rules</p><h2>Everything is a sum or a product</h2><p>Disjoint cases add; independent stages multiply. The word <em>or</em> signals a sum, the word <em>and</em> signals a product. Every formula below is these two rules plus a correction for having counted something twice.</p><span class="formula">|A ∪ B| = |A| + |B| when A ∩ B = ∅</span><span class="formula">n₁n₂⋯n<sub>k</sub> for staged choices</span><p>The product rule counts <em>procedures</em>, not objects. If every object arises from exactly d procedures, divide by d. That division is where C(n,k) comes from.</p></article>
 <article class="lesson-card"><p class="cue">Order matters</p><h2>P(n,k) is a shrinking pool</h2><p>n choices, then n−1, then n−2. Write it as the product, not as a factorial quotient: I find P(9,3) = 9·8·7 = 504 faster and safer than 9!/6!, and it is where I see the least arithmetic go wrong.</p></article>
 <article class="lesson-card"><p class="cue">Order does not</p><h2>C(n,k) divides by k!</h2><p>Each unordered k-set was counted once for every one of its k! orderings, the same number for every set, so the division is exact rather than approximate.</p></article>
 <article class="lesson-card"><p class="cue">Double counting</p><h2>Count one set two ways</h2><p>Pascal's rule, the hockey stick, Vandermonde and the sum of squares all have the same proof: find a set, count it two ways, conclude the counts are equal. I teach it that way because it is shorter, and because it explains rather than merely confirms.</p></article>

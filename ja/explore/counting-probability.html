@@ -1,10 +1,9 @@
 <!doctype html><html lang="ja" class="no-js ig-document ig-editorial"><head>
 <meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/tokens.css?v=a56bd3cf11">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
+<link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
 <!-- /ISEGORIA:TOKENS -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>場合の数と確率 - インタラクティブ教科書 | Benjamin Michael Haire</title><meta name="description" content="順列・組合せ、パスカルの三角形、二項定理、仕切りと星、そしてそこから生まれる離散分布。動かせる実験室と38ページのPDFで学びます。">
@@ -13,7 +12,7 @@
   <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/ja/explore/counting-probability.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/counting-probability.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/counting-probability.html">
-<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/counting-probability.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261221c"></script>
+<link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/counting-probability.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
 <link rel="stylesheet" href="/math-labs/labs.css?v=20261028">
 <link rel="stylesheet" href="/explore/m3d.css?v=20261028">
 <script defer src="/math-labs/practice.js?v=20261028"></script>
@@ -21,8 +20,8 @@
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=5cebfa764e">
-<script src="/assets/site-shell.js?v=5cebfa764e" ></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=7476ce4c64">
+<script src="/assets/site-shell.js?v=7476ce4c64" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head><body class=" ig-site" data-site-kind="editorial" data-site-route="/ja/explore/counting-probability.html">
@@ -39,7 +38,7 @@
 <main class="lesson-main" id="main" data-lesson="counting-probability"><section class="lesson-hero"><div><p class="eyebrow">インタラクティブ組合せ論</p><h1>選んで数え、<br><em>重複で割る。</em></h1><p class="lesson-deck">順列、組合せ、パスカルの三角形、二項定理、仕切りと星は、ひとつの原理が姿を変えたものだと考えて教えています。有限集合の上の確率は、その数え上げを割ったものにすぎません。</p></div><p class="lesson-promise"><strong>統一する考え</strong>対象を独立な選択の列として記述し、選択肢の数を掛け合わせ、同じ対象を何通りの手順で作ったかで割ります。</p></section>
 <section class="lesson-workbench" aria-label="場合の数と確率の実験室" data-interactive-mount></section>
 <section class="lesson-sections">
-<article class="lesson-card is-wide"><p class="cue">二つの規則</p><h2>すべては和か積である</h2><p>互いに交わらない場合分けは足し、独立な段階は掛けます。「または」は和、「かつ」は積の合図です。以下の式はすべて、この二つの規則に「二重に数えた分の補正」を加えただけのものです。</p><span class="formula">A ∩ B = ∅ のとき |A ∪ B| = |A| + |B| &nbsp;·&nbsp; 段階的な選択なら n₁n₂⋯n<sub>k</sub></span><p>積の規則が数えているのは対象ではなく<em>手順</em>です。ひとつの対象がちょうど d 通りの手順から生じるなら、d で割ります。この割り算こそ C(n,k) の出どころです。</p></article>
+<article class="lesson-card is-wide"><p class="cue">二つの規則</p><h2>すべては和か積である</h2><p>互いに交わらない場合分けは足し、独立な段階は掛けます。「または」は和、「かつ」は積の合図です。以下の式はすべて、この二つの規則に「二重に数えた分の補正」を加えただけのものです。</p><span class="formula">A ∩ B = ∅ のとき |A ∪ B| = |A| + |B|</span><span class="formula">段階的な選択なら n₁n₂⋯n<sub>k</sub></span><p>積の規則が数えているのは対象ではなく<em>手順</em>です。ひとつの対象がちょうど d 通りの手順から生じるなら、d で割ります。この割り算こそ C(n,k) の出どころです。</p></article>
 <article class="lesson-card"><p class="cue">順序が重要なとき</p><h2>P(n,k) は縮んでいく選択肢</h2><p>n 通り、次に n−1 通り、次に n−2 通り。階乗の商ではなく積として書きましょう。P(9,3) = 9·8·7 = 504 のほうが 9!/6! より速く、間違えにくいと考えています。経験上、この書き方のときに計算違いがいちばん少なく済みます。</p></article>
 <article class="lesson-card"><p class="cue">順序が無関係なとき</p><h2>C(n,k) は k! で割る</h2><p>順序のない k 個の組は、その k! 通りの並べ方ごとに一度ずつ数えられています。どの組でも同じ回数なので、この割り算は近似ではなく厳密です。</p></article>
 <article class="lesson-card"><p class="cue">二重数え上げ</p><h2>ひとつの集合を二通りに数える</h2><p>パスカルの法則、ホッケースティック、ヴァンデルモンド、平方和の等式は、証明がすべて同じ形です。集合をひとつ用意し、二通りに数え、両者が等しいと結論します。階乗を変形するより短く、確認ではなく説明になるので、この形で教えています。</p></article>

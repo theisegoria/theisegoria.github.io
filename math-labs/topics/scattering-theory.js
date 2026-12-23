@@ -201,7 +201,7 @@
   (window.LabModels = window.LabModels || {})['scattering-theory'] = M;
 
   /* ================= 1. Rutherford scattering (3D) ================= */
-  const TARGETS = [[79, 197, ['gold', '金']], [47, 108, ['silver', '銀']], [29, 63, ['copper', '銅']], [13, 27, ['aluminium', 'アルミニウム']]];
+  const TARGETS = [[79, 197, ['gold', '金']], [47, 108, ['silver', '銀']], [29, 63, ['copper', '銅']], [13, 27, ['aluminum', 'アルミニウム']]];
   const FAN_B = [0.035, 0.07, 0.12, 0.19, 0.28, 0.4, 0.55, 0.72];
   const NBEAM = 40000, SC = 3;   // scene units across the region radius
 

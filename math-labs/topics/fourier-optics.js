@@ -320,7 +320,7 @@
       L.setText(L.h('p', 'lab-cap', c1), T(tx`Recording: the object point (gold) and a plane reference wave at \(\theta_r\) meet at the plate (the vertical bar); the colors are the intensity \(|R+O|^2\), and the fringes where they cross the plate are what it records. Drag the object point. Units: wavelengths.`, tx`記録：物体の点（金）と角 \(\theta_r\) の平面参照波が乾板（縦の棒）で出会います。色は強度 \(|R+O|^2\) で、縞が乾板を横切るところが記録されるものです。物体の点をドラッグしてください。単位は波長です。`));
       const f = L.fig(c1, { x: [-ZR, 0], y: [-YV, YV], equal: true, maxH: 330, xlabel: tx`\(z/\lambda\)`, ylabel: tx`\(y/\lambda\)` });
       f.raster((z, y) => clamp(recordI(y, z, th, z0, y0) / 3.2, 0, 1), { cmap: 'warm', res: 1 });
-      f.rect(-0.6, -HAP, 0.6, 2 * HAP, { fill: 'ink', fo: 0.85, nostroke: true });
+      f.rect(-0.6, -HAP, 0.6, 2 * HAP, { c: 'muted', fill: 'void', fo: 0.9, w: 1 });
       f.arrow([-ZR + 3, -YV + 4], [-ZR + 3 + 10 * Math.cos(th), -YV + 4 + 10 * Math.sin(th)], { c: 'c1', w: 2 });
       f.text(-ZR + 3 + 10 * Math.cos(th), -YV + 6 + 10 * Math.sin(th), T(tx`reference \(R\)`, tx`参照波 \(R\)`), { small: true, anchor: 'start', c: 'c1', layer: 'main' });
       f.handle(-z0, y0, { c: 'hl', bounds: [-40, -10, -12, 12], label: T('object point', '物体の点'), onDrag: (x, y) => { ctx.set('z0', clamp(Math.round(-x), 10, 40), true); ctx.set('y0', clamp(Math.round(y), -12, 12)); } });
@@ -334,7 +334,7 @@
         if (!moving) g.raster((z, y) => { const u = cellU(z, y); return clamp(Math.hypot(u[0], u[1]) / (0.8 * amax), 0, 1); }, { cmap: 'warm', res: 1 });
         else g.raster((z, y) => { const u = cellU(z, y); return clamp((u[0] * c + u[1] * s) / (0.55 * amax), -1, 1); }, { cmap: 'div', res: 1, refine: false });
       };
-      g.rect(0, -HAP, 0.6, 2 * HAP, { fill: 'ink', fo: 0.85, nostroke: true });
+      g.rect(0, -HAP, 0.6, 2 * HAP, { c: 'muted', fill: 'void', fo: 0.9, w: 1 });
       if (Math.abs(ri[1]) < YV - 2 && ri[0] < ZV - 1) g.dot(ri[0], ri[1], { c: 'hl', r: 7, hollow: true, layer: 'main' });
       g.line([[0, 0], [ZV, ZV * Math.tan(th)]], { c: 'muted', dash: '4 3', w: 1.2, layer: 'main' });
       ctx.state.anim = L.animator(c2, (dt, t) => { draw(-TAU * 0.6 * t, t > 0); }, { initialT: 0, autoplay: false, playLabel: T('Play the waves', '波を動かす') });

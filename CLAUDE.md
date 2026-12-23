@@ -107,6 +107,13 @@ boxes, and figures given room.
 - **Buttons.** Ink on surface. The Ko-fi button is the only filled one.
 - **Support** goes in the footer and in the panels on the home page and the hub.
   Nowhere else.
+- **Fonts.** Newsreader and Inter come from `assets/fonts/` (SIL Open Font License,
+  texts beside the files). No request to another site for a font.
+- **Equations fit the screen.** One equation per line, broken to fit 350 px, no
+  smaller type and no sideways scrolling: rules in `math-labs/KIT.md`, check
+  with `tools/check-fit.cjs`. On pages with their own KaTeX, `assets/math-fit.js`
+  breaks a long display equation; a table that would scroll sideways on a phone
+  becomes stacked rows (`tables()` in `assets/site-shell.js`).
 - **Sizes to hold.** Touch targets of 44 px, no sideways scrolling at 390 px, and
   one banner, one `main` and one contentinfo landmark on each page.
 
@@ -153,13 +160,14 @@ Japanese pages use `--f-display: "Hiragino Mincho ProN"` and set
 
 ## Automatic language routing
 
-`assets/lang.js` sends readers to the Japanese edition when the device time
-zone is Asia/Tokyo or the browser lists Japanese ahead of English, and to
-English otherwise. It only moves pages that declare a counterpart with
+`assets/lang.js` moves a reader only on the two home pages, `/` and `/ja/`:
+to Japanese when the device time zone is Asia/Tokyo or the browser lists
+Japanese ahead of English, to English otherwise. Every other page opens in the
+language that was shared, and offers the other edition in a one-line banner to
+a reader who prefers it. It reads the counterpart from
 `<link rel="alternate" hreflang>`, never redirects crawlers, and any click on
-a language link (`a[hreflang]` or `a[data-language-select]`) is remembered in localStorage and overrides
-detection. It must be loaded in `<head>` **without** `defer`, after the
-alternate links, so the redirect happens before first paint:
+a language link (`a[hreflang]` or `a[data-language-select]`) is remembered. It
+must be loaded in `<head>` **without** `defer`, after the alternate links:
 
 ```
 <script src="/assets/lang.js"></script>
@@ -168,7 +176,7 @@ alternate links, so the redirect happens before first paint:
 
 Every new page with an alternate-language edition needs that tag, and its
 language switch link needs a `hreflang` (or `data-language-select`) attribute, otherwise a reader's
-choice is not remembered and detection bounces them back.
+choice is not remembered.
 
 ## Other sessions push here
 
@@ -336,13 +344,13 @@ checked.
 reading order, each with a group (foundations, analysis, geometry,
 applications, physics, engineering). `python3 tools/build-math-hub.py` writes the `<main>`
 of both hubs from it, so an entry appears once and every group has a jump
-link; `--check` reports a stale hub. Physics is long enough to read in parts: every physics entry
-also carries a `part` (mechanics, electromagnetism, thermal, fluids, quantum,
-condensed, particles, cosmos, methods; names and order in `PHYSICS_PARTS` in
-the builder), and the hub shows one section per non-empty part under a short
-Physics head with jump links. Queued physics topics in `math-labs/queue.json`
-carry their part too, and `integrate.py` copies it into the JSON; an entry
-with no part lands under "More physics" and the builder warns. The kit-built topic pages come from
+link; `--check` reports a stale hub. Every entry also carries a `part`, its
+short subgroup (names and order in `GROUP_PARTS` and `PHYSICS_PARTS` in the
+builder), and stays next to its neighbors in the JSON, because that order is
+also the Previous and Next of the topic pages. On a phone the subjects and
+subgroups are closed sections; without JavaScript, and on a wide screen, all
+are open. Queued topics carry their part too, and `integrate.py` copies it into the JSON; an entry
+with no part lands under "More" and the builder warns. The kit-built topic pages come from
 `math-labs/` (see its README and KIT.md); `math-labs/integrate.py` runs the
 hub builder for you. The same JSON drives the Math encyclopedia breadcrumb
 and library category.

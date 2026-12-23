@@ -85,7 +85,7 @@
     let lo = -40, hi = 40; for (let it = 0; it < 50; it++) { const m = (lo + hi) / 2; if (polyAC(clipBelow(P, phi, m)).a < A) lo = m; else hi = m; }
     const c = polyAC(clipBelow(P, phi, (lo + hi) / 2)); return { y: c.y, z: c.z, Y: c.y * Math.cos(phi) + c.z * Math.sin(phi), level: (lo + hi) / 2, poly: clipBelow(P, phi, (lo + hi) / 2) };
   }
-  // the righting arm with a centre of gravity off the centreline and an optional free liquid mass
+  // the righting arm with a centre of gravity off the centerline and an optional free liquid mass
   // G = solid part (mass ms at (yg, zg)) + liquid (mass ml in tank tk, free or frozen at its upright centroid)
   function gzOf(H, kn, ms, yg, zg, ml = 0, tk = null, free = true) {
     const m = ms + ml, up = tk ? tankLiquid(tk, 0) : null;
@@ -123,7 +123,7 @@
     const ms = msolid + w, yg = (w * yL) / ms, zg = (msolid * zgs + w * zL) / ms;
     const V = (D0 + w) / RHO, kn = knTable(H, V), gz = gzOf(H, kn, ms, yg, zg, ml, tank ? { ...TANK } : null, true);
     const gzFrozen = gzOf(H, kn, ms, yg, zg, ml, tank ? { ...TANK } : null, false);
-    const gzSym = gzOf(H, kn, ms, 0, zg, ml, tank ? { ...TANK } : null, true);   // the same ship with the load on the centreline
+    const gzSym = gzOf(H, kn, ms, 0, zg, ml, tank ? { ...TANK } : null, true);   // the same ship with the load on the centerline
     let phi = 0; if (Math.abs(gz(0)) > 1e-12) { const sg = gz(0) < 0 ? 1 : -1; let b = 0; for (let k = 1; k <= 89; k++) if (gz(sg * k * DEG) * gz(0) <= 0) { b = sg * k * DEG; break; } phi = b ? rootOf(gz, 0, b) : sg * 89 * DEG; }
     const KGt = (ms * zg + ml * up.z) / (ms + ml), wl = waterline(H, phi, V);
     const GMsolid = waterplane(H, wl0(H, V)).KM - KGt, FS = ml && tank ? (1.025 * (TANK.lt * TANK.bt ** 3) / 12) / (RHO * V) : 0;
@@ -151,7 +151,7 @@
 
   /* ---------------- shared drawing helpers ---------------- */
   const toEarth = (y, z, phi, d) => [y * Math.cos(phi) + z * Math.sin(phi), -y * Math.sin(phi) + z * Math.cos(phi) - d];
-  // metacentre for a heeled ship: where the vertical through B crosses the centreline (upright: KB + BM)
+  // metacenter for a heeled ship: where the vertical through B crosses the centerline (upright: KB + BM)
   const metaZ = (By, Bz, phi, KM) => (Math.abs(phi) < 0.5 * DEG ? KM : Bz + (By * Math.cos(phi)) / Math.sin(phi));
   // midship section seen from ahead, in earth coordinates, with waterline, tank, B, G, M, Z
   function sectionView(f, o) {
@@ -193,7 +193,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       L.setText(st.cap1, T(tx`An 80 m general-cargo coaster floating at a draft of 5 m, cut open at midships: the forward half is drawn as a ghost so that the midship section, its immersed part (blue), the double-bottom ballast tank and the points G, B and M can be seen. Drag the gold ball on the stack of containers across the hatch; the ship rolls until the shifted center of buoyancy is again directly below the center of gravity.`, tx`喫水 5 m で浮かぶ全長 80 m の一般貨物船（コースター）を、船体中央で切り開いています。船首側の半分は半透明で描き、船体中央の断面、その水中部分（青）、二重底のバラストタンク、点 G、B、M が見えるようにしています。積み重ねたコンテナの金色の球をハッチの上で横へドラッグしてください。移動した浮心が再び重心の真下にくるまで、船は傾きます。`));
-      L.setText(st.cap2, T(tx`Righting arm \(GZ\) of the ship with the load on the centreline (blue) against the heeling arm of the offset load, \(w\,y_L\cos\varphi/\Delta\) (orange). The ship comes to rest where they cross. With the ballast free to move, the dashed curve is what the righting arm would be if the ballast were held still.`, tx`荷を中心線上に置いたときの船の復原てこ \(GZ\)（青）と、横にずらした荷による傾斜てこ \(w\,y_L\cos\varphi/\Delta\)（オレンジ）です。船は両者が交わるところで静止します。バラストが動けるとき、破線はバラストを動かないようにした場合の復原てこです。`));
+      L.setText(st.cap2, T(tx`Righting arm \(GZ\) of the ship with the load on the centerline (blue) against the heeling arm of the offset load, \(w\,y_L\cos\varphi/\Delta\) (orange). The ship comes to rest where they cross. With the ballast free to move, the dashed curve is what the righting arm would be if the ballast were held still.`, tx`荷を中心線上に置いたときの船の復原てこ \(GZ\)（青）と、横にずらした荷による傾斜てこ \(w\,y_L\cos\varphi/\Delta\)（オレンジ）です。船は両者が交わるところで静止します。バラストが動けるとき、破線はバラストを動かないようにした場合の復原てこです。`));
       L.setText(st.cap3, T(tx`The midship section seen from ahead, as the ship lies. Weight acts down through G, buoyancy up through B; the horizontal distance between the two lines is the arm \(GZ\). Drag the gold point to move the load.`, tx`船首側から見た船体中央の断面を、船の実際の姿勢で描いています。重さは G を通って下向きに、浮力は B を通って上向きにはたらき、2 本の線の水平距離が腕 \(GZ\) です。金色の点をドラッグすると荷が動きます。`));
       // GZ curves
       st.g2.replaceChildren();
@@ -347,7 +347,7 @@
         ...Cv.crit.map((c) => ({ k: T(CRIT[c.k][0], CRIT[c.k][1]), v: `${fmt(c.v, 3)} ${CRIT[c.k][2]} ${c.ok ? '✓' : '✗'}`, tone: c.ok ? 'good' : 'warn' })),
       ];
       ctx.readout(items, Cv.GM <= 0
-        ? T('G is above the metacentre: the upright ship is unstable and would loll over to one side, or capsize.', 'G がメタセンターより上にあります。直立した船は不安定で、どちらかへ傾いたまま（ロール）になるか、転覆します。')
+        ? T('G is above the metacenter: the upright ship is unstable and would loll over to one side, or capsize.', 'G がメタセンターより上にあります。直立した船は不安定で、どちらかへ傾いたまま（ロール）になるか、転覆します。')
         : Cv.pass
           ? T('This loading meets every IMO general intact-stability criterion. Raising G by a meter shrinks every area and can fail them all, which is why heavy deck cargo needs ballast low down.', 'この積み方は、IMO の一般的な非損傷時復原性基準をすべて満たしています。G を 1 m 上げるとすべての面積が小さくなり、すべての基準を満たさなくなることもあります。重い甲板貨物には、低い位置のバラストが必要になるのはそのためです。')
           : T(tx`At least one IMO criterion fails. A ship can be stable upright (\(GM>0\)) and still have too little reserve of righting energy to survive a gust or a large roll.`, tx`IMO の基準の少なくとも一つを満たしていません。直立状態では安定（\(GM>0\)）でも、突風や大きな横揺れに耐える復原エネルギーの余裕が足りないことがあります。`));

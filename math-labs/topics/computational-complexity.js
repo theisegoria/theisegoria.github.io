@@ -21,7 +21,7 @@
    *    first), with chronological backtracking. Cost = number of search nodes (calls). A cell of the sweep solves
    *    TRIALS seeded formulas at (n, alpha), so every reader sees the same numbers.
    * 3. 3-colouring as SAT: variables x_{v,c}; clauses (x_v1 v x_v2 v x_v3), (~x_vi v ~x_vj), (~x_ui v ~x_vi) per edge.
-   *    A colouring is proper exactly when the matching assignment satisfies all 4n + 3m clauses.
+   *    A coloring is proper exactly when the matching assignment satisfies all 4n + 3m clauses.
    */
   const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
@@ -120,7 +120,7 @@
   const firstMoment = (k = 3) => Math.LN2 / -Math.log(1 - 2 ** -k);  // alpha where E[#solutions] = 1
   const lnExpectedSolutions = (n, m, k = 3) => n * Math.LN2 + m * Math.log(1 - 2 ** -k);
 
-  // --- graphs, colourings and the SAT encoding
+  // --- graphs, colorings and the SAT encoding
   const ring = (k, r, a0) => Array.from({ length: k }, (_, i) => [r * Math.cos(a0 + (2 * Math.PI * i) / k), r * Math.sin(a0 + (2 * Math.PI * i) / k)]);
   const UP = Math.PI / 2;
   function makeGraphs() {
@@ -144,7 +144,7 @@
     for (const [u, w] of g.E) for (let c = 1; c <= 3; c++) { cl.push([-xv(u, c), -xv(w, c)]); kind.push(['edge', u, w, c]); }
     return { cl, kind, nvars: 3 * g.n };
   }
-  // a colouring (0 = none, 1..3) as an assignment: x_{v,c} true exactly when col[v] = c
+  // a coloring (0 = none, 1..3) as an assignment: x_{v,c} true exactly when col[v] = c
   const assignmentOf = (col) => { const val = [0]; col.forEach((c) => { for (let k = 1; k <= 3; k++) val.push(c === k ? 1 : -1); }); return val; };
   const conflicts = (g, col) => g.E.filter(([u, v]) => col[u] && col[u] === col[v]);
   const isProper = (g, col) => col.every((c) => c > 0) && conflicts(g, col).length === 0;
@@ -498,7 +498,7 @@
   const COLS = ['muted', 'c1', 'hl', 'c4'];
   const traceCache = {}, countCache = {}, dpllCache = {};
   const clickable = (f, elm, fn, label) => { elm.style.cursor = 'pointer'; elm.setAttribute('tabindex', '0'); elm.setAttribute('role', 'button'); elm.setAttribute('aria-label', label); elm.addEventListener('click', fn); elm.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); elm.style.pointerEvents = 'all'; f.layers.ui.appendChild(elm); };
-  // clause states under a (partial) colouring: 1 satisfied, -1 violated, 0 undecided (search mode only)
+  // clause states under a (partial) coloring: 1 satisfied, -1 violated, 0 undecided (search mode only)
   function clauseStates(cnf, col, partial) {
     return cnf.kind.map((k) => {
       if (k[0] === 'alo') return col[k[1]] ? 1 : partial ? 0 : -1;
@@ -565,7 +565,7 @@
         ctx.readout([
           { k: T('verdict on your coloring', 'あなたの彩色の判定'), v: ok ? T('certificate accepted: a proper 3-colouring', '証明書を受理：正しい 3 彩色') : T(`${clash} clash${clash === 1 ? '' : 'es'}, ${unc} uncoloured`, `衝突 ${clash} 本、未彩色 ${unc} 個`), tone: ok ? 'good' : 'warn' },
           { k: T('violated clauses', '違反した節'), v: tx`\(${badCl}\ /\ ${nCl}\)` },
-          { k: T('cost to verify, size of the search space', '検証のコスト、探索空間の大きさ'), v: T(tx`\(m=${G.E.length}\) checks, \(3^{${G.n}}=${sci(pow3)}\) colourings`, tx`\(m=${G.E.length}\) 回の確認、\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`), tone: 'key' },
+          { k: T('cost to verify, size of the search space', '検証のコスト、探索空間の大きさ'), v: T(tx`\(m=${G.E.length}\) checks, \(3^{${G.n}}=${sci(pow3)}\) colorings`, tx`\(m=${G.E.length}\) 回の確認、\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`), tone: 'key' },
           { k: T('proper 3-colorings that exist; DPLL on the formula', '存在する正しい 3 彩色の数、論理式への DPLL'), v: T(tx`\(${sci(P3)}\); ${dp.sat ? 'satisfiable' : 'unsatisfiable'} in ${dp.nodes} nodes`, tx`\(${sci(P3)}\)、${dp.nodes} ノードで${dp.sat ? '充足可能' : '充足不能'}`) },
         ], P3 === 0 ? T('This graph has no proper 3-coloring, and no coloring you try can prove that: a “no” answer has no short certificate in general. That asymmetry between yes and no is the question NP versus coNP.', 'このグラフには正しい 3 彩色がありません。どんな彩色を試してもそれを証明することはできません。一般に「いいえ」の答えには短い証明書がありません。この「はい」と「いいえ」の非対称が、NP 対 coNP の問題です。') : T('The reduction is a translation: colorings become assignments, clashes become violated clauses, and the formula is satisfiable exactly when the graph is 3-colorable. Any fast SAT algorithm would therefore color graphs fast.', '帰着は翻訳です。彩色は割り当てに、衝突は違反した節に移り、論理式が充足可能であるのはグラフが 3 彩色可能なときに限ります。したがって SAT の速いアルゴリズムがあれば、グラフも速く彩色できます。'));
       } else {
@@ -581,7 +581,7 @@
           ctx.readout([
             { k: T('colors tried so far', 'これまでに試した色'), v: tx`\(${tried}\ /\ ${tr.nodes}\)`, tone: 'key' },
             { k: T('result', '結果'), v: done ? (tr.found ? T('a proper 3-coloring found', '正しい 3 彩色が見つかった') : T(`search exhausted: not 3-colorable. Shown: the deepest partial coloring, ${tr.best.col.filter((c) => c).length} of ${G.n} vertices; the ringed vertex clashes in every color`, `探索を尽くした：3 彩色不能。図は最も深く進んだ部分彩色（${G.n} 頂点中 ${tr.best.col.filter((c) => c).length} 個）で、輪で囲んだ頂点はどの色でも衝突します`)) : T('searching', '探索中'), tone: done ? (tr.found ? 'good' : 'warn') : undefined },
-            { k: T('blind enumeration would try', 'しらみつぶしなら'), v: T(tx`\(3^{${G.n}}=${sci(pow3)}\) colourings`, tx`\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`) },
+            { k: T('blind enumeration would try', 'しらみつぶしなら'), v: T(tx`\(3^{${G.n}}=${sci(pow3)}\) colorings`, tx`\(3^{${G.n}}=${sci(pow3)}\) 通りの彩色`) },
           ], T('Pruning at the first clash makes the search far smaller than 3ⁿ on these graphs, but no known method avoids exponential growth on every graph: 3-coloring is NP-complete.', '最初の衝突で枝を刈るので、これらのグラフでは探索は 3ⁿ よりはるかに小さくなります。しかし、どんなグラフでも指数的な増大を避けられる方法は知られていません。3 彩色は NP 完全です。').replace(/3ⁿ/g, tx`\(3^n\)`));
         };
         st.anim = L.animator(ctx.host, (dt, t, lab) => {

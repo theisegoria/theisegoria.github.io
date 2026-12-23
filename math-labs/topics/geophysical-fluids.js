@@ -328,7 +328,7 @@
           /* ---- everything that turns: spindle, pulley, platter, hub, the dish, the camera on its arm, the paint on the dish ---- */
           st.grp = new THREE.Group();
           cyl(st.grp, steel, 0.16, -0.65, -0.29); cyl(st.grp, alu, 1.0, -0.29, -0.15); cyl(st.grp, black, Rs + 0.22, -0.15, -0.05, 0, 0, Rs + 0.22, 128);
-          // the dish is white enamel on the light page and slate-grey anodised aluminium on the dark one, so that the two paths,
+          // the dish is white enamel on the light page and slate-grey anodised aluminum on the dark one, so that the two paths,
           // whose colours follow the theme, stand out on it either way
           const TH = 0.05, dishC = S.dark ? '#5a626d' : '#f6f5f1';
           st.dishM = S.surface(() => [0, 0, 0], { u: [0, Rs], v: [0, TAU], nu: 48, nv: 128, c: dishC, rough: S.dark ? 0.62 : 0.78, metal: S.dark ? 0.3 : 0, coat: 0, add: false }); st.dishM.receiveShadow = true; st.grp.add(st.dishM);

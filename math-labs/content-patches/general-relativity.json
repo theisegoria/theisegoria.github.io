@@ -1,10 +1,21 @@
 {
  "gravity-well": {
   "body": [
-   "Outside a non-rotating mass, the geometry of the equatorial plane at one moment can be drawn as a curved surface in an imagined extra dimension. Change the Schwarzschild radius and drag the gold point: the gold path from the horizon up the surface is the proper distance a chain of rulers would measure, and it is always longer than the orange segment r − rₛ beneath it, because the radius r is defined by the circumference 2πr. Turn the surface to see how steeply it plunges at the horizon.",
-   "回転しない質量の外側で、ある瞬間の赤道面の幾何は、想像上の余分な次元の中の曲面として描けます。シュワルツシルト半径を変え、金色の点をドラッグしてください。地平面から曲面を上る金色の道は、物差しを並べて測る固有距離で、その下の橙の線分 r − rₛ より常に長くなります。半径 r は円周 2πr によって定義されているからです。曲面を回すと、地平面でどれほど急に落ち込んでいるかがわかります。"
+   "Outside a non-rotating mass, the geometry of the equatorial plane at one moment can be drawn as a curved surface in an imagined extra dimension.\n\nTry: Turn the surface to see how steeply it plunges at the horizon.\n\nChange the Schwarzschild radius and drag the gold point: the gold path from the horizon up the surface is the proper distance a chain of rulers would measure, and it is always longer than the orange segment r − rₛ beneath it, because the radius r is defined by the circumference 2πr.",
+   "回転しない質量の外側で、ある瞬間の赤道面の幾何は、想像上の余分な次元の中の曲面として描けます。\n\n試す：曲面を回すと、地平面でどれほど急に落ち込んでいるかがわかります。\n\nシュワルツシルト半径を変え、金色の点をドラッグしてください。地平面から曲面を上る金色の道は、物差しを並べて測る固有距離で、その下の橙の線分 r − rₛ より常に長くなります。半径 r は円周 2πr によって定義されているからです。"
   ],
-  "formula": "\\begin{gathered}z(r)=2\\sqrt{r_s(r-r_s)}\\\\\\ell=\\int_{r_s}^{r}\\frac{dr'}{\\sqrt{1-r_s/r'}}\\end{gathered}",
+  "formula": [
+   [
+    "Height of the surface",
+    "曲面の高さ",
+    "z(r)=2\\sqrt{r_s(r-r_s)}"
+   ],
+   [
+    "Proper distance",
+    "固有距離",
+    "\\ell=\\int_{r_s}^{r}\\frac{dr'}{\\sqrt{1-r_s/r'}}"
+   ]
+  ],
   "example": [
    "At r = 2rₛ the proper distance from the horizon is (√2 + ln(1 + √2)) rₛ ≈ 2.30 rₛ, more than twice the coordinate difference rₛ.",
    "r = 2rₛ では地平面からの固有距離は (√2 + ln(1 + √2)) rₛ ≈ 2.30 rₛ で、座標の差 rₛ の2倍以上です。"
@@ -36,8 +47,8 @@
  },
  "time-dilation": {
   "body": [
-   "Hold a clock at rest at radius r outside a black hole and compare it with a clock far away. Drag the blue clock: for every tick of the far clock it advances only √(1 − rₛ/r), and light it sends outward arrives redshifted by the inverse factor. The dashed curve is the weak-field estimate 1 + Φ/c², which is good far out and fails near the horizon.",
-   "ブラックホールの外側の半径 r に時計を静止させ、遠方の時計と比べます。青の時計をドラッグしてください。遠方の時計が1進む間に、この時計は √(1 − rₛ/r) しか進みません。この時計が外へ送る光は、その逆数の比で赤方偏移して届きます。破線は弱重力場の近似 1 + Φ/c² で、遠方ではよく合いますが、地平面の近くでは外れます。"
+   "Hold a clock at rest at radius r outside a black hole and compare it with a clock far away.\n\nTry: Drag the blue clock: for every tick of the far clock it advances only √(1 − rₛ/r), and light it sends outward arrives redshifted by the inverse factor.\n\nThe dashed curve is the weak-field estimate 1 + Φ/c², which is good far out and fails near the horizon.",
+   "ブラックホールの外側の半径 r に時計を静止させ、遠方の時計と比べます。\n\n試す：青の時計をドラッグしてください。遠方の時計が1進む間に、この時計は √(1 − rₛ/r) しか進みません。この時計が外へ送る光は、その逆数の比で赤方偏移して届きます。\n\n破線は弱重力場の近似 1 + Φ/c² で、遠方ではよく合いますが、地平面の近くでは外れます。"
   ],
   "example": [
    "At r = 2rₛ the factor is √(1/2) ≈ 0.707: the near clock loses about 17.6 minutes for every hour of the far clock.",
@@ -65,10 +76,21 @@
    "3. ブラックホール近くでの光の曲がり"
   ],
   "body": [
-   "Light passing a mass is bent. Here each ray is traced by integrating the exact orbit equation for light in the Schwarzschild geometry, and its deflection is compared with the weak-field formula 2rₛ/b. The figure shows a whole ring of parallel rays with the same impact parameter: they converge and cross the axis behind the hole, which is how a mass acts as a lens. Drag the impact parameter b: far out the exact angle and the formula agree, near the photon sphere the true angle grows without bound, and below b = (3√3/2) rₛ the light is captured.",
-   "質量のそばを通る光は曲がります。ここでは各光線をシュワルツシルト時空での光の厳密な軌道方程式を積分して描き、その偏向角を弱重力場の式 2rₛ/b と比べます。図には同じ衝突パラメータをもつ平行光線の輪全体を描いています。光線は集まってブラックホールの後ろで軸を横切ります。これが質量がレンズとして働く仕組みです。衝突パラメータ b をドラッグしてください。遠方では厳密な角度と式は一致し、光子球の近くでは本当の角度が限りなく大きくなり、b = (3√3/2) rₛ より小さいと光は捕獲されます。"
+   "Light passing a mass is bent. Here each ray is traced by integrating the exact orbit equation for light in the Schwarzschild geometry, and its deflection is compared with the weak-field formula 2rₛ/b.\n\nTry: Drag the impact parameter b: far out the exact angle and the formula agree, near the photon sphere the true angle grows without bound, and below b = (3√3/2) rₛ the light is captured.\n\nThe figure shows a whole ring of parallel rays with the same impact parameter: they converge and cross the axis behind the hole, which is how a mass acts as a lens.",
+   "質量のそばを通る光は曲がります。ここでは各光線をシュワルツシルト時空での光の厳密な軌道方程式を積分して描き、その偏向角を弱重力場の式 2rₛ/b と比べます。\n\n試す：衝突パラメータ b をドラッグしてください。遠方では厳密な角度と式は一致し、光子球の近くでは本当の角度が限りなく大きくなり、b = (3√3/2) rₛ より小さいと光は捕獲されます。\n\n図には同じ衝突パラメータをもつ平行光線の輪全体を描いています。光線は集まってブラックホールの後ろで軸を横切ります。これが質量がレンズとして働く仕組みです。"
   ],
-  "formula": "\\begin{gathered}\\frac{d^2u}{d\\varphi^2}+u=\\frac32 r_s u^2,\\quad u=\\frac1r\\\\\\alpha\\simeq\\frac{4GM}{bc^2}=\\frac{2r_s}{b}\\end{gathered}",
+  "formula": [
+   [
+    "Orbit equation for light",
+    "光の軌道方程式",
+    "\\frac{d^2u}{d\\varphi^2}+u=\\frac32 r_s u^2,\\quad u=\\frac1r"
+   ],
+   [
+    "Weak-field deflection",
+    "弱い場での偏角",
+    "\\alpha\\simeq\\frac{4GM}{bc^2}=\\frac{2r_s}{b}"
+   ]
+  ],
   "example": [
    "For the Sun, rₛ ≈ 2.95 km and b ≈ 6.96 × 10⁵ km for a grazing ray, so α ≈ 8.5 × 10⁻⁶ rad ≈ 1.75″, the value confirmed at the 1919 eclipse.",
    "太陽では rₛ ≈ 2.95 km、かすめる光線では b ≈ 6.96 × 10⁵ km なので、α ≈ 8.5 × 10⁻⁶ rad ≈ 1.75″ となり、1919年の日食で確かめられた値です。"

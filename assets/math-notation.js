@@ -37,6 +37,8 @@ function convert(raw){
   if(symbols[c]){result+=symbols[c];i++;continue;}
   const word=raw.slice(i).match(/^[A-Za-z]+/);if(word){let w=word[0];if(words.has(w))result+=['sin','cos','tan','cot','sec','csc','sinh','cosh','tanh','exp','log','ln','det','gcd','min','max','sup','inf','lim','dim','ker'].includes(w)?'\\'+w+' ':'\\operatorname{'+w+'}';else if(w.length>1&&!['dx','dy','dt','df','px','az','bc','cz','ad','bh','aq','Pq','na','xy','xz','yz','Py','DF','pq'].includes(w))result+='\\text{'+w+'}';else result+=w;i+=w.length;continue;}
   if((c==='^'||c==='_')&&raw[i+1]==='{'){let depth=1,start=i+2;i+=2;while(i<raw.length&&depth){if(raw[i]==='{')depth++;if(raw[i]==='}')depth--;i++;}result+=c+'{'+convert(raw.slice(start,i-1))+'}';continue;}
+  // A space beside a word ("when", "for", のとき) stays a space; TeX would drop it.
+  if(c===' '){const w=(raw.slice(0,i).match(/[A-Za-z]{3,}$/)||raw.slice(i).match(/^ +([A-Za-z]{3,})/)||[]);const x=(w[1]||w[0]||'').trim();if((x&&!words.has(x))||/[\u3040-\u30ff\u4e00-\u9fff]$/.test(raw.slice(0,i))||/^ +[\u3040-\u30ff\u4e00-\u9fff]/.test(raw.slice(i))){result+='\\ ';while(raw[i]===' ')i++;continue;}}
   if(c==='%'){result+='\\%';i++;continue;}if(c==='{'){result+='\\{';i++;continue;}if(c==='}'){result+='\\}';i++;continue;}if(c==='&'){result+='\\&';i++;continue;}if(c==='#'){result+='\\#';i++;continue;}
   result+=c;i++;
  }
@@ -54,6 +56,11 @@ function keepPlain(s,start,end,raw){
  if(/^[12]\d{3}$/.test(raw)&&!mathBefore&&!/^\s*[=<>+*\/^_−]/.test(after))return true;
  const next=after.match(/^\s*([A-Za-z]+|[\u3040-\u30ff\u4e00-\u9fff])/);
  if(/^\d+$|^\d{1,3}(?:,\d{3})+$/.test(raw)&&!mathBefore&&next&&!MATH_VERBS.has(next[1]))return true;
+ // A unit after a typeset number, a dimension (3D) and an author's initial are upright text.
+ if(/\d\s*\\\)\s*$/.test(before)&&new RegExp('^(?:'+UNITS+')$').test(raw))return true;
+ if(/^[1-4]D$/.test(raw))return true;
+ if(/（$/.test(before)&&/^）/.test(after)&&new RegExp("^(?:"+UNITS+")$").test(raw))return true;
+ if(/^[A-Z]$/.test(raw)&&/^\.\s+[A-Z]/.test(after)&&/(?:^|[\s:：])$/.test(before))return true;
  return false;
 }
 function runs(s){
@@ -80,7 +87,7 @@ function runs(s){
  }finish();return list;
 }
 function inlineHTML(text){let result='',last=0;for(const r of runs(text)){result+=ESC(text.slice(last,r.start))+'<span class="ig-latex'+(r.display?' ig-latex-display':'')+'" data-ig-tex="'+ESC(r.authored?r.raw:convert(r.raw))+'">'+mathHTML(r.raw,r.authored)+'</span>';last=r.end;}return result+ESC(text.slice(last));}
-const skip='#ig-header,#ig-breadcrumb,#ig-footer,footer,.prereq,.label,.meta-row,.lesson-toc,.related,script,style,pre,code,textarea,input,select,option,noscript,.katex,.MathJax,mjx-container,[data-ig-tex],[data-ig-no-math],.ig-canvas-math,[contenteditable="true"]';
+const skip='.eq-name,#ig-header,#ig-breadcrumb,#ig-footer,footer,.prereq,.label,.meta-row,.lesson-toc,.related,script,style,pre,code,textarea,input,select,option,noscript,.katex,.MathJax,mjx-container,[data-ig-tex],[data-ig-no-math],.ig-canvas-math,[contenteditable="true"]';
 const sourceNodes=new Map(),svgNodes=new WeakMap();let ready=!!window.katex,observer,timer;
 function richRaw(node){if(node.nodeType===3)return node.data;if(node.nodeType!==1)return '';if(node.tagName==='BR')return '\n';if(node.tagName==='SUB')return '_{'+node.textContent+'}';if(node.tagName==='SUP')return '^{'+node.textContent+'}';return [...node.childNodes].map(richRaw).join('');}
 function svgMath(node){const text=node.textContent;if(!runs(text).length)return;let state=svgNodes.get(node);if(state&&state.text===text&&state.x===node.getAttribute('x')&&state.y===node.getAttribute('y'))return;if(state)state.fo.remove();
@@ -109,7 +116,7 @@ if(proto){const fill=proto.fillText,clear=proto.clearRect;const layers=new WeakM
  proto.clearRect=function(x,y,w,h){const layer=layers.get(this.canvas);if(layer){const c=this.canvas,m=this.getTransform(),sx=c.clientWidth/c.width,sy=c.clientHeight/c.height,x0=(m.a*x+m.c*y+m.e)*sx,y0=(m.b*x+m.d*y+m.f)*sy,x1=x0+w*m.a*sx,y1=y0+h*m.d*sy;for(const label of [...layer.children])if(Number(label.dataset.x)>=x0-3&&Number(label.dataset.x)<=x1+3&&Number(label.dataset.y)>=y0-3&&Number(label.dataset.y)<=y1+3)label.remove();}return clear.apply(this,arguments);};
 }
 window.IsegoriaMath={convert,runs,inlineHTML,scan,errors};
-function start(){ready=true;const isolated=document.createElement('link');isolated.rel='stylesheet';isolated.href='/assets/math-notation.css?v=20260919';document.head.append(isolated);const css=document.createElement('style');css.textContent='.ig-latex{display:inline-block;max-width:100%;vertical-align:baseline}.ig-latex>.katex{font-size:1em}.ig-latex-display{display:block;box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.5em 0}.ig-svg-math .katex{font-size:1em}.ig-svg-math{line-height:1.25;color:inherit}.ig-canvas-math{position:absolute;pointer-events:none;overflow:visible}.ig-canvas-math>span{position:absolute;white-space:nowrap;line-height:1.2;transform-origin:0 0}.ig-canvas-math .katex{font-size:1em}.readout-item .ig-latex,.control-equation .ig-latex,.equation-strip .ig-latex{display:inline-block;white-space:nowrap;vertical-align:baseline}.ig-math-copy{font:inherit;color:inherit}.ig-latex .katex-html{white-space:nowrap}';document.head.append(css);observer=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest(skip)))schedule();});scan();window.addEventListener('resize',schedule);document.addEventListener('input',schedule,true);document.addEventListener('change',schedule,true);window.dispatchEvent(new Event('resize'));document.documentElement.dataset.mathNotation='ready';}
+function start(){ready=true;const isolated=document.createElement('link');isolated.rel='stylesheet';isolated.href='/assets/math-notation.css?v=20261223';document.head.append(isolated);const css=document.createElement('style');css.textContent='.ig-latex{display:inline-block;max-width:100%;vertical-align:baseline}.ig-latex>.katex{font-size:1em}.ig-latex-display{display:block;box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.5em 0}.ig-svg-math .katex{font-size:1em}.ig-svg-math{line-height:1.25;color:inherit}.ig-canvas-math{position:absolute;pointer-events:none;overflow:visible}.ig-canvas-math>span{position:absolute;white-space:nowrap;line-height:1.2;transform-origin:0 0}.ig-canvas-math .katex{font-size:1em}.readout-item .ig-latex,.control-equation .ig-latex,.equation-strip .ig-latex{display:inline-block;white-space:nowrap;vertical-align:baseline}.ig-math-copy{font:inherit;color:inherit}.ig-latex .katex-html{white-space:nowrap}';document.head.append(css);observer=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest(skip)))schedule();});scan();window.addEventListener('resize',schedule);document.addEventListener('input',schedule,true);document.addEventListener('change',schedule,true);window.dispatchEvent(new Event('resize'));document.documentElement.dataset.mathNotation='ready';}
 function domReady(){if(window.katex)start();else{const link=document.createElement('link');link.rel='stylesheet';link.href='/analysis-atlas/vendor/katex.min.css';document.head.append(link);const script=document.createElement('script');script.src='/analysis-atlas/vendor/katex.min.js';script.onload=start;script.onerror=()=>errors.push({message:'KaTeX could not load'});document.head.append(script);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',domReady);else domReady();
 })();

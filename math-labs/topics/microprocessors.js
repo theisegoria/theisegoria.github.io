@@ -23,7 +23,7 @@
     return o.Is * (Tk / 300) ** -1.5 * (Tk / 300) ** 2 * (Fekv((vp - vs) / pt) - Fekv((vp - vd) / pt));
   }
   const swing = (Tk = 300, n = DEV.n) => n * phiT(Tk) * Math.LN10 * 1000;    // mV per decade
-  // inversion charge (relative) at the source end, for colouring the channel
+  // inversion charge (relative) at the source end, for coloring the channel
   const inversion = (vg, Tk = 300, o = DEV) => Fekv((vg - o.vt0 - o.tc * (Tk - 300)) / o.n / phiT(Tk)) ** 0.5;
   // CMOS inverter: nMOS to ground, pMOS to V_DD, the pMOS described by the same law in mirror, width ratio beta
   function inverterOut(vin, vdd, beta = 1.6, Tk = 300) {

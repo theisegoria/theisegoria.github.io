@@ -120,7 +120,7 @@
     lathe([[0.01, 62.5], [7.3, 62.5], [7.3, 62.7], [0.01, 62.7]], alu); lathe([[0.01, 61.9], [5.0, 61.9], [5.0, 62.1], [0.01, 62.1]], alu);
     lathe([[7.3, 61.3], [8.7, 61.3], [8.7, 63.9], [7.45, 63.9], [7.45, 63.5], [8.3, 63.5], [8.3, 61.7], [7.3, 61.7]], gasket);
     lathe([[2.2, 60.6], [8.1, 60.6], [8.1, 60.9], [2.2, 60.9]], white); lathe([[2.2, 0.5], [8.6, 0.5], [8.6, 0.8], [2.2, 0.8]], white);
-    // tabs: aluminium from the cathode up to the cap, nickel from the anode down to the can
+    // tabs: aluminum from the cathode up to the cap, nickel from the anode down to the can
     const strip = (pts, mat) => { const m = S.tube(pts.map((p) => [p[0] * K, p[1] * K, p[2] * K]), { r: 0.012, add: false }); m.material = mat; m.scale.set(1, 1, 1); g.add(m); };
     for (const dy of [-1.2, -0.4, 0.4, 1.2]) { strip([[4.2, dy, 59.5], [4.2, dy, 61.2], [2.2, dy, 61.6], [1.2, dy, 61.9]], alu); strip([[7.6, dy, 1.6], [7.6, dy, 0.9], [3, dy, 0.45], [0.6, dy, 0.3]], nickel); }
     // the jelly roll itself is rebuilt whenever the coating thickness changes

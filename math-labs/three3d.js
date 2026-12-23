@@ -849,6 +849,7 @@ export async function create(host, opts = {}) {
     const res = o.onDrag?.(q.clone());
     dragging.at(res ? V(res) : q);
   });
+  canvas.addEventListener('touchstart', (ev) => { if (dragging) ev.preventDefault(); }, { passive: false });
   const end = (ev) => { if (!dragging) return; dragging = null; controls.enabled = true; wrap.classList.remove('is-dragging'); try { canvas.releasePointerCapture(ev.pointerId); } catch (e) { /* released */ } };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
 
