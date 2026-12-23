@@ -17,9 +17,6 @@
 
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/styles.css">
-  <link rel="stylesheet" href="../assets/interactive.css">
-  <link rel="stylesheet" href="/assets/article-theme.css">
 <link rel="canonical" href="https://theisegoria.github.io/explore/scharr-gradient.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/scharr-gradient.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/scharr-gradient.html">
@@ -29,6 +26,9 @@
 <script defer src="/math-labs/practice.js?v=20261028"></script>
 <script defer src="/math-labs/questions/standalone/explore-scharr-gradient.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
@@ -46,58 +46,31 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/math-encyclopedia/">Math encyclopedia</a><span aria-hidden="true">/</span><span aria-current="page">The Scharr Gradient - Interactive visual guide</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">Skip to the interactive guide</a>
-
-
-  <main class="lesson-main" id="main" data-lesson="scharr">
-    <section class="lesson-hero">
-      <div>
-        <p class="eyebrow">Interactive image calculus</p>
-        <h1>The Scharr<br><em>gradient.</em></h1>
-        <p class="lesson-deck">The first thing I correct is this: a gradient is not an edge. It is an arrow pointing across the edge, toward the fastest increase in image intensity.</p>
-      </div>
-      <p class="lesson-promise"><strong>What you can see here</strong>Change nine pixels and watch two signed derivative estimates become a magnitude, a direction, and an edge tangent.</p>
-    </section>
-
-    <section class="lesson-workbench" aria-label="Interactive Scharr convolution laboratory" data-interactive-mount></section>
-
-    <section class="lesson-sections" aria-label="Scharr gradient theory">
-      <article class="lesson-card is-wide">
-        <p class="cue">The central idea</p>
-        <h2>Smooth across one axis; differentiate along the other</h2>
-        <p>Each Scharr kernel is separable. For <em>G</em><sub>x</sub>, the weights 3:10:3 smooth vertically while −1:0:1 takes a left-to-right difference. The roles swap for <em>G</em><sub>y</sub>.</p>
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="scharr">
+<header class="hero"><p class="label">Interactive image calculus</p><h1>The Scharr gradient.</h1><p class="standfirst">The first thing I correct is this: a gradient is not an edge. It is an arrow pointing across the edge, toward the fastest increase in image intensity.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#lab">Try it</a></li><li><a href="#part-1">Smooth across one axis; differentiate along the other</a></li><li><a href="#part-2">Less directional bias</a></li><li><a href="#part-3">From components to an arrow</a></li><li><a href="#part-4">Gradient normal, edge tangent</a></li><li><a href="#part-5">Four checks before using the result</a></li><li><a href="#pe-h">Practice</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">What you can see here</p><p>Change nine pixels and watch two signed derivative estimates become a magnitude, a direction, and an edge tangent.</p></div>
+<section class="lesson-workbench" id="lab" aria-label="Interactive Scharr convolution laboratory" data-interactive-mount></section>
+<h2 id="part-1"><span class="num">The central idea</span>Smooth across one axis; differentiate along the other</h2>
+<p>Each Scharr kernel is separable. For <em>G</em><sub>x</sub>, the weights 3:10:3 smooth vertically while −1:0:1 takes a left-to-right difference. The roles swap for <em>G</em><sub>y</sub>.</p>
         <span class="formula">K<sub>x</sub> = (1/32) [3, 10, 3]<sup>T</sup>[−1, 0, 1]</span>
         <p>The factor 1/32 calibrates the operator: on an exact linear ramp <em>I</em>(x,y) = ax + b, the normalized response is <em>G</em><sub>x</sub> = a and <em>G</em><sub>y</sub> = 0.</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">Why Scharr?</p>
-        <h2>Less directional bias</h2>
-        <p>I use Scharr rather than Sobel throughout, and this is why. Sobel uses perpendicular weights 1:2:1. Scharr's 3:10:3 weighting is tuned so a 3 × 3 derivative responds more evenly as an edge rotates through the pixel lattice.</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">Calculate</p>
-        <h2>From components to an arrow</h2>
-        <span class="formula">|G| = √(G<sub>x</sub>² + G<sub>y</sub>²)<br>θ = atan2(G<sub>y</sub>, G<sub>x</sub>)</span>
+<h2 id="part-2"><span class="num">Why Scharr?</span>Less directional bias</h2>
+<p>I use Scharr rather than Sobel throughout, and this is why. Sobel uses perpendicular weights 1:2:1. Scharr's 3:10:3 weighting is tuned so a 3 × 3 derivative responds more evenly as an edge rotates through the pixel lattice.</p>
+<h2 id="part-3"><span class="num">Calculate</span>From components to an arrow</h2>
+<span class="formula">|G| = √(G<sub>x</sub>² + G<sub>y</sub>²)<br>θ = atan2(G<sub>y</sub>, G<sub>x</sub>)</span>
         <p><code>atan2</code> preserves the signs of both components, so the direction lands in the correct quadrant.</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">Interpret</p>
-        <h2>Gradient normal, edge tangent</h2>
-        <p>The gradient is perpendicular to a level curve of intensity. The visible edge runs at θ + 90°. In image coordinates, positive <em>y</em> points downward, exactly as in the dial above.</p>
-      </article>
-      <article class="lesson-card is-full">
-        <p class="cue">The checks I insist on</p>
-        <h2>Four checks before using the result</h2>
-        <ul>
+<h2 id="part-4"><span class="num">Interpret</span>Gradient normal, edge tangent</h2>
+<p>The gradient is perpendicular to a level curve of intensity. The visible edge runs at θ + 90°. In image coordinates, positive <em>y</em> points downward, exactly as in the dial above.</p>
+<h2 id="part-5"><span class="num">The checks I insist on</span>Four checks before using the result</h2>
+<ul>
           <li>Convolve in signed floating point; an 8-bit output destroys negative derivatives.</li>
           <li>State whether your implementation returns raw values or divides by 32.</li>
           <li>Choose an explicit border rule for patches at the image boundary.</li>
           <li>Threshold magnitude for edge strength; use orientation only where the magnitude is meaningful.</li>
         </ul>
-      </article>
-    </section>
-
-    <section class="practice-embed" aria-labelledby="pe-h">
+<section class="practice-embed" aria-labelledby="pe-h">
 <h2 id="pe-h">Practice</h2>
 <p class="pe-lede">Practise turning a patch into a gradient, a magnitude, a direction and an edge orientation, and the properties of the kernel itself. Questions are generated fresh at three levels.</p>
 <h3 class="pe-h">From a patch to a gradient</h3>
@@ -106,7 +79,8 @@
 <div class="practice" data-practice="explore-scharr-gradient-kernel"><details><summary>Smoothing weights [3, 10, 3] with derivative [−1, 0, 1]: what divisor makes the response to a ramp exactly its slope?</summary><p>2(3 + 10 + 3) = 32.</p></details></div>
 </section>
 <nav class="lesson-footer-nav" aria-label="Lesson navigation"><a href="/#guides">← Back to the index</a><a href="jacobians-wronskians-hessians.html">Next: derivative arrays →</a></nav>
-  </main>
+</article>
+</main>
   <script src="../assets/site.js"></script>
   <script src="../assets/interactive.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/explore/scharr-gradient.html" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>

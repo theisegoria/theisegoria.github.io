@@ -4,8 +4,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
 <!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Möbius Transformations &amp; Schwarzian Derivatives - Interactive guide | Benjamin Michael Haire</title><meta name="description" content="Transform complex grids with Möbius maps and explore the Schwarzian derivative as the obstruction to local projective geometry."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">  <link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/interactive.css?v=20260917-fix">
-  <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/explore/mobius-schwarzian.html">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Möbius Transformations &amp; Schwarzian Derivatives - Interactive guide | Benjamin Michael Haire</title><meta name="description" content="Transform complex grids with Möbius maps and explore the Schwarzian derivative as the obstruction to local projective geometry."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://theisegoria.github.io/explore/mobius-schwarzian.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/mobius-schwarzian.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/mobius-schwarzian.html">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/mobius-schwarzian.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
@@ -15,6 +14,9 @@
 <script defer src="/math-labs/practice.js?v=20261028"></script>
 <script defer src="/math-labs/questions/standalone/explore-mobius-schwarzian.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
@@ -31,10 +33,25 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/math-encyclopedia/">Math encyclopedia</a><span aria-hidden="true">/</span><span aria-current="page">Möbius Transformations &amp; Schwarzian Derivatives - Interactive guide</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">Skip to the interactive guide</a>
-<main class="lesson-main" id="main" data-lesson="mobius"><section class="lesson-hero"><div><p class="eyebrow">Interactive projective geometry</p><h1>Circles, poles<br>&amp; <em>projective change.</em></h1><p class="lesson-deck"><span data-ig-no-math>Möbius</span> transformations are the fractional-linear symmetries of the Riemann sphere. The Schwarzian is the first derivative that notices when a holomorphic map is not one of them.</p></div><p class="lesson-promise"><strong>Two scales of vision</strong>I take it in this order: first watch whole grids bend through a pole, then inspect the local third-order residue that no <span data-ig-no-math>Möbius</span> approximation can remove.</p></section>
-<section class="lesson-workbench" aria-label="Möbius and Schwarzian laboratory" data-interactive-mount></section>
-<section class="lesson-sections"><article class="lesson-card is-wide"><p class="cue"><span data-ig-no-math>Möbius</span> transformations</p><h2>Fractional linear, globally geometric</h2><span class="formula">T(z) = (az + b)/(cz + d), &nbsp; ad − bc ≠ 0</span><p>The exceptional point z = −d/c maps to ∞, while ∞ maps to a/c when c ≠ 0. Matrices represent these maps only up to a common nonzero scale.</p><p>Composition is matrix multiplication, and inversion is matrix inversion, which is one reason I find the geometry stays so rigid.</p></article><article class="lesson-card"><p class="cue">Invariant family</p><h2>Circles include lines</h2><p>On the Riemann sphere, an ordinary line is a circle through ∞. <span data-ig-no-math>Möbius</span> maps therefore send every circle or line to another circle or line.</p></article><article class="lesson-card"><p class="cue">Local geometry</p><h2>Angles survive</h2><p>T′(z) = (ad − bc)/(cz + d)² is nonzero wherever T is finite, so the map is conformal away from its pole.</p></article><article class="lesson-card"><p class="cue">Schwarzian</p><h2>A third-order obstruction</h2><span class="formula">S(f) = f‴/f′ − (3/2)(f″/f′)²</span><p>S(f) vanishes exactly when f is locally <span data-ig-no-math>Möbius</span>. It ignores postcomposition by a <span data-ig-no-math>Möbius</span> map.</p></article><article class="lesson-card"><p class="cue">Chain rule</p><h2>Projective curvature composes</h2><span class="formula">S(f ∘ g) = (S(f) ∘ g)(g′)² + S(g)</span><p>The squared derivative is the natural weight of a quadratic differential.</p></article><article class="lesson-card is-full"><p class="cue">The examples I keep to hand</p><h2>A compact Schwarzian gallery</h2><ul><li>S(zⁿ) = (1 − n²)/(2z²)</li><li>S(eᵃᶻ) = −a²/2</li><li>S(tan az) = 2a²</li><li>S(log z) = 1/(2z²)</li></ul></article></section><section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">On the Riemann sphere</h2><p class="m3d-lede">Wrap the plane onto a sphere by inverse stereographic projection and lines become circles through the point at infinity, the north pole. Side by side, a <span data-ig-no-math>Möbius</span> map looks like a smooth motion of the sphere: the grid keeps its right angles on both spheres, and every circle stays a circle.</p><div data-mobius3d></div></section>
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="mobius">
+<header class="hero"><p class="label">Interactive projective geometry</p><h1>Circles, poles &amp; projective change.</h1><p class="standfirst"><span data-ig-no-math>Möbius</span> transformations are the fractional-linear symmetries of the Riemann sphere. The Schwarzian is the first derivative that notices when a holomorphic map is not one of them.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#lab">Try it</a></li><li><a href="#part-1">Fractional linear, globally geometric</a></li><li><a href="#part-2">Circles include lines</a></li><li><a href="#part-3">Angles survive</a></li><li><a href="#part-4">A third-order obstruction</a></li><li><a href="#part-5">Projective curvature composes</a></li><li><a href="#part-6">A compact Schwarzian gallery</a></li><li><a href="#h3d-h">On the Riemann sphere</a></li><li><a href="#pe-h">Practice</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">Two scales of vision</p><p>I take it in this order: first watch whole grids bend through a pole, then inspect the local third-order residue that no <span data-ig-no-math>Möbius</span> approximation can remove.</p></div>
+<section class="lesson-workbench" id="lab" aria-label="Möbius and Schwarzian laboratory" data-interactive-mount></section>
+<h2 id="part-1"><span class="num"><span data-ig-no-math>Möbius</span> transformations</span>Fractional linear, globally geometric</h2>
+<span class="formula">T(z) = (az + b)/(cz + d), &nbsp; ad − bc ≠ 0</span><p>The exceptional point z = −d/c maps to ∞, while ∞ maps to a/c when c ≠ 0. Matrices represent these maps only up to a common nonzero scale.</p><p>Composition is matrix multiplication, and inversion is matrix inversion, which is one reason I find the geometry stays so rigid.</p>
+<h2 id="part-2"><span class="num">Invariant family</span>Circles include lines</h2>
+<p>On the Riemann sphere, an ordinary line is a circle through ∞. <span data-ig-no-math>Möbius</span> maps therefore send every circle or line to another circle or line.</p>
+<h2 id="part-3"><span class="num">Local geometry</span>Angles survive</h2>
+<p>T′(z) = (ad − bc)/(cz + d)² is nonzero wherever T is finite, so the map is conformal away from its pole.</p>
+<h2 id="part-4"><span class="num">Schwarzian</span>A third-order obstruction</h2>
+<span class="formula">S(f) = f‴/f′ − (3/2)(f″/f′)²</span><p>S(f) vanishes exactly when f is locally <span data-ig-no-math>Möbius</span>. It ignores postcomposition by a <span data-ig-no-math>Möbius</span> map.</p>
+<h2 id="part-5"><span class="num">Chain rule</span>Projective curvature composes</h2>
+<span class="formula">S(f ∘ g) = (S(f) ∘ g)(g′)² + S(g)</span><p>The squared derivative is the natural weight of a quadratic differential.</p>
+<h2 id="part-6"><span class="num">The examples I keep to hand</span>A compact Schwarzian gallery</h2>
+<ul><li>S(zⁿ) = (1 − n²)/(2z²)</li><li>S(eᵃᶻ) = −a²/2</li><li>S(tan az) = 2a²</li><li>S(log z) = 1/(2z²)</li></ul>
+<section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">On the Riemann sphere</h2><p class="m3d-lede">Wrap the plane onto a sphere by inverse stereographic projection and lines become circles through the point at infinity, the north pole. Side by side, a <span data-ig-no-math>Möbius</span> map looks like a smooth motion of the sphere: the grid keeps its right angles on both spheres, and every circle stays a circle.</p><div data-mobius3d></div></section>
 <script type="module" src="/explore/mobius-sphere.js?v=20261028"></script>
 <section class="practice-embed" aria-labelledby="pe-h">
 <h2 id="pe-h">Practice</h2>
@@ -44,7 +61,9 @@
 <h3 class="pe-h">The Schwarzian derivative</h3>
 <div class="practice" data-practice="explore-mobius-schwarzian-schwarzian"><details><summary>What is the Schwarzian S(f) of f(z) = e^{2z}?</summary><p>f′ = 2f, f″ = 4f, f‴ = 8f, so S = 4 − (3/2)·4 = −2.</p></details></div>
 </section>
-<nav class="lesson-footer-nav"><a href="/#guides">← Back to the index</a><a href="integrating-factors.html">Next: integrating factors →</a></nav></main><script src="../assets/site.js"></script><script src="../assets/interactive-mobius.js"></script><!-- ISEGORIA:FOOT -->
+<nav class="pagenav"><a href="/#guides">← Back to the index</a><a href="integrating-factors.html">Next: integrating factors →</a></nav>
+</article>
+</main><script src="../assets/site.js"></script><script src="../assets/interactive-mobius.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/explore/mobius-schwarzian.html" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body></html>

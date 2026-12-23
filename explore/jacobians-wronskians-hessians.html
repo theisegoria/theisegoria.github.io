@@ -7,8 +7,7 @@
 <!-- /ISEGORIA:TOKENS -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacobians, Wronskians &amp; Hessians - Interactive textbook | Benjamin Michael Haire</title><meta name="description" content="Explore Jacobians as local maps, Wronskians as state-space area, and Hessians as curvature through live visualizations.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">  <link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/interactive.css?v=20260917-fix">
-  <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
@@ -18,6 +17,9 @@
 <script defer src="/math-labs/practice.js?v=20261028"></script>
 <script defer src="/math-labs/questions/standalone/explore-jacobians-wronskians-hessians.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
@@ -34,17 +36,25 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/math-encyclopedia/">Math encyclopedia</a><span aria-hidden="true">/</span><span aria-current="page">Jacobians, Wronskians &amp; Hessians - Interactive textbook</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">Skip to the interactive textbook</a>
-<main class="lesson-main" id="main" data-lesson="derivative-arrays"><section class="lesson-hero"><div><p class="eyebrow">Interactive derivative geometry</p><h1>Three arrays,<br><em>three jobs.</em></h1><p class="lesson-deck">I read the Jacobian as the thing that moves tiny vectors, the Wronskian as the area spanned by solution states, and the Hessian as the record of how slope itself changes.</p></div><p class="lesson-promise"><strong>The unifying idea</strong>I group the three together because each packages derivatives into linear algebra so geometry can do part of the reasoning.</p></section>
-<section class="lesson-workbench" aria-label="Interactive derivative arrays laboratory" data-interactive-mount></section>
-<section class="lesson-sections">
-<article class="lesson-card is-wide"><p class="cue">Jacobian</p><h2>The best local linear map</h2><p>For F: ℝⁿ → ℝᵐ, the entry in row i and column j is ∂Fᵢ/∂xⱼ. Thus DF(p)h predicts the output change produced by a small input displacement h.</p><span class="formula">F(p + h) = F(p) + DF(p)h + o(‖h‖)</span><p>When the matrix is square, det DF gives signed local volume scale. A zero determinant means at least one infinitesimal direction has collapsed.</p></article>
-<article class="lesson-card"><p class="cue">Wronskian</p><h2>Area in state space</h2><p>For two scalar functions, W = y₁y₂′ − y₂y₁′ is the signed area spanned by their state vectors (y, y′). I teach that picture before the determinant formula, because it is the one that survives once the algebra is forgotten. Nonzero W at one point certifies independence.</p></article>
-<article class="lesson-card"><p class="cue">The caveat I always flag</p><h2>Zero is not always a converse</h2><p>For arbitrary differentiable functions, W ≡ 0 need not imply dependence. For solutions of the same regular linear ODE, Abel's identity restores the all-or-nothing conclusion.</p></article>
-<article class="lesson-card"><p class="cue">Hessian</p><h2>Directional curvature</h2><p>For a scalar field f, Hᶠ contains every second partial derivative. In a unit direction u, the second directional derivative is uᵀHᶠu.</p></article>
-<article class="lesson-card"><p class="cue">Classification</p><h2>Read the eigenvalue signs</h2><p>At a critical point: two positive eigenvalues mean a local minimum; two negative a maximum; mixed signs a saddle. A zero eigenvalue makes the quadratic test inconclusive.</p></article>
-<article class="lesson-card is-full"><p class="cue">The habits I drill</p><h2>Keep the indexing visible</h2><ul><li>Jacobian: outputs label rows, inputs label columns.</li><li>Wronskian: choose a consistent order for functions and derivative rows.</li><li>Hessian: mixed partials should agree when f is C²; asymmetry is usually an algebra error.</li><li>Always interpret a determinant with its domain, codomain, and units.</li></ul></article>
-</section><section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">The Hessian as a surface</h2><p class="m3d-lede">Here the quadratic model q(u, v) = ½(au² + 2buv + cv²) is drawn as the surface it really is. A cut along any direction is a parabola whose curvature at the origin is uᵀHu; the green and violet curves along the eigen-directions give the largest and smallest of those curvatures.</p><div data-hessian3d></div></section>
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="derivative-arrays">
+<header class="hero"><p class="label">Interactive derivative geometry</p><h1>Three arrays, three jobs.</h1><p class="standfirst">I read the Jacobian as the thing that moves tiny vectors, the Wronskian as the area spanned by solution states, and the Hessian as the record of how slope itself changes.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#lab">Try it</a></li><li><a href="#part-1">The best local linear map</a></li><li><a href="#part-2">Area in state space</a></li><li><a href="#part-3">Zero is not always a converse</a></li><li><a href="#part-4">Directional curvature</a></li><li><a href="#part-5">Read the eigenvalue signs</a></li><li><a href="#part-6">Keep the indexing visible</a></li><li><a href="#h3d-h">The Hessian as a surface</a></li><li><a href="#pe-h">Practice</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">The unifying idea</p><p>I group the three together because each packages derivatives into linear algebra so geometry can do part of the reasoning.</p></div>
+<section class="lesson-workbench" id="lab" aria-label="Interactive derivative arrays laboratory" data-interactive-mount></section>
+<h2 id="part-1"><span class="num">Jacobian</span>The best local linear map</h2>
+<p>For F: ℝⁿ → ℝᵐ, the entry in row i and column j is ∂Fᵢ/∂xⱼ. Thus DF(p)h predicts the output change produced by a small input displacement h.</p><span class="formula">F(p + h) = F(p) + DF(p)h + o(‖h‖)</span><p>When the matrix is square, det DF gives signed local volume scale. A zero determinant means at least one infinitesimal direction has collapsed.</p>
+<h2 id="part-2"><span class="num">Wronskian</span>Area in state space</h2>
+<p>For two scalar functions, W = y₁y₂′ − y₂y₁′ is the signed area spanned by their state vectors (y, y′). I teach that picture before the determinant formula, because it is the one that survives once the algebra is forgotten. Nonzero W at one point certifies independence.</p>
+<h2 id="part-3"><span class="num">The caveat I always flag</span>Zero is not always a converse</h2>
+<p>For arbitrary differentiable functions, W ≡ 0 need not imply dependence. For solutions of the same regular linear ODE, Abel's identity restores the all-or-nothing conclusion.</p>
+<h2 id="part-4"><span class="num">Hessian</span>Directional curvature</h2>
+<p>For a scalar field f, Hᶠ contains every second partial derivative. In a unit direction u, the second directional derivative is uᵀHᶠu.</p>
+<h2 id="part-5"><span class="num">Classification</span>Read the eigenvalue signs</h2>
+<p>At a critical point: two positive eigenvalues mean a local minimum; two negative a maximum; mixed signs a saddle. A zero eigenvalue makes the quadratic test inconclusive.</p>
+<h2 id="part-6"><span class="num">The habits I drill</span>Keep the indexing visible</h2>
+<ul><li>Jacobian: outputs label rows, inputs label columns.</li><li>Wronskian: choose a consistent order for functions and derivative rows.</li><li>Hessian: mixed partials should agree when f is C²; asymmetry is usually an algebra error.</li><li>Always interpret a determinant with its domain, codomain, and units.</li></ul>
+<section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">The Hessian as a surface</h2><p class="m3d-lede">Here the quadratic model q(u, v) = ½(au² + 2buv + cv²) is drawn as the surface it really is. A cut along any direction is a parabola whose curvature at the origin is uᵀHu; the green and violet curves along the eigen-directions give the largest and smallest of those curvatures.</p><div data-hessian3d></div></section>
 <script>window.PracticeHosts=window.PracticeHosts||{};window.PracticeHosts["explore-jacobians-wronskians-hessians-hessian"]={set:function(v){if(window.__h3dSet)window.__h3dSet(v);else window.__h3dPending=v;}};</script>
 <script type="module" src="/explore/hessian-3d.js?v=20261028"></script>
 <section class="practice-embed" aria-labelledby="pe-h">
@@ -57,7 +67,9 @@
 <h3 class="pe-h">The Hessian as curvature</h3>
 <div class="practice" data-practice="explore-jacobians-wronskians-hessians-hessian"><details><summary>At a critical point H = [[2, 0], [0, −3]]. What does the second-derivative test say?</summary><p>The eigenvalues 2 and −3 have opposite signs, so it is a saddle.</p></details></div>
 </section>
-<nav class="lesson-footer-nav"><a href="/#guides">← Back to the index</a><a href="mobius-schwarzian.html">Next: <span data-ig-no-math>Möbius</span> geometry →</a></nav></main><script src="../assets/site.js"></script><script src="../assets/interactive-derivatives.js"></script><!-- ISEGORIA:FOOT -->
+<nav class="pagenav"><a href="/#guides">← Back to the index</a><a href="mobius-schwarzian.html">Next: <span data-ig-no-math>Möbius</span> geometry →</a></nav>
+</article>
+</main><script src="../assets/site.js"></script><script src="../assets/interactive-derivatives.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/explore/jacobians-wronskians-hessians.html" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body></html>

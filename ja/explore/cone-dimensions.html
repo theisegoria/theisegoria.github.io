@@ -12,7 +12,7 @@
 <meta content="no-referrer" name="referrer"/>
 <meta content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data: https://isegoria-analytics.isegoria-analytics.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <title>円錐の寸法 - インタラクティブな幾何学</title><meta content="円錐の垂直高さを調整し、その母線の長さ、体積、および曲面積が変化するのを確認してください。" name="description"/>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<style>iframe{display:block;width:100%;border:0;color-scheme:inherit}</style>
 
 
 
@@ -21,10 +21,13 @@
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/cone-dimensions.html">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/cone-dimensions.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
 <style id="cone3d-css">
 iframe{height:clamp(420px,64vh,470px)!important}
 @media(max-width:520px){iframe{height:540px!important}}
-.cone3d{max-width:1080px;margin:36px auto 8px;padding:0 4px;color:var(--lab-ink)}
+.article>article>.cone3d{max-width:none;margin:var(--s-6) 0;padding:0}
+.cone3d{color:var(--lab-ink)}
 .cone3d h2{font:400 clamp(1.5rem,3vw,2rem)/1.15 var(--ig-serif,Georgia,serif);margin:0 0 6px}
 .cone3d .c3-lede{color:var(--lab-muted);max-width:70ch;line-height:1.65;margin:0 0 18px}
 .cone3d .c3-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:24px;align-items:start}
@@ -56,7 +59,9 @@ iframe{height:clamp(420px,64vh,470px)!important}
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/#guides">学習ガイド</a><span aria-hidden="true">/</span><span aria-current="page">円錐の寸法 - インタラクティブな幾何学</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><nav aria-label="このページで" class="ig-page-nav"><a href="/ja/explore/geometry-mensuration.html">すべての7つの幾何学実験を体験</a><a href="/ja/explore/geometry-mensuration.html#cone">円錐の半径と高さを調整</a></nav>
+<!-- /ISEGORIA:NAV --><main class="article guide cone-page">
+<header class="hero"><p class="label">幾何学</p><h1>円錐の寸法</h1><p class="standfirst">半径 3 の円錐の高さを変えると、母線の長さ、体積、側面積がどう変わるかを見る。続けて側面を切り開き、平らな扇形にする。</p><div class="herometa"><a class="pill" href="/ja/explore/geometry-mensuration.html">すべての7つの幾何学実験を体験</a><a class="pill" href="/ja/explore/geometry-mensuration.html#cone">円錐の半径と高さを調整</a></div></header>
+<article>
 <iframe referrerpolicy="no-referrer" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ja&quot; data-visualize-standalone&gt;
 &lt;head&gt;
@@ -69,13 +74,13 @@ iframe{height:clamp(420px,64vh,470px)!important}
   color-scheme: light dark;
   background-color: var(
     --background,
-    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+    var(--color-background-primary, light-dark(#faf8f4, #121110))
   ) !important;
 
   /* Agent-facing contract; keep in sync with SKILL.md. */
   --background: var(
     --color-background-primary,
-    light-dark(rgb(255 255 255), rgb(24 24 24))
+    light-dark(#faf8f4, #121110)
   );
   --foreground: var(
     --color-text-primary,
@@ -212,7 +217,7 @@ html &gt; body {
   /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
   --color-background-primary: var(
     --background,
-    light-dark(rgb(255 255 255), rgb(24 24 24))
+    light-dark(#faf8f4, #121110)
   );
   --color-text-primary: var(
     --foreground,
@@ -1542,7 +1547,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 <div class="practice" data-practice="explore-cone-dimensions-volume"><details><summary>半径 3、高さ 4 の円錐の体積はいくつですか。</summary><p>V = ⅓π · 9 · 4 = 12π ≈ 37.70 です。</p></details></div>
 <h3 class="pe-h">切り開いた側面</h3>
 <div class="practice" data-practice="explore-cone-dimensions-unroll"><details><summary>半径 3、高さ 4 の円錐の側面を切り開くと扇形になります。その中心角は何度ですか。</summary><p>θ = 360° · 3/5 = 216° です。</p></details></div>
-</section><!-- ISEGORIA:FOOT -->
+</section>
+</article>
+</main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/explore/cone-dimensions.html" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body>

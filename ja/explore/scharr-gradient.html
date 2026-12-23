@@ -17,9 +17,6 @@
 
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/styles.css">
-  <link rel="stylesheet" href="../../assets/interactive.css">
-  <link rel="stylesheet" href="/assets/article-theme.css">
 <link rel="canonical" href="https://theisegoria.github.io/ja/explore/scharr-gradient.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/scharr-gradient.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/scharr-gradient.html">
@@ -29,6 +26,9 @@
 <script defer src="/math-labs/practice.js?v=20261028"></script>
 <script defer src="/math-labs/questions/standalone/explore-scharr-gradient.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
@@ -46,58 +46,31 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/math-encyclopedia/">数学百科事典</a><span aria-hidden="true">/</span><span aria-current="page">Scharr 勾配 - インタラクティブ図解</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">インタラクティブ図解へ移動</a>
-
-
-  <main class="lesson-main" id="main" data-lesson="scharr">
-    <section class="lesson-hero">
-      <div>
-        <p class="eyebrow">インタラクティブ画像微分</p>
-        <h1>Scharr<br><em>勾配。</em></h1>
-        <p class="lesson-deck">最初に正すのはここです。勾配はエッジそのものではありません。エッジを横切り、画像強度が最も速く増える方向を指す矢印です。</p>
-      </div>
-      <p class="lesson-promise"><strong>ここで見えること</strong>9 個の画素を変え、2 つの符号付き微分推定値が大きさ・方向・エッジ接線へ変わる様子を観察できます。</p>
-    </section>
-
-    <section class="lesson-workbench" aria-label="Scharr 畳み込み実験室" data-interactive-mount></section>
-
-    <section class="lesson-sections" aria-label="Scharr 勾配の理論">
-      <article class="lesson-card is-wide">
-        <p class="cue">中心となる考え</p>
-        <h2>一方の軸で平滑化し、他方で差分を取る</h2>
-        <p>Scharr カーネルは分離可能です。<em>G</em><sub>x</sub> では 3:10:3 が縦方向を平滑化し、−1:0:1 が左から右への差分を取ります。<em>G</em><sub>y</sub> では役割が入れ替わります。</p>
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="scharr">
+<header class="hero"><p class="label">インタラクティブ画像微分</p><h1>Scharr勾配。</h1><p class="standfirst">最初に正すのはここです。勾配はエッジそのものではありません。エッジを横切り、画像強度が最も速く増える方向を指す矢印です。</p></header>
+<nav class="toc" data-spy aria-label="目次"><p class="label">目次</p><ol><li><a href="#lab">ためす</a></li><li><a href="#part-1">一方の軸で平滑化し、他方で差分を取る</a></li><li><a href="#part-2">方向による偏りが小さい</a></li><li><a href="#part-3">成分から矢印へ</a></li><li><a href="#part-4">勾配は法線、エッジは接線</a></li><li><a href="#part-5">結果を使う前の 4 つの確認</a></li><li><a href="#pe-h">練習問題</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">ここで見えること</p><p>9 個の画素を変え、2 つの符号付き微分推定値が大きさ・方向・エッジ接線へ変わる様子を観察できます。</p></div>
+<section class="lesson-workbench" id="lab" aria-label="Scharr 畳み込み実験室" data-interactive-mount></section>
+<h2 id="part-1"><span class="num">中心となる考え</span>一方の軸で平滑化し、他方で差分を取る</h2>
+<p>Scharr カーネルは分離可能です。<em>G</em><sub>x</sub> では 3:10:3 が縦方向を平滑化し、−1:0:1 が左から右への差分を取ります。<em>G</em><sub>y</sub> では役割が入れ替わります。</p>
         <span class="formula">K<sub>x</sub> = (1/32) [3, 10, 3]<sup>T</sup>[−1, 0, 1]</span>
         <p>1/32 は演算子を較正します。厳密な線形ランプ <em>I</em>(x,y) = ax + b に対し、正規化後は <em>G</em><sub>x</sub> = a、<em>G</em><sub>y</sub> = 0 です。</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">なぜ Scharr か</p>
-        <h2>方向による偏りが小さい</h2>
-        <p>ここでは Sobel ではなく Scharr を使っています。理由はこうです。Sobel は垂直方向の重みに 1:2:1 を使います。Scharr の 3:10:3 は、エッジが画素格子の中で回転しても 3 × 3 微分の応答がより均一になるよう調整されています。</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">計算</p>
-        <h2>成分から矢印へ</h2>
-        <span class="formula">|G| = √(G<sub>x</sub>² + G<sub>y</sub>²)<br>θ = atan2(G<sub>y</sub>, G<sub>x</sub>)</span>
+<h2 id="part-2"><span class="num">なぜ Scharr か</span>方向による偏りが小さい</h2>
+<p>ここでは Sobel ではなく Scharr を使っています。理由はこうです。Sobel は垂直方向の重みに 1:2:1 を使います。Scharr の 3:10:3 は、エッジが画素格子の中で回転しても 3 × 3 微分の応答がより均一になるよう調整されています。</p>
+<h2 id="part-3"><span class="num">計算</span>成分から矢印へ</h2>
+<span class="formula">|G| = √(G<sub>x</sub>² + G<sub>y</sub>²)<br>θ = atan2(G<sub>y</sub>, G<sub>x</sub>)</span>
         <p><code>atan2</code> は両成分の符号を保ち、正しい象限の方向を返します。</p>
-      </article>
-      <article class="lesson-card">
-        <p class="cue">解釈</p>
-        <h2>勾配は法線、エッジは接線</h2>
-        <p>勾配は強度の等高線に垂直です。見えているエッジは θ + 90° の方向に走ります。画像座標では正の <em>y</em> は下向きで、上のダイヤルも同じ約束です。</p>
-      </article>
-      <article class="lesson-card is-full">
-        <p class="cue">必ず確認していること</p>
-        <h2>結果を使う前の 4 つの確認</h2>
-        <ul>
+<h2 id="part-4"><span class="num">解釈</span>勾配は法線、エッジは接線</h2>
+<p>勾配は強度の等高線に垂直です。見えているエッジは θ + 90° の方向に走ります。画像座標では正の <em>y</em> は下向きで、上のダイヤルも同じ約束です。</p>
+<h2 id="part-5"><span class="num">必ず確認していること</span>結果を使う前の 4 つの確認</h2>
+<ul>
           <li>符号付き浮動小数点で畳み込む。8 ビット出力では負の微分が失われます。</li>
           <li>実装が生の値を返すのか、32 で割るのかを明示する。</li>
           <li>画像境界のパッチに対する境界規則を明示する。</li>
           <li>エッジ強度には大きさをしきい値処理し、方向は大きさが十分な場所だけで使う。</li>
         </ul>
-      </article>
-    </section>
-
-    <section class="practice-embed" aria-labelledby="pe-h">
+<section class="practice-embed" aria-labelledby="pe-h">
 <h2 id="pe-h">練習問題</h2>
 <p class="pe-lede">パッチから勾配、大きさ、方向、エッジの向きを求める手順と、カーネルそのものの性質を練習します。問題は三つのレベルで毎回新しく作られます。</p>
 <h3 class="pe-h">パッチから勾配へ</h3>
@@ -106,7 +79,8 @@
 <div class="practice" data-practice="explore-scharr-gradient-kernel"><details><summary>平滑化の重み [3, 10, 3] と微分 [−1, 0, 1] からなるカーネルが傾斜に対して正確になる除数はいくつですか。</summary><p>2(3 + 10 + 3) = 32 です。</p></details></div>
 </section>
 <nav class="lesson-footer-nav" aria-label="教材ナビゲーション"><a href="/ja/#guides">← 一覧へ戻る</a><a href="/ja/explore/jacobians-wronskians-hessians.html">次へ：微分配列 →</a></nav>
-  </main>
+</article>
+</main>
   <script src="../../assets/site.js"></script>
   <script src="../../assets/interactive.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/explore/scharr-gradient.html" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>

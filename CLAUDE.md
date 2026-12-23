@@ -115,7 +115,8 @@ boxes, and figures given room.
   contents rail (a sticky bar on a phone), `.key` for the short answer, `.stats`,
   `.cards`, `.bars`, `.tablewrap` and `.sources`. The script draws SVG figures in the
   reader's theme and opens a figure larger when it is tapped. Put page-specific rules
-  in one small sheet beside the page, never in a `<style>` block.
+  in one small sheet beside the page, never in a `<style>` block. The guides under
+  `/explore/` add `assets/guide.css` for their interactive workbench.
 - **Drawings on a cream plate** (the watch labs) set `color-scheme: light` on the
   drawing, so its labels stay dark in both themes.
 - **Equations fit the screen.** One equation per line, broken to fit 350 px, no

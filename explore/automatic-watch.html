@@ -4,8 +4,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
 <!-- /ISEGORIA:TOKENS -->
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Inside an Automatic Watch - Interactive mechanism | Benjamin Michael Haire</title><meta name="description" content="Follow energy from rotor and mainspring through the gear train, escapement, balance oscillator, and hands of an automatic watch."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">  <link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/interactive.css">
-  <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/explore/automatic-watch.html">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Inside an Automatic Watch - Interactive mechanism | Benjamin Michael Haire</title><meta name="description" content="Follow energy from rotor and mainspring through the gear train, escapement, balance oscillator, and hands of an automatic watch."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://theisegoria.github.io/explore/automatic-watch.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/automatic-watch.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/automatic-watch.html">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/automatic-watch.html"><style>
@@ -29,7 +28,10 @@
 .aw-diagram .watch-node.is-active circle,.aw-diagram .watch-node.is-active path,.aw-diagram .watch-node.is-active rect{stroke-width:revert-layer}
 @media(max-width:600px){.watch-stage{overflow-x:auto;-webkit-overflow-scrolling:touch}.aw-diagram{min-width:660px}.workbench-stage{padding:1rem .5rem;min-height:0}}
 @media(prefers-reduced-motion:reduce){.aw-flow-line{animation:none!important}}
-</style><script src="/assets/lang.js"></script>
+</style><link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
+<script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
 <script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
@@ -45,10 +47,27 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">Inside an Automatic Watch - Interactive mechanism</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">Skip to the interactive mechanism</a>
-<main class="lesson-main" id="main" data-lesson="watch"><section class="lesson-hero"><div><p class="eyebrow">Interactive mechanical timekeeping</p><h1>Motion becomes<br><em>counted time.</em></h1><p class="lesson-deck">I find it clearest to state the problem before the parts: an automatic watch must capture irregular wrist motion, store it, release it in controlled packets, count those packets, and display the count.</p></div><p class="lesson-promise"><strong>Follow the causal chain</strong>The oscillator sets the rhythm; the escapement maintains and counts it; the train carries energy and turns the hands.</p></section>
-<section class="lesson-workbench" aria-label="Interactive automatic watch mechanism" data-interactive-mount></section>
-<section class="lesson-sections"><article class="lesson-card is-wide"><p class="cue">Energy capture</p><h2>From wrist to mainspring</h2><p>The rotor is an eccentric mass. As it swings, reversing gears rectify motion into winding. The mainspring stores work as elastic deformation inside the barrel.</p><p>Most automatic movements use a slipping bridle so a fully wound spring can slide against the barrel wall rather than being damaged.</p></article><article class="lesson-card"><p class="cue">Transmission</p><h2>Torque becomes speed</h2><p>The going train uses gear ratios to let a slow, strong barrel drive faster wheels. Each meshing pair reverses direction.</p></article><article class="lesson-card"><p class="cue">Escapement</p><h2>Lock, unlock, impulse, relock</h2><p>The pallet alternately locks the escape wheel and lets one tooth pass. During the exchange it also returns a small impulse to the balance.</p></article><article class="lesson-card"><p class="cue">Oscillator</p><h2>The balance owns the rate</h2><span class="formula">f ∝ √(k/I)</span><p>Greater hairspring stiffness k raises frequency; greater balance inertia I lowers it. The escapement supplies energy but does not create the natural period, which is the distinction I think matters most here. The mechanism above is an idealised oscillator: I have not modelled the perturbations listed below.</p></article><article class="lesson-card"><p class="cue">Beat rate</p><h2>Read vph correctly</h2><p>28,800 vph means eight beats per second and four complete balance oscillations per second. A beat is one half-oscillation, and that, I think, is the part the unit hides.</p></article><article class="lesson-card is-full"><p class="cue">Accuracy</p><h2>Real watches are perturbed oscillators</h2><ul><li>Position changes gravity's effect on pivots and the balance.</li><li>Temperature changes spring elasticity and dimensions.</li><li>Friction, lubrication, magnetism, shock, and changing mainspring torque perturb amplitude and rate.</li><li>Regulation adjusts effective hairspring length or balance inertia; it does not add energy.</li></ul></article></section><nav class="lesson-footer-nav"><a href="/#guides">← Back to the index</a><a href="../watch-lab/">Open the deeper movement lab</a><a href="../quartz-lab/">Open the quartz lab</a><a href="structure-before-algebra.html">Next: recognition atlas →</a></nav></main><script src="../assets/site.js"></script><script src="../watch-lab/watch-art.js"></script><script src="automatic-watch.js"></script><!-- ISEGORIA:FOOT -->
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="watch">
+<header class="hero"><p class="label">Interactive mechanical timekeeping</p><h1>Motion becomes counted time.</h1><p class="standfirst">I find it clearest to state the problem before the parts: an automatic watch must capture irregular wrist motion, store it, release it in controlled packets, count those packets, and display the count.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#lab">Try it</a></li><li><a href="#part-1">From wrist to mainspring</a></li><li><a href="#part-2">Torque becomes speed</a></li><li><a href="#part-3">Lock, unlock, impulse, relock</a></li><li><a href="#part-4">The balance owns the rate</a></li><li><a href="#part-5">Read vph correctly</a></li><li><a href="#part-6">Real watches are perturbed oscillators</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">Follow the causal chain</p><p>The oscillator sets the rhythm; the escapement maintains and counts it; the train carries energy and turns the hands.</p></div>
+<section class="lesson-workbench" id="lab" aria-label="Interactive automatic watch mechanism" data-interactive-mount></section>
+<h2 id="part-1"><span class="num">Energy capture</span>From wrist to mainspring</h2>
+<p>The rotor is an eccentric mass. As it swings, reversing gears rectify motion into winding. The mainspring stores work as elastic deformation inside the barrel.</p><p>Most automatic movements use a slipping bridle so a fully wound spring can slide against the barrel wall rather than being damaged.</p>
+<h2 id="part-2"><span class="num">Transmission</span>Torque becomes speed</h2>
+<p>The going train uses gear ratios to let a slow, strong barrel drive faster wheels. Each meshing pair reverses direction.</p>
+<h2 id="part-3"><span class="num">Escapement</span>Lock, unlock, impulse, relock</h2>
+<p>The pallet alternately locks the escape wheel and lets one tooth pass. During the exchange it also returns a small impulse to the balance.</p>
+<h2 id="part-4"><span class="num">Oscillator</span>The balance owns the rate</h2>
+<span class="formula">f ∝ √(k/I)</span><p>Greater hairspring stiffness k raises frequency; greater balance inertia I lowers it. The escapement supplies energy but does not create the natural period, which is the distinction I think matters most here. The mechanism above is an idealised oscillator: I have not modelled the perturbations listed below.</p>
+<h2 id="part-5"><span class="num">Beat rate</span>Read vph correctly</h2>
+<p>28,800 vph means eight beats per second and four complete balance oscillations per second. A beat is one half-oscillation, and that, I think, is the part the unit hides.</p>
+<h2 id="part-6"><span class="num">Accuracy</span>Real watches are perturbed oscillators</h2>
+<ul><li>Position changes gravity's effect on pivots and the balance.</li><li>Temperature changes spring elasticity and dimensions.</li><li>Friction, lubrication, magnetism, shock, and changing mainspring torque perturb amplitude and rate.</li><li>Regulation adjusts effective hairspring length or balance inertia; it does not add energy.</li></ul>
+<nav class="pagenav"><a href="/#guides">← Back to the index</a><a href="../watch-lab/">Open the deeper movement lab</a><a href="../quartz-lab/">Open the quartz lab</a><a href="structure-before-algebra.html">Next: recognition atlas →</a></nav>
+</article>
+</main><script src="../assets/site.js"></script><script src="../watch-lab/watch-art.js"></script><script src="automatic-watch.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/explore/automatic-watch.html" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body></html>

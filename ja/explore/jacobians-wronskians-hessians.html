@@ -7,8 +7,7 @@
 <!-- /ISEGORIA:TOKENS -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ヤコビアン・ロンスキー行列式・ヘッセ行列 - インタラクティブ教科書 | Benjamin Michael Haire</title><meta name="description" content="ヤコビアンを局所写像、ロンスキー行列式を状態空間の面積、ヘッセ行列を曲率として動的に学びます。">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">  <link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/interactive.css?v=20260917-fix">
-  <link rel="stylesheet" href="/assets/article-theme.css"><link rel="canonical" href="https://theisegoria.github.io/ja/explore/jacobians-wronskians-hessians.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://theisegoria.github.io/ja/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="en" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/explore/jacobians-wronskians-hessians.html">
 <link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/explore/jacobians-wronskians-hessians.html"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><script src="/analysis-atlas/vendor/katex.min.js"></script><script src="/assets/math-notation.js?v=20261223b"></script>
@@ -18,6 +17,9 @@
 <script defer src="/math-labs/practice.js?v=20261028"></script>
 <script defer src="/math-labs/questions/standalone/explore-jacobians-wronskians-hessians.js?v=20261028"></script>
 <script defer src="/math-labs/practice-embed.js?v=20261028"></script>
+<link rel="stylesheet" href="/assets/article.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<script defer src="/assets/article.js"></script>
 <script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
@@ -34,17 +36,25 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/math-encyclopedia/">数学百科事典</a><span aria-hidden="true">/</span><span aria-current="page">ヤコビアン・ロンスキー行列式・ヘッセ行列 - インタラクティブ教科書</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><a class="skip-link" href="#main">インタラクティブ教科書へ移動</a>
-<main class="lesson-main" id="main" data-lesson="derivative-arrays"><section class="lesson-hero"><div><p class="eyebrow">インタラクティブ微分幾何</p><h1>三つの配列、<br><em>三つの仕事。</em></h1><p class="lesson-deck">ヤコビアンは微小ベクトルを写すもの、ロンスキー行列式は解の状態が張る面積、ヘッセ行列は傾きそのものの変化の記録だと読んでいます。</p></div><p class="lesson-promise"><strong>統一する考え</strong>どれも微分を線形代数へまとめ、幾何に推論の一部を任せます。だからこの三つをまとめて扱っています。</p></section>
-<section class="lesson-workbench" aria-label="微分配列の実験室" data-interactive-mount></section>
-<section class="lesson-sections">
-<article class="lesson-card is-wide"><p class="cue">ヤコビアン</p><h2>最良の局所線形写像</h2><p>F: ℝⁿ → ℝᵐ に対し、i 行 j 列は ∂Fᵢ/∂xⱼ です。したがって DF(p)h は、小さな入力変位 h が生む出力変化を予測します。</p><span class="formula">F(p + h) = F(p) + DF(p)h + o(‖h‖)</span><p>正方行列なら det DF は符号付き局所体積倍率です。行列式が 0 なら少なくとも一つの微小方向が潰れます。</p></article>
-<article class="lesson-card"><p class="cue">ロンスキー行列式</p><h2>状態空間の面積</h2><p>二つのスカラー関数では W = y₁y₂′ − y₂y₁′ は状態ベクトル (y, y′) が張る符号付き面積です。行列式の式より先に、この面積の描像から教えています。代数を忘れても残るのはこちらだからです。一点で W ≠ 0 なら独立性が保証されます。</p></article>
-<article class="lesson-card"><p class="cue">いつも念を押す注意</p><h2>0 の逆は常には成り立たない</h2><p>任意の微分可能関数では W ≡ 0 でも従属とは限りません。同じ正則な線形 ODE の解なら Abel の恒等式により全か無かの結論が戻ります。</p></article>
-<article class="lesson-card"><p class="cue">ヘッセ行列</p><h2>方向曲率</h2><p>スカラー場 f の Hᶠ は全ての二階偏微分を含みます。単位方向 u の二階方向微分は uᵀHᶠu です。</p></article>
-<article class="lesson-card"><p class="cue">分類</p><h2>固有値の符号を読む</h2><p>臨界点で固有値が二つとも正なら局所最小、二つとも負なら最大、符号が混ざれば鞍点です。0 があれば二次判定は不十分です。</p></article>
-<article class="lesson-card is-full"><p class="cue">徹底させている習慣</p><h2>添字を見えるままにする</h2><ul><li>ヤコビアン：出力を行、入力を列に置く。</li><li>ロンスキー行列式：関数の順序と微分の行を一貫させる。</li><li>ヘッセ行列：f が C² なら混合偏微分は一致する。非対称は通常代数ミス。</li><li>行列式は定義域・値域・単位と共に解釈する。</li></ul></article>
-</section><section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">曲面としてのヘッセ行列</h2><p class="m3d-lede">二次モデル q(u, v) = ½(au² + 2buv + cv²) を、実際の曲面として描きます。任意の方向の切り口は放物線で、その原点での曲率が uᵀHu です。固有方向に沿う緑と紫の曲線は、その曲率の最大と最小を与えます。</p><div data-hessian3d></div></section>
+<!-- /ISEGORIA:NAV --><main class="article guide" id="main" data-lesson="derivative-arrays">
+<header class="hero"><p class="label">インタラクティブ微分幾何</p><h1>三つの配列、三つの仕事。</h1><p class="standfirst">ヤコビアンは微小ベクトルを写すもの、ロンスキー行列式は解の状態が張る面積、ヘッセ行列は傾きそのものの変化の記録だと読んでいます。</p></header>
+<nav class="toc" data-spy aria-label="目次"><p class="label">目次</p><ol><li><a href="#lab">ためす</a></li><li><a href="#part-1">最良の局所線形写像</a></li><li><a href="#part-2">状態空間の面積</a></li><li><a href="#part-3">0 の逆は常には成り立たない</a></li><li><a href="#part-4">方向曲率</a></li><li><a href="#part-5">固有値の符号を読む</a></li><li><a href="#part-6">添字を見えるままにする</a></li><li><a href="#h3d-h">曲面としてのヘッセ行列</a></li><li><a href="#pe-h">練習問題</a></li></ol></nav>
+<article>
+<div class="key"><p class="kt">統一する考え</p><p>どれも微分を線形代数へまとめ、幾何に推論の一部を任せます。だからこの三つをまとめて扱っています。</p></div>
+<section class="lesson-workbench" id="lab" aria-label="微分配列の実験室" data-interactive-mount></section>
+<h2 id="part-1"><span class="num">ヤコビアン</span>最良の局所線形写像</h2>
+<p>F: ℝⁿ → ℝᵐ に対し、i 行 j 列は ∂Fᵢ/∂xⱼ です。したがって DF(p)h は、小さな入力変位 h が生む出力変化を予測します。</p><span class="formula">F(p + h) = F(p) + DF(p)h + o(‖h‖)</span><p>正方行列なら det DF は符号付き局所体積倍率です。行列式が 0 なら少なくとも一つの微小方向が潰れます。</p>
+<h2 id="part-2"><span class="num">ロンスキー行列式</span>状態空間の面積</h2>
+<p>二つのスカラー関数では W = y₁y₂′ − y₂y₁′ は状態ベクトル (y, y′) が張る符号付き面積です。行列式の式より先に、この面積の描像から教えています。代数を忘れても残るのはこちらだからです。一点で W ≠ 0 なら独立性が保証されます。</p>
+<h2 id="part-3"><span class="num">いつも念を押す注意</span>0 の逆は常には成り立たない</h2>
+<p>任意の微分可能関数では W ≡ 0 でも従属とは限りません。同じ正則な線形 ODE の解なら Abel の恒等式により全か無かの結論が戻ります。</p>
+<h2 id="part-4"><span class="num">ヘッセ行列</span>方向曲率</h2>
+<p>スカラー場 f の Hᶠ は全ての二階偏微分を含みます。単位方向 u の二階方向微分は uᵀHᶠu です。</p>
+<h2 id="part-5"><span class="num">分類</span>固有値の符号を読む</h2>
+<p>臨界点で固有値が二つとも正なら局所最小、二つとも負なら最大、符号が混ざれば鞍点です。0 があれば二次判定は不十分です。</p>
+<h2 id="part-6"><span class="num">徹底させている習慣</span>添字を見えるままにする</h2>
+<ul><li>ヤコビアン：出力を行、入力を列に置く。</li><li>ロンスキー行列式：関数の順序と微分の行を一貫させる。</li><li>ヘッセ行列：f が C² なら混合偏微分は一致する。非対称は通常代数ミス。</li><li>行列式は定義域・値域・単位と共に解釈する。</li></ul>
+<section class="m3d-section" aria-labelledby="h3d-h"><h2 id="h3d-h">曲面としてのヘッセ行列</h2><p class="m3d-lede">二次モデル q(u, v) = ½(au² + 2buv + cv²) を、実際の曲面として描きます。任意の方向の切り口は放物線で、その原点での曲率が uᵀHu です。固有方向に沿う緑と紫の曲線は、その曲率の最大と最小を与えます。</p><div data-hessian3d></div></section>
 <script>window.PracticeHosts=window.PracticeHosts||{};window.PracticeHosts["explore-jacobians-wronskians-hessians-hessian"]={set:function(v){if(window.__h3dSet)window.__h3dSet(v);else window.__h3dPending=v;}};</script>
 <script type="module" src="/explore/hessian-3d.js?v=20261028"></script>
 <section class="practice-embed" aria-labelledby="pe-h">
@@ -57,7 +67,9 @@
 <h3 class="pe-h">曲率としてのヘッセ行列</h3>
 <div class="practice" data-practice="explore-jacobians-wronskians-hessians-hessian"><details><summary>臨界点で H = [[2, 0], [0, −3]] のとき、二階微分判定は何を示しますか。</summary><p>固有値は 2 と −3 で符号が異なるので、鞍点です。</p></details></div>
 </section>
-<nav class="lesson-footer-nav"><a href="/ja/#guides">← 一覧へ戻る</a><a href="/ja/explore/mobius-schwarzian.html">次へ：<span data-ig-no-math>Möbius</span> 幾何 →</a></nav></main><script src="../../assets/site.js"></script><script src="../../assets/interactive-derivatives.js"></script><!-- ISEGORIA:FOOT -->
+<nav class="pagenav"><a href="/ja/#guides">← 一覧へ戻る</a><a href="/ja/explore/mobius-schwarzian.html">次へ：<span data-ig-no-math>Möbius</span> 幾何 →</a></nav>
+</article>
+</main><script src="../../assets/site.js"></script><script src="../../assets/interactive-derivatives.js"></script><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="フッター"><a href="/ja/library.html">ライブラリ</a><a href="/ja/software/">ソフトウェア</a><a href="/ja/research/">研究</a><a href="/explore/jacobians-wronskians-hessians.html" hreflang="en" lang="en">English</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">ソース</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->
 </body></html>
