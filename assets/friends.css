@@ -18,7 +18,9 @@
 .fr .fr-note{min-height:0}.fr .fr-note:empty{margin-top:var(--s-2)}
 #fr-title:focus{outline:none}
 #fr-pages{max-width:var(--w-wide)}
-#fr-pages canvas,#fr-pages img{display:block;width:100%;height:auto;margin-bottom:var(--s-4);background:#fff;border:1px solid var(--c-rule)}
+.is-pdf #fr-pages{max-width:none;margin-top:var(--s-4)}
+.fr-reader{display:block;width:100%;height:max(480px,calc(100dvh - var(--header-h) - 96px));border:1px solid var(--c-rule)}
+#fr-pages img{display:block;width:100%;height:auto;margin-bottom:var(--s-4);background:#fff;border:1px solid var(--c-rule)}
 #fr-pages pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--f-mono);font-size:var(--t-small)}
 html[lang=ja] .fr{font-family:var(--f-jp);line-height:1.85}
-@media(max-width:560px){#fr-list li{grid-template-columns:1fr;gap:var(--s-3)}}
+@media(max-width:560px){.fr-reader{width:100vw;margin-left:calc(var(--gutter)*-1);border-width:1px 0}#fr-list li{grid-template-columns:1fr;gap:var(--s-3)}}
