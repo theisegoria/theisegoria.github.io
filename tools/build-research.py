@@ -56,6 +56,17 @@ def pretty(s):
     s=s.replace('-',' ').replace('_',' ')
     return s[:1].upper()+s[1:]
 
+MONTHS='January February March April May June July August September October November December'.split()
+def pdf_name(stem,title,only,ja):
+    """A readable name: from pdf_names in research.json, the date of a weekly problem, or the title of the page."""
+    n=CFG.get('pdf_names',{}).get(stem)
+    if n:return n[1 if ja else 0]
+    m=re.fullmatch(r'putnam-weekly-(\d{4})-(\d\d)-(\d\d)-(card|solution)',stem)
+    if m:
+        y,mo,d,k=m[1],int(m[2]),int(m[3]),m[4]
+        return f'{y}年{mo}月{d}日 · {"問題" if k=="card" else "解答"}' if ja else f'{d} {MONTHS[mo-1]} {y} · {"problem" if k=="card" else "solution"}'
+    return title if only and title else pretty(stem)
+
 def size(p):
     f=ROOT/p.lstrip('/')
     if not f.exists():return ''
@@ -89,7 +100,7 @@ def pdf_rows(item,ja,title=''):
     rows=[]
     for stem,files in by.items():
         files=sorted(files,key=lambda p:['en','ja','bilingual'].index(lang_of(p)))
-        name=pretty(stem)
+        name=pdf_name(stem,title,len(by)==1,ja)
         links=[]
         for p in files:
             l=LANGS[lang_of(p)][1 if ja else 0]

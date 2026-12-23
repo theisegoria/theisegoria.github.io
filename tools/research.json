@@ -1,5 +1,18 @@
 {
- "_readme": "The Research hub (/research/ and /ja/research/). tools/build-research.py reads each route's own title, description and linked PDFs (English page, and the /ja/ page when one exists) and renders the hub plus the RESEARCH block on both home pages. Add a route to a group to list it. 'external' entries live in other Pages projects on the same origin, so their title, description and PDFs are given here.",
+ "_readme": "The Research hub (/research/ and /ja/research/). tools/build-research.py reads each route's own title, description and linked PDFs (English page, and the /ja/ page when one exists) and renders the hub plus the RESEARCH block on both home pages. Add a route to a group to list it. 'external' entries live in other Pages projects on the same origin, so their title, description and PDFs are given here. A PDF is listed under the title of its page; 'pdf_names' names the files of a page that has several.",
+ "pdf_names": {
+  "cpp23-field-guide": ["C++23 field guide", "C++23 フィールドガイド"],
+  "graphics-field-guide": ["Metal graphics field guide", "Metal グラフィックス フィールドガイド"],
+  "arm64-field-guide": ["ARM64 field guide", "ARM64 フィールドガイド"],
+  "combined-technical-report": ["Both speakers, technical report", "両スピーカーの技術報告"],
+  "bose-report": ["Bose Lifestyle Ultra report", "Bose Lifestyle Ultra の報告"],
+  "homepod-vs-bose-report": ["HomePod 2 and Bose compared", "HomePod 2 と Bose の比較"],
+  "violin-etudes-01-04": ["Études 1 to 4 in one file", "練習曲1〜4（一冊）"],
+  "violin-etude-01": ["Étude 1", "練習曲 1"],
+  "violin-etude-02": ["Étude 2", "練習曲 2"],
+  "violin-etude-03": ["Étude 3", "練習曲 3"],
+  "violin-etude-04": ["Étude 4", "練習曲 4"]
+ },
  "groups": [
   {"id": "brain", "en": "Neuroscience and pharmacology", "ja": "神経科学と薬理学",
    "note_en": "Mechanism-first reviews and models: what a molecule does, and how far the human evidence goes.",
