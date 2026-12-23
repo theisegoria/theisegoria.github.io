@@ -11,17 +11,10 @@
 <title>C++23, Metal and ARM64 field guides</title>
 <meta name="description" content="Three typeset field guides for writing a Metal C++ engine on Apple silicon: modern C++23 with pointers explained slowly, graphics with C++ and Metal 4, and arm64 assembly. Free PDFs.">
 <link rel="canonical" href="https://theisegoria.github.io/field-guides/">
-<style>
-.fg{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem;line-height:1.6}
-.fg h1{margin:.2em 0 .3em}
-.fg .guide{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);padding:1.4rem 0}
-.fg .guide h2{margin:0 0 .3em}
-.fg .meta{opacity:.7;font-size:.9rem}
-.fg .dl{display:inline-block;margin-top:.5rem;font-weight:600}
-.fg .note{font-size:.92rem;opacity:.85}
-</style><!-- ISEGORIA:HEAD -->
-<link rel="stylesheet" href="/assets/site-shell.css?v=a96c5e2c56">
-<script src="/assets/site-shell.js?v=a96c5e2c56" ></script>
+<link rel="stylesheet" href="/assets/article.css">
+<script defer src="/assets/article.js"></script><!-- ISEGORIA:HEAD -->
+<link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
+<script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
 </head>
@@ -35,36 +28,22 @@
 </div></header>
 <nav id="ig-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">C++23, Metal and ARM64 field guides</span></nav>
 <span id="ig-content" tabindex="-1"></span>
-<!-- /ISEGORIA:NAV --><main class="fg">
-<p class="meta">FIELD GUIDES / C++ / METAL / ARM64</p>
-<h1>C++23, Metal and ARM64 field guides</h1>
-<p>Three companion booklets for building a real-time engine on Apple silicon. Each is typeset with worked listings and diagrams, and each says plainly what was run and what was only checked.</p>
-
-<section class="guide">
-<h2>The C++23 field guide</h2>
-<p class="meta">PDF · 105 pages</p>
+<!-- /ISEGORIA:NAV --><main class="article">
+<header class="hero"><p class="label">FIELD GUIDES / C++ / METAL / ARM64</p><h1>C++23, Metal and ARM64 field guides</h1><p class="standfirst">Three companion booklets for building a real-time engine on Apple silicon. Each is typeset with worked listings and diagrams, and each says plainly what was run and what was only checked.</p></header>
+<nav class="toc" data-spy aria-label="Contents"><p class="label">Contents</p><ol><li><a href="#part-1">The C++23 field guide</a></li><li><a href="#part-2">The graphics field guide: C++23 and Metal 4</a></li><li><a href="#part-3">The arm64 assembly field guide</a></li><li><a href="#part-4">Sources and verification</a></li></ol></nav>
+<article>
+<h2 id="part-1"><span class="num">PDF · 105 pages</span>The C++23 field guide</h2>
 <p>Modern C++ from structs, classes, templates and containers through to move semantics, ranges and concurrency, with a long, slow chapter on pointers, plus a section on where inline arm64 assembly and NEON actually help.</p>
-<a class="dl" href="/field-guides/cpp23-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a>
-</section>
-
-<section class="guide">
-<h2>The graphics field guide: C++23 and Metal 4</h2>
-<p class="meta">PDF · 88 pages</p>
+<p><a class="pill" href="/field-guides/cpp23-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a></p>
+<h2 id="part-2"><span class="num">PDF · 88 pages</span>The graphics field guide: C++23 and Metal 4</h2>
 <p>The path from vertices to pixels: the Metal 4 command model, shaders, textures, compute and ray tracing, and the maths behind them. Figures are rendered by the guide's own CPU code. A closing section covers where arm64 and NEON matter on the CPU side.</p>
-<a class="dl" href="/field-guides/graphics-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a>
-</section>
-
-<section class="guide">
-<h2>The arm64 assembly field guide</h2>
-<p class="meta">PDF · 58 pages</p>
+<p><a class="pill" href="/field-guides/graphics-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a></p>
+<h2 id="part-3"><span class="num">PDF · 58 pages</span>The arm64 assembly field guide</h2>
 <p>Registers, instructions, memory, flags, the stack and calling convention, floating point and NEON, and how to read compiler output, written for Apple silicon.</p>
-<a class="dl" href="/field-guides/arm64-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a>
-</section>
-
-<section class="guide">
-<h2>Sources and verification</h2>
+<p><a class="pill" href="/field-guides/arm64-field-guide.pdf" download target="_blank" rel="noopener" title="PDF, opens in a new tab">Download the PDF</a></p>
+<h2 id="part-4">Sources and verification</h2>
 <p class="note">The arm64 listings were assembled with clang for the arm64-apple-macos target, and their behaviour was checked in an A64 interpreter written for the purpose. Nothing was run on ARM hardware. In the C++ and graphics guides, the NEON and inline-assembly branches were compile-checked for arm64 only; their logic was tested through a stand-in header on another CPU, and no speed was measured. The Metal host code was type-checked against Apple's headers but never run on a GPU, and the ray-tracing, texture and stage shaders were not compiled. Details specific to Metal 4.1 and macOS 27 are hedged where they appear.</p>
-</section>
+</article>
 </main><!-- ISEGORIA:FOOT -->
 <footer id="ig-footer"><div><span class="ig-copy">© 2026 Benjamin Michael Haire</span><nav aria-label="Footer"><a href="/library.html">Library</a><a href="/software/">Software</a><a href="/research/">Research</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="https://www.threads.com/@bennnmichael" rel="me">Threads</a><a href="https://www.instagram.com/bennnmichael" rel="me">Instagram</a><a href="https://github.com/theisegoria/theisegoria.github.io">Source</a><a href="https://ko-fi.com/bmhaire" rel="noopener">Ko-fi</a><a href="https://github.com/sponsors/theisegoria" rel="noopener">GitHub Sponsors</a></nav></div></footer>
 <!-- /ISEGORIA:FOOT -->

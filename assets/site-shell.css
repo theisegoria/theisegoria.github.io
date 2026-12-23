@@ -180,4 +180,9 @@ html[lang="ja"] .lab-heading p,html[lang="ja"] .lab-explanation p{line-height:1.
  main :is(nav,.links,.tail) a{min-height:44px;display:inline-flex;align-items:center}
  :where(main label:has(> input[type=checkbox]),main label:has(> input[type=radio])){min-height:44px;display:inline-flex;align-items:center;gap:.5em}
 }
-
+/* phones: form fields of 16 px, so there is no zoom on focus, and small captions of 13 px */
+@media(pointer:coarse){
+ .ig-site main :is(select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=color])),.ig-site #root :is(select,input[type=number]){font-size:16px!important;min-height:44px!important}
+ .ig-site :is(.language button,.lang button,.lang-switch button,[class*=lang] button){min-height:44px}
+ .ig-site:is([data-site-route*="/oled-panel-lab/"],[data-site-route*="/dualsense-lab/"],[data-site-route*="/geometry-mensuration"],[data-site-route*="/model-benchmark-atlas/"]) :is(.eyebrow,.caption,.lab-explanation h3,.lab-explanation h3 span,main h3.label,.bench h3){font-size:13px!important}
+}

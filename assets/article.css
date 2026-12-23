@@ -160,3 +160,5 @@
 .article hr{margin:0;border:0;height:0}
 .article svg text:not([class]){font-family:var(--f-sans);fill:currentColor}
 .article .formula{margin:var(--s-5) 0;padding:0;border:0;background:none}
+/* a short chain of steps in one line */
+.article .flow{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);max-width:var(--w-wide);margin:var(--s-5) 0;padding:0;list-style:none;font:500 var(--t-ui)/1.4 var(--f-sans)}.article .flow li{display:flex;align-items:center;gap:var(--s-3);margin:0}.article .flow li:not(:last-child)::after{content:"→";color:var(--c-faint)}
