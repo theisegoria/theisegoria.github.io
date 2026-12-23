@@ -2342,6 +2342,256 @@
    "status": "done",
    "note": "undergraduate math audit (queued 2026-12-21), elective",
    "date": "2026-12-21"
+  },
+  {
+   "slug": "integral-geometry",
+   "title": [
+    "Integral geometry: measuring with random lines",
+    "積分幾何：でたらめな直線で測る"
+   ],
+   "group": "geometry",
+   "part": "algebraic",
+   "prereq": [
+    "multiple-integrals",
+    "probability-inference"
+   ],
+   "cross": [
+    "convex-geometry",
+    "monte-carlo-methods",
+    "differential-geometry"
+   ],
+   "labs": [
+    "ig-buffon (3D): Needles, noodles and pi. Needles dropping on floorboards, then bent noodles of the same length; the count of crossings settles on the same line.",
+    "ig-cauchy (3D): The average shadow. A solid tumbling in a beam of light, its shadow on the floor, and the running average of the shadow's area closing on a quarter of the surface area.",
+    "ig-crofton (3D): Length and area by counting. Random lines crossing a tangled curve in the plane, then random lines piercing a solid in space."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M8"
+  },
+  {
+   "slug": "splines",
+   "title": [
+    "Splines: curves and surfaces steered by points",
+    "スプライン：点で操る曲線と曲面"
+   ],
+   "group": "applications",
+   "part": "numerical",
+   "prereq": [
+    "approximation-theory",
+    "linear-algebra"
+   ],
+   "cross": [
+    "computational-geometry",
+    "differential-geometry",
+    "numerical-analysis"
+   ],
+   "labs": [
+    "sp-casteljau (3D): A curve from repeated averaging. A space curve and its control polygon, with the nested averages sliding along it as \\(t\\) moves.",
+    "sp-bspline (3D): Local control and knots. A long curve in which moving one point changes only a few spans, with the basis functions drawn below in the same colors.",
+    "sp-subdivision (3D): From a cage to a smooth surface. A coarse cage (cube, torus, or a simple hand) refining into a smooth surface, with the few irregular vertices marked."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M6"
+  },
+  {
+   "slug": "optimal-transport",
+   "title": [
+    "Optimal transport: moving mass at least cost",
+    "最適輸送：最小の費用で質量を運ぶ"
+   ],
+   "group": "applications",
+   "part": "decisions",
+   "prereq": [
+    "linear-programming",
+    "measure-theory"
+   ],
+   "cross": [
+    "computational-geometry",
+    "convex-geometry",
+    "information-theory"
+   ],
+   "labs": [
+    "ot-monge (3D): Shifting a pile of sand. Two ridges of sand on a table.",
+    "ot-plan (3D): A plan instead of a map. Factories and stores on two edges of a grid, with the shipping plan standing as bars between them.",
+    "ot-semidiscrete (3D): Which bakery serves which street. A city as a density, a handful of bakeries with fixed capacity, and the cells they serve."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M7"
+  },
+  {
+   "slug": "catastrophe-theory",
+   "title": [
+    "Catastrophe theory: smooth causes, sudden jumps",
+    "カタストロフィー理論：なめらかな原因と突然の跳躍"
+   ],
+   "group": "analysis",
+   "part": "equations",
+   "prereq": [
+    "dynamical-systems",
+    "mean-value-taylor"
+   ],
+   "cross": [
+    "morse-theory",
+    "multivariable-differentiation",
+    "phase-transitions"
+   ],
+   "labs": [
+    "cat-cusp (3D): The folded sheet. The surface of equilibria over the control plane, folded like cloth, with its shadow a cusp.",
+    "cat-zeeman (3D): A machine made of cardboard and two rubber bands. The real desk toy: a disc on a pin, two elastics, a pencil point.",
+    "cat-caustic (3D): The bright curve in a coffee cup. Rays reflected from a round wall, and the surface obtained by lifting each ray by its angle."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M10"
+  },
+  {
+   "slug": "origami-mathematics",
+   "title": [
+    "The mathematics of origami: flat folds, Miura-ori and rigid motion",
+    "折り紙の数学：平らに折る・ミウラ折り・剛体折り"
+   ],
+   "group": "geometry",
+   "part": "classical",
+   "prereq": [
+    "euclidean-geometry",
+    "linkages"
+   ],
+   "cross": [
+    "surfaces",
+    "robot-kinematics",
+    "combinatorics"
+   ],
+   "labs": [
+    "or-flat-vertex (3D): When does a corner fold flat? A paper disc with four or six creases folding in 3D.",
+    "or-miura (3D): The Miura fold: pull one way, open both ways. A sheet of parallelograms folding with one motion, as used to pack maps and solar panels, with its outline shrinking in both directions at once.",
+    "or-rigid-vertex (3D): One vertex, one degree of freedom. Four stiff plates around a point."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M4"
+  },
+  {
+   "slug": "minimal-surfaces",
+   "title": [
+    "Minimal surfaces: soap films and the gyroid",
+    "極小曲面：石けん膜とジャイロイド"
+   ],
+   "group": "geometry",
+   "part": "differential",
+   "prereq": [
+    "differential-geometry",
+    "complex-analysis",
+    "calculus-of-variations"
+   ],
+   "cross": [
+    "harmonic-functions",
+    "riemann-surfaces"
+   ],
+   "labs": [
+    "ms-associate (3D): The catenoid that unrolls into a helicoid. One soap-film surface bending continuously from catenoid to helicoid, a grid of small squares painted on it that never stretch, and normals that stay parallel to themselves.",
+    "ms-weierstrass (3D): Any minimal surface from two complex functions. The disc \\(|z|\\le r\\) beside the surface it maps to.",
+    "ms-gyroid (3D): Surfaces that fill space. A cube cut from the Schwarz P, diamond D or gyroid G surface, two interlocking tunnel networks in two colors, and a cutting plane that slides through it."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M1"
+  },
+  {
+   "slug": "regular-polytopes",
+   "title": [
+    "Regular polytopes: Platonic solids in three and four dimensions",
+    "正多胞体：3次元と4次元のプラトン立体"
+   ],
+   "group": "geometry",
+   "part": "classical",
+   "prereq": [
+    "euclidean-geometry",
+    "group-actions"
+   ],
+   "cross": [
+    "root-systems",
+    "spherical-geometry",
+    "quaternions"
+   ],
+   "labs": [
+    "rp-schlafli (3D): Fold q polygons around a corner. \\(q\\) copies of a regular \\(p\\)-gon hinged at one vertex.",
+    "rp-rotate4d (3D): Turning a 4D solid. A perspective shadow of a 4-polytope turning in two independent planes, with one cell painted so the reader can follow it inside out.",
+    "rp-slices (3D): A 4D solid passing through our space. The 3D cross-section of a polytope as it drops through our space corner first, beside the graph of section volume against depth."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M3"
+  },
+  {
+   "slug": "geometric-flows",
+   "title": [
+    "Geometric flows: shapes that smooth themselves",
+    "幾何学的流れ：自らなめらかになる形"
+   ],
+   "group": "geometry",
+   "part": "differential",
+   "prereq": [
+    "differential-geometry",
+    "partial-differential-equations"
+   ],
+   "cross": [
+    "riemannian-geometry",
+    "calculus-of-variations",
+    "minimal-surfaces"
+   ],
+   "labs": [
+    "gf-curve-shortening (3D): Every closed curve becomes a round point. A drawn curve shrinking in the plane, and beside it the same history as a surface in space with time upward, closing like a cap.",
+    "gf-neckpinch (3D): The dumbbell that breaks. A dumbbell of revolution under mean curvature flow.",
+    "gf-ricci (3D): Ricci flow rounds a lumpy sphere. A bumpy surface of revolution colored by curvature, with positive curvature shrinking and negative curvature growing, until it is round."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M2"
+  },
+  {
+   "slug": "twisty-cube-group",
+   "title": [
+    "The 3×3×3 twisty cube: a group you can hold",
+    "3×3×3 の回転パズル：手で触れる群"
+   ],
+   "group": "foundations",
+   "part": "groups",
+   "prereq": [
+    "group-theory",
+    "group-actions"
+   ],
+   "cross": [
+    "free-groups",
+    "combinatorics",
+    "simple-groups"
+   ],
+   "labs": [
+    "tc-moves (3D): Words, cycles and orders. A cube whose faces turn under the finger, with the permutation written live as cycles of corners and edges.",
+    "tc-invariants (3D): What cannot be done. Pull out one corner, twist it and put it back.",
+    "tc-commutators (3D): Building moves that touch almost nothing. Two overlapping sets of pieces, X and Y, lit in two colors; the commutator disturbs only what lies near the overlap."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M5"
+  },
+  {
+   "slug": "cubic-surfaces",
+   "title": [
+    "Twenty-seven lines on a cubic surface",
+    "三次曲面の27本の直線"
+   ],
+   "group": "geometry",
+   "part": "algebraic",
+   "prereq": [
+    "projective-geometry",
+    "algebraic-varieties"
+   ],
+   "cross": [
+    "root-systems",
+    "multilinear-algebra",
+    "group-actions"
+   ],
+   "labs": [
+    "cs-four-lines (3D): How many lines meet four lines? Three skew rods sweep out a saddle-shaped quadric.",
+    "cs-clebsch (3D): All 27 lines at once. The Clebsch surface as a smooth sculpture with 27 straight rods lying in it.",
+    "cs-configuration (3D): Six points and a pattern of 27. Six points in the plane, the 15 lines through pairs and the 6 conics through five of them; each becomes a line on the surface, linked to its partner by color."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), M9"
   }
  ],
  "physics": [
@@ -3962,6 +4212,258 @@
    "status": "done",
    "note": "undergraduate physics curriculum (queued 2026-12-20)",
    "date": "2026-12-21"
+  },
+  {
+   "slug": "blood-flow",
+   "title": [
+    "Blood flow: pressure, pulse and narrowed vessels",
+    "血流：血圧・脈波・狭窄"
+   ],
+   "group": "physics",
+   "part": "fluids",
+   "prereq": [
+    "viscous-flow",
+    "murrays-law",
+    "circuits"
+   ],
+   "cross": [
+    "linear-waves",
+    "heart-lung-machines",
+    "neuron-biophysics"
+   ],
+   "labs": [
+    "bf-windkessel (3D): The aorta as a spring. A beating left ventricle, an aorta that swells and recoils, and small vessels that let blood trickle out; the pressure trace runs beside it.",
+    "bf-pulse-wave (3D): The pulse outruns the blood. A pressure wave running along an elastic tube far faster than the red cells inside it, a reflection coming back from a fork, and the velocity profile swinging across the vessel.",
+    "bf-stenosis (3D): A narrowing. A cut vessel with a plaque the reader can grow, a jet beyond it, and pressure falling along the axis."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P4"
+  },
+  {
+   "slug": "hearing",
+   "title": [
+    "Hearing: from the eardrum to the nerve",
+    "聴覚：鼓膜から神経まで"
+   ],
+   "group": "physics",
+   "part": "mechanics",
+   "prereq": [
+    "acoustics",
+    "vibration-resonance"
+   ],
+   "cross": [
+    "neuron-biophysics",
+    "fourier-analysis",
+    "noise-cancelling"
+   ],
+   "labs": [
+    "he-middle-ear (3D): Three tiny bones beat an impedance mismatch. Eardrum, hammer, anvil and stirrup at true proportions, rocking, and pushing on the oval window; arrows show pressure growing.",
+    "he-cochlea (3D): A frequency analyzer rolled into a snail. The cochlea uncoiling into a straight tapered channel; a traveling wave grows, peaks at one place and dies.",
+    "he-hair-cell (3D): A trapdoor on a spring. A staircase of stereocilia joined by tip links."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P5"
+  },
+  {
+   "slug": "molecular-motors",
+   "title": [
+    "Molecular motors: machines that run on noise",
+    "分子モーター：ゆらぎの中で働く機械"
+   ],
+   "group": "physics",
+   "part": "thermal",
+   "prereq": [
+    "statistical-mechanics",
+    "fluctuations-brownian-motion"
+   ],
+   "cross": [
+    "neuron-biophysics",
+    "gears-mechanisms",
+    "electric-motors"
+   ],
+   "labs": [
+    "mm-atp-synthase (3D): The smallest rotary engine. ATP synthase at molecular scale in its membrane: a ring of c-subunits turned by protons, a bent shaft, and three pockets that open, close and tighten in turn.",
+    "mm-ratchet (3D): Can noise do work? A paddle wheel and a ratchet with its pawl in two boxes of gas at two temperatures.",
+    "mm-kinesin (3D): Walking hand over hand. Kinesin stepping along a microtubule and hauling a vesicle, against the pull of an optical trap; beneath it, the staircase record with thermal jitter."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P7"
+  },
+  {
+   "slug": "planetary-climate",
+   "title": [
+    "Planetary climate: sunlight in, heat out",
+    "惑星の気候：入る日射と出る熱"
+   ],
+   "group": "physics",
+   "part": "thermal",
+   "prereq": [
+    "heat-transfer",
+    "thermodynamics"
+   ],
+   "cross": [
+    "geophysical-fluids",
+    "molecular-physics",
+    "catastrophe-theory"
+   ],
+   "labs": [
+    "pc-balance (3D): The temperature of a planet. A globe lit from one side and glowing on all sides; two streams of energy that must match.",
+    "pc-emission-height (3D): Why more CO₂ still warms. A slice of atmosphere from ground to space, cooling with height, and the height from which infrared escapes.",
+    "pc-ice-albedo (3D): The planet that could freeze over. A globe whose ice line moves with the Sun's strength."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P6"
+  },
+  {
+   "slug": "three-body-problem",
+   "title": [
+    "The three-body problem: Lagrange points and the way between worlds",
+    "三体問題：ラグランジュ点と世界をつなぐ道"
+   ],
+   "group": "physics",
+   "part": "mechanics",
+   "prereq": [
+    "classical-mechanics",
+    "non-inertial-frames",
+    "lagrangian-mechanics"
+   ],
+   "cross": [
+    "astrodynamics",
+    "nonlinear-oscillators-chaos",
+    "space-telescopes"
+   ],
+   "labs": [
+    "tb-potential (3D): Five places to park. The effective potential of a star and planet as a landscape in the rotating frame, with three passes and two hilltops, and the forbidden region flooding it like water.",
+    "tb-trojans (3D): Balancing on a hilltop. A cloud of asteroids released near \\(L_4\\).",
+    "tb-gateways (3D): Low-energy roads and halo orbits. A spacecraft leaving Earth with just enough energy to open the door at \\(L_1\\), wandering, and slipping through to the Moon; and a halo orbit that loops around \\(L_2\\) out of the plane."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P1"
+  },
+  {
+   "slug": "seismology",
+   "title": [
+    "Seismology: listening to the inside of the Earth",
+    "地震学：地球の内部を聴く"
+   ],
+   "group": "physics",
+   "part": "mechanics",
+   "prereq": [
+    "continuum-mechanics",
+    "linear-waves"
+   ],
+   "cross": [
+    "acoustics",
+    "optics",
+    "earthquake-resistant-buildings"
+   ],
+   "labs": [
+    "se-waves (3D): Four ways for rock to shake. A block of ground crossed by P, S, Rayleigh and Love waves, with a grid that shows compression, shear and the backward ellipse at the surface.",
+    "se-globe (3D): The shadow of the core. A cutaway Earth with rays bending down and back up, an earthquake to drag, and a ring on the far side where the P wave does not arrive.",
+    "se-locate (3D): Find the earthquake. Three seismograms with their P and S arrivals; each gives a circle on the globe, and the circles meet at the epicenter."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P2"
+  },
+  {
+   "slug": "cold-atoms",
+   "title": [
+    "Cold atoms: stopping matter with light",
+    "冷却原子：光で物質を止める"
+   ],
+   "group": "physics",
+   "part": "quantum",
+   "prereq": [
+    "atomic-physics",
+    "laser-physics"
+   ],
+   "cross": [
+    "quantum-many-body",
+    "kinetic-theory",
+    "solid-state-physics"
+   ],
+   "labs": [
+    "ca-molasses (3D): Light as syrup. Atoms flying between two, four or six laser beams, slowed whichever way they move, with the force curve beside them.",
+    "ca-mot (3D): A trap made of light and two coils. Two coils carrying opposite currents, six circularly polarized beams, and a glowing cloud that returns to the center when pushed.",
+    "ca-lattice (3D): Crystals of light. Atoms sitting in an egg-crate of standing light waves; switch it off and the cloud flies apart into sharp peaks that show it was a matter wave."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P8"
+  },
+  {
+   "slug": "turbulence",
+   "title": [
+    "Turbulence: from the first eddies to the smallest",
+    "乱流：最初の渦から最小の渦まで"
+   ],
+   "group": "physics",
+   "part": "fluids",
+   "prereq": [
+    "fluid-dynamics",
+    "viscous-flow"
+   ],
+   "cross": [
+    "dimensional-analysis",
+    "fourier-analysis",
+    "geophysical-fluids"
+   ],
+   "labs": [
+    "tu-pipe (3D): Reynolds' dye in a pipe. A glass pipe with a thread of dye.",
+    "tu-cascade (3D): Big whirls have little whirls. A cube of eddies colored by vorticity, a zoom handle that dives from the largest to the smallest, and the spectrum with a marker at the size on view.",
+    "tu-wall (3D): The law of the wall. Flow over a plate, magnified toward the wall: a thin smooth layer, a buffer with streaks, then a profile that is a straight line on a log axis whatever the speed."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P3"
+  },
+  {
+   "slug": "particle-accelerators",
+   "title": [
+    "Particle accelerators: bending, focusing and riding the wave",
+    "加速器：曲げる・絞る・波に乗る"
+   ],
+   "group": "physics",
+   "part": "particles",
+   "prereq": [
+    "relativistic-kinematics",
+    "electromagnetism"
+   ],
+   "cross": [
+    "linear-algebra",
+    "relativistic-electrodynamics",
+    "particle-physics"
+   ],
+   "labs": [
+    "pa-cyclotron (3D): A spiral of small pushes. Two hollow dees between magnet poles, and a proton bunch spiraling out, kicked at each gap.",
+    "pa-focusing (3D): Squeeze, spread, squeeze. A beam threading alternating magnets.",
+    "pa-synchrotron (3D): The ring and its limits. A ring whose magnets rise in step with the energy, bunches gathering on the slope of the radio wave, and for electrons, a fan of light carrying energy away."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P10"
+  },
+  {
+   "slug": "magnetic-fusion",
+   "title": [
+    "Magnetic fusion: holding a star in a ring",
+    "磁場核融合：輪の中に星を閉じ込める"
+   ],
+   "group": "physics",
+   "part": "fluids",
+   "prereq": [
+    "plasma-physics",
+    "nuclear-physics"
+   ],
+   "cross": [
+    "electromagnetism",
+    "stellar-astrophysics",
+    "nuclear-reactors"
+   ],
+   "labs": [
+    "mf-lawson (3D): How hot, how dense, how long. A landscape of energy gain over temperature and \\(n\\tau_E\\), with a shoreline at breakeven and a cliff at ignition; real machines stand on it as pins.",
+    "mf-torus (3D): A bottle woven from field lines. A cut tokamak with its coils, and one field line winding round and round the ring without closing.",
+    "mf-drift (3D): Why a plain ring leaks. One deuteron spiraling along the ring."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), P9"
   }
  ],
  "engineering": [
@@ -4372,6 +4874,256 @@
    "status": "done",
    "note": "engineering 3D visualizer set (queued 2026-12-21)",
    "date": "2026-12-21"
+  },
+  {
+   "slug": "ct-scanners",
+   "title": [
+    "CT scanners: a slice from shadows",
+    "CT スキャナー：影から断面をつくる"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "fourier-transform",
+    "particles-in-matter"
+   ],
+   "cross": [
+    "integral-geometry",
+    "linear-algebra",
+    "mri-scanners"
+   ],
+   "labs": [
+    "ct-gantry (3D): Spin the source, collect shadows. The ring with its cover off: X-ray tube, fan of rays, curved detector, table.",
+    "ct-reconstruct (3D): Smearing shadows back. A picture rising as a surface as each shadow is smeared back across it.",
+    "ct-hounsfield (3D): Numbers, windows and dose. A stack of slices as a solid the reader can cut, shown through a gray window; lower the dose and grain appears."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E1"
+  },
+  {
+   "slug": "heart-lung-machines",
+   "title": [
+    "Heart-lung machines: standing in for a stopped heart",
+    "人工心肺：止まった心臓の代わりに"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "viscous-flow",
+    "heat-transfer"
+   ],
+   "cross": [
+    "blood-flow",
+    "murrays-law",
+    "control-theory"
+   ],
+   "labs": [
+    "hl-circuit (3D): The loop outside the body. The whole circuit running: venous line, reservoir, pump, oxygenator with heat exchanger, arterial filter.",
+    "hl-oxygenator (3D): Two square meters of lung in a can. A bundle of hollow fibers, gas inside and blood outside; zoom to one fiber, where oxygen crosses the wall and a bright front moves into the blood.",
+    "hl-heat-exchanger (3D): Cooling a person on purpose. Blood and water on two sides of thin metal folds, colored by temperature, and a body whose temperature follows with a lag."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E3"
+  },
+  {
+   "slug": "mri-scanners",
+   "title": [
+    "MRI scanners: pictures from spinning protons",
+    "MRI：回る陽子がつくる画像"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "fourier-transform",
+    "time-dependent-perturbation"
+   ],
+   "cross": [
+    "superconductivity",
+    "angular-momentum-spin",
+    "ct-scanners"
+   ],
+   "labs": [
+    "mri-spins (3D): Tip the spins. A cutaway scanner with its superconducting coil, gradient coils and radio coil; zoom into one voxel, where a magnetization arrow tips, precesses and returns.",
+    "mri-gradients (3D): Writing a picture in frequencies. A gradient tilts the field along the body so only one slab answers; then a pen moves through k-space and the picture sharpens as it fills.",
+    "mri-contrast (3D): Choosing what is bright. A head phantom made of nested shells whose brightness follows two timing knobs, with T1-weighted, T2-weighted and density presets."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E2"
+  },
+  {
+   "slug": "roller-coasters",
+   "title": [
+    "Roller coasters: shaping the force on a rider",
+    "ジェットコースター：体にかかる力を設計する"
+   ],
+   "group": "engineering",
+   "part": "vehicles",
+   "prereq": [
+    "classical-mechanics",
+    "differential-geometry"
+   ],
+   "cross": [
+    "non-inertial-frames",
+    "calculus-of-variations",
+    "friction"
+   ],
+   "labs": [
+    "rc-track (3D): Build a track and ride it. A track on steel supports that the reader bends with handles; a train runs it, and arrows show what the rider feels.",
+    "rc-loop (3D): Why loops are teardrops. A circular loop and a teardrop side by side, with the felt force drawn as a colored ribbon.",
+    "rc-banking (3D): Turns, rolls and floating. A banked turn where the side force vanishes at one angle, a roll about the rider's heart, and a hill that makes the rider float."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E9"
+  },
+  {
+   "slug": "space-telescopes",
+   "title": [
+    "Space telescopes: a mirror unfolded in the cold",
+    "宇宙望遠鏡：寒さの中で開く鏡"
+   ],
+   "group": "engineering",
+   "part": "flight",
+   "prereq": [
+    "fourier-optics",
+    "optics"
+   ],
+   "cross": [
+    "three-body-problem",
+    "camera-lenses",
+    "heat-transfer"
+   ],
+   "labs": [
+    "st-unfold (3D): Open the mirror. A folded telescope opening step by step: sunshield, tower, secondary mirror, two mirror wings; then starlight follows the real path to the camera.",
+    "st-phasing (3D): Eighteen telescopes become one. 18 blurred stars from 18 loose segments.",
+    "st-sunshield (3D): A parasol for a cold mirror. Five sheets glowing by temperature from hot to cold."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E10"
+  },
+  {
+   "slug": "earthquake-resistant-buildings",
+   "title": [
+    "Buildings that ride out earthquakes",
+    "地震に耐える建物：揺れを受け流す"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "vibration-resonance",
+    "structural-mechanics"
+   ],
+   "cross": [
+    "seismology",
+    "suspension-bridges",
+    "control-theory"
+   ],
+   "labs": [
+    "eb-shake (3D): Put a tower on a shaking table. A steel tower with visible frames and floors swaying in its own shapes, each floor's motion traced beside it.",
+    "eb-isolation (3D): Cut the building loose. The same tower on curved sliding bearings or rubber pads.",
+    "eb-tuned-mass (3D): A pendulum the size of a house. A great ball hanging near the top of a tower, swinging against the building and taking its energy into dampers; the response curve splits from one tall peak into two low ones."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E8"
+  },
+  {
+   "slug": "antikythera-mechanism",
+   "title": [
+    "The Antikythera mechanism: a bronze computer of the sky",
+    "アンティキティラの機械：青銅の天文計算機"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "gears-mechanisms",
+    "continued-fractions"
+   ],
+   "cross": [
+    "difference-engine",
+    "astrodynamics",
+    "watch-oscillators"
+   ],
+   "labs": [
+    "ak-gears (3D): Turn the crank. The machine in bronze and wood, front and back dials, with cases that lift away to show the trains; turn the side crank and the Sun and Moon pointers move through the zodiac.",
+    "ak-pin-slot (3D): A Moon that speeds up and slows down. Two gears of 50 teeth on slightly different centers, a pin on one riding in a slot on the other.",
+    "ak-eclipse (3D): Eighteen years to an eclipse. The Sun, Earth and tilted Moon orbit beside the spiral Saros dial; the pointer reaches a marked month exactly when the shadows line up."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E4"
+  },
+  {
+   "slug": "submarines",
+   "title": [
+    "Submarines: floating on purpose, sinking on purpose",
+    "潜水艦：ねらって浮き、ねらって沈む"
+   ],
+   "group": "engineering",
+   "part": "vehicles",
+   "prereq": [
+    "ship-stability",
+    "fluid-dynamics"
+   ],
+   "cross": [
+    "control-theory",
+    "continuum-mechanics",
+    "hydro-turbines"
+   ],
+   "labs": [
+    "sub-ballast (3D): Dive and surface. A cutaway hull with its outer tanks.",
+    "sub-depth (3D): Why a submarine cannot simply hover. A boat in perfect balance nudged down by a meter.",
+    "sub-hull (3D): Trim and the squeeze of the deep. Water pumped from bow to stern tilts the whole boat; then a cut ring of hull with its frames under pressure, and the dent pattern if the frames are taken away."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E7"
+  },
+  {
+   "slug": "piano-action",
+   "title": [
+    "The piano: throwing a hammer and letting it go",
+    "ピアノ：ハンマーを投げて手放す"
+   ],
+   "group": "engineering",
+   "part": "electronics",
+   "prereq": [
+    "linear-waves",
+    "linkages"
+   ],
+   "cross": [
+    "violins",
+    "acoustics",
+    "keyboard-switches"
+   ],
+   "labs": [
+    "pi-action (3D): Press a key slowly. One grand-piano key in full: key, wippen, jack, repetition lever, hammer, damper, string.",
+    "pi-strike (3D): Felt against steel. The hammer felt squashing against three strings, the kink running to both ends, and the bars of the spectrum changing as the blow gets harder.",
+    "pi-tuning (3D): Twenty tonnes and slow beats. The iron frame under load, then two notes beating as the reader turns a tuning pin."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E6"
+  },
+  {
+   "slug": "tunnel-boring-machines",
+   "title": [
+    "Tunnel boring machines: a factory that crawls underground",
+    "シールドマシン：地下を進む工場"
+   ],
+   "group": "engineering",
+   "part": "machines",
+   "prereq": [
+    "structural-mechanics",
+    "friction"
+   ],
+   "cross": [
+    "masonry-arches",
+    "hydraulic-excavators",
+    "viscous-flow"
+   ],
+   "labs": [
+    "tbm-cutterhead (3D): Drive the machine. A cutaway earth-pressure machine: cutterhead, chamber, screw conveyor, jacks and the ring builder, chewing forward through layered ground.",
+    "tbm-face (3D): Keeping the ground still. Soil and groundwater pressing on the face and the machine pressing back.",
+    "tbm-lining (3D): Rings that steer. Segments lifted into a ring, the last one a wedge; turning each tapered ring by a few bolt holes makes the tunnel curve."
+   ],
+   "status": "queued",
+   "note": "30-topic brief (written 2026-12-23), E5"
   }
  ],
  "upgrades": [
