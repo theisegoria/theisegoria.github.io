@@ -30,7 +30,7 @@
     (r) => {
       const form = r.int(0, 1);
       if (form === 0) { const i = r.int(0, 3), dpi = DPI[i], beta = r.pick([1.5, 1.8, 2, 2.2, 2.5]), need = (Math.SQRT2 * 25400) / dpi, dd = need / beta, V = (Math.PI * dd ** 3) / 6000; return {
-        q: [`On paper where a drop spreads to $${n(beta, 1)}$ times its diameter, what is the smallest drop, in picolitres, whose dots leave no white on a $${dpi}$ dpi grid?`, `液滴が直径の $${n(beta, 1)}$ 倍に広がる紙の上で、$${dpi}$ dpi の格子に白を残さない最小の液滴は何ピコリットルですか。`],
+        q: [`On paper where a drop spreads to $${n(beta, 1)}$ times its diameter, what is the smallest drop, in picoliters, whose dots leave no white on a $${dpi}$ dpi grid?`, `液滴が直径の $${n(beta, 1)}$ 倍に広がる紙の上で、$${dpi}$ dpi の格子に白を残さない最小の液滴は何ピコリットルですか。`],
         a: { type: 'num', v: V, rel: 0.04, unit: ['pL', 'pL（ピコリットル）'] }, hint: ['The dot must reach the center of the square between four grid points: $d_{\\rm dot} = \\sqrt2\\,p$.', 'ドットは、四つの格子点の間の正方形の中心に届かなければなりません。$d_{\\rm dot} = \\sqrt2\\,p$ です。'],
         sol: [[`$p = ${n(25400 / dpi, 1)}$ µm, so the dot must be $${n(need, 1)}$ µm and the drop $${n(dd, 1)}$ µm.`, `$p = ${n(25400 / dpi, 1)}$ µm なので、ドットは $${n(need, 1)}$ µm、液滴は $${n(dd, 1)}$ µm でなければなりません。`], [`$V = \\pi d^3/6 = ${n(V * 1000, 0)}\\ \\mu\\mathrm{m}^3 = ${n(V, 2)}$ pL.`, `$V = \\pi d^3/6 = ${n(V * 1000, 0)}\\ \\mu\\mathrm{m}^3 = ${n(V, 2)}$ pL です。`]], set: { dpi: i, beta },
       }; }
