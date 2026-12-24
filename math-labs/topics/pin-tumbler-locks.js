@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const L = window.Lab, T = L.T, fmt = L.fmt, D = (window.LabDefs = window.LabDefs || {}), tx = String.raw;
-  const PI = Math.PI, TAU = 2 * PI, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const PI = Math.PI, TAU = 2 * PI, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 
   /* ---------------- models (no DOM) ----------------
    * A key cut of depth c (0 = shallowest) leaves the blade at height Z0 - STEP c under its pin. The key pin for code k
@@ -22,34 +22,118 @@
   const M = { STEP, RPLUG, CODE, pinError, opens, differs, masterOpens, holes, binding };
   (window.LabModels = window.LabModels || {})['pin-tumbler-locks'] = M;
 
-  /* ================= 1. the lock cut open (3D) ================= */
-  const YP = (i) => 0.6 + 0.5 * i, zc = (c) => 0.36 - 0.0381 * c, lk = (k) => 0.275 + 0.0381 * k;
+  /* ---------------- modeling helpers for the 3D scenes ----------------
+   * Outlines are lists of [a, b]. extY draws one in the x-z plane and extrudes it along y, extX in the y-z plane along x,
+   * extZ in the x-y plane along z. crease() smooths an extrusion except across real edges. bake() welds all the parts of a
+   * group that share a material into one mesh, so a machine of a hundred parts costs a handful of draw calls.
+   */
+  const tools = (S) => {
+    const TH = S.THREE, V = (x, y, z) => new TH.Vector3(x, y, z);
+    const arc = (cx, cz, r, a0, a1, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + r * Math.cos(a), cz + r * Math.sin(a)]; });
+    const circ = (r, n = 64, cx = 0, cz = 0) => arc(cx, cz, r, 0, TAU, n).slice(0, n);
+    const rrect = (x0, z0, x1, z1, r, n = 10) => [...arc(x1 - r, z0 + r, r, -PI / 2, 0, n), ...arc(x1 - r, z1 - r, r, 0, PI / 2, n), ...arc(x0 + r, z1 - r, r, PI / 2, PI, n), ...arc(x0 + r, z0 + r, r, PI, 1.5 * PI, n)];
+    const shape = (pts, holes = []) => { const s = new TH.Shape(pts.map((p) => new TH.Vector2(p[0], p[1]))); for (const h of holes) s.holes.push(new TH.Path(h.map((p) => new TH.Vector2(p[0], p[1])))); return s; };
+    const crease = (geo, deg = 32) => {
+      const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position.array, n = p.length / 9, fn = new Float32Array(n * 3), at = new Map(), out = new Float32Array(p.length), lim = Math.cos((deg * PI) / 180);
+      const key = (i) => `${Math.round(p[i] * 2e4)},${Math.round(p[i + 1] * 2e4)},${Math.round(p[i + 2] * 2e4)}`, keys = new Array(n * 3);
+      for (let f = 0; f < n; f++) { const o = f * 9, ax = p[o + 3] - p[o], ay = p[o + 4] - p[o + 1], az = p[o + 5] - p[o + 2], bx = p[o + 6] - p[o], by = p[o + 7] - p[o + 1], bz = p[o + 8] - p[o + 2]; fn[3 * f] = ay * bz - az * by; fn[3 * f + 1] = az * bx - ax * bz; fn[3 * f + 2] = ax * by - ay * bx; for (let k = 0; k < 3; k++) { const q = key(o + 3 * k); keys[3 * f + k] = q; const l = at.get(q); if (l) l.push(f); else at.set(q, [f]); } }
+      const len = (f) => Math.hypot(fn[3 * f], fn[3 * f + 1], fn[3 * f + 2]) || 1e-12;
+      for (let f = 0; f < n; f++) { const lf = len(f); for (let k = 0; k < 3; k++) { let x = 0, y = 0, z = 0; for (const h of at.get(keys[3 * f + k])) { const d = (fn[3 * f] * fn[3 * h] + fn[3 * f + 1] * fn[3 * h + 1] + fn[3 * f + 2] * fn[3 * h + 2]) / (lf * len(h)); if (d >= lim) { x += fn[3 * h]; y += fn[3 * h + 1]; z += fn[3 * h + 2]; } } const l = Math.hypot(x, y, z) || 1, o = 9 * f + 3 * k; out[o] = x / l; out[o + 1] = y / l; out[o + 2] = z / l; } }
+      g.setAttribute('normal', new TH.BufferAttribute(out, 3)); return g;
+    };
+    const extrude = (pts, d, holes, bev) => { const s = pts.isShape ? pts : shape(pts, holes), b = bev || 0; return new TH.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: b > 0, bevelSize: b, bevelOffset: -b, bevelThickness: b, bevelSegments: b > 0 ? 2 : 0, curveSegments: 1 }).translate(0, 0, b); };
+    const cyc = new TH.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0));
+    const extY = (pts, y0, y1, holes, bev) => crease(extrude(pts, y1 - y0, holes, bev).rotateX(PI / 2).translate(0, y1, 0), 19);
+    const extX = (pts, x0, x1, holes, bev) => crease(extrude(pts, x1 - x0, holes, bev).applyMatrix4(cyc).translate(x0, 0, 0), 19);
+    const extZ = (pts, z0, z1, holes, bev) => crease(extrude(pts, z1 - z0, holes, bev).translate(0, 0, z0), 19);
+    const faceY = (pts, y, holes) => new TH.ShapeGeometry(shape(pts, holes)).rotateX(PI / 2).translate(0, y, 0);
+    const lathe = (prof, n = 64, a0 = 0, da = TAU) => crease(new TH.LatheGeometry(prof.map((p) => new TH.Vector2(p[0], p[1])), n, a0, da).rotateX(PI / 2), 28);            // [radius, z] about the z axis
+    const latheY = (prof, n = 64) => lathe(prof, n).rotateX(-PI / 2);                                                          // [radius, y] about the y axis
+    const cylZ = (r, z0, z1, x = 0, y = 0, n = 40, r1 = r) => new TH.CylinderGeometry(r1, r, z1 - z0, n).rotateX(PI / 2).translate(x, y, (z0 + z1) / 2);
+    const cylY = (r, y0, y1, x = 0, z = 0, n = 48, r1 = r) => new TH.CylinderGeometry(r1, r, y1 - y0, n).translate(x, (y0 + y1) / 2, z);                                // r at y0, r1 at y1
+    const cylX = (r, x0, x1, y = 0, z = 0, n = 40, r1 = r) => new TH.CylinderGeometry(r, r1, x1 - x0, n).rotateZ(PI / 2).translate((x0 + x1) / 2, y, z);
+    const box = (x0, y0, z0, x1, y1, z1) => new TH.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    // a surface through fn(i, j), i = 0..n, j = 0..m, creased
+    const grid = (n, m, fn, deg) => { const g = new TH.BufferGeometry(), pos = [], idx = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) pos.push(...fn(i, j)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j, b = a + m + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } g.setAttribute('position', new TH.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return crease(g, deg); };
+    const hex = (af) => arc(0, 0, af / Math.sqrt(3), 0, TAU, 6).slice(0, 6);
+    const put = (parent, geo, mat) => { const m = new TH.Mesh(geo, mat); parent.add(m); return m; };
+    const solid = (m) => { const o = (m.material.opacity ?? 1) >= 0.6 && !(m.material.transmission > 0.5); m.castShadow = o; m.receiveShadow = o; return m; };
+    const bake = (group) => {
+      group.updateMatrixWorld(true); const inv = group.matrixWorld.clone().invert(), by = new Map(), kids = [];
+      group.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && !o.userData.keep) { kids.push(o); const l = by.get(o.material); if (l) l.push(o); else by.set(o.material, [o]); } });
+      for (const [mat, list] of by) {
+        const gs = list.map((o) => { const c = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); return c.applyMatrix4(inv.clone().multiply(o.matrixWorld)); }), n = gs.reduce((s, q) => s + q.attributes.position.count, 0), out = new TH.BufferGeometry();
+        const uv = gs.every((q) => q.attributes.uv); for (const [k, w] of [['position', 3], ['normal', 3], ...(uv ? [['uv', 2]] : [])]) { const a = new Float32Array(n * w); let at = 0; for (const q of gs) { a.set(q.attributes[k].array, at); at += q.attributes[k].array.length; } out.setAttribute(k, new TH.BufferAttribute(a, w)); }
+        gs.forEach((q) => q.dispose()); const m = solid(new TH.Mesh(out, mat)); list.forEach((o) => { o.parent.remove(o); o.geometry.dispose(); }); group.add(m);
+      }
+      for (const o of [...group.children]) if (o.isGroup && !o.children.length) group.remove(o);
+      return group;
+    };
+    /* a round cord of fixed topology through a list of points: smooth, and cheap enough to move every frame */
+    const cord = (r, mat, max = 400, k = 8) => {
+      const pos = new Float32Array(max * k * 3), nor = new Float32Array(max * k * 3), idx = []; for (let i = 0; i + 1 < max; i++) for (let j = 0; j < k; j++) { const a = i * k + j, b = i * k + ((j + 1) % k); idx.push(a, b, a + k, b, b + k, a + k); }
+      const g = new TH.BufferGeometry(); g.setAttribute('position', new TH.BufferAttribute(pos, 3)); g.setAttribute('normal', new TH.BufferAttribute(nor, 3)); g.setIndex(idx); const m = solid(new TH.Mesh(g, mat)); m.frustumCulled = false; m.userData.keep = true;
+      const T0 = V(), N = V(), B = V(), P = [];
+      m.set = (pts, sub = 4) => {                                                                    // pts: [x, y, z]; centripetal-like rounding through every point
+        P.length = 0; const q = pts.filter((p, i) => i === 0 || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1], p[2] - pts[i - 1][2]) > 1e-4), n = q.length;
+        const tan = q.map((p, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(n - 1, i + 1)], la = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]), lb = Math.hypot(b[0] - p[0], b[1] - p[1], b[2] - p[2]), l = Math.min(la || lb, lb || la); let d = [0, 1, 2].map((c) => (la ? (p[c] - a[c]) / la : 0) + (lb ? (b[c] - p[c]) / lb : 0)); const dl = Math.hypot(...d) || 1; return { d: d.map((c) => c / dl), l }; });
+        for (let i = 0; i + 1 < n; i++) { const a = q[i], b = q[i + 1], L0 = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), ma = Math.min(tan[i].l, L0) , mb = Math.min(tan[i + 1].l, L0); for (let s = 0; s < sub; s++) { const u = s / sub, u2 = u * u, u3 = u2 * u, h0 = 2 * u3 - 3 * u2 + 1, h1 = u3 - 2 * u2 + u, h2 = 3 * u2 - 2 * u3, h3 = u3 - u2; P.push([0, 1, 2].map((c) => h0 * a[c] + h1 * ma * tan[i].d[c] + h2 * b[c] + h3 * mb * tan[i + 1].d[c])); } }
+        P.push(q[n - 1]); const M = Math.min(P.length, max); N.set(0, 0, 0);
+        for (let i = 0; i < M; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; T0.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(); if (i === 0) N.set(Math.abs(T0.x) < 0.8 ? 1 : 0, Math.abs(T0.x) < 0.8 ? 0 : 1, 0); N.addScaledVector(T0, -N.dot(T0)); if (N.lengthSq() < 1e-9) N.set(T0.y, T0.z, T0.x).addScaledVector(T0, -(T0.y * T0.x + T0.z * T0.y + T0.x * T0.z)); N.normalize(); B.crossVectors(T0, N);
+          for (let j = 0; j < k; j++) { const t = (j / k) * TAU, c = Math.cos(t), s = Math.sin(t), o = (i * k + j) * 3, x = c * N.x + s * B.x, y = c * N.y + s * B.y, z = c * N.z + s * B.z; pos[o] = P[i][0] + r * x; pos[o + 1] = P[i][1] + r * y; pos[o + 2] = P[i][2] + r * z; nor[o] = x; nor[o + 1] = y; nor[o + 2] = z; } }
+        g.setDrawRange(0, Math.max(0, M - 1) * k * 6); g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; m.visible = M > 1; return m;
+      };
+      return m;
+    };
+    return { TH, V, arc, circ, rrect, shape, crease, extY, extX, extZ, faceY, lathe, latheY, cylX, cylY, cylZ, box, grid, hex, put, solid, bake, cord };
+  };
+  /* ================= 1. the lock cut open (3D) =================
+   * 1 unit = 10 mm; the key goes in along +y, the pins stand along +z, and the saw cut is the plane x = 0.
+   * Sizes of a common house lock: plug 12.7 mm across, pins 2.9 mm at 3.96 mm centers, first cut 5.9 mm from the shoulder,
+   * depths 0.381 mm apart, cutter with a 0.8 mm flat and sides 50 degrees from the vertical.
+   */
+  const RS = 0.635, YP = (i) => 0.587 + 0.3962 * i, zc = (c) => 0.36 - 0.0381 * c, lk = (k) => 0.275 + 0.0381 * k, DRV = 0.457, LK = 2.95, ZCAP = 1.84;
   function buildLock(S) {
-    const TH = S.THREE, g = new TH.Group(), rot = new TH.Group(); g.add(rot);                        // 1 unit = 10 mm; key along +y, pins along +z
-    const brass = S.mat('#c9a04a', { metal: 1, rough: 0.32 }), brassD = S.mat('#a8833a', { metal: 1, rough: 0.45 }), steel = S.mat('#d4d8dd', { metal: 1, rough: 0.22 }), nickel = S.mat('#b9bec5', { metal: 1, rough: 0.3 }), red = S.mat('#b8432a', { metal: 0.6, rough: 0.4 });
-    const box = (y0, y1, z0, z1, mat, parent, x0 = -0.03, x1 = 0) => { const m = new TH.Mesh(new TH.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); parent.add(m); return m; };
-    // shell: back half of the outer cylinder and of the bible, with the cut face built from slabs
-    { const m = new TH.Mesh(new TH.CylinderGeometry(0.9, 0.9, 3, 48, 1, false, PI, PI), brassD); m.material.side = 2; m.position.y = 1.5; m.castShadow = true; g.add(m); }
-    box(0, 3, 0.6, 1.9, brassD, g, -0.32, -0.16); box(0, 3, -0.9, -0.64, brass, g); box(0, 3, 1.75, 1.9, brass, g);
-    const edges = [0, ...[0, 1, 2, 3, 4].flatMap((i) => [YP(i) - 0.15, YP(i) + 0.15]), 3];
-    for (let j = 0; j < edges.length; j += 2) box(edges[j], edges[j + 1], 0.64, 1.75, brass, g);
-    // plug: back half cylinder plus cut-face slabs; it turns with the key
-    { const m = new TH.Mesh(new TH.CylinderGeometry(0.635, 0.635, 3, 48, 1, false, PI, PI), nickel); m.material.side = 2; m.position.y = 1.5; rot.add(m); }
-    box(0, 3, -0.632, -0.45, nickel, rot); box(2.92, 3, -0.45, 0.632, nickel, rot); for (let j = 0; j < edges.length; j += 2) box(edges[j], Math.min(edges[j + 1], 2.92), 0.44, 0.632, nickel, rot);
-    { const cam = new TH.Mesh(new TH.BoxGeometry(0.3, 0.12, 1.3), steel); cam.position.set(-0.15, 3.07, -0.45); cam.castShadow = true; rot.add(cam); }
-    // pins and springs
-    const keyPins = [], drivers = [], springs = [];
-    for (let i = 0; i < 5; i++) { const L0 = lk(CODE[i]), kp = new TH.Group(); const body = new TH.Mesh(new TH.CylinderGeometry(0.13, 0.13, L0 - 0.1, 20).rotateX(PI / 2), brass); body.position.z = 0.1 + (L0 - 0.1) / 2; const tip = new TH.Mesh(new TH.ConeGeometry(0.13, 0.1, 20).rotateX(-PI / 2), brass); tip.position.z = 0.05; kp.add(body, tip); kp.position.set(0, YP(i), 0); rot.add(kp); keyPins.push(kp);
-      const dp = new TH.Mesh(new TH.CylinderGeometry(0.13, 0.13, 0.5, 20).rotateX(PI / 2), red); dp.position.set(0, YP(i), 1); dp.castShadow = true; g.add(dp); drivers.push(dp);
-      const pts = []; for (let k = 0; k <= 80; k++) { const u = k / 80, a = u * TAU * 5; pts.push([0.09 * Math.cos(a), 0.09 * Math.sin(a), u]); } const sp = S.tube(pts, { r: 0.016, add: false, radial: 6, segments: 160 }); sp.material = steel; const sg = new TH.Group(); sg.add(sp); sg.position.set(0, YP(i), 1.3); g.add(sg); springs.push(sg); }
-    // key: bow, and a blade rebuilt whenever the cuts change
-    const key = new TH.Group(); rot.add(key);
-    { const bow = new TH.Mesh(new TH.CylinderGeometry(0.95, 0.95, 0.2, 40).rotateZ(PI / 2), steel); bow.position.set(0, -1.1, 0); bow.castShadow = true; key.add(bow); const hole = new TH.Mesh(new TH.CylinderGeometry(0.2, 0.2, 0.22, 20).rotateZ(PI / 2), S.mat('#1c1d20', { rough: 0.6 })); hole.position.set(0, -1.55, 0.2); key.add(hole); }
-    let blade = null; const setKey = (cuts) => { if (blade) { key.remove(blade); blade.geometry.dispose(); } const p = [[-0.3, -0.43], [2.95, -0.43], [2.95, -0.1]]; p.push([YP(4) + 0.3, zc(cuts[4])]); for (let i = 4; i >= 0; i--) { p.push([YP(i) + 0.05, zc(cuts[i])], [YP(i) - 0.05, zc(cuts[i])]); if (i > 0) p.push([(YP(i) + YP(i - 1)) / 2, Math.min(0.42, (zc(cuts[i]) + zc(cuts[i - 1])) / 2 + 0.17)]); } p.push([YP(0) - 0.28, 0.42], [-0.3, 0.42]);
-      const sh = new TH.Shape(p.map((q) => new TH.Vector2(q[0], q[1]))); blade = new TH.Mesh(new TH.ExtrudeGeometry(sh, { depth: 0.2, bevelEnabled: false }), steel); blade.rotation.set(PI / 2, PI / 2, 0); blade.position.x = -0.1; blade.castShadow = true; key.add(blade); };
-    const shear = S.lines([[[0.02, 0, 0.636], [0.02, 3, 0.636]]], { c: 'c2', opacity: 0.95, w: 2 });
+    const K = tools(S), { TH, V, arc, circ, rrect, crease, extX, extY, extZ, lathe, latheY, cylX, cylY, cylZ, box, grid, hex, put, bake } = K, g = new TH.Group(), rot = new TH.Group(); g.add(rot);
+    const saw = S.canvasTexture(256, 256, (u, w, x, y, z, i, j) => { const n = 214 + 30 * (S.noise.noise3(i * 0.045 + 0.25 * j, 0.35 * j - 0.02 * i, 2) - 0.5) + 16 * (S.noise.noise3(i * 0.9, j * 0.9, 5) - 0.5); return [n, n, n]; }, { linear: true }); saw.wrapT = TH.RepeatWrapping;
+    const M = (c, r, o = {}) => S.mat(c, { metal: 1, rough: r, coat: 0, ...o }), nickel = M('#c3c6c8', 0.3), rawBrass = S.mat('#e0b45c', { metal: 0.45, rough: 0.5, coat: 0, roughMap: saw }), paleCut = S.mat('#d9dcdc', { metal: 0.45, rough: 0.5, coat: 0, roughMap: saw }), bore = M('#7d642f', 0.5), boreP = M('#85868a', 0.5), brassPin = S.mat('#f0c766', { metal: 0.8, rough: 0.2, coat: 0.2 }), steel = M('#dfe3e7', 0.18), silver = S.mat('#ece8dc', { metal: 0.8, rough: 0.27, coat: 0 }), red = S.mat('#c23f28', { metal: 0.75, rough: 0.26, coat: 0.3 }), dark = S.mat('#1d1e22', { rough: 0.8, coat: 0 });
+    const uvFace = (geo) => { const p = geo.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[2 * i] = p.getY(i) * 0.5; uv[2 * i + 1] = p.getZ(i) * 0.5; } geo.setAttribute('uv', new TH.BufferAttribute(uv, 2)); return geo; };
+    const cyc = new TH.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)), faceX = (pts, holes = []) => uvFace(new TH.ShapeGeometry(K.shape(pts, holes)).applyMatrix4(cyc)), rc = (y0, z0, y1, z1) => [[y0, z0], [y1, z0], [y1, z1], [y0, z1]];
+    const halfBore = (r, y, z0, z1) => grid(24, 1, (i, j) => { const a = PI / 2 + (PI * i) / 24; return [r * Math.cos(a), y + r * Math.sin(a), j ? z1 : z0]; });
+    /* ---- shell: the far half, its cut face and the drilled chambers ---- */
+    const shell = new TH.Group(); g.add(shell); const RO = 0.93, TW = 0.46, ZT = 1.96, RC = 0.151, th0 = Math.acos(-TW / RO);
+    const tower = [[0, ZT], [-TW + 0.16, ZT], ...arc(-TW + 0.16, ZT - 0.16, 0.16, PI / 2, PI, 8), [-TW, RO * Math.sin(th0)]], low = arc(0, 0, RO, th0, 1.5 * PI, 48).slice(1), back = arc(0, 0, RS + 0.004, 1.5 * PI, PI / 2, 56);
+    put(shell, extY([...tower, ...low, ...back], 0.16, LK), nickel); put(shell, extY([...arc(0, 0, 1.08, PI / 2, 1.5 * PI, 64), ...arc(0, 0, RS + 0.004, 1.5 * PI, PI / 2, 56)], 0, 0.165, [], 0.012), nickel);
+    { const e = [0.0, ...[0, 1, 2, 3, 4].flatMap((i) => [YP(i) - RC, YP(i) + RC]), LK]; for (let j = 0; j < e.length; j += 2) { const top = j === 0 ? [[0, RS + 0.004], [e[1], RS + 0.004], [e[1], ZT], [0.16, ZT], [0.16, 1.08], [0, 1.08]] : rc(e[j], RS + 0.004, e[j + 1], ZT); put(shell, faceX(top).translate(0.002, 0, 0), rawBrass); } put(shell, faceX([[0, -1.08], [0.165, -1.08], [0.165, -RO], [LK, -RO], [LK, -RS - 0.004], [0, -RS - 0.004]]).translate(0.002, 0, 0), rawBrass); }
+    for (let i = 0; i < 5; i++) { put(shell, halfBore(RC, YP(i), RS, ZT), bore); put(shell, cylZ(0.147, ZCAP, ZT + 0.004, 0, YP(i), 32), rawBrass); }                                                // chambers, closed by pressed-in caps
+    bake(shell);
+    /* ---- plug: the far half, with the keyway along it ---- */
+    const plug = new TH.Group(); rot.add(plug); const KW = 0.115, K0 = -0.505, K1 = 0.4;
+    put(plug, extY([[0, RS], ...arc(0, 0, RS, PI / 2, 1.5 * PI, 72), [0, K0], [-KW, K0], [-KW, -0.37], [-KW + 0.055, -0.36], [-KW + 0.055, -0.27], [-KW, -0.26], [-KW, K1], [0, K1]], 0, LK + 0.02), paleCut);
+    { const e = [0, ...[0, 1, 2, 3, 4].flatMap((i) => [YP(i) - RC, YP(i) + RC]), LK + 0.02]; for (let j = 0; j < e.length; j += 2) put(plug, faceX(rc(e[j], K1, e[j + 1], RS)).translate(0.003, 0, 0), paleCut); put(plug, faceX(rc(0, -RS, LK + 0.02, K0)).translate(0.003, 0, 0), paleCut); for (let i = 0; i < 5; i++) { put(plug, halfBore(RC, YP(i), K1, RS + 0.001), boreP); put(plug, box(-0.004, YP(i) - RC, K1 + 0.002, 0.0015, YP(i) + RC, RS - 0.002), dark); } }
+    put(plug, latheY([[0, LK + 0.02], [0.6, LK + 0.02], [0.6, LK + 0.2], [0.56, LK + 0.24], [0, LK + 0.24]], 56), nickel); for (let k = 0; k < 40; k++) { const a = (k / 40) * TAU; put(plug, box(0.59, LK + 0.05, -0.014, 0.617, LK + 0.19, 0.014).rotateY(a), nickel); }                      // screwed cap
+    put(plug, extY(rrect(-0.07, -0.26, 0.07, 0.26, 0.05, 5), LK + 0.2, LK + 1.0, [], 0.015), steel); for (const s of [-1, 1]) put(plug, cylY(0.09, LK + 0.23, LK + 0.28, s * 0.36, 0, 24), steel);                                                                                             // tailpiece that works the bolt
+    bake(plug);
+    /* ---- pins and springs ---- */
+    const keyPins = [], drivers = [], springs = [], RP = 0.146;
+    for (let i = 0; i < 5; i++) {
+      const l = lk(CODE[i]), kp = new TH.Group(); K.solid(put(kp, lathe([[0, 0], [0.03, 0.002], [0.05, 0.012], [RP - 0.008, 0.098], [RP, 0.112], [RP, l - 0.016], [RP - 0.012, l - 0.003], [RP - 0.03, l], [0, l]], 48), brassPin)); kp.position.y = YP(i); rot.add(kp); keyPins.push(kp);
+      const dp = new TH.Group(); K.solid(put(dp, lathe([[0, 0], [RP - 0.03, 0], [RP - 0.012, 0.003], [RP, 0.016], [RP, DRV - 0.09], [RP - 0.02, DRV - 0.07], [0.09, DRV - 0.06], [0.085, DRV], [0, DRV]], 48), red)); dp.position.y = YP(i); g.add(dp); drivers.push(dp);
+      const n = 260, R = 0.108, pos = (u, h) => V(R * Math.cos(u * TAU * 8), R * Math.sin(u * TAU * 8), 0.018 + (h - 0.036) * (u < 0.06 ? u * 0.3 : u > 0.94 ? 1 - (1 - u) * 0.3 : 0.018 + ((u - 0.06) / 0.88) * 0.964)), wire = (h) => { const pts = []; for (let q = 0; q <= n; q++) pts.push(pos(q / n, h)); return new TH.TubeGeometry(new TH.CatmullRomCurve3(pts), 420, 0.016, 7); };
+      const sp = K.solid(new TH.Mesh(wire(0.7), steel)); sp.position.y = YP(i); g.add(sp); springs.push({ m: sp, h: -1, fit(h) { if (Math.abs(h - this.h) < 1e-6) return; this.h = h; sp.geometry.dispose(); sp.geometry = wire(h); } });
+    }
+    /* ---- key ---- */
+    const key = new TH.Group(); rot.add(key); { const neck = 0.46, o = extX([[0, -0.5], [0, neck], [-0.14, neck], [-0.34, 0.56], [-0.6, 0.8], ...arc(-1.42, 0, 1.12, 0.79, TAU - 0.79, 64), [-0.6, -0.82], [-0.34, -0.58], [-0.14, -0.5]], -0.1, 0.1, [rrect(-2.2, -0.34, -1.86, 0.34, 0.16, 8)], 0.028); put(key, o, silver); put(key, extX(arc(-1.33, 0, 0.72, 0.62, TAU - 0.62, 48).concat([[-0.62, -0.3], [-0.62, 0.3]]), -0.114, 0.114, [rrect(-1.99, -0.46, -1.72, 0.46, 0.1, 6)], 0.012), silver); bake(key); }
+    let blade = null; const top = K1 - 0.012, bot = -0.49, tip = YP(4) + 0.42;
+    const bitting = (cuts) => { const f = 0.0395, tn = 1.19175, pts = [[0, top]], up = (y0, z0, dir) => [y0 + dir * (top - z0) * tn, top]; const a = zc(cuts[0]); pts.push(up(YP(0) - f, a, -1)); for (let i = 0; i < 5; i++) { const z = zc(cuts[i]); pts.push([YP(i) - f, z], [YP(i) + f, z]); if (i < 4) { const z2 = zc(cuts[i + 1]), y1 = YP(i) + f, y2 = YP(i + 1) - f, zm = (z + z2 + (y2 - y1) / tn) / 2, ym = y1 + (zm - z) * tn; if (zm > Math.max(z, z2) + 1e-6) { if (zm <= top) pts.push([ym, zm]); else pts.push([y1 + (top - z) * tn, top], [y2 - (top - z2) * tn, top]); } } } const l = zc(cuts[4]); pts.push([YP(4) + f + Math.min(0.14, 0.14), Math.min(top, l + 0.14 / tn)], [tip - 0.03, -0.14], [tip, -0.2]); return pts; };           // the profile a cutter leaves: flats joined by 50 degree sides
+    const setKey = (cuts) => { if (blade) { key.remove(blade); blade.traverse((o) => o.geometry?.dispose()); } const p = bitting(cuts), ys = [...new Set([...p.map((q) => q[0]), tip - 0.22])].sort((a, b) => a - b), topAt = (y) => { for (let i = 0; i + 1 < p.length; i++) if (y >= p[i][0] - 1e-9 && y <= p[i + 1][0] + 1e-9) { const w = p[i + 1][0] - p[i][0]; return w < 1e-9 ? p[i + 1][1] : p[i][1] + ((p[i + 1][1] - p[i][1]) * (y - p[i][0])) / w; } return p[p.length - 1][1]; }, botAt = (y) => bot + 0.2 * smooth(tip - 0.22, tip + 0.06, y) * 1.1;
+      const t = 0.1, d = 0.05, sec = (y) => { const zt = topAt(y), zb = botAt(y), c = (z) => clamp(z, zb, zt - 0.002); return [[-t, zb], [t, zb], [t, c(-0.4)], [t - d, c(-0.38)], [t - d, c(-0.27)], [t, c(-0.25)], [t, c(-0.13)], [t - d * 0.6, c(-0.115)], [t - d * 0.6, c(-0.055)], [t, c(-0.04)], [t, zt], [-t, zt], [-t, c(-0.25)], [-t + d, c(-0.27)], [-t + d, c(-0.38)], [-t, c(-0.4)], [-t, zb]]; };
+      const S0 = ys.map(sec), n = ys.length - 1, m = S0[0].length - 1; const body = grid(n, m, (i, j) => [S0[i][j][0], ys[i], S0[i][j][1]], 24); blade = new TH.Group(); put(blade, body, silver); put(blade, extY(S0[n].slice(0, -1).filter((q, i, a) => i === 0 || Math.hypot(q[0] - a[i - 1][0], q[1] - a[i - 1][1]) > 1e-4), tip - 0.002, tip), silver); bake(blade); key.add(blade); };
+    /* ---- shear line and the marks at the joins ---- */
+    S.lines([[[0.012, 0, RS + 0.002], [0.012, LK, RS + 0.002]]], { c: 'c2', opacity: 1, w: 2.6 }); const good = S.lines([], { c: 'c3', opacity: 1, w: 4.5 }), bad = S.lines([], { c: 'hl', opacity: 1, w: 5 });
     S.add(g);
-    return { rot, keyPins, drivers, springs, setKey };
+    const set = (cuts, ang) => { const on = [], off = []; for (let i = 0; i < 5; i++) { const base = zc(cuts[i]), t = base + lk(CODE[i]); keyPins[i].position.z = base; drivers[i].position.z = t; springs[i].m.position.z = t + DRV - 0.06; springs[i].fit(ZCAP - t - DRV + 0.06); if (ang < 0.03) (cuts[i] === CODE[i] ? on : off).push([[0.158, YP(i) - 0.13, t], [0.158, YP(i) + 0.13, t]]); } good.update(on); bad.update(off); rot.rotation.y = ang; };
+    return { set, setKey, rot };
   }
   D['lock-cutaway'] = {
     three: true,
@@ -57,7 +141,7 @@
       const st = ctx.state; st.ctx = ctx;
       if (!st.frame || !st.frame.isConnected) { ctx.host.replaceChildren(); st.frame = L.h('div', '', ctx.host); const row = L.h('div', 'lab-row is-wide', st.frame); st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row); st.cap1 = L.h('p', 'lab-cap', st.c1); st.v3 = L.h('div', '', st.c1); st.cap2 = L.h('p', 'lab-cap', st.c2); st.g2 = L.h('div', '', st.c2); st.leg = L.h('div', '', st.frame); }
       const cuts = [v.c1, v.c2, v.c3, v.c4, v.c5], ok = opens(cuts), wrong = cuts.filter((c, i) => c !== CODE[i]).length; st.cuts = cuts; st.ok = ok;
-      L.setText(st.cap1, T(tx`A pin-tumbler cylinder sawn in half along the key. The inner plug turns inside the fixed shell, except that five spring-loaded stacks of pins cross the line between them (red). Each stack is two pins, a brass key pin resting on the key and a red driver pin above it. The key lifts every stack by the depth of its cut; the plug is free only when all five joins lie exactly on the line.`, tx`鍵に沿って半分に切った、ピンタンブラー錠のシリンダーです。内側のプラグは、固定された外筒の中で回りますが、ばねで押された 5 組のピンが、その境目（赤い線）をまたいでいます。それぞれの組は 2 本のピンで、鍵の上に載る真鍮のキーピンと、その上の赤いドライバーピンです。鍵は、刻みの深さに応じてそれぞれの組を持ち上げます。5 組の継ぎ目がすべて、ちょうど線の上に来たときだけ、プラグは自由に回ります。`));
+      L.setText(st.cap1, T(tx`A pin-tumbler cylinder sawn in half along the key. The pale plug turns inside the fixed brass shell, except that five spring-loaded stacks of pins cross the line between them (red). Each stack is two pins, a brass key pin resting on the key and a red driver pin above it. The key lifts every stack by the depth of its cut; the plug is free only when all five joins lie exactly on the line. Gold ticks mark joins off the line, green ones joins on it.`, tx`鍵に沿って半分に切った、ピンタンブラー錠のシリンダーです。明るい色のプラグは、固定された真鍮の外筒の中で回りますが、ばねで押された 5 組のピンが、その境目（赤い線）をまたいでいます。それぞれの組は 2 本のピンで、鍵の上に載る真鍮のキーピンと、その上の赤いドライバーピンです。鍵は、刻みの深さに応じてそれぞれの組を持ち上げます。5 組の継ぎ目がすべて、ちょうど線の上に来たときだけ、プラグは自由に回ります。金色の印は線から外れた継ぎ目、緑の印は線の上にある継ぎ目です。`));
       L.setText(st.cap2, T(tx`Where the top of each key pin sits, measured from the line between plug and shell. A cut that is too shallow lifts the pin too far and the key pin itself blocks the line; too deep and the driver pin drops across it. Each step of depth is \(${STEP}\) mm. Drag the five points onto the line.`, tx`それぞれのキーピンの上端の位置を、プラグと外筒の境目を基準にして示しています。刻みが浅すぎるとピンが上がりすぎて、キーピン自身が境目をふさぎます。深すぎると、ドライバーピンが境目をまたいで下がります。深さの 1 段は \(${STEP}\) mm です。5 つの点を線の上までドラッグしてください。`));
       st.g2.replaceChildren();
       const g = L.fig(st.g2, { x: [0.4, 5.6], y: [-3, 3], aspect: 0.8, maxH: 400, xlabel: T('pin, counted from the front of the lock', '錠の手前から数えたピンの番号'), ylabel: T('join above the line (mm)', '継ぎ目の高さ（mm）'), ticksX: [1, 2, 3, 4, 5].map((q) => [q, String(q)]) });
@@ -73,14 +157,13 @@
         { k: T('keys this lock design could have', 'この設計で作れる鍵の数'), v: tx`\(10^{5}=100\,000\)` },
       ], T(ok ? 'Every join is on the line. The key pins turn with the plug and the driver pins stay behind in the shell.' : 'One wrong cut is enough. A stack off by a single step, 0.38 mm, holds the plug as firmly as one off by nine.', ok ? 'すべての継ぎ目が線の上にあります。キーピンはプラグと一緒に回り、ドライバーピンは外筒に残ります。' : '刻みが一つ違うだけで十分です。1 段、つまり 0.38 mm ずれた組は、9 段ずれた組と同じ強さでプラグを止めます。'));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.8, maxH: 540, camera: [9.5, -6.5, 4], target: [0, 0.75, 0.3], fov: 28,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.78 : 0.74, maxH: 520, camera: [11.9, -6.0, 5.3], target: [0, 0.72, 0.3], fov: 21, keyDir: [1.0, -0.7, 1.1],
         label: T('3D pin-tumbler lock cut in half with its key. Drag to rotate.', '鍵を差した、半分に切ったピンタンブラー錠の 3D 表示。ドラッグで回転できます。'),
         init(S) {
-          st.flat = false; st.lk = buildLock(S); st.t = 0; st.last = '';
-          S.label(T('driver pins', 'ドライバーピン'), [0, 3.5, 1.2], { small: true }); S.label(T('key pins', 'キーピン'), [0, 3.5, 0.3], { small: true }); S.label(T('plug', 'プラグ'), [0, 1.6, -0.55], { small: true }); S.label(T('shell', '外筒'), [0, 1.6, -1.05], { small: true }); S.label(T('springs', 'ばね'), [0, -0.35, 1.5], { small: true });
+          st.flat = false; S.backdrop(); st.lk = buildLock(S); st.t = 0; st.last = '';
+          for (const [t, p, to, o] of [[T('spring', 'ばね'), [0, 3.05, 1.78], [0.1, YP(4) + 0.02, 1.5]], [T('driver pin', 'ドライバーピン'), [0, 3.25, 1.3], [0.14, YP(4) + 0.03, 0.95]], [T('key pin', 'キーピン'), [0, 3.5, 0.84], [0.14, YP(4) + 0.03, 0.42]], [T('plug', 'プラグ'), [0, 3.3, -0.95], [0.01, 2.7, -0.565]], [T('shell', '外筒'), [0, 2.4, -1.45], [0.01, 1.75, -0.8]], [T('shear line', 'シアライン'), [0, -0.6, 1.5], [0.02, 0.3, RS + 0.002], { align: 'end' }]]) S.label(t, p, { small: true, to, ...o });
           const draw = (dt) => { const m = st.lk, c = st.cuts; st.t += dt; const key = c.join(''); if (key !== st.last) { m.setKey(c); st.last = key; st.t = 0; }
-            for (let i = 0; i < 5; i++) { const base = zc(c[i]), top = base + lk(CODE[i]); m.keyPins[i].position.z = base; m.drivers[i].position.z = top + 0.25; const s0 = top + 0.5; m.springs[i].position.z = s0; m.springs[i].scale.z = Math.max(0.05, 1.75 - s0); }
-            const ph = (st.t % 5) / 5, ang = st.ok ? (ph < 0.2 ? 0 : ph < 0.5 ? ((ph - 0.2) / 0.3) * 1.2 : ph < 0.7 ? 1.2 : (1 - (ph - 0.7) / 0.3) * 1.2) : 0.035 * Math.sin(st.t * 7) * (ph < 0.5 ? 1 : 0); m.rot.rotation.y = ang; };
+            const ph = (st.t % 6) / 6, push = smooth(0.12, 0.17, ph) * smooth(0.42, 0.36, ph) + smooth(0.5, 0.55, ph) * smooth(0.8, 0.74, ph), ang = S.reduced() ? 0 : st.ok ? 1.25 * smooth(0.14, 0.42, ph) * smooth(0.94, 0.62, ph) : 0.012 * push; m.set(c, ang); };
           st.draw = draw; draw(0);
           S.animate((dt) => { if (S.reduced()) return false; draw(Math.min(0.05, dt || 0.016)); return true; });
         },
@@ -101,8 +184,9 @@
       [3, 4, 5, 6, 7].forEach((n) => a.dot(n, Math.min(8, Math.log10(differs(n, v.d, v.macs))), { c: 'c1', r: 3.5 }));
       a.handle(v.n, Math.min(8, Math.log10(ok)), { c: 'hl', axis: 'x', bounds: [3, 7, 1, 8], label: T('number of pins', 'ピンの数'), onDrag: (x) => ctx.set('n', clamp(Math.round(x), 3, 7)) });
       L.setText(L.h('p', 'lab-cap', c2), T(tx`Master keying. To let a second key open the lock, a thin extra wafer is added to a stack, giving it two joins. Every stack treated this way doubles the number of different keys that open the door, whether or not anyone meant them to. The bars show how many keys open one lock with 0 to \(${v.n}\) stacks mastered.`, tx`マスターキーの仕組みです。別の鍵でも開くようにするには、ピンの組に薄い板を 1 枚足して、継ぎ目を二つにします。こうした組が一つ増えるたびに、意図したかどうかにかかわらず、その扉を開ける鍵の種類は 2 倍になります。棒は、0 組から \(${v.n}\) 組までをマスター化したときに、一つの錠を開ける鍵の数を示します。`));
-      const b = L.fig(c2, { x: [0.3, v.n + 1.7], y: [0, 2 ** v.n * 1.1], aspect: 0.7, maxH: 350, xlabel: T('stacks with a master wafer', 'マスター用の板を入れた組の数'), ylabel: T('keys that open the lock', '錠を開ける鍵の数'), ticksX: Array.from({ length: v.n + 1 }, (_, i) => [i + 1, String(i)]) });
+      const b = L.fig(c2, { x: [0.3, v.n + 1.7], y: [0, 2 ** v.n * 1.16], aspect: 0.7, maxH: 350, xlabel: T('stacks with a master wafer', 'マスター用の板を入れた組の数'), ylabel: T('keys that open the lock', '錠を開ける鍵の数'), ticksX: Array.from({ length: v.n + 1 }, (_, i) => [i + 1, String(i)]) });
       for (let k = 0; k <= v.n; k++) b.rect(k + 0.65, 0, 0.7, 2 ** k, { c: k === Math.min(v.mk, v.n) ? 'hl' : 'c2', fill: k === Math.min(v.mk, v.n) ? 'hl' : 'c2', fo: 0.55 });
+      for (let k = 0; k <= v.n; k++) b.text(k + 1, 2 ** k, String(2 ** k), { small: true, dy: -6, c: k === Math.min(v.mk, v.n) ? 'hl' : 'muted' });
       L.legend(ctx.host, [{ c: 'muted', label: T('every combination', 'すべての組み合わせ') }, { c: 'c1', label: T('keys that can be cut', '実際に作れる鍵') }, { c: 'c2', label: T('keys that open one lock', '一つの錠を開ける鍵') }]);
       ctx.readout([
         { k: T('every combination', 'すべての組み合わせ'), v: tx`\(${v.d}^{${v.n}}=${fmt(all, 0)}\)` },

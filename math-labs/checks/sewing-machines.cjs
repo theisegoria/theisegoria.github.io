@@ -3,7 +3,7 @@
 // the needle out of the cloth; slider-crank kinematics match numerical derivatives; thread use adds up.
 module.exports = (M, { ok, near }) => {
   near(M.needleTip(0), 14, 1e-12); near(M.needleTip(180), -10, 1e-12); near(M.needleTip(205), -8.8757, 1e-3); near(M.needleTip(205) - M.needleTip(180), 1.1243, 1e-3); near(M.needleTip(360), M.needleTip(0), 1e-9);
-  near(M.takeUp(70), 51, 1e-12); near(M.takeUp(250), 33, 1e-12); near(M.takeUp(70) - M.takeUp(250), 18, 1e-12); near(M.hookAngle(205), 90, 1e-12); near(M.hookAngle(385) - M.hookAngle(205), -360, 1e-12); near(M.hookAngle(565) - M.hookAngle(205), -720, 1e-12);
+  near(M.takeUp(70), 66, 1e-12); near(M.takeUp(250), 18, 1e-12); near(M.takeUp(70) - M.takeUp(250), 48, 1e-12); ok(2 * (M.takeUp(70) - M.takeUp(250)) > 60, 'the lever gives out at least the 60 mm of thread that a stitch draws through the eye'); near(M.hookAngle(205), 90, 1e-12); near(M.hookAngle(385) - M.hookAngle(205), -360, 1e-12); near(M.hookAngle(565) - M.hookAngle(205), -720, 1e-12);
   ok(M.needleTip(205) > M.needleTip(180) && M.needleTip(205) < 0, 'the hook meets a rising needle still below the cloth');
   { const a = M.loopPhase(205), b = M.loopPhase(374.9), c = M.loopPhase(376), d = M.loopPhase(439.9), e = M.loopPhase(100); near(a.f, 0, 1e-12); ok(a.stage === 1 && b.stage === 1 && c.stage === 2 && d.stage === 2 && e.stage === 0, 'loop stages in order'); near(b.f, 1, 1e-3); near(d.f, 0, 2e-3); near(M.loopPhase(290).f, 0.5, 1e-12); }
   for (let th = 0; th < 360; th += 5) { if (M.feedProgress(th) > 0.001 && M.feedProgress(th) < 0.999) ok(!M.needleInCloth(th), 'cloth moves only with the needle clear'); ok(M.feedProgress(th) >= 0 && M.feedProgress(th) <= 1, 'feed between 0 and 1'); }
