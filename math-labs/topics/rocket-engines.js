@@ -133,7 +133,9 @@
 
   /* ================= 1. the bell nozzle, cut open (3D) ================= */
   const RTS = 0.2, RT = 0.131;                     // throat radius in scene units and in metres
-  const hotCol = (TH, Tk) => { const t = clamp((Tk - 300) / 3200, 0, 1), c = new TH.Color(); if (t < 0.35) c.setRGB(lerp(0.35, 0.85, t / 0.35), lerp(0.08, 0.2, t / 0.35), 0.06); else if (t < 0.7) c.setRGB(lerp(0.85, 1, (t - 0.35) / 0.35), lerp(0.2, 0.62, (t - 0.35) / 0.35), lerp(0.06, 0.18, (t - 0.35) / 0.35)); else c.setRGB(1, lerp(0.62, 0.95, (t - 0.7) / 0.3), lerp(0.18, 0.8, (t - 0.7) / 0.3)); return c; };
+  // gas temperature to color (sRGB 0..1): blue-violet near 400 K, red, orange, pale yellow at 3500 K
+  const HOT = [[400, 62, 88, 170], [800, 112, 80, 158], [1200, 178, 70, 98], [1600, 216, 84, 58], [2100, 238, 124, 46], [2800, 251, 182, 70], [3500, 255, 241, 192]];
+  const hotRGB = (Tk) => { let i = 0; while (i < HOT.length - 2 && HOT[i + 1][0] < Tk) i++; const a = HOT[i], b = HOT[i + 1], t = clamp((Tk - a[0]) / (b[0] - a[0]), 0, 1); return [1, 2, 3].map((k) => lerp(a[k], b[k], t) / 255); };
   // the plume boundary (scene units) a distance s behind the exit plane
   function plumeR(N, s, sc) {
     const re = N.re * sc, rj = N.rj * sc;
@@ -141,6 +143,46 @@
     const Ls = 2 * N.x1 * sc;
     return Math.max(0.04, rj + (re - rj) * Math.cos((TAU * s) / Ls) * Math.exp(-s / (2.5 * Ls)) + 0.035 * s);
   }
+  // Mach disk k (0, 1, ...): distance behind the exit and radius, in scene units; null where there is none
+  function machDisk(N, k, sc) {
+    if (N.mode === 'fan') return null;
+    const s = N.x1 * sc * (1 + 2 * k), str = clamp(0.3 + 1.1 * Math.abs(Math.log(N.ratio)), 0.3, 1) * Math.pow(0.62, k);
+    return { s, r: 0.34 * str * plumeR(N, s, sc), str };
+  }
+  /* Gas temperature (K) and density (relative to the chamber) at a distance s behind the exit and a fraction q of the plume
+     radius. Up to the first shock the gas is the exit flow; the oblique shock from the lip and the normal shock (Mach disk)
+     raise temperature and density by the perfect-gas relations; what follows relaxes back and repeats, weaker. */
+  function plumeGas(N, s, q, sc) {
+    const g = GAS.g, Rb = plumeR(N, s, sc), T0 = GAS.Tc * tRatio(N.Me), r0 = pRatio(N.Me) / tRatio(N.Me);
+    if (N.mode === 'fan') { const Mx = machFromArea(Math.max(1.01, Math.pow(Rb / (N.rt * sc), 2))); return { T: GAS.Tc * tRatio(Mx), rho: pRatio(Mx) / tRatio(Mx) }; }
+    const x1 = N.x1 * sc, Ls = 2 * x1, k = Math.floor(s / Ls), ph = s / Ls - k, D0 = machDisk(N, k, sc), dec = Math.pow(0.55, k);
+    let T = T0, rho = r0;
+    if (N.mode === 'under') { const Mx = lerp(N.Me, N.Mj, clamp(s / x1, 0, 1)); T = GAS.Tc * tRatio(Mx); rho = pRatio(Mx) / tRatio(Mx); }
+    const p21 = N.mode === 'over' ? N.pa / N.pe : 1.9, rr = ((g + 1) * p21 + g - 1) / ((g - 1) * p21 + g + 1), Tr = p21 / rr;   // across the oblique shock
+    const M1 = N.mode === 'under' ? N.Mj : N.Me, M2 = Math.sqrt((1 + ((g - 1) / 2) * M1 * M1) / (g * M1 * M1 - (g - 1) / 2)), Td = GAS.Tc * tRatio(M2), rn = ((g + 1) * M1 * M1) / ((g - 1) * M1 * M1 + 2);   // across the Mach disk
+    const r = q * Rb, Re0 = plumeR(N, k * Ls, sc), soft = (d, w) => { const t = clamp(0.5 + d / w, 0, 1); return t * t * (3 - 2 * t); };
+    let sh = 0;
+    if (ph < 0.5) { const u = 2 * ph, line = N.mode === 'under' ? D0.r + (Math.max(Re0, Rb) * 0.94 - D0.r) * Math.sqrt(Math.max(0, 1 - u * u)) : lerp(Re0, D0.r, u); sh = soft(r - line, 0.05 * N.re * sc); }
+    else { const u = 2 * ph - 1, line = lerp(D0.r, Rb * 1.02, u); sh = r < line ? 1.6 - 0.6 * u : 1; }
+    T *= 1 + (Tr - 1) * sh * dec; rho *= 1 + (rr - 1) * sh * dec;
+    // the hot core behind each Mach disk, spreading and cooling
+    for (let j = 0; j <= k; j++) {
+      const Dj = machDisk(N, j, sc), z = s - Dj.s; if (z < 0) continue;
+      const w = Dj.r * (1 + 0.55 * z / x1), a = Math.exp(-z / (0.75 * x1)) * (j === 0 ? 1 : 0.55 / j) * (1 - soft(r - w, 0.6 * w + 0.02));
+      T = lerp(T, Td, clamp(a, 0, 1)); rho *= 1 + (rn * 0.55 - 1) * clamp(a, 0, 1);
+    }
+    return { T, rho };
+  }
+  const engineCam = (eps, phone) => {                // the view that frames engine and first shock cell for this bell
+    const k = clamp((bellLength(eps, RTS) + 4.4) / (bellLength(30, RTS) + 4.4), 1, 1.6), t = phone ? [0.8 * k, 0, 0.05] : [1.95 * k - 0.05, 0, -0.04 * k];
+    const d = phone ? [-2.2, -9.4, 3.9] : [-2.9, -8.3, 3.35];
+    return { t, p: [t[0] + d[0] * k, t[1] + d[1] * k, t[2] + d[2] * k] };
+  };
+  // a strip that reads the gas color as a temperature
+  const tempBar = (host) => {
+    const row = L.h('div', 'lab-legend', host), s = L.h('span', '', row); s.style.whiteSpace = 'nowrap'; s.append(T('gas temperature: 400\u00a0K', 'ガスの温度：400\u00a0K')); const b = L.h('i', '', s);
+    b.style.cssText = `display:inline-block;width:min(150px,30vw);height:9px;flex:none;border-radius:5px;vertical-align:middle;margin:0 .5em;background:linear-gradient(90deg,${HOT.map((h) => `rgb(${h.slice(1).join(',')}) ${Math.round(((h[0] - 400) / 3100) * 100)}%`).join(',')})`; s.append('3500 K');
+  };
   D['rocket-nozzle'] = {
     three: true,
     render(ctx, v) {
@@ -148,7 +190,7 @@
       if (!st.frame || !st.frame.isConnected) {
         ctx.host.replaceChildren();
         st.frame = L.h('div', '', ctx.host);
-        st.cap1 = L.h('p', 'lab-cap', st.frame); st.v3 = L.h('div', '', st.frame);
+        st.cap1 = L.h('p', 'lab-cap', st.frame); st.v3 = L.h('div', '', st.frame); tempBar(st.frame);
         const row = L.h('div', 'lab-row', st.frame);
         st.c1 = L.h('div', 'lab-col', row); st.c2 = L.h('div', 'lab-col', row);
         st.cap2 = L.h('p', 'lab-cap', st.c1); st.g2 = L.h('div', '', st.c1);
@@ -159,7 +201,7 @@
       const sc = RTS / RT, prof = contour(eps, 1), xs = L.seq(161, (i) => prof[0][0] + ((prof[prof.length - 1][0] - prof[0][0]) * i) / 160);
       const tab = xs.map((x) => { const r = radiusAt(prof, x), Mx = machFromArea(r * r, x > 0); return { x, Mx, p: pc * pRatio(Mx), T: GAS.Tc * tRatio(Mx), u: Mx * Math.sqrt(GAS.g * GAS.R * GAS.Tc * tRatio(Mx)) }; });
       st.tab = tab;
-      L.setText(st.cap1, T(tx`A regeneratively cooled engine with a quarter of the chamber and bell nozzle cut away. Hot gas from the injector plate accelerates through the throat and leaves the bell at several times the speed of sound; the particles are colored by gas temperature and move faster where the gas does. Drag the gold ring on the nozzle lip to lengthen or shorten the bell and change the expansion ratio \(\varepsilon=A_e/A_t\). The plume behind it is a sketch of the first shock cells.`, tx`燃焼室とベルノズルの 4 分の 1 を切り取った、再生冷却式のエンジンです。噴射器板から出た高温のガスはスロートで加速し、音速の数倍の速さでベルから出ていきます。粒子はガスの温度で色分けされ、ガスが速いところほど速く動きます。ノズルの縁にある金色の輪をドラッグすると、ベルが伸び縮みし、膨張比 \(\varepsilon=A_e/A_t\) が変わります。後ろの噴流は、最初のいくつかの衝撃波セルを描いた略図です。`));
+      L.setText(st.cap1, T(tx`A regeneratively cooled engine with a quarter of the chamber and bell nozzle cut away. Hot gas from the injector plate accelerates through the throat and leaves the bell at several times the speed of sound; color is its temperature, and each streak is as long as the gas is fast. Where shocks stop the jet, at the Mach disks, the gas is hot again almost as in the chamber. Drag the gold ball on the nozzle lip to change the length of the bell and its expansion ratio \(\varepsilon=A_e/A_t\). The engine is to scale except for its cooled wall, drawn several times too thick; behind the first Mach disk the plume is a sketch.`, tx`燃焼室とベルノズルの 4 分の 1 を切り取った、再生冷却式のエンジンです。噴射器板から出た高温のガスはスロートで加速し、音速の数倍の速さでベルから出ていきます。色はガスの温度を表し、流線の短い筋はガスが速いところほど長くなります。衝撃波が噴流をせき止めるマッハディスクでは、ガスは燃焼室とほぼ同じ温度まで戻ります。ノズルの縁にある金色の球をドラッグすると、ベルの長さと膨張比 \(\varepsilon=A_e/A_t\) が変わります。エンジンは実際の比率ですが、冷却される壁だけは数倍厚く描いています。最初のマッハディスクより後ろの噴流は略図です。`));
       L.setText(st.cap2, T(tx`Mach number along the axis from the area–Mach relation: below 1 in the converging chamber, exactly 1 at the throat, above 1 in the bell.`, tx`面積とマッハ数の関係から求めた、軸に沿ったマッハ数です。収縮する燃焼室では 1 より小さく、スロートでちょうど 1、ベルの中では 1 より大きくなります。`));
       L.setText(st.cap3, T(tx`Static pressure along the axis (log scale) against the outside pressure \(p_a\). If the exit pressure \(p_e\) ends below the dashed line the nozzle is overexpanded and shocks squeeze the plume; above it, underexpanded, and the plume balloons.`, tx`軸に沿った静圧（対数目盛）と外気圧 \(p_a\) の比較です。出口圧力 \(p_e\) が破線より下で終われば過膨張で、衝撃波が噴流を絞ります。上で終われば不足膨張で、噴流はふくらみます。`));
       // 2D: Mach and pressure along the axis
@@ -189,129 +231,205 @@
       ], N.sep
         ? T('The exit pressure is below about 40 percent of the outside pressure. A real nozzle would not hold this: the flow separates from the wall inside the bell, with violent side loads. Shorten the bell or climb.', '出口圧力が外気圧の約 40% を下回っています。実際のノズルではこの状態は保てず、流れがベルの内側で壁からはがれ、激しい横荷重が生じます。ベルを短くするか、高度を上げてください。')
         : T(tx`The best thrust at a given altitude comes when \(p_e=p_a\): any longer bell gains momentum thrust but loses more through \((p_e-p_a)A_e\). That is why upper-stage engines have huge nozzles and first-stage engines do not.`, tx`ある高度で推力が最大になるのは \(p_e=p_a\) のときです。それより長いベルは運動量による推力を得ますが、\((p_e-p_a)A_e\) でそれ以上を失います。上段のエンジンのノズルが巨大で、1 段目のエンジンのノズルがそうでないのはこのためです。`));
-      const Ln = bellLength(eps, RTS), Re = Math.sqrt(eps) * RTS;
+      const Ln = bellLength(eps, RTS), Re = Math.sqrt(eps) * RTS, phone = (ctx.host.clientWidth || 900) < 560, cam0 = engineCam(eps, phone);
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.8 : 0.48, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [2.6, -14.5, 6.0] : [2.3, -8.6, 3.6], target: [2.9, 0, -0.25], fov: 32,
-        label: T('3D cutaway of a rocket engine firing, with its exhaust plume. Drag to rotate; drag the gold ring on the nozzle lip to change the expansion ratio.', '噴流を出して燃焼している、ロケットエンジンの 3D 断面模型。ドラッグで回転でき、ノズルの縁の金色の輪をドラッグすると膨張比が変わります。'),
+        host: st.v3, aspect: phone ? 0.86 : 0.52, maxH: 560, camera: cam0.p, target: cam0.t, fov: phone ? 30 : 29,
+        label: T('3D cutaway of a rocket engine firing, with its exhaust plume. Drag to rotate; drag the gold ball on the nozzle lip to change the expansion ratio.', '噴流を出して燃焼している、ロケットエンジンの 3D 断面模型。ドラッグで回転でき、ノズルの縁の金色の球をドラッグすると膨張比が変わります。'),
         init(S) {
           st.flat = false; const TH = S.THREE;
           const dbl = (m) => { m.side = TH.DoubleSide; return m; };
+          // the tube wall: fine ribs along the bell, as a bump map (one rib in the model for about three real tubes)
+          const cv = document.createElement('canvas'); cv.width = 64; cv.height = 4; { const g = cv.getContext('2d'); for (let i = 0; i < 64; i++) { const k = Math.round(255 * Math.sqrt(Math.max(0, 1 - Math.pow((i - 31.5) / 32, 2)))); g.fillStyle = `rgb(${k},${k},${k})`; g.fillRect(i, 0, 1, 4); } }
+          const ribs = new TH.CanvasTexture(cv); ribs.wrapS = ribs.wrapT = TH.RepeatWrapping; ribs.repeat.set(150, 1); ribs.anisotropy = 8; S.disposers.push(() => ribs.dispose());
           st.M = {
-            copper: dbl(S.mat('#b8734a', { metal: 0.92, rough: 0.3 })), jacket: dbl(S.mat('#a9adb2', { metal: 0.88, rough: 0.32 })), bell: dbl(S.mat('#8f9398', { metal: 0.85, rough: 0.38 })),
-            soot: dbl(S.mat('#5b4d44', { metal: 0.6, rough: 0.55, coat: 0.1 })), cut: dbl(S.mat('#b6563f', { rough: 0.55, coat: 0.2 })), dark: S.mat('#3a3e44', { metal: 0.7, rough: 0.4 }),
-            pump: S.mat('#c3c7cc', { metal: 0.92, rough: 0.22 }), gold: S.mat('#c9a24a', { metal: 0.95, rough: 0.25 }),
-            core: dbl(S.mat('#ffd08a', { glow: 1.3, opacity: 0.32, rough: 0.9, coat: 0 })), plume: dbl(S.mat('#a9bdff', { glow: 0.7, opacity: 0.13, rough: 0.9, coat: 0 })),
-            plumeIn: dbl(S.mat('#c7d4ff', { glow: 0.9, opacity: 0.16, rough: 0.9, coat: 0 })), disk: dbl(S.mat('#ffdca8', { glow: 1.6, opacity: 0.85, rough: 0.9, coat: 0 })),
+            copper: dbl(S.mat('#c07a4e', { metal: 0.95, rough: 0.32, coat: 0.15 })), jacket: dbl(S.mat('#b4b8bd', { metal: 0.95, rough: 0.3, coat: 0.2 })), bell: dbl(S.mat('#a3a7ac', { metal: 0.95, rough: 0.34, coat: 0.1, bumpMap: ribs, bumpScale: 0.6 })),
+            wall: dbl(S.mat('#9c8a7e', { metal: 0.9, rough: 0.36, coat: 0, bumpMap: ribs, bumpScale: 0.8 })), cut: dbl(S.mat('#b04a35', { rough: 0.6, coat: 0.1 })), cutCu: dbl(S.mat('#d98a57', { rough: 0.5, metal: 0.2, coat: 0.1 })), cool: dbl(S.mat('#3f9fb8', { rough: 0.35, coat: 0.5 })),
+            ox: dbl(S.mat('#4f78c4', { rough: 0.35, coat: 0.5 })), dark: S.mat('#3b3f45', { metal: 0.75, rough: 0.42 }), steel: S.mat('#c8ccd1', { metal: 0.97, rough: 0.24, coat: 0.2 }), satin: S.mat('#aeb2b7', { metal: 0.92, rough: 0.42, coat: 0.1 }),
+            gold: S.mat('#c7a35a', { metal: 0.9, rough: 0.34 }), foam: S.mat('#d8d4ca', { rough: 0.7, coat: 0.1 }),
           };
-          st.lathe = (pts, mat, o = {}) => {
-            const geo = new TH.LatheGeometry(pts.map(([x, r]) => new TH.Vector2(Math.max(r, 1e-4), x)), o.seg ?? 80, o.cut === false ? 0 : PI / 2, o.cut === false ? TAU : 1.5 * PI).rotateZ(-PI / 2);
-            const m = new TH.Mesh(geo, mat); m.castShadow = !!o.shadow; m.receiveShadow = true; (o.parent ?? st.nz).add(m); return m;
+          const lat = (pts, o = {}) => new TH.LatheGeometry(pts.map(([x, r]) => new TH.Vector2(Math.max(r, 1e-4), x)), o.seg ?? 96, o.cut === false ? 0 : PI / 2, o.cut === false ? TAU : 1.5 * PI).rotateZ(-PI / 2);
+          st.lathe = (pts, mat, o = {}) => { const m = new TH.Mesh(lat(pts, o), mat); m.castShadow = o.shadow !== false; m.receiveShadow = true; (o.parent ?? st.nz).add(m); return m; };
+          // section faces between an inner and an outer profile, on the two planes of the cut (y = 0 above, z = 0 in front)
+          st.section = (inner, outer, mat, parent) => {
+            const pos = [], nor = [], idx = [], n = inner.length;
+            for (const face of [0, 1]) { const b = pos.length / 3; for (let i = 0; i < n; i++) for (const q of [inner[i], outer[i]]) { pos.push(q[0], face ? -q[1] : -0.0006, face ? 0.0006 : q[1]); nor.push(0, face ? 0 : -1, face ? 1 : 0); } for (let i = 0; i < n - 1; i++) { const a = b + 2 * i; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); } }
+            const g = new TH.BufferGeometry(); g.setAttribute('position', new TH.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new TH.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new TH.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx);
+            const m = new TH.Mesh(g, mat); m.receiveShadow = true; parent.add(m); return m;
           };
-          st.caps = (closed, parent) => {
-            parent.add(new TH.Mesh(new TH.ShapeGeometry(new TH.Shape(closed.map(([x, r]) => new TH.Vector2(x, r)))).rotateX(PI / 2), st.M.cut));
-            parent.add(new TH.Mesh(new TH.ShapeGeometry(new TH.Shape(closed.map(([x, r]) => new TH.Vector2(x, -r)))), st.M.cut));
+          st.bolts = (list, r, h, mat, parent) => {   // hexagonal heads at [x, radius, angle] round the axis, or at [x, y, z] offsets
+            const im = new TH.InstancedMesh(new TH.CylinderGeometry(r, r, h, 6).rotateZ(PI / 2), mat, list.length), mx = new TH.Matrix4(); list.forEach((q, i) => { mx.makeTranslation(q[0], q[1], q[2]); im.setMatrixAt(i, mx); }); im.castShadow = true; parent.add(im); return im;
           };
-          // fixed parts: injector dome, injector plate with its elements, turbopumps and ducts, gimbal
-          st.fixed = new TH.Group(); S.add(st.fixed);
-          const Lc = 3.0 * RTS, Rc = 1.75 * RTS, tw = 0.045;
-          st.lathe([[-Lc, Rc + tw], [-Lc - 0.08, Rc + 0.01], [-Lc - 0.2, Rc - 0.12], [-Lc - 0.27, 0.12], [-Lc - 0.29, 0.0]], st.M.jacket, { cut: false, parent: st.fixed, shadow: true });
-          st.lathe([[-Lc + 0.005, 0], [-Lc + 0.005, Rc]], st.M.copper, { parent: st.fixed, seg: 60 });
-          const inj = []; for (const [rr, n] of [[0.06, 8], [0.14, 16], [0.22, 24], [0.3, 30]]) for (let i = 0; i < n; i++) { const th = (i / n) * TAU + 0.1; if (th >= PI / 2 && th <= 2 * PI) inj.push([rr, th]); }
-          const post = new TH.InstancedMesh(new TH.CylinderGeometry(0.011, 0.011, 0.035, 10).rotateZ(PI / 2), st.M.pump, inj.length), mx = new TH.Matrix4();
-          inj.forEach(([rr, th], i) => { mx.makeTranslation(-Lc + 0.02, -rr * Math.sin(th), rr * Math.cos(th)); post.setMatrixAt(i, mx); }); st.fixed.add(post);
-          const tp = (y, len, rad) => { const m = new TH.Mesh(new TH.CylinderGeometry(rad, rad, len, 40).rotateZ(PI / 2), st.M.pump); m.position.set(-Lc - 0.05, y, 0.62); m.castShadow = true; st.fixed.add(m); const t = new TH.Mesh(new TH.TorusGeometry(rad * 1.05, 0.03, 12, 40).rotateY(PI / 2), st.M.dark); t.position.set(-Lc - 0.05 - len * 0.2, y, 0.62); st.fixed.add(t); return m; };
-          tp(0.42, 0.62, 0.13); tp(-0.05, 0.5, 0.11);
-          S.tube([[-Lc - 0.3, 0.42, 0.62], [-Lc - 0.42, 0.42, 0.45], [-Lc - 0.36, 0.2, 0.2], [-Lc - 0.26, 0.04, 0.06]], { r: 0.045, c: '#b9bec4', metal: 0.9, rough: 0.25 });
-          S.tube([[-Lc + 0.25, -0.05, 0.62], [-Lc + 0.5, -0.05, 0.5], [-Lc + 0.62, 0.05, 0.33]], { r: 0.04, c: '#b9bec4', metal: 0.9, rough: 0.25 });
-          const gim = new TH.Mesh(new TH.ConeGeometry(0.3, 0.45, 40).rotateZ(PI / 2), st.M.dark); gim.position.set(-Lc - 0.55, 0, 0); gim.castShadow = true; st.fixed.add(gim);
-          const ball = new TH.Mesh(new TH.SphereGeometry(0.09, 24, 16), st.M.gold); ball.position.set(-Lc - 0.8, 0, 0); st.fixed.add(ball);
+          const at = (d, ph) => [-d * Math.sin(ph), d * Math.cos(ph)];     // y, z at a distance d from the axis and an angle ph (the cut runs from 0 to 90 degrees)
+          st.at = at;
+          const Fx = -3.0 * RTS, Rc = 1.75 * RTS, tw = 0.075, X = (d) => Fx - d;
+          st.fixed = new TH.Group(); S.add(st.fixed); const FX = { parent: st.fixed };
+          // injector: face plate, hydrogen manifold, oxygen dome, all opened by the same cut
+          st.lathe([[Fx, 0], [Fx, Rc]], st.M.copper, { ...FX, seg: 72 });
+          st.lathe([[X(0.13), 0], [X(0.13), Rc]], st.M.jacket, { ...FX, seg: 72 });
+          st.lathe([[X(0), Rc], [X(0.03), Rc], [X(0.03), Rc + 0.004], [X(0.13), Rc + 0.004]], st.M.cool, { ...FX, shadow: false });
+          const dIn = L.seq(15, (i) => { const a = (i / 14) * PI / 2; return [X(0.16) - 0.2 * Math.sin(a), (Rc - 0.01) * Math.cos(a)]; }), dOut = L.seq(15, (i) => { const a = (i / 14) * PI / 2; return [X(0.16) - 0.245 * Math.sin(a), (Rc + 0.04) * Math.cos(a)]; });
+          st.lathe(dIn, st.M.ox, { ...FX, shadow: false }); st.lathe(dOut, st.M.jacket, FX);
+          st.lathe([[Fx + 0.0, Rc + tw], [X(0.02), Rc + tw], [X(0.02), Rc + 0.105], [X(0.075), Rc + 0.105], [X(0.075), Rc + 0.05], [X(0.1), Rc + 0.05], [X(0.1), Rc + 0.105], [X(0.155), Rc + 0.105], [X(0.155), Rc + 0.04], [X(0.16), Rc + 0.04]], st.M.jacket, FX);
+          st.section([[Fx, 0], [X(0.03), 0]], [[Fx, Rc], [X(0.03), Rc]], st.M.cutCu, st.fixed); st.section([[X(0.03), 0], [X(0.13), 0]], [[X(0.03), Rc], [X(0.13), Rc]], st.M.cool, st.fixed);
+          st.section([[X(0.13), 0], [X(0.16), 0]], [[X(0.13), Rc], [X(0.16), Rc]], st.M.cut, st.fixed);
+          st.section([[Fx, Rc], [X(0.02), Rc], [X(0.0201), Rc], [X(0.0749), Rc], [X(0.075), Rc], [X(0.1), Rc], [X(0.1001), Rc], [X(0.1549), Rc], [X(0.155), Rc], [X(0.16), Rc - 0.01]], [[Fx, Rc + tw], [X(0.02), Rc + tw], [X(0.0201), Rc + 0.105], [X(0.0749), Rc + 0.105], [X(0.075), Rc + 0.05], [X(0.1), Rc + 0.05], [X(0.1001), Rc + 0.105], [X(0.1549), Rc + 0.105], [X(0.155), Rc + 0.04], [X(0.16), Rc + 0.04]], st.M.cut, st.fixed);
+          st.section(dIn, dOut, st.M.cut, st.fixed);
+          // coaxial injector posts, from the oxygen dome through the hydrogen manifold to the face
+          const inj = []; for (const [rr, n] of [[0.045, 6], [0.095, 13], [0.145, 19], [0.195, 26], [0.245, 32], [0.295, 39]]) for (let i = 0; i < n; i++) { const th = (i / n) * TAU + 0.05; const p = th % TAU; if (p > PI / 2 + 0.03 && p < TAU - 0.03) { const [y, z] = at(rr, p); inj.push([Fx + 0.008, y, z]); } }
+          { const im = new TH.InstancedMesh(new TH.CylinderGeometry(0.0105, 0.0105, 0.022, 14).rotateZ(PI / 2), st.M.steel, inj.length), mx = new TH.Matrix4(); inj.forEach((q, i) => { mx.makeTranslation(...q); im.setMatrixAt(i, mx); }); st.fixed.add(im); }
+          { const rows = [0.045, 0.095, 0.145, 0.195, 0.245, 0.295], im = new TH.InstancedMesh(new TH.CylinderGeometry(0.0095, 0.0095, 0.13, 14).rotateZ(PI / 2), st.M.steel, 12), mx = new TH.Matrix4(); rows.forEach((r, i) => { mx.makeTranslation(X(0.08), -0.004, r); im.setMatrixAt(i, mx); mx.makeTranslation(X(0.08), -r, 0.004); im.setMatrixAt(6 + i, mx); }); st.fixed.add(im); }
+          st.bolts(L.seq(36, (i) => PI / 2 + 0.08 + (i / 35) * (1.5 * PI - 0.16)).map((p) => [X(0.165), ...at(Rc + 0.076, p)]), 0.011, 0.022, st.M.dark, st.fixed);
+          // turbopumps: turbine and preburner forward, pump stages behind, axes parallel to the engine
+          const pump = (pts, d, ph, mat) => { const m = new TH.Mesh(lat(pts.map(([x, r]) => [Fx + x, r]), { cut: false, seg: 72 }), mat ?? st.M.steel), [y, z] = at(d, ph); m.position.set(0, y, z); m.castShadow = true; m.receiveShadow = true; st.fixed.add(m); return [y, z]; };
+          const PF = [[-0.58, 0], [-0.575, 0.09], [-0.55, 0.15], [-0.5, 0.188], [-0.44, 0.2], [-0.42, 0.2], [-0.42, 0.25], [-0.375, 0.25], [-0.375, 0.2], [-0.33, 0.205], [-0.27, 0.235], [-0.2, 0.262], [-0.1, 0.272], [0, 0.262], [0.05, 0.235], [0.06, 0.235], [0.06, 0.285], [0.105, 0.285], [0.105, 0.232], [0.13, 0.232], [0.155, 0.256], [0.18, 0.264], [0.205, 0.256], [0.23, 0.232], [0.255, 0.232], [0.28, 0.258], [0.305, 0.266], [0.33, 0.258], [0.355, 0.234], [0.38, 0.24], [0.41, 0.278], [0.45, 0.295], [0.49, 0.278], [0.52, 0.225], [0.55, 0.18], [0.6, 0.15], [0.64, 0.145], [0.64, 0.185], [0.675, 0.185], [0.675, 0.0]];
+          const PO = [[-0.5, 0], [-0.495, 0.08], [-0.47, 0.13], [-0.42, 0.165], [-0.36, 0.175], [-0.34, 0.175], [-0.34, 0.225], [-0.3, 0.225], [-0.3, 0.18], [-0.24, 0.2], [-0.16, 0.225], [-0.08, 0.225], [-0.04, 0.205], [-0.03, 0.205], [-0.03, 0.262], [0.015, 0.262], [0.015, 0.21], [0.06, 0.225], [0.11, 0.285], [0.17, 0.325], [0.23, 0.33], [0.29, 0.31], [0.34, 0.25], [0.38, 0.2], [0.42, 0.18], [0.42, 0.225], [0.46, 0.225], [0.46, 0.17], [0.52, 0.15], [0.56, 0.12], [0.57, 0]];
+          const aF = -46 * DEG, aO = 163 * DEG, dF = 0.86, dO = 0.84, pF = pump(PF, dF, aF, st.M.steel), pO = pump(PO, dO, aO, st.M.satin);
+          st.bolts([...L.seq(24, (i) => { const a = (i / 24) * TAU; return [Fx + 0.052, pF[0] + 0.262 * Math.cos(a), pF[1] + 0.262 * Math.sin(a)]; }), ...L.seq(22, (i) => { const a = (i / 22) * TAU; return [Fx - 0.038, pO[0] + 0.24 * Math.cos(a), pO[1] + 0.24 * Math.sin(a)]; }), ...L.seq(20, (i) => { const a = (i / 20) * TAU; return [Fx - 0.428, pF[0] + 0.228 * Math.cos(a), pF[1] + 0.228 * Math.sin(a)]; }), ...L.seq(18, (i) => { const a = (i / 18) * TAU; return [Fx - 0.348, pO[0] + 0.205 * Math.cos(a), pO[1] + 0.205 * Math.sin(a)]; })], 0.012, 0.018, st.M.dark, st.fixed);
+          const pipe = (pts, r, mat, seg = 60) => { const g = new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map((p) => new TH.Vector3(...p)), false, 'centripetal'), seg, r, 24, false), m = new TH.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; st.fixed.add(m); return m; };
+          st.pipe = pipe;
+          const yz = (d, ph) => at(d, ph);
+          // hot-gas ducts from each turbine into the hydrogen manifold of the injector
+          for (const [ph, d, xs] of [[aF, dF, [-0.2, -0.045]], [aO, dO, [-0.13]]]) for (const x of xs) pipe([[Fx + x, ...yz(d - 0.2, ph)], [Fx + x * 0.6 - 0.03, ...yz(Rc + 0.16, ph)], [Fx - 0.088, ...yz(Rc + 0.03, ph)]], 0.07, st.M.satin, 20);
+          // hydrogen from the pump to the coolant manifold behind the throat; oxygen from its pump to the dome
+          const tF = aF - 58 * DEG, X1 = 0.34;
+          pipe([[Fx + 0.45, ...yz(dF, aF - 17 * DEG)], [Fx + 0.6, ...yz(dF - 0.02, aF - 30 * DEG)], [X1 - 0.06, ...yz(dF - 0.2, aF - 45 * DEG)], [X1 + 0.02, ...yz(0.5, tF)]], 0.05, st.M.foam);
+          pipe([[Fx + 0.2, ...yz(dO + 0.05, aO + 21 * DEG)], [Fx - 0.02, ...yz(dO + 0.03, aO + 32 * DEG)], [Fx - 0.3, ...yz(0.72, aO + 42 * DEG)], [Fx - 0.46, ...yz(0.4, aO + 44 * DEG)], [Fx - 0.4, ...yz(0.12, aO + 44 * DEG)], [Fx - 0.36, ...yz(0.02, aO + 44 * DEG)]], 0.055, st.M.foam);
+          // low-pressure inlet ducts, coming down from the tanks
+          pipe([[Fx + 0.66, ...yz(dF, aF)], [Fx + 0.8, ...yz(dF + 0.03, aF)], [Fx + 0.87, ...yz(dF + 0.2, aF)], [Fx + 0.76, ...yz(dF + 0.38, aF)], [Fx + 0.4, ...yz(dF + 0.42, aF)], [Fx - 0.2, ...yz(dF + 0.4, aF)], [Fx - 0.8, ...yz(dF + 0.36, aF)]], 0.085, st.M.foam, 90);
+          pipe([[Fx + 0.55, ...yz(dO, aO)], [Fx + 0.68, ...yz(dO + 0.03, aO)], [Fx + 0.74, ...yz(dO + 0.18, aO)], [Fx + 0.64, ...yz(dO + 0.38, aO)], [Fx + 0.3, ...yz(dO + 0.44, aO)], [Fx - 0.2, ...yz(dO + 0.42, aO)], [Fx - 0.8, ...yz(dO + 0.36, aO)]], 0.085, st.M.foam, 90);
+          for (const [d, ph] of [[dF + 0.4, aF], [dO + 0.42, aO]]) for (const x of [-0.12, -0.72]) { const m = new TH.Mesh(new TH.CylinderGeometry(0.118, 0.118, 0.04, 40).rotateZ(PI / 2), st.M.satin), [y, z] = yz(d - (x < -0.5 ? 0.035 : 0.0), ph); m.position.set(Fx + x, y, z); m.castShadow = true; st.fixed.add(m); }
+          // small lines: igniter, drains and sensors
+          for (const [a, b, r] of [[-20, 0.5, 0.011], [-70, 0.52, 0.013], [120, 0.5, 0.011], [140, 0.53, 0.013]]) pipe([[Fx - 0.285, ...yz(0.345, a * DEG)], [Fx - 0.2, ...yz(0.46, a * DEG)], [Fx + 0.05, ...yz(b, (a + 4) * DEG)], [Fx + 0.35, ...yz(b - 0.02, (a + 12) * DEG)], [0.0, ...yz(0.36, (a + 16) * DEG)]], r, st.M.gold, 60);
+          // thrust cone and gimbal bearing
+          st.lathe([[X(0.4), 0.1], [X(0.42), 0.13], [X(0.5), 0.13], [X(0.5), 0.17], [X(0.535), 0.17], [X(0.535), 0.1]], st.M.dark, { ...FX, cut: false, seg: 60 });
+          { const b = new TH.Mesh(new TH.SphereGeometry(0.105, 40, 24), st.M.steel); b.position.set(X(0.56), 0, 0); b.castShadow = true; st.fixed.add(b); }
+          st.lathe([[X(0.6), 0], [X(0.6), 0.09], [X(0.64), 0.105], [X(0.64), 0.23], [X(0.69), 0.23], [X(0.69), 0]], st.M.satin, { ...FX, cut: false, seg: 60 });
+          st.bolts(L.seq(12, (i) => [X(0.635), ...at(0.19, (i / 12) * TAU)]), 0.014, 0.02, st.M.dark, st.fixed);
           st.nz = new TH.Group(); S.add(st.nz);
-          st.pl = new TH.Group(); S.add(st.pl);
-          const hs = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
-          st.parts = L.seq(300, (i) => ({ q: Math.sqrt(hs(i, 1)) * 0.9, ph: 0.12 + hs(i, 2) * (PI / 2 - 0.24), s: hs(i, 3) }));
-          st.pts = S.points(st.parts.map(() => [0, 0, 0]), { colours: st.parts.map(() => new TH.Color(1, 1, 1)), r: 0.02, max: 300, rough: 0.6, coat: 0 });
-          st.pts.castShadow = false;
-          st.hdl = S.handle([Ln, 0, Re], { c: 'hl', r: 0.075, plane: [[0, 1, 0], [0, 0, 0]], label: tx`\(\varepsilon\)`, onDrag: (q) => {
+          // ----- the gas: a volume of revolution, marched through in the shader -----
+          const NX = 420, NR = 40, half = TH.DataUtils.toHalfFloat, dat = new Uint16Array(NX * NR * 4), rad = new Uint16Array(NX * 4), mk = (d, w, h) => { const t = new TH.DataTexture(d, w, h, TH.RGBAFormat, TH.HalfFloatType); t.minFilter = t.magFilter = TH.LinearFilter; t.wrapS = t.wrapT = TH.ClampToEdgeWrapping; t.colorSpace = TH.NoColorSpace; t.needsUpdate = true; return t; };
+          const tG = mk(dat, NX, NR), tR = mk(rad, NX, 1); S.disposers.push(() => { tG.dispose(); tR.dispose(); });
+          const N3 = TH.TSL, uX0 = N3.uniform(0), uX1 = N3.uniform(1), uXe = N3.uniform(1), uRm = N3.uniform(1), steps = phone ? 26 : 44;
+          const gm = new TH.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: TH.FrontSide });
+          gm.colorNode = N3.Fn(() => {
+            const { vec2, vec3, vec4, float } = N3, p0 = N3.positionWorld, rd = N3.normalize(p0.sub(N3.cameraPosition)).toVar();
+            const a = rd.y.mul(rd.y).add(rd.z.mul(rd.z)).max(1e-5), b = p0.y.mul(rd.y).add(p0.z.mul(rd.z)), c = p0.y.mul(p0.y).add(p0.z.mul(p0.z)).sub(uRm.mul(uRm));
+            const tc = b.negate().add(N3.sqrt(b.mul(b).sub(a.mul(c)).max(0))).div(a), sx = N3.select(rd.x.greaterThan(0), rd.x.max(1e-4), rd.x.min(-1e-4)), tx1 = N3.select(rd.x.greaterThan(0), uX1.sub(p0.x), uX0.sub(p0.x)).div(sx);
+            const dt = N3.min(tc, tx1).max(0).div(steps).toVar(), jit = N3.interleavedGradientNoise(N3.screenCoordinate.xy), C = vec3(0).toVar(), A = float(0).toVar();
+            N3.Loop(steps, ({ i }) => {
+              const p = p0.add(rd.mul(dt.mul(float(i).add(jit)))).toVar(), u = p.x.sub(uX0).div(uX1.sub(uX0)), R = N3.texture(tR, vec2(u, 0.5)).level(0).r, r = N3.sqrt(p.y.mul(p.y).add(p.z.mul(p.z))).div(R).toVar();
+              N3.If(r.greaterThan(1.015).and(p.x.lessThan(uXe)), () => { N3.Break(); });
+              const s = N3.texture(tG, vec2(u, r.min(1))).level(0).toVar(), k = s.a.mul(N3.smoothstep(float(1), float(0.94), r)), al = float(1).sub(N3.exp(k.mul(dt).negate())).toVar();
+              C.addAssign(s.rgb.mul(al).mul(float(1).sub(A))); A.addAssign(al.mul(float(1).sub(A)));
+            });
+            return vec4(C.div(A.max(1e-3)), A);
+          })();
+          if (S.dark && S.studio) S.studio.glow(gm, 0.35);
+          st.gas = { NX, NR, half, dat, rad, tG, tR, uX0, uX1, uXe, uRm, mesh: new TH.Mesh(new TH.BufferGeometry(), gm), hull: new TH.Mesh(new TH.BufferGeometry(), gm) };
+          for (const m of [st.gas.mesh, st.gas.hull]) { m.renderOrder = 2; m.userData.noOcclude = true; m.frustumCulled = false; S.add(m); }
+          // streaks that follow the gas: length and speed both go with the local gas speed
+          const hs = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, NP = phone ? 150 : 260;
+          st.parts = L.seq(NP, (i) => ({ q: Math.sqrt((i * 0.6710436) % 1) * 0.86, ph: (i * 0.8191725 % 1) * TAU, s: hs(i, 3) }));
+          const sm = new TH.MeshBasicMaterial({ transparent: true, opacity: 0.92, depthWrite: false });
+          st.streak = new TH.InstancedMesh(new TH.CapsuleGeometry(0.0065, 1, 3, 8).rotateZ(PI / 2), sm, NP); st.streak.frustumCulled = false; st.streak.renderOrder = 4; st.streak.userData.noOcclude = true; st.streak.setColorAt(0, new TH.Color(1, 1, 1)); S.add(st.streak);
+          st.hdl = S.handle([Ln, 0, Re], { c: 'hl', r: 0.07, plane: [[0, 1, 0], [0, 0, 0]], label: tx`\(\varepsilon\)`, onDrag: (q) => {
             const e = clamp(Math.round(Math.pow(1 + (Math.max(0, q.x) * Math.tan(15 * DEG)) / (0.8 * RTS), 2)), 4, 80);
             st.ctx.set('eps', e); return [bellLength(e, RTS), 0, Math.sqrt(e) * RTS];
           } });
+          const o = { small: true }, [yp, zp] = pF, [yo, zo] = pO;
           st.lab = {
-            ch: S.label(T('combustion chamber', '燃焼室'), [-1.25, -0.1, -0.85], { small: true }),
-            th: S.label(T('throat', 'スロート'), [0.1, -0.1, -0.78], { small: true }),
-            pump: S.label(T('turbopumps', 'ターボポンプ'), [-1.0, 0.4, 0.95], { small: true }),
-            md: S.label(T('Mach disk', 'マッハディスク'), [0, 0, 0], { small: true }),
+            pump: S.label(T('fuel turbopump', '燃料ターボポンプ'), [Fx - 0.95, yp, zp + 0.62], { ...o, to: [Fx - 0.15, yp - 0.05, zp + 0.26] }),
+            oxp: S.label(T('oxygen turbopump', '酸素ターボポンプ'), [Fx - 1.0, yo, zo - 0.75], { ...o, to: [Fx + 0.12, yo - 0.2, zo - 0.2] }),
+            ch: S.label(T('combustion chamber', '燃焼室'), phone ? [0.62, 0, 1.36] : [0.16, 0, 1.12], { ...o, align: phone ? undefined : 'middle', to: [Fx + 0.36, -0.02, 0.1] }),
+            th: S.label(T('throat', 'スロート'), [0.12, -0.2, -0.78], { ...o, align: 'middle', to: [0, -RTS, -0.02] }),
+            cool: S.label(T('hydrogen in the cooling channels', '冷却流路の水素'), [0.9, 0, 1.15], { ...o, align: 'middle', to: [0.9, 0, 0.6] }),
+            md: S.label(T('Mach disk', 'マッハディスク'), [0, 0, 0], { ...o, align: 'middle', to: [0, 0, 0] }),
           };
-          if ((ctx.host.clientWidth || 900) < 560) st.lab.th.show(false);
-          st.anim = (d) => {
-            const sp = st.speed; if (!sp) return;
-            for (const p of st.parts) { p.s += d * sp(p.s); if (p.s > 1) p.s -= 1; }
-            st.place?.();
-          };
-          S.animate((dt) => { if (S.reduced()) return false; st.anim(Math.min(dt, 0.05)); return true; });
+          if (phone) { st.lab.cool.show(false); st.lab.oxp.show(false); st.lab.th.show(false); }
+          st.anim = (d) => { const sp = st.speed; if (!sp) return; for (const p of st.parts) { p.s += d * sp(p.s); if (p.s > 1) p.s -= 1; } st.place?.(); };
+          S.canvas.addEventListener('pointerup', () => setTimeout(() => st.refit?.(), 30));
+          S.animate((dt) => { if (S.reduced()) return false; st.anim(Math.min(dt, 0.05)); st.ease?.(dt); return true; });
         },
         update(S) {
-          const TH = S.THREE, N2 = st.N, e2 = N2.eps, P = contour(e2, RTS), Ln2 = bellLength(e2, RTS), Re2 = Math.sqrt(e2) * RTS;
+          const TH = S.THREE, N2 = st.N, e2 = N2.eps, P = contour(e2, RTS), Ln2 = bellLength(e2, RTS), Re2 = Math.sqrt(e2) * RTS, at = st.at;
           if (st.builtEps !== e2) {
             st.builtEps = e2;
             for (const m of [...st.nz.children]) { st.nz.remove(m); m.geometry?.dispose(); }
-            const t = (x) => (x < 0 ? 0.045 : lerp(0.045, 0.016, clamp(x / Math.max(Ln2, 0.01), 0, 1)));
-            const inner = P.map(([x, r]) => [x, r]), outer = P.map(([x, r]) => [x, r + t(x)]);
-            const iCu = P.findIndex((q) => q[0] > 2.2 * RTS);
-            st.lathe(inner.slice(0, iCu + 1), st.M.copper); st.lathe(inner.slice(iCu), st.M.soot);
-            st.lathe(outer.slice(0, iCu + 1), st.M.jacket, { shadow: true }); st.lathe(outer.slice(iCu), st.M.bell, { shadow: true });
-            st.caps([...inner, ...outer.slice().reverse()], st.nz);
-            const ring = (x, rr, tube, mat, cut = true) => { const g = new TH.TorusGeometry(rr, tube, 14, 72, cut ? 1.5 * PI : TAU).rotateY(PI / 2); if (cut) g.rotateX(-PI / 2); const m = new TH.Mesh(g, mat); m.position.x = x; m.castShadow = true; st.nz.add(m); return m; };
-            ring(Ln2, Re2 + 0.035, 0.04, st.M.pump);
-            for (const s of [0.35, 0.65]) { const x = Ln2 * s; ring(x, radiusAt(P, x) + 0.03, 0.022, st.M.jacket); }
-            ring(0.25 * RTS, radiusAt(P, 0.25 * RTS) + 0.06, 0.03, st.M.pump);
-            const core = P.filter((q) => q[0] < 0.6 * RTS).map(([x, r]) => [x, r * 0.8]); core.push([0.6 * RTS + 0.05, 0]); core.unshift([P[0][0] + 0.03, 0]);
-            st.lathe(core, st.M.core, { seg: 48 });
+            // wall: liner or tube wall, coolant, outer shell; the whole wall thins towards the lip
+            const t = (x) => (x < 0.1 ? 0.075 : lerp(0.075, 0.052, clamp((x - 0.1) / Math.max(Ln2 - 0.1, 0.01), 0, 1))), off = (k) => P.map(([x, r], i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = t(x) * k; return i === 0 || i === P.length - 1 ? [x, r + d] : [x - (d * (b[1] - a[1])) / dl, r + (d * (b[0] - a[0])) / dl]; });
+            const w0 = P, w1 = off(0.3), w2 = off(0.62), w3 = off(1), xJ = 1.9 * RTS, iJ = Math.max(2, P.findIndex((q) => q[0] > xJ)), jr = radiusAt(P, xJ);
+            st.lathe(w0.slice(0, iJ + 1), st.M.copper, { shadow: false }); st.lathe(w0.slice(iJ), st.M.wall, { shadow: false }); st.lathe(w3.slice(0, iJ + 1), st.M.jacket); st.lathe(w3.slice(iJ), st.M.bell, { seg: 120 });
+            st.section(w0.slice(0, iJ + 1), w1.slice(0, iJ + 1), st.M.cutCu, st.nz); st.section(w0.slice(iJ), w1.slice(iJ), st.M.cut, st.nz); st.section(w1, w2, st.M.cool, st.nz); st.section(w2, w3, st.M.cut, st.nz);
+            const band = (x, w, h, mat, r = radiusAt(P, x) + t(x) * 0.9) => { const x0 = x - w / 2, x1 = x + w / 2, a = radiusAt(P, clamp(x0, P[0][0], Ln2)) + t(x) * 0.85, b = radiusAt(P, clamp(x1, P[0][0], Ln2)) + t(x) * 0.85, top = Math.max(a, b) + h; st.lathe([[x0, a], [x0, top], [x1, top], [x1, b]], mat, { seg: 120 }); st.section([[x0, a], [x1, b]], [[x0, top], [x1, top]], st.M.cut, st.nz); return top; };
+            if (Ln2 > xJ + 0.35) {                    // the bolted joint between chamber and nozzle, and the stiffening bands of the bell
+              const top = band(xJ, 0.05, 0.075, st.M.satin); st.bolts(L.seq(48, (i) => [xJ + 0.03, ...at(top - 0.028, PI / 2 + 0.05 + (i / 47) * (1.5 * PI - 0.1))]), 0.012, 0.02, st.M.dark, st.nz);
+              const nB = Math.max(1, Math.round((Ln2 - xJ) / 0.42)); for (let i = 1; i < nB; i++) band(xJ + ((Ln2 - xJ) * i) / nB, 0.03, 0.026, st.M.jacket);
+            }
+            // coolant manifolds behind the throat and at the lip, joined by three feed pipes along the bell
+            const ring = (x, rr, tube, mat) => { const g = new TH.TorusGeometry(rr, tube, 24, 120, 1.5 * PI).rotateY(PI / 2).rotateX(-PI / 2), m = new TH.Mesh(g, mat); m.position.x = x; m.castShadow = true; m.receiveShadow = true; st.nz.add(m); for (const f of [0, 1]) { const d = new TH.Mesh(new TH.CircleGeometry(tube, 28), st.M.cool); if (f) { d.position.set(x, -rr, 0.0008); } else { d.rotation.x = PI / 2; d.position.set(x, -0.0008, rr); } st.nz.add(d); } return m; };
+            const xM = Math.min(0.36, Ln2 * 0.55), rM = radiusAt(P, xM) + t(xM) + 0.045; ring(xM, rM, 0.048, st.M.satin);
+            const rL = Re2 + t(Ln2) + 0.02; ring(Ln2 - 0.03, rL, 0.046, st.M.satin);
+            for (const ph of [128, 208, 292]) { const pts = L.seq(9, (i) => { const x = lerp(xM, Ln2 - 0.03, i / 8), r = i === 0 ? rM : i === 8 ? rL : radiusAt(P, x) + t(x) + 0.085; return [x, ...at(r, ph * DEG)]; }), m = new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map((p) => new TH.Vector3(...p)), false, 'centripetal'), 60, 0.032, 18, false), st.M.steel); m.castShadow = true; m.receiveShadow = true; st.nz.add(m); }
             st.hdl.at([Ln2, 0, Re2]);
+            const xc = clamp(Ln2 * 0.56, 0.3, 1.9), rc = radiusAt(P, xc) + 0.03; st.lab.cool.set(e2 < 14 ? [xc + 0.9, 0, rc + 0.85] : [xc, 0, rc + 0.5]); st.lab.cool.point([xc, 0, rc]);
           }
-          // plume and Mach disks
-          for (const m of [...st.pl.children]) { st.pl.remove(m); m.geometry?.dispose(); if (m.material?.userData.tmp) m.material.dispose(); }
-          const sc = RTS / RT, Lp = N2.mode === 'fan' ? 3.4 : 4.8, prof2 = L.seq(90, (i) => { const s = (Lp * i) / 89, r = plumeR(N2, s, sc) * (s > 0.82 * Lp ? 1 - 1.6 * (s / Lp - 0.82) : 1); return [Ln2 + s, r]; });
-          st.lathe([[Ln2, 0], ...prof2, [Ln2 + Lp, 0]], st.M.plume, { cut: false, parent: st.pl, seg: 64 });
-          st.lathe([[Ln2, 0], ...prof2.map(([x, r]) => [x, r * 0.62]), [Ln2 + Lp, 0]], st.M.plumeIn, { cut: false, parent: st.pl, seg: 48 });
-          let shown = false;
-          if (N2.mode !== 'fan') {
-            const Ls = 2 * N2.x1 * sc, strength = clamp(0.25 + 1.6 * Math.abs(Math.log(N2.ratio)), 0.25, 1);
-            for (let k = 0; k < 4; k++) {
-              const s = N2.x1 * sc + k * Ls; if (s > Lp * 0.85) break;
-              const r = Math.max(0.03, 0.4 * plumeR(N2, s, sc)), mt = st.M.disk.clone(); mt.userData.tmp = true; mt.opacity = 0.85 * strength * Math.pow(0.6, k);
-              const disk = new TH.Mesh(new TH.CircleGeometry(r, 48).rotateY(PI / 2), mt); disk.position.x = Ln2 + s; st.pl.add(disk);
-              const glow = new TH.Mesh(new TH.SphereGeometry(1, 24, 16), mt); glow.scale.set(0.05 + 0.1 * strength, r * 0.9, r * 0.9); glow.position.x = Ln2 + s; st.pl.add(glow);
-              if (k === 0) { st.lab.md.set([Ln2 + s, 0, r + 0.5]); shown = true; }
+          // ----- gas: color and strength on a grid of (x, r / R) -----
+          const G = st.gas, sc = RTS / RT, Lp = N2.mode === 'fan' ? 3.0 * Math.max(1, Re2) : clamp(N2.x1 * sc * 1.75, 2.2, 5.2), X0 = P[0][0] + 0.02, X1 = Ln2 + Lp, tb = st.tab;
+          const tabAt = (x) => { const xr = x / RTS; let i = 1; while (i < tb.length - 1 && tb[i].x < xr) i++; const a = tb[i - 1], b = tb[i], f = clamp((xr - a.x) / Math.max(1e-9, b.x - a.x), 0, 1); return { T: lerp(a.T, b.T, f), p: lerp(a.p, b.p, f), u: lerp(a.u, b.u, f) }; };
+          const lin = new TH.Color(), rhoE = pRatio(N2.Me) / tRatio(N2.Me); let Rm = 0;
+          for (let i = 0; i < G.NX; i++) {
+            const x = lerp(X0, X1, (i + 0.5) / G.NX), inN = x < Ln2, R = inN ? radiusAt(P, x) * 0.985 : plumeR(N2, x - Ln2, sc); Rm = Math.max(Rm, R); G.rad[4 * i] = G.half(R); G.rad[4 * i + 3] = G.half(1);
+            const q = inN ? tabAt(x) : null, rho = inN ? (q.p / N2.pc) / (q.T / GAS.Tc) : 0, fade = inN ? 1 : 1 - Math.pow(clamp((x - Ln2) / Lp, 0, 1), 2.2), edge = inN ? 0 : clamp((x - Ln2) / (2.2 * Lp), 0, 1);
+            for (let j = 0; j < G.NR; j++) {
+              const qr = (j + 0.5) / G.NR, g = inN ? { T: q.T, rho } : plumeGas(N2, x - Ln2, qr, sc), c = hotRGB(g.T); lin.setRGB(c[0], c[1], c[2], TH.SRGBColorSpace);
+              const mixE = 1 - edge * Math.pow(qr, 3), k = 5.2 * Math.pow(Math.max(g.rho, 1e-7), 0.52) * fade * mixE * (N2.mode === 'fan' && !inN ? 1.25 : 1), o = 4 * (j * G.NX + i);
+              G.dat[o] = G.half(lin.r); G.dat[o + 1] = G.half(lin.g); G.dat[o + 2] = G.half(lin.b); G.dat[o + 3] = G.half(Math.min(k, 9));
             }
           }
-          st.lab.md.show(shown);
-          // particles: through the nozzle at the local gas speed (compressed for viewing), then into the plume
-          const tb = st.tab, X0 = P[0][0], uE = N2.Ve, Xe = Ln2, Xend = Ln2 + Lp;
-          const uAt = (x) => { const xr = x / RTS; if (x >= Xe) return uE; let i = 1; while (i < tb.length - 1 && tb[i].x < xr) i++; return lerp(tb[i - 1].u, tb[i].u, clamp((xr - tb[i - 1].x) / Math.max(1e-9, tb[i].x - tb[i - 1].x), 0, 1)); };
-          const TAt = (x) => { const xr = x / RTS; if (x >= Xe) return tb[tb.length - 1].T * Math.max(0.35, 1 - (x - Xe) / (Lp * 1.3)); let i = 1; while (i < tb.length - 1 && tb[i].x < xr) i++; return tb[i].T; };
-          const xOf = (s) => X0 + s * (Xend - X0);
-          st.speed = (s) => (0.12 + (0.9 * uAt(xOf(s))) / uE) / (Xend - X0) * 1.6;
+          G.tG.needsUpdate = true; G.tR.needsUpdate = true; G.uX0.value = X0; G.uX1.value = X1; G.uXe.value = Ln2; G.uRm.value = Rm * 1.02; void rhoE;
+          const shell = (m, pts) => { m.geometry.dispose(); m.geometry = new TH.LatheGeometry(pts.map(([x, r]) => new TH.Vector2(Math.max(r, 1e-4), x)), 72).rotateZ(-PI / 2); };
+          shell(G.mesh, [[X0, 0], [X0, P[0][1] * 0.98], ...P.filter((q) => q[0] > X0).map(([x, r]) => [Math.min(x, Ln2 - 0.002), r * 0.98]), [Ln2 - 0.002, 0]]);
+          // the plume's hull never dips, so a line of sight enters it once
+          { let top = 0; const h = L.seq(40, (i) => [Ln2 + 0.002 + (Lp * i) / 39, plumeR(N2, (Lp * i) / 39, sc) * 1.01]); for (const q of h) top = Math.max(top, q[1]); shell(G.hull, [[Ln2 + 0.002, 0], [Ln2 + 0.002, top], [X1, top], [X1, 0]]); }
+          const D0 = machDisk(N2, 0, sc), shown = !!D0 && D0.s < Lp * 0.92;
+          st.lab.md.show(shown); if (shown) { st.lab.md.set([Ln2 + D0.s, 0, plumeR(N2, D0.s, sc) + 0.42 * Math.max(1, Re2 * 0.8)]); st.lab.md.point([Ln2 + D0.s, 0, D0.r * 0.8]); }
+          // ----- streaks -----
+          const uE = N2.Ve, xOf = (s) => X0 + s * (X1 - X0), uAt = (x) => (x >= Ln2 ? uE : tabAt(x).u), rAt = (x) => (x < Ln2 ? radiusAt(P, x) * 0.93 : plumeR(N2, x - Ln2, sc) * 0.9), TAt = (x, q) => (x < Ln2 ? tabAt(x).T : plumeGas(N2, x - Ln2, q, sc).T);
+          st.speed = (s) => ((0.1 + (0.95 * uAt(xOf(s))) / uE) / (X1 - X0)) * 2.0;
+          const mx = new TH.Matrix4(), qt = new TH.Quaternion(), sv = new TH.Vector3(), pv = new TH.Vector3(), dv = new TH.Vector3(), ex = new TH.Vector3(1, 0, 0), col = new TH.Color(), white = new TH.Color(1, 1, 1);
           st.place = () => {
-            const Pp = [], C = [];
-            for (const p of st.parts) {
-              const x = xOf(p.s), r = p.q * (x < Xe ? radiusAt(P, x) * 0.92 : plumeR(N2, x - Xe, sc) * 0.8);
-              Pp.push([x, -r * Math.sin(p.ph), r * Math.cos(p.ph)]); C.push(hotCol(TH, TAt(x)));
-            }
-            st.pts.update(Pp, C);
+            st.parts.forEach((p, i) => {
+              const x = xOf(p.s), len = 0.02 + (0.17 * uAt(x)) / uE, xa = Math.max(X0 + 0.02, x - len / 2), xb = Math.min(X1, x + len / 2), ra = p.q * rAt(xa), rb = p.q * rAt(xb), cy = -Math.sin(p.ph), cz = Math.cos(p.ph);
+              dv.set(xb - xa, (rb - ra) * cy, (rb - ra) * cz); const l = dv.length(); pv.set((xa + xb) / 2, ((ra + rb) / 2) * cy, ((ra + rb) / 2) * cz);
+              const end = x > Ln2 ? 1 - Math.pow((x - Ln2) / Lp, 3) : 1; mx.compose(pv, qt.setFromUnitVectors(ex, dv.normalize()), sv.set(l, 0.35 + 0.65 * end, 0.35 + 0.65 * end)); st.streak.setMatrixAt(i, mx);
+              const c = hotRGB(TAt(x, p.q)); col.setRGB(c[0], c[1], c[2], TH.SRGBColorSpace).lerp(white, S.dark ? 0.45 : x > Ln2 ? 0.0 : 0.45); st.streak.setColorAt(i, col);
+            });
+            st.streak.instanceMatrix.needsUpdate = true; st.streak.instanceColor.needsUpdate = true;
           };
-          st.place(); S.invalidate();
+          st.place();
+          // keep engine and plume framed as the bell grows; never while the lip is being dragged
+          st.refit = () => {
+            if (S.wrap.classList.contains('is-dragging')) return;
+            const e = st.N.eps; if (st.camEps === undefined) st.camEps = 30 === e ? 30 : null; if (st.camEps === e) return;
+            const phone2 = S.wrap.clientWidth < 560, A = st.camNow ?? engineCam(st.camFrom ?? e, phone2), B = engineCam(e, phone2), pos = S.camera.position.clone(), tg = S.controls.target.clone();
+            const kA = new TH.Vector3(...A.p).distanceTo(new TH.Vector3(...A.t)), kB = new TH.Vector3(...B.p).distanceTo(new TH.Vector3(...B.t)), off2 = pos.sub(tg).multiplyScalar(kB / kA), t2 = new TH.Vector3(...B.t);
+            S.look(B.p, B.t, true); S.camera.position.copy(t2).add(off2); S.controls.target.copy(t2); S.controls.update(); st.camNow = B; st.camEps = e;
+            G.hull.visible = G.mesh.visible = false; S.fitStage(); G.hull.visible = G.mesh.visible = true;
+          };
+          if (st.camNow === undefined) { st.camNow = engineCam(e2, S.wrap.clientWidth < 560); S.look(st.camNow.p, st.camNow.t, true); st.camEps = e2; G.hull.visible = G.mesh.visible = false; S.fitStage(); G.hull.visible = G.mesh.visible = true; } else st.refit();
+          S.invalidate();
         },
         fallback() {
           st.flat = true; st.v3.replaceChildren();
-          const P = contour(eps, 1), Lx = P[P.length - 1][0];
-          const f2 = L.fig(st.v3, { x: [P[0][0] - 0.5, Lx + 30], y: [-12, 12], equal: true, axes: false, grid: false, maxH: 340 });
-          for (const sg of [1, -1]) { f2.line(P.map(([x, r]) => [x, sg * r]), { c: 'ink', w: 2.2 }); f2.line(L.seq(81, (i) => { const s = (30 * i) / 80; return [Lx + s, (sg * plumeR(N, s * RTS, RTS / RT)) / RTS]; }), { c: 'c1', w: 1.4, dash: '4 3' }); }
+          const P = contour(eps, 1), Lx = P[P.length - 1][0], sc = RTS / RT, Rtop = Math.max(6.5, Math.sqrt(eps) * 1.35);
+          const f2 = L.fig(st.v3, { x: [P[0][0] - 0.5, Lx + 24], y: [-Rtop, Rtop], equal: true, axes: false, grid: false, maxH: 340 });
+          f2.raster((x, y) => { const pl = L.colours().plate, inN = x < Lx, s = (x - Lx) * RTS, R = inN ? radiusAt(P, x) : plumeR(N, s, sc) / RTS, q = Math.abs(y) / R; if (x < P[0][0] || q > 1) return pl; let g; if (inN) { const Mx = machFromArea(Math.max(1, R * R), x > 0); g = { T: GAS.Tc * tRatio(Mx), rho: pRatio(Mx) / tRatio(Mx) }; } else g = plumeGas(N, s, q, sc); const a = clamp(1.6 * Math.pow(g.rho, 0.3), 0, 0.9) * (inN ? 1 : clamp(1 - (x - Lx) / 24, 0, 1)), c = hotRGB(g.T); return [0, 1, 2].map((k) => lerp(pl[k], 255 * c[k], a)); }, { res: 3 });
+          for (const sg of [1, -1]) f2.line(P.map(([x, r]) => [x, sg * r]), { c: 'ink', w: 2.6 });
           f2.handle(Lx, Math.sqrt(eps), { c: 'hl', axis: 'x', bounds: [0, 30, -12, 12], label: tx`\(\varepsilon\)`, onDrag: (x) => ctx.set('eps', clamp(Math.round(Math.pow(1 + (x * Math.tan(15 * DEG)) / 0.8, 2)), 4, 80)) });
         },
       });
     },
   };
-
   /* ================= 2. Tsiolkovsky and staging ================= */
   const LEO = 9.4;   // km/s, a typical delta-v budget to low Earth orbit including gravity and drag losses
   D['rocket-staging'] = {
@@ -322,7 +440,7 @@
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.h('p', 'lab-cap', c1, T(tx`Velocity change against the payload's share of lift-off mass, for one, two and three identical stages and the limit of infinitely many. Each stage keeps a structural fraction \(s\) of its own mass as tanks and engines. Drag the gold point along the two-stage curve to choose the payload fraction.`, tx`打ち上げ質量に占めるペイロードの割合に対する速度変化を、同じ段を 1 段、2 段、3 段重ねた場合と、無限に重ねた極限について描いています。各段は、自分の質量のうち構造比 \(s\) をタンクとエンジンとしてもっています。金色の点を 2 段の曲線に沿ってドラッグすると、ペイロード比を選べます。`));
       const lx = (p) => Math.log10(p), xr = [lx(0.002), lx(0.2)], ymax = Math.max(14, dvInfinite(c, s, 0.002) * kms * 1.05);
-      const f = L.fig(c1, { x: xr, y: [0, ymax], aspect: 0.78, maxH: 420, xlabel: T(tx`payload fraction \(\pi=m_{\rm pay}/m_0\)`, tx`ペイロード比 \(\pi=m_{\rm pay}/m_0\)`), ylabel: tx`\(\Delta v\) (km/s)`, ticksX: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2].map((p) => [lx(p), `${fmt(p * 100, p < 0.01 ? 1 : 0)}%`]) });
+      const f = L.fig(c1, { x: xr, y: [0, ymax], pad: { l: c1.clientWidth < 520 ? 38 : 48, r: 22, t: 14, b: 44 }, aspect: 0.78, maxH: 420, xlabel: T(tx`payload fraction \(\pi=m_{\rm pay}/m_0\)`, tx`ペイロード比 \(\pi=m_{\rm pay}/m_0\)`), ylabel: tx`\(\Delta v\) (km/s)`, ticksX: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2].map((p) => [lx(p), `${fmt(p * 100, p < 0.01 ? 1 : 0)}%`]) });
       f.hline(LEO, { c: 'muted', dash: '6 4' }); f.text(xr[1], LEO, T('to low Earth orbit', '低軌道まで'), { small: true, anchor: 'end', dy: -6, c: 'muted' });
       const curve = (fn) => L.seq(121, (i) => { const lp = xr[0] + ((xr[1] - xr[0]) * i) / 120; return [lp, fn(Math.pow(10, lp)) * kms]; });
       f.line(curve((p) => dvInfinite(c, s, p)), { c: 'muted', w: 1.6, dash: '4 4' });
@@ -333,36 +451,44 @@
       f.text(xr[1], c * Math.log(1 / s) * kms, tx`\(c\ln(1/s)\)`, { small: true, anchor: 'end', dy: 14, c: 'c2' });
       f.dot(lx(pi), d1 * kms, { c: 'c2', r: 4.5 }); f.dot(lx(pi), d3 * kms, { c: 'c3', r: 4.5 });
       f.handle(lx(pi), d2 * kms, { c: 'hl', axis: 'x', bounds: [lx(0.005), lx(0.1), 0, ymax], label: T('payload fraction', 'ペイロード比'), onDrag: (x) => ctx.set('pay', clamp(Math.round(Math.pow(10, x) * 1000) / 10, 0.5, 10)) });
-      L.h('p', 'lab-cap', c2, T(tx`The same lift-off mass flown as one stage and as two. Propellant (blue) drains at a steady rate; the two-stage vehicle drops its empty first stage, so it stops accelerating dead structure. Below: speed against the mass ratio so far, with no gravity or drag. Each burn climbs at the same slope, and dropping a stage jumps to the right without losing speed.`, tx`同じ打ち上げ質量を、1 段式と 2 段式で飛ばします。推進剤（青）は一定の割合で減っていきます。2 段式は空になった 1 段目を切り離すので、不要になった構造を加速し続けずにすみます。下の図は、ここまでの質量比に対する速さで、重力と抗力は無視しています。どの燃焼も同じ傾きで上がり、段を切り離すと速さを失わずに右へ跳びます。`));
-      const fr = L.fig(c2, { x: [0, 10], y: [0, 10.8], equal: true, axes: false, grid: false, maxH: 250 });
+      L.h('p', 'lab-cap', c2, T(tx`The same lift-off mass flown as one stage and as two. Heights are masses: propellant (blue) drains at a steady rate, and the two-stage vehicle drops its empty first stage, so it stops accelerating dead structure. Below: speed against the mass ratio so far, with no gravity or drag. Each burn climbs at the same slope, and dropping a stage jumps to the right without losing speed.`, tx`同じ打ち上げ質量を、1 段式と 2 段式で飛ばします。高さは質量を表します。推進剤（青）は一定の割合で減っていき、2 段式は空になった 1 段目を切り離すので、不要になった構造を加速し続けずにすみます。下の図は、ここまでの質量比に対する速さで、重力と抗力は無視しています。どの燃焼も同じ傾きで上がり、段を切り離すと速さを失わずに右へ跳びます。`));
+      const fr = L.fig(c2, { x: [0, 12.6], y: [-2.3, 8.6], equal: true, axes: false, grid: false, maxH: 340 });
       const B1 = burn(c, s, pi, 1), B2 = burn(c, s, pi, 2), B3 = burn(c, s, pi, 3), lr = (q) => Math.log10(1 / q[3]);
       const xm = Math.max(...[B1, B2, B3].map((B) => lr(B.pts[B.pts.length - 1]))) * 1.04;
       const fv = L.fig(c2, { x: [0, xm], y: [0, Math.max(d2, d3) * kms * 1.12], aspect: 0.5, maxH: 220, xlabel: T(tx`mass ratio so far \(m_0/m\) (log scale)`, tx`ここまでの質量比 \(m_0/m\)（対数目盛）`), ylabel: tx`\(v\) (km/s)`, ticksX: [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((k) => Math.log10(k) <= xm).map((k) => [Math.log10(k), String(k)]) });
       fv.hline(LEO, { c: 'muted', dash: '6 4', layer: 'under' });
-      const lam2 = Math.sqrt(pi), H = 9;
+      const lam2 = Math.sqrt(pi), H = 6.6, WD = 1.7;
       // stacks [mass share, kind] from the bottom up: kind 0 structure, 1 propellant, 2 payload
       const stack1 = [[s * (1 - pi), 0, 0], [(1 - s) * (1 - pi), 1, 0], [pi, 2, -1]];
       const stack2 = [[s * (1 - lam2), 0, 0], [(1 - s) * (1 - lam2), 1, 0], [s * (1 - lam2) * lam2, 0, 1], [(1 - s) * (1 - lam2) * lam2, 1, 1], [pi, 2, -1]];
-      const drawStack = (x0, stack, N, b) => {
+      const bell = (cx, y, w, o) => fr.poly([[cx - w * 0.22, y], [cx - w * 0.3, y - 0.12], [cx - w * 0.5, y - 0.42], [cx + w * 0.5, y - 0.42], [cx + w * 0.3, y - 0.12], [cx + w * 0.22, y]], { c: 'ink', fill: 'ink', fo: 0.75, w: 0.8, layer: 'over', ...o });
+      const drawStack = (cx, stack, N, b, v) => {
         // propellant burned by stage, at overall fraction b
-        const props = stack.filter((q) => q[1] === 1).map((q) => q[0]), tot = props.reduce((a, q) => a + q, 0);
+        const x0 = cx - WD / 2, props = stack.filter((q) => q[1] === 1).map((q) => q[0]), tot = props.reduce((a, q) => a + q, 0);
         let left = b * tot; const used = props.map((p) => { const u = Math.min(p, left); left -= u; return u; });
         const gone = used.map((u, k) => u >= props[k] - 1e-12 && k < N - 1);
-        let y = 0.3;
+        const tank = (y, m, u, op = 1) => { fr.rect(x0, y, WD, m * H, { c: 'muted', fill: 'plate', fo: 1, w: 1.1, op, layer: 'over' }); fr.rect(x0, y, WD, Math.max(0, (m - u) * H), { c: 'c1', fill: 'c1', fo: 0.6, nostroke: true, op, layer: 'over' }); };
+        const eng = (y, m, op = 1) => { fr.rect(x0, y, WD, Math.max(m * H, 0.07), { c: 'ink', fill: 'muted', fo: 0.85, w: 1, op, layer: 'over' }); };
+        // the empty first stage, dropped and falling behind
+        if (gone[0]) { const fall = clamp((b * tot - props[0]) / Math.max(1e-9, tot - props[0]), 0, 1), yd = -0.35 * fall, X = x0, xs = X + 2.3 + 0.5 * fall, st0 = stack[0][0], pr = stack[1][0]; fr.rect(xs, yd + st0 * H, WD, pr * H, { c: 'muted', fill: 'plate', fo: 0.6, w: 1, op: 0.55, layer: 'over' }); fr.rect(xs, yd, WD, Math.max(st0 * H, 0.07), { c: 'muted', fill: 'muted', fo: 0.7, w: 1, op: 0.55, layer: 'over' }); bell(xs + WD / 2, yd, 0.9, { op: 0.4 }); }
+        const y0 = gone[0] ? (stack[0][0] + stack[1][0]) * H : 0; let y = y0;
+        if (b < 1) { const fl = 0.95 + 0.14 * Math.sin(b * 90); fr.poly([[cx - 0.36, y0 - 0.42], [cx - 0.22, y0 - 0.42 - 0.6 * fl], [cx, y0 - 0.42 - 1.05 * fl], [cx + 0.22, y0 - 0.42 - 0.6 * fl], [cx + 0.36, y0 - 0.42]], { c: 'c2', fill: 'c2', fo: 0.75, w: 0.6, layer: 'over' }); }
+        bell(cx, y0, 0.9);
         for (const [m, kind, k] of stack) {
           if (k >= 0 && gone[k]) continue;
-          const h = m * H, hh = kind === 1 ? (m - used[k]) * H : h;
-          if (kind === 1) { fr.rect(x0, y, 1.6, h, { c: 'muted', fill: 'plate', w: 1, layer: 'over' }); fr.rect(x0, y, 1.6, Math.max(0, hh), { c: 'c1', fill: 'c1', fo: 0.55, nostroke: true, layer: 'over' }); }
-          else fr.rect(x0, y, 1.6, Math.max(h, kind === 2 ? 0.16 : 0.05), { c: kind === 2 ? 'hl' : 'ink', fill: kind === 2 ? 'hl' : 'muted', fo: kind === 2 ? 0.9 : 0.6, w: 1, layer: 'over' });
-          y += Math.max(h, kind === 2 ? 0.16 : 0);
+          if (kind === 1) { tank(y, m, used[k]); y += m * H; } else if (kind === 0) { eng(y, m); y += Math.max(m * H, 0.07); }
         }
-        fr.poly([[x0, y], [x0 + 0.8, y + 0.6], [x0 + 1.6, y]], { c: 'ink', fill: 'muted', fo: 0.5, w: 1, layer: 'over' });
-        if (b < 1) fr.poly([[x0 + 0.3, 0.3], [x0 + 0.8, 0.3 - 0.25 - 0.1 * Math.sin(b * 60)], [x0 + 1.3, 0.3]], { c: 'c2', fill: 'c2', fo: 0.8, w: 1, layer: 'over' });
+        // payload (its height is its mass too) inside the nose fairing
+        const hp = Math.max(pi * H, 0.1), nose = L.seq(13, (i) => { const u = i / 12; return [x0 + (WD / 2) * u, y + 1.05 * Math.sqrt(1 - (1 - u) * (1 - u))]; });
+        fr.poly([...nose, ...nose.slice().reverse().map(([x, yy]) => [2 * cx - x, yy])], { c: 'ink', fill: 'plate', fo: 1, w: 1.1, layer: 'over' });
+        fr.rect(cx - 0.45, y + 0.02, 0.9, Math.min(0.78, hp * WD / 0.9), { c: 'hl', fill: 'hl', fo: 0.95, w: 0.8, layer: 'over' });
+        fr.text(cx, -2.12, tx`\(${fmt(v * kms, 1)}\) km/s`, { small: true, layer: 'over' });
       };
-      fr.text(2.8, 10.3, T('one stage', '1 段式'), { small: true, layer: 'main' }); fr.text(7.2, 10.3, T('two stages', '2 段式'), { small: true, layer: 'main' });
+      fr.text(2.6, 8.1, T('one stage', '1 段式'), { small: true, layer: 'main' }); fr.text(7.6, 8.1, T('two stages', '2 段式'), { small: true, layer: 'main' });
+      const speedAt = (B, b) => { let q = B.pts[0]; for (const p of B.pts) if (p[0] <= b + 1e-9) q = p; return q[1]; };
       const frame = (b) => {
         fr.clear('over'); fv.clear('over');
-        drawStack(2.0, stack1, 1, b); drawStack(6.4, stack2, 2, b);
+        drawStack(2.6, stack1, 1, b, speedAt(B1, b)); drawStack(7.6, stack2, 2, b, speedAt(B2, b));
         for (const [B, col] of [[B1, 'c2'], [B2, 'c1'], [B3, 'c3']]) {
           const pts = B.pts.filter((q) => q[0] <= b + 1e-9).map((q) => [lr(q), q[1] * kms]);
           if (pts.length > 1) fv.line(pts, { c: col, w: col === 'c1' ? 2.6 : 2, layer: 'over' });
@@ -380,7 +506,7 @@
         : d2 < LEO * 1000
           ? T('Even two stages fall short of orbit with these numbers. Lighter structure, a better exhaust speed or a smaller payload share is needed, which is why most launchers use hydrogen upper stages or three stages.', 'この数値では、2 段式でも軌道に届きません。より軽い構造、より大きな排気速度、より小さなペイロード比が必要で、多くのロケットが水素を使う上段や 3 段構成を採る理由はここにあります。')
           : T(tx`However large the propellant load, one stage can never exceed \(c\ln(1/s)\): it always carries its empty tanks to the end. Each extra stage helps less than the one before.`, tx`推進剤をどれだけ積んでも、1 段式は \(c\ln(1/s)\) を超えられません。空のタンクを最後まで運び続けるからです。段を一つ増やすごとの利得は、前の段より小さくなります。`));
-      ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => { const b = clamp(t / 5, 0, 1); frame(b); lab.textContent = T(`${fmt(b * 100, 0)}% of propellant burned`, `推進剤の ${fmt(b * 100, 0)}% を燃焼`); return t < 5; }, { autoplay: false, once: true, initialT: 1e6, duration: 5 });
+      ctx.state.anim = L.animator(ctx.host, (dt, t, lab) => { const b = t > 1e5 ? 0.94 : clamp(t / 6, 0, 1); frame(b); lab.textContent = T(`${fmt(b * 100, 0)}% of propellant burned`, `推進剤の ${fmt(b * 100, 0)}% を燃焼`); return t < 6; }, { autoplay: false, once: true, initialT: 1e6, duration: 6 });
     },
   };
 
@@ -399,37 +525,40 @@
       f.seg([fp[0] + 0.45, fp[1]], [op[0] - 0.45, op[1]], { c: 'ink', w: 3 });
       f.line([[2.0, 6.0], [fp[0], fp[1] + 0.45]], { c: 'c3', w: 2.4, arrow: true }); f.line([[8.0, 6.0], [op[0], op[1] + 0.45]], { c: 'c1', w: 2.4, arrow: true });
       f.circle(fp[0], fp[1], 0.45, { c: 'c3', fill: 'plate', w: 2 }); f.circle(op[0], op[1], 0.45, { c: 'c1', fill: 'plate', w: 2 });
-      for (const [x, y] of [fp, op]) for (let k = 0; k < 3; k++) { const a = (k * TAU) / 3; f.seg([x, y], [x + 0.32 * Math.cos(a), y + 0.32 * Math.sin(a)], { c: 'ink', w: 1.4 }); }
+      for (const [x, y] of [fp, op]) { for (let k = 0; k < 6; k++) { const a = (k * TAU) / 6; f.line(L.seq(7, (i) => { const q = i / 6, r = 0.1 + 0.25 * q, th = a + 0.9 * q; return [x + r * Math.cos(th), y + r * Math.sin(th)]; }), { c: 'ink', w: 1.3 }); } f.dot(x, y, { c: 'ink', r: 2.6, layer: 'main' }); }
       f.poly([[tb[0] - 0.55, tb[1] - 0.3], [tb[0] - 0.55, tb[1] + 0.3], [tb[0] + 0.55, tb[1] + 0.55], [tb[0] + 0.55, tb[1] - 0.55]], { c: 'c2', fill: 'plate', w: 2 });
-      f.text(tb[0], tb[1] - 0.8, T('turbine', 'タービン'), { small: true, layer: 'main' });
+      f.text(tb[0] - (kind === 0 ? 0 : 0.2), tb[1] - 0.8, T('turbine', 'タービン'), { small: true, anchor: kind === 0 ? 'middle' : 'end', layer: 'main' });
       f.text(fp[0], fp[1] - 0.75, T('fuel pump', '燃料ポンプ'), { small: true, layer: 'main' }); f.text(op[0], op[1] - 0.75, T('oxygen pump', '酸素ポンプ'), { small: true, layer: 'main' });
-      const ch = [[4.45, 2.85], [5.55, 2.85], [5.55, 1.95], [5.18, 1.55], [5.75, 0.25], [4.25, 0.25], [4.82, 1.55], [4.45, 1.95]];
-      f.poly(ch, { c: 'ink', fill: 'muted', fo: 0.18, w: 2 }); f.text(5.0, 2.35, T('chamber', '燃焼室'), { small: true, layer: 'main' });
+      const rt0 = 0.27, wall = contour(9, rt0).map(([x, r]) => [r, 2.02 - x]), yE = wall[wall.length - 1][1], rE = wall[wall.length - 1][0], side = (k, d) => wall.map(([r, y]) => [5 + k * (r + d), y]);
+      f.poly([...side(-1, 0), ...side(1, 0).reverse()], { c: 'c2', fill: 'c2', fo: 0.16, w: 0.1 }); for (const k of [-1, 1]) f.line(side(k, 0), { c: 'ink', w: 2.4 }); f.line([[side(-1, 0)[0][0], wall[0][1]], [side(1, 0)[0][0], wall[0][1]]], { c: 'ink', w: 3.4 });
+      f.text(5.0, 2.42, T('chamber', '燃焼室'), { small: true, layer: 'main' });
       const pipe = (pts, col, w = 2.2) => f.line(pts, { c: col, w, arrow: true });
       const fuelOut = [fp[0] - 0.45, fp[1]], oxOut = [op[0] + 0.45, op[1]];
       // oxygen to the injector (all cycles)
-      pipe([oxOut, [9.3, 4.2], [9.3, 3.2], [5.4, 3.2], [5.4, 2.9]], 'c1');
-      const jacket = (col) => { pipe([[fuelOut[0], fuelOut[1]], [0.7, 4.2], [0.7, 0.6], [4.1, 0.6]], col); f.line([[4.1, 0.6], [4.6, 1.6], [4.3, 2.0], [4.3, 2.6]], { c: col, w: 2.2, dash: '5 3' }); f.text(4.05, 1.2, T('cooling jacket', '冷却ジャケット'), { small: true, anchor: 'end', c: col, layer: 'main' }); };
+      pipe([oxOut, [9.3, 4.2], [9.3, 3.2], [5.25, 3.2], [5.25, 2.88]], 'c1');
+      // the coolant enters at the lip and climbs the wall on both sides to the injector end
+      const jac = (k) => side(k, 0.1).slice().reverse(), top = side(-1, 0.1)[0];
+      const jacket = (col) => { pipe([[fuelOut[0], fuelOut[1]], [0.7, 4.2], [0.7, yE + 0.12], [5 - rE - 0.16, yE + 0.12]], col); for (const k of [-1, 1]) f.line(jac(k), { c: col, w: 2.4 }); f.line([[5 - rE - 0.1, yE - 0.1], [5 + rE + 0.1, yE - 0.1]], { c: col, w: 1.4, dash: '3 3' }); f.text(4.0, 1.35, T('cooling jacket', '冷却ジャケット'), { small: true, anchor: 'end', c: col, layer: 'main' }); };
       if (kind === 0) {
         const gg = [5.0, 5.6];
         f.rect(gg[0] - 0.35, gg[1] - 0.3, 0.7, 0.6, { c: 'c2', fill: 'c2', fo: 0.25, w: 1.6 }); f.text(gg[0], gg[1] + 0.55, T('gas generator', 'ガス発生器'), { small: true, layer: 'main' });
         pipe([[fp[0] + 0.3, fp[1] + 0.35], [3.2, 5.6], [gg[0] - 0.35, 5.6]], 'c3', 1.4); pipe([[op[0] - 0.3, op[1] + 0.35], [6.8, 5.6], [gg[0] + 0.35, 5.6]], 'c1', 1.4);
         pipe([[gg[0], gg[1] - 0.3], [tb[0], tb[1] + 0.55]], 'c2');
-        pipe([[tb[0] + 0.55, tb[1] - 0.2], [6.4, 3.75], [6.4, 1.0], [7.3, 0.55]], 'c2'); f.text(8.4, 0.05, T('dumped overboard', '機外へ捨てる'), { small: true, c: 'c2', layer: 'main' });
-        jacket('c3'); f.line([[4.3, 2.6], [4.6, 2.9]], { c: 'c3', w: 2.2, arrow: true });
-        f.text(gg[0] + 0.5, gg[1] - 0.05, tx`\(${fmt(C.f * 100, 1)}\%\)`, { small: true, anchor: 'start', layer: 'main' });
+        pipe([[tb[0] + 0.55, tb[1] - 0.2], [6.4, 3.75], [6.4, 1.0], [7.3, 0.55]], 'c2'); f.text(9.9, 0.05, T('dumped overboard', '機外へ捨てる'), { small: true, anchor: 'end', c: 'c2', layer: 'main' });
+        jacket('c3'); f.line([top, [top[0], 3.05], [4.75, 3.05], [4.75, 2.88]], { c: 'c3', w: 2.2, arrow: true });
+        f.text(gg[0] + 0.45, gg[1] - 0.42, tx`\(${fmt(C.f * 100, 1)}\%\)`, { small: true, anchor: 'start', layer: 'main' });
       } else if (kind === 1) {
         const pb = [5.0, 5.6];
         f.rect(pb[0] - 0.35, pb[1] - 0.3, 0.7, 0.6, { c: 'c2', fill: 'c2', fo: 0.25, w: 1.6 }); f.text(pb[0], pb[1] + 0.55, T('preburner', 'プリバーナー'), { small: true, layer: 'main' });
-        jacket('c3'); f.line([[4.3, 2.6], [3.4, 3.2], [3.4, 5.6], [pb[0] - 0.35, 5.6]], { c: 'c3', w: 2.2, arrow: true });
+        jacket('c3'); f.line([top, [top[0], 3.1], [3.4, 3.1], [3.4, 5.6], [pb[0] - 0.35, 5.6]], { c: 'c3', w: 2.2, arrow: true });
         pipe([[op[0] - 0.3, op[1] + 0.35], [6.8, 5.6], [pb[0] + 0.35, 5.6]], 'c1', 1.4);
         pipe([[pb[0], pb[1] - 0.3], [tb[0], tb[1] + 0.55]], 'c2'); pipe([[tb[0], tb[1] - 0.55], [tb[0], 2.9]], 'c2', 2.6);
       } else {
-        jacket('c3'); f.line([[4.3, 2.6], [3.4, 3.2], [3.4, 5.4], [tb[0], 5.4], [tb[0], tb[1] + 0.55]], { c: 'c3', w: 2.2, arrow: true });
+        jacket('c3'); f.line([top, [top[0], 3.1], [3.4, 3.1], [3.4, 5.4], [tb[0], 5.4], [tb[0], tb[1] + 0.55]], { c: 'c3', w: 2.2, arrow: true });
         pipe([[tb[0], tb[1] - 0.55], [tb[0], 2.9]], 'c3', 2.6); f.text(3.55, 4.95, T('warm hydrogen', '温まった水素'), { small: true, anchor: 'start', c: 'c3', layer: 'main' });
       }
       f.text(fp[0], fp[1] + 0.62, C.ok ? tx`\(${fmt(C.pump / 1e6, 1)}\ \mathrm{MPa}\)` : '', { small: true, anchor: 'end', dx: -6, layer: 'main' });
-      f.text(tb[0] + 0.6, tb[1] + 0.62, tx`\(${fmt(C.Tt, 0)}\ \mathrm{K}\)`, { small: true, anchor: 'start', layer: 'main' });
+      f.text(tb[0] + 0.68, tb[1] + (kind === 0 ? 0.4 : 0.62), tx`\(${fmt(C.Tt, 0)}\ \mathrm{K}\)`, { small: true, anchor: 'start', layer: 'main' });
       f.text(5.0, -0.2, tx`\(p_c=${fmt(v.pc, 1)}\ \mathrm{MPa}\)`, { small: true, layer: 'main', dy: 4 });
       L.h('p', 'lab-cap', c2, T(tx`Vacuum specific impulse against chamber pressure for each cycle, with every nozzle expanding to 30 kPa. A closed cycle keeps all its propellant and follows the dashed ideal, but only up to the pressure its turbine can still pay for. The gas generator runs at any pressure and loses the dumped flow. Drag the gold point.`, tx`各サイクルの真空比推力を燃焼室圧力に対して描いたもので、どのノズルも 30 kPa まで膨張させています。閉じたサイクルは推進剤をすべて使うので破線の理想に沿いますが、タービンがまだ仕事をまかなえる圧力までしか届きません。ガス発生器はどの圧力でも動きますが、捨てる流れの分だけ損をします。金色の点をドラッグしてください。`));
       const g = L.fig(c2, { x: [2, 30], y: [370, 450], aspect: 0.82, maxH: 420, xlabel: T(tx`chamber pressure \(p_c\) (MPa)`, tx`燃焼室圧力 \(p_c\)（MPa）`), ylabel: tx`\(I_{sp}\) (s)` });

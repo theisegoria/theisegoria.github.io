@@ -21,4 +21,8 @@ module.exports = (M, { ok, near }) => {
   near(M.contrast(20, 0), 1, 1e-12); ok(M.contrast(20, 0.01) > M.contrast(20, 0.03) && M.contrast(20, 0.03) > M.contrast(20, 0.05), 'contrast falls with blur'); near(M.contrast(20, 3.8317059702 / (Math.PI * 20)), 0, 1e-6);
   ok(M.ELEMENTS.length === 6 && M.ELEMENTS.every((e, i) => i === 0 || e[0] >= M.ELEMENTS[i - 1][0] + M.ELEMENTS[i - 1][3] - 1e-9), 'six elements in order along the axis');
   near(M.sag(20, 0), 0, 1e-15); near(M.sag(20, 12), 4, 1e-12); near(M.sag(-20, 12), -4, 1e-12);
+  // the drawn double Gauss really is a 50 mm lens: paraxial focal length the same both ways, exact rays meet near the sensor
+  { const P = M.paraxial(), Q = M.paraxial(-1); near(P.f, 50, 0.06); near(Q.f, P.f, 1e-9); near(P.focus - M.SURFX[10], 30.776, 1e-3);
+    near(M.trace(-60, 0.01, 0).cross, P.focus, 1e-4); for (const h of [4, 8, 12.5]) near(M.trace(-60, h, 0).cross, P.focus, 0.25);
+    for (const s of [450, 1000, 3000]) { const e = M.extension(P.f, s), h = 0.02, a = Math.atan2(h, s), x0 = M.FRONTP - s; near(M.trace(-60, (-60 - x0) * Math.tan(a), a).cross, P.focus + e, 2e-3); } }
 };

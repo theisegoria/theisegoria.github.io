@@ -157,24 +157,30 @@
     const root = new TH.Group(), lean = new TH.Group(); root.add(lean);
     const mt = {
       paint: S.mat(o.paint ?? '#1e4f8f', { rough: 0.3, coat: 1, coatRough: 0.08 }), alloy: S.mat('#c5cad0', { metal: 0.95, rough: 0.28 }), steel: S.mat('#d8dadd', { metal: 1, rough: 0.22 }),
-      black: S.mat('#17181a', { rough: 0.55, coat: 0.3 }), tyre: S.mat('#1a1a1c', { rough: 0.92, coat: 0 }), chain: S.mat('#8b9096', { metal: 0.9, rough: 0.4 }), pad: S.mat('#7a3b2a', { rough: 0.8, coat: 0 }),
-      clear: S.mat('#2a2c30', { rough: 0.4, opacity: 0.38 }),
+      black: S.mat('#1c1d20', { rough: 0.5, coat: 0.3 }), hood: S.mat('#26272a', { rough: 0.8, coat: 0 }), tyre: S.mat('#1a1a1c', { rough: 0.92, coat: 0 }), chain: S.mat('#8b9096', { metal: 0.9, rough: 0.4 }), pad: S.mat('#b5502f', { rough: 0.8, coat: 0 }),
+      clear: S.mat('#9fb0c0', { rough: 0.15, opacity: 0.26, coat: 1 }), cal: S.mat('#3a3d42', { metal: 0.6, rough: 0.42, coat: 0.3 }),
     };
     const V = (p) => new TH.Vector3(p[0], p[1], p[2]), geos = [];
     const add = (m, parent) => { m.castShadow = m.material.opacity >= 0.6; (parent || lean).add(m); geos.push(m.geometry); return m; };
-    const cyl = (a, b, r, mat, parent, r2 = r, seg = 18) => { const A = V(a), d = V(b).sub(A), len = d.length(); const m = new TH.Mesh(new TH.CylinderGeometry(r2, r, len, seg), mat); m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new TH.Vector3(0, 1, 0), d.normalize()); return add(m, parent); };
-    const tube = (pts, r, mat, parent) => { const m = S.tube(pts, { r, add: false, radial: 12 }); m.material = mat; return add(m, parent); };
+    const cyl = (a, b, r, mat, parent, r2 = r, seg = 32) => { const A = V(a), d = V(b).sub(A), len = d.length(); const m = new TH.Mesh(new TH.CylinderGeometry(r2, r, len, seg), mat); m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new TH.Vector3(0, 1, 0), d.normalize()); return add(m, parent); };
+    const tube = (pts, r, mat, parent) => { const m = S.tube(pts, { r, add: false, radial: 18, segments: Math.max(60, pts.length * 16) }); m.material = mat; return add(m, parent); };
     const box = (size, pos, mat, parent) => { const m = new TH.Mesh(new TH.BoxGeometry(...size), mat); m.position.set(...pos); return add(m, parent); };
 
+    // flat parts cut from sheet: an outline [x, z] with holes, of thickness d, centered on y
+    const flat = (shape, d, mat, parent, y = 0, bev = 0) => { const g = new TH.ExtrudeGeometry(shape, { depth: d - 2 * bev, bevelEnabled: bev > 0, bevelSize: bev, bevelThickness: bev, bevelOffset: -bev, bevelSegments: 4, curveSegments: 36 }).rotateX(PI / 2), m = new TH.Mesh(g, mat); m.position.y = y + d / 2 - bev; return add(m, parent); };
+    const hole = (s2, x, z, r) => { const h = new TH.Path(); h.absarc(x, z, r, 0, TAU, true); s2.holes.push(h); return s2; };
+    const sprocket = (N, inner) => { const s2 = new TH.Shape(), r = pitchRadius(N), da = TAU / N; for (let i = 0; i < N; i++) { const a = i * da; for (const [u, q] of [[0, r - 0.0036], [0.2, r - 0.0026], [0.4, r + 0.0034], [0.6, r + 0.0034], [0.8, r - 0.0026]]) { const p = [q * Math.cos(a + u * da), q * Math.sin(a + u * da)]; if (i || u) s2.lineTo(...p); else s2.moveTo(...p); } } s2.closePath(); return hole(s2, 0, 0, inner); };
     // ----- wheels -----
     const wheel = (rear) => {
       const g = new TH.Group();
-      add(new TH.Mesh(new TH.TorusGeometry(RW - 0.0125, 0.0125, 16, 80).rotateX(PI / 2), mt.tyre), g);
+      add(new TH.Mesh(new TH.TorusGeometry(RW - 0.0125, 0.0125, 24, 160).rotateX(PI / 2), mt.tyre), g);
       const prof = [[0.297, 0], [0.304, 0.0085], [0.3165, 0.0105], [0.3165, -0.0105], [0.304, -0.0085], [0.297, 0]].map((q) => new TH.Vector2(q[0], q[1]));
-      add(new TH.Mesh(new TH.LatheGeometry(prof, 80), mt.alloy), g);
+      add(new TH.Mesh(new TH.LatheGeometry(prof, 160), mt.alloy), g);
       const hw = rear ? 0.062 : 0.048;
-      cyl([0, -hw, 0], [0, hw, 0], 0.014, mt.alloy, g); cyl([0, -0.036, 0], [0, -0.032, 0], 0.027, mt.alloy, g); cyl([0, 0.032, 0], [0, 0.036, 0], 0.027, mt.alloy, g);
-      for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU, side = i % 2 ? 1 : -1, off = ((i >> 1) % 2 ? 1 : -1) * 0.55; cyl([0.026 * Math.cos(a), side * 0.034, 0.026 * Math.sin(a)], [0.298 * Math.cos(a + off), 0, 0.298 * Math.sin(a + off)], 0.0011, mt.steel, g, 0.0011, 6); }
+      cyl([0, -hw, 0], [0, hw, 0], 0.014, mt.alloy, g); const fl = { 1: !rear && brake === "disc" ? 0.022 : 0.034, [-1]: rear ? 0.021 : 0.034 }; for (const s of [-1, 1]) cyl([0, s * (fl[s] - 0.002), 0], [0, s * (fl[s] + 0.002), 0], 0.027, mt.alloy, g);
+      { const im = new TH.InstancedMesh(new TH.CylinderGeometry(0.0011, 0.0011, 1, 6), mt.steel, 24), mx = new TH.Matrix4(), q = new TH.Quaternion(), Y = new TH.Vector3(0, 1, 0);
+        for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU, side = i % 2 ? 1 : -1, off = ((i >> 1) % 2 ? 1 : -1) * 0.55, A = V([0.026 * Math.cos(a), side * fl[side], 0.026 * Math.sin(a)]), d = V([0.298 * Math.cos(a + off), 0, 0.298 * Math.sin(a + off)]).sub(A), len = d.length(); mx.compose(A.clone().addScaledVector(d, 0.5), q.setFromUnitVectors(Y, d.normalize()), new TH.Vector3(1, len, 1)); im.setMatrixAt(i, mx); }
+        im.castShadow = true; g.add(im); geos.push(im.geometry); }
       return g;
     };
     const rearW = wheel(true); rearW.position.set(0, 0, RW); lean.add(rearW);
@@ -184,44 +190,60 @@
     for (const s of [-1, 1]) { cyl([0.4, s * 0.03, 0.27], [0, s * 0.068, RW], 0.009, mt.paint); cyl([0.26, s * 0.018, 0.745], [0, s * 0.068, RW], 0.0075, mt.paint); }
     cyl([0.41, -0.036, 0.27], [0.41, 0.036, 0.27], 0.021, mt.paint);
     cyl(ST, [0.222, 0, 0.885], 0.0135, mt.alloy);
-    { const sd = new TH.Mesh(new TH.SphereGeometry(1, 24, 14), mt.black); sd.scale.set(0.135, 0.068, 0.022); sd.position.set(0.205, 0, 0.905); add(sd); }
+    { const w = (u) => (u < 0.42 ? 0.018 + 0.006 * (u / 0.42) : 0.024 + 0.046 * Math.pow(Math.sin(((u - 0.42) / 0.58) * PI * 0.62) / Math.sin(PI * 0.62), 1.3)), pt = [], n = 30, X = (u) => 0.335 - 0.265 * u;     // saddle outline from nose to tail
+      for (let i = 0; i <= n; i++) pt.push(new TH.Vector2(X(i / n), w(i / n))); for (let i = n; i >= 0; i--) pt.push(new TH.Vector2(X(i / n), -w(i / n)));
+      const ge = new TH.ExtrudeGeometry(new TH.Shape(pt), { depth: 0.012, bevelEnabled: true, bevelSize: 0.009, bevelThickness: 0.011, bevelOffset: -0.004, bevelSegments: 6 }), q = ge.attributes.position; for (let i = 0; i < q.count; i++) { const u = (0.335 - q.getX(i)) / 0.265; q.setZ(i, q.getZ(i) + 0.016 * u * u - 0.35 * Math.pow(Math.abs(q.getY(i)), 1.5) * 1.2); } ge.computeVertexNormals(); const sd = new TH.Mesh(ge, mt.black); sd.position.z = 0.9; add(sd);
+      for (const y of [-0.021, 0.021]) tube([[0.32, y * 0.4, 0.902], [0.27, y, 0.888], [0.17, y, 0.888], [0.1, y * 1.6, 0.908]], 0.0035, mt.steel); cyl([0.222, -0.026, 0.886], [0.222, 0.026, 0.886], 0.011, mt.alloy); }
+    cyl([0.2545, 0, 0.778], [0.2495, 0, 0.794], 0.0185, mt.alloy);
     // ----- drivetrain (on the rider's right, y < 0) -----
     const crank = new TH.Group(); crank.position.set(...BB); lean.add(crank);
-    const ring = new TH.Mesh(new TH.CylinderGeometry(pitchRadius(50), pitchRadius(50), 0.003, 50), mt.black); ring.position.y = -0.047; add(ring, crank);
-    for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; cyl([0, -0.045, 0], [0.085 * Math.cos(a), -0.047, 0.085 * Math.sin(a)], 0.006, mt.alloy, crank); }
-    for (const s of [-1, 1]) { cyl([0, s * 0.055, 0], [s * 0.1725, s * 0.062, 0], 0.011, mt.alloy, crank, 0.008); box([0.09, 0.07, 0.014], [s * 0.1725, s * 0.11, 0], mt.black, crank); cyl([s * 0.1725, s * 0.062, 0], [s * 0.1725, s * 0.08, 0], 0.006, mt.steel, crank); }
+    flat(sprocket(50, 0.078), 0.0032, mt.black, crank, -0.047); flat(sprocket(34, 0.058), 0.0026, mt.alloy, crank, -0.0395);
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; cyl([0, -0.049, 0], [0.084 * Math.cos(a), -0.0475, 0.084 * Math.sin(a)], 0.0085, mt.alloy, crank, 0.0055); cyl([0.066 * Math.cos(a), -0.052, 0.066 * Math.sin(a)], [0.066 * Math.cos(a), -0.037, 0.066 * Math.sin(a)], 0.0042, mt.steel, crank); }
+    cyl([0, -0.058, 0], [0, -0.034, 0], 0.017, mt.alloy, crank);
+    for (const s of [-1, 1]) { cyl([0, s * 0.055, 0], [s * 0.1725, s * 0.062, 0], 0.011, mt.alloy, crank, 0.008); { const fr = new TH.Shape(); fr.moveTo(-0.044, -0.03); fr.lineTo(0.044, -0.03); fr.lineTo(0.048, -0.02); fr.lineTo(0.048, 0.02); fr.lineTo(0.044, 0.03); fr.lineTo(-0.044, 0.03); fr.lineTo(-0.048, 0.02); fr.lineTo(-0.048, -0.02); fr.closePath(); for (const x of [-0.026, 0.026]) { const h = new TH.Path(); h.moveTo(x - 0.012, -0.02); h.lineTo(x - 0.012, 0.02); h.lineTo(x + 0.012, 0.02); h.lineTo(x + 0.012, -0.02); h.closePath(); fr.holes.push(h); } const pd = new TH.Mesh(new TH.ExtrudeGeometry(fr, { depth: 0.012, bevelEnabled: true, bevelSize: 0.0015, bevelThickness: 0.0015, bevelSegments: 2 }), mt.black); pd.position.set(s * 0.1725, s * 0.113, -0.006); add(pd, crank); cyl([s * 0.1725, s * 0.08, 0], [s * 0.1725, s * 0.142, 0], 0.0075, mt.steel, crank); } cyl([s * 0.1725, s * 0.062, 0], [s * 0.1725, s * 0.08, 0], 0.006, mt.steel, crank); }
     const cogs = new TH.Group(); cogs.position.set(0, -0.045, 0); rearW.add(cogs);
-    COGS.forEach((nT, i) => { const m = new TH.Mesh(new TH.CylinderGeometry(pitchRadius(nT), pitchRadius(nT), 0.0018, Math.max(22, nT * 2)), mt.steel); m.position.y = 0.018 - i * 0.0037; add(m, cogs); });
-    const rc = pitchRadius(17), rf = pitchRadius(50), yc = -0.047;
-    tube([[BB[0], yc, BB[2] + rf], [0, yc, RW + rc]], 0.0032, mt.chain); 
-    const j1 = [0.03, yc, RW - 0.085], j2 = [0.055, yc, RW - 0.165];
-    tube([[BB[0], yc, BB[2] - rf], [j2[0] + 0.02, yc, j2[2] - 0.02], [j2[0] - 0.02, yc, j2[2]], [j1[0] + 0.02, yc, j1[2] + 0.005], [j1[0] - 0.015, yc, j1[2] + 0.03], [-rc * 0.9, yc, RW - 0.02]], 0.0032, mt.chain);
-    for (const j of [j1, j2]) cyl([j[0], yc - 0.004, j[2]], [j[0], yc + 0.004, j[2]], 0.021, mt.black);
-    cyl([j1[0], yc - 0.008, j1[2]], [j2[0], yc - 0.008, j2[2]], 0.005, mt.alloy); box([0.05, 0.02, 0.03], [0.02, yc - 0.02, RW - 0.045], mt.black);
+    COGS.forEach((nT, i) => { flat(sprocket(nT, nT > 17 ? pitchRadius(nT) * 0.62 : 0.0165), 0.0018, mt.steel, cogs, 0.018 - i * 0.0037); });
+    // the chain: alternate wide and narrow links along the path round both sprockets and the two derailleur pulleys
+    const yc = -0.0475, CP = chainPath(50, 17, [-BB[0], RW - BB[2]]), nL = 2 * Math.round(CP.len / PITCH / 2);
+    { const links = [0, 1].map((k) => { const s2 = new TH.Shape(), h = PITCH / 2, r = k ? 0.0041 : 0.0037; s2.absarc(h, 0, r, -1.05, 1.05, false); s2.quadraticCurveTo(0, r * 0.55, -h + r * 0.5, r * 0.87); s2.absarc(-h, 0, r, PI - 2.09, PI + 2.09, false); s2.quadraticCurveTo(0, -r * 0.55, h + r * 0.5, -r * 0.87); const d = k ? 0.0056 : 0.0038, g = new TH.ExtrudeGeometry(s2, { depth: d, bevelEnabled: false, curveSegments: 6 }).rotateX(PI / 2).translate(0, d / 2, 0), im = new TH.InstancedMesh(g, k ? mt.steel : mt.chain, nL / 2); im.castShadow = true; lean.add(im); geos.push(g); return im; });
+      const at = (s0) => { let u = ((s0 % CP.len) + CP.len) % CP.len, i = 1; while (i < CP.cum.length - 1 && CP.cum[i] < u) i++; const f = (u - CP.cum[i - 1]) / (CP.cum[i] - CP.cum[i - 1] || 1), a = CP.pts[i - 1], b = CP.pts[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }, mx = new TH.Matrix4(), q = new TH.Quaternion(), Y = new TH.Vector3(0, 1, 0), one = new TH.Vector3(1, 1, 1);
+      for (let i = 0; i < nL; i++) { const a = at((i * CP.len) / nL), b = at(((i + 1) * CP.len) / nL); mx.compose(new TH.Vector3(BB[0] + (a[0] + b[0]) / 2, yc, BB[2] + (a[1] + b[1]) / 2), q.setFromAxisAngle(Y, -Math.atan2(b[1] - a[1], b[0] - a[0])), one); links[i % 2].setMatrixAt(i >> 1, mx); } }
+    // rear derailleur: hanger, parallelogram body and the sprung cage that holds the two pulleys
+    const [j2, j1] = [CP.circ[1], CP.circ[2]].map((c2) => [BB[0] + c2.c[0], yc, BB[2] + c2.c[1]]);
+    for (const j of [j1, j2]) flat(sprocket(11, 0.0045), 0.0036, mt.black, lean, yc).position.add(new TH.Vector3(j[0], 0, j[2]));
+    { const d = [j2[0] - j1[0], j2[2] - j1[2]], a = Math.atan2(d[1], d[0]), l = Math.hypot(...d); for (const y of [yc - 0.0065, yc + 0.0065]) { const s2 = new TH.Shape(); s2.absarc(l, 0, 0.011, -PI / 2, PI / 2, false); s2.absarc(0, 0, 0.013, PI / 2, 1.5 * PI, false); s2.closePath(); const m = flat(s2, 0.0018, mt.alloy, lean, 0); m.position.set(j1[0], y + 0.0009, j1[2]); m.rotation.y = -a; }
+      cyl([j1[0], yc - 0.03, j1[2] + 0.004], [j1[0], yc - 0.007, j1[2] + 0.004], 0.0135, mt.black); cyl([j1[0] - 0.004, yc - 0.026, j1[2] + 0.01], [0.006, yc - 0.03, RW - 0.03], 0.0095, mt.black, null, 0.012); cyl([0.004, -0.078, RW - 0.022], [0.004, -0.062, RW - 0.022], 0.009, mt.steel); }
+    // dropouts and axle ends
+    for (const s of [-1, 1]) { cyl([0, s * 0.062, RW], [0, s * 0.077, RW], 0.0125, mt.paint); cyl([0, s * 0.077, RW], [0, s * 0.081, RW], 0.0085, mt.steel); }
     // ----- steering assembly: fork, stem, bars, front wheel; turns about the steering axis -----
     const pivot = new TH.Group(); pivot.position.set(...crown); const baseQ = new TH.Quaternion().setFromUnitVectors(new TH.Vector3(0, 0, 1), new TH.Vector3(-Math.sin(lam), 0, Math.cos(lam))); pivot.quaternion.copy(baseQ); lean.add(pivot);
     const front = [], F = (m) => { front.push(m); return m; };
     const AF = [WBD, 0, RW];
     F(cyl(axisPoint(lam, c, tc - 0.012), axisPoint(lam, c, tc + 0.028), 0.022, mt.paint));
-    F(cyl([crown[0], -0.052, crown[2]], [crown[0], 0.052, crown[2]], 0.013, mt.paint));
-    for (const s of [-1, 1]) { const mid = axisPoint(lam, c, tc * 0.45); F(tube([[crown[0], s * 0.05, crown[2]], [mid[0], s * 0.05, mid[2]], [AF[0], s * 0.05, AF[2]]], 0.011, mt.paint)); }
+    for (const s of [-1, 1]) {
+      const top = axisPoint(lam, c, tc + 0.004), a1 = axisPoint(lam, c, tc - 0.02), a2 = axisPoint(lam, c, tc * 0.55), pts = [[top[0], s * 0.012, top[2]], [a1[0], s * 0.043, a1[2] + 0.012], [a2[0], s * 0.0505, a2[2]], [(a2[0] + AF[0]) / 2 + 0.004, s * 0.052, (a2[2] + AF[2]) / 2], [AF[0], s * 0.052, AF[2]]], cv = new TH.CatmullRomCurve3(pts.map(V), false, 'centripetal');
+      const g = new TH.TubeGeometry(cv, 90, 1, 20, false), p = g.attributes.position; for (let i = 0; i <= 90; i++) { const C0 = cv.getPointAt(i / 90), r = 0.0155 - 0.006 * (i / 90); for (let j = 0; j <= 20; j++) { const k = i * 21 + j; p.setXYZ(k, C0.x + (p.getX(k) - C0.x) * r, C0.y + (p.getY(k) - C0.y) * r, C0.z + (p.getZ(k) - C0.z) * r); } } F(add(new TH.Mesh(g, mt.paint)));
+      F(cyl([AF[0], s * 0.046, AF[2]], [AF[0], s * 0.062, AF[2]], 0.0125, mt.paint)); F(cyl([AF[0], s * 0.062, AF[2]], [AF[0], s * 0.066, AF[2]], 0.0085, mt.steel));
+    }
     const sTop = axisPoint(lam, c, tc + 0.2), fwd = [Math.cos(lam * 0.4), 0, Math.sin(lam * 0.4)], barC = [sTop[0] + 0.1 * fwd[0], 0, sTop[2] + 0.1 * fwd[2]];
-    F(cyl(axisPoint(lam, c, tc + 0.16), sTop, 0.015, mt.alloy)); F(cyl(sTop, barC, 0.014, mt.black));
+    for (const t of [0.0265, 0.1715]) { const q0 = axisPoint(lam, c, tc + t), q1 = axisPoint(lam, c, tc + t + 0.006); F(cyl(q0, q1, 0.0225, mt.steel)); } F(cyl(axisPoint(lam, c, tc + 0.176), sTop, 0.0165, mt.black)); F(cyl(axisPoint(lam, c, tc + 0.198), axisPoint(lam, c, tc + 0.226), 0.019, mt.black)); F(cyl(axisPoint(lam, c, tc + 0.226), axisPoint(lam, c, tc + 0.23), 0.017, mt.steel)); F(cyl(sTop, barC, 0.014, mt.black));
     for (const s of [-1, 1]) {
       F(tube([[barC[0], 0, barC[2]], [barC[0], s * 0.15, barC[2]], [barC[0] + 0.01, s * 0.2, barC[2]], [barC[0] + 0.07, s * 0.205, barC[2] - 0.002], [barC[0] + 0.105, s * 0.205, barC[2] - 0.05], [barC[0] + 0.075, s * 0.205, barC[2] - 0.115], [barC[0] - 0.015, s * 0.205, barC[2] - 0.125]], 0.0125, mt.black));
-      F(cyl([barC[0] + 0.07, s * 0.205, barC[2]], [barC[0] + 0.115, s * 0.205, barC[2] + 0.035], 0.016, mt.black, null, 0.013));
+      { const hd = tube([[barC[0] + 0.05, s * 0.205, barC[2] + 0.004], [barC[0] + 0.085, s * 0.206, barC[2] + 0.012], [barC[0] + 0.118, s * 0.207, barC[2] + 0.02], [barC[0] + 0.132, s * 0.207, barC[2] + 0.046]], 0.0145, mt.hood); F(hd); const tip = new TH.Mesh(new TH.SphereGeometry(0.0148, 24, 16), mt.hood); tip.position.set(barC[0] + 0.132, s * 0.207, barC[2] + 0.047); F(add(tip)); if (s < 0) F(tube([[barC[0] + 0.132, -0.205, barC[2] + 0.028], [barC[0] + 0.15, -0.205, barC[2] - 0.015], [barC[0] + 0.146, -0.205, barC[2] - 0.075], [barC[0] + 0.134, -0.205, barC[2] - 0.1]], 0.0052, mt.alloy)); F(cyl([barC[0] - 0.015, s * 0.205, barC[2] - 0.125], [barC[0] - 0.021, s * 0.205, barC[2] - 0.1255], 0.0135, mt.steel)); }
     }
     const frontW = wheel(false); frontW.position.set(...AF); lean.add(frontW); front.push(frontW);
     // brake lever blade on the left hood (the front brake in this picture)
     const blade = new TH.Group(); blade.position.set(barC[0] + 0.118, 0.205, barC[2] + 0.03); lean.add(blade); front.push(blade);
     tube([[0, 0, 0], [0.022, 0, -0.045], [0.018, 0, -0.105], [0.006, 0, -0.13]], 0.0055, mt.alloy, blade);
-    const pads = []; let hoseTo = null;
+    const pads = []; let hoseTo = null, calG = null, rimAt = null;
     if (brake === 'disc') {
       const ro = rotorD / 2, ri = ro - 0.015, t = 0.0009, yR = 0.044;
-      const rot = new TH.Mesh(new TH.LatheGeometry([[ri, -t], [ro, -t], [ro, t], [ri, t], [ri, -t]].map((q) => new TH.Vector2(q[0], q[1])), 72), mt.steel); rot.position.y = yR; add(rot, frontW);
-      for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + 0.3, len = ri - 0.02, m = new TH.Mesh(new TH.BoxGeometry(len, 0.0018, 0.011), mt.steel); m.position.set((0.02 + len / 2) * Math.cos(a), yR, (0.02 + len / 2) * Math.sin(a)); m.rotation.y = -a; add(m, frontW); }
-      const a = PI / 2 + lam + 0.62, rp = rotorRadius(rotorD), cal = new TH.Group(); cal.position.set(AF[0] + rp * Math.cos(a), yR, AF[2] + rp * Math.sin(a)); cal.rotation.y = -a; lean.add(cal); front.push(cal);
-      box([0.04, 0.02, 0.058], [0.002, -0.017, 0], mt.black, cal); box([0.04, 0.02, 0.058], [0.002, 0.017, 0], mt.clear, cal); box([0.012, 0.054, 0.058], [0.03, 0, 0], mt.black, cal);
+      { const s2 = new TH.Shape(); s2.absarc(0, 0, ro, 0, TAU, false); const h = new TH.Path(); h.absarc(0, 0, ri, 0, TAU, true); s2.holes.push(h); const nH = 24; for (let i = 0; i < nH; i++) for (const [q, da] of [[0.28, 0], [0.72, 0.09]]) hole(s2, (ri + q * 0.015) * Math.cos((i / nH) * TAU + da), (ri + q * 0.015) * Math.sin((i / nH) * TAU + da), 0.0021); flat(s2, 2 * t, mt.steel, frontW, yR); }
+      // swept spider arms and the lock ring
+      for (let i = 0; i < 6; i++) { const a0 = (i / 6) * TAU + 0.3, s2 = new TH.Shape(), P2 = (r, a) => [r * Math.cos(a), r * Math.sin(a)], n = 10; for (let k = 0; k <= n; k++) { const u = k / n, p = P2(0.02 + (ri + 0.002 - 0.02) * u, a0 + 0.55 * u + 0.055 / (0.35 + u)); if (k) s2.lineTo(...p); else s2.moveTo(...p); } for (let k = n; k >= 0; k--) { const u = k / n; s2.lineTo(...P2(0.02 + (ri + 0.002 - 0.02) * u, a0 + 0.55 * u - 0.055 / (0.35 + u))); } s2.closePath(); flat(s2, 0.002, mt.black, frontW, yR); }
+      cyl([0, yR - 0.003, 0], [0, yR + 0.003, 0], 0.0235, mt.black, frontW); cyl([0, yR + 0.003, 0], [0, yR + 0.0045, 0], 0.017, mt.steel, frontW);
+      const a = PI / 2 + lam + 1.12, rp = rotorRadius(rotorD), cal = new TH.Group(); cal.position.set(AF[0] + rp * Math.cos(a), yR, AF[2] + rp * Math.sin(a)); cal.rotation.y = -a; lean.add(cal); front.push(cal); calG = cal;
+      { const pr = () => { const s2 = new TH.Shape(), hx = [[-0.019, -0.026], [0.012, -0.034], [0.036, -0.03], [0.036, 0.03], [0.012, 0.034], [-0.019, 0.026]]; hx.forEach((q, i) => { const p = hx[(i + 5) % 6], n2 = hx[(i + 1) % 6], f = (u, w) => { const l = Math.hypot(w[0] - u[0], w[1] - u[1]); return [u[0] + ((w[0] - u[0]) * 0.006) / l, u[1] + ((w[1] - u[1]) * 0.006) / l]; }, a1 = f(q, p), b1 = f(q, n2); if (i) s2.lineTo(...a1); else s2.moveTo(...a1); s2.quadraticCurveTo(q[0], q[1], b1[0], b1[1]); }); s2.closePath(); return s2; }; flat(pr(), 0.0145, mt.cal, cal, -0.0148, 0.002); flat(pr(), 0.0185, mt.clear, cal, 0.0168, 0.002); box([0.011, 0.0155, 0.056], [0.0295, 0, 0], mt.cal, cal); for (const z of [-0.036, 0.036]) { cyl([0.014, -0.012, z], [0.014, -0.0, z], 0.0068, mt.cal, cal); cyl([0.014, 0.0, z], [0.014, 0.004, z], 0.0052, mt.steel, cal); } cyl([0.026, 0.0262, 0.018], [0.036, 0.0262, 0.026], 0.0042, mt.steel, cal); }
       for (const s of [-1, 1]) {
         const pad = box([0.024, 0.0035, 0.042], [0, s * 0.004, 0], mt.pad, cal), pis = new TH.Mesh(new TH.CylinderGeometry(0.011, 0.011, 0.012, 24), mt.steel); pis.position.set(0, s * 0.012, 0); add(pis, cal);
         pads.push({ m: pad, s, y0: t + 0.00175, piston: pis });
@@ -237,15 +259,18 @@
         const pad = box([0.052, 0.008, 0.011], [0, s * 0.016, 0], mt.pad, g); pads.push({ m: pad, s, y0: 0.0105 + 0.004 });
       }
       F(tube([at(0.4, 0.004), at(0.43, 0.03), at(0.47, 0.05)], 0.0022, mt.steel));
-      hoseTo = at(0.47, 0.05);
+      hoseTo = at(0.47, 0.05); rimAt = { cable: at(0.452, 0.0425), arm: at(0.37, 0.0405), pad: at(0.311, 0.021), rim: [AF[0] + 0.309 * Math.cos(1.3), 0.0105, AF[2] + 0.309 * Math.sin(1.3)] };
     }
     // hose or cable from the lever to the brake
-    { const h1 = [barC[0] + 0.1, 0.2, barC[2] + 0.005], h2 = [barC[0] + 0.01, 0.12, barC[2] - 0.035], h3 = [crown[0] + 0.03, 0.058, crown[2] + 0.06]; F(tube(brake === 'disc' ? [h1, h2, h3, [(crown[0] + AF[0]) / 2 + 0.01, 0.064, (crown[2] + AF[2]) / 2], hoseTo] : [h1, h2, [h3[0] + 0.03, 0.05, h3[2] + 0.05], hoseTo], 0.0028, mt.black)); }
+    { const h1 = [barC[0] + 0.1, 0.2, barC[2] + 0.005], h2 = [barC[0] + 0.01, 0.12, barC[2] - 0.035], h3 = [crown[0] + 0.03, 0.058, crown[2] + 0.06]; F(tube(brake === 'disc' ? [h1, h2, [crown[0] + 0.045, 0.06, crown[2] + 0.09], [crown[0] + 0.03, 0.064, crown[2] - 0.03], [(crown[0] + AF[0]) / 2 + 0.006, 0.068, (crown[2] + AF[2]) / 2 + 0.02], hoseTo] : [h1, [barC[0] + 0.06, 0.15, barC[2] - 0.045], [crown[0] + 0.085, 0.075, crown[2] + 0.17], [hoseTo[0] + 0.012, 0.053, hoseTo[2] + 0.045], hoseTo], 0.0028, mt.black)); }
+    const mark = {}, mk = (n, p) => { const q = new TH.Object3D(); q.position.set(...p); lean.add(q); front.push(q); mark[n] = q; };
+    if (brake === 'disc') { const L2 = (x, y, z) => { calG.updateMatrixWorld(true); const q = lean.worldToLocal(calG.localToWorld(new TH.Vector3(x, y, z))); return [q.x, q.y, q.z]; }; mk('piston', L2(0, 0.0195, 0)); mk('caliper', L2(0.03, 0.0245, -0.02)); mk('pad', L2(-0.012, 0.004, 0.019)); mk('hose', [(crown[0] + AF[0]) / 2 + 0.006, 0.069, (crown[2] + AF[2]) / 2 + 0.02]); mk('rotor', [AF[0] + (rotorD / 2 - 0.007) * Math.cos(-0.7), 0.046, AF[2] + (rotorD / 2 - 0.007) * Math.sin(-0.7)]); }
+    else for (const [n, q] of Object.entries(rimAt)) mk(n, q);
     lean.updateMatrixWorld(true); for (const m of front) pivot.attach(m);
     S.add(root);
     const qz = new TH.Quaternion(), ZA = new TH.Vector3(0, 0, 1);
     return {
-      root, lean, pivot, rearW, frontW, crank, blade, pads, brake,
+      root, lean, pivot, mark, rearW, frontW, crank, blade, pads, brake,
       pose(p) {                           // lean right and steer right are positive, as in the equations
         root.position.set(0, -(p.y ?? 0), 0); root.rotation.z = -(p.psi ?? 0); lean.rotation.x = p.phi ?? 0;
         pivot.quaternion.copy(baseQ).multiply(qz.setFromAxisAngle(ZA, -(p.delta ?? 0)));
@@ -257,13 +282,19 @@
       dispose() { S.scene.remove(root); for (const g of geos) g.dispose(); },
     };
   }
-  // ground: an asphalt slab with painted metre squares that scroll under the bicycle
+  // ground: a piece of asphalt with painted metre squares; its surface scrolls under the bicycle
+  const ROAD = { x0: -1.5, x1: 1.95, y: 0.95 };
   function buildGround(S) {
-    const TH = S.THREE, g = new TH.Group();
-    const slab = new TH.Mesh(new TH.BoxGeometry(60, 40, 0.02), S.mat('#a3a6aa', { rough: 0.96, coat: 0 })); slab.position.set(1.2, 0, -0.011); slab.receiveShadow = true; S.add(slab);
-    const segs = []; for (let i = -12; i <= 14; i++) segs.push([[i, -8.5, 0.002], [i, 8.5, 0.002]]); for (let j = -8; j <= 9; j++) segs.push([[-12, j - 0.5, 0.002], [14, j - 0.5, 0.002]]);
-    const lines = S.lines(segs, { c: '#f4f5f6', opacity: 0.6 });
-    return { lines, shift(x, y) { lines.position.set(-(((x % 1) + 1) % 1), ((y % 1) + 1) % 1, 0); } };
+    const TH = S.THREE, N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N;       // one tile is 2 m square
+    const g = cv.getContext('2d'), im = g.createImageData(N, N), d = im.data, h = (i, j) => { let q = Math.imul((i & 1023) * 374761 + (j & 1023) * 668265, 1274126177); q ^= q >>> 13; q = Math.imul(q, 1103515245); return ((q ^ (q >>> 16)) >>> 0) / 4294967296; };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = h(i >> 1, j >> 1), b = h(i + 311, j + 97), k = 4 * (j * N + i), v = 122 + 15 * (a - 0.5) + 26 * (b - 0.5) + (b > 0.985 ? 26 : 0); d[k] = v; d[k + 1] = v + 1; d[k + 2] = v + 3; d[k + 3] = 255; }
+    g.putImageData(im, 0, 0); g.fillStyle = 'rgba(244,244,240,0.9)'; for (const p of [0, N / 2]) { g.fillRect(p - 5, 0, 10, N); g.fillRect(0, p - 5, N, 10); } g.fillRect(N - 5, 0, 5, N); g.fillRect(0, N - 5, N, 5);
+    const t = new TH.CanvasTexture(cv); t.colorSpace = TH.SRGBColorSpace; t.wrapS = t.wrapT = TH.RepeatWrapping; t.anisotropy = 12; S.disposers.push(() => t.dispose());
+    const { x0, x1, y } = ROAD, r = 0.12, sh = new TH.Shape(); sh.absarc(x1 - r, y - r, r, 0, PI / 2, false); sh.absarc(x0 + r, y - r, r, PI / 2, PI, false); sh.absarc(x0 + r, -y + r, r, PI, 1.5 * PI, false); sh.absarc(x1 - r, -y + r, r, 1.5 * PI, TAU, false); sh.closePath();
+    const top = new TH.ShapeGeometry(sh, 10), uv = top.attributes.uv, p = top.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 2, p.getY(i) / 2);
+    const road = new TH.Mesh(top, S.mat('#ffffff', { rough: 0.94, coat: 0, map: t })); road.receiveShadow = true; S.add(road);
+    const base = new TH.Mesh(new TH.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false, curveSegments: 10 }), S.mat('#54575c', { rough: 0.95, coat: 0 })); base.position.z = -0.0515; base.castShadow = true; S.add(base);
+    return { shift(x, yy) { t.offset.set((x / 2) % 1, (-yy / 2) % 1); S.invalidate(); } };
   }
   // side view in 2D (metres): used for the braking figure and as the fallback of the 3D experiments
   function sideBike(f, o = {}) {
@@ -277,7 +308,7 @@
     if (o.axis) { f.line([ax(-0.05), ax(tc + 0.35)], { c: 'c2', w: 1.4, dash: '5 4' }); }
     if (o.rider) {
       const hip = [0.2, 0.93], sh = [0.62, 1.38], hand = [st[0] + 0.17, st[1] + 0.03], head = [0.71, 1.52], knee = [0.5, 0.73], foot = [0.47, 0.2];
-      f.line([hip, sh, hand], { c: 'c4', w: 5, op: 0.75 }); f.line([hip, knee, foot], { c: 'c4', w: 5, op: 0.75 }); f.circle(head[0], head[1], 0.1, { c: 'c4', w: 4, op: 0.75 });
+      const px = Math.abs(f.X(0.1) - f.X(0)), el = [0.68, 1.1]; f.line([hip, knee, foot], { c: 'c4', w: px * 0.95, op: 0.42 }); f.line([foot, [foot[0] + 0.13, foot[1] - 0.015]], { c: 'c4', w: px * 0.6, op: 0.42 }); f.line([hip, [0.4, 1.2], sh], { c: 'c4', w: px * 1.5, op: 0.42 }); f.line([sh, el, hand], { c: 'c4', w: px * 0.62, op: 0.42 }); f.circle(head[0], head[1], 0.095, { c: 'c4', fill: 'c4', fo: 0.42, w: 0.1 }); f.line([[head[0] - 0.105, head[1] + 0.03], [head[0] - 0.04, head[1] + 0.115], [head[0] + 0.07, head[1] + 0.1], [head[0] + 0.12, head[1] + 0.035]], { c: 'c4', w: px * 0.35, op: 0.75 });
     }
   }
 
@@ -320,7 +351,7 @@
         { k: T('after the knock', 'たたいた後'), v: sim.fell ? T('falls over', '倒れる') : stable ? T('recovers, on a new heading', '立ち直り、新しい向きに進む') : T('slowly diverges', 'ゆっくり発散する'), tone: 'key' },
       ], T('Neither the gyroscopic effect nor trail alone explains it: each helps the front wheel steer into a fall, and what matters is the combination with where the front assembly’s mass sits. Remove the wheels’ spin, or stand the steering axis upright, and this bicycle loses its stable range.', 'ジャイロ効果だけでも、トレールだけでも説明はつきません。どちらも前輪が倒れる側へ切れるのを助けますが、決め手は前部の質量の位置との組み合わせです。車輪のスピンをなくすか、ステアリング軸を直立させると、この自転車は安定な範囲を失います。'));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.76, maxH: 520, camera: [2.75, -2.9, 1.55], target: [0.5, 0, 0.5], fov: 32,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.76, maxH: 520, camera: [1.85, -2.35, 1.12], target: [0.5, 0, 0.46], fov: 31, keyIntensity: 1.8,
         label: T('3D bicycle recovering from a sideways knock. Drag to rotate.', '横からたたかれて立ち直る 3D の自転車。ドラッグで回転できます。'),
         init(S) {
           st.flat = false; st.gr = buildGround(S); st.bkey = null; st.tau = 0;
@@ -330,8 +361,8 @@
             const q = st.at(tau), xr = st.v * tau;
             st.bike.pose({ phi: clamp(q.phi, -1.2, 1.2), delta: clamp(q.delta, -0.9, 0.9), psi: q.psi, roll: xr / RW, crank: 0 });
             st.gr.shift(xr, -q.y);
-            const tr = []; for (let s = Math.max(0, tau - 1.6); s <= tau + 1e-9; s += 0.04) { const p = st.at(s); tr.push([-(st.v * (tau - s)), -(p.y - q.y), 0.004]); }
-            if (tr.length > 1) st.trail.update(tr);
+            const tr = []; for (let s = Math.max(0, tau - 1.6); s <= tau + 1e-9; s += 0.02) { const p = st.at(s); const X = -(st.v * (tau - s)), Y = -(p.y - q.y); if (X > ROAD.x0 + 0.02 && Math.abs(Y) < ROAD.y - 0.02) tr.push([X, Y, 0.004]); }
+            st.trail.update(tr.length > 1 ? tr : []);
           };
           S.animate((dt) => { if (S.reduced()) return false; const end = st.sim.pts[st.sim.pts.length - 1].t; st.tau += Math.min(dt, 0.05); if (st.tau > end + 1.2) st.tau = 0; st.show(Math.min(st.tau, end)); return true; });
         },
@@ -351,8 +382,8 @@
 
   /* ================= 2. gears, cadence and power ================= */
   // the chain's path, in metres, seen from the drive side: chainring at the origin, sprocket behind it, two derailleur pulleys
-  function chainPath(nf, nr) {
-    const rf = pitchRadius(nf), rc = pitchRadius(nr), rp = pitchRadius(11), Cc = [-0.405, 0.07];
+  function chainPath(nf, nr, Cc = [-0.405, 0.07]) {
+    const rf = pitchRadius(nf), rc = pitchRadius(nr), rp = pitchRadius(11);
     const circ = [{ c: [0, 0], r: rf, s: -1 }, { c: [Cc[0] + 0.045, Cc[1] - rc - 0.115], r: rp, s: -1 }, { c: [Cc[0] + 0.012, Cc[1] - rc - 0.04], r: rp, s: 1 }, { c: Cc, r: rc, s: -1 }];
     const n = circ.length, leave = [], arrive = [];
     for (let i = 0; i < n; i++) {
@@ -468,10 +499,10 @@
       const B = braking(v.mu, v.lf, v.h, v.mode), vms = v.v / 3.6, dist = stopDistance(vms, B.a), cx = WB - v.lf;
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.setText(L.h('p', 'lab-cap', c1), T(tx`A rider braking as hard as the chosen brake allows, moving to the right. The braking force acts at the road, below the center of mass, so it pitches the bicycle forward and shifts load from the rear wheel to the front. Arrows are forces as fractions of the weight. Drag the gold center of mass.`, tx`選んだブレーキで可能なかぎり強く制動している、右向きに進む乗り手です。制動力は重心より下の路面にはたらくので、自転車を前のめりにし、荷重を後輪から前輪へ移します。矢印は重さに対する力の割合です。金色の重心をドラッグしてください。`));
-      const f = L.fig(c1, { x: [-0.55, 1.75], y: [-0.5, 1.75], equal: true, maxH: 440, axes: false, grid: false });
+      const f = L.fig(c1, { x: [-0.5, 1.6], y: [-0.46, 1.72], equal: true, maxH: 440, axes: false, grid: false });
       f.hline(0, { c: 'muted', w: 2 }); sideBike(f, { w: WB, rider: true });
       const S1 = 0.55;
-      f.arrow([cx, v.h], [cx, v.h - S1], { c: 'ink', w: 2.6 }); f.text(cx, v.h - S1, tx`\(mg\)`, { small: true, dx: -8, dy: 4, anchor: 'end' });
+      f.arrow([cx, v.h], [cx, v.h - S1], { c: 'ink', w: 2.6 }); f.text(cx, v.h - S1, tx`\(mg\)`, { small: true, dy: 17 });
       f.arrow([cx, v.h], [cx + S1 * B.a, v.h], { c: 'c4', w: 2.6, dash: '5 3' }); f.text(cx + S1 * B.a, v.h, tx`\(ma\)`, { small: true, dx: 6, dy: -6, anchor: 'start', c: 'c4' });
       if (B.Nr > 0.01) { f.arrow([0, 0], [0, S1 * B.Nr], { c: 'c3', w: 2.6 }); } f.text(0, -0.14, tx`\(N_r=${fmt(B.Nr, 2)}\,mg\)`, { small: true, c: 'c3' });
       f.arrow([WB, 0], [WB, S1 * B.Nf], { c: 'c3', w: 2.6 }); f.text(WB, -0.14, tx`\(N_f=${fmt(B.Nf, 2)}\,mg\)`, { small: true, c: 'c3' });
@@ -495,7 +526,7 @@
   };
 
   /* ================= 5. brake systems: cable rim brake and hydraulic disc (3D) ================= */
-  const M_TOT = 80;
+  const M_TOT = 80, BVIEW = [[[1.62, 0.5, 0.98], [0.94, 0.012, 0.735]], [[0.6, 0.47, 0.57], [0.95, 0.035, 0.39]]];   // camera and target: rim brake, disc brake
   D['bicycle-brake-systems'] = {
     three: true,
     render(ctx, v) {
@@ -535,18 +566,22 @@
         { k: T('one stop from 40 km/h heats the braking surface by', '40 km/h から 1 回止まるときの制動面の温度上昇'), v: disc ? tx`\(${fmt(E40 / (0.13 * 460), 0)}\ \mathrm{K}\)` : tx`\(${fmt(E40 / (0.45 * 900), 0)}\ \mathrm{K}\)` },
       ], disc ? T('Multiplying the force thirty times divides the movement by the same factor, so the pads sit a third of a millimeter from the rotor and the pistons must creep forward as the pads wear, which the seals do by themselves. Fluid does not stretch or drag as a cable does, and a rotor is out of the road spray, so the brake feels the same in the rain.', '力を 30 倍にすると、動きは同じ倍率で小さくなります。そのためパッドはローターから 3 分の 1 ミリメートルのところにあり、パッドが減るにつれてピストンは少しずつ前へ出なければなりませんが、これはシールが自動で行います。作動油はワイヤーのように伸びたりこすれたりせず、ローターは路面の水しぶきから離れているので、雨の中でも効きが変わりません。') : T('A rim brake uses the wheel’s own rim as a very large disc, so it needs little clamping force and a light caliper. Its weaknesses are the cable, which stretches and drags in its housing, and water: a wet aluminum rim loses more than half its friction, and the heat of a long descent goes into the rim and the tire it holds.', 'リムブレーキは、車輪自身のリムをとても大きなディスクとして使うので、締め付け力が小さくて済み、キャリパーも軽くできます。弱点は、伸びたりアウターの中でこすれたりするワイヤーと、水です。濡れたアルミのリムは摩擦の半分以上を失い、長い下りの熱はリムと、そこにはまっているタイヤに入ります。'));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.78, maxH: 540, camera: [2.25, 1.7, 0.95], target: [0.9, 0.0, 0.5], fov: 30,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.78, maxH: 540, camera: BVIEW[v.type][0], target: BVIEW[v.type][1], fov: 30, keyDir: [0.6, 0.8, 1.1],
         label: T('3D front brake of a bicycle. Drag to rotate.', '自転車の前ブレーキ（3D）。ドラッグで回転できます。'),
         init(S) {
-          st.flat = false; st.bkey = null; st.spin = 0; buildGround(S);
-          S.animate((dt) => { if (S.reduced() || !st.bike) return false; st.spin += Math.min(dt, 0.05) * 9 * st.free; st.bike.frontW.rotation.y = st.spin; st.bike.rearW.rotation.y = st.spin; S.invalidate(); return true; });
+          st.flat = false; st.bkey = null; st.spin = 0; st.gr = buildGround(S);
+          S.animate((dt) => { if (S.reduced() || !st.bike) return false; st.spin += Math.min(dt, 0.05) * 9 * st.free; st.bike.frontW.rotation.y = st.spin; st.bike.rearW.rotation.y = st.spin; st.gr.shift(st.spin * RW, 0); S.invalidate(); return true; });
         },
         update(S) {
           const bkey = v.type + ':' + v.rotor;
           if (st.bkey !== bkey) {
             st.bike?.dispose(); S.clearLabels?.(); st.bike = buildBike(S, { brake: disc ? 'disc' : 'rim', rotor: D0 }); st.bkey = bkey; st.bike.pose({ delta: -0.12 });
-            S.label(T('lever', 'レバー'), [1.2, 0.3, 1.06], { small: true }); S.label(disc ? T('hose', 'ホース') : T('cable', 'ワイヤー'), [0.98, 0.16, 0.86], { small: true });
-            S.label(disc ? T('caliper and pads', 'キャリパーとパッド') : T('caliper and pads', 'キャリパーとパッド'), disc ? [0.9, 0.16, 0.42] : [0.93, 0.14, 0.76], { small: true }); S.label(disc ? T('rotor', 'ローター') : T('rim', 'リム'), disc ? [1.02, 0.12, 0.25] : [1.2, 0.08, 0.6], { small: true });
+            if (st.vtype !== undefined && st.vtype !== v.type) S.look(BVIEW[v.type][0], BVIEW[v.type][1], true); st.vtype = v.type;
+            // each label stands clear of its part, offset right and up as seen from the opening view
+            st.bike.root.updateMatrixWorld(true); const TH = S.THREE, dir = new TH.Vector3(...BVIEW[v.type][1]).sub(new TH.Vector3(...BVIEW[v.type][0])).normalize(), rt = dir.clone().cross(new TH.Vector3(0, 0, 1)).normalize(), upv = rt.clone().cross(dir);
+            const lab = (text, m, dx, dy) => { const q = st.bike.mark[m].getWorldPosition(new TH.Vector3()), p = q.clone().addScaledVector(rt, dx).addScaledVector(upv, dy); S.label(text, [p.x, p.y, p.z], { small: true, align: dx < 0 ? 'end' : undefined, to: [q.x, q.y, q.z] }); };
+            if (disc) { lab(T('hose', 'ホース'), 'hose', -0.05, -0.045); lab(T('caliper', 'キャリパー'), 'caliper', -0.05, 0.075); lab(T('piston', 'ピストン'), 'piston', -0.075, 0.03); lab(T('pad', 'パッド'), 'pad', 0.035, -0.075); lab(T('rotor', 'ローター'), 'rotor', -0.03, -0.06); }
+            else { lab(T('cable', 'ワイヤー'), 'cable', 0.1, 0.05); lab(T('caliper arm', 'キャリパーのアーム'), 'arm', 0.1, 0.02); lab(T('rubber pad', 'ゴムのパッド'), 'pad', 0.12, -0.03); lab(T('rim', 'リム'), 'rim', 0.11, -0.06); }
           }
           st.free = Math.max(0, 1 - R.tyre / limit);
           st.bike.squeeze(clamp(v.F / 12, 0, 1)); st.bike.blade.rotation.y = 0.1 * clamp(v.F / 12, 0, 1) + 0.25 * (v.F / 150);

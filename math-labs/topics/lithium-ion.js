@@ -62,11 +62,11 @@
       a.line(L.sample(0, ref.q, 200, (q) => ref.v(q)), { c: 'muted', w: 1.6, dash: '5 4' });
       const cur = L.sample(0, Math.max(d.q, 1e-3), 200, (q) => d.v(q));
       a.area(cur, { c: 'c1', fo: 0.14, base: 2.6 }); a.line(cur, { c: 'c1', w: 2.8 }); a.dot(d.q, d.v(d.q), { c: 'hl', r: 5.5 });
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Charge the cell delivers before cut-off against the current drawn, at this temperature and age (blue) and for a new cell at 25 °C (dashed). The right-hand scale of the curve is the reason a phone that reads 20 per cent can shut down when it is taken out into the cold.`, tx`この温度と劣化の状態で、終止電圧までにセルが取り出せる電荷を、流す電流に対して描いています（青）。破線は 25 °C の新品のセルです。この曲線の右側の落ち方が、残量 20 % と表示されたスマートフォンが、寒い屋外に出すと電源が切れることのある理由です。`));
-      const b = L.fig(c2, { x: [0, 15], y: [0, 3.2], aspect: 0.68, maxH: 350, xlabel: T('current (A)', '電流（A）'), ylabel: T('charge delivered (Ah)', '取り出せる電荷（Ah）') });
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Charge the cell delivers before cut-off against the current drawn, at this temperature and age (blue) and for a new cell at 25 °C (dashed). The way the curve falls off to the right is the reason a phone that reads 20 percent can shut down when it is taken out into the cold.`, tx`この温度と劣化の状態で、終止電圧までにセルが取り出せる電荷を、流す電流に対して描いています（青）。破線は 25 °C の新品のセルです。この曲線の右側の落ち方が、残量 20 % と表示されたスマートフォンが、寒い屋外に出すと電源が切れることのある理由です。`));
+      const b = L.fig(c2, { x: [0, 15], y: [0, 3.7], aspect: 0.68, maxH: 350, xlabel: T('current (A)', '電流（A）'), ylabel: T('charge delivered (Ah)', '取り出せる電荷（Ah）') });
       b.line(L.sample(0.1, 15, 120, (i) => discharge(i, 25, 0).q), { c: 'muted', w: 1.6, dash: '5 4' });
       b.line(L.sample(0.1, 15, 120, (i) => discharge(i, Tc, n).q), { c: 'c1', w: 2.8 });
-      b.handle(Math.min(15, I), d.q, { c: 'hl', axis: 'x', bounds: [0.3, 15, 0, 3.2], label: T('current', '電流'), onDrag: (x) => ctx.set('cr', clamp(Math.round((x / capAged(n)) * 10) / 10, 0.1, 5)) });
+      b.handle(Math.min(15, I), d.q, { c: 'hl', axis: 'x', bounds: [0.3, 15, 0, 3.7], label: T('current', '電流'), onDrag: (x) => ctx.set('cr', clamp(Math.round((x / capAged(n)) * 10) / 10, 0.1, 5)) });
       L.legend(ctx.host, [{ c: 'c1', label: T('this cell, this load', 'このセル、この負荷') }, { c: 'muted', dash: true, label: T('new cell at 25 °C', '25 °C の新品のセル') }, { c: 'c2', dash: true, label: T('cut-off voltage', '終止電圧') }]);
       ctx.readout([
         { k: T('charge and energy delivered', '取り出せた電荷とエネルギー'), v: tx`\(${fmt(d.q, 2)}\ \mathrm{Ah},\ ${fmt(d.wh, 1)}\ \mathrm{Wh}\)`, tone: 'key' },
@@ -88,65 +88,74 @@
       a.rect(0, 0, ch.tcc, 1.16, { c: 'c3', fill: 'c3', fo: 0.09, nostroke: true, layer: 'under' });
       a.text(ch.tcc * 0.72, 1.09, T('constant current', '定電流'), { small: true }); if (ch.t - ch.tcc > tmax * 0.2) a.text((ch.tcc + ch.t) / 2, 1.09, T('constant voltage', '定電圧'), { small: true });
       a.line(ch.pts.map((p) => [p[0], p[1] / (C * Q0)]), { c: 'c2', w: 2.4 }); a.line(ch.pts.map((p) => [p[0], (p[2] - 2.8) / (4.2 - 2.8)]), { c: 'c1', w: 2.4 }); a.line(ch.pts.map((p) => [p[0], p[3]]), { c: 'c3', w: 2.8 });
-      if (ch.t80 !== null) { a.vline(ch.t80, { c: 'hl', dash: '4 3' }); a.text(ch.t80, 0.06, '80 %', { small: true, anchor: 'start', dx: 5 }); }
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`Time to reach 80 per cent and time to finish, against the charging current, with the present voltage limit and temperature. Doubling the current nearly halves the first; it does much less for the second, because a bigger current hits the voltage limit earlier and leaves more to the slow taper. Drag the gold point.`, tx`現在の電圧の上限と温度で、80 % に達するまでの時間と、充電が終わるまでの時間を、充電電流に対して描いています。電流を 2 倍にすると前者はほぼ半分になりますが、後者はあまり縮みません。大きな電流ほど早く電圧の上限に達し、遅い電流の減衰に残される分が増えるからです。金色の点をドラッグしてください。`));
+      if (ch.t80 !== null) { a.vline(ch.t80, { c: 'hl', dash: '4 3' }); a.text(ch.t80, 0.06, T('80%', '80 %'), { small: true, anchor: 'start', dx: 5 }); }
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`Time to reach 80 percent and time to finish, against the charging current, with the present voltage limit and temperature. Doubling the current nearly halves the first; it does much less for the second, because a bigger current hits the voltage limit earlier and leaves more to the slow taper. Drag the gold point.`, tx`現在の電圧の上限と温度で、80 % に達するまでの時間と、充電が終わるまでの時間を、充電電流に対して描いています。電流を 2 倍にすると前者はほぼ半分になりますが、後者はあまり縮みません。大きな電流ほど早く電圧の上限に達し、遅い電流の減衰に残される分が増えるからです。金色の点をドラッグしてください。`));
       const b = L.fig(c2, { x: [0.2, 3], y: [0, 6], aspect: 0.68, maxH: 350, xlabel: T('charging current (multiples of capacity, C)', '充電電流（容量の倍数、C）'), ylabel: T('time (hours)', '時間（時間）') });
       const cs = L.sample(0.2, 3, 40, (x) => x).map((q) => q[0]), runs = cs.map((x) => charge(x, vmax, Tc, 0));
       b.line(cs.map((x, i) => [x, Math.min(6, runs[i].t)]), { c: 'c1', w: 2.6 }); b.line(cs.map((x, i) => [x, runs[i].t80 === null ? NaN : Math.min(6, runs[i].t80)]).filter((q) => !isNaN(q[1])), { c: 'c3', w: 2.6 });
       b.line(cs.map((x) => [x, Math.min(6, 0.8 / x)]), { c: 'muted', w: 1.3, dash: '4 4' });
       b.handle(C, Math.min(6, ch.t), { c: 'hl', axis: 'x', bounds: [0.2, 3, 0, 6], label: T('charging current', '充電電流'), onDrag: (x) => ctx.set('c', clamp(Math.round(x * 20) / 20, 0.2, 3)) });
-      L.legend(ctx.host, [{ c: 'c2', label: T('current', '電流') }, { c: 'c1', label: T('terminal voltage (2.8 to 4.2 V); time to finish', '端子電圧（2.8 から 4.2 V）、終了までの時間') }, { c: 'c3', label: T('state of charge; time to 80 %', '充電状態、80 % までの時間') }, { c: 'muted', dash: true, label: T('80 % if current never tapered', '電流が減らない場合の 80 %') }]);
+      L.legend(ctx.host, [{ c: 'c2', label: T('current', '電流') }, { c: 'c1', label: T('terminal voltage (2.8 to 4.2 V); time to finish', '端子電圧（2.8 から 4.2 V）、終了までの時間') }, { c: 'c3', label: T('state of charge; time to 80%', '充電状態、80 % までの時間') }, { c: 'muted', dash: true, label: T('80% if current never tapered', '電流が減らない場合の 80 %') }]);
       ctx.readout([
-        { k: T('to 80 %, to finish', '80 % まで、終了まで'), v: ch.t80 === null ? tx`\(\text{—},\ ${fmt(ch.t * 60, 0)}\ \mathrm{min}\)` : tx`\(${fmt(ch.t80 * 60, 0)},\ ${fmt(ch.t * 60, 0)}\ \mathrm{min}\)`, tone: 'key' },
+        { k: T('to 80%, to finish', '80 % まで、終了まで'), v: ch.t80 === null ? tx`\(\text{n/a},\ ${fmt(ch.t * 60, 0)}\ \mathrm{min}\)` : tx`\(${fmt(ch.t80 * 60, 0)},\ ${fmt(ch.t * 60, 0)}\ \mathrm{min}\)`, tone: 'key' },
         { k: T('charge in at the end of constant current', '定電流の終わりで入った電荷'), v: tx`\(${fmt(100 * (ch.pts.find((p) => p[0] >= ch.tcc) || ch.pts[ch.pts.length - 1])[3], 0)}\,\%\)` },
         { k: T('stored when finished (of 3.0 Ah)', '終了時に蓄えた電荷（3.0 Ah に対して）'), v: tx`\(${fmt(100 * ch.s, 0)}\,\%\)`, tone: vmax < 4.15 ? 'good' : undefined },
         { k: T('heat made in the cell', 'セル内の発熱'), v: tx`\(${fmt(ch.heat, 2)}\ \mathrm{Wh}\)` },
         { k: T('peak heating', '発熱のピーク'), v: tx`\(${fmt((C * Q0) ** 2 * ch.R, 1)}\ \mathrm{W}\)`, tone: (C * Q0) ** 2 * ch.R > 2.5 ? 'warn' : undefined },
-      ], T(tx`Stopping at a lower voltage gives up some capacity (4.10 V stores about nine tenths) and in return the cell lasts far more cycles, because the reactions that age it run fastest at high voltage. This is what an “80 per cent limit” setting on a phone or car does.`, tx`低い電圧で止めると容量を少し失います（4.10 V では約 9 割）が、その代わりにセルははるかに多くの回数の充放電に耐えます。セルを劣化させる反応は、高い電圧で最も速く進むからです。スマートフォンや自動車の「80 % 上限」の設定は、これを行っています。`));
+      ], T(tx`Stopping at a lower voltage gives up some capacity (4.10 V stores about nine tenths) and in return the cell lasts far more cycles, because the reactions that age it run fastest at high voltage. This is what an “80 percent limit” setting on a phone or car does.`, tx`低い電圧で止めると容量を少し失います（4.10 V では約 9 割）が、その代わりにセルははるかに多くの回数の充放電に耐えます。セルを劣化させる反応は、高い電圧で最も速く進むからです。スマートフォンや自動車の「80 % 上限」の設定は、これを行っています。`));
     },
   };
 
   /* ================= 3. inside the cell: the jelly roll (3D) ================= */
   function buildCell(S) {
     const TH = S.THREE, g = new TH.Group(), K = 0.1, T0 = PI / 2, CUT = PI * 1.5;       // 1 unit = 10 mm; axis along z
-    const steel = S.mat('#cfd3d8', { metal: 1, rough: 0.28 }), sleeve = S.mat('#1f6f78', { rough: 0.45, coat: 0.6 }), gasket = S.mat('#22262b', { rough: 0.7 }), white = S.mat('#eceae4', { rough: 0.8, coat: 0 });
-    const alu = S.mat('#c9ccd1', { metal: 0.9, rough: 0.4 }), nickel = S.mat('#b9b6ae', { metal: 1, rough: 0.35 });
-    const lathe = (pts, mat, t0 = T0, len = CUT) => { const m = new TH.Mesh(new TH.LatheGeometry(pts.map((q) => new TH.Vector2(q[0] * K, q[1] * K)), 72, t0, len).rotateX(PI / 2), mat); m.castShadow = true; g.add(m); return m; };
-    // steel can (0.25 mm wall, crimped over the cap) inside a printed sleeve; z from 0 (bottom) to 65 mm
-    lathe([[0.01, 0], [9.0, 0], [9.0, 59.5], [8.5, 60.2], [9.0, 61], [9.0, 64.2], [7.4, 64.6], [7.4, 64.3], [8.75, 64], [8.75, 61.2], [8.2, 60.2], [8.75, 59.4], [8.75, 0.25], [0.01, 0.25]], steel);
-    lathe([[7.2, -0.2], [9.22, -0.2], [9.22, 64.5], [7.6, 64.9], [7.6, 64.78], [9.1, 64.4], [9.1, -0.08], [7.2, -0.08]], sleeve);
-    // top cap: positive button with vent holes, burst disc and current-interrupt disc, sealed by a gasket
-    lathe([[0.01, 65], [3.4, 65], [3.9, 64.5], [4.6, 63.2], [7.2, 63.2], [7.2, 62.9], [4.4, 62.9], [3.7, 64.2], [3.2, 64.7], [0.01, 64.7]], steel);
-    lathe([[0.01, 62.5], [7.3, 62.5], [7.3, 62.7], [0.01, 62.7]], alu); lathe([[0.01, 61.9], [5.0, 61.9], [5.0, 62.1], [0.01, 62.1]], alu);
-    lathe([[7.3, 61.3], [8.7, 61.3], [8.7, 63.9], [7.45, 63.9], [7.45, 63.5], [8.3, 63.5], [8.3, 61.7], [7.3, 61.7]], gasket);
-    lathe([[2.2, 60.6], [8.1, 60.6], [8.1, 60.9], [2.2, 60.9]], white); lathe([[2.2, 0.5], [8.6, 0.5], [8.6, 0.8], [2.2, 0.8]], white);
-    // tabs: aluminum from the cathode up to the cap, nickel from the anode down to the can
-    const strip = (pts, mat) => { const m = S.tube(pts.map((p) => [p[0] * K, p[1] * K, p[2] * K]), { r: 0.012, add: false }); m.material = mat; m.scale.set(1, 1, 1); g.add(m); };
-    for (const dy of [-1.2, -0.4, 0.4, 1.2]) { strip([[4.2, dy, 59.5], [4.2, dy, 61.2], [2.2, dy, 61.6], [1.2, dy, 61.9]], alu); strip([[7.6, dy, 1.6], [7.6, dy, 0.9], [3, dy, 0.45], [0.6, dy, 0.3]], nickel); }
-    // the jelly roll itself is rebuilt whenever the coating thickness changes
-    const rollG = new TH.Group(); g.add(rollG);
-    const mats = { cath: S.mat('#3a3d44', { rough: 0.75, coat: 0 }), an: S.mat('#26272a', { rough: 0.8, coat: 0 }), sepm: S.mat('#f1efe8', { rough: 0.9, coat: 0 }) };
-    const band = (r0, pitch, thick, z0, z1, mat) => {
-      const pos = [], idx = [], turns = Math.floor((CELL.ro - thick - r0) / pitch), dth = TAU / 60; let vi = 0;
-      for (let k = 0; k < turns; k++) {
-        const n = Math.round(CUT / dth), base = vi;
-        for (let i = 0; i <= n; i++) { const th = T0 + (i / n) * CUT, r = r0 + pitch * (k + th / TAU), c = Math.cos(th), s = Math.sin(th); for (const [rr, z] of [[r, z0], [r + thick, z0], [r, z1], [r + thick, z1]]) pos.push(rr * s * K, -rr * c * K, z * K); vi += 4; }
-        for (let i = 0; i < n; i++) { const a = base + 4 * i, b = a + 4; idx.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2, a + 1, b + 1, b + 3, a + 1, b + 3, a + 3, a, a + 2, b + 2, a, b + 2, b); }
-        const e0 = base, e1 = base + 4 * n; idx.push(e0, e0 + 1, e0 + 3, e0, e0 + 3, e0 + 2, e1, e1 + 3, e1 + 1, e1, e1 + 2, e1 + 3);
-      }
-      const geo = new TH.BufferGeometry(); geo.setAttribute('position', new TH.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-      const m = new TH.Mesh(geo, mat); m.castShadow = true; rollG.add(m); return m;
+    const steel = S.mat('#cdd1d6', { metal: 1, rough: 0.26, side: TH.DoubleSide }), sleeve = S.mat('#1c6b78', { rough: 0.34, coat: 0.8, side: TH.DoubleSide }), gasket = S.mat('#2f3a48', { rough: 0.6, side: TH.DoubleSide }), white = S.mat('#efede6', { rough: 0.75, coat: 0, side: TH.DoubleSide });
+    const alu = S.mat('#d3d6da', { metal: 0.92, rough: 0.34, side: TH.DoubleSide }), nickel = S.mat('#c6c2b8', { metal: 1, rough: 0.32, side: TH.DoubleSide }), ptc = S.mat('#3b3d42', { rough: 0.7, side: TH.DoubleSide }), cutS = S.mat('#9a9fa6', { metal: 0.7, rough: 0.5, side: TH.DoubleSide });
+    const add = (m, p = g, cast = true) => { m.castShadow = cast; m.receiveShadow = true; p.add(m); return m; };
+    // a turned part with a quarter cut away, and its section on the two cut planes
+    const turned = (pts, mat, capMat = mat) => {
+      add(new TH.Mesh(new TH.LatheGeometry(pts.map((q) => new TH.Vector2(Math.max(q[0], 1e-3) * K, q[1] * K)), 120, T0, CUT).rotateX(PI / 2), mat));
+      const sh = new TH.Shape(pts.map((q) => new TH.Vector2(q[0] * K, q[1] * K)));
+      add(new TH.Mesh(new TH.ShapeGeometry(sh).rotateX(PI / 2), capMat), g, false); add(new TH.Mesh(new TH.ShapeGeometry(sh).rotateX(PI / 2).rotateZ(-PI / 2), capMat), g, false);
     };
-    const setRoll = (tc) => {
-      for (const c of [...rollG.children]) { c.geometry.dispose(); rollG.remove(c); }
-      const q = roll(tc), p = q.pitch, tA = (2 * q.ta + CELL.cu) / 1000, tC = (2 * tc + CELL.al) / 1000, tS = CELL.sep / 1000;
-      band(CELL.ri, p, tA, 1.4, 59.6, mats.an); band(CELL.ri + tA, p, tS, 1.0, 60.0, mats.sepm); band(CELL.ri + tA + tS, p, tC, 2.0, 59.0, mats.cath); band(CELL.ri + tA + tS + tC, p, tS, 1.0, 60.0, mats.sepm);
-      S.invalidate();
+    // steel can (0.25 mm wall, beaded and crimped over the cap) inside a printed sleeve; z from 0 (bottom) to 65 mm
+    turned([[0, 0], [8.7, 0], [9.0, 0.3], [9.0, 59.4], [8.72, 59.75], [8.3, 60.15], [8.3, 60.55], [8.72, 60.95], [9.0, 61.3], [9.0, 64.0], [8.8, 64.35], [8.4, 64.5], [7.35, 64.5], [7.35, 64.25], [8.35, 64.25], [8.62, 64.1], [8.75, 63.85], [8.75, 61.4], [8.5, 61.1], [8.05, 60.7], [8.05, 60.0], [8.5, 59.55], [8.75, 59.25], [8.75, 0.45], [8.6, 0.3], [0, 0.3]], steel, cutS);
+    turned([[7.0, -0.16], [9.0, -0.16], [9.17, 0.05], [9.17, 64.2], [8.9, 64.62], [7.7, 64.72], [7.7, 64.58], [8.85, 64.46], [9.03, 64.12], [9.03, 0.1], [8.95, -0.03], [7.0, -0.03]], sleeve); turned([[4.6, 64.74], [7.7, 64.74], [7.7, 64.9], [4.6, 64.9]], white);
+    // the top: positive cap with vent holes, a ring that chokes the current when hot, the burst disc, and below it the
+    // perforated disc that the burst disc pulls away from when pressure builds; all sealed in a plastic gasket
+    turned([[0, 65.5], [2.9, 65.5], [3.35, 65.35], [3.6, 65.0], [4.3, 63.75], [4.6, 63.55], [7.25, 63.55], [7.25, 63.2], [4.45, 63.2], [4.05, 63.45], [3.3, 64.85], [3.1, 65.1], [2.8, 65.2], [0, 65.2]], steel, cutS);
+    { const im = new TH.InstancedMesh(new TH.CylinderGeometry(0.055, 0.055, 0.03, 20), ptc, 3), mx = new TH.Matrix4(), q = new TH.Quaternion(), n = new TH.Vector3(); [150, 230, 310].forEach((a, i) => { const t = (a * PI) / 180; n.set(Math.sin(t) * 0.87, -Math.cos(t) * 0.87, 0.49); mx.compose(new TH.Vector3(Math.sin(t) * 3.97 * K, -Math.cos(t) * 3.97 * K, 6.436), q.setFromUnitVectors(new TH.Vector3(0, 1, 0), n), new TH.Vector3(1, 1, 1)); im.setMatrixAt(i, mx); }); add(im, g, false); }
+    turned([[4.9, 62.8], [7.25, 62.8], [7.25, 63.18], [4.9, 63.18]], ptc);
+    turned([[0, 61.75], [1.3, 61.75], [3.4, 62.0], [4.7, 62.42], [7.25, 62.42], [7.25, 62.78], [4.6, 62.78], [3.3, 62.3], [1.3, 62.02], [0, 62.02]], alu, cutS);
+    turned([[3.9, 61.62], [5.6, 61.62], [5.6, 62.4], [4.75, 62.4], [3.9, 62.08]], gasket); turned([[0, 61.25], [5.6, 61.25], [5.6, 61.6], [0, 61.6]], alu, cutS);
+    turned([[5.9, 60.95], [8.0, 60.95], [8.72, 61.45], [8.72, 63.8], [8.3, 64.22], [7.3, 64.22], [7.3, 63.58], [7.95, 63.58], [7.95, 62.0], [7.3, 61.95], [5.9, 61.2]], gasket);
+    turned([[2.2, 60.35], [7.95, 60.35], [7.95, 60.55], [2.2, 60.55]], white); turned([[2.2, 0.55], [8.6, 0.55], [8.6, 0.75], [2.2, 0.75]], white);
+    // tabs, 4 mm wide: aluminum from the cathode up to the disc, nickel from the anode down to the can
+    const strip = (pts, mat, w = 4) => { const cv = new TH.CatmullRomCurve3(pts.map((p) => new TH.Vector3(p[0] * K, 0, p[1] * K)), false, 'centripetal'), n = 40, pos = [], idx = []; for (let i = 0; i <= n; i++) { const p = cv.getPoint(i / n); pos.push(p.x, 0.02, p.z, p.x, w * K, p.z); if (i < n) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } const ge = new TH.BufferGeometry(); ge.setAttribute('position', new TH.Float32BufferAttribute(pos, 3)); ge.setIndex(idx); ge.computeVertexNormals(); add(new TH.Mesh(ge, mat)); };
+    strip([[4.6, 58.5], [4.6, 60.4], [4.4, 60.9], [3.2, 60.85], [2.2, 60.95], [1.4, 61.22]], alu); strip([[8.2, 2.4], [8.2, 1.2], [7.7, 0.45], [5, 0.38], [0.6, 0.34]], nickel);
+    turned([[1.7, 1.2], [1.95, 1.2], [1.95, 59.8], [1.7, 59.8]], steel, cutS);                 // center pin, a thin steel tube
+    // ----- the jelly roll: its two cut faces carry a picture of the layers drawn to scale, micrometer by micrometer -----
+    const W = 4096, cv = document.createElement('canvas'); cv.width = W; cv.height = 4; const cx = cv.getContext('2d'), tex = new TH.CanvasTexture(cv); tex.colorSpace = TH.SRGBColorSpace; tex.anisotropy = 16; tex.generateMipmaps = true; tex.minFilter = TH.LinearMipmapLinearFilter; S.disposers.push(() => tex.dispose());
+    const faceM = S.mat('#ffffff', { rough: 0.72, coat: 0, map: tex, side: TH.DoubleSide }), z0 = 1.0, z1 = 59.9;
+    for (const f of [0, 1]) { const ge = new TH.PlaneGeometry((CELL.ro - CELL.ri) * K, (z1 - z0) * K).rotateX(PI / 2).translate(((CELL.ro + CELL.ri) / 2) * K, -0.0015, ((z0 + z1) / 2) * K); if (f) ge.rotateZ(-PI / 2).translate(0.0015, 0, 0); add(new TH.Mesh(ge, faceM)); }
+    add(new TH.Mesh(new TH.RingGeometry(CELL.ri * K, CELL.ro * K, 96, 1, 0, CUT).translate(0, 0, z1 * K), white)); add(new TH.Mesh(new TH.CylinderGeometry(CELL.ro * K, CELL.ro * K, (z1 - z0) * K, 96, 1, true, T0, CUT).rotateX(PI / 2).translate(0, 0, ((z0 + z1) / 2) * K), white));
+    // ----- the outer turn, unwound through the opening: anode, separator, cathode, separator, each cut a little longer -----
+    const mats = { an: S.mat('#2a2b2f', { rough: 0.78, coat: 0, side: TH.DoubleSide }), cath: S.mat('#26282d', { rough: 0.82, coat: 0, side: TH.DoubleSide }), sep: S.mat('#f4f2ec', { rough: 0.6, coat: 0.15, side: TH.DoubleSide }), cu: S.mat('#cf8350', { metal: 0.95, rough: 0.3, side: TH.DoubleSide }), al: alu };
+    const sm = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, NS = 300, dl = 0.2, line = []; { let x = CELL.ro - 0.25, y = 0; for (let i = 0; i <= NS; i++) { const s = i * dl, h = -PI / 2 + (PI / 2 - 0.16) * sm(s / 13) + 0.2 * sm((s - 18) / 22); line.push([x, y, h]); x += dl * Math.cos(h); y += dl * Math.sin(h); } }
+    const sheet = (off, s1, a, b, mat) => {     // a surface at a distance off (mm) in front of the outermost sheet, from the roll to the length s1
+      const pos = [], idx = [], n = Math.round(s1 / dl); for (let i = 0; i <= n; i++) { const [x, y, h] = line[i], d = off * (0.18 + 0.82 * sm((i * dl) / 14)); for (const z of [a, b]) pos.push((x + d * Math.sin(h)) * K, (y - d * Math.cos(h)) * K, z * K); if (i < n) { const q = 2 * i; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
+      const ge = new TH.BufferGeometry(); ge.setAttribute('position', new TH.Float32BufferAttribute(pos, 3)); ge.setIndex(idx); ge.computeVertexNormals(); return add(new TH.Mesh(ge, mat));
     };
-    const setSoc = (s) => { mats.an.color.set('#26272a').lerp(new TH.Color('#b88a2a'), s); mats.cath.color.set('#2b2d33').lerp(new TH.Color('#4a4e57'), 1 - s); S.invalidate(); };
-    lathe([[1.75, 1.2], [1.95, 1.2], [1.95, 60], [1.75, 60]], steel);                 // centre pin
+    sheet(0, 44, 1.0, 59.9, mats.sep); sheet(0.9, 38.4, 2.3, 58.6, mats.al); for (const d of [-0.1, 0.1]) sheet(0.9 + d, 34, 2.3, 58.6, mats.cath); sheet(1.8, 28.6, 1.0, 59.9, mats.sep); sheet(2.7, 22.4, 1.7, 59.2, mats.cu); for (const d of [-0.1, 0.1]) sheet(2.7 + d, 18, 1.7, 59.2, mats.an);
+    const at = (s, off) => { const [x, y, h] = line[Math.round(s / dl)]; return [(x + off * Math.sin(h)) * K, (y - off * Math.cos(h)) * K]; };
+    const lith = new TH.Color(), gray = new TH.Color('#33343a'), goldC = new TH.Color('#c0902c'); let cur = { tc: 70, s: 0.5 };
+    const paint = () => {
+      const q = roll(cur.tc), px = W / (CELL.ro - CELL.ri), um = px / 1000, anC = '#' + lith.copy(gray).lerp(goldC, cur.s).getHexString(); cx.fillStyle = '#f2f0ea'; cx.fillRect(0, 0, W, 4);
+      for (let k = 0; k * q.pitch < CELL.ro - CELL.ri; k++) { let x = k * q.pitch * px; for (const [w, c] of [[q.ta, anC], [CELL.cu, '#d88c55'], [q.ta, anC], [CELL.sep, '#f7f5ef'], [cur.tc, '#33363d'], [CELL.al, '#e3e6ea'], [cur.tc, '#33363d'], [CELL.sep, '#f7f5ef']]) { cx.fillStyle = c; cx.fillRect(x, 0, w * um, 4); x += w * um; } }
+      tex.needsUpdate = true; S.invalidate();
+    };
     S.add(g);
-    return { g, setRoll, setSoc, K };
+    return { g, K, at, setRoll(tc) { cur.tc = tc; paint(); }, setSoc(s) { cur.s = s; mats.an.color.copy(gray).lerp(goldC, s); paint(); } };
   }
   D['cell-jelly-roll'] = {
     three: true,
@@ -163,7 +172,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       const tc = v.tc, q = roll(tc), soc = v.soc / 100;
-      L.setText(st.cap1, T(tx`An 18650 cell, 18 mm across and 65 mm tall, cut open. Inside the steel can two coated foils and two plastic separators are wound together about \(${fmt(q.turns, 0)}\) times: a strip \(${fmt(q.len, 0)}\) mm long. The graphite side turns from gray to gold as lithium fills it; the cap carries a vent and a disc that breaks the circuit if pressure builds.`, tx`直径 18 mm、高さ 65 mm の 18650 セルの断面です。鋼の缶の中で、活物質を塗った 2 枚の箔と 2 枚の樹脂のセパレーターが一緒に約 \(${fmt(q.turns, 0)}\) 回巻かれています。長さ \(${fmt(q.len, 0)}\) mm の帯です。黒鉛の側は、リチウムで満たされるにつれて灰色から金色に変わります。蓋には、ガス抜き弁と、内圧が上がると回路を切る板があります。`));
+      L.setText(st.cap1, T(tx`An 18650 cell, 18 mm across and 65 mm tall, cut open. Inside the steel can two coated foils and two plastic separators are wound together about \(${fmt(q.turns, 0)}\) times: a strip \(${fmt(q.len, 0)}\) mm long, whose outer end is unwound here so that each layer shows. The coating ends short of the foil it sits on: copper under the graphite, aluminum under the oxide. The graphite turns from gray to gold as lithium fills it. Under the cap, a domed disc breaks the circuit if pressure builds, and bursts to vent it if it goes on rising. The unwound sheets are spread apart to be seen; everything else is to scale.`, tx`直径 18 mm、高さ 65 mm の 18650 セルの断面です。鋼の缶の中で、活物質を塗った 2 枚の箔と 2 枚の樹脂のセパレーターが一緒に約 \(${fmt(q.turns, 0)}\) 回巻かれています。長さ \(${fmt(q.len, 0)}\) mm の帯で、ここでは各層が見えるように外側の端をほどいています。塗布層は箔の端の手前で終わり、黒鉛の下に銅、酸化物の下にアルミニウムが見えます。黒鉛は、リチウムで満たされるにつれて灰色から金色に変わります。蓋の下のドーム形の板は、内圧が上がると回路を切り、さらに上がると破れてガスを逃がします。ほどいた層は見やすいように間隔を広げていますが、ほかはすべて実際の比率です。`));
       L.setText(st.cap2, T(tx`One turn of the winding, magnified: copper foil coated with graphite, separator, aluminum foil coated with the metal oxide, separator. On charge, lithium ions leave the oxide, cross the separator through the liquid electrolyte and slot between the graphite layers, while the electrons go round through the charger.`, tx`巻きの 1 周分を拡大した図です。黒鉛を塗った銅箔、セパレーター、金属酸化物を塗ったアルミニウム箔、セパレーターの順です。充電のとき、リチウムイオンは酸化物を出て、電解液を通ってセパレーターを横切り、黒鉛の層の間に入ります。その間、電子は充電器を通って回ります。`));
       st.g2.replaceChildren();
       const W = q.pitch * 1000, a = L.fig(st.g2, { x: [0, W], y: [0, 1], aspect: 0.36, maxH: 190, xlabel: T('thickness through one turn (µm)', '1 周分の厚さ方向（µm）'), grid: false, ticksY: [] });
@@ -174,10 +183,10 @@
       a.arrow([xc0 + tc * 0.3, 0.5], [xs0 - q.ta * 0.3, 0.5], { c: 'hl', w: 1.8 }); a.text((xs0 + xc0) / 2, 0.5, T('charge', '充電'), { small: true, dy: -10 });
       L.setText(st.cap3, T(tx`Capacity and resistance against the thickness of the coating, for the same can. A thick coating stores more per turn but there are fewer turns, less foil area, and ions have further to go: an energy cell. A thin coating gives up capacity for low resistance: a power-tool cell. Drag the gold point.`, tx`同じ缶で、塗布した層の厚さに対する容量と抵抗です。厚く塗ると 1 周あたりに蓄えられる量は増えますが、巻き数と箔の面積は減り、イオンの移動距離は伸びます。これがエネルギー重視のセルです。薄く塗ると、容量を譲る代わりに抵抗が下がります。これが電動工具用のセルです。金色の点をドラッグしてください。`));
       st.g3.replaceChildren();
-      const b = L.fig(st.g3, { x: [30, 120], y: [0, 1.08], aspect: 0.5, maxH: 240, xlabel: T('cathode coating thickness (µm)', '正極の塗布の厚さ（µm）'), ylabel: T('fraction of the largest value', '最大値に対する割合') });
+      const b = L.fig(st.g3, { x: [30, 120], y: [0, 1.25], pad: { l: st.c2.clientWidth < 520 ? 38 : 48, r: 20, t: 14, b: 44 }, aspect: 0.5, maxH: 240, xlabel: T('cathode coating thickness (µm)', '正極の塗布の厚さ（µm）'), ylabel: T('fraction of the largest value', '最大値に対する割合') });
       const capM = roll(120).cap, rM = roll(120).R;
       b.line(L.sample(30, 120, 90, (t) => roll(t).cap / capM), { c: 'c1', w: 2.6 }); b.line(L.sample(30, 120, 90, (t) => roll(t).R / rM), { c: 'c2', w: 2.6 });
-      b.handle(tc, q.cap / capM, { c: 'hl', axis: 'x', bounds: [30, 120, 0, 1.08], label: T('coating thickness', '塗布の厚さ'), onDrag: (xx) => ctx.set('tc', clamp(Math.round(xx / 2) * 2, 30, 120)) });
+      b.handle(tc, q.cap / capM, { c: 'hl', axis: 'x', bounds: [30, 120, 0, 1.25], label: T('coating thickness', '塗布の厚さ'), onDrag: (xx) => ctx.set('tc', clamp(Math.round(xx / 2) * 2, 30, 120)) });
       st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c1', label: T('capacity', '容量') }, { c: 'c2', label: T('internal resistance', '内部抵抗') }, { c: 'hl', kind: 'dot', label: T('lithium ions', 'リチウムイオン') }]);
       ctx.readout([
         { k: T('turns, strip length, coated area', '巻き数、帯の長さ、塗布面積'), v: tx`\(${fmt(q.turns, 1)},\ ${fmt(q.len, 0)}\ \mathrm{mm},\ ${fmt(q.area, 0)}\ \mathrm{cm^2}\)` },
@@ -186,12 +195,18 @@
         { k: T('internal resistance, sag at 10 A', '内部抵抗、10 A での電圧降下'), v: tx`\(${fmt(q.R * 1000, 0)}\ \mathrm{m\Omega},\ ${fmt(q.R * 10, 2)}\ \mathrm{V}\)`, tone: q.R * 10 > 0.5 ? 'warn' : 'good' },
       ], T('Cylindrical cells are wound because winding is fast: the strip is coated, dried and rolled at meters per second. The same layers stacked flat make the pouch cell in a phone.', '円筒形のセルが巻いて作られるのは、巻くのが速いからです。帯は毎秒数メートルの速さで塗布、乾燥、巻き取りされます。同じ層を平らに重ねたものが、スマートフォンのパウチ型セルです。'));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.15 : 1.0, maxH: 640, camera: [5.8, -13.6, 7.9], target: [0, 0, 3.3], fov: 30,
-        label: T('3D cutaway of a cylindrical lithium-ion cell. Drag to rotate.', '円筒形リチウムイオンセルの 3D 断面。ドラッグで回転できます。'),
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.1 : 1.0, maxH: 640, camera: [4.6, -17.2, 7.9], target: [1.3, 0, 3.3], fov: 29,
+        label: T('3D cutaway of a cylindrical lithium-ion cell with its winding partly unrolled. Drag to rotate.', '巻回体の一部をほどいた、円筒形リチウムイオンセルの 3D 断面。ドラッグで回転できます。'),
         init(S) {
-          st.flat = false; st.cell = buildCell(S); st.tc = null;
-          S.label(T('positive cap and vent', '正極の蓋とガス抜き弁'), [1.7, -1.3, 6.55], { small: true }); S.label(T('gasket', 'ガスケット'), [-1.7, 0, 6.2], { small: true }); S.label(T('jelly roll', '巻回体'), [1.6, -1.2, 3.6], { small: true });
-          S.label(T('steel can (negative)', '鋼の缶（負極）'), [-1.9, 0, 1.6], { small: true }); S.label(T('center pin', 'センターピン'), [1.5, -1.2, 5.4], { small: true }); S.label(T('sleeve', '外装フィルム'), [-1.8, 0, 4.2], { small: true });
+          st.flat = false; st.cell = buildCell(S); st.tc = null; const o = { small: true }, at = st.cell.at, sh = (s, off, z) => [...at(s, off), z], phone = (ctx.host.clientWidth || 900) < 560;
+          S.label(T('positive cap', '正極の蓋'), [0.1, 0, 7.35], { ...o, align: 'middle', to: [0.1, 0.05, 6.54] });
+          if (!phone) S.label(T('burst disc', '破裂板'), [1.6, -0.2, 7.2], { ...o, to: [0.3, -0.02, 6.19] });
+          if (!phone) S.label(T('gasket', 'ガスケット'), [-1.5, 0, 7.0], { ...o, align: 'end', to: [-0.02, -0.83, 6.3] });
+          S.label(T('steel can (negative)', '鋼の缶（負極）'), [-0.8, 0, -0.55], { ...o, align: 'middle', to: [0, -0.888, 0.9] });
+          if (!phone) S.label(T('center pin', 'センターピン'), [-1.55, 0, 4.4], { ...o, align: 'end', to: [0.02, -0.18, 4.2] });
+          S.label(T('graphite on copper', '銅箔に塗った黒鉛'), [1.75, -1.2, -0.5], { ...o, align: 'middle', to: sh(16, 2.8, 0.9) });
+          S.label(T('separator', 'セパレーター'), [2.75, -1.2, 6.6], { ...o, align: 'middle', to: sh(25, 1.8, 5.6) });
+          S.label(T('oxide on aluminum', 'アルミニウム箔に塗った酸化物'), [3.65, -1.2, -0.15], { ...o, align: 'middle', to: sh(32, 1.0, 1.1) });
         },
         update(S) { if (st.tc !== tc) { st.cell.setRoll(tc); st.tc = tc; } st.cell.setSoc(soc); },
         fallback() {
