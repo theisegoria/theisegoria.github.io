@@ -13,4 +13,6 @@ module.exports = (M, { ok, near }) => {
     const on = M.stop(100, r, true), off = M.stop(100, r, false), id = M.idealStop(100, r); ok(on.x < off.x, 'anti-lock stops shorter'); ok(on.x > id && on.x < 1.15 * id, 'anti-lock is close to, and never beats, the ideal'); near(off.x, (100 / 3.6) ** 2 / (2 * M.tyreMu(1, r) * 9.80665), 0.03 * off.x); ok(off.meanSlip > 0.95 && on.meanSlip < 0.3, 'locked wheels slide; controlled wheels roll'); }
   near(M.peakSlip(0), 0.12472, 1e-4); near(M.tyreMu(1, 0), 0.68990, 1e-4); near(M.idealStop(100, 0), 39.341, 0.01); near(M.stop(100, 0, true).x, 42.5, 0.4); near(M.stop(100, 0, false).x, 57.1, 0.4); near(M.stop(100, 1, true).x, 60.0, 0.6); near(M.stop(100, 2, false).x, 346, 3);
   near(M.stop(50, 0, false).x / M.stop(100, 0, false).x, 0.25, 0.03);
+  // pedal linkage: volume pushed out of the master cylinder equals volume taken by two calipers, and the lever angle gives back the travel with a push rod of fixed length
+  { const tr = M.mcTravel(54, 22); near(tr * 22 ** 2, 2 * 2 * M.CLEAR * 54 ** 2, 1e-9); for (const [c, m, i] of [[54, 22, 4], [66, 18, 6], [36, 28, 3]]) { const t = M.mcTravel(c, m), q = M.pedalAngle(t, i), a = M.PEDAL / i, x = -a * Math.sin(q), z = a - a * Math.cos(q); near(Math.hypot(x - (-M.ROD - t), z), M.ROD, 1e-9); ok(q > 0 && q < 0.7, 'pedal stays in its arc'); } }
 };

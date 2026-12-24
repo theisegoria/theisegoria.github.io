@@ -15,4 +15,6 @@ module.exports = (M, { ok, near }) => {
   const s = M.spool(3000, 1, 2); near(s.t90, 0.40, 0.01); near(s.goal, 2, 1e-12); near(s.tr[s.tr.length - 1][1], 1, 1e-6); for (let i = 1; i < s.tr.length; i++) ok(s.tr[i][1] >= s.tr[i - 1][1] - 1e-9, 'boost never falls during spool-up');
   near(M.spool(2000, 1, 2).t90, 1.99, 0.03); near(M.spool(2000, 0.7, 2).t90, 0.228, 0.01); ok(M.spool(3000, 0.7, 2).t90 < s.t90 && M.spool(3000, 1.3, 2).t90 > s.t90, 'smaller spools sooner'); ok(M.spool(4000, 1, 2).t90 < s.t90, 'more exhaust spools sooner');
   near(M.spool(1500, 1, 2).goal, 1.3631, 1e-3); near(M.spool(1500, 1, 2).tr.slice(-1)[0][1], 0.3631, 0.01);
+  // wastegate: shut below the threshold; above it the turbine, fed the rest of the exhaust, makes exactly what the compressor needs
+  { near(M.bypass(1300, 1, 2), 0, 1e-12); const f = M.bypass(3000, 1, 2), m = M.airflow(3000, 2); ok(f > 0 && f < 1, 'open at 3000 rpm'); near(M.turbineP(m * (1 - f), 1) / M.compP(m, 2), 1, 1e-9); ok(M.bypass(6000, 1, 2) > f, 'opens wider as the engine speeds up'); }
 };
