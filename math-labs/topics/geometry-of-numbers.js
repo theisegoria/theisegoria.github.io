@@ -371,6 +371,32 @@
     },
   };
 
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   /* ================= 3. Sphere packings in space (3D) ================= */
   const PKNAME = [['simple cubic (SC)', '単純立方格子（SC）'], ['body-centered cubic (BCC)', '体心立方格子（BCC）'], ['face-centered cubic (FCC)', '面心立方格子（FCC）'], ['hexagonal close packing (HCP)', '六方最密充塡（HCP）']];
   const PKSHORT = ['SC', 'BCC', 'FCC', 'HCP'];
@@ -428,7 +454,7 @@
       drawTop(st.g2);
       st.g3.replaceChildren();
       const fb = L.fig(st.g3, { x: [0, 1], y: [0.4, 4.6], aspect: 0.42, maxH: 200, xlabel: T('density', '密度'), ticksY: PKSHORT.map((s, i) => [4 - i, s]), ticksX: [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, '1']] });
-      PK.forEach((Q, i) => { const d0 = density(Q); fb.rect(0, 4 - i - 0.3, d0 * (i === lat ? rf ** 3 : 1), 0.6, { c: i === lat ? 'hl' : 'c1', fill: i === lat ? 'hl' : 'c1', fo: i === lat ? 0.85 : 0.35, w: 1 }); fb.text(d0 * (i === lat ? rf ** 3 : 1) + 0.015, 4 - i, fmt(d0 * (i === lat ? rf ** 3 : 1), 4), { anchor: 'start', small: true, dy: 4 }); });
+      PK.forEach((Q, i) => { const d0 = density(Q); fb.rect(0, 4 - i - 0.3, d0 * (i === lat ? rf ** 3 : 1), 0.6, { c: i === lat ? 'hl' : 'c1', fill: i === lat ? 'hl' : 'c1', fo: i === lat ? 0.85 : 0.35, w: 1 }); const dv = d0 * (i === lat ? rf ** 3 : 1); fb.text(dv < 0.735 && dv > 0.6 ? 0.755 : dv + 0.015, 4 - i, fmt(d0 * (i === lat ? rf ** 3 : 1), 4), { anchor: 'start', small: true, dy: 4 }); });
       fb.vline(Math.PI / Math.sqrt(18), { c: 'ink', w: 1.2, dash: '4 3' });
 
       st.leg.replaceChildren();
@@ -450,20 +476,21 @@
       const drawFlat = () => { st.v3.replaceChildren(); drawTop(st.v3); };
       const bead = 0.11;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.86, maxH: 560, camera: [6.0, -8.0, 7.6], target: [0, 0, 0.8], fov: 33,
+        host: st.v3, aspect: 0.86, maxH: 560, camera: [5.4, -8.2, 6.6], target: [0, 0, 0.8], fov: 32,
         label: T('3D sphere packing. Drag to rotate, drag the gold handle to change the radius.', '3D の球充塡。ドラッグで回転、金色のハンドルをドラッグすると半径が変わります。'),
         init(S) {
-          st.flat = false; st.S = S; st.key = null; st.mode = false;
+          st.flat = false; st.S = S; st.key = null;
           const THREE = S.THREE;
-          st.balls = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 40, 28), S.mat(new THREE.Color(1, 1, 1), { rough: 0.26, coat: 0.85, coatRough: 0.12 }), 200);
+          st.balls = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 48, 32), S.mat(new THREE.Color(1, 1, 1), { rough: 0.26, coat: 0.85, coatRough: 0.12 }), 200);
           st.balls.count = 0; st.balls.castShadow = true; st.balls.receiveShadow = true; st.balls.frustumCulled = false; S.add(st.balls);
           st.centre = S.sphere([0, 0, 0], 0.5, { c: '#c9ced4', metal: 0.95, rough: 0.16, coat: 0.4 });
           st.cell = new THREE.Mesh(new THREE.BufferGeometry(), S.mat('c4', { opacity: 0.2, rough: 0.35, coat: 0.3, side: THREE.DoubleSide }));
           st.cell.userData.noOcclude = true; S.add(st.cell);
           st.edges = S.lines([], { c: 'c4', w: 2.2, opacity: 0.95 });
           st.contacts = S.points([[0, 0, -50]], { c: 'hl', r: 0.045, max: 14, glow: 0.3, metal: 0.6, rough: 0.2 });
-          st.labels = [0, 1, 2, 3].map(() => S.label('', [0, 0, 0], { small: true }));
-          st.hdl = S.handle([0, 0, 1], { c: 'hl', r: 0.085, facing: true, label: tx`\(r\)`, onDrag: (q) => {
+          st.labels = [0, 1, 2, 3].map(() => S.label('', [0, 0, 0], { to: [0, 0, 0], dx: 0, dy: 10 }));
+          st.rl = S.label(tx`\(r\)`, [0, 0, 0], { align: 'middle', to: [0, 0, 0] });
+          st.hdl = S.handle([0, 0, 1], { c: 'hl', r: 0.085, facing: true, onDrag: (q) => {
             const c = st.cur, cz = c.sc.centre[2], r = clamp(Math.round(2 * (q.z - cz - 0.1) * 100) / 100, 0.3, 1);
             ctx.set('rf', r); return [0, 0, cz + r / 2 + 0.1];
           } });
@@ -485,14 +512,21 @@
           const showC = c.rf > 0.995 || c.cellMode;
           st.contacts.update(showC ? c.kis.contacts.map((q) => [q[0] * (c.cellMode ? c.rf : 1) / 2, q[1] * (c.cellMode ? c.rf : 1) / 2, cz + q[2] * (c.cellMode ? c.rf : 1) / 2]) : [[0, 0, -50]]);
           st.contacts.visible = showC;
-          for (let k = 0; k < 4; k++) {
-            const on = k < c.nL && !c.cellMode; st.labels[k].show(on);
-            if (on) st.labels[k].set([RXY + 0.9, -0.9, k * P0.dz], 'ABC'[P0.letter(k)]);
-          }
-          st.hdl.at([0, 0, cz + c.rf / 2 + 0.1]);
+          st.hdl.at([0, 0, cz + c.rf / 2 + 0.1]); st.rl.set([0, 0, cz + c.rf / 2 + 0.62]).point([0, 0, cz + c.rf / 2 + 0.1]);
           const key = c.lat + ':' + c.nL + ':' + c.cellMode;
-          if (st.mode !== c.cellMode) { st.mode = c.cellMode; if (c.cellMode) S.look([3.7, -4.9, cz + 3.2], [0, 0, cz], true); else S.look([6.0, -8.0, 7.6], [0, 0, 0.8], true); }
-          if (st.key !== key) { st.key = key; S.fitStage(); }
+          if (st.key !== key) {
+            st.key = key; S.fitStage();
+            const P = []; for (const q of c.cellMode ? [...c.vor.verts.map((w) => [w[0], w[1], w[2] + cz]), ...c.nbr.filter((n) => n.near).map((n) => n.p)] : c.sc.balls.map((b) => b.p)) { const h = c.cellMode ? 0.12 : 0.5; P.push([q[0] + h, q[1], q[2]], [q[0] - h, q[1], q[2]], [q[0], q[1] + h, q[2]], [q[0], q[1] - h, q[2]], [q[0], q[1], q[2] + h], [q[0], q[1], q[2] - h]); }
+            P.push([0, 0, cz + 1.05]);
+            const dir = c.cellMode ? [3.7, -4.9, 2.7] : [5.0, -8.2, 5.6]; frame(S, P, dir, c.cellMode ? [-0.88, 0.88, -0.8, 0.84] : [-0.92, 0.82, -0.8, 0.76]);
+            // each layer's letter stands to the right of its outermost sphere
+            const rl = Math.hypot(dir[0], dir[1]), rt = [-dir[1] / rl, dir[0] / rl], side = (b) => b.p[0] * rt[0] + b.p[1] * rt[1];
+            for (let k = 0; k < 4; k++) {
+              const on = k < c.nL && !c.cellMode; st.labels[k].show(on); if (!on) continue;
+              const score = (q) => side(q) + (k < c.nL - 1 ? 0.8 : 0) * (q.p[0] * dir[0] + q.p[1] * dir[1]) / rl, b = c.sc.balls.filter((q) => q.k === k).reduce((a, q) => (score(q) > score(a) ? q : a));   // the lower layers show only in front
+              const w = side(b), top = Math.max(...c.sc.balls.map(side)) + 0.95; st.labels[k].set([b.p[0] + rt[0] * (top - w), b.p[1] + rt[1] * (top - w), b.p[2]], tx`\(${'ABC'[P0.letter(k)]}\)`).point([b.p[0] + rt[0] * 0.42, b.p[1] + rt[1] * 0.42, b.p[2]]);
+            }
+          }
           S.invalidate();
         },
         fallback() { st.flat = true; drawFlat(); },

@@ -150,7 +150,7 @@
       f.line(pts, { c, w: wp, op: 0.6 });
       const tip = pt(phi0), tang = [-side * Math.sin(phi0), Math.cos(phi0)];
       head(tip, tang, wp, c);
-      f.text(cx, Math.min(P[1] - rho, P[1] - rr) - 0.05, tx`\(1-${side < 0 ? 'p' : 'q'}=${nm(stay, 2)}\)`, { c, small: true, dy: 12 });
+      f.text(cx + side * 0.2, Math.min(P[1] - rho, P[1] - rr) - 0.05, tx`\(1-${side < 0 ? 'p' : 'q'}=${nm(stay, 2)}\)`, { c, small: true, dy: f.small ? 17 : 14 });
     };
     loop(A, rA, -1, 1 - p, 'c1');
     loop(B, rB, 1, 1 - q, 'c2');
@@ -197,7 +197,7 @@
       const f = L.fig(ctx.host, { x: [0, N], y: [0, 1], aspect: 0.5, xlabel: T(tx`step \(n\)`, tx`ステップ \(n\)`) });
       const starts = [[1, 'c1', T(tx`start in \(A\)`, tx`\(A\) から開始`)], [0, 'c2', T(tx`start in \(B\)`, tx`\(B\) から開始`)], [0.5, 'c4', T('start half and half', '半々で開始')]];
       f.hline(pi, { c: 'ink', w: 1.6, dash: '6 4' });
-      f.text(N * 0.5, pi, tx`\(\pi(A)=${nm(pi, 3)}\)`, { anchor: 'middle', dy: pi > 0.85 ? 14 : -8, small: true });
+      f.text(0, pi, tx`\(\pi(A)=${nm(pi, 3)}\)`, { anchor: 'start', dx: 8, dy: pi > 0.85 ? 15 : -8, small: true });
       f.vline(n, { c: 'hl', w: 1.4, dash: '2 3' });
       for (const [a0, c] of starts) {
         const s = seriesA(a0, p, q, N);
@@ -266,6 +266,7 @@
       f.poly([tip, [tip[0] - h * u[0] + hw * nn[0], tip[1] - h * u[1] + hw * nn[1]], [tip[0] - h * u[0] - hw * nn[0], tip[1] - h * u[1] - hw * nn[1]]], { c, fill: true, fo: 0.9, w: 0 });
       return h;
     };
+    const curves = [];
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       const p = P[i][j]; if (p <= 1e-12) continue;
       const wpx = 1 + 4 * p, c = o.edge ? o.edge(i, j) : 'muted';
@@ -280,14 +281,27 @@
         continue;
       }
       const A = pos[i], B = pos[j], d = [B[0] - A[0], B[1] - A[1]], len = Math.hypot(...d), u = [d[0] / len, d[1] / len], nrm = [-u[1], u[0]];
-      const bend = 0.16 * len, ctrl = [(A[0] + B[0]) / 2 + nrm[0] * bend, (A[1] + B[1]) / 2 + nrm[1] * bend];
+      // bend each arrow just enough to pass clear of every other state (to its right only when no arrow comes back that way)
+      const mid = (b) => [(A[0] + B[0]) / 2 + nrm[0] * b * len, (A[1] + B[1]) / 2 + nrm[1] * b * len];
+      const clear = (b) => bez(A, mid(b), B, 40).every((q) => pos.every((c, k) => k === i || k === j || Math.hypot(q[0] - c[0], q[1] - c[1]) > R(k) + 0.14));
+      const bend = [0.16, 0.5, -0.16, 0.3, -0.3].filter((b) => b > 0 || P[j][i] <= 1e-12).find(clear) ?? 0.16, ctrl = mid(bend), sgn = Math.sign(bend);
       const pts = bez(A, ctrl, B, 50).filter((q) => Math.hypot(q[0] - A[0], q[1] - A[1]) > R(i) + 0.02 && Math.hypot(q[0] - B[0], q[1] - B[1]) > R(j) + 0.02);
       if (pts.length < 3) continue;
       const tip = pts[pts.length - 1], pre = pts[pts.length - 3], uu = [tip[0] - pre[0], tip[1] - pre[1]], ul = Math.hypot(...uu);
       const hl = 0.17 + 0.02 * wpx;
       f.line(pts.filter((q) => Math.hypot(q[0] - tip[0], q[1] - tip[1]) > hl * 0.8), { c, w: wpx, op: 0.75 });
       head(tip, [uu[0] / ul, uu[1] / ul], wpx, c);
-      if (o.labels) { const m = bez(A, ctrl, B, 2)[1]; f.text(m[0] + nrm[0] * 0.18, m[1] + nrm[1] * 0.18, fmt(p, 2), { small: true, c: 'muted', dy: 4 }); }
+      curves.push({ p, sgn, nrm, pts: bez(A, ctrl, B, 20) });
+    }
+    // each probability sits beside its own arrow, at the first spot clear of the other arrows, states and numbers
+    if (o.labels) {
+      const put = [];
+      for (const c of curves) {
+        const room = (q) => Math.min(...curves.filter((k) => k !== c).flatMap((k) => k.pts.map((z) => Math.hypot(z[0] - q[0], z[1] - q[1]) - 0.17)), ...put.map((z) => Math.hypot(z[0] - q[0], z[1] - q[1]) - 0.36), ...pos.map((z, k) => Math.hypot(z[0] - q[0], z[1] - q[1]) - R(k) - 0.2));
+        const spots = [10, 9, 11, 8, 12, 7, 13, 6, 14].flatMap((i) => [1, -1].map((s) => [c.pts[i][0] + s * c.sgn * c.nrm[0] * 0.2, c.pts[i][1] + s * c.sgn * c.nrm[1] * 0.2]));
+        const q = spots.find((z) => room(z) >= 0) ?? spots.reduce((a, b) => (room(b) > room(a) ? b : a)); put.push(q);
+        f.text(q[0], q[1], fmt(c.p, 2), { small: true, c: 'muted', dy: 4 });
+      }
     }
     for (let i = 0; i < n; i++) {
       f.circle(pos[i][0], pos[i][1], R(i), { c: col(i), fill: o.fill ? o.fill(i) : true, fo: o.fo ? o.fo(i) : 0.25, w: 2, dash: o.dash ? o.dash(i) : false });
@@ -298,7 +312,7 @@
   /* ---------- 4. classification of states ---------- */
   const POS6 = [[1.2, 3.2], [3.6, 3.6], [6.0, 3.2], [6.0, 0.9], [3.6, 0.5], [1.2, 0.9]];
   const POSRING = L.seq(6, (i) => [3.6 + 2.3 * Math.cos(Math.PI / 2 - i * Math.PI / 3), 2.05 + 1.65 * Math.sin(Math.PI / 2 - i * Math.PI / 3)]);
-  const POSLINE = L.seq(6, (i) => [0.6 + i * 1.2, 2.05 + (i % 2 ? 0.55 : -0.55)]);
+  const POSLINE = L.seq(6, (i) => [1.05 + i * 1.02, 2.05 + (i % 2 ? 0.65 : -0.65)]);
   const CCOL = ['c1', 'c2', 'c3', 'c4', 'muted', 'ink'];
   D['mc-classes'] = {
     render(ctx, v) {
@@ -307,7 +321,7 @@
       const row = L.h('div', 'lab-row', ctx.host);
       const c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.h('p', 'lab-cap', c1, T('The transition graph. Each communicating class has its own color; closed (recurrent) classes are filled, transient ones are drawn dashed.', '遷移グラフ。互いに到達可能な類ごとに色を変えています。閉じた（再帰的な）類は塗りつぶし、一時的な類は破線で描いています。'));
-      const f = L.fig(c1, { axes: false, x: [-0.2, 7.4], y: [-0.4, 4.5], equal: true, maxH: 330 });
+      const f = L.fig(c1, { axes: false, x: [-0.2, 7.4], y: [-0.3, 4.85], equal: true, maxH: 340 });
       drawGraph(f, pos, P, { colour: (i) => CCOL[C.cls[i]], edge: (i, j) => (C.cls[i] === C.cls[j] ? CCOL[C.cls[i]] : 'muted'), fo: (i) => (C.closed[C.cls[i]] ? 0.35 : 0.06), dash: (i) => (C.closed[C.cls[i]] ? false : '4 3'), labels: true });
       f.circle(pos[s0][0], pos[s0][1], 0.58, { c: 'hl', w: 2.5 });
       // P(X_n = j) as a heat map: states down, time across
@@ -330,6 +344,32 @@
     },
   };
 
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   /* ---------- 5. Polya's theorem: recurrence in 1 and 2 dimensions, transience in 3 (3D) ---------- */
   const FRET = (d) => (d < 3 ? 1 : 1 - 1 / G3inf());
   const LOGT = [[1, '1'], [2, '2'], [5, '5'], [10, '10'], [20, '20'], [50, '50']];
@@ -341,10 +381,10 @@
     [1, 2, 3].forEach((dd) => g.line(L.sample(2, N, 160, (n) => [n, Math.log10(Gpartial(dd, Math.floor(n)))]), { c: cs[dd - 1], w: dd === d ? 3 : 1.4, op: dd === d ? 1 : 0.5 }));
     const g3 = G3inf();
     g.hline(Math.log10(g3), { c: 'c1', w: 1.2, dash: '5 4' });
-    g.text(N, Math.log10(g3), tx`\(G_3(\infty)=${nm(g3, 4)}\)`, { anchor: 'end', dx: -4, dy: 14, small: true, c: 'c1' });
+    g.text(N, Math.log10(g3), tx`\(G_3(\infty)=${nm(g3, 4)}\)`, { anchor: 'end', dx: -4, dy: 18, small: true, c: 'c1' });
     const emp = [[0, 0]]; let c = 1; for (const t of st.w.retAt) { emp.push([t, Math.log10(c)]); c++; emp.push([t, Math.log10(c)]); } emp.push([N, Math.log10(c)]);
     g.line(emp, { c: 'hl', w: 2 });
-    g.text(N * 0.03, Math.log10(Gpartial(1, N)), '1D', { small: true, c: 'c2', anchor: 'start', dy: -6 });
+    [1, 2, 3].forEach((dd) => g.text(N, Math.log10(Gpartial(dd, N)), `${dd}D`, { small: true, c: cs[dd - 1], anchor: 'end', dy: -7 }));
   }
   function polyaGeom(d, w, n, sc) {   // lattice walk to scene coordinates: space-time for d = 1, 2
     return (p, t) => (d === 3 ? [p[0] * sc, p[1] * sc, p[2] * sc] : d === 2 ? [p[0] * sc, p[1] * sc, -2 + 4 * t / n] : [p[0] * sc, 0, -2 + 4 * t / n]);
@@ -390,9 +430,9 @@
       const drawAt = (u) => {
         const k = Math.max(1, Math.round(L.clamp(u, 0, 1) * N)), geo = st.geo;
         if (st.S && !st.flat) {
-          const S = st.S, segs = [], cols = [];
-          for (let t = 0; t < k; t++) { segs.push([geo(w.pts[t], t), geo(w.pts[t + 1], t + 1)]); cols.push(S.cmap.seq(0.05 + 0.6 * t / N)); }
-          st.path.update(segs, cols);
+          const S = st.S;
+          if (st.pk !== `${key}|${st.sc}`) { st.pk = `${key}|${st.sc}`; st.path.lay(w.pts.map((p, t) => geo(p, t)), st.sc); }
+          st.path.count = k;
           st.rets.update(w.retAt.filter((t) => t <= k).map((t) => geo([0, 0, 0], t)));
           st.head.at(geo(w.pts[k], k));
           S.invalidate();
@@ -405,15 +445,29 @@
       };
       if (!st.anim) st.anim = L.animator(st.bar, (dt, t, lab) => { const u = Math.min(1, t / DUR); drawAt(u); lab.textContent = u < 1 ? T(`step ${Math.round(u * st.w.pts.length - 1)}`, `ステップ ${Math.round(u * st.w.pts.length - 1)}`) : ''; return t < DUR; }, { autoplay: false, once: true, duration: DUR, initialT: DUR, playLabel: T('Play the walk', '歩行を再生') });
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.86, maxH: 470, camera: [3.7, -4.3, 2.6], target: [0, 0, 0], fov: 34,
+        host: st.v3, aspect: 0.86, maxH: 470, camera: [4.2, -4.9, 2.9], target: [0, 0, 0], fov: 32,
         init(S) {
-          st.flat = false; st.S = S;
-          st.path = S.lines([[[0, 0, 0], [0, 0, 0.001]]], { c: 'c1', opacity: 0.95, w: 1.6, colours: [S.cmap.seq(0.05)] });
+          st.flat = false; st.S = S; st.fk = null; st.pk = null;
+          // the walk: one instanced rod per step, laid out once per walk; playing it only changes how many are drawn
+          const TH = S.THREE, rod = new TH.CylinderGeometry(1, 1, 1, 7).rotateX(Math.PI / 2), bb = new TH.Box3(new TH.Vector3(-1, -1, -1), new TH.Vector3(1, 1, 1));
+          rod.computeBoundingBox = () => { rod.boundingBox = bb.clone(); };
+          st.path = new TH.InstancedMesh(rod, S.mat(new TH.Color(1, 1, 1), { rough: 0.45, coat: 0.25 }), 4000); st.path.frustumCulled = false; st.path.castShadow = true; S.add(st.path);
+          st.path.lay = (P, sc) => {
+            const M = new TH.Matrix4(), q = new TH.Quaternion(), z = new TH.Vector3(0, 0, 1), d3 = new TH.Vector3(), c = new TH.Vector3(), n = P.length - 1, r = L.clamp(0.15 * sc, 0.0085, 0.022);
+            bb.makeEmpty();
+            for (let t = 0; t < n; t++) {
+              const a = P[t], b = P[t + 1]; d3.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const len = d3.length(); c.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); bb.expandByPoint(c);
+              M.compose(c, q.setFromUnitVectors(z, d3.normalize()), new TH.Vector3(r, r, len + 1.6 * r)); st.path.setMatrixAt(t, M); st.path.setColorAt(t, S.cmap.seq(0.05 + 0.6 * t / n));
+            }
+            st.path.instanceMatrix.needsUpdate = true; st.path.instanceColor.needsUpdate = true;
+          };
           st.rets = S.points([], { c: 'hl', r: 0.05, max: 400 });
-          st.head = S.sphere([0, 0, 0], 0.06, { c: 'c1', glow: 0.4 });
+          st.head = S.sphere([0, 0, 0], 0.07, { c: 'c3' });
           st.axis = S.polyline([[0, 0, -2], [0, 0, 2]], { c: 'ink', opacity: 0.8, w: 2.2 });
           st.origin = S.sphere([0, 0, 0], 0.07, { c: 'ink' });
-          st.lo = S.label(T('origin', '原点'), [0, 0, 0], { small: true });
+          st.lo = S.label(T('origin', '原点'), [0, 0, 0], { small: true, align: 'end', to: [0, 0, 0] });
+          st.lt = S.label(T('target', '目標'), [0, 0, 0], { small: true, c: 'c2', to: [0, 0, 0] });
+          st.le = S.label('', [0, 0, 0], { small: true, c: 'c3', align: 'middle', to: [0, 0, 0] });
           st.floor = S.floor({ size: 2.2, n: 11, z: -2.3 });
           st.tline = S.polyline([[0, 0, -2], [0, 0, 2]], { c: 'c2', opacity: 0.55, w: 1.4 });
           st.th = S.handle([0, 0, -2], { c: 'c2', r: 0.08, facing: false, plane: [[0, 0, 1], [0, 0, -2]], bounds: [-2.2, 2.2, -2.2, 2.2], onDrag: (q) => {
@@ -431,9 +485,17 @@
           const dd = d, geo = st.geo, tgt = st.tgt[dd];
           st.dim = dd;
           st.axis.visible = dd < 3; st.origin.visible = dd === 3;
-          st.lo.set(dd === 3 ? [0, 0, 0] : [0, 0, -2]);
           st.floor.visible = dd < 3;
-          const base = dd === 3 ? geo(tgt, 0) : geo(tgt, 0);
+          const base = geo(tgt, 0), org = dd === 3 ? [0, 0, 0] : [0, 0, -2];
+          const fk = `${key}|${st.sc}`;
+          if (st.fk !== fk) {
+            const P = w.pts.filter((_, t) => t % 8 === 0).map((p, i) => geo(p, i * 8)); P.push(geo(w.pts[N], N), org, base);
+            if (dd < 3) for (const x of [-2.2, 2.2]) for (const y of [-2.2, 2.2]) P.push([x, y, -2.3]);
+            frame(S, P, dd === 3 ? [4.2, -4.9, 2.6] : dd === 2 ? [4.2, -4.9, 2.1] : [1.6, -5.6, 1.5], [-0.84, 0.84, -0.78, 0.8], st.fk?.[0] === fk[0]); st.fk = fk;
+          }
+          const beside = (it, q, dx, dy) => { const n = new S.THREE.Vector3(...q).project(S.camera); it.set(spot(S, L.clamp(n.x + dx, -0.9, 0.9), L.clamp(n.y + dy, -0.9, 0.9))).point(q); };
+          S.camera.updateMatrixWorld();
+          beside(st.lo, org, -0.2, 0.1); beside(st.lt, base, 0.2, dd === 3 ? -0.16 : -0.1); beside(st.le, geo(w.pts[N], N), 0.12, 0.13); st.le.set(null, T(`step ${N}`, `ステップ ${N}`));
           st.tline.visible = dd < 3;
           if (dd < 3) st.tline.update([geo(tgt, 0), geo(tgt, N)]);
           st.th.setPlane(dd === 3 ? [0, 0, 1] : [0, 0, 1], dd === 3 ? base : [0, 0, -2]);
@@ -480,7 +542,7 @@
       g.line(st.mix.d.map((x, k) => [k, lg(x)]), { c: 'c2', w: 1.6, op: 0.8 });
       g.line(dn.map((x, k) => [k, lg(x)]), { c: 'c1', w: 2.4 });
       g.hline(lg(0.25), { c: 'c3', w: 1, dash: '2 3' });
-      if (st.mix.tmix >= 0) { g.vline(st.mix.tmix, { c: 'c3', w: 1.2, dash: '2 3' }); g.text(st.mix.tmix, lg(0.25), tx`\(t_{\rm mix}=${st.mix.tmix}\)`, { small: true, c: 'c3', anchor: 'start', dx: 5, dy: -6 }); }
+      if (st.mix.tmix >= 0) { g.vline(st.mix.tmix, { c: 'c3', w: 1.2, dash: '2 3' }); const near = n > st.mix.tmix && n - st.mix.tmix < 7; g.text(near ? n : st.mix.tmix, -4.75, tx`\(t_{\rm mix}=${st.mix.tmix}\)`, { small: true, c: 'c3', anchor: 'start', dx: near ? 14 : 6 }); }
       g.vline(n, { c: 'hl', w: 1.6 });
       g.dot(n, lg(dn[n]), { c: 'hl', r: 5 });
       g.handle(n, ylo + 0.35, { c: 'hl', axis: 'x', snap: 1, bounds: [0, 40, ylo, 0], label: T('Step n', 'ステップ n'), onDrag: (x) => ctx.set('steps', x) });

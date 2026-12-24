@@ -159,7 +159,7 @@ export async function mountLab(canvas, opts = {}) {
   catch { ro.observe(canvas); }
 
   // ---- visibility: no frames while scrolled away or in a background tab.
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) schedule(); else stop(); }, { rootMargin: '100px' });
+  const io = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting;   /* the latest: a fast scroll queues several */ if (visible) schedule(); else stop(); }, { rootMargin: '100px' });
   io.observe(canvas);
   const onVis = () => { pageVisible = !document.hidden; if (pageVisible) schedule(); else stop(); };
   document.addEventListener('visibilitychange', onVis);

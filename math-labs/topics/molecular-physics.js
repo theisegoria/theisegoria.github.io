@@ -112,6 +112,32 @@
     g.text(2.0, -0.1026, T('exact', '厳密解'), { small: true, dx: 8, dy: 4, anchor: 'start', layer: 'main' });
     g.handle(R, anti ? Math.min(0.3, E.dEa) : E.dEb, { c: 'hl', axis: 'x', bounds: [0.6, 7, -1, 1], label: T('separation', '核間距離'), onDrag: (x) => ctx.set('R', clamp(Math.round(x * 20) / 20, 0.6, 7)) });
   }
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   D['mol-h2plus'] = {
     three: true,
     render(ctx, v) {
@@ -127,7 +153,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       const R = v.R, anti = Math.round(v.orb) === 1, E = lcao(R), bm = bondMin();
-      L.setText(st.cap1, T(tx`The electron of \(\mathrm{H_2^+}\) drawn as ${NPTS} sample positions from \(|\psi|^2\), colored by the sign of \(\psi\), with the two protons as dark spheres. Drag the gold proton along the axis to change the separation \(R\). In the bonding orbital the cloud fills the space between the nuclei; in the antibonding orbital a nodal plane cuts it in two and the lobes have opposite signs.`, tx`\(\mathrm{H_2^+}\) の電子を、\(|\psi|^2\) から抜き出した ${NPTS} 個の位置として描き、\(\psi\) の符号で色分けしています。2 つの陽子は暗い球です。金色の陽子を軸に沿ってドラッグすると、核間距離 \(R\) が変わります。結合性軌道では電子雲が原子核の間を満たし、反結合性軌道では節面が電子雲を 2 つに切り分け、2 つのローブは逆の符号をもちます。`));
+      L.setText(st.cap1, T(tx`The electron of \(\mathrm{H_2^+}\) drawn as ${NPTS} sample positions from \(|\psi|^2\), colored by the sign of \(\psi\). The two protons are the steel and gold spheres, drawn far larger than life. Drag the gold proton along the axis to change the separation \(R\). In the bonding orbital the cloud fills the space between the nuclei; in the antibonding orbital a nodal plane cuts it in two and the lobes have opposite signs.`, tx`\(\mathrm{H_2^+}\) の電子を、\(|\psi|^2\) から抜き出した ${NPTS} 個の位置として描き、\(\psi\) の符号で色分けしています。鋼色と金色の球が 2 つの陽子で、実際よりはるかに大きく描いています。金色の陽子を軸に沿ってドラッグすると、核間距離 \(R\) が変わります。結合性軌道では電子雲が原子核の間を満たし、反結合性軌道では節面が電子雲を 2 つに切り分け、2 つのローブは逆の符号をもちます。`));
       L.setText(st.cap2, T(tx`The wavefunction along the internuclear axis. Dashed: the two hydrogen 1s orbitals; solid: their normalized ${anti ? 'difference' : 'sum'}. ${anti ? 'Subtracting them forces a zero half-way between the nuclei.' : 'Adding them piles amplitude up between the nuclei.'}`, tx`核間軸に沿った波動関数です。破線は 2 つの水素の 1s 軌道、実線はその${anti ? '差' : '和'}を規格化したものです。${anti ? '引き算をすると、原子核の中間で必ず 0 になります。' : '足し合わせると、原子核の間で振幅が積み上がります。'}`));
       L.setText(st.cap3, T(tx`The energy \(\Delta E=E-E_{1s}\) against separation, measured from a hydrogen atom and a far-away proton, including the repulsion \(1/R\) of the nuclei. Blue: bonding, a well at \(R=${fmt(bm.R, 2)}\,a_0\). Orange: antibonding, repulsive everywhere. The hollow dot is the exact minimum of \(\mathrm{H_2^+}\). Drag the gold point to change \(R\).`, tx`エネルギー \(\Delta E=E-E_{1s}\) を核間距離に対して描いたものです。水素原子と遠くの陽子の状態を基準にし、原子核どうしの反発 \(1/R\) を含めています。青は結合性で、\(R=${fmt(bm.R, 2)}\,a_0\) に谷があります。オレンジは反結合性で、どこでも反発的です。白抜きの点は \(\mathrm{H_2^+}\) の厳密な最小点です。金色の点をドラッグすると \(R\) が変わります。`));
       axisPanels(st, ctx, v);
@@ -145,19 +171,19 @@
           ? T('Pushed closer than the minimum, the repulsion of the two protons wins.', '最小点より近づけると、2 つの陽子の反発が勝ちます。')
           : T('One shared electron is enough for a bond: the energy dips below that of a separate atom and proton. The simple sum of two atomic orbitals gets the depth about two thirds right; the exact molecule binds by 2.79 eV at 1.06 Å.', '共有された電子 1 個だけで結合ができます。エネルギーは、離れた原子と陽子の場合より低くなります。原子軌道 2 つの単純な和は、谷の深さを約 3 分の 2 まで正しく与えます。厳密な分子は 1.06 Å で 2.79 eV の結合エネルギーをもちます。'));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.85 : 0.5, maxH: 520, camera: [1.8, -16, 4.6], target: [0, 0, 0], fov: 30,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.85 : 0.5, maxH: 520, camera: [2.6, -14, 4.2], target: [0, 0, 0], fov: 26,
         label: T('3D electron cloud of the hydrogen molecular ion. Drag to rotate; drag the gold proton to change the bond length.', '水素分子イオンの 3D 電子雲。ドラッグで回転でき、金色の陽子をドラッグすると結合距離が変わります。'),
         init(S) {
-          st.flat = false;
-          st.pts = S.points([[0, 0, 0]], { max: NPTS, r: 0.042, colours: [S.colour('c1')], rough: 0.5, coat: 0.2 }); st.pts.castShadow = false;
-          const nuc = S.mat('#3a3f47', { metal: 0.3, rough: 0.25, coat: 0.9 });
-          st.pA = S.sphere([-1.25, 0, 0], 0.24, { c: '#3a3f47' }); st.pA.material = nuc;
+          st.flat = false; st.fk = null;
+          st.pts = S.points([[0, 0, 0]], { max: NPTS, r: 0.04, colours: [S.colour('c1')], rough: 0.5, coat: 0.2 }); st.pts.castShadow = false;
+          st.pA = S.sphere([-1.25, 0, 0], 0.26, { c: '#c9ced4', metal: 0.95, rough: 0.2, coat: 0.4 });
+          S.canvas.addEventListener('pointerup', () => setTimeout(() => { if (st.refit) st.ctx.redraw(); }, 0));   // refit the view once a drag ends
           st.axis = S.lines([[[-7.5, 0, 0], [7.5, 0, 0]]], { c: 'muted', opacity: 0.55 });
           st.node = S.disc([0, 0, 0], [1, 0, 0], 3.4, { c: 'c2', opacity: 0.16 }); st.node.castShadow = false;
           st.hB = S.handle([1.25, 0, 0], { c: 'hl', r: 0.26, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (p) => {
             const Rn = clamp(Math.round(Math.max(0.6, 2 * p.x) * 20) / 20, 0.6, 7); st.ctx.set('R', Rn); return [Rn / 2, 0, 0];
           } });
-          st.lab = { A: S.label(T('proton A', '陽子 A'), [-1.25, 0, -0.35], { small: true, align: 'middle', dy: 26 }), B: S.label(T('proton B (drag)', '陽子 B（ドラッグ）'), [1.25, 0, -0.35], { small: true, align: 'middle', dy: 26 }), node: S.label(T('nodal plane', '節面'), [0, 0, 3.4], { small: true, align: 'middle' }) };
+          st.lab = { A: S.label(T('proton', '陽子'), [0, 0, 0], { align: 'middle', dy: 8, to: [0, 0, 0] }), B: S.label(T('proton (drag)', '陽子（ドラッグ）'), [0, 0, 0], { align: 'middle', dy: 8, to: [0, 0, 0] }), node: S.label(T('nodal plane', '節面'), [0, 0, 0], { align: 'middle', dy: 8, to: [0, 0, 0] }) };
           st.key = '';
         },
         update(S) {
@@ -169,7 +195,12 @@
           }
           st.pA.at([-Rv / 2, 0, 0]); st.hB.at([Rv / 2, 0, 0]);
           st.node.visible = an; st.lab.node.show(an);
-          st.lab.A.set([-Rv / 2, 0, -0.35]); st.lab.B.set([Rv / 2, 0, -0.35]);
+          const fk = Rv.toFixed(3), drag = S.wrap.classList.contains('is-dragging');
+          if (st.fk !== fk && !drag) { const w = Rv / 2 + 3.6, h = 3.0, P = []; for (const x of [-w, w]) for (const y of [-1.6, 1.6]) for (const z of [-1.6, 1.6]) P.push([x, y, z]); for (const y of [-h, h]) P.push([0, y, 0], [0, 0, y]); frame(S, P, [2.6, -14, 4.2], [-0.95, 0.95, -0.9, 0.9], st.fk !== null); st.fk = fk; }
+          st.refit = drag;
+          S.camera.updateMatrixWorld();
+          const beside = (it, q, dx, ny) => { const n = new S.THREE.Vector3(...q).project(S.camera); it.set(spot(S, clamp(n.x + dx, -0.85, 0.85), ny)).point(q); };
+          const ny = (S.canvas.clientWidth || 900) < 560 ? 0.66 : 0.84; beside(st.lab.A, [-Rv / 2, 0, 0.1], -0.16, ny); beside(st.lab.B, [Rv / 2, 0, 0.1], 0.16, ny); beside(st.lab.node, [0, 0, -2.4], 0, -0.9);
           S.invalidate();
         },
         fallback() {

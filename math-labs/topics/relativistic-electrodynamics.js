@@ -92,6 +92,32 @@
   }
   const pm = (F, s) => tx`\left(\begin{smallmatrix}` + F.map((r) => r.map((x) => nt(x * s, 2)).join('&')).join(tx`\\`) + tx`\end{smallmatrix}\right)`;
 
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame3 = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   /* ================= 1. a current-carrying wire seen from the wire and from a moving charge ================= */
   const WL = 6, RW = 0.55, D0 = 0.5, AF = 2.72;   // half-length, radius, wire-frame spacing; AF faces the camera
   const ROWS_I = [[0.33, AF - 0.85], [0.33, AF], [0.33, AF + 0.85]], ROWS_E = [[0.42, AF - 0.42], [0.42, AF + 0.42], [0.12, AF]];
@@ -132,10 +158,11 @@
       ], T(tx`The force is \(\gamma\) times larger in the charge's frame, exactly as a transverse force must be for a particle at rest there. The drift speed shown changes the picture of the spacings, not \(\lambda'\), which depends only on the current.`, tx`電荷の系では力は \(\gamma\) 倍大きく、そこで静止している粒子への横向きの力はちょうどそうなるはずです。表示するドリフトの速さを変えると間隔の見え方は変わりますが、\(\lambda'\) は変わりません。\(\lambda'\) は電流だけで決まります。`));
       st.v = v;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.9 : 0.66, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [4.4, -15.6, 7.6] : [3.2, -11.2, 5.4], target: [0, -0.9, -0.2], fov: 34,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.82 : 0.62, maxH: 520, camera: [6.4, -11.4, 5.6], target: [0, -0.4, -0.2], fov: 30,
         label: T('3D copper wire cut open, with ions, electrons, a moving test charge and its fields. Drag to rotate.', '切り開いた 3D の銅線とイオン、電子、動く試験電荷とその場。ドラッグで回転できます。'),
         init(S) {
-          st.flat = false; const TH = S.THREE;
+          st.flat = false; st.fk = null; const TH = S.THREE;
+          S.canvas.addEventListener('pointerup', () => setTimeout(() => { if (st.refit) st.ctx.redraw(); }, 0));   // refit the view once a drag ends
           const pvc = S.mat('#2e5f9e', { rough: 0.45, coat: 0.5 }), cutFace = S.mat('#d8956a', { metal: 0.9, rough: 0.4 });
           const a0 = AF + 1.3, a1 = AF - 1.3 + TAU;   // keep the shell away from the camera
           S.surface((u, w) => { const x = -WL + 2 * WL * u, a = a0 + (a1 - a0) * w; return [x, RW * Math.cos(a), RW * Math.sin(a)]; }, { nu: 60, nv: 40, c: '#c27a4a', metal: 1, rough: 0.28 });
@@ -157,12 +184,12 @@
           st.vArrow = S.arrow([0, 0, 0], [0, 0, 0], { c: 'hl', r: 0.028, head: 0.2 });
           st.hq = S.handle([0, yq(1), 0], { c: 'hl', r: 0.14, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => {
             const r = clamp(Math.round(((-q.y - RW - 0.45) / 0.35) * 10) / 10, 0.5, 5); st.ctx.set('r', r); return [st.xq ?? 0, yq(r), 0]; } });
-          st.lq = S.label(T(tx`test charge \(q\)`, tx`試験電荷 \(q\)`), [0, yq(1), 0.35], { small: true });
-          S.label(T('positive ions', '正のイオン'), [-1.2, -0.1, RW + 0.1], { small: true, align: 'end' });
-          S.label(T('conduction electrons', '伝導電子'), [1.6, -0.2, RW + 0.12], { small: true });
-          if ((ctx.host.clientWidth || 900) >= 560) S.label(T('insulation', '被覆'), [-WL + 0.8, 0, RW + 0.3], { small: true, align: 'middle' });
-          st.lE = S.label(tx`\(\mathbf E'\)`, [3.6, -1.4, 0.9], { c: 'c2' });
-          st.lB = S.label(tx`\(\mathbf B\)`, [-3.6, 0, 1.5], { c: 'c3' });
+          const on = (row, x) => [x, row[0] * Math.cos(row[1]), row[0] * Math.sin(row[1])];
+          st.lq = S.label(T(tx`test charge \(q\)`, tx`試験電荷 \(q\)`), [0, 0, 0], { small: true, align: 'middle', dy: 26 });
+          st.lp = S.label(T('positive ions', '正のイオン'), [0, 0, 0], { small: true, align: 'middle', to: on(ROWS_I[1], -1.6) });
+          st.le = S.label(T('conduction electrons', '伝導電子'), [0, 0, 0], { small: true, align: 'middle', to: on(ROWS_E[0], 1.5) });
+          st.lE = S.label(tx`\(\mathbf E'\)`, [3.6, -1.4, 0.9], { c: 'c2', to: [0, 0, 0] });
+          st.lB = S.label(tx`\(\mathbf B\)`, [-3.6, 0, 1.5], { c: 'c3', align: 'middle' });
           st.t = 0;
           S.animate((dt) => { if (S.reduced()) return false; st.t += Math.min(dt, 0.05); st.place?.(); return true; });
         },
@@ -177,7 +204,7 @@
             const ip = [], ep = []; row(ROWS_I, w.sIon, w.wIon, ip, st.t); row(ROWS_E, w.sEle, w.wEle, ep, st.t);
             st.ions.update(ip); st.eles.update(ep);
             st.xq = frm ? 0 : ((((b2 * SP * st.t + 2.5) % 9) + 9) % 9) - 4.5;
-            const pq = [st.xq, -rq, 0]; st.hq.at(pq); st.lq.set([st.xq, -rq, 0.35]);
+            const pq = [st.xq, -rq, 0]; st.hq.at(pq); st.lq.set([st.xq, -rq, -0.12]);
             st.fArrow.set([st.xq, -rq + 0.16, 0], [0, Math.min(2.2, 0.9 * (frm ? Fw.Fp : Fw.F) / Fref), 0]);
             st.vArrow.set([st.xq + 0.16, -rq, 0], frm ? [0, 0, 0] : [1.4 * b2, 0, 0]);
             S.invalidate();
@@ -192,9 +219,18 @@
           const eLen = frm ? 0.42 * g2 * b2 : 0;
           st.eArrows.forEach((A, i) => {
             const x = i < 4 ? -3.6 : 3.6, a = AF + PI / 4 + ((i % 4) * PI) / 2, r0 = RW + 0.3 + eLen;
-            A.set([x, r0 * Math.cos(a), r0 * Math.sin(a)], [-eLen * Math.cos(a), -eLen * Math.sin(a), 0]); A.visible = eLen > 0.02;
+            A.set([x, r0 * Math.cos(a), r0 * Math.sin(a)], [0, -eLen * Math.cos(a), -eLen * Math.sin(a)]); A.visible = eLen > 0.02;
           });
-          st.lE.show(eLen > 0.02); st.lB.set([-3.6, 0, rq + 0.25]);
+          const ae = AF + PI / 4 + 1.5 * PI, re = RW + 0.3 + 0.6 * eLen;
+          st.lE.show(eLen > 0.02).set([3.6, (re + 0.2) * Math.cos(ae) + 0.5, (re + 0.2) * Math.sin(ae) + 0.75]).point([3.6, re * Math.cos(ae), re * Math.sin(ae)]); st.lB.set([-3.6, 0, rq + 0.08]);
+          const drag = S.wrap.classList.contains('is-dragging'), fk = rq.toFixed(2) + (frm ? 'q' : 'w');
+          if (st.fk !== fk && !drag) {
+            const P = [], h = Math.max(1.3, rq), ye = RW + 0.35 + eLen; for (const x of [-WL, WL]) for (let i = 0; i < 8; i++) P.push([x, 0.72 * Math.cos((i * PI) / 4), 0.72 * Math.sin((i * PI) / 4)]);
+            for (const x of [-3.6, 3.6]) for (let i = 0; i < 12; i++) { const q = Math.max(h, ye); P.push([x, q * Math.cos((i * PI) / 6), q * Math.sin((i * PI) / 6)]); } P.push([-4.5, -h - 0.3, 0], [4.5, -h - 0.3, 0]);
+            frame3(S, P, [6.4, -11.4, 5.4], [-0.95, 0.95, -0.84, 0.76], st.fk !== null); st.fk = fk;
+          }
+          st.refit = drag;
+          st.lp.set([-1.3, 0, Math.max(1.35, 0.62 * rq + 0.5)]); st.le.set([2.0, 0, Math.max(1.55, 0.62 * rq + 0.7)]);
           st.place();
         },
         fallback() {
@@ -247,24 +283,25 @@
         { k: T(tx`impulse \(\int E_\perp\,dt\)`, tx`力積 \(\int E_\perp\,dt\)`), v: b > 0 ? tx`\(2/\beta=${fmt(2 / b, 3)}\)` : tx`\(\infty\)` },
       ], T(tx`The peak of \(E_\parallel\) is \(0.385\) whatever the speed: only the transverse field sharpens into a flash.`, tx`\(E_\parallel\) のピークは速さによらず \(0.385\) です。閃光のように鋭くなるのは横の場だけです。`));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.74, maxH: 520, camera: [3.6, -8.6, 4.6], target: [0, 0.3, 0], fov: 34,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.78, maxH: 540, camera: [4.2, -10.4, 5.0], target: [0, 0, 0], fov: 30,
         label: T('3D field of a moving charge: field lines, a surface of equal field strength and magnetic rings. Drag to rotate.', '動く電荷の 3D の場：力線、場の強さが等しい面、磁場の輪。ドラッグで回転できます。'),
         init(S) {
           st.flat = false;
           st.q = S.sphere([0, 0, 0], 0.17, { c: 'pos', glow: 0.5 });
-          S.label(tx`\(+q\)`, [0, 0, 0.3], { c: 'pos' });
+          frame3(S, fib(120).map((q) => q.map((c) => c * RMAX)), [4.2, -10.4, 5.0], [-0.92, 0.92, -0.88, 0.88]);
+          st.lqq = S.label(tx`\(+q\)`, spot(S, -0.8, -0.6), { c: 'pos', align: 'middle', dy: 8, to: [0, 0, 0] });
           st.lines = S.lines([], { c: 'c1', opacity: 0.8, w: 1.7 });
           st.iso = S.surface(() => [0, 0, 0], { u: [0, PI], v: [0, TAU], nu: 72, nv: 72, c: 'c2', opacity: 0.34, rough: 0.35, coat: 0.6 });
           const r0 = 1 / Math.sqrt(E0), circ = (f2) => L.seq(96, (i) => [f2(i / 96), f2((i + 1) / 96)]);
           S.lines([...circ((s) => [r0 * Math.cos(s * TAU), r0 * Math.sin(s * TAU), 0]), ...circ((s) => [r0 * Math.cos(s * TAU), 0, r0 * Math.sin(s * TAU)])], { c: 'muted', opacity: 0.7, w: 1.2 });
           st.vel = S.arrow([VA0, 0, 0], [1, 0, 0], { c: 'hl', r: 0.035, head: 0.22 });
           st.hv = S.handle([VA0 + VAL * 0.8, 0, 0], { c: 'hl', r: 0.11, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (p) => { const bb = clamp(Math.round(((p.x - VA0) / VAL) * 100) / 100, 0, 0.99); st.ctx.set('beta', bb); return [VA0 + VAL * Math.max(bb, 0.06), 0, 0]; } });
-          S.label(tx`\(\mathbf v\)`, [VA0 + 1.2, 0, 0.22], { c: 'hl' });
+          st.lv = S.label(tx`\(\mathbf v\)`, [0, 0, 0], { c: 'hl', dx: 14, dy: 10 });
           st.bRings = [1.15, 1.95].map(() => S.tube([[0, 0, 0], [0, 0, 1e-3]], { c: 'c3', r: 0.022, closed: true }));
           st.bHeads = [1.15, 1.95].map(() => S.arrow([0, 0, 0], [0, 0, 0], { c: 'c3', r: 0.028, head: 0.2 }));
           st.obs = S.sphere([0, BOBS, 0], 0.12, { c: 'muted', rough: 0.4 });
           st.obsE = S.arrow([0, BOBS, 0], [0, 0, 0], { c: 'c2', r: 0.03, head: 0.2 });
-          st.lObs = S.label(T('observer', '観測者'), [0, BOBS, 0.25], { small: true });
+          st.lObs = S.label(T('observer', '観測者'), [0, BOBS, 1.1], { small: true, align: 'middle', to: [0, BOBS, 0] });
           S.lines([[[-3.4, BOBS, 0], [3.4, BOBS, 0]]], { c: 'muted', opacity: 0.45, w: 1 });
         },
         update(S, vv) {
@@ -276,7 +313,7 @@
           }
           st.lines.update(segs);
           st.iso.update((th, ph) => { const R = isoR(bb, th, E0); return [R * Math.cos(th), R * Math.sin(th) * Math.cos(ph), R * Math.sin(th) * Math.sin(ph)]; });
-          const tip = VA0 + VAL * Math.max(bb, 0.06); st.vel.set([VA0, 0, 0], [tip - VA0 - 0.05, 0, 0]); st.hv.at([tip, 0, 0]);
+          const tip = VA0 + VAL * Math.max(bb, 0.06); st.vel.set([VA0, 0, 0], [tip - VA0 - 0.05, 0, 0]); st.hv.at([tip, 0, 0]); st.lv.set([tip, 0, 0]);
           [1.15, 1.95].forEach((rr, k) => {
             st.bRings[k].update(L.seq(73, (i) => { const a = (i / 72) * TAU; return [0, rr * Math.cos(a), rr * Math.sin(a)]; }));
             // B = v x E for a positive charge moving along +x: counterclockwise seen from +x; at the top it points along -y
@@ -284,7 +321,7 @@
           });
           st.moveObs = (tau) => {
             const x = -bb * tau * BOBS, on = Math.abs(x) < 3.3; st.obs.visible = on; st.lObs.show(on);
-            const P = passPulse(bb, tau), m = Math.hypot(P[0], P[1]), s = 0.6 * Math.min(1, 2.2 / (0.6 * m + 1e-9)); st.obs.at([x, BOBS, 0]); st.lObs.set([x, BOBS, 0.25]);
+            const P = passPulse(bb, tau), m = Math.hypot(P[0], P[1]), s = 0.6 * Math.min(1, 2.2 / (0.6 * m + 1e-9)); st.obs.at([x, BOBS, 0]); st.lObs.set([x + 0.5, BOBS + 0.4, 1.0]).point([x, BOBS, 0.1]);
             st.obsE.set([x, BOBS, 0], on ? [P[1] * s, P[0] * s, 0] : [0, 0, 0]);
             S.invalidate();
           };
@@ -344,7 +381,7 @@
         { k: T(tx`energy radiated per turn \(U_0=e^2\beta^3\gamma^4/3\varepsilon_0R\)`, tx`1 周あたりの放射エネルギー \(U_0=e^2\beta^3\gamma^4/3\varepsilon_0R\)`), v: tx`\(${fmt(R.U0, 4)}\ \mathrm{keV}\)` },
       ], T(tx`Doubling the energy at a fixed field doubles the radius but multiplies the critical photon energy by four and the loss per turn by eight.`, tx`磁場を固定してエネルギーを 2 倍にすると、半径は 2 倍ですが、臨界光子エネルギーは 4 倍、1 周あたりの損失は 8 倍になります。`));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.95 : 0.74, maxH: 520, camera: (ctx.host.clientWidth || 900) < 560 ? [2.4, -14.2, 9] : [1.8, -9.4, 6.0], target: [1.3, -0.7, -0.2], fov: 34,
+        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 0.85 : 0.68, maxH: 520, camera: [0.6, -11, 7.4], target: [1.1, -0.4, 0], fov: 30,
         label: T('3D storage ring with bending magnets, an electron and its beamed radiation lobe. Drag to rotate.', '曲げ磁石をもつ 3D の蓄積リングと電子、前方に集中した放射。ドラッグで回転できます。'),
         init(S) {
           st.flat = false; const TH = S.THREE;
@@ -369,9 +406,11 @@
           // the beamline to the observer, tangent at psi = -pi/2, and the observer's box
           S.tube([[0.4, -RR, 0], [DET[0] - 0.25, -RR, 0]], { c: '#b9bec5', metal: 0.95, rough: 0.22, r: 0.05 });
           S.box([0.36, 0.5, 0.5], DET, { c: '#3a3f46', metal: 0, rough: 0.7, coat: 0.2 });
-          S.label(T('observer (far away)', '観測者（遠方）'), [DET[0] - 0.3, DET[1], 0.42], { small: true, align: 'end' });
-          S.label(T('bending magnet', '曲げ磁石'), [RR * Math.cos(0.25 * PI) + 0.3, RR * Math.sin(0.25 * PI), 0.65], { small: true });
-          st.e = S.sphere([0, -RR, 0], 0.09, { c: 'hl', glow: 1 });
+          { const P = []; for (let i = 0; i < 24; i++) for (const z of [-0.4, 0.4]) { const a = (i / 24) * TAU; P.push([(RR + 0.25) * Math.cos(a), (RR + 0.25) * Math.sin(a), z]); } for (const y of [-0.25, 0.25]) for (const z of [-0.25, 0.25]) P.push([DET[0] + 0.18, DET[1] + y, z]); frame3(S, P, (ctx.host.clientWidth || 900) < 560 ? [0.9, -9.4, 8] : [0.7, -10, 6.6], [-0.93, 0.93, -0.82, 0.8]); }
+          S.label(T('observer (far away)', '観測者（遠方）'), [DET[0] - 0.1, DET[1] + 0.5, 1.15], { small: true, align: 'middle', to: [DET[0], DET[1], 0.25] });
+          S.label(T('bending magnet', '曲げ磁石'), [RR * Math.cos(0.25 * PI) + 1.7, RR * Math.sin(0.25 * PI) + 0.5, 0.65], { small: true, align: 'middle', to: [(RR - 0.1) * Math.cos(0.25 * PI) + 0.1, (RR - 0.1) * Math.sin(0.25 * PI) + 0.1, 0.39] });
+          S.label(T('electron', '電子'), spot(S, 0, 0.0), { small: true, align: 'middle', to: [0, -RR, 0] }); st.leE = S.labels[S.labels.length - 1];
+          st.e = S.sphere([0, -RR, 0], 0.1, { c: 'hl', glow: 1 });
           st.lobe = S.surface(() => [0, 0, 0], { u: [0, 1], v: [0, TAU], nu: 90, nv: 48, c: 'c2', glow: 0.7, opacity: 0.7, rough: 0.4 });
           st.cone = S.lines([], { c: 'hl', opacity: 0.9, w: 1.6 });
 
@@ -380,7 +419,7 @@
           const gg = vv.g, bb = Math.sqrt(1 - 1 / (gg * gg)), fmax = synchF(bb, 0, 0);
           st.moveE = (psi) => {
             const p = [RR * Math.cos(psi), RR * Math.sin(psi), 0], e1 = [-Math.sin(psi), Math.cos(psi), 0], e2 = [-Math.cos(psi), -Math.sin(psi), 0], e3 = [0, 0, 1];
-            st.e.at(p);
+            st.e.at(p); st.leE.set([p[0] * 0.45, p[1] * 0.45, 0.3]).point([p[0], p[1], 0.06]);
             st.lobe.update((u, ph) => {
               const th = PI * u ** 3, r = (LOBE * synchF(bb, th, ph)) / fmax, s = Math.sin(th), c = Math.cos(th);
               return [0, 1, 2].map((i) => p[i] + r * (c * e1[i] + s * (Math.cos(ph) * e2[i] + Math.sin(ph) * e3[i])));

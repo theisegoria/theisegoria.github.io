@@ -137,6 +137,32 @@
   const HAL = Array.from({ length: 400 }, (_, i) => [halton(i + 1, 2), halton(i + 1, 3)]);
   const kV = (x) => x / 1000;
 
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   /* ================= 1. dielectric slab in a capacitor ================= */
   // scene units: 1 = 5 cm across the plates; the 1 cm gap is drawn as 0.8 (four times its true scale)
   const GAP = 0.8, PT = 0.07;
@@ -202,7 +228,7 @@
 
       // ---- the scene ----
       L.view3d(ctx, v, {
-        host: st.v3, aspect: ctx.host.clientWidth < 520 ? 0.95 : 0.72, maxH: 520, camera: ctx.host.clientWidth < 520 ? [0.5, -9.2, 2.7] : [0.2, -6.4, 1.9], target: [0.75, 0, 0.25], fov: 34,
+        host: st.v3, aspect: ctx.host.clientWidth < 520 ? 0.85 : 0.64, maxH: 520, camera: [0.6, -7.6, 2.6], target: [0.75, 0, 0.25], fov: 30,
         label: T('3D view of a parallel-plate capacitor with a dielectric slab, its field lines and charges. Drag the gold handle to slide the slab; drag elsewhere to turn the view.', '誘電体の板を入れた平行板コンデンサーと、その力線と電荷の 3D 表示。金色のハンドルで誘電体を動かし、それ以外の場所をドラッグすると視点が回ります。'),
         init(S) {
           st.flat = false;
@@ -210,10 +236,11 @@
           st.top = S.box([2, 2, PT], [0, 0, GAP + PT / 2], { c: '#c7ccd2', ...alu });
           st.bot = S.box([2, 2, PT], [0, 0, -PT / 2], { c: '#c7ccd2', ...alu });
           // terminal posts on the plates
-          S.tube([[-1, 0.6, GAP + PT / 2], [-1.4, 0.6, GAP + PT / 2], [-1.4, 0.6, GAP + 0.45]], { r: 0.025, c: '#b87333', metal: 0.9, rough: 0.3 });
-          S.tube([[-1, 0.6, -PT / 2], [-1.4, 0.6, -PT / 2], [-1.4, 0.6, -0.5]], { r: 0.025, c: '#b87333', metal: 0.9, rough: 0.3 });
-          st.lblV = S.label('', [-1.4, 0.6, GAP + 0.5], { c: 'pos', align: 'middle' });
-          S.label('0 V', [-1.4, 0.6, -0.5], { c: 'neg', align: 'middle', dy: 24 });
+          S.tube([[-1, -0.6, GAP + PT / 2], [-1.4, -0.6, GAP + PT / 2], [-1.4, -0.6, GAP + 0.45]], { r: 0.025, c: '#b87333', metal: 0.9, rough: 0.3 });
+          S.tube([[-1, -0.6, -PT / 2], [-1.4, -0.6, -PT / 2], [-1.4, -0.6, -0.5]], { r: 0.025, c: '#b87333', metal: 0.9, rough: 0.3 });
+          { const P = []; for (const y of [-1, 1]) for (const z of [-PT, GAP + PT]) P.push([-1, y, z], [1, y, z]); for (const y of [-1, 1]) P.push([3.12, y, 0], [3.12, y, 0.6 * GAP]); P.push([-1.5, -0.6, GAP + 0.75], [-1.5, -0.6, -0.65]); frame(S, P, [0.9, -7.6, 2.7], [-0.92, 0.92, -0.8, 0.84]); }
+          st.lblV = S.label('', [-1.4, -0.6, GAP + 0.5], { c: 'pos', align: 'middle' });
+          S.label(tx`\(0\ \mathrm V\)`, [-1.4, -0.6, -0.5], { c: 'neg', align: 'middle', dy: 24 });
           st.slab = S.box([2, 1.96, 1], [0, 0, 0.5], { c: '#e9dcc0', opacity: 0.5, rough: 0.35, coat: 0.6 });
           st.slab.castShadow = false;
           st.lines = S.lines([], { c: 'c1', w: 1.7, opacity: 0.9 });
@@ -221,7 +248,8 @@
           st.hdl = S.handle([3, -1, 0.2], { c: 'hl', r: 0.075, plane: [[0, 1, 0], [0, -1, 0]], onDrag: (q) => {
             const ins = clamp(Math.round(((3 - q.x) / 2) * 100) / 100, 0, 1); ctx.set('ins', ins); return [3 - 2 * ins, -1, (st.c.t * GAP) / 2];
           } });
-          st.lblE = S.label(tx`\(\varepsilon_r\)`, [2, -1, 0.2], { c: 'ink', math: true, small: true });
+          st.hdl.castShadow = false;
+          st.lblE = S.label(tx`\(\varepsilon_r\)`, [2, -1, 0.2], { c: 'ink', align: 'middle', to: [2, 0, 0.2] });
         },
         update(S) {
           const cc = st.c, g2 = slabGeometry(cc), x0 = 1 - 2 * cc.ins, h = cc.t * GAP;
@@ -230,8 +258,8 @@
           const pc = S.colour('pos'), nc = S.colour('neg');
           st.beads.update(g2.beads.map((b) => b.p), g2.beads.map((b) => (b.q > 0 ? pc : nc)), g2.beads.map((b) => b.r));
           if (!S.wrap.classList.contains('is-dragging')) st.hdl.at([3 - 2 * cc.ins, -1, h / 2]);
-          st.lblV.set(null, `${fmt(cc.V, 1)} V`);
-          st.lblE.set([Math.min(2.6, x0 + 1.7), -1, h + 0.08], tx`\(\varepsilon_r=${fmt(cc.er, 1)}\)`);
+          st.lblV.set(null, tx`\(${fmt(cc.V, 1)}\ \mathrm V\)`);
+          const xe = Math.max(1.25, x0 + 1.6); st.lblE.set([xe + 0.1, 0.4, GAP + 0.62], tx`\(\varepsilon_r=${fmt(cc.er, 1)}\)`).point(cc.ins < 0.96 ? [xe, 0.1, h] : [0.99, -0.99, h * 0.6]);
           S.invalidate();
         },
         fallback() {
@@ -368,7 +396,7 @@
         st.leg = L.h('div', '', st.frame);
       }
       const nm = MATNAME[Math.round(v.mat)];
-      L.setText(st.cap1, T(tx`A Rowland ring: a ring of ${nm[0]}, mean radius 5 cm, wound with 200 turns of copper wire. The current \(I\) makes a field \(H=NI/2\pi R\) around the ring, the metal's domains line up with it, and the flux density inside is \(B=\mu_0(H+M)\). A quarter of the ring is cut away to show the flux (blue, one line for each step of \(B\), arrows along \(B\)); the model is the closed ring.`, tx`ローランドリングです。平均半径 5 cm の${nm[1]}の環に、銅線を 200 回巻いてあります。電流 \(I\) は環に沿って \(H=NI/2\pi R\) の場をつくり、金属の磁区がそれにそろい、内部の磁束密度は \(B=\mu_0(H+M)\) になります。内部の磁束（青。\(B\) の一定の大きさごとに 1 本、矢印は \(B\) の向き）が見えるように環の 4 分の 1 を切り取ってありますが、モデルは閉じた環です。`));
+      L.setText(st.cap1, T(tx`A Rowland ring: a ring of ${nm[0]}, mean radius 5 cm, wound with 200 turns of copper wire (fewer are drawn). The current \(I\) makes a field \(H=NI/2\pi R\) around the ring, the metal's domains line up with it, and the flux density inside is \(B=\mu_0(H+M)\). A quarter of the ring is cut away to show the flux (blue, one line for each step of \(B\), arrows along \(B\)); the model is the closed ring.`, tx`ローランドリングです。平均半径 5 cm の${nm[1]}の環に、銅線を 200 回巻いてあります（図では巻き数を減らして描いています）。電流 \(I\) は環に沿って \(H=NI/2\pi R\) の場をつくり、金属の磁区がそれにそろい、内部の磁束密度は \(B=\mu_0(H+M)\) になります。内部の磁束（青。\(B\) の一定の大きさごとに 1 本、矢印は \(B\) の向き）が見えるように環の 4 分の 1 を切り取ってありますが、モデルは閉じた環です。`));
       L.setText(st.cap2, T(tx`The \(B\)-\(H\) loop as the current swings between \(\pm I_{\max}\) (Jiles–Atherton model). The dashed curve is the first magnetization from the demagnetized state. Where the loop crosses \(H=0\) the ring keeps the remanence \(B_r\) with no current at all; it takes the reverse field \(H_c\), the coercivity, to bring \(B\) back to zero. Drag the gold point around the loop.`, tx`電流を \(\pm I_{\max}\) の間で振ったときの \(B\)-\(H\) ループです（ジャイルズ・アサートン模型）。破線は、消磁した状態からの初磁化曲線です。ループが \(H=0\) を横切るところでは、電流がまったくなくても環に残留磁束密度 \(B_r\) が残ります。\(B\) を 0 に戻すには、逆向きの場 \(H_c\)、すなわち保磁力が必要です。金色の点をループに沿ってドラッグしてください。`));
 
       // ---- the loop ----
@@ -390,7 +418,7 @@
       st.apply = (ph) => { st.phase = ph; if (st.S && !st.flat) st.upd(st.S); };
       st.anim = L.animator(st.ah, (dt, t, lab) => {
         const u = Math.min(1, t / 7), ph = v.ph + 360 * u; drawPhase(ph); st.apply(ph);
-        const q = loopAt(lp, ph); lab.textContent = `H = ${(q[0] / 1000).toFixed(2)} kA/m`; return u < 1;
+        const q = loopAt(lp, ph); L.setText(lab, tx`\(H=${(q[0] / 1000).toFixed(2)}\ \mathrm{kA/m}\)`); return u < 1;
       }, { autoplay: false, once: true, initialT: 99, playLabel: T('Run one cycle', '1 周期まわす') });
 
       st.leg.replaceChildren();
@@ -406,7 +434,7 @@
 
       // ---- the scene ----
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.8, maxH: 520, camera: [2.2, -3.0, 2.6], target: [0, 0, -0.05], fov: 34,
+        host: st.v3, aspect: 0.8, maxH: 520, camera: [2.5, -3.4, 2.9], target: [0, 0, -0.05], fov: 30,
         label: T('3D view of a steel ring wound with copper wire, cut away to show the magnetic flux inside. Drag to turn the view.', '銅線を巻いた鋼の環の 3D 表示。内部の磁束が見えるように切り取ってあります。ドラッグで視点が回ります。'),
         init(S) {
           st.flat = false; st.S = S;
@@ -420,14 +448,15 @@
           st.flux = FLUX.map(([rho, a]) => S.tube((t) => { const u = -0.12 + (CUT + 0.24) * t; return [(RR + rho * Math.cos(a)) * Math.cos(u), (RR + rho * Math.cos(a)) * Math.sin(u), rho * Math.sin(a)]; }, { n: 50, r: 0.011, c: 'c1' }));
           const cg = new THREE.ConeGeometry(0.03, 0.085, 16), cm = S.mat('c1', { rough: 0.3 });
           st.cones = FLUX.map(([rho, a]) => { const m = new THREE.Mesh(cg, cm), u = CUT / 2; m.position.set((RR + rho * Math.cos(a)) * Math.cos(u), (RR + rho * Math.cos(a)) * Math.sin(u), rho * Math.sin(a)); S.add(m); return m; });
-          st.lblB = S.label('', [RR * Math.cos(CUT / 2) + 0.05, RR * Math.sin(CUT / 2) + 0.05, rr + 0.18], { c: 'c1', align: 'middle' });
-          st.lblI = S.label('', [-0.1, 0.05, 0.05], { c: 'c2', align: 'middle' });
+          { const P = [], q = rr + 0.05; for (let i = 0; i < 28; i++) for (let j = 0; j < 8; j++) { const u = (i / 28) * TAU, w = (j / 8) * TAU; P.push([(RR + q * Math.cos(w)) * Math.cos(u), (RR + q * Math.cos(w)) * Math.sin(u), q * Math.sin(w)]); } frame(S, P, [2.5, -3.4, 2.9], [-0.92, 0.92, -0.78, 0.68]); }
+          st.lblB = S.label('', spot(S, 0.6, 0.64), { c: 'c1', align: 'middle', dy: 8, to: [RR * Math.cos(CUT * 0.62), RR * Math.sin(CUT * 0.62), 0.05] });
+          const iu = 2.5; st.lblI = S.label('', spot(S, -0.55, 0.86), { c: 'c2', align: 'middle', dy: 8, to: [(RR + rr * 0.3) * Math.cos(iu), (RR + rr * 0.3) * Math.sin(iu), rr + 0.03] });
           st.upd = (S2) => {
             const q = loopAt(st.lp, st.phase), B = MU0 * (q[0] + q[1]), Bref = MU0 * (st.p.Ms + st.p.Href * 3), k = Math.round((FLUX.length * Math.abs(B)) / Bref);
             const tdir = new THREE.Vector3(-Math.sin(CUT / 2), Math.cos(CUT / 2), 0).multiplyScalar(B >= 0 ? 1 : -1);
             st.flux.forEach((m, i) => { m.visible = i < k; });
             st.cones.forEach((m, i) => { m.visible = i < k; m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tdir); });
-            st.lblB.set(null, `B = ${fmt(B, 2)} T`); st.lblI.set(null, `I = ${fmt(currentFor(q[0]), 2)} A`);
+            st.lblB.set(null, tx`\(B=${fmt(B, 2)}\ \mathrm T\)`); st.lblI.set(null, tx`\(I=${fmt(currentFor(q[0]), 2)}\ \mathrm A\)`);
             S2.invalidate();
           };
         },

@@ -69,6 +69,32 @@
     },
   };
 
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   // ---------- 2. geodesics on a torus ----------
   const TR = 2, Tr = 0.8;
   const rho = (vv) => TR + Tr * Math.cos(vv);
@@ -119,7 +145,7 @@
       f.dot(s0[0], s0[1], { c: 'ink', r: 5.5 });
       }
       // right: the coordinate chart
-      L.setText(L.h('p', 'lab-cap', c2), T(tx`The same curves in the \((u,v)\) chart. The coordinate line is straight here; the geodesic is not.`, tx`同じ曲線を \((u,v)\) 座標で表示。座標直線はここでは直線ですが、測地線は曲がります。`));
+      L.setText(L.h('p', 'lab-cap', c2), T(tx`The same curves in the chart, \(u\) across and \(v\) upward, where \(v\) is the angle around the tube. The coordinate line is straight here; the geodesic is not.`, tx`同じ曲線の座標表示です。横が \(u\)、縦が管のまわりの角 \(v\) です。座標直線はここでは直線ですが、測地線は曲がります。`));
       const g = fig(c2, { x: [0, TAU], y: [-PI, PI], aspect: 0.8, maxH: 380, xlabel: T(tx`\(u\) (around the axis)`, tx`\(u\)（軸のまわり）`), ticksX: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2'], [TAU, '2π']], ticksY: [[-PI, '−π'], [-PI / 2, '−π/2'], [0, '0'], [PI / 2, 'π/2'], [PI, 'π']] });
       g.raster((x, y) => Kt(y) / 1.05 * 0.8, { cmap: 'div', res: 4 });
       const chart = (pts, o) => { let seg = [], last = null; pts.forEach(([u, vv]) => { const q = [wrapU(u), wrap(vv)]; if (last && (Math.abs(q[0] - last[0]) > PI || Math.abs(q[1] - last[1]) > PI)) { if (seg.length > 1) g.line(seg, o); seg = []; } seg.push(q); last = q; }); if (seg.length > 1) g.line(seg, o); };
@@ -127,7 +153,6 @@
       chart(Cl, { c: 'c2', w: 2 });
       chart(C, { c: 'hl', w: 2.6 });
       g.dot(0, v0, { c: 'ink', r: 5.5 });
-      g.text(TAU, PI, T(tx`\(v\) (around the tube)`, tx`\(v\)（管のまわり）`), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: 14 });
       g.text(TAU, 0, T('outer equator', '外側の赤道'), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: -5 });
       g.text(TAU, -PI, T('inner equator', '内側の赤道'), { anchor: 'end', small: true, c: 'ink', dx: -4, dy: -5 });
       const aU = 2 * (-Tr * Math.sin(v0) / rho(v0)) * up0 * vp0, aV = rho(v0) * Math.sin(v0) / Tr * up0 * up0;
@@ -160,22 +185,25 @@
       const st = geoFrame(ctx);
       st.draw3d = () => {};
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.82, maxH: 420, camera: [4.2, -5.6, 4.6], fov: 34,
+        host: st.v3, aspect: 0.82, maxH: 420, camera: [5.2, -6.4, 6.4], fov: 32,
         init(S) {
-          st.flat = false;
-          S.surface((u, vv) => X3(u, vv), { u: [0, TAU], v: [-PI, PI], nu: 120, nv: 60, colour: (u, vv) => S.cmap.div(Kt(vv) / 1.05 * 0.9), rough: 0.55, coat: 0.2, wire: true, wireEvery: 8, wireEveryV: 6 });
-          st.geo = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.045, glow: 0.35 });
+          st.flat = false; st.fk = null;
+          S.surface((u, vv) => X3(u, vv), { u: [0, TAU], v: [-PI, PI], nu: 160, nv: 72, colour: (u, vv) => S.cmap.div(Kt(vv) / 1.05 * 0.9), rough: 0.55, coat: 0.2, wire: true, wireEvery: 8, wireEveryV: 6 });
+          st.geo = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.042, glow: 0.2 });
           st.coord = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c2', r: 0.03 });
           st.start = S.sphere([0, 0, 0], 0.085, { c: 'ink' });
-          S.label(T(tx`outer equator, \(K>0\)`, tx`外側の赤道、\(K>0\)`), [TR + Tr, 0, 0.1], { small: true, align: 'end' });
-          S.label(T(tx`inner equator, \(K<0\)`, tx`内側の赤道、\(K<0\)`), [-(TR - Tr) + 0.12, 0, 0.12], { small: true });
+          st.lo = S.label(T(tx`outer equator, \(K>0\)`, tx`外側の赤道、\(K>0\)`), [0, 0, 0], { small: true, align: 'middle', dy: 8, to: X3(rad(-44), 0, 0.02) });
+          st.li = S.label(T(tx`inner equator, \(K<0\)`, tx`内側の赤道、\(K<0\)`), [0, 0, 0], { small: true, align: 'middle', dy: 8, to: X3(rad(128), PI, 0.02) });
           st.draw3d = (G, Cl, v0) => {
             st.geo.update(G.map(([u, vv]) => X3(u, vv, 0.035)));
             st.coord.update(Cl.map(([u, vv]) => X3(u, vv, 0.03)));
             st.start.at(X3(0, v0, 0.04));
           };
         },
-        update(S, vv) { geoRender(ctx, vv, st); },
+        update(S, vv) {
+          if (!st.fk) { st.fk = 1; const P = []; for (let i = 0; i < 24; i++) for (let j = 0; j < 8; j++) P.push(X3(TAU * i / 24, TAU * j / 8, 0.08)); frame(S, P, [4.6, -5.6, 5.6], [-0.92, 0.92, -0.72, 0.7]); st.lo.set(spot(S, 0.42, -0.86)); st.li.set(spot(S, -0.3, 0.86)); }
+          geoRender(ctx, vv, st);
+        },
         fallback(c, vv) { st.flat = true; st.draw3d = () => {}; geoRender(c, vv, st); },
       });
       if (!ctx.state.__v3 && !st.flat) geoRender(ctx, v, st);
@@ -262,26 +290,32 @@
         return { z };
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.82, maxH: 420, camera: [3.3, -3.9, 2.9], target: [0, 0, 0.15], fov: 32,
+        host: st.v3, aspect: 0.82, maxH: 420, camera: [3.0, -4.6, 3.1], target: [0, 0, 0.15], fov: 32,
         init(S) {
-          st.flat = false; st.b = b;
+          st.flat = false; st.b = b; st.fk = null;
           st.surf = S.graph(gz(b), { x: [-GR, GR], y: [-GR, GR], nu: 90, nv: 90, colour: (u, w) => S.cmap.div(gK(st.b)(u, w) * 1.9), rough: 0.5, coat: 0.45, wire: true, wireEvery: 9, wireEveryV: 9 });
           st.cx = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c1', r: 0.022 });
           st.cy = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c3', r: 0.022 });
-          st.n = S.arrow([0, 0, 0], [0, 0, 0.5], { c: 'ink', r: 0.014 });
+          st.n = S.arrow([0, 0, 0], [0, 0, 0.5], { c: 'ink', r: 0.017 });
           st.h = S.handle([0, 0, 0], { r: 0.075, plane: [[0, 0, 1], [0, 0, 0]], bounds: [-GR, GR, -GR, GR], onDrag: (q) => { st.p = [q.x, q.y]; ctx.redraw(); return [q.x, q.y, gz(st.b)(q.x, q.y) + 0.02]; } });
-          st.lab = S.label(tx`\(K\)`, [0, 0, 0], { small: true });
+          st.lab = S.label(tx`\(K\)`, [0, 0, 0], { small: true, align: 'middle' });
         },
         update(S, vv) {
           const bb = -vv.saddle, z = gz(bb);
           if (st.b !== bb) { st.b = bb; st.surf.update(z); }
+          if (st.fk !== bb) {
+            const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) { const x = GR * (i / 4 - 1), y = GR * (j / 4 - 1); P.push([x, y, z(x, y)]); }
+            P.push([0.45, 0.3, z(0.45, 0.3) + 0.75]);
+            frame(S, P, [2.7, -4.4, 3.5], [-0.88, 0.88, -0.74, 0.8], st.fk !== null); st.fk = bb;
+          }
           const [px, py] = st.p, lift = 0.012;
           st.cx.update(L.sample(-GR, GR, 80, (x) => [x, py, z(x, py) + lift]).map((q) => q));
           st.cy.update(L.sample(-GR, GR, 80, (y) => [px, y, z(px, y) + lift]).map((q) => q));
           const fx = px, fy = bb * py, W = Math.hypot(1, fx, fy);
-          st.n.set([px, py, z(px, py)], [-fx / W * 0.5, -fy / W * 0.5, 1 / W * 0.5]);
+          const nx = -fx / W, ny = -fy / W, nz = 1 / W;
+          st.n.set([px, py, z(px, py)], [nx * 0.6, ny * 0.6, nz * 0.6]);
           st.h.at([px, py, z(px, py) + 0.02]);
-          st.lab.set([px, py, z(px, py) + 0.12], tx`\(K=${nm(gaussQuantities(bb, px, py).Kp, 3)}\)`);
+          st.lab.set([px + nx * 0.62, py + ny * 0.62, z(px, py) + nz * 0.62], tx`\(K=${nm(gaussQuantities(bb, px, py).Kp, 3)}\)`);
           draw2d();
         },
         fallback() { st.flat = true; draw2d(); },
@@ -328,6 +362,29 @@
     if (disc < 1e-6) { e1 = unit(xu); e2 = cross(n, e1); }
     return { p, n, xu, xv, E, F, G, L: Lf, M, N, K, H, k1, k2, e1, e2 };
   };
+  // the normal section: the curve that the plane through p spanned by n and w cuts from the surface, traced both ways
+  // from p on the implicit equation of each surface (predictor step along the curve, Newton correction back onto it)
+  const IMPL = [
+    { F: ([x, y, z]) => x * x / 2.56 + y * y / 1.21 + z * z / 0.64 - 1, g: ([x, y, z]) => [x / 1.28, y / 0.605, z / 0.32] },
+    { F: ([x, y, z]) => (Math.hypot(x, y) - 1.5) ** 2 + z * z - 0.36, g: ([x, y, z]) => { const r = Math.hypot(x, y) || 1e-9, k = 2 * (r - 1.5) / r; return [k * x, k * y, 2 * z]; } },
+    { F: ([x, y, z]) => x * x + y * y - z * z - 0.64, g: ([x, y, z]) => [2 * x, 2 * y, -2 * z], zMax: 0.8 * Math.sinh(1.2) },
+  ];
+  const normalSection = (si, p, n, w, len = 12, h = 0.025) => {
+    const I = IMPL[si], at = (a, b) => add(p, add(mul(w, a), mul(n, b))), G = (a, b) => { const g = I.g(at(a, b)); return [dot3(g, w), dot3(g, n)]; };
+    const run = (sg) => {
+      let a = 0, b = 0, d = [sg, 0]; const out = [];
+      for (let s = 0; s < len; s += h) {
+        const g = G(a, b), l = Math.hypot(g[0], g[1]) || 1e-9; let t = [-g[1] / l, g[0] / l]; if (t[0] * d[0] + t[1] * d[1] < 0) t = [-t[0], -t[1]]; d = t;
+        a += h * t[0]; b += h * t[1];
+        for (let k = 0; k < 4; k++) { const e = I.F(at(a, b)), q = G(a, b), m = q[0] * q[0] + q[1] * q[1] || 1e-9; a -= e * q[0] / m; b -= e * q[1] / m; }
+        const P = at(a, b); if (I.zMax && Math.abs(P[2]) > I.zMax) break;
+        out.push(P); if (s > 6 * h && Math.hypot(a, b) < 0.75 * h) return { pts: out, closed: true };
+      }
+      return { pts: out, closed: false };
+    };
+    const A = run(1); if (A.closed) return { pts: [p, ...A.pts.slice(0, -1)], closed: true };
+    return { pts: [...run(-1).pts.reverse(), p, ...A.pts], closed: false };
+  };
   const euler = (k1, k2, th) => k1 * Math.cos(th) ** 2 + k2 * Math.sin(th) ** 2;
   // 6. geodesic triangles on a sphere of radius R: angles from tangent vectors, area from the excess and from Van Oosterom and Strackee
   const triAngles = (A, B, C) => { const ang = (P, Q, Rr) => { const t1 = unit(sub(Q, mul(P, dot3(P, Q)))), t2 = unit(sub(Rr, mul(P, dot3(P, Rr)))); return Math.acos(Math.max(-1, Math.min(1, dot3(t1, t2)))); }; return [ang(A, B, C), ang(B, C, A), ang(C, A, B)]; };
@@ -335,7 +392,7 @@
   const slerp = (P, Q, s) => { const w = Math.acos(Math.max(-1, Math.min(1, dot3(P, Q)))); if (w < 1e-9) return P; return add(mul(P, Math.sin((1 - s) * w) / Math.sin(w)), mul(Q, Math.sin(s * w) / Math.sin(w))); };
 
   window.LabModels = window.LabModels || {};
-  window.LabModels['differential-geometry'] = { geodesic, rho, Kt, TR, Tr, gaussQuantities, SPACE, HA, HB, frenet, SURF, forms, euler, triAngles, triExcess, slerp, dot3, cross, unit };
+  window.LabModels['differential-geometry'] = { geodesic, rho, Kt, TR, Tr, gaussQuantities, SPACE, HA, HB, frenet, SURF, forms, IMPL, normalSection, euler, triAngles, triExcess, slerp, dot3, cross, unit };
 
   /* ---------- 4. the Frenet-Serret frame of a space curve (3D) ---------- */
   const CNAME = [['helix', 'らせん'], ['trefoil knot', '三葉結び目'], ["Viviani's curve", 'ヴィヴィアーニの曲線']];
@@ -394,21 +451,25 @@
         const R = 1 / Math.max(q.kap, 1e-6), ctr = add(p, mul(q.N, R));
         st.circ.update(q.kap > 0.05 ? L.seq(97, (j) => { const a = j / 96 * TAU; return add(ctr, add(mul(q.N, -R * Math.cos(a)), mul(q.T, R * Math.sin(a)))); }) : [p, add(p, mul(q.T, 0.01))]);
         st.plane.position.set(...p); st.plane.lookAt(...add(p, q.B));
+        st.lT.set(add(p, mul(q.T, sc + 0.13))); st.lN.set(add(p, mul(q.N, sc + 0.13))); st.lB.set(add(p, mul(q.B, sc + 0.13)));
         st.h.at(p);
         S.invalidate();
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.8, maxH: 480, camera: [3.4, -4.4, 3], target: [0, 0, 0], fov: 38,
+        host: st.v3, aspect: 0.8, maxH: 480, camera: [4.2, -5.2, 3.2], target: [0, 0, 0], fov: 34,
         init(S) {
           st.flat = false; st.S = S; st.cid = -1;
-          st.curve = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'ink', r: 0.03 });
-          st.aT = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.022 }); st.aN = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.022 }); st.aB = S.arrow([0, 0, 0], [0, 0, 1], { c: 'c2', r: 0.022 });
-          st.circ = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.012, opacity: 0.85 });
-          st.plane = S.disc([0, 0, 0], [0, 0, 1], 0.75, { c: 'c3', opacity: 0.16 });
+          st.curve = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'ink', r: 0.034, radial: 16 });
+          st.aT = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.026 }); st.aN = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.026 }); st.aB = S.arrow([0, 0, 0], [0, 0, 1], { c: 'c2', r: 0.026 });
+          const lab = (s, c) => S.label(s, [0, 0, 0], { align: 'middle', dy: 8, c });
+          st.lT = lab(tx`\(\mathbf T\)`, 'c1'); st.lN = lab(tx`\(\mathbf N\)`, 'c3'); st.lB = lab(tx`\(\mathbf B\)`, 'c2');
+          st.circ = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.018 });
+          st.plane = S.disc([0, 0, 0], [0, 0, 1], 1, { c: 'c3', opacity: 0.2, coat: 0 });
+          [st.aT, st.aN, st.aB, st.circ].forEach((g) => g.traverse((m) => { m.castShadow = false; }));   // only the curve, which stays put, casts a shadow
           st.h = S.handle([0, 0, 0], { c: 'hl', r: 0.07, facing: true, onDrag: (q) => { let best = 0, bd = Infinity; st.cs.P.forEach((P, i) => { const d = (P[0] - q.x) ** 2 + (P[1] - q.y) ** 2 + (P[2] - q.z) ** 2; if (d < bd) { bd = d; best = i; } }); ctx.set('at', best / 600); return st.cs.P[best]; } });
         },
         update(S) {
-          if (st.cid !== ci) { st.cid = ci; st.curve.update(CS.P); S.look(ci === 0 ? [4.2, -5.2, 3.2] : [3.4, -4.4, 3], [0, 0, ci === 2 ? 0.2 : 0], true); }
+          if (st.cid !== ci) { st.cid = ci; st.curve.update(CS.P); const P = CS.P.filter((_, i) => i % 10 === 0); CS.F.forEach((q, i) => { if (i % 60 === 30) P.push(add(q.p, mul(q.T, 0.9)), add(q.p, mul(q.B, 0.9))); }); frame(S, P, [[4.6, -1.0, 3.5], [2.6, -3.4, 5.2], [4.6, -3.6, 2.7]][ci], [-0.8, 0.8, -0.8, 0.84]); }
           place(i0, S);
         },
         fallback() {
@@ -449,7 +510,7 @@
         st.g2 = L.h('div', '', st.c2);
         st.leg = L.h('div', '', st.frame);
       }
-      L.setText(st.cap1, T(tx`The ${SNAME[si][0]}, colored by Gaussian curvature, with the normal \(\mathbf n\), the principal directions \(\mathbf e_1,\mathbf e_2\) and a direction at angle \(\theta\) from \(\mathbf e_1\). The gold circle is the circle of curvature of the normal section in that direction.`, tx`${SNAME[si][1]}（ガウス曲率で色分け）と法線 \(\mathbf n\)、主方向 \(\mathbf e_1,\mathbf e_2\)、\(\mathbf e_1\) から角 \(\theta\) の方向。金色の円は、その方向の法断面の曲率円です。`));
+      L.setText(st.cap1, T(tx`The ${SNAME[si][0]}, colored by Gaussian curvature, with the normal \(\mathbf n\), the principal directions \(\mathbf e_1,\mathbf e_2\) and a direction at angle \(\theta\) from \(\mathbf e_1\). The normal plane cuts the surface along the dark curve, the normal section; the gold circle is its circle of curvature at the point.`, tx`${SNAME[si][1]}（ガウス曲率で色分け）と法線 \(\mathbf n\)、主方向 \(\mathbf e_1,\mathbf e_2\)、\(\mathbf e_1\) から角 \(\theta\) の方向。法平面が曲面を切る濃い色の曲線が法断面で、金色の円はその点での曲率円です。`));
       L.setText(st.cap2, T(tx`Euler's formula: the normal curvature \(\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta\) lies between the principal curvatures`, tx`オイラーの公式：法曲率 \(\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta\) は2つの主曲率の間にあります`));
       st.g2.replaceChildren();
       const lo = Math.min(0, Q.k2) - 0.15, hi = Math.max(0, Q.k1) + 0.15;
@@ -462,7 +523,7 @@
       g.text(92, Q.k2, tx`\(\kappa_2\)`, { anchor: 'start', dy: Q.k2 < lo + 0.2 ? -6 : 14, small: true, c: 'c3', layer: 'main' });
       g.handle(v.dir, kn, { c: 'hl', axis: 'x', bounds: [0, 180, lo, hi], label: T('Direction', '方向'), onDrag: (x) => ctx.set('dir', x) });
       st.leg.replaceChildren();
-      L.legend(st.leg, [{ c: 'ink', label: T(tx`unit normal \(\mathbf n\)`, tx`単位法線 \(\mathbf n\)`) }, { c: 'c1', label: T(tx`principal direction \(\mathbf e_1\), curvature \(\kappa_1\)`, tx`主方向 \(\mathbf e_1\)、曲率 \(\kappa_1\)`) }, { c: 'c3', label: T(tx`principal direction \(\mathbf e_2\), curvature \(\kappa_2\)`, tx`主方向 \(\mathbf e_2\)、曲率 \(\kappa_2\)`) }, { c: 'hl', label: T(tx`direction \(\theta\) and its normal curvature`, tx`方向 \(\theta\) とその法曲率`) }, { kind: 'fill', c: 'pos', label: tx`\(K>0\)` }, { kind: 'fill', c: 'neg', label: tx`\(K<0\)` }]);
+      L.legend(st.leg, [{ c: 'ink', label: T(tx`unit normal \(\mathbf n\), and the normal section`, tx`単位法線 \(\mathbf n\) と法断面`) }, { c: 'c1', label: T(tx`principal direction \(\mathbf e_1\), curvature \(\kappa_1\)`, tx`主方向 \(\mathbf e_1\)、曲率 \(\kappa_1\)`) }, { c: 'c3', label: T(tx`principal direction \(\mathbf e_2\), curvature \(\kappa_2\)`, tx`主方向 \(\mathbf e_2\)、曲率 \(\kappa_2\)`) }, { c: 'hl', label: T(tx`direction \(\theta\), its circle of curvature and \(\kappa_n(\theta)\)`, tx`方向 \(\theta\)、その曲率円と \(\kappa_n(\theta)\)`) }, { kind: 'fill', c: 'pos', label: tx`\(K>0\)` }, { kind: 'fill', c: 'neg', label: tx`\(K<0\)` }]);
       ctx.readout([
         { k: tx`\(E,F,G\)`, v: `${fmt(Q.E, 3)}, ${fmt(Q.F, 3)}, ${fmt(Q.G, 3)}` },
         { k: tx`\(L,M,N\)`, v: `${fmt(Q.L, 3)}, ${fmt(Q.M, 3)}, ${fmt(Q.N, 3)}` },
@@ -471,28 +532,48 @@
         { k: tx`\(\kappa_n(\theta)\)`, v: fmt(kn, 3) },
       ], Q.K > 1e-6 ? T('Elliptic point: every normal section bends the same way, toward or away from the normal.', '楕円点です。どの法断面も法線に対して同じ側に曲がります。') : Q.K < -1e-6 ? T(tx`Hyperbolic point: \(\kappa_n\) changes sign, and vanishes in the two asymptotic directions \(\tan^2\theta=-\kappa_1/\kappa_2\).`, tx`双曲点です。\(\kappa_n\) は符号を変え、2つの漸近方向 \(\tan^2\theta=-\kappa_1/\kappa_2\) で \(0\) になります。`) : T('Parabolic point: one principal curvature is zero.', '放物点です。主曲率の一方が0です。'));
       const draw = (S) => {
-        const s = 0.6;
-        st.an.set(Q.p, mul(Q.n, s)); st.a1.set(Q.p, mul(Q.e1, s)); st.a2.set(Q.p, mul(Q.e2, s)); st.aw.set(Q.p, mul(w, s * 1.15));
-        const R = Math.abs(kn) > 0.02 ? 1 / kn : 0;
-        if (R) { const ctr = add(Q.p, mul(Q.n, R)); st.oc.update(L.seq(97, (j) => { const a = j / 96 * TAU; return add(ctr, add(mul(Q.n, -R * Math.cos(a)), mul(w, Math.abs(R) * Math.sin(a)))); })); }
-        else st.oc.update([add(Q.p, mul(w, -1.2)), add(Q.p, mul(w, 1.2))]);
+        const s = 0.75, tip = (d, k) => add(Q.p, mul(d, k + 0.12)), out = add(Q.p, mul(Q.n, 0.015));
+        st.an.set(Q.p, mul(Q.n, s)); st.a1.set(out, mul(Q.e1, s)); st.a2.set(out, mul(Q.e2, s)); st.aw.set(out, mul(w, s * 1.15));
+        st.ln.set(tip(Q.n, s)); st.l1.set(tip(Q.e1, s)); st.l2.set(tip(Q.e2, s));
+        // the circle of curvature in the normal plane; a nearly straight section gets a long arc of it instead
+        const R = Math.abs(kn) > 1e-3 ? 1 / kn : 0, span = R ? Math.min(PI, 1.35 / Math.abs(R)) : 0;
+        const oc = R ? L.seq(121, (j) => { const a = (j / 60 - 1) * span; return add(Q.p, add(mul(Q.n, R * (1 - Math.cos(a))), mul(w, Math.abs(R) * Math.sin(a)))); }) : [add(Q.p, mul(w, -1.35)), add(Q.p, mul(w, 1.35))];
+        const big = Math.abs(R) > 1.7 || !R, ring = big ? oc : L.seq(121, (j) => { const a = j / 120 * TAU; return add(Q.p, add(mul(Q.n, R * (1 - Math.cos(a))), mul(w, Math.abs(R) * Math.sin(a)))); });
+        st.oc.update(ring); st.ocg.update(ring);
+        const sec = normalSection(si, Q.p, Q.n, w), sp = sec.closed ? [...sec.pts, sec.pts[0]] : sec.pts;
+        st.sec.update(sp); st.secg.update(sp);
+        st.plane.position.set(...Q.p); st.plane.lookAt(...add(Q.p, cross(Q.n, w)));
         st.pt.at(Q.p); S.invalidate();
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.8, maxH: 480, camera: [3.6, -4.2, 2.9], target: [0, 0, 0], fov: 38,
+        host: st.v3, aspect: 0.8, maxH: 480, camera: [5.6, -2.4, 3.2], target: [0, 0, 0], fov: 34,
         init(S) {
           st.flat = false; st.sid = -1;
-          st.surf = S.surface((a, b) => [0, 0, 0], { u: [0, TAU], v: [-1, 1], nu: 96, nv: 60, colour: () => S.colour('muted'), rough: 0.5, coat: 0.3, opacity: 0.92 });
-          st.an = S.arrow([0, 0, 0], [0, 0, 1], { c: 'ink', r: 0.018 }); st.a1 = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.02 }); st.a2 = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.02 }); st.aw = S.arrow([0, 0, 0], [1, 0, 0], { c: 'hl', r: 0.016 });
-          st.oc = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.012 });
-          st.pt = S.sphere([0, 0, 0], 0.05, { c: 'hl' });
+          st.surf = S.surface((a, b) => [0, 0, 0], { u: [0, TAU], v: [-1, 1], nu: 144, nv: 90, colour: () => S.colour('muted'), rough: 0.5, coat: 0.3, wire: true, wireEvery: 9, wireEveryV: 9, wireOpacity: S.dark ? 0.16 : 0.12 });
+          st.an = S.arrow([0, 0, 0], [0, 0, 1], { c: 'ink', r: 0.02 }); st.a1 = S.arrow([0, 0, 0], [1, 0, 0], { c: 'c1', r: 0.022 }); st.a2 = S.arrow([0, 0, 0], [0, 1, 0], { c: 'c3', r: 0.022 }); st.aw = S.arrow([0, 0, 0], [1, 0, 0], { c: 'hl', r: 0.022 });
+          const lab = (s, c) => S.label(s, [0, 0, 0], { align: 'middle', dy: 8, c });
+          st.ln = lab(tx`\(\mathbf n\)`, 'ink'); st.l1 = lab(tx`\(\mathbf e_1\)`, 'c1'); st.l2 = lab(tx`\(\mathbf e_2\)`, 'c3');
+          // the part of each curve inside or behind the surface shows through as a pale copy
+          const ghost = (c, r, op) => { const m = S.tube([[0, 0, 0], [0, 0, 0.01]], { c, r, opacity: op, coat: 0 }); m.material.depthTest = false; m.renderOrder = 4; return m; };
+          st.ocg = ghost('hl', 0.013, 0.32); st.secg = ghost('ink', 0.009, 0.16);
+          st.oc = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.02 });
+          st.sec = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'ink', r: 0.015, segments: 500 });
+          st.plane = S.add(new S.THREE.Mesh(new S.THREE.CircleGeometry(0.98, 64), S.mat('hl', { opacity: 0.16, coat: 0 })));
+          st.pt = S.sphere([0, 0, 0], 0.055, { c: 'hl' });
         },
         update(S) {
           if (st.sid !== si) {
             st.sid = si; const ks = [];
             for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) ks.push(Math.abs(forms(Sf.x, TAU * i / 12, Sf.v(-1 + 2 * j / 12)).K));
             const km = Math.max(...ks) || 1;
-            st.surf.update((a, b) => Sf.x(a, Sf.v(b)), (a, b) => { const k = forms(Sf.x, a, Sf.v(b)).K / km; return S.cmap.div(0.95 * Math.sign(k) * Math.pow(Math.abs(k), 0.45)); });
+            // the ellipsoid is drawn right up to its poles, where (u, v) coordinates degenerate, so K is read just beside them
+            const Vv = si === 0 ? (b) => b * PI / 2 : Sf.v, Vk = si === 0 ? (b) => L.clamp(b * PI / 2, -1.5, 1.5) : Sf.v;
+            st.surf.update((a, b) => Sf.x(a, Vv(b)), (a, b) => { const k = forms(Sf.x, a, Vk(b)).K / km; return S.cmap.div(0.95 * Math.sign(k) * Math.pow(Math.abs(k), 0.45)); });
+            const P = []; for (let i = 0; i < 24; i++) for (let j = 0; j <= 8; j++) P.push(Sf.x(TAU * i / 24, Vv(j / 4 - 1)));
+            // seen from beside the default point, well off the normal plane, so that the section and its circle open up
+            const r0 = forms(Sf.x, rad(30), Sf.v(0.3)), w0 = add(mul(r0.e1, Math.cos(rad(30))), mul(r0.e2, 0.5)), k0 = 1 / euler(r0.k1, r0.k2, rad(30)); let m0 = cross(r0.n, w0); if (m0[2] < 0) m0 = mul(m0, -1);
+            P.push(add(r0.p, mul(r0.n, 0.95))); if (Math.abs(k0) < 1.7) for (let j = 0; j < 12; j++) P.push(add(r0.p, add(mul(r0.n, k0 * (1 - Math.cos(j * PI / 6))), mul(w0, k0 * Math.sin(j * PI / 6)))));
+            frame(S, P, add(add(mul(r0.n, 0.5), mul(m0, 0.75)), [0, 0, 0.12]), [-0.88, 0.88, -0.8, 0.86]);
           }
           draw(S);
         },
@@ -543,22 +624,37 @@
       ], T(tx`The excess does not depend on \(R\): shrinking the sphere shrinks the area by \(R^2\) and raises \(K\) by the same factor. On a plane, \(K=0\) and the angles add to exactly \(\pi\).`, tx`超過は \(R\) によりません。球を縮めると面積は \(R^2\) 倍に減り、\(K\) は同じ倍率で増えるからです。平面では \(K=0\) で、角の和はちょうど \(\pi\) です。`));
       const arc = (P, Q2) => L.seq(41, (j) => mul(slerp(P, Q2, j / 40), R * 1.005));
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.86, maxH: 460, camera: [3.2, 2.2, 2.4], target: [0, 0, 0], fov: 36,
+        host: st.v3, aspect: 0.86, maxH: 460, camera: [3.5, 2.7, 2.7], target: [0, 0, 0], fov: 36, keyDir: [0.7, 0.15, 1.35],
         init(S) {
-          st.flat = false; st.R = null;
-          st.sph = S.sphere([0, 0, 0], 1, { c: 'c3', rough: 0.45, coat: 0.3 });
+          st.flat = false; st.R = null; st.fk = null;
+          const pale = S.colour('plate').clone().lerp(S.colour('muted'), S.dark ? 0.34 : 0.26);
+          st.sph = S.sphere([0, 0, 0], 1, { c: pale, rough: 0.4, coat: 0.45 });
+          st.sph.geometry.dispose(); st.sph.geometry = new S.THREE.SphereGeometry(1, 160, 96);
+          const G = [], ll = (a, b) => [1.0015 * Math.cos(b) * Math.cos(a), 1.0015 * Math.cos(b) * Math.sin(a), 1.0015 * Math.sin(b)];
+          for (let i = 0; i < 12; i++) for (let j = 0; j < 60; j++) G.push([ll(TAU * i / 12, PI * (j / 60 - 0.5)), ll(TAU * i / 12, PI * ((j + 1) / 60 - 0.5))]);
+          for (let k = -2; k <= 2; k++) for (let j = 0; j < 96; j++) G.push([ll(TAU * j / 96, k * PI / 6), ll(TAU * (j + 1) / 96, k * PI / 6)]);
+          st.net = S.lines(G, { c: 'ink', opacity: S.dark ? 0.2 : 0.14, w: 1.1 });
           st.sides = [0, 1, 2].map(() => S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'hl', r: 0.02 }));
-          st.fill = S.surface((a, b) => [0, 0, 0], { u: [0, 1], v: [0, 1], nu: 30, nv: 30, c: 'c1', opacity: 0.55 });
-          st.hs = [0, 1, 2].map((i) => S.handle(mul(st.V[i], R), { c: 'hl', r: 0.07, label: tx`\(${'ABC'[i]}\)`, sphere: [[0, 0, 0], R], onDrag: (q) => { const p = unit([q.x, q.y, q.z]); st.V[i] = p; ctx.redraw(); return mul(p, R * 1.01); } }));
-          st.labs = [0, 1, 2].map(() => S.label('', [0, 0, 0], { small: true }));
+          st.arcs = [0, 1, 2].map(() => S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'ink', r: 0.011 }));
+          st.fill = S.surface((a, b) => [0, 0, 0], { u: [0, 1], v: [0, 1], nu: 48, nv: 48, c: 'c1', opacity: 0.62, rough: 0.4, coat: 0.45 });
+          st.hs = [0, 1, 2].map((i) => S.handle(mul(st.V[i], R), { c: 'hl', r: 0.06, sphere: [[0, 0, 0], R], onDrag: (q) => { const p = unit([q.x, q.y, q.z]); st.V[i] = p; ctx.redraw(); return mul(p, R * 1.01); } }));
+          st.labs = [0, 1, 2].map(() => S.label('', [0, 0, 0], { align: 'middle', to: [0, 0, 0] }));
         },
         update(S) {
-          if (st.R !== R) { st.R = R; st.sph.scale.setScalar(R); st.hs.forEach((h) => { h.userData.handle.sphere = [[0, 0, 0], R]; }); }
+          if (st.R !== R) { st.R = R; st.sph.scale.setScalar(R); st.net.scale.setScalar(R); st.hs.forEach((h) => { h.userData.handle.sphere = [[0, 0, 0], R]; }); }
+          if (st.fk !== R) {   // the camera backs off only part of the way as R grows, so the sphere is seen to grow and still fits
+            const P = [], q = 0.7 + 0.6 * R, first = st.fk === null; st.fk = R; for (let i = 0; i < 24; i++) for (let j = 0; j <= 8; j++) { const a = TAU * i / 24, b = PI * (j / 8 - 0.5); P.push([q * Math.cos(b) * Math.cos(a), q * Math.cos(b) * Math.sin(a), q * Math.sin(b)]); }
+            frame(S, P, [3.5, 2.7, 2.6], [-0.92, 0.92, -0.9, 0.9], !first);
+          }
           const V = st.V;
+          V.forEach((p, i) => {   // the arc that marks each angle, drawn at a fixed angular distance from its corner
+            const a = V[(i + 1) % 3], b = V[(i + 2) % 3], t1 = unit(sub(a, mul(p, dot3(p, a)))), t2 = sub(b, mul(p, dot3(p, b))), e2 = unit(sub(t2, mul(t1, dot3(t2, t1)))), e = 0.2;
+            st.arcs[i].update(L.seq(25, (j) => { const h = ang[i] * j / 24; return mul(add(mul(p, Math.cos(e)), mul(add(mul(t1, Math.cos(h)), mul(e2, Math.sin(h))), Math.sin(e))), R * 1.006); }));
+          });
           [[0, 1], [1, 2], [2, 0]].forEach(([i, j], k) => st.sides[k].update(arc(V[i], V[j])));
           // fill: map the unit triangle (a, b) onto the spherical triangle and push it to the sphere
           st.fill.update((a, b) => { const p = add(add(mul(V[0], 1 - a), mul(V[1], a * (1 - b))), mul(V[2], a * b)); return mul(unit(p), R * 1.002); });
-          V.forEach((p, i) => { st.hs[i].at(mul(p, R * 1.01)); st.labs[i].set(mul(p, R * 1.3), tx`\(${['\\alpha', '\\beta', '\\gamma'][i]}=${nm(ang[i] * 180 / PI, 1)}^\circ\)`); });
+          V.forEach((p, i) => { st.hs[i].at(mul(p, R * 1.01)); st.labs[i].set(mul(unit(sub(p, mul(unit(add(add(V[0], V[1]), V[2])), 0.28))), R * 1.24), tx`\(${['\\alpha', '\\beta', '\\gamma'][i]}=${nm(ang[i] * 180 / PI, 1)}^\circ\)`).point(mul(p, R * 1.03)); });
           S.invalidate();
         },
         fallback() {

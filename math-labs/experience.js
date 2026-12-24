@@ -512,7 +512,7 @@
       playing = !playing; draw(); start();
     });
     extra?.addEventListener('click', () => { t = 0; finished = false; o.onRestart?.(); step(0, 0, label); if (!playing) { playing = true; draw(); } start(); });
-    const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); });
+    const io = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; if (visible) start(); });
     io.observe(host);
     draw(); if (step(0, t, label) === false) finished = true; start();
     return {

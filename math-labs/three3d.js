@@ -881,7 +881,7 @@ export async function create(host, opts = {}) {
   };
   S.settle = (ms = 4000) => {
     if (!fitted) S.fitStage(); const t0 = performance.now(); const tick = () => { lab.invalidate(); if (performance.now() - t0 < ms) setTimeout(tick, 250); }; tick(); };
-  { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) S.settle(2500); }); io.observe(wrap); S.disposers.push(() => io.disconnect()); }
+  { const io = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) S.settle(2500); }); io.observe(wrap); S.disposers.push(() => io.disconnect()); }
   S.light = (k = 1) => { S.scene.environmentIntensity *= k; S.studio?.settle(); S.scene.children.forEach((o) => { if (o.isLight) o.intensity *= k; }); lab.invalidate(); };
   S.dispose = () => {
     S.disposers.forEach((f) => f());

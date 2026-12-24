@@ -63,6 +63,32 @@
       f.text(cx + 0.42, cy + 0.36, fmt(Math.hypot(re, im), 3), { small: true, anchor: 'end', layer: 'main' });
     }
   }
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   D['dmd-bloch-ball'] = {
     three: true,
     render(ctx, v) {
@@ -87,7 +113,7 @@
       g.line(L.sample(0, 1, 120, (R) => [R, (1 + R * R) / 2]), { c: 'c1', w: 2.4 });
       g.line(L.sample(0, 1, 200, (R) => [R, H2((1 + R) / 2)]), { c: 'c4', w: 2.4 });
       g.dot(q.R, q.purity, { c: 'hl', r: 5 }); g.dot(q.R, q.S, { c: 'hl', r: 5 });
-      g.text(0.04, 0.5, tx`\(\mathrm{Tr}\,\rho^2\)`, { small: true, anchor: 'start', dy: 14, c: 'c1', layer: 'main' }); g.text(0.04, 1, tx`\(S\) (bits)`, { small: true, anchor: 'start', dy: 14, c: 'c4', layer: 'main' });
+      g.text(0.3, 0.545, tx`\(\mathrm{Tr}\,\rho^2\)`, { small: true, anchor: 'start', dy: 20, c: 'c1', layer: 'main' }); g.text(0.3, H2(0.65), T(tx`\(S\) (bits)`, tx`\(S\)（ビット）`), { small: true, anchor: 'end', dx: -4, dy: 18, c: 'c4', layer: 'main' });
       st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'hl', label: T(tx`Bloch vector \(\mathbf r\)`, tx`ブロッホベクトル \(\mathbf r\)`) }, { c: 'c2', label: T('a decomposition into two pure states', '2 つの純粋状態への分解') }, { c: 'c3', label: T('the eigenstates (the decomposition at 0°)', '固有状態（0° での分解）') }]);
       ctx.readout([
         { k: tx`\(\mathbf r=(x,y,z)\)`, v: tx`\((${fmt(r[0], 2)},\ ${fmt(r[1], 2)},\ ${fmt(r[2], 2)}),\ |\mathbf r|=${fmt(q.R, 3)}\)` },
@@ -102,18 +128,20 @@
           : T('The same density matrix arises from infinitely many different mixtures of pure states, and no measurement can tell them apart: the density matrix is all there is to know.', '同じ密度行列が、無数の異なる純粋状態の混合から生じ、どんな測定でも区別できません。知りうることは密度行列がすべてです。'));
       const H = (ctx.host.clientWidth || 900) < 560;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: H ? 0.95 : 0.6, maxH: 520, camera: [4.3, -3.3, 2.3], target: [0, 0, 0.02], fov: 34,
+        host: st.v3, aspect: H ? 0.95 : 0.56, maxH: 520, camera: [4.3, -3.3, 2.0], target: [0, 0, 0.02], fov: 30,
         label: T('3D Bloch ball with a Bloch vector and one decomposition into pure states. Drag to rotate; drag the gold tip to move the state.', 'ブロッホベクトルと純粋状態への分解を 1 つ描いた 3D ブロッホ球。ドラッグで回転でき、金色の先端をドラッグすると状態が動きます。'),
         init(S) {
           st.flat = false; const TH = S.THREE;
-          const ball = new TH.Mesh(new TH.SphereGeometry(1, 96, 64), S.mat('#dfe8f2', { glass: true, thickness: 0.05, ior: 1.3, rough: 0.05 })); S.add(ball);
+          { const P = []; for (let i = 0; i < 24; i++) for (let j = 0; j <= 8; j++) { const a = (i / 24) * TAU, b = PI * (j / 8 - 0.5); P.push([Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]); } frame(S, P, [4.3, -3.3, 2.0], H ? [-0.8, 0.8, -0.8, 0.8] : [-0.9, 0.9, -0.8, 0.8]); }
+          const ball = new TH.Mesh(new TH.SphereGeometry(1, 128, 80), S.mat('#dfe8f2', { glass: true, thickness: 0.05, ior: 1.3, rough: 0.05 })); S.add(ball);
           const ring = (n, c) => { const pts = L.seq(129, (i) => { const a = (i / 128) * TAU; return n === 'z' ? [Math.cos(a), Math.sin(a), 0] : n === 'y' ? [Math.cos(a), 0, Math.sin(a)] : [0, Math.cos(a), Math.sin(a)]; }); return S.polyline(pts, { c, opacity: 1 }); };
           ring('z', 'muted'); ring('y', 'muted'); ring('x', 'muted');
           S.lines([[[-1.25, 0, 0], [1.25, 0, 0]], [[0, -1.25, 0], [0, 1.25, 0]], [[0, 0, -1.25], [0, 0, 1.25]]], { c: 'muted', opacity: 1 });
-          S.label(tx`\(|0\rangle\)`, [0, 0, 1.32], { align: 'middle' }); S.label(tx`\(|1\rangle\)`, [0, 0, -1.22], { align: 'middle', dy: 18 }); S.label(tx`\(|{+}\rangle\)`, [1.32, 0, 0]); S.label(tx`\(|{+i}\rangle\)`, [0, 1.3, 0]);
+          S.label(tx`\(|0\rangle\)`, [0, 0, 1.13], { dx: 8, dy: 4 }); S.label(tx`\(|1\rangle\)`, [0, 0, -1.13], { dx: 8, dy: 10 }); S.label(tx`\(|{+}\rangle\)`, [1.25, 0, 0], { align: 'middle', dy: 24 }); S.label(tx`\(|{+i}\rangle\)`, [0, 1.27, 0], { dx: 8, dy: 4 });
           S.sphere([0, 0, 0], 0.025, { c: 'ink' });
-          st.arr = S.arrow([0, 0, 0], [0.3, 0.1, 0.4], { c: 'hl', r: 0.022 });
-          st.chordL = S.tube([[0, 0, 0], [0, 0, 1e-3]], { c: 'c2', r: 0.008 });
+          st.lr = S.label(tx`\(\mathbf r\)`, [0, 0, 0], { align: 'end', dx: -12, dy: 0 });
+          st.arr = S.arrow([0, 0, 0], [0.3, 0.1, 0.4], { c: 'hl', r: 0.024 });
+          st.chordL = S.tube([[0, 0, 0], [0, 0, 1e-3]], { c: 'c2', r: 0.011 });
           st.eig = S.lines([[[0, 0, 0], [0, 0, 1]]], { c: 'c3', opacity: 1, w: 1.6 });
           st.sp = S.sphere([0, 0, 1], 0.05, { c: 'c2' }); st.sm = S.sphere([0, 0, -1], 0.05, { c: 'c2' });
           st.ep = S.sphere([0, 0, 1], 0.03, { c: 'c3' }); st.em = S.sphere([0, 0, -1], 0.03, { c: 'c3' });
@@ -125,7 +153,7 @@
         },
         update(S) {
           const r2 = st.r, C2 = st.C, R = norm(r2), u = R > 1e-6 ? r2.map((c) => c / R) : [0, 0, 1];
-          st.arr.set([0, 0, 0], R > 1e-6 ? r2 : [0, 0, 1e-6]); st.h.at(r2);
+          st.arr.set([0, 0, 0], R > 1e-6 ? r2 : [0, 0, 1e-6]); st.h.at(r2); st.lr.set(r2.map((c) => c * 0.6)).show(R > 0.25);
           st.chordL.update([C2.Pm, C2.Pp]);
           st.sp.at(C2.Pp); st.sm.at(C2.Pm); st.sp.scale.setScalar(0.025 + 0.06 * Math.sqrt(C2.wp)); st.sm.scale.setScalar(0.025 + 0.06 * Math.sqrt(C2.wm));
           st.eig.update([[u.map((c) => -c), u]]); st.ep.at(u); st.em.at(u.map((c) => -c));
@@ -150,9 +178,10 @@
       const tmax = 3 * Math.max(T1, T2), path = L.sample(0, tmax, 600, (t) => bloch(r0, T1, Tphi, det, t));
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.h('p', 'lab-cap', c1, T(tx`The Bloch vector of a qubit left alone, seen from above (left, the equatorial plane) and from the side (right, the \(x\)-\(z\) plane). Dephasing shrinks the equatorial part at the rate \(1/T_2\) while the detuning turns it; relaxation pulls \(z\) up to the ground state \(|0\rangle\) at the rate \(1/T_1\). Drag the gold starting point on the side view.`, tx`放っておかれた量子ビットのブロッホベクトルを、上から（左、赤道面）と横から（右、\(x\)-\(z\) 平面）見ています。位相緩和は赤道面内の成分を速さ \(1/T_2\) で縮め、離調がそれを回します。エネルギー緩和は \(z\) を速さ \(1/T_1\) で基底状態 \(|0\rangle\) へ引き上げます。横から見た図の金色の出発点をドラッグしてください。`));
-      const pr = L.h('div', 'lab-row', c1), a1 = L.h('div', 'lab-col', pr), a2 = L.h('div', 'lab-col', pr);
-      const top = L.fig(a1, { x: [-1.3, 1.3], y: [-1.3, 1.3], equal: true, axes: false, grid: false, maxH: 280 });
-      const side = L.fig(a2, { x: [-1.3, 1.3], y: [-1.3, 1.3], equal: true, axes: false, grid: false, maxH: 280 });
+      const pr = L.h('div', '', c1); pr.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px';
+      const a1 = L.h('div', '', pr), a2 = L.h('div', '', pr);
+      const top = L.fig(a1, { x: [-1.22, 1.22], y: [-1.32, 1.32], equal: true, axes: false, grid: false, maxH: 340 });
+      const side = L.fig(a2, { x: [-1.22, 1.22], y: [-1.32, 1.32], equal: true, axes: false, grid: false, maxH: 340 });
       for (const f of [top, side]) { f.circle(0, 0, 1, { c: 'ink', w: 1.4, fill: 'plate' }); f.seg([-1.1, 0], [1.1, 0], { c: 'muted', w: 1 }); f.seg([0, -1.1], [0, 1.1], { c: 'muted', w: 1 }); }
       top.text(1.1, 0, tx`\(x\)`, { small: true, dy: 14, anchor: 'end', layer: 'main' }); top.text(0, 1.1, tx`\(y\)`, { small: true, dx: 8, anchor: 'start', layer: 'main' });
       side.text(1.1, 0, tx`\(x\)`, { small: true, dy: 14, anchor: 'end', layer: 'main' }); side.text(0, 1.04, tx`\(|0\rangle\)`, { small: true, dx: 6, dy: -6, anchor: 'start', layer: 'main' }); side.text(0, -1.04, tx`\(|1\rangle\)`, { small: true, dx: 6, dy: 14, anchor: 'start', layer: 'main' });
@@ -166,7 +195,7 @@
       g.line(path.map((p, i) => [(i / 600) * tmax, Math.hypot(p[0], p[1])]), { c: 'c3', w: 2.2, dash: '6 4' });
       g.line(path.map((p, i) => [(i / 600) * tmax, (1 + norm(p) ** 2) / 2]), { c: 'c4', w: 1.8 });
       g.vline(T2, { c: 'c3', dash: '3 3', w: 1 }); g.vline(T1, { c: 'c2', dash: '3 3', w: 1 });
-      g.text(T2, -1.0, tx`\(T_2\)`, { small: true, dx: 4, anchor: 'start', layer: 'main' }); g.text(T1, -0.86, tx`\(T_1\)`, { small: true, dx: 4, anchor: 'start', layer: 'main' });
+      g.text(T2, -1.0, tx`\(T_2\)`, { small: true, dx: 5, dy: -4, anchor: 'start', c: 'c3', layer: 'main' }); g.text(T1, -0.84, tx`\(T_1\)`, { small: true, dx: 5, dy: -4, anchor: 'start', c: 'c2', layer: 'main' });
       L.legend(ctx.host, [{ c: 'c1', label: tx`\(x\)` }, { c: 'c2', label: tx`\(z\)` }, { c: 'c3', dash: true, label: T(tx`coherence \(\sqrt{x^2+y^2}\)`, tx`コヒーレンス \(\sqrt{x^2+y^2}\)`) }, { c: 'c4', label: T(tx`purity \(\mathrm{Tr}\,\rho^2\)`, tx`純度 \(\mathrm{Tr}\,\rho^2\)`) }, { c: 'hl', kind: 'dot', label: T('state now', '現在の状態') }]);
       const draw = (t) => {
         const p = bloch(r0, T1, Tphi, det, t); for (const f of [top, side, g]) f.clear('over');
@@ -196,10 +225,10 @@
       const curve = L.sample(0, TMAX, 900, (t) => { const [re, im] = envFactor(gk, t, p); return [t, Math.hypot(re, im)]; });
       const row = L.h('div', 'lab-row is-wide', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.h('p', 'lab-cap', c1, T(tx`The qubit starts in \((|0\rangle+|1\rangle)/\sqrt2\) and each of ${N} environment spins turns one way if the qubit is \(|0\rangle\) and the other way if it is \(|1\rangle\), at its own rate \(g_k\). Each small circle is one environment spin, with its two conditional states (blue for \(|0\rangle\), orange for \(|1\rangle\)); the further apart they swing, the better that spin has recorded the qubit${N > SHOWN ? ` (the first ${SHOWN} are drawn)` : ''}.`, tx`量子ビットは \((|0\rangle+|1\rangle)/\sqrt2\) から始まり、${N} 個の環境のスピンはそれぞれ、量子ビットが \(|0\rangle\) なら一方へ、\(|1\rangle\) なら逆へ、固有の速さ \(g_k\) で回ります。小さな円の 1 つ 1 つが環境のスピンで、2 つの条件つき状態（\(|0\rangle\) は青、\(|1\rangle\) はオレンジ）を示します。2 つが離れるほど、そのスピンは量子ビットをよく記録しています${N > SHOWN ? `（最初の ${SHOWN} 個を描いています）` : ''}。`));
-      const cols = Math.min(8, Math.max(4, Math.ceil(Math.sqrt(Math.min(N, SHOWN) * 1.6)))), rows = Math.ceil(Math.min(N, SHOWN) / cols);
-      const env = L.fig(c1, { x: [0, cols], y: [-rows, 0], equal: true, axes: false, grid: false, maxH: 60 * rows + 20 });
+      const ns = Math.min(N, SHOWN), cols = Math.min(ns, ns <= 9 ? 3 : ns <= 16 ? 4 : 5), rows = Math.ceil(ns / cols);
+      const env = L.fig(c1, { x: [0, cols], y: [-rows, 0], equal: true, axes: false, grid: false, maxH: Math.min(340, 110 * rows + 20) });
       L.h('p', 'lab-cap', c1, T(tx`The qubit's own state in the equatorial plane of its Bloch ball: its coherence is the product of the overlaps of all those pairs.`, tx`量子ビット自身の状態を、ブロッホ球の赤道面に描いています。コヒーレンスは、それらの組すべての重なりの積です。`));
-      const qb = L.fig(c1, { x: [-1.15, 1.15], y: [-1.15, 1.15], equal: true, axes: false, grid: false, maxH: 220 });
+      const qb = L.fig(c1, { x: [-1.15, 1.15], y: [-1.15, 1.15], equal: true, axes: false, grid: false, maxH: 240 });
       qb.circle(0, 0, 1, { c: 'ink', w: 1.4, fill: 'plate' }); qb.seg([-1.1, 0], [1.1, 0], { c: 'muted', w: 1 }); qb.seg([0, -1.1], [0, 1.1], { c: 'muted', w: 1 });
       L.h('p', 'lab-cap', c2, T(tx`The length of the qubit's Bloch vector, \(|r(t)|=2|\rho_{01}|\), with the Gaussian decay \(e^{-(t/\tau_D)^2}\) expected for many spins, and the qubit's entropy, which measures how entangled it has become. Drag the gold time marker.`, tx`量子ビットのブロッホベクトルの長さ \(|r(t)|=2|\rho_{01}|\) を、多数のスピンで期待されるガウス型の減衰 \(e^{-(t/\tau_D)^2}\) と、量子ビットのエントロピー（どれだけ環境ともつれたかの尺度）とともに描いています。金色の時刻の印をドラッグしてください。`));
       const g = L.fig(c2, { x: [0, TMAX], y: [0, 1.05], aspect: 0.66, maxH: 330, xlabel: T(tx`time \(g\,t\)`, tx`時間 \(g\,t\)`) });

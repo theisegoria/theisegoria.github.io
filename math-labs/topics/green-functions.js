@@ -224,6 +224,32 @@
   const heatNumeric = (mode, sy, t) => { const g = (y) => Math.exp(-(y * y) / (4 * t)) / Math.sqrt(4 * PI * t); return simpson((y) => g(y - sy) + (mode === 0 ? -1 : 1) * g(y + sy), 0, sy + 14 * Math.sqrt(t), 2000); };
   M.heatNumeric = heatNumeric;
   const peakOf = (c) => { let m = 1e-12; for (let i = 0; i <= 60; i++) for (let j = 0; j <= 32; j++) m = Math.max(m, field(c.mode, -XL + (2 * XL * i) / 60, (YL * j) / 32, c.sx, c.sy, c.t)); return Math.max(m, field(c.mode, c.sx, c.sy, c.sx, c.sy, c.t)); };
+  /* The nearest camera that looks along -dir and keeps every point of pts inside a box of the frame, in normalized
+     device coordinates [left, right, bottom, top]; it becomes the Reset view too. With `live` the reader's own
+     direction is kept (and nothing moves once the reader has zoomed). */
+  const frame = (S, pts, dir, box = [-0.86, 0.86, -0.78, 0.82], live = false) => {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], cam = S.camera, C = S.controls;
+    const cur = [0, 1, 2].map((i) => cam.position.getComponent(i) - C.target.getComponent(i)), zoomed = S._fitD && Math.abs(Math.hypot(...cur) / S._fitD - 1) > 0.01;
+    const ty = Math.tan((cam.fov * Math.PI) / 360), tw = (ty * (S.canvas.clientWidth || 5)) / (S.canvas.clientHeight || 4);
+    if (S.canvas.clientHeight) { cam.aspect = S.canvas.clientWidth / S.canvas.clientHeight; cam.updateProjectionMatrix(); }
+    const fit = (d, keep) => {
+      const f = nrm(d.map((x) => -x)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), q = pts.map((p) => [dot(p, r), dot(p, u), dot(p, f)]);
+      const side = (k, lo, hi, t) => { let A = -Infinity, B = Infinity; for (const p of q) { A = Math.max(A, p[k] - hi * t * p[2]); B = Math.min(B, p[k] - lo * t * p[2]); } return { cz: (B - A) / ((hi - lo) * t), at: (z) => (A + hi * t * z + B + lo * t * z) / 2 }; };
+      const X = side(0, box[0], box[1], tw), Y = side(1, box[2], box[3], ty), cz = Math.min(X.cz, Y.cz), cx = X.at(cz), cy = Y.at(cz), zs = q.map((p) => p[2]);
+      const mid = (Math.min(...zs) + Math.max(...zs)) / 2, D = mid - cz, at = (z) => [0, 1, 2].map((i) => cx * r[i] + cy * u[i] + z * f[i]);
+      C.minDistance = D * 0.35; C.maxDistance = D * 2.4; S._fitD = D; S.look(at(cz), at(mid), keep); cam.updateMatrixWorld();
+    };
+    const own = live && S._fitD, pos = cam.position.clone(), tgt = C.target.clone();
+    fit(dir, true);
+    if (own) { if (zoomed) S.look(pos, tgt); else fit(cur, false); }
+    for (const t of [400, 1500, 4000]) setTimeout(() => S.invalidate(), t);      // labels are placed before each drawing: draw again once the view has settled
+  };
+  // the point level with the subject that appears at (nx, ny) of the present view: where a label can stand clear of the figure
+  const spot = (S, nx, ny) => {
+    const cam = S.camera, t = S.controls.target; cam.updateMatrixWorld(); const d = t.clone().project(cam).z, p = new S.THREE.Vector3(nx, ny, d).unproject(cam); return [p.x, p.y, p.z];
+  };
+
   D['green-images'] = {
     three: true,
     render(ctx, v) {
@@ -302,7 +328,7 @@
       };
       const narrow = ctx.host.clientWidth < 560;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: narrow ? 0.85 : 0.72, maxH: 500, camera: narrow ? [2.3, 3.9, 2.6] : [2.4, 3.6, 2.2], target: [0, 0.45, 0.15], fov: 34,
+        host: st.v3, aspect: narrow ? 0.85 : 0.72, maxH: 500, camera: [2.6, 4.2, 2.6], target: [0, 0.45, 0.15], fov: 30,
         label: T('3D surface of the solution over the half-plane, with the wall and the image source. Drag to rotate; drag the gold knob to move the source.', '半平面上の解の 3D 曲面と、壁と鏡像の源。ドラッグで回転、金色のつまみで源を動かせます。'),
         init(S) {
           st.flat = false; cap1();
@@ -316,8 +342,13 @@
           st.img = [S.sphere([0, 0, 0], 0.09, { c: 'c4' }), S.sphere([0, 0, 0], 0.09, { c: 'c2' })];
           st.rod = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'muted', opacity: 0.7 });
           st.pk = S.tube([[0, 0, 0], [0.1, 0, 0]], { r: 0.012, c: 'c2', glow: 0.2 });
-          st.sLab = S.label(tx`\(s\)`, [0, 0, 0], { math: true, small: true });
-          st.iLab = S.label(tx`\(s^*\)`, [0, 0, 0], { math: true, small: true });
+          st.sLab = S.label(tx`\(s\)`, [0, 0, 0], { dx: 14, dy: 8 });
+          st.iLab = S.label(tx`\(s^*\)`, [0, 0, 0], { align: 'middle', to: [0, 0, 0] });
+          st.wLab = S.label(T('wall', '壁'), [0, 0, 0], { small: true, align: 'middle', to: [XL - 0.15, 0, 0.47] });
+          const y0 = 0.6 * YL - 0.75 - 0.9 * YL, y1 = 0.6 * YL - 0.75 + 0.9 * YL, P = []; for (const x of [-XL - 0.05, XL + 0.05]) for (const y of [y0, y1]) P.push([x, y, -0.05]);
+          for (const x of [-XL, XL]) P.push([x, 0, 0.48]); for (const x of [-1, 0, 1]) P.push([x, 1.2, HZ + 0.12], [x, 0.4, HZ + 0.12]);
+          frame(S, P, narrow ? [2.3, 3.9, 2.7] : [2.5, 3.7, 2.5], [-0.93, 0.93, -0.84, 0.84]);
+          st.wLab.set([XL - 0.15, 0, 0.72]);
           st.knob = S.handle([0, 0, 0], { c: 'hl', r: 0.055, plane: [[0, 0, 1], [0, 0, HZ + 0.07]], onDrag: (q) => { moveSrc(q.x, q.y); return [st.cur.sx, st.cur.sy, HZ + 0.07]; } });
           st.knob.castShadow = false;
           st.apply = () => {
@@ -331,7 +362,7 @@
             st.pk.update(c.mode === 2 ? L.sample(-XL, XL, 160, (x) => [x, 0.006, 0.02 + (0.42 * poisson(x, c.sx, c.sy)) / pm]) : [[0, 0, -1], [0.01, 0, -1]]);
             st.pk.visible = c.mode === 2;
             st.knob.at([c.sx, c.sy, HZ + 0.07]);
-            st.sLab.set([c.sx + 0.08, c.sy, HZ + 0.12]); st.iLab.set([c.sx + 0.1, -c.sy, 0.24]);
+            st.sLab.set([c.sx, c.sy, HZ + 0.07]); st.iLab.set([c.sx, -c.sy, 0.62]).point([c.sx, -c.sy, 0.2]);
             S.invalidate();
           };
           st.apply();
