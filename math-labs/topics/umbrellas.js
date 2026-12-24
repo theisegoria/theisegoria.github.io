@@ -107,7 +107,7 @@
    * chord c(r) is shorter. The tangent of the pleat turns by theta(s) = m tanh(k x)/tanh k, x = 1 - 2s/W, with m chosen
    * so that the chord comes out right.
    */
-  const RL = 5.5, RA = 2.5, RS = 2.7, EH = 0.125, BEND = 0.36, NB8 = 8, NR = 26, NA = 16;
+  const RL = 5.5, RA = 2.5, RS = 2.7, EH = 0.125, BEND = 0.36, RIBR = 0.026, LIFT = 0.0325, NB8 = 8, NR = 26, NA = 64;
   const tight = (phi) => { const u = clamp((phi - (60 * PI) / 180) / ((18 * PI) / 180), 0, 1); return u * u * (3 - 2 * u); };
   const ribLine = (phi) => { const out = [], n = NR, sub = 6; let x = EH, z = 0; out.push([x, z, phi]); for (let j = 1; j <= n; j++) { for (let q = 0; q < sub; q++) { const r = ((j - 1 + (q + 0.5) / sub) / n) * RL, a = phi - BEND * tight(phi) * Math.max(0, (r - RA) / (RL - RA)); x += (Math.sin(a) * RL) / n / sub; z -= (Math.cos(a) * RL) / n / sub; } const r = (j / n) * RL; out.push([x, z, phi - BEND * tight(phi) * Math.max(0, (r - RA) / (RL - RA))]); } return out; };
   const OPEN = ribLine(PHI_OPEN);
@@ -117,16 +117,17 @@
   // a point of the cloth between two ribs: j along the rib, a across; furl (0 to 1) rolls the pleats round the shaft
   function clothPoint(line, j, a, furl) {
     const u = a / NA, hem = 1 - 0.05 * Math.sin(PI * u) * (j / NR) ** 2, jj = j * hem, j0 = Math.min(NR - 1, Math.floor(jj)), w = jj - j0, P0 = line[j0], P1 = line[j0 + 1], O0 = OPEN[j0], O1 = OPEN[j0 + 1], R = P0[0] + (P1[0] - P0[0]) * w, z = P0[1] + (P1[1] - P0[1]) * w, ang = P0[2] + (P1[2] - P0[2]) * w, RO = O0[0] + (O1[0] - O0[0]) * w, s8 = 2 * Math.sin(PI / NB8), W = s8 * RO, [px, ph] = pleat(R / RO, a);
-    let rad = R * Math.cos(PI / NB8) + ph * W * Math.cos(ang) + 0.034 * Math.cos(ang), tan = px * W, zz = z + ph * W * Math.sin(ang) + 0.034 * Math.sin(ang), az = Math.atan2(tan, rad), rho = Math.hypot(rad, tan);
+    let rad = R * Math.cos(PI / NB8) + ph * W * Math.cos(ang) + LIFT * Math.cos(ang), tan = px * W, zz = z + ph * W * Math.sin(ang) + LIFT * Math.sin(ang), az = Math.atan2(tan, rad), rho = Math.hypot(rad, tan);
     if (furl > 0) { const r0 = 0.17, extra = Math.max(0, rho - r0), rw = r0 + 0.045 * extra, turn = Math.log(1 + (0.045 * extra) / r0) / 0.045; rho = rho + (Math.min(rho, rw) - rho) * furl; az += furl * turn; }
     return [rho, az, zz];
   }
-  Object.assign(M, { ribLine, clothPoint, NR, NA });
+  Object.assign(M, { ribLine, clothPoint, NR, NA, RIBR });
 
   /* ================= 1. the umbrella (3D) ================= */
   function buildUmbrella(S) {
     const TH = S.THREE, g = (S.root = new TH.Group()), P = parts(S), ZT = 8.2;                        // 1 unit = 100 mm; the ribs hinge at height ZT
-    const steel = S.mat('#cdd1d6', { metal: 1, rough: 0.24, coat: 0 }), black = S.mat('#1c1d20', { rough: 0.45, coat: 0.3 }), brass = S.mat('#c9a052', { metal: 1, rough: 0.25, coat: 0 }), wood = S.mat('#8b5a32', { rough: 0.42, coat: 0.8, coatRough: 0.12 }), dwood = S.mat('#6d4323', { rough: 0.45, coat: 0.8 });
+    const steel = S.mat('#cdd1d6', { metal: 1, rough: 0.24, coat: 0 }), ribM = S.mat('#c3c8ce', { metal: 0.25, rough: 0.5, coat: 0 }), black = S.mat('#1c1d20', { rough: 0.45, coat: 0.3 }), brass = S.mat('#c9a052', { metal: 1, rough: 0.25, coat: 0 }), wood = S.mat('#8b5a32', { rough: 0.42, coat: 0.8, coatRough: 0.12 }), dwood = S.mat('#6d4323', { rough: 0.45, coat: 0.8 });
+    ribM.emissive.set('#aeb4bc'); ribM.emissiveIntensity = S.dark ? 0.32 : 0.42;                    // thin bars keep their light under ambient occlusion
     // shaft, ferrule, top notch, the cap over the cloth, the catch that holds the runner
     P.turn([[0, 0.9], [0.05, 0.9], [0.05, ZT + 0.12], [0, ZT + 0.12]], steel, { seg: 28 }); P.turn([[0, ZT + 0.12], [0.056, ZT + 0.12], [0.05, ZT + 0.62, 0.03], [0.026, ZT + 0.74, 0.02], [0, ZT + 0.75]], black, { seg: 32 }); P.turn([[0.05, ZT - 0.09], [0.106, ZT - 0.07, 0.012], [0.106, ZT + 0.05, 0.012], [0.05, ZT + 0.06]], black, { seg: 40 }); P.turn([[0.05, ZT + 0.11], [0.2, ZT + 0.055], [0.205, ZT + 0.075, 0.01], [0.07, ZT + 0.16, 0.03], [0.05, ZT + 0.165]], black, { seg: 48 });
     P.plate([[0.045, 0.0], [0.105, 0.0, 0.01], [0.05, 0.3, 0.05], [0.045, 0.3]], 0.03, steel, { at: [0, 0.015, ZT - 1.66 - 0.72 - 0.3], rot: [PI / 2, 0, 0] });
@@ -138,17 +139,17 @@
     // eight equal sectors: rib, stretcher, joint and tip are drawn once and repeated by instancing
     const Mx = new TH.Matrix4(), Rz = Array.from({ length: NB8 }, (_, i) => new TH.Matrix4().makeRotationZ((i * TAU) / NB8 + PI / 8)), inst = (geo, mat, n = NB8) => { const m = new TH.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.castShadow = true; g.add(m); return m; };
     const KR = 10, rn = (NR + 1) * KR, rp = new Float32Array(rn * 3), rq = new Float32Array(rn * 3), ri = []; for (let j = 0; j < NR; j++) for (let k = 0; k < KR; k++) { const a = j * KR + k, b = j * KR + ((k + 1) % KR); ri.push(a, b, a + KR, b, b + KR, a + KR); } const ribG = new TH.BufferGeometry(); ribG.setAttribute('position', new TH.BufferAttribute(rp, 3)); ribG.setAttribute('normal', new TH.BufferAttribute(rq, 3)); ribG.setIndex(ri);
-    const ribs = inst(ribG, steel); Rz.forEach((m, i) => ribs.setMatrixAt(i, m)); const bars = inst(new TH.CylinderGeometry(0.018, 0.018, 1, 12).rotateX(PI / 2), steel), forks = inst(new TH.CapsuleGeometry(0.03, 0.05, 6, 14), brass), tips = inst(new TH.CapsuleGeometry(0.032, 0.07, 8, 16), black);
+    const ribs = inst(ribG, ribM); Rz.forEach((m, i) => ribs.setMatrixAt(i, m)); const bars = inst(new TH.CylinderGeometry(0.021, 0.021, 1, 12).rotateX(PI / 2), ribM), forks = inst(new TH.CapsuleGeometry(0.03, 0.05, 6, 14), brass), tips = inst(new TH.CapsuleGeometry(0.032, 0.07, 8, 16), black);
     // the cloth: eight panels with sewn seams and a pale band at the hem
     const np = (NR + 1) * (NA + 1), cp = new Float32Array(NB8 * np * 3), cc = new Float32Array(cp.length), ci = []; for (let i = 0; i < NB8; i++) for (let j = 0; j < NR; j++) for (let k = 0; k < NA; k++) { const p = i * np + j * (NA + 1) + k; ci.push(p, p + NA + 1, p + 1, p + 1, p + NA + 1, p + NA + 2); }
-    const base = new TH.Color('#24508f'), pale = new TH.Color('#efe7d3'), q = new TH.Color(); for (let i = 0; i < NB8; i++) for (let j = 0; j <= NR; j++) for (let k = 0; k <= NA; k++) { const o = (i * np + j * (NA + 1) + k) * 3, seam = k === 0 || k === NA ? 0.62 : 1; q.copy(j >= NR - 1 ? pale : base).multiplyScalar(seam); cc[o] = q.r; cc[o + 1] = q.g; cc[o + 2] = q.b; }
+    const base = new TH.Color('#24508f'), pale = new TH.Color('#efe7d3'), q = new TH.Color(); for (let i = 0; i < NB8; i++) for (let j = 0; j <= NR; j++) for (let k = 0; k <= NA; k++) { const o = (i * np + j * (NA + 1) + k) * 3, seam = k < 2 || k > NA - 2 ? 0.62 : 1; q.copy(j >= NR - 1 ? pale : base).multiplyScalar(seam); cc[o] = q.r; cc[o + 1] = q.g; cc[o + 2] = q.b; }
     const geo = new TH.BufferGeometry(); geo.setAttribute('position', new TH.BufferAttribute(cp, 3)); geo.setAttribute('color', new TH.BufferAttribute(cc, 3)); geo.setIndex(ci); const clothM = S.mat('c1', { vertexColors: true, rough: 0.78, coat: 0, sheen: 0.5, sheenColour: new TH.Color('#9fb6dc') }); clothM.emissive.set('#2a5aa3'); clothM.emissiveIntensity = S.dark ? 0.12 : 0.22; const cloth = new TH.Mesh(geo, clothM); cloth.frustumCulled = false; g.add(cloth);
     const zA = new TH.Vector3(0, 0, 1), yA = new TH.Vector3(0, 1, 0), Q = new TH.Quaternion(), pv = new TH.Vector3(), dv = new TH.Vector3(), sv = new TH.Vector3();
     const set = (phi, d) => {
       const D1 = d * 10, line = ribLine(phi); runner.position.z = ZT - D1;
-      line.forEach(([x, z, a], j) => { const r = 0.022 - 0.007 * (j / NR); for (let k = 0; k < KR; k++) { const t = (k / KR) * TAU, c = Math.cos(t), s = Math.sin(t), o = 3 * (j * KR + k), nx = c * Math.cos(a), nz = c * Math.sin(a); rp[o] = x + r * nx; rp[o + 1] = r * s; rp[o + 2] = ZT + z + r * nz; rq[o] = nx; rq[o + 1] = s; rq[o + 2] = nz; } }); ribG.attributes.position.needsUpdate = ribG.attributes.normal.needsUpdate = true;
+      line.forEach(([x, z, a], j) => { const r = RIBR - 0.006 * (j / NR); for (let k = 0; k < KR; k++) { const t = (k / KR) * TAU, c = Math.cos(t), s = Math.sin(t), o = 3 * (j * KR + k), nx = c * Math.cos(a), nz = c * Math.sin(a); rp[o] = x + r * nx; rp[o + 1] = r * s; rp[o + 2] = ZT + z + r * nz; rq[o] = nx; rq[o + 1] = s; rq[o + 2] = nz; } }); ribG.attributes.position.needsUpdate = ribG.attributes.normal.needsUpdate = true;
       // the stretcher runs beside the rib, from the runner to the joint: length RS at every opening
-      const J = [EH + RA * Math.sin(phi), ZT - RA * Math.cos(phi)], R0 = [EH, ZT - D1]; dv.set(J[0] - R0[0], 0, J[1] - R0[1]); const len = dv.length(); Q.setFromUnitVectors(zA, dv.normalize()); Mx.compose(pv.set((J[0] + R0[0]) / 2, 0.041, (J[1] + R0[1]) / 2), Q, sv.set(1, 1, len)); Rz.forEach((m, i) => bars.setMatrixAt(i, m.clone().multiply(Mx)));
+      const J = [EH + RA * Math.sin(phi), ZT - RA * Math.cos(phi)], R0 = [EH, ZT - D1]; dv.set(J[0] - R0[0], 0, J[1] - R0[1]); const len = dv.length(); Q.setFromUnitVectors(zA, dv.normalize()); Mx.compose(pv.set((J[0] + R0[0]) / 2, 0.0485, (J[1] + R0[1]) / 2), Q, sv.set(1, 1, len)); Rz.forEach((m, i) => bars.setMatrixAt(i, m.clone().multiply(Mx)));
       Q.setFromUnitVectors(yA, dv.set(Math.sin(phi), 0, -Math.cos(phi))); Mx.compose(pv.set(J[0], 0.016, J[1]), Q, sv.set(1, 1, 1)); Rz.forEach((m, i) => forks.setMatrixAt(i, m.clone().multiply(Mx)));
       const E = line[NR]; Q.setFromUnitVectors(yA, dv.set(Math.sin(E[2]), 0, -Math.cos(E[2]))); Mx.compose(pv.set(E[0], 0, ZT + E[1]), Q, sv); Rz.forEach((m, i) => tips.setMatrixAt(i, m.clone().multiply(Mx))); for (const m of [bars, forks, tips]) m.instanceMatrix.needsUpdate = true;
       const f0 = clamp(1 - phi / 0.16, 0, 1), furl = f0 * f0 * (3 - 2 * f0); for (let j = 0; j <= NR; j++) for (let k = 0; k <= NA; k++) { const [rho, az, z] = clothPoint(line, j, k, furl); for (let i = 0; i < NB8; i++) { const a = az + ((i + 0.5) * TAU) / NB8 + PI / 8, o = (i * np + j * (NA + 1) + k) * 3; cp[o] = rho * Math.cos(a); cp[o + 1] = rho * Math.sin(a); cp[o + 2] = ZT + z; } }
@@ -188,7 +189,7 @@
         },
         update(S) {
           const { phi, d } = st.q, ZT = st.um.ZT, zr = ZT - d * 10, J = [EH + RA * Math.sin(phi), ZT - RA * Math.cos(phi)], at = (r, z, k) => { const a = (k * TAU) / NB8 + PI / 8; return [r * Math.cos(a), r * Math.sin(a), z]; }; st.um.set(phi, d); st.ball.at([0, 0, zr - 0.6]);
-          const w = Math.sin(phi), side = (x, z) => [0.816 * x, 0.579 * x, z]; st.lab.run.set(side(1.5 + 0.5 * w, Math.max(2.6, Math.min(zr - 1.1, 4.2 - 0.6 * w)))).point([0.06, -0.03, zr - 0.3]); st.lab.str.set(side(-1.6 - 1.2 * w, 4.1 - 0.4 * w)).point(at((EH + J[0]) / 2, (zr + J[1]) / 2, 3)).show(phi > 0.5); st.lab.rib.set(side(1.5 + 2.9 * w, 4.9 - 0.9 * w)).point(at(EH + (J[0] - EH) * 1.4, ZT - RA * 1.4 * Math.cos(phi), 1)).show(phi > 0.5); S.invalidate();
+          const w = Math.sin(phi), side = (x, z) => [0.816 * x, 0.579 * x, z]; st.lab.run.set(side(1.5 + 0.5 * w, Math.max(2.4, Math.min(zr - 1.1, 2.6 + w)))).point([0.06, -0.03, zr - 0.3]); st.lab.str.set(side(-1.6 - 1.2 * w, 2.9 + 0.8 * w)).point(at((EH + J[0]) / 2, (zr + J[1]) / 2, 3)).show(phi > 0.5); st.lab.rib.set(side(1.5 + 2.9 * w, 2.7 + 1.3 * w)).point(at(EH + (J[0] - EH) * 1.4, ZT - RA * 1.4 * Math.cos(phi), 1)).show(phi > 0.5); S.invalidate();
         },
         fallback() { st.flat = true; st.v3.replaceChildren(); const f2 = L.fig(st.v3, { x: [-6, 6], y: [-1, 10], equal: true, maxH: 320, axes: false, grid: false }); f2.seg([0, 0], [0, 9], { c: 'ink', w: 3 }); for (const s of [-1, 1]) { f2.seg([0, 9], [s * 5.5 * Math.sin(phi), 9 - 5.5 * Math.cos(phi)], { c: 'c1', w: 2.4 }); f2.seg([0, 9 - d * 10], [s * 2.5 * Math.sin(phi), 9 - 2.5 * Math.cos(phi)], { c: 'c2', w: 2 }); } },
       });
@@ -234,7 +235,7 @@
       const cth = 0.35 * (Lr - 0.25) * 1000, b = L.fig(c2, { x: [0, 30], y: [0, 350], aspect: 0.7, maxH: 350, xlabel: T('wind speed (m/s)', '風速（m/s）'), ylabel: T('tip bent back by (mm)', '先端が曲げられる量（mm）') });
       b.hline(cth, { c: 'muted', dash: '5 4' }); [0, 1, 2].forEach((m) => { const vbk = critical(Lr, v.n, m, 'break'); b.line(L.sample(0, Math.min(30, vbk), 90, (q) => ribLoad(q, Lr, v.n, m).defl * 1000), { c: m === v.mat ? ['c1', 'c2', 'c3'][m] : 'muted', w: m === v.mat ? 2.8 : 1.4 }); const yb = ribLoad(Math.min(30, vbk), Lr, v.n, m).defl * 1000; if (vbk <= 30 && yb < 345) b.text(vbk, yb, '×', { anchor: 'middle', dy: 5 }); const xe = Math.min(30, vbk, 30 * Math.sqrt([190, 310, 250][m] / Math.max(1e-9, ribLoad(30, Lr, v.n, m).defl * 1000))); b.text(xe, ribLoad(xe, Lr, v.n, m).defl * 1000, T(['steel', 'glass fiber', 'carbon fiber'][m], ['鋼', 'ガラス繊維', '炭素繊維'][m]), { small: true, anchor: m === 1 ? 'end' : 'start', dx: m === 1 ? -12 : 10, dy: m === 1 ? 2 : 4, c: m === v.mat ? ['c1', 'c2', 'c3'][m] : 'muted' }); });
       b.dot(v.wind, Math.min(345, r.defl * 1000), { c: 'hl', r: 6 });
-      L.legend(ctx.host, [{ c: 'c1', label: T('force; steel ribs', '力、鋼の親骨') }, { c: 'c2', label: T('glass fiber', 'ガラス繊維') }, { c: 'c3', label: T('carbon fiber', '炭素繊維') }, { c: 'muted', dash: true, label: T('canopy turns inside out', '傘が裏返る') }]);
+      L.legend(ctx.host, [...(v.mat === 0 ? [{ c: 'c1', label: T('force; steel ribs, as chosen', '力、選んだ鋼の親骨') }] : [{ c: 'c1', label: T('force', '力') }, { c: ['c1', 'c2', 'c3'][v.mat], label: v.mat === 1 ? T('glass-fiber ribs, as chosen', '選んだガラス繊維の親骨') : T('carbon-fiber ribs, as chosen', '選んだ炭素繊維の親骨') }]), { c: 'muted', label: T('the other two materials', 'ほかの二つの材料') }, { c: 'muted', dash: true, label: T('canopy turns inside out', '傘が裏返る') }]);
       ctx.readout([
         { k: T('force on the canopy', '傘にかかる力'), v: tx`\(${fmt(r.F, 0)}\ \mathrm{N}\ (${fmt(r.F / 9.81, 1)}\ \mathrm{kg})\)`, tone: 'key' },
         { k: T('load along each rib', '親骨 1 本に沿った荷重'), v: tx`\(${fmt(r.w, 1)}\ \mathrm{N/m}\)` },
