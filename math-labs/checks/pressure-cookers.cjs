@@ -19,4 +19,7 @@ module.exports = (M, { ok, near }) => {
   let prev = Infinity; for (let pg = 0; pg <= 150; pg += 10) { const t = done(pg, 3600); ok(t < prev, 'higher pressure finishes sooner'); ok(t > M.warmup(1, 1500, pg).t100 * 0.5, 'never faster than a share of the heating time'); prev = t; }
   ok(done(50, 3600) - done(100, 3600) < done(0, 3600) - done(50, 3600) && done(100, 3600) - done(150, 3600) < done(50, 3600) - done(100, 3600), 'diminishing returns');
   near(M.cooked(1, 1500, 0, 7200) - M.cooked(1, 1500, 0, 3600), 3600 * M.speed(o.Treg), 1);
+  // the drawn weight has the mass on the slider, and rides just high enough to pass the steam
+  for (const m of [20, 74, 120]) near(M.weightMass(M.weightSize(m)), m, 1e-3);
+  near(M.valveLift(1500, 103, 3), 0.485, 0.002); near(M.valveLift(3000, 103, 3) / M.valveLift(1500, 103, 3), 2, 1e-9); ok(M.valveLift(1500, 200, 3) < M.valveLift(1500, 103, 3) && M.valveLift(1500, 40, 3) > M.valveLift(1500, 103, 3), 'denser steam needs a smaller gap');
 };

@@ -15,4 +15,7 @@ module.exports = (M, { ok, near }) => {
   for (const d of [200, 300, 400, 600]) { const u = M.operate(M.resistance(d, 18), 99); ok(u.p < M.PMAX && u.p > 0, 'unregulated pressure stays under the pump limit'); near(u.q, M.pumpQ(u.p), 1e-9); }
   ok(M.operate(M.resistance(200, 18), 99).p > M.operate(M.resistance(300, 18), 99).p, 'finer grind, higher pressure'); near(M.pumpQ(0), M.QMAX, 1e-12); near(M.pumpQ(M.PMAX), 0, 1e-12);
   near(M.poreSpeed(1.5101) * 1000, 2.858, 0.002); near(M.depth(18) / M.poreSpeed(1.5101), 3.845, 0.003); near(M.heatPower(1.5101, 93), 461.45, 0.05); near(9e5 * M.AREA, 2377.9, 0.1);
+  // the drawn cup: 36 mL fills to a level whose volume is 36 mL; the water in a 4 mm hose moves at Q / area
+  { const cupR = (z) => (z < 0.49 ? 0.155 + ((z - 0.42) / 0.07) * 0.08 : 0.235 + ((z - 0.49) / 0.44) * 0.055), top = M.cupLevel(36); let v = 0; for (let i = 0; i < 4000; i++) { const z = 0.42 + ((top - 0.42) * (i + 0.5)) / 4000; v += Math.PI * cupR(z) ** 2 * ((top - 0.42) / 4000) * 1000; } near(v, 36, 0.5); ok(top < 0.93, 'the shot fits in the cup'); }
+  near(M.tubeSpeed(1.5) / 10, 1.5e-6 / (Math.PI * 0.002 ** 2), 1e-12);
 };

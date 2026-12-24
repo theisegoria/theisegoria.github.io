@@ -13,4 +13,10 @@ module.exports = (M, { ok, near }) => {
   for (const p of P) { const len = M.spreadLen(p); ok(M.spread(0, len) >= M.ringHeat(0) && M.spread(0.06, len) <= 1 + 1e-9, 'spreading fills the centre and lowers the peak'); }
   ok(M.spread(0, M.spreadLen(P[3])) > M.spread(0, M.spreadLen(P[0])) && M.spread(0, M.spreadLen(P[0])) > M.spread(0, M.spreadLen(P[2])), 'thick, conductive bases spread heat best'); near(M.spread(0.05, 0), M.ringHeat(0.05), 1e-12);
   { let a = 0, b = 0; const len = 0.02; for (let x = -0.3; x <= 0.3; x += 0.0005) { a += M.ringHeat(Math.abs(x)); b += M.spread(Math.abs(x), len); } near(b / a, 1, 0.01); }
+  // the drawn field: no flux function below zero on the axis, slope zero on the ferrite, more flux and more of it in the pan
+  // for magnetic metals, and lines that close
+  { const F = M.PANS.map((p) => M.coilField(p)), top = (f, j) => Math.max(...f.psi[j]); for (const f of F) { near(f.psi[0][0], 0, 1e-12); ok(Math.abs(top(f, 1) - top(f, 0)) < 0.004 * top(f, 0), 'slope zero on the ferrite'); }
+    ok(top(F[0], 0) > 1.25 * top(F[3], 0) && top(F[0], 40) > 20 * top(F[4], 40), 'copper and aluminum keep the flux out');
+    for (const l of M.fieldLines(M.PANS[0])) { ok(l.pts.every((q) => q[1] >= -1e-9 && q[1] <= M.ZP + 1e-9 && q[0] >= 0), 'lines stay between ferrite and pan'); ok(Math.max(...l.pts.map((q) => q[0])) > 0.03, 'loops surround the winding'); }
+    near(M.J1(1), 0.4400505857, 1e-6); near(M.J1(10), 0.0434727462, 1e-6); }
 };
