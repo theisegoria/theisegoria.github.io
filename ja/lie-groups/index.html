@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>リー群とリー代数：連続的な対称性 · Isegoria</title><meta name="description" content="リー群とは、なめらかな多様体でもある群のことで、元を連続的に動かせます。空間の回転は \(SO(3)\)、単位四元数は \(SU(2)\)、行列式 1 の行列は \(SL(n)\) をなします。単位元の近くではこうした群はほとんど平らで、そこでの接空間であるリー代数が群を一次の近似で表します。指数写像は代数を群へ戻します。反対称行列 \(K\) の指数関数は回転になり、\(t\mapsto e^{tX}\) は1パラメータ部分群です。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>リー群とリー代数：連続的な対称性 · Isegoria</title><meta name="description" content="リー群とは、なめらかな多様体でもある群のことで、元を連続的に動かせます。空間の回転は \(SO(3)\)、単位四元数は \(SU(2)\)、行列式 1 の行列は \(SL(n)\) をなします。単位元の近くではこうした群はほとんど平らで、そこでの接空間であるリー代数が群を一次の近似で表します。指数写像は代数を群へ戻します。反対称行列 \(K\) の指数関数は回転になり、\(t\mapsto e^{tX}\) は1パラメータ部分群です。
 
 代数は単なるベクトル空間ではありません。括弧積 \([X,Y]=XY-YX\) は群がどれだけ非可換かを記録し、ベイカー・キャンベル・ハウスドルフの公式は積 \(e^Xe^Y\) を括弧積だけから組み立て直します。
 
 同じ代数をもつ群でも大域的には違うことがあります。\(SU(2)\) は \(SO(3)\) を二重に覆う3次元球面で、\(SO(3)\) は境界の対蹠点を貼り合わせた球体であり、そのループは2つの類に分かれます。表現は群や代数を行列に変えます。\(\mathfrak{sl}_2\) の表現は1つの0以上の整数で分類され、随伴表現では代数が自分自身に作用します。
 
-実験では、回転の指数級数を足し上げ、2回転したリボンをほどき、小さな回転のループで括弧積を測り、回転の球の中にループを描き、BCH 級数を確かめ、\(\mathfrak{sl}_2\) のウェイトのはしごを上り下りします。"><link rel="canonical" href="https://theisegoria.github.io/ja/lie-groups/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/lie-groups/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/lie-groups/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/lie-groups/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+実験では、回転の指数級数を足し上げ、2回転したリボンをほどき、小さな回転のループで括弧積を測り、回転の球の中にループを描き、BCH 級数を確かめ、\(\mathfrak{sl}_2\) のウェイトのはしごを上り下りします。"><link rel="canonical" href="https://theisegoria.github.io/ja/lie-groups/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/lie-groups/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/lie-groups/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/lie-groups/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="lie-groups" data-v="0fb93487e7" class="ig-site" data-site-kind="editorial" data-site-route="/ja/lie-groups/">
+</head><body data-topic="lie-groups" data-v="0fb93487e7" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/lie-groups/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

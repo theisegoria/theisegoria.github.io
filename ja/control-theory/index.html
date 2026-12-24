@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>制御理論：フィードバック・極・安定性 · Isegoria</title><meta name="description" content="制御理論は、不確かさや外乱があっても動的システムを思いどおりに動かす入力を設計します。中心にある仕組みはフィードバックです。出力を測り、目標と比べ、その差に応じて操作します。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>制御理論：フィードバック・極・安定性 · Isegoria</title><meta name="description" content="制御理論は、不確かさや外乱があっても動的システムを思いどおりに動かす入力を設計します。中心にある仕組みはフィードバックです。出力を測り、目標と比べ、その差に応じて操作します。
 
 線形システムのふるまいは伝達関数 \(H(s)\) の極、つまり特性多項式の根で決まります。左半平面の極は減衰する応答を、右半平面の極は増大する応答を生み、フィードバックはその極を動かします。
 
 古典的な設計は周波数領域で行い、ナイキスト判定は開ループの曲線から閉ループの安定性を読み取り、ゲイン余裕と位相余裕はループが振動にどれだけ近いかを測ります。現代制御は系を状態空間 \(\dot x=Ax+Bu\)、\(y=Cx\) で書き、入力がどの状態に到達できるか（可制御性）、出力がどの状態を明らかにするか（可観測性）を問います。最適制御は二次のコストを最小にするフィードバック \(u=-Kx\) を選びます。この線形二次レギュレータは、ゲインを代数リカッチ方程式から得ます。
 
-実験では、\(s\) 平面上で極をドラッグし、PID 制御器を調整し、ボード線図とナイキスト線図を描き、グラミアンで可制御性と可観測性を調べ、力で押される質点の LQR を設計し、台車の上の倒立振子を立てます。"><link rel="canonical" href="https://theisegoria.github.io/ja/control-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/control-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/control-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/control-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+実験では、\(s\) 平面上で極をドラッグし、PID 制御器を調整し、ボード線図とナイキスト線図を描き、グラミアンで可制御性と可観測性を調べ、力で押される質点の LQR を設計し、台車の上の倒立振子を立てます。"><link rel="canonical" href="https://theisegoria.github.io/ja/control-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/control-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/control-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/control-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="control-theory" data-v="0892817a3f" class="ig-site" data-site-kind="editorial" data-site-route="/ja/control-theory/">
+</head><body data-topic="control-theory" data-v="0892817a3f" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/control-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

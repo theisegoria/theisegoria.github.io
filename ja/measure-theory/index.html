@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>測度論：大きさ・近似・収束 · Isegoria</title><meta name="description" content="測度論は、答えるまでもなさそうに見える問い、つまり集合はどれくらい大きいかに答えます。長さ、面積、体積、確率はどれも測度で、集合に大きさを割り当てる関数 \(\mu\) のうち、互いに素な \(A_k\) について可算加法性 \(\mu\big(\bigcup A_k\big)=\sum\mu(A_k)\) をもつものです。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>測度論：大きさ・近似・収束 · Isegoria</title><meta name="description" content="測度論は、答えるまでもなさそうに見える問い、つまり集合はどれくらい大きいかに答えます。長さ、面積、体積、確率はどれも測度で、集合に大きさを割り当てる関数 \(\mu\) のうち、互いに素な \(A_k\) について可算加法性 \(\mu\big(\bigcup A_k\big)=\sum\mu(A_k)\) をもつものです。
 
 直線上のルベーグ測度は2段階で作られます。外測度 \(\lambda^*(A)=\inf\{\sum|I_k|:A\subseteq\bigcup I_k\}\) は集合を可算個の区間で覆い、カラテオドリの判定法が可測集合、つまり他のどの集合も加法的に分ける集合を選び出します。その上で \(\lambda^*\) は測度になります。ここには奇妙な集合が住んでいます。有理数全体やカントール集合は測度 \(0\) で、しかもカントール集合は非可算です。選択公理を仮定すると、ヴィタリの集合のように、まったく測れない集合もあります。
 
 ルベーグ積分は関数の定義域ではなく値域を切り分け、\(f\ge0\) について \(\int f=\int_0^\infty\lambda\{f\ge y\}\,dy\) とし、\(f\) を下から単関数で近似します。その強みは極限定理にあります。単調収束定理と優収束定理は \(\lim\int f_n=\int\lim f_n\) が成り立つ場合を述べ、フビニとトネリの定理は2重積分を1変数ずつ、どちらの順序でも計算してよい場合を述べます。どの定理にも仮定があり、どの仮定も、それがないと結論を壊す反例があるから置かれています。
 
-ここでの実験では、リーマン和とルベーグ和を比べ、単関数を作り、質量が逃げる様子を見て、カントール集合を作り、収束定理を反例と突き合わせ、曲面を両方向に切ります。このサイトのルベーグ積分の解説、その実験室、ルベーグ積分とリーマン積分の比較へのリンクは、このページの最後にあります。"><link rel="canonical" href="https://theisegoria.github.io/ja/measure-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/measure-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/measure-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/measure-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、リーマン和とルベーグ和を比べ、単関数を作り、質量が逃げる様子を見て、カントール集合を作り、収束定理を反例と突き合わせ、曲面を両方向に切ります。このサイトのルベーグ積分の解説、その実験室、ルベーグ積分とリーマン積分の比較へのリンクは、このページの最後にあります。"><link rel="canonical" href="https://theisegoria.github.io/ja/measure-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/measure-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/measure-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/measure-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="measure-theory" data-v="1fc7afd24b" class="ig-site" data-site-kind="editorial" data-site-route="/ja/measure-theory/">
+</head><body data-topic="measure-theory" data-v="1fc7afd24b" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/measure-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

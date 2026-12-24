@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>代数的整数論：代数体とイデアル類 · Isegoria</title><meta name="description" content="代数体とは \(\mathbb Q\) の有限次拡大 \(K\) のことで、その整数環 \(\mathcal O_K\) は、\(\mathbb Q\) 上の最小多項式が整数係数となる元からなります。\(\mathbb Q(i)\) では \(\mathbb Z[i]\)、\(\mathbb Q(\sqrt{-23})\) では \(\mathbb Z[\tfrac{1+\sqrt{-23}}2]\)、\(\mathbb Q(\sqrt[3]2)\) では \(\mathbb Z[\sqrt[3]2]\) です。これらの環はデデキント整域です。\(\mathbb Z[\sqrt{-5}]\) で \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) となるように、元は何通りにも分解することがありますが、0 でないイデアルは素イデアルの積にただ一通りに分解します。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>代数的整数論：代数体とイデアル類 · Isegoria</title><meta name="description" content="代数体とは \(\mathbb Q\) の有限次拡大 \(K\) のことで、その整数環 \(\mathcal O_K\) は、\(\mathbb Q\) 上の最小多項式が整数係数となる元からなります。\(\mathbb Q(i)\) では \(\mathbb Z[i]\)、\(\mathbb Q(\sqrt{-23})\) では \(\mathbb Z[\tfrac{1+\sqrt{-23}}2]\)、\(\mathbb Q(\sqrt[3]2)\) では \(\mathbb Z[\sqrt[3]2]\) です。これらの環はデデキント整域です。\(\mathbb Z[\sqrt{-5}]\) で \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) となるように、元は何通りにも分解することがありますが、0 でないイデアルは素イデアルの積にただ一通りに分解します。
 
 元の一意分解が崩れる度合いを測るのがイデアル類群 \(\mathrm{Cl}(K)\)、つまり 0 でないイデアルを単項イデアルで割ったもので、その位数が類数 \(h_K\) です。\(\mathcal O_K\) が単項イデアル整域となり、一意分解をもつのは、ちょうど \(h_K=1\) のときです。
 
@@ -11,13 +12,13 @@
 
 第二はデデキントの判定法です。\(\mathcal O_K=\mathbb Z[\theta]\) のとき、素数 \(p\) は、\(\theta\) の最小多項式が \(p\) を法として分解するのと同じように \(\mathcal O_K\) で分解します。2 次体では、\(p\) が分解するか、素のままか、分岐するかが、クロネッカー記号 \((D/p)=+1,-1,0\) で決まり、平方剰余の相互法則によりこれは \(p\bmod|D|\) だけで決まります。第三は、虚 2 次体に対するガウスの 2 元 2 次形式の理論です。イデアル類は判別式 \(D\) の形式 \(ax^2+bxy+cy^2\) の類に対応し、各類にはちょうど一つの簡約形式があり、類数は有限の数え上げになります。
 
-ここでの実験では、簡約形式を数えて合成し、3 次体の 3 次元空間の中のミンコフスキーの凸体を使って \(m=2,3,5,6\) について \(\mathbb Q(\sqrt[3]m)\) の類数が 1 であることを証明し、素数が分解し、素のまま残り、分岐するようす、そしてその素イデアルが単項になるかどうかをたどります。"><link rel="canonical" href="https://theisegoria.github.io/ja/algebraic-number-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/algebraic-number-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/algebraic-number-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/algebraic-number-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、簡約形式を数えて合成し、3 次体の 3 次元空間の中のミンコフスキーの凸体を使って \(m=2,3,5,6\) について \(\mathbb Q(\sqrt[3]m)\) の類数が 1 であることを証明し、素数が分解し、素のまま残り、分岐するようす、そしてその素イデアルが単項になるかどうかをたどります。"><link rel="canonical" href="https://theisegoria.github.io/ja/algebraic-number-theory/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/algebraic-number-theory/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/algebraic-number-theory/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/algebraic-number-theory/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="algebraic-number-theory" data-v="2639f0e491" class="ig-site" data-site-kind="editorial" data-site-route="/ja/algebraic-number-theory/">
+</head><body data-topic="algebraic-number-theory" data-v="2639f0e491" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/algebraic-number-theory/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

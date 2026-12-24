@@ -139,6 +139,7 @@ export async function mountLab(canvas, opts = {}) {
     const dpr = Math.min(devicePixelRatio || 1, maxDpr);
     const w = pxW ?? Math.round(cssW * dpr);
     const h = pxH ?? Math.round(cssH * dpr);
+    if (!(w > 0 && h > 0)) return;           // hidden or being replaced: nothing to draw into
     if (w === size.w && h === size.h) return;
     size.w = w; size.h = h; size.dpr = w / Math.max(1, cssW);
     renderer.setSize(w, h, false);           // false: CSS already sizes the canvas

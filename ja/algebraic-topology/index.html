@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>代数的位相幾何：穴を見つける · Isegoria</title><meta name="description" content="代数的位相幾何は空間に代数的な対象を対応させます。変形で移り合う空間には同じ代数が対応し、代数が異なる空間どうしは変形で移り合えません。その主力がホモロジーです。空間を単体に切り分け、それらのつながり方を境界行列に記録すると、恒等式 \(\partial\circ\partial=0\) によって何の境界でもないサイクルを数えられます。\(\beta_0\) は連結成分、\(\beta_1\) は穴を回る独立なループ、\(\beta_2\) は閉じた空洞の数です。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>代数的位相幾何：穴を見つける · Isegoria</title><meta name="description" content="代数的位相幾何は空間に代数的な対象を対応させます。変形で移り合う空間には同じ代数が対応し、代数が異なる空間どうしは変形で移り合えません。その主力がホモロジーです。空間を単体に切り分け、それらのつながり方を境界行列に記録すると、恒等式 \(\partial\circ\partial=0\) によって何の境界でもないサイクルを数えられます。\(\beta_0\) は連結成分、\(\beta_1\) は穴を回る独立なループ、\(\beta_2\) は閉じた空洞の数です。
 
 ベッチ数の交代和であるオイラー標数は、最も古い不変量です。係数も重要です。整数係数のホモロジーはねじれをもつことがあり、有理数係数ではそれが消え、2元体係数では倍になって現れます。
 
 データに応用すると、パーシステントホモロジーが尺度を変えながら穴を追い、バーコードとパーシステンス図に記録します。さらに不変量は写像を制約します。ブラウワーの不動点定理もボルスク・ウラムの定理も、円周はそれ自身から離れずに1点に縮められないという事実に基づいています。チェイン複体、完全系列、マイヤー・ヴィートリスといった一般的な道具には、ホモロジーの独立した項目があります。
 
-ここでの実験では、単体を1つずつ加えて複体を作り、点群の穴を尺度を変えて追い、曲面を組み立てながらオイラー標数を見守り、クラインの壺と射影平面のホモロジーを3つの係数環で計算し、球面上で天気の同じ対蹠点の組を見つけ、シュペルナーの補題で不動点を探します。"><link rel="canonical" href="https://theisegoria.github.io/ja/algebraic-topology/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/algebraic-topology/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/algebraic-topology/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/algebraic-topology/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、単体を1つずつ加えて複体を作り、点群の穴を尺度を変えて追い、曲面を組み立てながらオイラー標数を見守り、クラインの壺と射影平面のホモロジーを3つの係数環で計算し、球面上で天気の同じ対蹠点の組を見つけ、シュペルナーの補題で不動点を探します。"><link rel="canonical" href="https://theisegoria.github.io/ja/algebraic-topology/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/algebraic-topology/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/algebraic-topology/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/algebraic-topology/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="algebraic-topology" data-v="2b7407898a" class="ig-site" data-site-kind="editorial" data-site-route="/ja/algebraic-topology/">
+</head><body data-topic="algebraic-topology" data-v="2b7407898a" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/algebraic-topology/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

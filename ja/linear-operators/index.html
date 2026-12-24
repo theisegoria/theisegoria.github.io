@@ -1,9 +1,10 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>線形代数 II：作用素、内積、スペクトル定理 · Isegoria</title><meta name="description" content="線形代数の最初の授業では、行列を平面の変換として扱います。基底、面積としての行列式、固有ベクトル、射影、特異値分解です。2 番目の授業では、ベクトル空間に内積が入ると何が変わるのか、そしてどの線形作用素なら完全に理解できるのかを問います。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>線形代数 II：作用素、内積、スペクトル定理 · Isegoria</title><meta name="description" content="線形代数の最初の授業では、行列を平面の変換として扱います。基底、面積としての行列式、固有ベクトル、射影、特異値分解です。2 番目の授業では、ベクトル空間に内積が入ると何が変わるのか、そしてどの線形作用素なら完全に理解できるのかを問います。
 
 実または複素ベクトル空間の内積 \(\langle u,v\rangle\) は、長さ \(|v|=\sqrt{\langle v,v\rangle}\)、角度、直交性を与え、それとともに正規直交基底を与えます。正規直交基底では座標が内積になり、\(v=\sum_i\langle q_i,v\rangle q_i\) です。グラム・シュミットの直交化は、射影を引いていくことで任意の基底を正規直交基底に変え、引いたものを記録すると分解 \(A=QR\) が得られます。次に、各作用素 \(T\) には \(\langle Tu,v\rangle=\langle u,T^*v\rangle\) で定まる随伴作用素 \(T^*\) があり、正規直交基底での行列については共役転置です。
 
@@ -11,13 +12,13 @@
 
 正規でない作用素も、\(\mathbb C\) 上ではジョルダン標準形 \(A=VJV^{-1}\) に直せます。\(J\) はブロック対角で、各ブロックは \(N\) を冪零として \(\lambda I+N\) の形です。大きさ \(k\) のブロックは一般化固有ベクトルの鎖に対応し、\(e^{tA}\) を \(t^{k-1}e^{\lambda t}\) のように増加させます。
 
-ここでの実験では、空間でグラム・シュミットの直交化を実行し、スペクトル定理を 2 次曲面の直交する軸として描いて、行列が正規でなくなると何が失われるかを見たうえで、二つの固有値とその固有ベクトルが衝突してジョルダン細胞ができる様子を追います。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-operators/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-operators/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-operators/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-operators/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、空間でグラム・シュミットの直交化を実行し、スペクトル定理を 2 次曲面の直交する軸として描いて、行列が正規でなくなると何が失われるかを見たうえで、二つの固有値とその固有ベクトルが衝突してジョルダン細胞ができる様子を追います。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-operators/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-operators/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-operators/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-operators/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="linear-operators" data-v="d45be6fbc4" class="ig-site" data-site-kind="editorial" data-site-route="/ja/linear-operators/">
+</head><body data-topic="linear-operators" data-v="d45be6fbc4" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/linear-operators/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

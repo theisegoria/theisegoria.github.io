@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>線形代数：変換の幾何 · Isegoria</title><meta name="description" content="線形代数は、足し算と定数倍を保つ写像を調べます。基底を1つ決めると、そのような写像は行列になり、行列の列は基底ベクトルの像です。あとはすべて、その写像が空間に何をするかという問いです。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>線形代数：変換の幾何 · Isegoria</title><meta name="description" content="線形代数は、足し算と定数倍を保つ写像を調べます。基底を1つ決めると、そのような写像は行列になり、行列の列は基底ベクトルの像です。あとはすべて、その写像が空間に何をするかという問いです。
 
 行列式は体積を何倍にするかを、その符号は空間を裏返すかどうかを表します。核は \(0\) に潰れるもの、像は到達できるもので、階数・退化次数の定理は、この2つの次元の和が必ず元の空間の次元に等しいと述べます。
 
 固有ベクトルは写像が伸縮するだけの方向です。写像を繰り返したときに何が起こるかを説明し、それらで作った基底では行列が対角になります。方程式 \(Ax=b\) に解がないとき、\(b\) を像に射影すると最良の代わりが得られます。これが最小二乗法です。特異値分解によれば、正方かどうかにかかわらず、どの行列も回転、直交する軸に沿った伸縮、もう1つの回転（どちらかは鏡映を含むことがあります）に分かれ、伸縮の大きさは行列が階数を失うまでの近さを測ります。
 
-実験では、基底を変え、立方体をその像に変え、固有ベクトルをたどり、平面に垂線を下ろし、行列を特異値で分解し、立方体を核に沿って潰し、1つの写像を2つの基底で比べ、行列が自分自身の特性方程式を満たす様子を見ます。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-algebra/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-algebra/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-algebra/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-algebra/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+実験では、基底を変え、立方体をその像に変え、固有ベクトルをたどり、平面に垂線を下ろし、行列を特異値で分解し、立方体を核に沿って潰し、1つの写像を2つの基底で比べ、行列が自分自身の特性方程式を満たす様子を見ます。"><link rel="canonical" href="https://theisegoria.github.io/ja/linear-algebra/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/linear-algebra/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/linear-algebra/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/linear-algebra/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="linear-algebra" data-v="c350eb336b" class="ig-site" data-site-kind="editorial" data-site-route="/ja/linear-algebra/">
+</head><body data-topic="linear-algebra" data-v="c350eb336b" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/linear-algebra/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

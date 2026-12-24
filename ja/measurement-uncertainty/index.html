@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>測定と不確かさ：誤差・フィット・カイ二乗 · Isegoria</title><meta name="description" content="不確かさのない測定値はほとんど何も語りません。\(g=9.76\ \mathrm{m/s^2}\) は、不確かさが \(0.1\) なら認められた値と一致し、\(0.001\) なら矛盾します。物理学では、あらゆる測定値を確率変数として扱います。測定を繰り返すと結果はある中心の周りにばらつき、標準不確かさ \(\sigma\) はそのばらつきの標準偏差です。これは繰り返しそのものから見積もるか（国際的な「測定における不確かさの表現のガイド」の用語で A タイプの評価）、測定器についてわかっていることから見積もります（B タイプ）。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>測定と不確かさ：誤差・フィット・カイ二乗 · Isegoria</title><meta name="description" content="不確かさのない測定値はほとんど何も語りません。\(g=9.76\ \mathrm{m/s^2}\) は、不確かさが \(0.1\) なら認められた値と一致し、\(0.001\) なら矛盾します。物理学では、あらゆる測定値を確率変数として扱います。測定を繰り返すと結果はある中心の周りにばらつき、標準不確かさ \(\sigma\) はそのばらつきの標準偏差です。これは繰り返しそのものから見積もるか（国際的な「測定における不確かさの表現のガイド」の用語で A タイプの評価）、測定器についてわかっていることから見積もります（B タイプ）。
 
 式の入力の不確かさは結果に持ち込まれます。小さく独立な誤差では線形の伝播則 \(\sigma_f^2=\sum_i(\partial f/\partial x_i)^2\sigma_i^2\) が成り立ち、積やべきでは、相対誤差が指数で重みづけされて二乗和で合わさることになります。誤差が大きいときや式が強く曲がっているときには、入力を乱数で引いて結果を計算し直すモンテカルロ法が正直な確認になります。ランダムな誤差は測定を繰り返したり組み合わせたりすると小さくなりますが、目盛りの狂った物差しや式の近似から来る系統誤差は小さくならず、装置について考えることで見つけるしかありません。
 
 測定値が曲線全体であるときは、最小二乗法でパラメータを求めます。\(\chi^2=\sum_i((y_i-f(x_i))/\sigma_i)^2\) を最小にするのです。これでパラメータと、その不確かさと相関が得られます。そして \(\chi^2\) の最小値そのものがモデルの検定になります。モデルが正しく誤差棒が正直なら、それはデータ点の数からパラメータの数を引いた自由度の \(\chi^2\) 分布に従うからです。
 
-ここでの実験では、振り子で \(g\) を測って誤差の源を一つずつたどり、直線を当てはめて傾きと切片の共分散楕円を描き、\(\chi^2\) を使って、単純すぎるモデル、凝りすぎたモデル、間違った誤差棒を見つけます。"><link rel="canonical" href="https://theisegoria.github.io/ja/measurement-uncertainty/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/measurement-uncertainty/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/measurement-uncertainty/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/measurement-uncertainty/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、振り子で \(g\) を測って誤差の源を一つずつたどり、直線を当てはめて傾きと切片の共分散楕円を描き、\(\chi^2\) を使って、単純すぎるモデル、凝りすぎたモデル、間違った誤差棒を見つけます。"><link rel="canonical" href="https://theisegoria.github.io/ja/measurement-uncertainty/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/measurement-uncertainty/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/measurement-uncertainty/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/measurement-uncertainty/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="measurement-uncertainty" data-v="d4573a34c8" class="ig-site" data-site-kind="editorial" data-site-route="/ja/measurement-uncertainty/">
+</head><body data-topic="measurement-uncertainty" data-v="d4573a34c8" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/measurement-uncertainty/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">

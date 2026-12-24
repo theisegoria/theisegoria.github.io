@@ -33,7 +33,8 @@ const CLEAN = '.lab3d button,.lab3d [class*="hint"],.lab3d [class*="help"]{visib
       await p.addStyleTag({ content: CLEAN });
       let done = false;
       if (selector) {
-        const e = p.locator(selector).first(); await e.scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+        const host = selector.split(' ')[0]; if (host[0] === '#') await p.locator(host).first().evaluate((x) => x.scrollIntoView()).then(() => p.waitForTimeout(2500));   // a lab builds its figure on approach
+        const e = p.locator(selector).first(); await e.scrollIntoViewIfNeeded(); await p.waitForTimeout(3500);
         await e.screenshot({ path: file, timeout: 15000 }); done = true;
       }
       const ids = done ? [] : await p.$$eval('[data-lab]', (s) => s.map((x) => x.id).filter((i) => /^[A-Za-z][\w-]*$/.test(i)));

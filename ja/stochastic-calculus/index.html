@@ -1,21 +1,22 @@
-<!doctype html><html lang="ja" class="ig-document ig-editorial"><head><meta charset="utf-8">
+<!doctype html><html lang="ja" class=" ig-document ig-editorial"><head><meta charset="utf-8">
 <!-- ISEGORIA:TOKENS -->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=b808ad0686">
 <link rel="stylesheet" href="/assets/tokens.css?v=c3acb69e22">
-<!-- /ISEGORIA:TOKENS --><meta name="viewport" content="width=device-width,initial-scale=1"><title>確率解析：伊藤の補題とブラック–ショールズ方程式 · Isegoria</title><meta name="description" content="確率解析は、ブラウン運動に駆動される量の微積分です。そこでは小さな増分の 2 乗が時間の刻みと同じ大きさになり、連鎖律に余分な項が加わります。ブラウン運動の道は連続ですがどこでも微分できず、刻み \(\Delta t\) の間の増分 \(\Delta W\) の大きさは \(\sqrt{\Delta t}\) なので、\((\Delta W)^2\) は無視できる 2 次の量ではなく \(\Delta t\) のようにふるまいます。
+<!-- /ISEGORIA:TOKENS -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>確率解析：伊藤の補題とブラック–ショールズ方程式 · Isegoria</title><meta name="description" content="確率解析は、ブラウン運動に駆動される量の微積分です。そこでは小さな増分の 2 乗が時間の刻みと同じ大きさになり、連鎖律に余分な項が加わります。ブラウン運動の道は連続ですがどこでも微分できず、刻み \(\Delta t\) の間の増分 \(\Delta W\) の大きさは \(\sqrt{\Delta t}\) なので、\((\Delta W)^2\) は無視できる 2 次の量ではなく \(\Delta t\) のようにふるまいます。
 
 このような道に対する積分 \(\int H\,dW\) は、道ごとのリーマン・スティルチェス積分としては定義できません。各刻みのどこで被積分関数を評価するかで答えが変わるからです。伊藤の選び方、つまり左端点で評価すると、積分は分散 \(\int\mathbb E[H^2]\,dt\) のマルチンゲールになり、その連鎖律が伊藤の補題 \(df(X)=f&#x27;(X)\,dX+\tfrac12f&#x27;&#x27;(X)\,(dX)^2\)（ただし \((dW)^2=dt\)）です。
 
 これを使うと、株価の標準モデルである幾何ブラウン運動のような確率微分方程式を解くことができ、デリバティブの価格も決まります。株を \(\partial V/\partial S\) 株だけもつポートフォリオはランダムな項をちょうど打ち消し、オプションの価格は、株の期待収益率がいくらであっても、ブラック・ショールズの偏微分方程式を満たさなければなりません。
 
-ここでの実験では、1 本のブラウン運動の道のリーマン和を各刻みのあらゆる点で評価して余分な項が現れるのを見て、幾何ブラウン運動をオイラー・丸山法とミルスタイン法でシミュレーションして強収束と弱収束の次数を測り、ブラック・ショールズの価格曲面を 3D で組み立ててから、それを使ってシミュレーションした株価の道をヘッジします。"><link rel="canonical" href="https://theisegoria.github.io/ja/stochastic-calculus/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/stochastic-calculus/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/stochastic-calculus/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/stochastic-calculus/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=dc99b315aa"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
+ここでの実験では、1 本のブラウン運動の道のリーマン和を各刻みのあらゆる点で評価して余分な項が現れるのを見て、幾何ブラウン運動をオイラー・丸山法とミルスタイン法でシミュレーションして強収束と弱収束の次数を測り、ブラック・ショールズの価格曲面を 3D で組み立ててから、それを使ってシミュレーションした株価の道をヘッジします。"><link rel="canonical" href="https://theisegoria.github.io/ja/stochastic-calculus/"><link rel="alternate" hreflang="en" href="https://theisegoria.github.io/stochastic-calculus/"><link rel="alternate" hreflang="ja" href="https://theisegoria.github.io/ja/stochastic-calculus/"><link rel="alternate" hreflang="x-default" href="https://theisegoria.github.io/stochastic-calculus/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/isegoria.css?v=20261223"><link rel="stylesheet" href="/analysis-atlas/vendor/katex.min.css"><link rel="stylesheet" href="/math-labs/labs.css?v=20f65b70de"><script type="importmap">{"imports":{"three":"/vendor/three/r186/build/three.webgpu.js","three/webgpu":"/vendor/three/r186/build/three.webgpu.js","three/tsl":"/vendor/three/r186/build/three.tsl.js","three/addons/":"/vendor/three/r186/examples-jsm/"}}</script><script defer src="/analysis-atlas/vendor/katex.min.js"></script><script defer src="/math-labs/experience.js?v=d4193b29a1"></script><script defer src="/assets/math-notation.js?v=20261223b"></script><script defer src="/math-labs/practice.js?v=e6c0cada19"></script><script defer src="/math-labs/app.js?v=cbff6c26ba"></script><script src="/assets/lang.js"></script>
 <!-- ISEGORIA:HEAD -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=6ec43b9bd3">
 <script src="/assets/site-shell.js?v=6ec43b9bd3" ></script>
 <!-- /ISEGORIA:HEAD -->
 <script defer data-isegoria-analytics src="/assets/analytics.js?v=c40088a4a53f"></script>
-</head><body data-topic="stochastic-calculus" data-v="cc563c942c" class="ig-site" data-site-kind="editorial" data-site-route="/ja/stochastic-calculus/">
+</head><body data-topic="stochastic-calculus" data-v="cc563c942c" class=" ig-site" data-site-kind="editorial" data-site-route="/ja/stochastic-calculus/">
 <!-- ISEGORIA:NAV -->
 <a class="ig-skip" href="#ig-content">本文へ移動</a>
 <header id="ig-header"><div class="ig-nav-inner">
