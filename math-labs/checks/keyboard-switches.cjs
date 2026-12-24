@@ -18,4 +18,7 @@ module.exports = (M, { ok, near }) => {
   ok(M.matrixRead(4, 5, [[0, 0], [1, 1], [2, 2]], false).ghosts.length === 0, 'no shared wires, no ghost'); ok(M.matrixRead(4, 5, [[0, 0], [0, 3]], false).ghosts.length === 0 && M.matrixRead(4, 5, [], false).read.size === 0, 'two keys never ghost');
   ok(M.matrixRead(4, 5, [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2]], false).ghosts.length === 4, 'a chain of keys ghosts the whole block');
   ok(M.matrixPins(20) === 9 && M.matrixPins(104) === 21 && M.matrixPins(100) === 20 && M.charliePins(104) === 11 && M.charliePins(20) === 5 && M.charliePins(6) === 3, 'pin counts');
+  // the leg lets the leaf close exactly at the actuation point; the loose sleeve never overtakes the stem by more than its 1 mm of play and stops on the floor
+  for (const xa of [1.2, 1.6, 2, 2.2]) for (const t of [0, 1, 2]) { near(M.lift(xa, t, xa), 0, 1e-12); near(M.lift(4, t, xa), 0, 1e-12); ok(M.lift(xa - 0.3, t, xa) > 0.2, 'held open just before'); for (let x = 0; x <= 4; x += 0.02) ok(M.lift(x, t, xa) >= 0 && M.lift(x, t, xa) < 1.2, 'lift bounded'); }
+  for (const xa of [1.2, 1.6, 2, 2.2]) { let p = 0; for (let x = 0; x <= 4.0001; x += 0.01) { const j = M.sleeve(x, xa); ok(j >= p - 1e-9 && j <= M.DROP + 1e-9, 'sleeve only goes down, to the floor'); ok(x - j <= 1 + 1e-9, 'stem never passes into the sleeve'); p = j; } near(M.sleeve(4, xa), M.DROP, 1e-9); near(M.sleeve(xa, xa), xa, 1e-9); }
 };

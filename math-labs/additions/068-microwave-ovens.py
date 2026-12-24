@@ -15,14 +15,14 @@ Try: Choose a standing pattern with the turntable stopped, then set it turning a
 
 A box has three pairs of walls, so each standing pattern is labeled by three whole numbers, and it can exist only at the one frequency that fits all three. An oven 33 cm square and 21 cm high has several such patterns within a few tens of megahertz of the magnetron’s 2.45 GHz.
 
-Food heats in proportion to the square of the field, so each pattern is a grid of hot spots about six centimeters apart with cold lines between. A turntable carries the food through the grid; each point then receives the average of the pattern round a circle.""",
+Food heats in proportion to the square of the field, so each pattern is a grid of hot spots roughly six to eleven centimeters apart with cold lines between. A turntable carries the food through the grid; each point then receives the average of the pattern round a circle.""",
  r"""2 枚の金属の壁の間を往復する波は、自分の反射波と重なり、その和は動かなくなります。電場が常に 0 の場所と、その間で最も大きく振れる場所が、決まった位置にできます。これが成り立つには、壁の間の距離に半波長がちょうど整数個入らなければなりません。
 
 試す：ターンテーブルを止めて定在波の模様を選び、次に回転させて、食品の温まり方がどれだけ均一になるかを比べてください。
 
 箱には 3 組の壁があるので、定在波の模様は三つの整数で区別され、三つすべてに合う一つの周波数でだけ存在できます。33 cm 四方、高さ 21 cm のレンジには、マグネトロンの 2.45 GHz から数十メガヘルツ以内に、そのような模様がいくつかあります。
 
-食品は電場の 2 乗に比例して温まるので、それぞれの模様は、約 6 センチメートル間隔で熱い点が並び、その間に冷たい線が走る格子になります。ターンテーブルは食品をこの格子の中で動かします。すると各点は、円に沿った模様の平均を受け取ります。""",
+食品は電場の 2 乗に比例して温まるので、それぞれの模様は、約 6 から 11 センチメートル間隔で熱い点が並び、その間に冷たい線が走る格子になります。ターンテーブルは食品をこの格子の中で動かします。すると各点は、円に沿った模様の平均を受け取ります。""",
  [('Frequency of a pattern','模様の周波数',r"f_{mnp}=\frac{c}{2}\sqrt{\Bigl(\frac{m}{a}\Bigr)^{2}+\Bigl(\frac{n}{b}\Bigr)^{2}+\Bigl(\frac{p}{d}\Bigr)^{2}}"),
   ('Heating pattern','加熱の模様',r"\text{heating}\propto\sin^{2}\frac{m\pi x}{a}\,\sin^{2}\frac{n\pi y}{b}"),
   ('Wavelength','波長',r"\lambda_0=\frac{c}{f}=12.2\ \mathrm{cm}")],

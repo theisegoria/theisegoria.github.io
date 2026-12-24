@@ -18,4 +18,8 @@ module.exports = (M, { ok, near }) => {
   // the bound equals the best series-series efficiency over the load: eta = (x a) / ((1 + a)(1 + a + x)), a = R_load / R_2
   for (const x of [1, 10.84, 100]) { let best = 0; for (let a = 0.01; a < 200; a *= 1.002) best = Math.max(best, (x * a) / ((1 + a) * (1 + a + x))); near(best, M.etaMax(Math.sqrt(x), 1), 1e-5); }
   const sp = (s) => (s[0] / 60) * s[1] / 1000; near(sp(M.STYLES[0]), 0.1, 1e-12); near(sp(M.STYLES[1]), 0.832, 1e-3); near(sp(M.STYLES[2]), 1.198, 1e-3); near(M.STYLES[2][0], 31200, 1e-9); near(M.BATT / (1.5 * 2 / 60), 52, 1e-9);
+  // the steel bar in the drawing is the spring of the model; Neumann's integral for two flat coils agrees with the coupling law
+  near(M.barFreq(), 260, 1.5);
+  { const a = 0.01, r = 0.007, z = 0.004; let s = 0; const n = 20000; for (let i = 0; i < n; i++) { const t = ((i + 0.5) / n) * 2 * Math.PI; s += Math.cos(t) / Math.sqrt(a * a + r * r + z * z - 2 * a * r * Math.cos(t)); } near(M.loopFlux(a, r, z), (a * r * s * 2 * Math.PI) / n / 2, 1e-10); }
+  for (let g = 1; g <= 15; g++) ok(Math.abs(M.coilK(g / 1000) - M.coupling(g)) < 0.025, 'drawn coils have the coupling of the model');
 };

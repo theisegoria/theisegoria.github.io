@@ -12,6 +12,8 @@ module.exports = (M, { ok, near }) => {
   { const fp = 1 / (2 * Math.PI * w.tau); near(M.eps(fp, 25).im, (w.es - w.einf) / 2, 1e-9); ok(M.eps(fp, 25).im > M.eps(fp * 1.2, 25).im && M.eps(fp, 25).im > M.eps(fp / 1.2, 25).im, 'loss peaks at 1/(2 pi tau)'); near(fp / 1e9, 19.18, 0.05); }
   const e = M.eps(2.45e9, 25); near(e.re, 77.1, 0.1); near(e.im, 9.19, 0.02); near(M.depth(e.re, e.im, 2.45e9), 0.0186, 2e-4); near(M.depth(60.8, 2.64, 2.45e9), 0.0577, 5e-4);
   near(M.depth(3.2, 0.003, 2.45e9), (c / 2.45e9) * Math.sqrt(3.2) / (2 * Math.PI * 0.003), 0.01); ok(M.depth(M.eps(2.45e9, 80).re, M.eps(2.45e9, 80).im, 2.45e9) > M.depth(e.re, e.im, 2.45e9), 'warm water lets the waves in deeper');
+  { // the average turn lags by 45 degrees and falls to 1/sqrt(2) at the loss peak, and the loop area pi A sin(phi) is proportional to eps''
+    const fp = 1 / (2 * Math.PI * w.tau), q = M.lagOf(fp, 25); near(q.phi, Math.PI / 4, 1e-12); near(q.amp, Math.SQRT1_2, 1e-12); for (const f of [1e8, 2.45e9, 3e10, 2e11]) { const l = M.lagOf(f, 25); near((w.es - w.einf) * l.amp * Math.sin(l.phi), M.eps(f, 25).im, 1e-9); near(w.einf + (w.es - w.einf) * l.amp * Math.cos(l.phi), M.eps(f, 25).re, 1e-9); } }
   near(M.heatTime(250, 60, 800), 87.2, 0.1);
   near(M.hullB(4000), 0.11812, 1e-5); near(M.hullB(8000) / M.hullB(2000), 2, 1e-12);
   for (const V of [2000, 4000]) { const Bc = M.hullB(V); ok(M.orbit(V, Bc * 0.95).hit, 'reaches the anode below cut-off'); ok(!M.orbit(V, Bc * 1.05).hit, 'turns back above cut-off'); near(M.orbit(V, Bc * 1.05).rmax, 0.0045, 2.5e-4); }
