@@ -711,6 +711,15 @@
       d.kind === 2 ? T('This matrix cannot be diagonalized, so an argument with a basis of eigenvectors is not available, and the path still ends at the tip: the theorem needs no such basis.', 'この行列は対角化できないので、固有ベクトルの基底による議論は使えません。それでも経路は先端で終わります。定理にはそのような基底は要りません。')
         : T(tx`The violet path uses only \(v\), \(Av\) and \(A^2v\), weighted by the coefficients of \(p\), and it always ends at the tip of \(A^3v\). Drag \(v\) or the roots.`, tx`紫の経路は \(v\)、\(Av\)、\(A^2v\) だけを \(p\) の係数の重みで使い、いつも \(A^3v\) の先端で終わります。\(v\) や根をドラッグしてください。`));
   }
+  // Labels in the screen: each stands off its tip, away from the origin, and the angles between them are opened until no two crowd.
+  // It runs on every drawn frame, so the labels keep their places while the view turns.
+  function nearLabels(S, items, off, gap, ring = 0) {
+    const w = S.canvas.clientWidth, h = S.canvas.clientHeight, cam = S.camera, V3 = S.THREE.Vector3; cam.updateMatrixWorld();
+    const px = (p) => { const q = new V3(p[0], p[1], p[2]).project(cam); return [((q.x + 1) / 2) * w, ((1 - q.y) / 2) * h]; }, z0 = new V3(0, 0, 0).project(cam).z, o = px([0, 0, 0]);
+    const ls = items.map(({ lab, tip }) => { const q = px(tip), x = q[0] - o[0], y = q[1] - o[1]; return { lab, r: Math.hypot(x, y), a: Math.atan2(y, x) }; }).sort((a, b) => a.a - b.a), n = ls.length, g = Math.min(gap, (1.9 * Math.PI) / n);
+    if (n > 1) for (let k = 0; k < 80; k++) for (let i = 0; i < n; i++) { const A = ls[i], B = ls[(i + 1) % n], d = B.a - A.a + (i === n - 1 ? 2 * Math.PI : 0); if (d < g) { A.a -= (g - d) / 2; B.a += (g - d) / 2; } }
+    for (const l of ls) { const r = Math.max(l.r + off, ring * h), x = Math.min(w - 22, Math.max(22, o[0] + r * Math.cos(l.a))), y = Math.min(h - 40, Math.max(x > w - 130 ? 58 : 18, o[1] + r * Math.sin(l.a))); l.lab.p = new V3((x / w) * 2 - 1, 1 - (y / h) * 2, z0).unproject(cam); }
+  }
   D['la-cayley-hamilton'] = {
     three: true,
     render(ctx, v) {
@@ -721,21 +730,22 @@
         host: st.v3, aspect: 0.86, maxH: 480, camera: [2.5, -5.0, 2.4], target: [0, 0, 0], fov: 33, shadows: false,
         init(S) {
           st.flat = false;
-          S.axes({ len: 1.8, negFrac: 1, r: 0.0065, names: ['', '', ''] });
+          S.axes({ len: 1.5, negFrac: 1, r: 0.0065, names: ['', '', ''] });
           st.ball = S.sphere([0, 0, 0], 0.05, { c: 'ink' });
           st.vec = [['ink', 0.02], ['c1', 0.024], ['c3', 0.024], ['hl', 0.034]].map(([c, r]) => S.arrow([0, 0, 0], [1, 0, 0], { c, r }));
           st.path = [0.03, 0.018, 0.018].map((r) => S.arrow([0, 0, 0], [1, 0, 0], { c: 'c4', r, head: 0.12 }));   // the first piece is a sleeve on v
           st.joints = S.points([[0, 0, 0], [0, 0, 0]], { max: 2, r: 0.036, c: 'c4' });
-          st.vl = [[tx`\(v\)`, 'ink'], [tx`\(Av\)`, 'c1'], [tx`\(A^2v\)`, 'c3'], [tx`\(A^3v\)`, 'hl']].map(([s, c]) => S.label(s, [0, 0, 0], { c, to: [0, 0, 0] }));
-          st.pl = [tx`\(d\,v\)`, tx`\(-s\,Av\)`, tx`\(t\,A^2v\)`].map((s) => S.label(s, [0, 0, 0], { c: 'c4', small: true, to: [0, 0, 0] }));
+          st.vl = [[tx`\(v\)`, 'ink'], [tx`\(Av\)`, 'c1'], [tx`\(A^2v\)`, 'c3'], [tx`\(A^3v\)`, 'hl']].map(([s, c]) => S.label(s, [0, 0, 0], { c, align: 'middle', dy: 8, to: [0, 0, 0] }));
+          st.pl = [tx`\(d\,v\)`, tx`\(-s\,Av\)`, tx`\(t\,A^2v\)`].map((s) => S.label(s, [0, 0, 0], { c: 'c4', small: true, align: 'middle', dy: 8, to: [0, 0, 0] })); st.seen = [];
+          S.animate(() => { nearLabels(S, st.seen, 34, 0.5, 0.27); return false; });
           st.hv = S.handle([1, 0, 0], { c: 'ink', r: 0.07, facing: true, onDrag: (q) => { const k = st.k, p = scale3([q.x, q.y, q.z], 1 / k), l = Math.hypot(...p) || 1, m = L.clamp(l, 0.4, 1.6); st.x = scale3(p, m / l); ctx.redraw(); return scale3(st.x, st.k); } });
         },
         update(S, vv) {
           const d = chData(vv, st), k = d.k; st.k = k;
           const vs = [d.x, d.v1, d.v2, d.v3].map((w) => scale3(w, k)), qs = [[0, 0, 0], d.q1, d.q2, d.q3].map((w) => scale3(w, k));
-          st.hv.at(vs[0]);
-          vs.forEach((w, i) => { const l = Math.hypot(...w), on = l > 0.05; st.vec[i].visible = on; st.vl[i].show(on); if (on) { st.vec[i].set([0, 0, 0], w); const u = unit3(w); st.vl[i].set(add3(add3(w, u, 0.2), [0, 0, 0.12])).point(w); } });
-          st.path.forEach((a, i) => { const w = sub3(qs[i + 1], qs[i]), on = Math.hypot(...w) > 0.04; a.visible = on; st.pl[i].show(on && Math.hypot(...w) > 0.16); if (on) { a.set(qs[i], w); const m = add3(qs[i], w, 0.5); st.pl[i].set(add3(m, [0.12, 0, -0.26])).point(m); } });
+          st.hv.at(vs[0]); st.seen = [];
+          vs.forEach((w, i) => { const l = Math.hypot(...w), on = l > 0.05; st.vec[i].visible = on; st.vl[i].show(on); if (on) { st.vec[i].set([0, 0, 0], w); st.vl[i].point(w); st.seen.push({ lab: st.vl[i], tip: w }); } });
+          st.path.forEach((a, i) => { const w = sub3(qs[i + 1], qs[i]), on = Math.hypot(...w) > 0.04; a.visible = on; const far = on && Math.hypot(...w) > 0.16; st.pl[i].show(far); if (on) { a.set(qs[i], w); if (far) { const m = add3(qs[i], w, 0.5); st.pl[i].point(m); st.seen.push({ lab: st.pl[i], tip: m }); } } });
           st.joints.update([qs[1], qs[2]]);
           S.invalidate(); chSide(ctx, vv, d, st);
         },

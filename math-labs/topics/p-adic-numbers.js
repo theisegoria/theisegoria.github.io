@@ -140,6 +140,19 @@
   const powTex = (p, e) => (e === Infinity ? '0' : e === 0 ? '1' : `${p}^{-${e}}`);
 
   /* ================= 1. the ultrametric tree of Z_p (3D) and its nested discs ================= */
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
   D['padic-ultrametric'] = {
     three: true,
     render(ctx, v) {
@@ -226,7 +239,7 @@
         out.push(P3(K, mod(n, PK), j)); return out;
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.0 : 0.92, maxH: 540, camera: [4.6, -5.6, 2.0], target: [0, 0, -0.1], fov: 34,
+        host: st.v3, aspect: 0.92, maxH: 540, ...fitView([...seq(12, (i) => [W * Math.cos(i * Math.PI / 6), W * Math.sin(i * Math.PI / 6), Z0 - H]), [0, 0, Z0 + 0.12], [RX - 0.42, RY, Z0], [RX - 0.3, RY, Z0 - H], [0.4, -1.1, Z0 - H - 0.34]], [0.63, -0.78, 0.2], 24, 0.92, 0.9), fov: 24,
         label: T('3D tree of the p-adic integers with three highlighted paths. Drag to rotate.', '3 本の道を強調した p 進整数の 3D の木。ドラッグで回転できます。'),
         init(S) {
           st.flat = false; st.S = S;
@@ -236,10 +249,10 @@
           st.nodes = S.points(seq(400, () => [0, 0, 0]), { c: 'muted', r: 0.02, max: 400, rough: 0.4 });
           st.tubes = PT.map((c) => S.tube([[0, 0, 0], [0, 0, 0.001]], { c, r: 0.02, glow: c === 'hl' ? 0.25 : 0 }));
           st.split = S.sphere([0, 0, 0], 0.055, { c: 'c2' });
-          st.splitLab = S.label('', [0, 0, 0], { math: true, c: 'c2' });
-          st.lev = seq(6, () => S.label('', [0, 0, 0], { math: true, small: true, c: 'muted', align: 'end' }));
+          st.splitLab = S.label('', [0, 0, 0], { c: 'c2', align: 'middle', to: [0, 0, 0] }); st.leafLab = KEYS.map((key, j) => S.label(tx`\(${key}\)`, [0, 0, 0], { c: PT[j], align: 'middle', dy: 8, to: [0, 0, 0] }));
+          st.lev = seq(6, () => S.label('', [0, 0, 0], { small: true, c: 'muted', align: 'end', dy: 8 }));
           st.hd = KEYS.map((key, j) => S.handle([0, 0, -1.45], {
-            c: PT[j], r: 0.05, label: tx`\(${key}\)`, plane: [[0, 0, 1], [0, 0, -1.45]],
+            c: PT[j], r: 0.05, plane: [[0, 0, 1], [0, 0, -1.45]],
             onDrag: (q) => { const c = st.cur, r = nearestLeaf(c.Tr, q.x / W, q.y / W); ctx.set(key, r); return st.P3(c.K, r, j); },
           }));
         },
@@ -250,9 +263,10 @@
             if (k < c.K) for (let d = 0; d < c.p; d++) segs.push([P3(k, r), P3(k + 1, r + d * c.p ** k)]);
           }
           st.edges.update(segs); st.nodes.update(nodes, undefined, radii);
-          c.pts.forEach((n, j) => { st.tubes[j].update(pathPts(n, j)); st.hd[j].at(P3(c.K, c.leaf[j], j)); });
+          const along = c.leaf.map((r, j) => { const q = P3(c.K, r, j); return q[0] * perp[0] + q[1] * perp[1]; }), slot = along.map((s, j) => along.filter((t, i) => t < s || (t === s && i < j)).length - 1);   // letters in the order of their beads
+          c.pts.forEach((n, j) => { st.tubes[j].update(pathPts(n, j)); const q = P3(c.K, c.leaf[j], j); st.hd[j].at(q); st.leafLab[j].point([q[0], q[1], q[2] - 0.04]).set([q[0] + 0.3 * slot[j] * perp[0], q[1] + 0.3 * slot[j] * perp[1], q[2] - 0.3]); });
           const ks = Math.min(c.vxy, c.K), sp = P3(ks, mod(c.pts[0], c.p ** ks));
-          st.split.at(sp); st.splitLab.set([sp[0] + 0.16, sp[1], sp[2] + 0.02], tx`\(|x-y|_{${c.p}}=${powTex(c.p, c.vxy)}\)`);
+          st.split.at(sp); st.splitLab.point(sp).set([1.02 * perp[0], 1.02 * perp[1], Math.min(Z0 - 0.3, sp[2] + 1.3)], tx`\(|x-y|_{${c.p}}=${powTex(c.p, c.vxy)}\)`);
           st.lev.forEach((lb, k) => { const on = k <= 2 || k === c.K; lb.show(on); if (on) lb.set([RX - 0.05, RY, ZL[k]], tx`\(${powTex(c.p, k)}\)`); });
           const rs = [[[RX, RY, Z0], [RX, RY, Z0 - H]]]; for (let k = 0; k <= c.K; k++) { const z = ZL[k]; rs.push([[RX - 0.06, RY, z], [RX + 0.06, RY, z]]); }
           st.ruler.update(rs);
@@ -388,7 +402,7 @@
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       L.setText(L.h('p', 'lab-cap', c1), T(tx`Real distance \(|S_k-r|\), which grows like \(${p}^k\): in the ordinary sense the partial sums run off to infinity.`, tx`実数の距離 \(|S_k-r|\) は \(${p}^k\) のように大きくなります。普通の意味では、部分和は無限大へ逃げていきます。`));
       L.setText(L.h('p', 'lab-cap', c2), T(tx`${p}-adic distance \(|S_k-r|_{${p}}\le ${p}^{-k${E.v ? (E.v < 0 ? `+${-E.v}` : `-${E.v}`) : ''}}\): the same partial sums close in on \(r\). Drag the gold point in either plot.`, tx`${p} 進の距離 \(|S_k-r|_{${p}}\le ${p}^{-k${E.v ? (E.v < 0 ? `+${-E.v}` : `-${E.v}`) : ''}}\) です。同じ部分和が \(r\) に近づいていきます。どちらの図の金色の点もドラッグできます。`));
-      const tstep = Y > 12 ? 5 : Y > 6 ? 2 : 1, ticks = []; for (let t = Math.ceil(-Y / tstep) * tstep; t <= Y; t += tstep) ticks.push([t, String(t)]);
+      const tstep = Y > 12 ? 5 : Y > 6 ? 2 : 1, ticks = []; for (let t = Math.ceil(-Y / tstep) * tstep; t <= Y; t += tstep) ticks.push([t, String(t).replace('-', '−')]);
       const plot = (host, ls, c, ylabel, ref) => {
         const f = L.fig(host, { x: [0, KMAX + 1], y: [-Y, Y], aspect: 0.78, maxH: 330, xlabel: T(tx`terms \(k\)`, tx`項の数 \(k\)`), ylabel, ticksY: ticks });
         f.hline(0, { c: 'muted' });

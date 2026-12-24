@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const tx = String.raw;
   const L = window.Lab, D = (window.LabDefs = window.LabDefs || {});
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -65,6 +66,11 @@
   const sub = (k) => String(k).split('').map((d) => SUB[d]).join('');
   const sup = (k) => String(k).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
   const gname = (n, g) => (g === 0 ? 'e' : g < n ? (g === 1 ? 'r' : `r${sup(g)}`) : g === n ? 's' : g === n + 1 ? 'sr' : `sr${sup(g - n)}`);
+  const gtex = (n, g) => '\\(' + (g === 0 ? 'e' : g < n ? (g === 1 ? 'r' : `r^{${g}}`) : g === n ? 's' : g === n + 1 ? 'sr' : `sr^{${g - n}}`) + '\\)';
+  // the names in the character tables as mathematics (words stay words)
+  const IRR = { 'A₁': 'A_1', 'A₂': 'A_2', 'B₁': 'B_1', 'B₂': 'B_2', E: 'E', 'χᵢ': '\\chi_i', 'χⱼ': '\\chi_j', 'χₖ': '\\chi_k', 'χ_ω': '\\chi_{\\omega}', 'χ_ω²': '\\chi_{\\omega^2}' }, WORDS = { trivial: ['trivial', '自明'], sign: ['sign', '符号'], standard: ['standard', '標準'], '2-dim': ['2-dim', '2 次元'], '3-dim': ['3-dim', '3 次元'] };
+  const irrName = (s) => (IRR[s] ? '\\(' + IRR[s] + '\\)' : WORDS[s] ? T(...WORDS[s]) : s);
+  const clsName = (s) => '\\(' + s.replace(/²/g, '^2').replace(/³/g, '^3').replace(/±/g, '\\pm ').replace(/−/g, '-').replace(/, /g, ',\\,') + '\\)';
   const num = (x) => { const r = Math.round(x * 1000) / 1000; return Math.abs(r) < 5e-4 ? '0' : fmt(r, 3); };
 
   /* ---------- 1. symmetries as matrices ---------- */
@@ -74,7 +80,7 @@
       const st = ctx.state, n = v.n, g = Math.min(v.g, 2 * n - 1), M = rho2(n, g), refl = g >= n;
       st.v ||= [0.62, 0.34];
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(`The regular ${n}-gon, a flag that shows orientation, and the element ${gname(n, g)} acting on both. Drag the blue vector; its image under the matrix ρ(${gname(n, g)}) is gold.`, `正 ${n} 角形と向きを示す旗、そして両方に作用する元 ${gname(n, g)} です。青いベクトルをドラッグしてください。行列 ρ(${gname(n, g)}) による像が金色です。`));
+      L.h('p', 'lab-cap', c1, T(`The regular ${n}-gon, a flag that shows orientation, and the element ${gtex(n, g)} acting on both. Drag the blue vector; its image under the matrix of ${gtex(n, g)} is gold.`, `正 ${n} 角形と向きを示す旗、そして両方に作用する元 ${gtex(n, g)} です。青いベクトルをドラッグしてください。${gtex(n, g)} の行列による像が金色です。`));
       const f = L.fig(c1, { x: [-1.35, 1.35], y: [-1.35, 1.35], equal: true, xlabel: 'x', ylabel: 'y', maxH: 400 });
       const verts = L.seq(n, (j) => [Math.cos((2 * Math.PI * j) / n), Math.sin((2 * Math.PI * j) / n)]);
       f.poly(verts, { c: 'muted', w: 1.2, fill: 'muted', fo: 0.06 });
@@ -98,78 +104,92 @@
         dyn.appendChild(f.arrow([0, 0], ap(vv), { c: 'hl', w: 2.6, layer: 'main' }));
         if (s >= 1) verts.forEach((p, j) => { const q = verts[vertexImage(n, g, j)]; if (vertexImage(n, g, j) === j) lab.appendChild(f.circle(p[0], p[1], 0.07, { c: 'c3', w: 2, layer: 'over' })); void q; });
       };
-      L.h('p', 'lab-cap', c2, T(`Two representations of the same element: the 2 × 2 matrix acting on the plane, and the ${n} × ${n} permutation matrix of the vertices. The character is the trace.`, `同じ元の二つの表現です。平面に作用する 2 × 2 行列と、頂点の ${n} × ${n} 置換行列です。指標はトレースです。`));
+      L.h('p', 'lab-cap', c2, T(`Two representations of the same element: the \\(2\\times2\\) matrix acting on the plane, and the \\(${n}\\times${n}\\) permutation matrix of the vertices, where column \\(j\\) has its 1 in the row of the vertex that \\(j\\) moves to. The character is the trace.`, `同じ元の二つの表現です。平面に作用する \\(2\\times2\\) 行列と、頂点の \\(${n}\\times${n}\\) 置換行列で、第 \\(j\\) 列の 1 は頂点 \\(j\\) の移る先の行にあります。指標はトレースです。`));
       const P = permMatrix(n, g), tr = M[0][0] + M[1][1];
       const m = L.fig(c2, { x: [0, 10], y: [0, 10.2], equal: true, axes: false, grid: false, maxH: 400 });
-      m.text(0.2, 8.75, 'ρ₂(g) =', { anchor: 'start' });
-      [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([i2, j2]) => m.text(4.0 + j2 * 1.9, 9.25 - i2 * 1.0, num(M[i2][j2]), { c: Math.abs(M[i2][j2]) < 1e-9 ? 'muted' : 'ink' }));
+      m.text(0.3, 8.75, tx`\(\rho_2(g)=\)`, { anchor: 'start', dy: 9 });
+      [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([i2, j2]) => m.text(4.0 + j2 * 1.9, 9.25 - i2 * 1.0, num(M[i2][j2]), { dy: 4, c: Math.abs(M[i2][j2]) < 1e-9 ? 'muted' : 'ink' }));
       m.line([[3.35, 9.85], [3.15, 9.85], [3.15, 7.65], [3.35, 7.65]], { c: 'ink', w: 1.4 }); m.line([[6.55, 9.85], [6.75, 9.85], [6.75, 7.65], [6.55, 7.65]], { c: 'ink', w: 1.4 });
-      m.text(7.2, 8.75, `χ₂ = ${num(tr)}`, { anchor: 'start', c: 'hl' });
-      m.text(0.2, 6.85, 'P(g)', { anchor: 'start' }); m.text(7.2, 6.85, `χ = ${fixedPoints(n, g)}`, { anchor: 'start', c: 'c3' });
-      const cell = Math.min(7.6, 5.6) / n, gx = 1.6 + (7.6 - cell * n) / 2, gy = 0.2;
+      m.text(7.2, 8.75, tx`\(\chi_2=${num(tr)}\)`, { anchor: 'start', c: 'hl', dy: 9 });
+      m.text(0.3, 3.0, tx`\(P(g)=\)`, { anchor: 'start', dy: 9 }); m.text(8.05, 3.0, tx`\(\chi=${fixedPoints(n, g)}\)`, { anchor: 'start', c: 'c3', dy: 9 });
+      const cell = Math.min(7.6, 5.6) / n, gx = 2.25, gy = 0.2;
       for (let i2 = 0; i2 < n; i2++) for (let j2 = 0; j2 < n; j2++) m.rect(gx + j2 * cell, gy + (n - 1 - i2) * cell, cell * 0.9, cell * 0.9, { fill: P[i2][j2] ? (i2 === j2 ? 'c3' : 'c1') : 'plate', fo: P[i2][j2] ? 0.85 : 1, c: 'muted', w: 0.5 });
-      for (let j2 = 0; j2 < n; j2++) { m.text(gx + (j2 + 0.45) * cell, gy + n * cell + 0.3, String(j2 + 1), { small: true, c: 'muted' }); m.text(gx - 0.35, gy + (n - 1 - j2 + 0.45) * cell, String(j2 + 1), { small: true, c: 'muted' }); }
-      L.legend(ctx.host, [{ c: 'c1', label: T('v and the flag', 'v と旗') }, { c: 'hl', label: T(`after ${gname(n, g)}`, `${gname(n, g)} の後`) }, { c: 'c4', dash: true, label: T('mirror line', '鏡映の軸') }, { c: 'c3', kind: 'fill', label: T('fixed vertex (diagonal 1 of P)', '固定される頂点（P の対角の 1）') }]);
+      for (let j2 = 0; j2 < n; j2++) { m.text(gx + (j2 + 0.45) * cell, gy + n * cell + 0.3, String(j2 + 1), { small: true, c: 'muted' }); m.text(gx - 0.3, gy + (n - 1 - j2 + 0.45) * cell, String(j2 + 1), { small: true, c: 'muted', dy: 4 }); }
+      L.legend(ctx.host, [{ c: 'c1', label: T(tx`\(v\) and the flag`, tx`\(v\) と旗`) }, { c: 'hl', label: T(`after ${gtex(n, g)}`, `${gtex(n, g)} の後`) }, ...(refl ? [{ c: 'c4', dash: true, label: T('mirror line', '鏡映の軸') }] : []), ...(fixedPoints(n, g) ? [{ c: 'c3', kind: 'fill', label: T(tx`fixed vertex (diagonal 1 of \(P\))`, tx`固定される頂点（\(P\) の対角の 1）`) }] : [])]);
       const ord = order(n, g);
       ctx.readout([
-        { k: T('element', '元'), v: `${gname(n, g)} ∈ D${sub(n)}`, tone: 'key' },
+        { k: T('element', '元'), v: `${gtex(n, g)} \\(\\in D_{${n}}\\)`, tone: 'key' },
         { k: T('order', '位数'), v: String(ord) },
-        { k: 'det ρ₂', v: refl ? '−1' : '1' },
-        { k: T('χ₂ = trace', 'χ₂ = トレース'), v: num(M[0][0] + M[1][1]), tone: 'good' },
-        { k: T('χ_perm = fixed vertices', 'χ_perm = 固定頂点'), v: String(fixedPoints(n, g)), tone: 'good' },
-        { k: T('ρ₂(v)', 'ρ₂(v)'), v: `(${num(M[0][0] * vv[0] + M[0][1] * vv[1])}, ${num(M[1][0] * vv[0] + M[1][1] * vv[1])})` },
+        { k: tx`\(\det\rho_2\)`, v: refl ? '−1' : '1' },
+        { k: T(tx`\(\chi_2\), the trace`, tx`\(\chi_2\)、トレース`), v: num(M[0][0] + M[1][1]), tone: 'good' },
+        { k: T(tx`\(\chi\) of \(P\): fixed vertices`, tx`\(P\) の \(\chi\)：固定頂点の数`), v: String(fixedPoints(n, g)), tone: 'good' },
+        { k: tx`\(\rho_2(g)\,v\)`, v: `(${num(M[0][0] * vv[0] + M[0][1] * vv[1])}, ${num(M[1][0] * vv[0] + M[1][1] * vv[1])})` },
       ], refl
-        ? T(`A reflection has eigenvalues 1 and −1, so its trace is 0 whichever mirror it is. It fixes ${fixedPoints(n, g)} vertices: ${n % 2 ? 'for odd n every mirror passes through exactly one vertex' : fixedPoints(n, g) ? 'this mirror runs through two opposite vertices' : 'this mirror runs through two edge midpoints'}.`, `鏡映の固有値は 1 と −1 なので、どの鏡でもトレースは 0 です。固定する頂点は ${fixedPoints(n, g)} 個です。${n % 2 ? '奇数の n ではどの鏡もちょうど一つの頂点を通ります。' : fixedPoints(n, g) ? 'この鏡は向かい合う二つの頂点を通ります。' : 'この鏡は二つの辺の中点を通ります。'}`)
-        : T(`A rotation by ${num((360 * g) / n)}° has trace 2 cos(2π·${g}/${n}) = ${num(M[0][0] + M[1][1])}. Conjugate elements, here rᵏ and r⁻ᵏ, always have the same trace, which is why a character is a function on conjugacy classes.`, `${num((360 * g) / n)}° の回転のトレースは 2 cos(2π·${g}/${n}) = ${num(M[0][0] + M[1][1])} です。共役な元、ここでは rᵏ と r⁻ᵏ は常に同じトレースをもちます。だから指標は共役類の上の関数なのです。`));
-      st.anim = L.animator(ctx.host, (dt, t, lb) => { const s = clamp(t / 1.4, 0, 1); frame(s); lb.textContent = s < 1 ? T('applying…', '作用中…') : T(`${gname(n, g)} applied`, `${gname(n, g)} を作用`); return s < 1; }, { autoplay: false, initialT: 100, once: true, playLabel: T('Play: apply g', '再生：g を作用') });
+        ? T(`A reflection has eigenvalues 1 and −1, so its trace is 0 whichever mirror it is. It fixes ${fixedPoints(n, g)} vertices: ${n % 2 ? 'for odd \\(n\\) every mirror passes through exactly one vertex' : fixedPoints(n, g) ? 'this mirror runs through two opposite vertices' : 'this mirror runs through two edge midpoints'}.`, `鏡映の固有値は 1 と −1 なので、どの鏡でもトレースは 0 です。固定する頂点は ${fixedPoints(n, g)} 個です。${n % 2 ? '奇数の \\(n\\) ではどの鏡もちょうど一つの頂点を通ります。' : fixedPoints(n, g) ? 'この鏡は向かい合う二つの頂点を通ります。' : 'この鏡は二つの辺の中点を通ります。'}`)
+        : T(`A rotation by ${num((360 * g) / n)}° has trace \\(2\\cos(2\\pi\\cdot${g}/${n})=${num(M[0][0] + M[1][1])}\\). Conjugate elements, here \\(r^k\\) and \\(r^{-k}\\), always have the same trace, which is why a character is a function on conjugacy classes.`, `${num((360 * g) / n)}° の回転のトレースは \\(2\\cos(2\\pi\\cdot${g}/${n})=${num(M[0][0] + M[1][1])}\\) です。共役な元、ここでは \\(r^k\\) と \\(r^{-k}\\) は常に同じトレースをもちます。だから指標は共役類の上の関数なのです。`));
+      st.anim = L.animator(ctx.host, (dt, t, lb) => { const s = clamp(t / 1.4, 0, 1); frame(s); L.setText(lb, s < 1 ? T('applying…', '作用中…') : T(`${gtex(n, g)} applied`, `${gtex(n, g)} を作用`)); return s < 1; }, { autoplay: false, initialT: 100, once: true, playLabel: T('Play: apply it', '再生：作用させる') });
     },
   };
 
   /* ---------- 2. character tables ---------- */
   const GROUPS = ['S3', 'D4', 'Q8', 'A4'], REPS = ['regular', 'natural', 'square'];
-  const cstr = (z) => { const [a, b] = cx(z); if (Math.abs(b) < 1e-9) return num(a); if (Math.abs(a + 0.5) < 1e-9) return b > 0 ? 'ω' : 'ω²'; return `${num(a)}${b > 0 ? '+' : '−'}${num(Math.abs(b))}i`; };
+  const cstr = (z) => { const [a, b] = cx(z); if (Math.abs(b) < 1e-9) return num(a); if (Math.abs(a + 0.5) < 1e-9) return b > 0 ? tx`\(\omega\)` : tx`\(\omega^2\)`; return `${num(a)}${b > 0 ? '+' : '−'}${num(Math.abs(b))}i`; };
   D['characters'] = {
     render(ctx, v) {
       const G = TABLES[GROUPS[v.grp]], repKey = REPS[v.rep], chi = G.reps[repKey], mult = decompose(G, chi), col = L.colours();
       const nI = G.irreps.length, nC = G.classes.length;
       const repName = repKey === 'regular' ? T('the regular representation', '正則表現') : repKey === 'natural' ? T(G.natural[0], G.natural[1]) : T(G.square[0], G.square[1]);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.h('p', 'lab-cap', c1, T(`The character table of ${GROUPS[v.grp]}: one row per irreducible representation, one column per conjugacy class (size underneath). The gold row is the character of ${repName}.`, `${GROUPS[v.grp]} の指標表です。行は既約表現、列は共役類（大きさは下に）です。金色の行は${repName}の指標です。`));
+      L.h('p', 'lab-cap', c1, T(`The character table of \\(${GROUPS[v.grp][0]}_${GROUPS[v.grp][1]}\\): one row per irreducible representation, one column per conjugacy class (size underneath). The gold row is the character of ${repName}.`, `\\(${GROUPS[v.grp][0]}_${GROUPS[v.grp][1]}\\) の指標表です。行は既約表現、列は共役類（大きさは下に）です。金色の行は${repName}の指標です。`));
       const W0 = nC + 2.6, H0 = nI + 3.2;
-      const f = L.fig(c1, { x: [0, W0], y: [0, H0], equal: true, axes: false, grid: false, maxH: 400 });
-      const cellC = (z) => { const [a, b] = cx(z); if (Math.abs(b) > 1e-9) return L.cmaps.phase(Math.atan2(b, a), 0.8); return L.cmaps.div(clamp(a / 3, -1, 1)); };
+      const f = L.fig(c1, { x: [0.2, W0], y: [0.55, H0 - 0.05], equal: true, axes: false, grid: false, maxH: 400 });
+      const cellC = (z) => { const [a, b] = cx(z); if (Math.abs(b) > 1e-9) return L.cmaps.phase(Math.atan2(b, a), 0.8).map((q, i) => 0.42 * q + 0.58 * col.plate[i]); return L.cmaps.div(clamp(a / 3, -1, 1)); };
       const X0 = 2.4, Y0 = 1.4;
-      G.classes.forEach((c, k) => { f.text(X0 + k + 0.5, Y0 + nI + 1.55, c, { small: true }); f.text(X0 + k + 0.5, 0.5, `×${G.sizes[k]}`, { small: true, c: 'muted' }); });
-      G.irreps.forEach(([name], i) => f.text(X0 - 0.2, Y0 + nI - i + 0.5, name, { anchor: 'end', small: true }));
+      G.classes.forEach((c, k) => { f.text(X0 + k + 0.5, Y0 + nI + 1.25, clsName(c), { small: true, dy: 4 }); f.text(X0 + k + 0.5, 0.85, `×${G.sizes[k]}`, { small: true, c: 'muted' }); });
+      G.irreps.forEach(([name], i) => f.text(X0 - 0.2, Y0 + nI - i + 0.5, irrName(name), { anchor: 'end', small: true, dy: IRR[name] ? 9 : 4 }));
       f.raster((x, y) => { const k = Math.floor(x - X0), r = Math.floor(y - Y0); if (k < 0 || k >= nC) return col.plate; if (r >= 1 && r <= nI) return cellC(G.irreps[nI - r][1][k]); if (r === 0 && y - Y0 > 0.08) return [col.hl[0] * 0.45 + col.plate[0] * 0.55, col.hl[1] * 0.45 + col.plate[1] * 0.55, col.hl[2] * 0.45 + col.plate[2] * 0.55]; return col.plate; }, { res: 2 });
       for (let k = 0; k <= nC; k++) f.seg([X0 + k, Y0], [X0 + k, Y0 + nI + 1], { c: 'plate', w: 2 });
       for (let r = 0; r <= nI + 1; r++) f.seg([X0, Y0 + r], [X0 + nC, Y0 + r], { c: 'plate', w: 2 });
-      G.irreps.forEach(([, ch], i) => ch.forEach((z, k) => f.text(X0 + k + 0.5, Y0 + nI - i + 0.5, cstr(z), { small: true })));
-      chi.forEach((z, k) => f.text(X0 + k + 0.5, Y0 + 0.5, cstr(z), { small: true, c: 'ink' }));
-      f.text(X0 - 0.2, Y0 + 0.5, 'χ', { anchor: 'end', c: 'hl' });
-      L.h('p', 'lab-cap', c2, T('Multiplicities mᵢ = ⟨χ, χᵢ⟩ of each irreducible in χ (bars), against the dimension of that irreducible (dots). For the regular representation they coincide.', 'χ に含まれる各既約表現の重複度 mᵢ = ⟨χ, χᵢ⟩（棒）と、その既約表現の次元（点）です。正則表現では両者が一致します。'));
+      G.irreps.forEach(([, ch], i) => ch.forEach((z, k) => f.text(X0 + k + 0.5, Y0 + nI - i + 0.5, cstr(z), { small: true, dy: cstr(z)[0] === '\\' ? 9 : 4 })));
+      chi.forEach((z, k) => f.text(X0 + k + 0.5, Y0 + 0.5, cstr(z), { small: true, c: 'ink', dy: 4 }));
+      f.text(X0 - 0.2, Y0 + 0.5, tx`\(\chi\)`, { anchor: 'end', c: 'hl', dy: 9 });
+      L.h('p', 'lab-cap', c2, T(tx`Multiplicities \(m_i=\langle\chi,\chi_i\rangle\) of each irreducible in \(\chi\) (bars), against the dimension of that irreducible (dots). For the regular representation they coincide.`, tx`\(\chi\) に含まれる各既約表現の重複度 \(m_i=\langle\chi,\chi_i\rangle\)（棒）と、その既約表現の次元（点）です。正則表現では両者が一致します。`));
       const mmax = Math.max(3, ...mult) + 0.6;
-      const g = L.fig(c2, { x: [-0.6, nI - 0.4], y: [0, mmax], aspect: 0.8, ylabel: T('multiplicity', '重複度'), ticksX: G.irreps.map(([nm], i) => [i, nm]), maxH: 400 });
-      mult.forEach((mi, i) => { g.rect(i - 0.3, 0, 0.6, mi, { fill: 'c1', fo: 0.75, c: 'c1', w: 1 }); g.text(i, mi, fmt(Math.round(mi * 1000) / 1000, 3), { dy: -8, small: true, c: 'c1' }); g.dot(i, cx(G.irreps[i][1][0])[0], { c: 'c2', r: 5, hollow: true }); });
-      L.legend(ctx.host, [{ c: 'pos', kind: 'fill', label: T('positive', '正') }, { c: 'neg', kind: 'fill', label: T('negative', '負') }, { c: 'c4', kind: 'fill', label: T('complex: hue is the phase', '複素数：色相が偏角') }, { c: 'c1', kind: 'fill', label: T('multiplicity mᵢ', '重複度 mᵢ') }, { c: 'c2', kind: 'dot', label: T('dimension dᵢ', '次元 dᵢ') }]);
+      const g = L.fig(c2, { x: [-0.6, nI - 0.4], y: [0, mmax], aspect: 0.8, ylabel: T('multiplicity', '重複度'), ticksX: G.irreps.map((_, i) => [i, '']), maxH: 400 });
+      G.irreps.forEach(([nm], i) => g.text(i, 0, irrName(nm), { small: true, c: 'muted', dy: IRR[nm] ? 24 : 18 }));
+      mult.forEach((mi, i) => { g.rect(i - 0.3, 0, 0.6, mi, { fill: 'c1', fo: 0.75, c: 'c1', w: 1 }); g.text(i, mi, fmt(Math.round(mi * 1000) / 1000, 3), { dy: -11, small: true, c: 'c1' }); g.dot(i, cx(G.irreps[i][1][0])[0], { c: 'c2', r: 5, hollow: true }); });
+      L.legend(ctx.host, [{ c: 'pos', kind: 'fill', label: T('positive', '正') }, { c: 'neg', kind: 'fill', label: T('negative', '負') }, ...(G.irreps.some(([, ch]) => ch.some((z) => Math.abs(cx(z)[1]) > 1e-9)) ? [{ c: 'c4', kind: 'fill', label: T('complex: hue is the phase', '複素数：色相が偏角') }] : []), { c: 'c1', kind: 'fill', label: T(tx`multiplicity \(m_i\)`, tx`重複度 \(m_i\)`) }, { c: 'c2', kind: 'dot', label: T(tx`dimension \(d_i\)`, tx`次元 \(d_i\)`) }]);
       // orthonormality as a number: max deviation of the Gram matrix from the identity
       let dev = 0; G.irreps.forEach((a, i) => G.irreps.forEach((b, j) => { const z = inner(G, a[1], b[1]); dev = Math.max(dev, Math.abs(z[0] - (i === j ? 1 : 0)), Math.abs(z[1])); }));
       const nn = inner(G, chi, chi)[0], dims = G.irreps.map(([, ch]) => cx(ch[0])[0]);
       ctx.readout([
-        { k: '|G|', v: String(G.order), tone: 'key' },
-        { k: T('Σ dᵢ²', 'Σ dᵢ²'), v: dims.map((d) => d * d).join(' + ') + ' = ' + dims.reduce((s, d) => s + d * d, 0) },
-        { k: T('dim χ = χ(e)', 'dim χ = χ(e)'), v: String(cx(chi[0])[0]) },
-        { k: '⟨χ, χ⟩ = Σ mᵢ²', v: fmt(nn, 3), tone: 'good' },
-        { k: T('χ = Σ mᵢ χᵢ', 'χ = Σ mᵢ χᵢ'), v: mult.map((m_, i) => (Math.round(m_) ? `${Math.round(m_) > 1 ? Math.round(m_) : ''}${G.irreps[i][0]}` : '')).filter(Boolean).join(' + ') },
-        { k: T('rows orthonormal to', '行の正規直交性の誤差'), v: dev < 1e-12 ? '< 10⁻¹²' : fmt(dev, 3) },
+        { k: tx`\(|G|\)`, v: String(G.order), tone: 'key' },
+        { k: tx`\(\sum d_i^2\)`, v: dims.map((d) => d * d).join(' + ') + ' = ' + dims.reduce((s, d) => s + d * d, 0) },
+        { k: tx`\(\dim\chi=\chi(e)\)`, v: String(cx(chi[0])[0]) },
+        { k: tx`\(\langle\chi,\chi\rangle=\sum m_i^2\)`, v: fmt(nn, 3), tone: 'good' },
+        { k: tx`\(\chi=\sum m_i\chi_i\)`, v: mult.map((m_, i) => (Math.round(m_) ? `${Math.round(m_) > 1 ? Math.round(m_) : ''}${Math.round(m_) > 1 && !IRR[G.irreps[i][0]] ? ' × ' : ''}${irrName(G.irreps[i][0])}` : '')).filter(Boolean).join(' + ') },
+        { k: T('rows orthonormal to', '行の正規直交性の誤差'), v: dev < 1e-12 ? tx`\(<10^{-12}\)` : fmt(dev, 3) },
       ], v.grp === 2
-        ? T('Q₈ has exactly the same character table as D₄, yet the two groups are not isomorphic: D₄ has five elements of order 2 and Q₈ has one. Characters determine representations, not groups.', 'Q₈ は D₄ とまったく同じ指標表をもちますが、二つの群は同型ではありません。D₄ には位数 2 の元が五つ、Q₈ には一つしかありません。指標が決めるのは表現であって、群ではないのです。')
-        : nn === 1 ? T('⟨χ, χ⟩ = 1: this representation is irreducible.', '⟨χ, χ⟩ = 1 なので、この表現は既約です。')
-          : T(`⟨χ, χ⟩ = ${fmt(nn, 3)} is the sum of the squared multiplicities, so the decomposition can be read off without ever finding an invariant subspace: take the inner product with each row.`, `⟨χ, χ⟩ = ${fmt(nn, 3)} は重複度の二乗の和です。だから不変部分空間を一つも見つけずに分解が読み取れます。各行との内積を取るだけです。`));
+        ? T(tx`\(Q_8\) has exactly the same character table as \(D_4\), yet the two groups are not isomorphic: \(D_4\) has five elements of order 2 and \(Q_8\) has one. Characters determine representations, not groups.`, tx`\(Q_8\) は \(D_4\) とまったく同じ指標表をもちますが、二つの群は同型ではありません。\(D_4\) には位数 2 の元が五つ、\(Q_8\) には一つしかありません。指標が決めるのは表現であって、群ではないのです。`)
+        : nn === 1 ? T(tx`\(\langle\chi,\chi\rangle=1\): this representation is irreducible.`, tx`\(\langle\chi,\chi\rangle=1\) なので、この表現は既約です。`)
+          : T(tx`\(\langle\chi,\chi\rangle=${fmt(nn, 3)}\) is the sum of the squared multiplicities, so the decomposition can be read off without ever finding an invariant subspace: take the inner product with each row.`, tx`\(\langle\chi,\chi\rangle=${fmt(nn, 3)}\) は重複度の二乗の和です。だから不変部分空間を一つも見つけずに分解が読み取れます。各行との内積を取るだけです。`));
     },
   };
 
   /* ---------- 3. normal modes of a ring ---------- */
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
   D['ring-vibrations'] = {
     three: true,
     render(ctx, v) {
@@ -180,7 +200,7 @@
       st.md = md; st.n = n; st.mu = mu;
       const capText = () => (st.flat
         ? T(`${n} beads on a closed string, with each bead's displacement out of the plane drawn along its spoke; mode ${k + 1} of ${n}. ${mu !== 1 ? `Bead 1 is ${fmt(mu, 3)} times heavier.` : ''}`, `閉じた弦の上の ${n} 個のビーズで、平面に垂直な変位を放射方向に描いています。${n} 個中のモード ${k + 1} です。${mu !== 1 ? `ビーズ 1 は ${fmt(mu, 3)} 倍重くしてあります。` : ''}`)
-        : T(`${n} beads on a closed string under tension, each moving at right angles to the plane of the ring; mode ${k + 1} of ${n}. ${mu !== 1 ? `Bead 1 is ${fmt(mu, 3)} times heavier.` : ''} Drag to turn the view.`, `張力のかかった閉じた弦の上の ${n} 個のビーズで、各ビーズは環の平面に垂直に動きます。${n} 個中のモード ${k + 1} です。${mu !== 1 ? `ビーズ 1 は ${fmt(mu, 3)} 倍重くしてあります。` : ''}ドラッグで視点を回せます。`));
+        : T(`${n} beads on a closed string under tension, each moving at right angles to the plane of the ring; mode ${k + 1} of ${n}. ${mu !== 1 ? `Bead 1 is ${fmt(mu, 3)} times heavier.` : ''} `, `張力のかかった閉じた弦の上の ${n} 個のビーズで、各ビーズは環の平面に垂直に動きます。${n} 個中のモード ${k + 1} です。${mu !== 1 ? `ビーズ 1 は ${fmt(mu, 3)} 倍重くしてあります。` : ''}`));
       if (!st.frame || !st.frame.isConnected) {
         st.anim?.stop(); st.anim = null;
         ctx.host.replaceChildren();
@@ -206,14 +226,14 @@
         const pts = []; for (let j = 0; j < N; j++) { const p = P[j], q = P[(j + 1) % N]; for (let s = 0; s < 6; s++) { const t = s / 6; pts.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]); } }
         pts.push(P[0]);
         st.string.update(pts);
-        st.l1.set([P[0][0] + 0.12, P[0][1], P[0][2] + 0.1]);
+        st.l1.set([1.02, 0, 0.44]).point([P[0][0], P[0][1], P[0][2] + 0.05]);
         st.S.invalidate();
       };
-      if (!st.anim) st.anim = L.animator(st.bar, (dt, t, lb) => { const w = st.md.w; st.drawPh(w < 1e-6 ? 0 : 2 * Math.PI * 0.55 * Math.max(w, 0.15) * t); lb.textContent = `ω / ω₀ = ${fmt(w, 3)}`; }, { autoplay: true, initialT: 0 });
+      if (!st.anim) st.anim = L.animator(st.bar, (dt, t, lb) => { const w = st.md.w; st.drawPh(w < 1e-6 ? 0 : 2 * Math.PI * 0.55 * Math.max(w, 0.15) * t); lb.textContent = ''; L.setText(lb, tx`\(\omega/\omega_0=${fmt(w, 3)}\)`); }, { autoplay: true, initialT: 0 });
       const side = () => {
         st.c2.replaceChildren(); st.leg.replaceChildren();
-        L.h('p', 'lab-cap', st.c2, T('Frequencies ω / ω₀, sorted. Hollow dots: the symmetric ring, where the modes pair up. Filled: with bead 1 changed. Drag the gold handle to choose a mode.', '振動数 ω / ω₀ を小さい順に並べています。白抜きの点は対称な環で、モードが対になります。塗りつぶしの点はビーズ 1 を変えたときです。金色のハンドルをドラッグしてモードを選んでください。'));
-        const g = L.fig(st.c2, { x: [-0.6, n - 0.4], y: [0, 2.25], aspect: 0.8, xlabel: T('mode, by frequency', 'モード（振動数順）'), ylabel: 'ω / ω₀', ticksX: L.seq(n, (i) => [i, String(i + 1)]), maxH: 380 });
+        L.h('p', 'lab-cap', st.c2, T(tx`Frequencies \(\omega/\omega_0\), sorted. Hollow dots: the symmetric ring, where the modes pair up. Filled: with bead 1 changed. Drag the gold handle to choose a mode.`, tx`振動数 \(\omega/\omega_0\) を小さい順に並べています。白抜きの点は対称な環で、モードが対になります。塗りつぶしの点はビーズ 1 を変えたときです。金色のハンドルをドラッグしてモードを選んでください。`));
+        const g = L.fig(st.c2, { x: [-0.6, n - 0.4], y: [0, 2.35], aspect: 0.8, xlabel: T('mode, by frequency', 'モード（振動数順）'), ylabel: tx`\(\omega/\omega_0\)`, ticksX: L.seq(n, (i) => [i, String(i + 1)]), maxH: 380 });
         uni.forEach((u, i) => g.dot(i, u.w, { c: 'muted', r: 6, hollow: true }));
         modes.forEach((u, i) => { const p = mirrorParity(u.v); g.dot(i, u.w, { c: mu === 1 ? 'c1' : p < 0 ? 'c3' : 'c2', r: 4.2 }); });
         for (let i = 1; i < n; i++) if (Math.abs(uni[i].w - uni[i - 1].w) < 1e-9) g.seg([i - 1, uni[i].w + 0.1], [i, uni[i].w + 0.1], { c: 'muted', w: 1.2 });
@@ -221,29 +241,29 @@
         g.vline(k, { c: 'hl', w: 1, dash: '3 3', layer: 'under' });
         const par = mirrorParity(md.v), uniK = uni[k].w, deg = uni.filter((u) => Math.abs(u.w - uniK) < 1e-9).length;
         const kk = Math.round((n * Math.asin(Math.min(1, uniK / 2))) / Math.PI);
-        const irrep = mu !== 1 ? (par > 0 ? T("A′ (even under the mirror)", "A′（鏡映で偶）") : par < 0 ? T("A″ (odd under the mirror)", "A″（鏡映で奇）") : '?') : kk === 0 ? 'A₁' : 2 * kk === n ? 'B' : `E${sub(kk)}`;
+        const irrep = mu !== 1 ? (par > 0 ? T(tx`\(A'\) (even under the mirror)`, tx`\(A'\)（鏡映で偶）`) : par < 0 ? T(tx`\(A''\) (odd under the mirror)`, tx`\(A''\)（鏡映で奇）`) : '?') : kk === 0 ? tx`\(A_1\)` : 2 * kk === n ? tx`\(B\)` : tx`\(E_{${kk}}\)`;
         L.legend(st.leg, [{ c: 'muted', kind: 'dot', label: T('symmetric ring', '対称な環') }, ...(mu !== 1 ? [{ c: 'c2', kind: 'dot', label: T('even about the mirror', '鏡映で偶') }, { c: 'c3', kind: 'dot', label: T('odd: node at bead 1, frequency unchanged', '奇：ビーズ 1 が節、振動数は不変') }] : [{ c: 'c1', kind: 'dot', label: T('frequencies', '振動数') }]), { c: 'hl', kind: 'dot', label: T('chosen mode', '選んだモード') }].concat(!st.flat && mu !== 1 ? [{ c: 'c4', kind: 'fill', label: T('mirror through bead 1', 'ビーズ 1 を通る鏡') }] : []));
         ctx.readout([
           { k: T('mode', 'モード'), v: `${k + 1} / ${n}`, tone: 'key' },
-          { k: 'ω / ω₀', v: fmt(md.w, 4), tone: 'good' },
-          { k: T('symmetric ring: 2 sin(πq/n)', '対称な環：2 sin(πq/n)'), v: fmt(uniK, 4) },
+          { k: tx`\(\omega/\omega_0\)`, v: fmt(md.w, 4), tone: 'good' },
+          { k: T(tx`symmetric ring: \(2\sin(\pi q/n)\)`, tx`対称な環：\(2\sin(\pi q/n)\)`), v: fmt(uniK, 4) },
           { k: T('irreducible representation', '既約表現'), v: irrep },
           { k: T('degeneracy (symmetric ring)', '縮退度（対称な環）'), v: String(deg) },
-          { k: T('mass ratio μ', '質量比 μ'), v: fmt(mu, 3) },
+          { k: T(tx`mass ratio \(\mu\)`, tx`質量比 \(\mu\)`), v: fmt(mu, 3) },
         ], mu === 1
-          ? T(`The ring has the symmetry D${sub(n)}, so the modes are its irreducible representations: Fourier waves around the ring. Waves q and n − q are mirror images and together form one two-dimensional irreducible representation, which is why they share a frequency. Every degeneracy here is forced by symmetry.`, `環は D${sub(n)} の対称性をもつので、モードはその既約表現、環を一周するフーリエ波です。波 q と n − q は互いの鏡像で、合わせて一つの二次元既約表現をなします。だから同じ振動数を共有します。ここでの縮退はすべて対称性が強いるものです。`)
+          ? T(tx`The ring has the symmetry \(D_{${n}}\), so the modes are its irreducible representations: Fourier waves around the ring. Waves \(q\) and \(n-q\) are mirror images and together form one two-dimensional irreducible representation, which is why they share a frequency. Every degeneracy here is forced by symmetry.`, tx`環は \(D_{${n}}\) の対称性をもつので、モードはその既約表現、環を一周するフーリエ波です。波 \(q\) と \(n-q\) は互いの鏡像で、合わせて一つの二次元既約表現をなします。だから同じ振動数を共有します。ここでの縮退はすべて対称性が強いるものです。`)
           : T('A heavier bead leaves only the mirror through it. Each pair splits into an even mode, which moves the heavy bead and slows down, and an odd mode with a node exactly at bead 1, which never feels the extra mass and keeps its frequency to every digit.', '重いビーズがあると、それを通る鏡映だけが残ります。各対は、重いビーズを動かして遅くなる偶のモードと、ちょうどビーズ 1 に節をもつ奇のモードに分かれます。奇のモードは余分な質量をまったく感じず、振動数をすべての桁で保ちます。'));
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.86, maxH: 420, camera: [1.1, -4.1, 2.5], target: [0, 0, -0.08], fov: 33,
+        host: st.v3, aspect: 0.78, maxH: 420, ...fitView([...L0.seq(24, (i) => [1.12 * Math.cos(i * Math.PI / 12), 1.12 * Math.sin(i * Math.PI / 12), i % 2 ? 0.34 : -0.36]), [0, 0, -0.42]], [0.25, -1, 0.62], 28, 0.78, 0.88), fov: 28,
         init(S) {
-          st.flat = false; st.S = S; st.builtN = null;
-          st.rest = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'muted', opacity: 0.7 });
-          st.guides = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: 'muted', opacity: 0.35 });
-          st.string = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c1', r: 0.012 });
+          st.flat = false; st.S = S; st.builtN = null; S.backdrop(); const pale = S.colour('muted').clone().lerp(S.colour('plate'), S.dark ? 0.35 : 0.45);
+          st.rest = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: pale, opacity: 1, w: 1.6 });
+          st.guides = S.lines([[[0, 0, 0], [0, 0, 0]]], { c: pale, opacity: 1, w: 1.2 });
+          st.string = S.tube([[0, 0, 0], [0, 0, 0.01]], { c: 'c1', r: 0.013 });
           st.beads = S.points([[0, 0, 0]], { max: 12, r: 0.07, c: 0xffffff, rough: 0.3, coat: 0.8 });
-          st.mirror = S.box([2.5, 0.004, 0.8], [0, 0, 0], { c: 'c4', opacity: 0.11, rough: 0.8, coat: 0 });
-          st.l1 = S.label('1', [1, 0, 0], { small: true });
+          st.mirror = S.box([2.34, 0.004, 0.76], [0, 0, 0], { c: 'c4', opacity: S.dark ? 0.08 : 0.16, rough: 0.8, coat: 0 });
+          st.l1 = S.label(T('bead 1', 'ビーズ 1'), [1, 0, 0], { small: true, align: 'middle', to: [1, 0, 0] });
         },
         update(S, vv) {
           const N = vv.n, M = vv.mu;

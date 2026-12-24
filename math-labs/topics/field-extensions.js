@@ -300,7 +300,7 @@
       L.setText(L.h('p', 'lab-cap', c2), T(tx`Column \(k\) holds the coordinates of product \(k\) in the standard basis of \(L\) (warm positive, cool negative). A non-zero determinant means the ${N} products are linearly independent, so they are a basis of \(L\) over \(\mathbb Q\).`, tx`列 \(k\) は、積 \(k\) の \(L\) の標準基底での座標です（暖色が正、寒色が負）。行列式が 0 でなければ ${N} 個の積は一次独立で、\(L\) の \(\mathbb Q\) 上の基底になります。`));
       const n = tw.n, lw2 = 17, hh2 = 7, rh2 = narrow ? 9.5 : 8, cs = (100 - lw2) / n, H2 = hh2 + n * rh2 + 1;
       const mfig = L.stage(L.h('div', '', c2), { w: 100, h: H2, maxH: narrow ? 300 : 260 });
-      F.mono.forEach((mo, r) => mfig.text(lw2 - 1.5, H2 - hh2 - (r + 0.5) * rh2, tx`\(${mo}\)`, { dy: 4, small: true, anchor: 'end', layer: 'under' }));
+      F.mono.forEach((mo, r) => mfig.text(lw2 - 1.5, H2 - hh2 - (r + 0.5) * rh2, tx`\(${mo}\)`, { dy: 9, small: true, anchor: 'end', layer: 'under' }));
       for (let k = 0; k < N; k++) mfig.text(lw2 + (k + 0.5) * cs, H2 - hh2 / 2, String(k + 1), { dy: 4, small: true, c: 'muted', layer: 'under' });
       const ah = L.h('div', '', c2);
 
@@ -317,20 +317,20 @@
         for (let k = 0; k < shown; k++) for (let r = 0; r < n; r++) {
           const val = tw.C[r][k], x0 = lw2 + k * cs, y = H2 - hh2 - (r + 1) * rh2;
           if (val) mfig.rect(x0 + 0.4, y + 0.4, cs - 0.8, rh2 - 0.8, { c: val > 0 ? 'pos' : 'neg', fill: val > 0 ? 'pos' : 'neg', fo: k === cur ? 0.75 : 0.45, w: 0.6, rx: 1.5, layer: 'main' });
-          mfig.text(x0 + cs / 2, y + rh2 / 2, String(val), { dy: 4, small: true, c: val ? 'ink' : 'muted', layer: 'main' });
+          mfig.text(x0 + cs / 2, y + rh2 / 2, String(val).replace('-', '−'), { dy: 4, small: true, c: val ? 'ink' : 'muted', layer: 'main' });
         }
         if (cur >= 0) mfig.rect(lw2 + cur * cs + 0.1, 0.6, cs - 0.2, H2 - hh2 - 0.6, { c: 'hl', w: 2, rx: 2, layer: 'main' });
       };
       draw(N, -1);
       st.anim = L.animator(ah, (dt, t, lab) => {
         const k = Math.floor(t / 0.6);
-        if (k >= N) { draw(N, -1); lab.textContent = T(`${tw.b} × ${tw.a} = ${N} products, determinant ${tw.det}`, `${tw.b} × ${tw.a} = ${N} 個の積、行列式 ${tw.det}`); return false; }
+        if (k >= N) { draw(N, -1); L.setText(lab, T(tx`\(${tw.b}\times${tw.a}=${N}\) products, determinant \(${tw.det}\)`, tx`\(${tw.b}\times${tw.a}=${N}\) 個の積、行列式 \(${tw.det}\)`)); return false; }
         draw(k + 1, k);
         lab.textContent = T(`product ${k + 1} of ${N}`, `${N} 個中 ${k + 1} 個目の積`);
         return true;
       }, { autoplay: false, once: true, initialT: 999, playLabel: T('Multiply the two bases', '二つの基底を掛け合わせる') });
 
-      L.legend(L.h('div', '', ctx.host), [{ c: 'hl', kind: 'line', label: T(tx`the tower \(\mathbb Q\subset K\subset L\)`, tx`拡大の塔 \(\mathbb Q\subset K\subset L\)`) }, { c: 'c1', kind: 'fill', label: T(tx`basis of \(K/\mathbb Q\)`, tx`\(K/\mathbb Q\) の基底`) }, { c: 'c3', kind: 'fill', label: T(tx`basis of \(L/K\)`, tx`\(L/K\) の基底`) }, { c: 'pos', kind: 'fill', label: T('positive coordinate', '正の座標') }, { c: 'neg', kind: 'fill', label: T('negative coordinate', '負の座標') }]);
+      L.legend(L.h('div', '', ctx.host), [{ c: 'hl', kind: 'line', label: T(tx`the tower \(\mathbb Q\subset K\subset L\)`, tx`拡大の塔 \(\mathbb Q\subset K\subset L\)`) }, { c: 'c1', kind: 'fill', label: T(tx`basis of \(K/\mathbb Q\)`, tx`\(K/\mathbb Q\) の基底`) }, { c: 'c3', kind: 'fill', label: T(tx`basis of \(L/K\)`, tx`\(L/K\) の基底`) }, { c: 'pos', kind: 'fill', label: T('positive coordinate', '正の座標') }, ...(tw.C.some((r) => r.some((q) => q < 0)) ? [{ c: 'neg', kind: 'fill', label: T('negative coordinate', '負の座標') }] : [])]);
       ctx.readout([
         { k: T('tower', '塔'), v: tx`\(\mathbb Q\subset ${Ktex}\subset ${Ltex}\)` },
         { k: tx`\([K:\mathbb Q]\)`, v: tx`\(${tw.b}\)` },
@@ -372,11 +372,11 @@
       if (view === 0) { tag(b, 'b'); tag(ab, 'ab'); tag(apb, 'a+b'); }
       for (let k = 0; k < m; k++) {
         fc.dot(...P(k), { c: 'ink', r: m > 30 ? 2.4 : 3.2, layer: 'main' });
-        if (m <= 26 && !tags.has(k)) fc.text(...P(k, 1.16), F.vecStr(F.exp[k]), { small: true, c: 'muted', dy: 4, layer: 'main' });
+        if (m <= 26 && !tags.has(k)) fc.text(...P(k, fc.small ? 1.24 : 1.17), F.vecStr(F.exp[k]), { small: true, c: 'muted', dy: 4, layer: 'main' });
       }
       fc.dot(0, 0, { c: 'ink', r: 3.2, layer: 'main' });
       if (!tags.has(-1)) fc.text(0, -0.1, '0', { small: true, c: 'muted', dy: 4, layer: 'main' });
-      tags.forEach((list, k) => { const pos = k < 0 ? [0.0, -0.13] : P(k, 1.2); fc.text(pos[0], pos[1], tx`\(${list.join('=')}\)`, { dy: 5, c: 'ink', layer: 'main' }); });
+      tags.forEach((list, k) => { const pos = k < 0 ? [0.0, -0.13] : P(k, fc.small ? 1.24 : 1.2); fc.text(pos[0], pos[1], tx`\(${list.join('=')}\)`, { dy: 9, c: 'ink', layer: 'main' }); });
 
       if (view === 0) {
         const star = (kmax) => {
@@ -395,8 +395,8 @@
         star(ord);
         st.anim = L.animator(L.h('div', '', c1), (dt, t, lab) => {
           const k = Math.floor(t / 0.4);
-          if (k >= ord) { star(ord); lab.textContent = T(`a^${ord} = 1: a has order ${ord}`, `a^${ord} = 1：a の位数は ${ord}`); return false; }
-          star(k); lab.textContent = T(`a^${k} = g^${(i * k) % m}`, `a^${k} = g^${(i * k) % m}`);
+          if (k >= ord) { star(ord); L.setText(lab, T(tx`\(a^{${ord}}=1\): \(a\) has order \(${ord}\)`, tx`\(a^{${ord}}=1\)：\(a\) の位数は \(${ord}\)`)); return false; }
+          star(k); L.setText(lab, tx`\(a^{${k}}=g^{${(i * k) % m}}\)`);
           return true;
         }, { autoplay: false, once: true, initialT: 999, playLabel: T('Walk through the powers of a', 'a の累乗をたどる') });
         fc.handle(...P(j), { c: 'c1', label: T('the element b', '元 b'), onDrag: (x, y) => { const k = nearestK(x, y); if (k !== j) ctx.set('b', k); } });
@@ -509,7 +509,7 @@
     f.hover((x) => ({ x, y: mf(x), text: tx`\(m_\alpha(${x.toFixed(2)})=${mf(x).toFixed(3)}\)` }));
 
     L.setText(st.cap3, T(tx`All three conjugates \(a+b\theta_k+c\theta_k^2\) in the complex plane, one for each root \(\theta_k\) of \(${C.tex}\): the roots of \(m_\alpha\).${E.deg === 1 ? ' For rational \\(\\alpha\\) they coincide.' : ''}`, tx`\(${C.tex}\) の根 \(\theta_k\) ごとの共役 \(a+b\theta_k+c\theta_k^2\) を複素平面に描いています。これが \(m_\alpha\) の根です。${E.deg === 1 ? '\\(\\alpha\\) が有理数なら三つは一致します。' : ''}`));
-    const hy = Math.max(0.9, 1.3 * Math.max(...E.conj.map((z) => Math.abs(z[1]))));
+    const hy = Math.max(0.9, 1.6 * Math.max(...E.conj.map((z) => Math.abs(z[1]))));
     const g = L.fig(st.g3, { x: [lo, hi], y: [-hy, hy], equal: true, maxH: 230, xlabel: T('real part', '実部'), ylabel: T('imaginary part', '虚部') });
     g.hline(0, { c: 'muted', w: 1 }); g.vline(0, { c: 'muted', w: 1 });
     E.conj.slice().reverse().forEach((z, kk) => { const k = 2 - kk; g.dot(z[0], z[1], { c: k === 0 ? 'hl' : 'c2', r: k === 0 ? 6.5 : 5 }); });
@@ -530,6 +530,39 @@
     L.setText(st.cap1, T(tx`\(\mathbb Q(\theta)\) as a three-dimensional space over \(\mathbb Q\), in an oblique drawing (the 3D view is not available here), scale \(1:${s}\). The vectors \(1,\alpha,\alpha^2\) span the blue box; the dashed teal path \(r_0\cdot1+r_1\alpha+r_2\alpha^2\) lands on \(\alpha^3\).`, tx`\(\mathbb Q(\theta)\) を \(\mathbb Q\) 上の 3 次元空間として斜投影で描いています（ここでは 3D 表示が使えません）。縮尺は \(1:${s}\) です。ベクトル \(1,\alpha,\alpha^2\) が青い箱を張り、青緑の破線の道 \(r_0\cdot1+r_1\alpha+r_2\alpha^2\) が \(\alpha^3\) に届きます。`));
   }
 
+  // Labels in the screen: each stands off its tip, away from the origin, and the angles between them are opened until no two crowd.
+  // It runs on every drawn frame, so the labels keep their places while the view turns.
+  function nearLabels(S, items, off, gap, ring = 0) {
+    const w = S.canvas.clientWidth, h = S.canvas.clientHeight, cam = S.camera, V3 = S.THREE.Vector3; cam.updateMatrixWorld();
+    const px = (p) => { const q = new V3(p[0], p[1], p[2]).project(cam); return [((q.x + 1) / 2) * w, ((1 - q.y) / 2) * h]; }, z0 = new V3(0, 0, 0).project(cam).z, o = px([0, 0, 0]);
+    const ls = items.map(({ lab, tip }) => { const q = px(tip), x = q[0] - o[0], y = q[1] - o[1]; return { lab, r: Math.hypot(x, y), a: Math.atan2(y, x) }; }).sort((a, b) => a.a - b.a), n = ls.length, g = Math.min(gap, (1.9 * Math.PI) / n);
+    if (n > 1) for (let k = 0; k < 80; k++) for (let i = 0; i < n; i++) { const A = ls[i], B = ls[(i + 1) % n], d = B.a - A.a + (i === n - 1 ? 2 * Math.PI : 0); if (d < g) { A.a -= (g - d) / 2; B.a += (g - d) / 2; } }
+    for (const l of ls) { const r = Math.max(l.r + off, ring * h), x = Math.min(w - 22, Math.max(22, o[0] + r * Math.cos(l.a))), y = Math.min(h - 40, Math.max(x > w - 130 ? 58 : 18, o[1] + r * Math.sin(l.a))); l.lab.p = new V3((x / w) * 2 - 1, 1 - (y / h) * 2, z0).unproject(cam); }
+  }
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
+  // keep a changing figure in frame: refit along the reader's own line of sight when its size changes, never under a drag
+  function keepFramed(S, st, key, pts, dir, fov, aspect, fill) {
+    if (st.fitKey === key) return;
+    if (S.wrap.classList.contains('is-dragging')) { if (!st.fitWait) { st.fitWait = true; S.canvas.addEventListener('pointerup', () => { st.fitWait = false; setTimeout(() => st.refit?.(), 30); }, { once: true }); } return; }
+    const first = st.fitKey === undefined; st.fitKey = key; if (first) return;
+    const cam = S.camera.position.clone(), tgt = S.controls.target.clone(), home = fitView(pts, dir, fov, aspect, fill), n = cam.clone().sub(tgt), w = fitView(pts, [n.x, n.y, n.z], fov, aspect, fill);
+    S.look(home.camera, home.target, true); S.look(w.camera, w.target);
+  }
+  // what the scene must show at the current alpha: the four vectors, the box, the path, and the lattice while it is large
+  const CDIR = [10.1, -12.2, 7.3];
+  const cubicPts = ({ E, s }) => { const Q = E.P.map((u) => sc3(u, 1 / s)); return [[0, 0, 0], ...Q, ...cubeFaces(Q[0], Q[1], Q[2]).V, ...(relPath(E) || []).map((u) => sc3(u, 1 / s)), ...[-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [(2 * x) / s, (2 * y) / s, (2 * z) / s])))]; };
   D['fe-minimal-polynomial'] = {
     three: true,
     render(ctx, v) {
@@ -566,43 +599,48 @@
         : T(tx`With \(b=c=0\) the element is rational: \(1\), \(\alpha\) and \(\alpha^2\) lie on one line, the box is flat, and already \(\alpha-${a}\cdot1=0\). Every non-rational element of a cubic field has degree 3, since the degree divides 3.`, tx`\(b=c=0\) なら元は有理数で、\(1\)、\(\alpha\)、\(\alpha^2\) は一直線上にあり、箱はつぶれ、すでに \(\alpha-${a}\cdot1=0\) です。次数は 3 を割り切るので、3 次体の有理数でない元の次数はすべて 3 です。`));
 
       L.view3d(ctx, v, {
-        host: st.v3, aspect: ctx.host.clientWidth < 560 ? 1 : 0.9, maxH: 560, camera: [10.6, -11.8, 8.0], target: [0.5, 0.4, 0.7], fov: 30,
+        host: st.v3, aspect: 0.9, maxH: 560, ...fitView(cubicPts(st.cur), CDIR, 26, 0.9, 0.8), fov: 26, minDistance: 1,
         label: T('The cubic field as a 3D space. Drag to turn the view; drag the gold handle to move alpha.', '3 次体を 3D 空間として描いています。ドラッグで視点が回り、金色のハンドルで α を動かせます。'),
         init(S) {
           st.flat = false; const THREE = S.THREE;
-          const ax = [];
-          for (let k = 0; k < 3; k++) { const e = [0, 0, 0], f2 = [0, 0, 0]; e[k] = -BOX - 0.25; f2[k] = BOX + 0.25; ax.push([e, f2]); }
-          S.lines(ax, { c: 'muted', opacity: 0.7, w: 1.4 });
-          st.axLab = [0, 1, 2].map((k) => { const e = [0, 0, 0]; e[k] = BOX + 0.45; return S.label(tx`\(${COORD[k]}\)`, e, { math: true, small: true, c: 'muted' }); });
+          st.fitKey = undefined; st.refit = () => ctx.redraw(); st.axes = S.lines([], { c: 'muted', opacity: 0.7, w: 1.4 });
+          st.axLab = [0, 1, 2].map((k) => { const e = [0, 0, 0]; e[k] = BOX + 0.45; return S.label(tx`\(${COORD[k]}\)`, e, { small: true, c: 'muted', align: 'middle', dy: 8 }); });
           st.lat = S.points([], { c: 'muted', r: 0.026, max: 125 });
           st.box = new THREE.Mesh(new THREE.BufferGeometry(), S.mat('c1', { opacity: 0.17, rough: 0.5 }));
           st.box.material.side = THREE.DoubleSide; st.box.material.depthWrite = false; st.box.castShadow = false; st.box.userData.noOcclude = true; S.add(st.box);
           st.boxEdges = S.lines([], { c: 'c1', opacity: 0.8, w: 1.6 });
-          st.arr = [0, 1, 2, 3].map((k) => S.arrow([0, 0, 0], [0, 0, 1], { c: VTOK[k], r: k === 1 ? 0.034 : 0.028 }));
-          st.rarr = [0, 1, 2].map(() => S.arrow([0, 0, 0], [0, 0, 1], { c: 'c3', r: 0.02 }));
-          st.lab = [0, 1, 2, 3].map((k) => S.label(tx`\(${VNAME[k]}\)`, [0, 0, 0], { math: true }));
+          st.arrO = [0, 1, 2, 3].map((k) => ({ c: VTOK[k], r: 0.03 })); st.rarrO = [0, 1, 2].map(() => ({ c: 'c3', r: 0.02 }));   // the radii follow the zoom
+          st.arr = st.arrO.map((o) => S.arrow([0, 0, 0], [0, 0, 1], o)); st.rarr = st.rarrO.map((o) => S.arrow([0, 0, 0], [0, 0, 1], o));
+          st.lab = [0, 1, 2, 3].map((k) => S.label(tx`\(${VNAME[k]}\)`, [0, 0, 0], { c: k ? VTOK[k] : 'ink', align: 'middle', dy: 8, to: [0, 0, 0] })); st.seen = [];
           st.hdl = S.handle([0, 0, 0], { c: 'hl', r: 0.085, facing: true, onDrag: (q) => {
             const cur = st.cur, x = clamp(Math.round(q.x * cur.s), -2, 2), y = clamp(Math.round(q.y * cur.s), -2, 2), z = clamp(Math.round(q.z * cur.s), -2, 2);
             if (x !== cur.a || y !== cur.b || z !== cur.c) { ctx.set('a', x, true); ctx.set('b', y, true); ctx.set('c', z); }
             const nc = st.cur; return sc3(nc.E.P[1], 1 / nc.s);
           } });
+          S.animate(() => { nearLabels(S, st.seen, 30, 0.42); return false; });
           S.fitStage();
         },
         update(S) {
           const { E, s } = st.cur, THREE = S.THREE, P = E.P.map((u) => sc3(u, 1 / s));
-          if (st.latS !== s) {
-            st.latS = s; const pts = [];
+          const all = cubicPts(st.cur), A = 1.08 * Math.max(...all.flat().map(Math.abs)), zoom = Math.min(1, A / 3.25);
+          st.arrO.forEach((o, k) => { o.r = (k === 1 ? 0.034 : 0.028) * zoom; }); st.rarrO.forEach((o) => { o.r = 0.02 * zoom; }); st.hdl.scale.setScalar(0.085 * zoom);
+          if (st.latS !== s || st.latZ !== zoom) {
+            st.latS = s; st.latZ = zoom; const pts = [];
             for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) pts.push([x / s, y / s, z / s]);
-            st.lat.update(pts);
+            st.lat.update(pts, undefined, pts.map(() => Math.min(0.026 * zoom, 0.09 / s)));
           }
           const { V, quads, edges } = cubeFaces(P[0], P[1], P[2]), pos = [];
           quads.forEach(([q0, q1, q2, q3]) => { for (const k of [q0, q1, q2, q0, q2, q3]) pos.push(...V[k]); });
           st.box.geometry.dispose(); const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals(); st.box.geometry = geo;
           st.boxEdges.update(edges.map(([u, w]) => [V[u], V[w]]));
-          P.forEach((u, k) => { st.arr[k].set([0, 0, 0], u); st.lab[k].set(u); st.lab[k].show(Math.hypot(...u) > 1e-9); });
+          P.forEach((u, k) => { st.arr[k].set([0, 0, 0], u); st.lab[k].point(u).show(Math.hypot(...u) > 1e-9); });
+          st.seen = P.map((u, k) => ({ lab: st.lab[k], tip: u })).filter((q) => Math.hypot(...q.tip) > 1e-9);
           const path = relPath(E);
           st.rarr.forEach((ar, k) => { if (path) ar.set(sc3(path[k], 1 / s), sc3(add3(path[k + 1], sc3(path[k], -1)), 1 / s)); else ar.set([0, 0, 0], [0, 0, 0]); });
           st.hdl.at(P[1]);
+          const unit = (k, q) => [0, 1, 2].map((i) => (i === k ? q : 0));
+          st.axes.update([0, 1, 2].map((k) => [unit(k, -A), unit(k, A)])); st.axLab.forEach((l, k) => l.set(unit(k, A * 1.07)));
+          keepFramed(S, st, `${st.cur.ci}|${st.cur.a}|${st.cur.b}|${st.cur.c}`, all, CDIR, 26, 0.9, 0.8);
           S.invalidate();
         },
         fallback() { st.flat = true; drawFlat(ctx, st); },

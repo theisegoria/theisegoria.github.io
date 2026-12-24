@@ -88,6 +88,30 @@
 
   /* ================= 1. measuring g with a pendulum (3D) ================= */
   const PZ = 2.3;                                                              // height of the pivot above the bench (m)
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
+  // keep a changing figure in frame: refit along the reader's own line of sight when its size changes, never under a drag
+  function keepFramed(S, st, key, pts, dir, fov, aspect, fill) {
+    if (st.fitKey === key) return;
+    if (S.wrap.classList.contains('is-dragging')) { if (!st.fitWait) { st.fitWait = true; S.canvas.addEventListener('pointerup', () => { st.fitWait = false; setTimeout(() => st.refit?.(), 30); }, { once: true }); } return; }
+    const first = st.fitKey === undefined; st.fitKey = key; if (first) return;
+    const cam = S.camera.position.clone(), tgt = S.controls.target.clone(), home = fitView(pts, dir, fov, aspect, fill), n = cam.clone().sub(tgt), w = fitView(pts, [n.x, n.y, n.z], fov, aspect, fill);
+    S.look(home.camera, home.target, true); S.look(w.camera, w.target);
+  }
+  // the post stands behind the plane of the swing, so the bob never meets it; the ruler hangs behind too
+  const POST = [-0.24, 0.32], MDIR = [0.34, -1, 0.17], MASP = 0.95;
+  const standPts = (len, amp) => { const s = len * Math.sin(amp) + 0.1; return [[-0.48, -0.06, 0], [0.24, -0.06, 0], [POST[0], POST[1], 2.46], [0.68, 0.16, PZ], [0.68, 0.16, PZ - 2.02], [-s, 0, PZ - len * Math.cos(amp)], [s, 0, PZ - len * Math.cos(amp)]]; };
   D['mu-pendulum-g'] = {
     three: true,
     render(ctx, v) {
@@ -120,8 +144,8 @@
       st.g3.replaceChildren();
       const items = [[T(tx`length \(\sigma_L/L\)`, tx`長さ \(\sigma_L/L\)`), 100 * R.rL, 'c3'], [T(tx`timing \(2\sigma_T/T\)`, tx`時間 \(2\sigma_T/T\)`), 100 * R.rT, 'c1'], [T('combined', '合計'), 100 * Math.hypot(R.rL, R.rT), 'c2'], [T('amplitude (systematic)', '振幅（系統）'), (100 * Math.abs(R.bias)) / G0, 'c4']];
       const xm = Math.max(0.5, ...items.map((it) => it[1])) * 1.3;
-      const b = L.fig(st.g3, { x: [0, xm], y: [-0.55, 3.45], aspect: 0.5, maxH: 230, grid: false, xlabel: T('relative error (%)', '相対誤差（%）'), ticksY: [] });
-      items.forEach(([lab, val, c], i) => { const y = 3 - i; b.rect(0, y - 0.42, val, 0.4, { c, fill: true, fo: 0.75, nostroke: true }); b.text(val, y - 0.22, `${fmt(val, 2)}%`, { anchor: 'start', dx: 6, dy: 4, small: true, layer: 'main' }); b.text(0, y + 0.06, lab, { anchor: 'start', dx: 3, small: true, c: 'muted', layer: 'main' }); });
+      const b = L.fig(st.g3, { x: [0, xm], y: [0.45, 4.45], aspect: 0.5, maxH: 230, grid: false, xlabel: T('relative error (%)', '相対誤差（%）'), ticksY: [] });
+      items.forEach(([lab, val, c], i) => { const y = 4 - i; b.rect(0, y - 0.42, val, 0.4, { c, fill: true, fo: 0.75, nostroke: true }); b.text(val, y - 0.22, `${fmt(val, 2)}%`, { anchor: 'start', dx: 6, dy: 4, small: true, layer: 'main' }); b.text(0, y + 0.06, lab, { anchor: 'start', dx: 3, small: true, c: 'muted', layer: 'main' }); });
       st.leg.replaceChildren(); L.legend(st.leg, [{ c: 'c1', kind: 'fill', label: T('simulated measurements', '模擬した測定') }, { c: 'c2', label: T('error propagation', '誤差伝播') }, { c: 'hl', label: T('estimate from the small-angle formula', '小角近似の式による推定値') }, { c: 'ink', dash: true, label: T(tx`true \(g\)`, tx`本当の \(g\)`) }]);
       const dom = R.rT > R.rL ? T('timing', '時間') : T('length', '長さ');
       ctx.readout([
@@ -138,10 +162,12 @@
       const apply = () => {
         const Sc = st.S3; if (!Sc || st.flat) return;
         const c = st.cur, rel = bobAt(c.th0);
-        st.hdl.at(rel); st.lbL.set([0, 0, PZ - c.Lm - 0.1], tx`\(L=${fmt(c.Lm, 2)}\ \mathrm m\)`);
+        keepFramed(Sc, st, `${c.Lm}|${Math.ceil(c.th0 / DEG / 15)}`, standPts(c.Lm, c.th0), MDIR, 27, MASP, 0.9);
+        st.hdl.at(rel); st.lbL.point([0, 0, PZ - 0.62 * c.Lm]).set([-0.3, 0, PZ - 0.62 * c.Lm - 0.06], tx`\(L=${fmt(c.Lm, 2)}\ \mathrm m\)`);
         st.arc.update(L.sample(0, c.th0, 30, (a) => [Math.sin(a) * 0.22, 0, PZ - Math.cos(a) * 0.22]));
         st.vert.update([[[0, 0, PZ], [0, 0, PZ - c.Lm - 0.08]]]);
-        st.lbA.set([Math.sin(c.th0 / 2) * 0.3, 0, PZ - Math.cos(c.th0 / 2) * 0.3], tx`\(\theta_0=${fmt(c.th0 / DEG, 0)}^\circ\)`);
+        { const a = c.th0 / 2; st.lbA.point([Math.sin(a) * 0.22, 0, PZ - Math.cos(a) * 0.22]); }
+        st.lbA.set([-0.3, 0, PZ - 0.16], tx`\(\theta_0=${fmt(c.th0 / DEG, 0)}^\circ\)`);
         if (S3reduced()) { st.th = c.th0; st.om = 0; }
         if (st.Lprev !== c.Lm || st.aprev !== c.th0) { st.Lprev = c.Lm; st.aprev = c.th0; st.th = c.th0; st.om = 0; }
         place(); Sc.invalidate();
@@ -157,27 +183,31 @@
         f2.text(p[0], p[1], tx`\(\theta_0=${fmt(c.th0 / DEG, 0)}^\circ\)`, { anchor: 'start', dx: 10, small: true });
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: (ctx.host.clientWidth || 900) < 560 ? 1.1 : 0.95, maxH: 560, camera: [1.15, -4.1, 1.85], target: [0.05, 0, 1.22], fov: 35,
+        host: st.v3, aspect: MASP, maxH: 560, ...fitView(standPts(Lm, th0), MDIR, 27, MASP, 0.9), fov: 27,
         label: T('A pendulum on a laboratory stand, swinging. Drag to rotate; drag the gold point to change the length and the release angle.', '実験用スタンドで振れる振り子の 3D 図。ドラッグで回転し、金色の点で長さと放す角度を変えられます。'),
         init(Sc) {
-          st.flat = false; st.S3 = Sc; st.Lprev = null;
+          st.flat = false; st.S3 = Sc; st.Lprev = null; Sc.backdrop(); st.fitKey = undefined; st.refit = apply;
           const paint = { c: '#2f3338', rough: 0.55, coat: 0.3 }, steel = { c: '#c4c9cf', metal: 0.92, rough: 0.22 };
-          Sc.box([0.62, 0.34, 0.04], [-0.24, 0, 0.02], paint);
-          Sc.tube([[-0.3, 0, 0.04], [-0.3, 0, 2.42]], { r: 0.013, ...steel });
-          Sc.box([0.07, 0.07, 0.08], [-0.3, 0, PZ], { c: '#3c4249', metal: 0.6, rough: 0.35 });
-          Sc.tube([[-0.3, 0, PZ], [0.04, 0, PZ]], { r: 0.008, ...steel });
+          Sc.box([0.7, 0.44, 0.035], [-0.12, 0.17, 0.0175], paint);
+          Sc.tube([[...POST, 0.035], [...POST, 2.42]], { r: 0.012, radial: 24, ...steel });
+          const TH = Sc.THREE, al = Math.atan2(-POST[1], -POST[0]), cast = Sc.mat('#3c4249', { metal: 0.6, rough: 0.35 }), boss = new TH.Group();
+          const part = (geo, m, x, y, z) => { const q = new TH.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = true; boss.add(q); };
+          part(new TH.CylinderGeometry(0.03, 0.03, 0.06, 32).rotateX(Math.PI / 2), cast, 0, 0, 0);                                    // the boss head that clamps the arm to the post
+          part(new TH.BoxGeometry(0.05, 0.036, 0.036), cast, 0.04, 0, 0); part(new TH.CylinderGeometry(0.006, 0.006, 0.05, 16), Sc.mat('#c4c9cf', { metal: 0.92, rough: 0.22 }), 0.045, -0.035, 0);
+          boss.position.set(...POST, PZ); boss.rotation.z = al; Sc.add(boss);
+          Sc.tube([[...POST, PZ], [0.03 * Math.cos(al), 0.03 * Math.sin(al), PZ]], { r: 0.007, radial: 20, ...steel });
           Sc.sphere([0, 0, PZ], 0.012, { c: '#8e959c', metal: 0.9, rough: 0.3 });
           // a wooden metre rule standing behind the pendulum, with centimetre and decimetre marks
           Sc.box([0.035, 0.006, 2.02], [0.42, 0.16, PZ - 1.0], { c: '#d8b77a', rough: 0.6, coat: 0.25 });
           const tk = []; for (let i = 0; i <= 200; i++) { const z = PZ - i * 0.01, l = i % 10 === 0 ? 0.03 : i % 5 === 0 ? 0.02 : 0.012; tk.push([[0.4025, 0.1525, z], [0.4025 + l, 0.1525, z]]); }
           Sc.lines(tk, { c: '#2a2a2a', opacity: 0.9, w: 1 });
           for (const m of [0.5, 1.0, 1.5, 2.0]) Sc.label(`${fmt(m, 1)} m`, [0.45, 0.16, PZ - m], { small: true, c: 'muted' });
-          st.str = Sc.tube([[0, 0, PZ], [0, 0, PZ - 1]], { c: '#e8e2d4', r: 0.003, rough: 0.8, coat: 0 });
+          st.str = Sc.tube([[0, 0, PZ], [0, 0, PZ - 1]], { c: Sc.dark ? '#cfc9ba' : '#7d776a', r: 0.003, rough: 0.8, coat: 0 });
           st.bob = Sc.sphere([0, 0, PZ - 1], 0.04, { c: '#b9bec4', metal: 0.95, rough: 0.16 });
-          st.vert = Sc.lines([[[0, 0, PZ], [0, 0, PZ - 1]]], { c: 'muted', opacity: 0.6, w: 1 });
+          st.vert = Sc.lines([[[0, 0, PZ], [0, 0, PZ - 1]]], { c: Sc.colour('muted').clone().lerp(Sc.colour('plate'), Sc.dark ? 0.2 : 0.35), opacity: 1, w: 1.5 });
           st.arc = Sc.tube([[0, 0, PZ], [0, 0, PZ - 0.1]], { c: 'c2', r: 0.006 });
-          st.lbL = Sc.label('', [0, 0, 0], { math: true, small: true, align: 'middle', dx: 0, dy: 18 });
-          st.lbA = Sc.label('', [0, 0, 0], { math: true, small: true, c: 'c2' });
+          st.lbL = Sc.label('', [0, 0, 0], { small: true, align: 'end', to: [0, 0, 0] });
+          st.lbA = Sc.label('', [0, 0, 0], { small: true, c: 'c2', align: 'end', to: [0, 0, 0] });
           st.hdl = Sc.handle([0, 0, 0], { c: 'hl', r: 0.03, plane: [[0, 1, 0], [0, 0, 0]], onDrag: (q) => {
             const dx = q.x, dz = PZ - q.z, Ln = clamp(Math.round(Math.hypot(dx, dz) * 100) / 100, 0.2, 2), an = clamp(Math.round(Math.abs(Math.atan2(dx, dz)) / DEG), 2, 60);
             if (Ln !== Math.round(st.cur.Lm * 100) / 100) ctx.set('L', Ln, true);
@@ -279,7 +309,7 @@
       // the chi-squared distribution with nu degrees of freedom and the observed value
       L.h('p', 'lab-cap', c2, T(tx`If the model is right and the error bars are honest, \(\chi^2\) follows the \(\chi^2\) distribution with \(\nu=n-(d+1)\) degrees of freedom, of mean \(\nu\). The p-value is the shaded tail beyond the observed \(\chi^2\).`, tx`モデルが正しく誤差棒が正直なら、\(\chi^2\) は自由度 \(\nu=n-(d+1)\)、平均 \(\nu\) の \(\chi^2\) 分布に従います。p 値は、観測した \(\chi^2\) より先の網かけの裾です。`));
       const nu = Fd ? Fd.nu : 1, xmax = Math.max(nu + 5 * Math.sqrt(2 * nu), 8), obs = Fd ? Fd.chi2 : 0, pdfMax = Math.max(...L.sample(0.05, xmax, 120, (x) => chi2pdf(x, nu)).map((p) => (Number.isFinite(p[1]) ? p[1] : 0)));
-      const h = L.fig(c2, { x: [0, xmax], y: [0, Math.min(1, pdfMax) * 1.15], aspect: 0.48, maxH: 220, xlabel: tx`\(\chi^2\)`, ylabel: tx`\(p(\chi^2;\nu=${nu})\)` });
+      const h = L.fig(c2, { x: [0, xmax], y: [0, Math.min(1, pdfMax) * 1.36], aspect: 0.48, maxH: 220, xlabel: tx`\(\chi^2\)`, ylabel: tx`\(p(\chi^2;\nu=${nu})\)` });
       const pdfPts = L.sample(0.02, xmax, 240, (x) => [x, Math.min(chi2pdf(x, nu), pdfMax * 1.15)]);
       if (obs < xmax) h.area(pdfPts.filter((p) => p[0] >= obs), { c: 'c2', fo: 0.35, base: 0 });
       h.line(pdfPts, { c: 'c4', w: 2.2 });

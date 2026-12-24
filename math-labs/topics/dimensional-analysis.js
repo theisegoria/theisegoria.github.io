@@ -104,6 +104,29 @@
   /* ================= 1. the pendulum (3D) ================= */
   const HP = 2.3, STEEL = '#b9bec5', BRASSC = '#c8a04c', LENS = [0.5, 1, 2], LDASH = ['2 3', false, '7 4'], WCOL = ['c1', 'c2', 'c3', 'c4'];
   const DUR_SPAN = 2; // periods shown
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
+  // keep a changing figure in frame: refit along the reader's own line of sight when its size changes, never under a drag
+  function keepFramed(S, st, key, pts, dir, fov, aspect, fill) {
+    if (st.fitKey === key) return;
+    if (S.wrap.classList.contains('is-dragging')) { if (!st.fitWait) { st.fitWait = true; S.canvas.addEventListener('pointerup', () => { st.fitWait = false; setTimeout(() => st.refit?.(), 30); }, { once: true }); } return; }
+    const first = st.fitKey === undefined; st.fitKey = key; if (first) return;
+    const cam = S.camera.position.clone(), tgt = S.controls.target.clone(), home = fitView(pts, dir, fov, aspect, fill), n = cam.clone().sub(tgt), w = fitView(pts, [n.x, n.y, n.z], fov, aspect, fill);
+    S.look(home.camera, home.target, true); S.look(w.camera, w.target);
+  }
+  const PDIR = [0.42, -1, 0.2], PASP = 0.95;
+  const pendPts = (len, th0) => { const top = HP + Math.max(0.12, -len * Math.cos(th0) + 0.2), wd = Math.max(0.3, len * (th0 >= PI / 2 ? 1 : Math.sin(th0)) + 0.14), low = len < 0.7 ? HP - 2.6 * len - 0.48 : -0.04; return [[-wd, 0, HP - len * 0.5], [wd, 0, HP - len * 0.5], [0, 0, top], [0, 0, HP - len - 0.2], ...(low < 0 ? [[-0.42, -0.27, low], [0.42, -0.27, low], [0.42, 0.27, 0]] : [[0, 0, low]])]; };
   D['da-pendulum'] = {
     three: true,
     render(ctx, v) {
@@ -157,7 +180,7 @@
         fb.text(4, TAU, tx`\(2\pi\)`, { anchor: 'start', dy: -8, small: true, layer: 'main' });
       }
       L.legend(st.leg, [
-        ...WORLDS.map((w, i) => ({ c: WCOL[i], label: T(`${w.en} (g = ${w.g} m/s²)`, `${w.ja}（g = ${w.g} m/s²）`) })),
+        ...WORLDS.map((w, i) => ({ c: WCOL[i], label: T(tx`${w.en}, \(g=${w.g}\ \mathrm{m/s^2}\)`, tx`${w.ja}、\(g=${w.g}\ \mathrm{m/s^2}\)`) })),
         { c: 'hl', kind: 'dot', label: T('this pendulum', 'この振り子') },
       ]);
 
@@ -173,7 +196,7 @@
       }, { autoplay: false, once: true, initialT: 1e6, duration: tEnd, playLabel: T('Play: swing', '再生：振る') });
 
       ctx.readout([
-        { k: T('world', '天体'), v: T(`${WORLDS[wi].en}, g = ${g} m/s²`, `${WORLDS[wi].ja}、g = ${g} m/s²`) },
+        { k: T('world', '天体'), v: T(tx`${WORLDS[wi].en}, \(g=${g}\ \mathrm{m/s^2}\)`, tx`${WORLDS[wi].ja}、\(g=${g}\ \mathrm{m/s^2}\)`) },
         { k: tx`\(\sqrt{L/g}\)`, v: `${fm(sc, 4)} s` },
         { k: tx`\(\Phi(\theta_0)=4K(\sin\tfrac{\theta_0}{2})\)`, v: fm(Ph, 5), tone: 'key' },
         { k: tx`\(T=\sqrt{L/g}\,\Phi\)`, v: `${fm(Tp, 4)} s`, tone: 'key' },
@@ -202,24 +225,24 @@
         f.text(0.3 * st.side * Math.sin(c.th0 / 2), HP - 0.3 * Math.cos(c.th0 / 2), tx`\(\theta_0\)`, { anchor: 'middle', small: true });
         f.handle(bx * 1.08, HP - c.len * Math.cos(c.th0) * 1.08, { c: 'hl', label: T('amplitude', '振幅'), onDrag: (x, y) => { const a = Math.atan2(x, HP - y) / DEG; setTh(Math.abs(a), a < 0 ? -1 : 1); } });
       };
-      const narrow = ctx.host.clientWidth < 560;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: narrow ? 1.05 : 0.95, maxH: 540, camera: [0.9, -4.9, 1.75], target: [0, 0, 1.2], fov: 34,
+        host: st.v3, aspect: PASP, maxH: 540, ...fitView(pendPts(len, th0), PDIR, 27, PASP, 0.88), fov: 27,
         label: T('3D pendulum on a laboratory stand. Drag to rotate; drag the gold knob to set the amplitude.', '実験用スタンドの振り子の 3D 図。ドラッグで回転、金色のつまみで振幅を決められます。'),
         init(S) {
-          st.flat = false; cap1();
+          st.flat = false; cap1(); S.backdrop(); st.fitKey = undefined; st.refit = () => st.apply?.();
           const steel = { metal: 0.9, rough: 0.28, coat: 0.25 };
           S.box([0.8, 0.5, 0.04], [0, 0, 0.02], { c: '#3d4148', metal: 0.5, rough: 0.45, opacity: 1 });
-          [-0.18, 0.18].forEach((y) => { S.tube([[0, y, 0.04], [0, y, HP + 0.02]], { r: 0.014, c: STEEL, ...steel }); S.sphere([0, y, 0.05], 0.03, { c: '#2c2f34', metal: 0.6, rough: 0.4 }); });
-          S.tube([[0, -0.2, HP], [0, 0.2, HP]], { r: 0.016, c: STEEL, ...steel });
+          [-0.18, 0.18].forEach((y) => { S.tube([[0, y, 0.04], [0, y, HP + 0.02]], { r: 0.012, radial: 24, c: STEEL, ...steel }); const nut = new S.THREE.Mesh(new S.THREE.CylinderGeometry(0.026, 0.026, 0.024, 6).rotateX(PI / 2), S.mat('#2c2f34', { metal: 0.6, rough: 0.4 })); nut.position.set(0, y, 0.052); nut.castShadow = true; S.add(nut); });
+          S.tube([[0, -0.2, HP], [0, 0.2, HP]], { r: 0.014, radial: 24, c: STEEL, ...steel });
           S.sphere([0, 0, HP], 0.022, { c: '#8c9199', metal: 0.95, rough: 0.2 });
-          st.rod = S.tube([[0, 0, HP], [0, 0, HP - 1]], { r: 0.0035, c: '#d8dbe0', ...steel });
+          st.rod = S.tube([[0, 0, HP], [0, 0, HP - 1]], { r: 0.0045, c: '#aeb4bb', ...steel });
           st.bob = S.sphere([0, 0, HP - 1], 1, { c: BRASSC, metal: 0.92, rough: 0.27, coat: 0.3 });
-          st.vert = S.lines([[[0, 0, HP], [0, 0, HP - 1]]], { c: 'muted', opacity: 0.5 });
-          st.path = S.polyline([[0, 0, 0], [0, 0, 0]], { c: 'muted', opacity: 0.55 });
+          const pale = S.colour('muted').clone().lerp(S.colour('plate'), S.dark ? 0.25 : 0.4);
+          st.vert = S.lines([[[0, 0, HP], [0, 0, HP - 1]]], { c: pale, opacity: 1, w: 1.5 });
+          st.path = S.polyline([[0, 0, 0], [0, 0, 0]], { c: pale, opacity: 1, w: 1.6 });
           st.arc = S.tube([[0, 0, HP], [0, 0, HP - 0.1]], { r: 0.006, c: 'hl', glow: 0.25 });
-          st.thLab = S.label(tx`\(\theta_0\)`, [0, 0, HP], { math: true, small: true });
-          st.Llab = S.label(tx`\(L\)`, [0, 0, HP], { math: true, small: true });
+          st.thLab = S.label(tx`\(\theta_0\)`, [0, 0, HP], { small: true, align: 'middle', dy: 8, to: [0, 0, HP] });
+          st.Llab = S.label(tx`\(L\)`, [0, 0, HP], { small: true, align: 'middle', dy: 8, to: [0, 0, HP] });
           st.knob = S.handle([0, -0.03, HP - 1], { c: 'hl', r: 0.03, plane: [[0, 1, 0], [0, -0.03, 0]], onDrag: (q) => {
             const a = Math.atan2(q.x, HP - q.z) / DEG; setTh(Math.abs(a), a < 0 ? -1 : 1);
             const c = st.cur, r = c.len + c.rb + 0.05; return [st.side * r * Math.sin(c.th0), -0.03, HP - r * Math.cos(c.th0)];
@@ -233,13 +256,15 @@
             S.invalidate();
           };
           st.apply = () => {
-            const c = st.cur, s = st.side;
+            const c = st.cur, s = st.side, wide = c.th0 >= PI / 2 ? Math.round(c.th0 / DEG / 10) : Math.round(c.th0 / DEG / 15);
+            keepFramed(S, st, `${c.len}|${wide}`, pendPts(c.len, c.th0), PDIR, 27, PASP, 0.88);
             st.vert.update([[[0, 0, HP], [0, 0, HP - c.len - 0.08]]]);
             st.path.update(L.seq(81, (i) => { const a = -c.th0 + (2 * c.th0 * i) / 80; return [c.len * Math.sin(a), 0.002, HP - c.len * Math.cos(a)]; }));
             const ra = Math.min(0.3, 0.55 * c.len);
             st.arc.update(L.seq(41, (i) => { const a = (s * c.th0 * i) / 40; return [ra * Math.sin(a), -0.01, HP - ra * Math.cos(a)]; }));
-            st.thLab.set([s * (ra + 0.07) * Math.sin(c.th0 / 2), 0, HP - (ra + 0.07) * Math.cos(c.th0 / 2)]);
-            st.Llab.set([s * 0.55 * c.len * Math.sin(c.th0) + s * 0.05, 0, HP - 0.55 * c.len * Math.cos(c.th0)]);
+            const lo = ra + 0.05 + 0.05 * Math.max(1, c.len); const am = [s * ra * Math.sin(c.th0 / 2), -0.01, HP - ra * Math.cos(c.th0 / 2)];
+            if (c.th0 < 0.45) st.thLab.point(am).set([-s * (0.08 + 0.14 * c.len), 0, HP - ra * 0.75]); else st.thLab.point(null).set([s * lo * Math.sin(c.th0 / 2), 0, HP - lo * Math.cos(c.th0 / 2)]);
+            { const u = 0.62 * c.len, o = 0.09 + 0.05 * c.len, m = [s * u * Math.sin(c.th0), 0, HP - u * Math.cos(c.th0)]; st.Llab.point(m).set([m[0] + s * o * Math.cos(c.th0), 0, m[2] + o * Math.sin(c.th0)]); }
             st.setAngle(s * c.th0);
           };
           st.apply();
@@ -274,12 +299,12 @@
       P.vars.forEach(([s], j) => ft.text(X(j), YH, `\\(${s}\\)`, { anchor: 'middle', c: VCOL[j], layer: 'main' }));
       ft.text(n + 1.6, YH, tx`\(Dx\)`, { anchor: 'middle', layer: 'main' });
       DNAME.forEach((d, i) => {
-        ft.text(0.4, YR[i], `\\(\\mathsf{${d}}\\)`, { anchor: 'middle', dy: 5, c: 'muted', layer: 'main' });
-        P.vars.forEach((vv, j) => { const e = Dm[i][j]; if (e) ft.rect(X(j) - 0.38, YR[i] - 0.3, 0.76, 0.6, { c: 'c1', fill: 'c1', fo: 0.08, nostroke: true, layer: 'under' }); ft.text(X(j), YR[i], tnum(e), { anchor: 'middle', dy: 5, c: e ? 'ink' : 'muted', layer: 'main' }); });
-        ft.text(n + 1.6, YR[i], tnum(Dx[i]), { anchor: 'middle', dy: 5, c: 'c3', layer: 'main' });
+        ft.text(0.4, YR[i], `\\(\\mathsf{${d}}\\)`, { anchor: 'middle', dy: 10, c: 'muted', layer: 'main' });
+        P.vars.forEach((vv, j) => { const e = Dm[i][j]; if (e) ft.rect(X(j) - 0.38, YR[i] - 0.3, 0.76, 0.6, { c: 'c1', fill: 'c1', fo: 0.08, nostroke: true, layer: 'under' }); ft.text(X(j), YR[i], tnum(e), { anchor: 'middle', dy: 10, c: e ? 'ink' : 'muted', layer: 'main' }); });
+        ft.text(n + 1.6, YR[i], tnum(Dx[i]), { anchor: 'middle', dy: 10, c: 'c3', layer: 'main' });
       });
-      ft.text(0.4, YX, tx`\(x\)`, { anchor: 'middle', dy: 5, c: 'hl', layer: 'main' });
-      x.forEach((e, j) => ft.text(X(j), YX, tnum(e), { anchor: 'middle', dy: 5, layer: 'main' }));
+      ft.text(0.4, YX, tx`\(x\)`, { anchor: 'middle', dy: 10, c: 'hl', layer: 'main' });
+      x.forEach((e, j) => ft.text(X(j), YX, tnum(e), { anchor: 'middle', dy: 10, layer: 'main' }));
       const g1 = groupTeX(P, P.basis[0]), g2 = two ? groupTeX(P, P.basis[1]) : null, gx = groupTeX(P, x);
       L.setText(L.h('p', 'lab-cap', c1), T(tx`Basis: \(\Pi_1=${g1}\)${two ? tx`, \(\Pi_2=${g2}\)` : ''}. The theorem turns the unknown law into ${P.law[0].includes('C\\,') ? 'one with a single constant' : 'one with a function of fewer variables'}: \(${P.law[0]}\).`,
         tx`基底は \(\Pi_1=${g1}\)${two ? tx`、\(\Pi_2=${g2}\)` : ''} です。定理によって、未知の法則は${P.law[0].includes('C\\,') ? '定数ひとつだけを含む式' : 'より少ない変数の関数を含む式'}になります：\(${P.law[0]}\)。`));
@@ -307,10 +332,10 @@
       contrib.forEach((cs, i) => {
         const y = 3 - i; let p = 0, q = 0;
         cs.forEach((c, j) => {
-          if (c > 0) { fbz.rect(p, y + 0.04, c, 0.3, { c: VCOL[j], fill: VCOL[j], fo: 0.75, w: 1 }); if (c >= 0.8) fbz.text(p + c / 2, y + 0.19, `\\(${P.vars[j][0]}\\)`, { anchor: 'middle', dy: 4, small: true, layer: 'main' }); p += c; }
-          if (c < 0) { fbz.rect(q, y - 0.34, -c, 0.3, { c: VCOL[j], fill: VCOL[j], fo: 0.35, w: 1 }); if (-c >= 0.8) fbz.text(q - c / 2, y - 0.19, `\\(${P.vars[j][0]}\\)`, { anchor: 'middle', dy: 4, small: true, layer: 'main' }); q -= c; }
+          if (c > 0) { fbz.rect(p, y + 0.04, c, 0.3, { c: VCOL[j], fill: VCOL[j], fo: 0.5, w: 1 }); if (c >= 0.8) fbz.text(p + c / 2, y + 0.19, `\\(${P.vars[j][0]}\\)`, { anchor: 'middle', dy: 9, small: true, layer: 'main' }); p += c; }
+          if (c < 0) { fbz.rect(q, y - 0.34, -c, 0.3, { c: VCOL[j], fill: VCOL[j], fo: 0.35, w: 1 }); if (-c >= 0.8) fbz.text(q - c / 2, y - 0.19, `\\(${P.vars[j][0]}\\)`, { anchor: 'middle', dy: 9, small: true, layer: 'main' }); q -= c; }
         });
-        fbz.text(-0.45, y + 0.19, tx`\(+\)`, { anchor: 'middle', dy: 4, c: 'muted', small: true }); fbz.text(-0.45, y - 0.19, tx`\(-\)`, { anchor: 'middle', dy: 4, c: 'muted', small: true });
+        fbz.text(-0.45, y + 0.19, tx`\(+\)`, { anchor: 'middle', dy: 9, c: 'muted', small: true }); fbz.text(-0.45, y - 0.19, tx`\(-\)`, { anchor: 'middle', dy: 9, c: 'muted', small: true });
       });
       L.legend(ctx.host, P.vars.map(([s], j) => ({ c: VCOL[j], kind: 'fill', label: `\\(${s}\\)` })));
       const nb = nullBasis(Dm);
@@ -326,12 +351,13 @@
   };
 
   /* ================= 3. the towing tank (3D) ================= */
-  const HL = 2, HB = HL / 10, HT = HL / 16, FB = 0.07, TW = 2, X0W = -8.5, X1W = 3;
+  const HL = 2, HB = HL / 10, HT = HL / 16, FB = 0.07, TW = 2, X0W = -6.2, X1W = 2;
   const WAX = '#e2d2a3', WATER = '#2c6a7e', CONC = '#9a9ea3', CARR = '#c3c8ce';
   const halfBeam = (x, z) => wigley(x, z, HL, HB, HT);
   const crestSegs = (Fr, xb) => {
-    const l0 = TAU * Fr * Fr * HL, N = Math.max(1, Math.min(60, Math.floor((xb - X0W) / l0))), segs = [];
-    for (let n = 1; n <= N; n++) {
+    // every crest that fits in the tank, or every m-th one when they crowd closer than the eye can part them
+    const l0 = TAU * Fr * Fr * HL, N = Math.max(1, Math.floor((xb - X0W) / l0)), m = Math.max(1, Math.ceil(N / 42)), segs = [];
+    for (let n = m; n <= N; n += m) {
       let prev = null;
       for (let i = 0; i <= 120; i++) {
         const t = -PI / 2 + 0.004 + ((PI - 0.008) * i) / 120, [dx, dy] = crest(n, l0, t), X = xb - dx, Y = dy;
@@ -340,7 +366,7 @@
         prev = p;
       }
     }
-    return { segs, l0, N };
+    return { segs, l0, N, m };
   };
   D['da-ship'] = {
     three: true,
@@ -358,16 +384,17 @@
       const Ls = clamp(v.Ls, 50, 350), Us = clamp(v.Vk, 5, 30) * KNOT, lam = clamp(v.lam, 10, 60), Um = clamp(v.Um, 0.2, 5), Lm = Ls / lam;
       const FrS = froude(Us, Ls), FrM = froude(Um, Lm), ReS = reynolds(Us, Ls, NU_SEA), ReM = reynolds(Um, Lm, NU_FRESH), Uf = froudeSpeed(Us, lam);
       const ReF = reynolds(Uf, Lm, NU_FRESH), CFm = ittc(ReM), CFs = ittc(ReS);
-      st.cur = { FrM };
+      st.cur = { FrM }; const skip = crestSegs(FrM, HL / 2).m;
 
       /* --- the charts --- */
       st.g2.replaceChildren();
       L.setText(L.h('p', 'lab-cap', st.g2), T(tx`Ship (orange) and model (gold) in the \((\mathrm{Re},\mathrm{Fr})\) plane. As the towing speed varies, the model moves along the blue curve; it can reach the ship's Froude number (dashed) but at a Reynolds number about \(${Math.round(ReS / ReF)}\) times smaller. Drag the gold point.`,
         tx`\((\mathrm{Re},\mathrm{Fr})\) 平面上の船（オレンジ）と模型（金色）です。曳航速度を変えると、模型は青い曲線に沿って動きます。船のフルード数（破線）には届きますが、そのときのレイノルズ数はおよそ \(${Math.round(ReS / ReF)}\) 分の 1 です。金色の点をドラッグしてください。`));
       const XR = [5, 10], YR = [0, 0.8];
-      const f1 = L.fig(L.h('div', '', st.g2), { x: XR, y: YR, aspect: 0.62, maxH: 300, xlabel: tx`\(\mathrm{Re}\)`, ylabel: tx`\(\mathrm{Fr}\)`, ticksX: [5, 6, 7, 8, 9, 10].map((e) => [e, `1e${e}`]) });
+      const f1 = L.fig(L.h('div', '', st.g2), { x: XR, y: YR, aspect: 0.62, maxH: 300, xlabel: tx`\(\mathrm{Re}\)`, ylabel: tx`\(\mathrm{Fr}\)`, pad: { l: 40, r: 22, t: 14, b: 46 }, ticksX: [5, 6, 7, 8, 9, 10].map((e) => [e, '']) });
       const curve = L.sample(Math.log10(0.2), Math.log10(5), 200, (lu) => { const u = 10 ** lu; return [Math.log10(reynolds(u, Lm, NU_FRESH)), froude(u, Lm)]; }).filter((p) => p[1] <= YR[1] && p[0] >= XR[0] && p[0] <= XR[1]);
-      f1.hline(FrS, { c: 'c2', w: 1.4, dash: '6 4', layer: 'under' });
+      const powers = (f) => { for (let e = 5; e <= 10; e++) f.text(e, f.y[0], tx`\(10^{${e}}\)`, { small: true, c: 'muted', dy: 24 }); };
+      powers(f1); f1.hline(FrS, { c: 'c2', w: 1.4, dash: '6 4', layer: 'under' });
       f1.line(curve, { c: 'c1', w: 2.4 });
       const xF = Math.log10(ReF), xS = Math.log10(ReS);
       if (FrS <= YR[1] && xF >= XR[0]) { f1.dot(xF, FrS, { c: 'c1', r: 4.5, hollow: true, layer: 'main' }); f1.seg([xF, FrS], [Math.min(xS, XR[1]), FrS], { c: 'c2', w: 3, op: 0.35, layer: 'under' }); f1.text((xF + Math.min(xS, XR[1])) / 2, FrS, tx`\(\times${Math.round(ReS / ReF)}\)`, { anchor: 'middle', dy: -9, small: true, c: 'c2', layer: 'main' }); }
@@ -377,8 +404,8 @@
 
       L.setText(L.h('p', 'lab-cap', st.g2), T(tx`The ITTC-1957 friction line \(C_F=0.075/(\log_{10}\mathrm{Re}-2)^2\). Froude's method measures the model's total resistance, subtracts \(C_F\) at the model's Reynolds number and adds it back at the ship's: the drop \(\Delta C_F\) (gold) is the correction.`,
         tx`ITTC-1957 の摩擦の式 \(C_F=0.075/(\log_{10}\mathrm{Re}-2)^2\) です。フルードの方法では模型の全抵抗を測り、模型のレイノルズ数での \(C_F\) を引き、船のレイノルズ数での値を足し戻します。その差 \(\Delta C_F\)（金色）が補正です。`));
-      const f2 = L.fig(L.h('div', '', st.g2), { x: XR, y: [0, 8], aspect: 0.45, maxH: 220, xlabel: tx`\(\mathrm{Re}\)`, ylabel: tx`\(10^3\,C_F\)`, ticksX: [5, 6, 7, 8, 9, 10].map((e) => [e, `1e${e}`]), ticksY: [0, 2, 4, 6, 8].map((k) => [k, String(k)]) });
-      f2.line(L.sample(5, 10, 200, (x) => [x, 1e3 * ittc(10 ** x)]), { c: 'c3', w: 2.4 });
+      const f2 = L.fig(L.h('div', '', st.g2), { x: XR, y: [0, 10], aspect: 0.47, maxH: 230, xlabel: tx`\(\mathrm{Re}\)`, ylabel: tx`\(10^3\,C_F\)`, pad: { l: 40, r: 22, t: 14, b: 46 }, ticksX: [5, 6, 7, 8, 9, 10].map((e) => [e, '']), ticksY: [0, 2, 4, 6, 8].map((k) => [k, String(k)]) });
+      powers(f2); f2.line(L.sample(5, 10, 200, (x) => [x, 1e3 * ittc(10 ** x)]), { c: 'c3', w: 2.4 });
       const xm2 = clamp(xM, XR[0], XR[1]), xs2 = clamp(xS, XR[0], XR[1]);
       f2.seg([xm2, 1e3 * CFm], [xs2, 1e3 * CFm], { c: 'muted', w: 1, dash: '3 3' });
       f2.seg([xs2, 1e3 * CFm], [xs2, 1e3 * CFs], { c: 'hl', w: 3 });
@@ -394,16 +421,16 @@
         { k: tx`\(\mathrm{Fr}_s\)`, v: fm(FrS, 4) }, { k: tx`\(\mathrm{Fr}_m\)`, v: fm(FrM, 4), tone: match ? 'good' : 'warn' },
         { k: T(tx`Froude speed \(U_s/\sqrt\lambda\)`, tx`フルード相似の速さ \(U_s/\sqrt\lambda\)`), v: `${fm(Uf, 4)} m/s`, tone: 'key' },
         { k: tx`\(\mathrm{Re}_s\)`, v: `\\(${sciTeX(ReS)}\\)` }, { k: tx`\(\mathrm{Re}_m\)`, v: `\\(${sciTeX(ReM)}\\)` },
-        { k: tx`\(C_F\) model, ship`, v: `${CFm.toFixed(5)}, ${CFs.toFixed(5)}` },
-        { k: T(tx`\(\nu\) to match both`, tx`両方を合わせる \(\nu\)`), v: `\\(${sciTeX(nuNeeded(NU_SEA, lam))}\\) m²/s`, tone: 'warn' },
+        { k: T(tx`\(C_F\), model and ship`, tx`\(C_F\)（模型、船）`), v: `${CFm.toFixed(5)}, ${CFs.toFixed(5)}` },
+        { k: T(tx`\(\nu\) to match both`, tx`両方を合わせる \(\nu\)`), v: `\\(${sciTeX(nuNeeded(NU_SEA, lam))}\\ \\mathrm{m^2/s}\\)`, tone: 'warn' },
       ], T(tx`Model \(${fm(Lm, 3)}\) m long at \(${fm(Um, 3)}\) m/s in fresh water. ${match ? 'Froude numbers match, so the wave pattern is the ship\'s to scale; only the friction must be corrected.' : tx`Froude numbers differ, so the wave pattern (\(\lambda_0/L=2\pi\mathrm{Fr}^2=${fm(TAU * FrM * FrM, 3)}\)) is not the ship's (\(${fm(TAU * FrS * FrS, 3)}\)).`}`,
         tx`模型は長さ \(${fm(Lm, 3)}\) m、淡水中を \(${fm(Um, 3)}\) m/s で進みます。${match ? 'フルード数が一致しているので、波の模様は船のものの縮尺どおりで、補正が必要なのは摩擦だけです。' : tx`フルード数が違うので、波の模様（\(\lambda_0/L=2\pi\mathrm{Fr}^2=${fm(TAU * FrM * FrM, 3)}\)）は船のもの（\(${fm(TAU * FrS * FrS, 3)}\)）と一致しません。`}`));
 
       /* --- the tank --- */
       const cap1 = () => L.setText(st.cap1, st.flat
         ? T(tx`Top view of the bow's Kelvin crests behind the model (outline) at \(\mathrm{Fr}_m=${fm(FrM, 3)}\).`, tx`\(\mathrm{Fr}_m=${fm(FrM, 3)}\) での、模型（輪郭）の後ろにできる船首のケルビン波の波頂線を上から見た図です。`)
-        : T(tx`A towing tank two model lengths wide. A Wigley hull hangs from the carriage through a dynamometer; the white curves are the crest lines of its bow's Kelvin pattern at \(\mathrm{Fr}_m=${fm(FrM, 3)}\), the gold lines the \(19.47^\circ\) wedge. Drawn in units of the model length, so the picture depends only on \(\mathrm{Fr}_m\).`,
-          tx`幅が模型 2 隻分の曳航水槽です。ウィグレー船型が検力計を介して台車から吊られています。白い曲線は \(\mathrm{Fr}_m=${fm(FrM, 3)}\) での船首のケルビン波の波頂線、金色の線は \(19.47^\circ\) のくさびです。模型の長さを単位に描いているので、図は \(\mathrm{Fr}_m\) だけで決まります。`));
+        : T(tx`A towing tank two model lengths wide. A Wigley hull hangs from the carriage through a dynamometer; the white curves are the crest lines of its bow's Kelvin pattern at \(\mathrm{Fr}_m=${fm(FrM, 3)}\), the gold lines the \(19.47^\circ\) wedge.${skip > 1 ? ` Only one crest in ${skip} is drawn, because they lie so close.` : ''} Drawn in units of the model length, so the picture depends only on \(\mathrm{Fr}_m\).`,
+          tx`幅が模型 2 隻分の曳航水槽です。ウィグレー船型が検力計を介して台車から吊られています。白い曲線は \(\mathrm{Fr}_m=${fm(FrM, 3)}\) での船首のケルビン波の波頂線、金色の線は \(19.47^\circ\) のくさびです。${skip > 1 ? `間隔が狭いので、波頂線は ${skip} 本に 1 本だけ描いています。` : ''}模型の長さを単位に描いているので、図は \(\mathrm{Fr}_m\) だけで決まります。`));
       cap1();
       const drawFlat = () => {
         st.v3.replaceChildren();
@@ -413,9 +440,8 @@
         const tw = Math.tan(WEDGE), L0 = Math.min(HL / 2 - X0W, (TW - 0.03) / tw); f.seg([HL / 2, 0], [HL / 2 - L0, L0 * tw], { c: 'hl', w: 1.2, dash: '5 4' }); f.seg([HL / 2, 0], [HL / 2 - L0, -L0 * tw], { c: 'hl', w: 1.2, dash: '5 4' });
         f.poly(L.sample(-HL / 2, HL / 2, 60, (x) => [x, halfBeam(x, 0)]).concat(L.sample(HL / 2, -HL / 2, 60, (x) => [x, -halfBeam(x, 0)])), { c: 'c2', fill: 'c2', fo: 0.6 });
       };
-      const narrow = ctx.host.clientWidth < 560;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: narrow ? 0.85 : 0.7, maxH: 520, camera: narrow ? [3.0, -6.2, 8.6] : [3.4, -5.8, 7.0], target: [-2.6, 0, -0.25], fov: 36,
+        host: st.v3, aspect: 0.72, maxH: 520, ...fitView([X0W - 0.16, X1W + 0.16].flatMap((x) => [-1, 1].flatMap((sg) => [[x, sg * (TW + 0.16), -0.64], [x, sg * (TW + 0.16), 0.36]])), [0.62, -1, 0.95], 27, 0.72, 0.95), fov: 27,
         label: T('3D towing tank with a model hull and its Kelvin wave crests. Drag to rotate.', '模型船とそのケルビン波の波頂線がある曳航水槽の 3D 図。ドラッグで回転できます。'),
         init(S) {
           st.flat = false; cap1();
@@ -424,29 +450,35 @@
           side(1); side(-1);
           S.surface((u, s) => { const x = (u * HL) / 2; return [x, s * halfBeam(x, 0), FB]; }, { u: [-1, 1], v: [-1, 1], nu: 60, nv: 4, c: '#b89c6a', rough: 0.6, coat: 0.1 });
           S.box([X1W - X0W, 2 * TW, 0.04], [(X0W + X1W) / 2, 0, -0.62], { c: '#6f757b', rough: 0.8, opacity: 1 });
-          S.surface((u, w) => [u, w, 0], { u: [X0W, X1W], v: [-TW, TW], nu: 2, nv: 2, c: WATER, rough: 0.08, coat: 0.9, opacity: 0.8 });
+          S.surface((u, w) => [u, w, 0], { u: [X0W, X1W], v: [-TW, TW], nu: 2, nv: 2, c: WATER, rough: 0.1, coat: 0.9 });
           [-1, 1].forEach((sg) => {
             S.box([X1W - X0W, 0.16, 1.0], [(X0W + X1W) / 2, sg * (TW + 0.08), -0.15], { c: CONC, rough: 0.85, metal: 0, coat: 0.05, opacity: 1 });
             S.tube([[X0W, sg * (TW + 0.08), 0.37], [X1W, sg * (TW + 0.08), 0.37]], { r: 0.025, c: STEEL, ...steel });
           });
-          [-0.32, 0.32].forEach((x) => {
-            S.box([0.1, 2 * TW + 0.5, 0.12], [x, 0, 0.86], { c: CARR, ...steel, opacity: 1 });
-            [-1, 1].forEach((sg) => S.box([0.1, 0.1, 0.44], [x, sg * (TW + 0.08), 0.6], { c: CARR, ...steel, opacity: 1 }));
+          for (const x of [X0W - 0.08, X1W + 0.08]) S.box([0.16, 2 * TW + 0.32, 1.0], [x, 0, -0.15], { c: CONC, rough: 0.85, metal: 0, coat: 0.05, opacity: 1 });
+          [-0.3, 0.3].forEach((x) => {
+            S.box([0.06, 2 * TW + 0.44, 0.09], [x, 0, 0.86], { c: CARR, ...steel, opacity: 1 });
+            [-1, 1].forEach((sg) => S.box([0.07, 0.08, 0.44], [x, sg * (TW + 0.08), 0.6], { c: CARR, ...steel, opacity: 1 }));
           });
-          S.box([0.74, 0.1, 0.1], [0, 0, 0.78], { c: CARR, ...steel, opacity: 1 });
+          S.box([0.66, 0.08, 0.08], [0, 0, 0.79], { c: CARR, ...steel, opacity: 1 });
           S.tube([[0, 0, 0.74], [0, 0, 0.5]], { r: 0.022, c: STEEL, ...steel });
-          S.box([0.2, 0.14, 0.14], [0, 0, 0.43], { c: '#3b5f8a', metal: 0.4, rough: 0.35, opacity: 1 });
+          S.box([0.17, 0.1, 0.12], [0, 0, 0.43], { c: '#3b5f8a', metal: 0.4, rough: 0.35, opacity: 1 });
           S.tube([[0, 0, 0.36], [0, 0, FB]], { r: 0.016, c: STEEL, ...steel });
-          st.crests = S.lines([], { c: '#f2f7fa', opacity: 0.9, w: 1.6 });
+          st.crests = S.lines([], { c: '#dcebf0', opacity: 1, w: 1.3 });
           const tw = Math.tan(WEDGE), L0 = Math.min(HL / 2 - X0W, (TW - 0.03) / tw);
-          S.lines([[[HL / 2, 0, 0.006], [HL / 2 - L0, L0 * tw, 0.006]], [[HL / 2, 0, 0.006], [HL / 2 - L0, -L0 * tw, 0.006]]], { c: 'hl', opacity: 0.85, w: 1.8 });
-          S.label(tx`\(19.47^\circ\)`, [HL / 2 - 0.62 * L0, -0.62 * L0 * tw - 0.1, 0.02], { math: true, small: true });
-          st.lLab = S.label(tx`\(\lambda_0\)`, [0, 0, 0.02], { math: true, small: true });
+          S.lines([[[HL / 2, 0, 0.006], [HL / 2 - L0, L0 * tw, 0.006]], [[HL / 2, 0, 0.006], [HL / 2 - L0, -L0 * tw, 0.006]]], { c: '#e7b53c', opacity: 1, w: 2.2 });
+          // the half-angle at the bow, and one wavelength measured along the track behind the stern
+          const ra = 4.1, arc = L.seq(33, (i) => [HL / 2 - ra * Math.cos((WEDGE * i) / 32), -ra * Math.sin((WEDGE * i) / 32), 0.008]);
+          S.lines([...L.seq(30, (i) => [[-1.02 - i * 0.17, 0, 0.007], [-1.02 - i * 0.17 - 0.1, 0, 0.007]]).filter((s) => s[1][0] > X0W), ...L.seq(32, (i) => [arc[i], arc[i + 1]])], { c: '#e7b53c', opacity: 1, w: 1.6 });
+          S.label(tx`\(19.47^\circ\)`, [HL / 2 - ra - 0.5, -TW - 0.55, 0.1], { small: true, align: 'middle', to: arc[17] });
+          st.dim = S.lines([], { c: '#ffffff', opacity: 1, w: 2.4 });
+          st.lLab = S.label(tx`\(\lambda_0\)`, [0, 0, 0.02], { small: true, align: 'middle', to: [0, 0, 0] });
           st.apply = () => {
             const { segs, l0 } = crestSegs(st.cur.FrM, HL / 2);
             st.crests.update(segs);
-            const xl = HL / 2 - 1.5 * l0;
-            st.lLab.show(xl > X0W + 0.3 && l0 > 0.12); st.lLab.set([xl, 0.45, 0.03]);
+            const n0 = Math.ceil((HL + 0.15) / l0), xa = HL / 2 - n0 * l0, xc = xa - l0, on = l0 > 0.16 && xc > X0W + 0.1;
+            st.lLab.show(on); st.dim.update(on ? [[[xa, 0, 0.012], [xc, 0, 0.012]], ...[xa, xc].map((x) => [[x, -0.12, 0.012], [x, 0.12, 0.012]])] : []);
+            st.lLab.point([(xa + xc) / 2, 0, 0.012]).set([(xa + xc) / 2 - 0.2, 0.3, 0.75]);
             S.invalidate();
           };
           st.apply();

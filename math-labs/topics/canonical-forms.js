@@ -190,7 +190,7 @@
   D['cnf-ranks'] = {
     render(ctx, v) {
       const st = ctx.state, n = 6;
-      const pre = clamp(Math.round(v.preset), 0, PRESETS.length - 1), lam = clamp(Math.round(v.lam), 0, 2), k = clamp(Math.round(v.k), 0, n);
+      const pre = clamp(Math.round(v.preset), 0, PRESETS.length - 1), lam = clamp(Math.round(v.lam), 0, 2), k = clamp(Math.round(v.k), 0, n), AI = lam === 1 ? 'A-I' : `A-${lam}I`;
       if (st.pre !== pre || !st.A) { st.pre = pre; st.A = PRESETS[pre].map((r) => r.slice()); }
       const A = st.A, jt = jordanType(A), r = rankSeq(A, lam), d = colCounts(r), blocks = blocksFromRanks(r), Nk = mpow(shift(A, lam), k);
       const jd = jt.map((e) => ({ lam: e.lam, blocks: e.blocks })), kerK = n - r[k], edited = A.some((row, i) => row.some((x, j) => x !== PRESETS[pre][i][j]));
@@ -198,10 +198,10 @@
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
       const cap1 = L.h('p', 'lab-cap', c1), g1 = L.h('div', '', c1);
       const cap2 = L.h('p', 'lab-cap', c2), g2 = L.h('div', '', c2), g3 = L.h('div', '', c2), leg = L.h('div', '', ctx.host);
-      L.setText(cap1, T(tx`Left: an upper triangular matrix \(A\), so its eigenvalues are its diagonal entries (every complex matrix is similar to one like this). Click an entry to change it: above the diagonal it cycles through \(0,1,2,3,-1\), on the diagonal through the eigenvalues \(0,1,2\). Right: the power \((A-${lam}I)^{${k}}\), computed exactly.`, tx`左は上三角行列 \(A\) で、固有値は対角成分です（どの複素行列もこの形の行列と相似です）。成分をクリックすると値が変わります。対角より上では \(0,1,2,3,-1\) を、対角では固有値 \(0,1,2\) を順に回ります。右はべき \((A-${lam}I)^{${k}}\) で、厳密に計算しています。`));
-      const fs = L.stage(g1, { w: 142, h: 80, maxH: 380 }), cs = 10.4;
+      L.setText(cap1, T(tx`Left: an upper triangular matrix \(A\), so its eigenvalues are its diagonal entries (every complex matrix is similar to one like this). Click an entry to change it: above the diagonal it cycles through \(0,1,2,3,-1\), on the diagonal through the eigenvalues \(0,1,2\). Right: the power \((${AI})${k === 1 ? '' : `^{${k}}`}\), computed exactly.`, tx`左は上三角行列 \(A\) で、固有値は対角成分です（どの複素行列もこの形の行列と相似です）。成分をクリックすると値が変わります。対角より上では \(0,1,2,3,-1\) を、対角では固有値 \(0,1,2\) を順に回ります。右はべき \((${AI})${k === 1 ? '' : `^{${k}}`}\) で、厳密に計算しています。`));
+      const fs = L.stage(g1, { w: 142, h: 80, y: [-5, 80], maxH: 400 }), cs = 10.4;
       fs.text(3 + 3 * cs, 75, tx`\(A\)`, { dy: 4 });
-      fs.text(76 + 3 * cs, 75, tx`\((A-${lam}I)^{${k}}\)`, { dy: 4 });
+      fs.text(76 + 3 * cs, 75, tx`\((${AI})${k === 1 ? '' : `^{${k}}`}\)`, { dy: 4 });
       drawMatrix(fs, A, 3, 69, cs, {
         tone: (i, j, x) => (i === j ? (x === lam ? 'hl' : EVT[x] || 'muted') : j > i && x !== 0 ? 'c1' : null),
         fo: (i, j, x) => (i === j ? (x === lam ? 0.45 : 0.16) : 0.1),
@@ -213,10 +213,10 @@
         },
       });
       drawMatrix(fs, Nk, 76, 69, cs, { tone: (i, j, x) => (x !== 0 ? 'c2' : null), fo: () => 0.16 });
-      fs.text(3 + 3 * cs, 2.5, edited ? T('edited; Reset restores the preset', '編集済み。リセットで元に戻ります') : T('click an entry to edit', '成分をクリックして編集'), { dy: 0, small: true, c: 'muted' });
-      fs.text(76 + 3 * cs, 2.5, tx`\(\operatorname{rank}=${r[k]}\)`, { dy: 0, small: true, c: 'c2' });
+      fs.text(3 + 3 * cs, -1.5, edited ? T('edited; Reset restores the preset', '編集済み。リセットで元に戻ります') : T('click an entry to edit', '成分をクリックして編集'), { dy: 0, small: true, c: 'muted' });
+      fs.text(76 + 3 * cs, -1.5, tx`\(\operatorname{rank}=${r[k]}\)`, { dy: 4, small: true, c: 'c2' });
 
-      L.setText(cap2, T(tx`The ranks \(r_k=\operatorname{rank}(A-${lam}I)^k\) fall and then stop. Each drop \(r_{k-1}-r_k\) (orange) counts the Jordan blocks of size at least \(k\), and these counts are the columns of the dot diagram below; its rows are the blocks. Drag the gold point to change \(k\): the teal gap \(n-r_k\) is \(\dim\ker(A-${lam}I)^k\), the gold dots.`, tx`階数 \(r_k=\operatorname{rank}(A-${lam}I)^k\) は減っていき、やがて止まります。各段の落差 \(r_{k-1}-r_k\)（オレンジ）は大きさ \(k\) 以上のジョルダン細胞の数で、これが下の点図形の列の長さになります。点図形の各行が一つの細胞です。金色の点をドラッグすると \(k\) が変わります。青緑の幅 \(n-r_k\) が \(\dim\ker(A-${lam}I)^k\) で、金色の点の数です。`));
+      L.setText(cap2, T(tx`The ranks \(r_k=\operatorname{rank}(${AI})^k\) fall and then stop. Each drop \(r_{k-1}-r_k\) (orange) counts the Jordan blocks of size at least \(k\), and these counts are the columns of the dot diagram below; its rows are the blocks. Drag the gold point to change \(k\): the teal gap \(n-r_k\) is \(\dim\ker(${AI})^k\), the gold dots.`, tx`階数 \(r_k=\operatorname{rank}(${AI})^k\) は減っていき、やがて止まります。各段の落差 \(r_{k-1}-r_k\)（オレンジ）は大きさ \(k\) 以上のジョルダン細胞の数で、これが下の点図形の列の長さになります。点図形の各行が一つの細胞です。金色の点をドラッグすると \(k\) が変わります。青緑の幅 \(n-r_k\) が \(\dim\ker(${AI})^k\) で、金色の点の数です。`));
       const f = L.fig(g2, { x: [-0.5, 6.5], y: [-0.4, 6.7], aspect: 0.56, maxH: 300, xlabel: tx`\(k\)`, ylabel: tx`\(r_k\)`, ticksX: L.seq(7, (i) => [i, String(i)]), ticksY: L.seq(7, (i) => [i, String(i)]) });
       f.seg([k, r[k]], [k, n], { c: 'c3', w: 5, op: 0.75 });
       if (kerK > 0) f.text(k, (r[k] + n) / 2, String(kerK), { c: 'c3', anchor: k > 5 ? 'end' : 'start', dx: k > 5 ? -8 : 8, dy: 4, small: true, layer: 'main' });
@@ -235,7 +235,7 @@
       if (!blocks.length) fd.text(50, top - rh, T(tx`\(${lam}\) is not an eigenvalue: every \(r_k=6\), no blocks`, tx`\(${lam}\) は固有値ではありません。すべての \(r_k=6\) で、細胞はありません`), { small: true, dy: 4 });
       blocks.forEach((b, i) => {
         const y = top - (i + 1) * rh;
-        fd.text(12, y, tx`\(J_{${b}}(${lam})\)`, { small: true, dy: 4 });
+        fd.text(12, y, tx`\(J_{${b}}(${lam})\)`, { small: true, dy: 9 });
         for (let j = 1; j <= b; j++) fd.dot(26 + (j - 1) * cw, y, { c: j <= k ? 'hl' : 'c1', r: 5.2 });
         for (let j = 1; j < b; j++) fd.seg([26 + (j - 1) * cw + 2.2, y], [26 + j * cw - 2.2, y], { c: 'muted', w: 1 });
       });
@@ -248,7 +248,7 @@
         { k: T(tx`ranks \(r_0,\dots,r_6\)`, tx`階数 \(r_0,\dots,r_6\)`), v: tx`\(${r.join(',')}\)` },
         { k: T(tx`blocks for \(\lambda=${lam}\)`, tx`\(\lambda=${lam}\) の細胞`), v: blocks.length ? tx`\((${blocks.join(',')})\)` : T('none', 'なし'), tone: 'key' },
         { k: T('geometric multiplicity', '幾何的重複度'), v: tx`\(6-r_1=${n - r[1]}\)` },
-        { k: tx`\(\dim\ker(A-${lam}I)^{${k}}\)`, v: tx`\(${kerK}\)` },
+        { k: tx`\(\dim\ker(${AI})${k === 1 ? '' : `^{${k}}`}\)`, v: tx`\(${kerK}\)` },
         { k: T('Jordan form', 'ジョルダン標準形'), v: tx`\(${jordanTeX(jd)}\)`, tone: 'good' },
         { k: T('minimal polynomial', '最小多項式'), v: tx`\(${factorsTeX(minFactors(jd))}\)` },
       ], blocks.length
@@ -311,6 +311,19 @@
     L.setText(st.cap1, T(tx`The chain drawn in an oblique projection (the 3D view is not available here). Blue: the image of the unit cell under \(N^{${k}}\).${blk < 2 ? tx` Teal: \(\ker N\) and the plane of the chain.` : ''} Drag the bars on the right to move \(x\).`, tx`斜投影で描いた鎖です（ここでは 3D 表示が使えません）。青は単位胞の \(N^{${k}}\) による像です。${blk < 2 ? tx`青緑は \(\ker N\) と鎖の平面です。` : ''}右の棒をドラッグすると \(x\) が動きます。`));
   }
 
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
   D['cnf-chain'] = {
     three: true,
     render(ctx, v) {
@@ -345,22 +358,22 @@
         : T(tx`\(N^{${h}}x=0\) but \(N^{${h - 1}}x\neq0\), so \(x\) has height ${h}: the vectors \(${['', 'x', 'x,\\ Nx', 'x,\\ Nx,\\ N^2x'][h]}\) are independent and form a chain of length ${h} ending in an eigenvector. Every \(\lambda\) gives the same picture, because only \(N=A-\lambda I\) enters.`, tx`\(N^{${h}}x=0\) ですが \(N^{${h - 1}}x\neq0\) なので、\(x\) の高さは ${h} です。\(${['', 'x', 'x,\\ Nx', 'x,\\ Nx,\\ N^2x'][h]}\) は一次独立で、固有ベクトルで終わる長さ ${h} の鎖をなします。関わるのは \(N=A-\lambda I\) だけなので、どの \(\lambda\) でも同じ図になります。`));
 
       L.view3d(ctx, v, {
-        host: st.v3, aspect: ctx.host.clientWidth < 560 ? 0.92 : 0.8, maxH: 520, camera: [5.6, -6.5, 4.3], target: [0.2, 0.2, 0.3], fov: 32,
+        host: st.v3, aspect: 0.8, maxH: 520, ...fitView([...[-1, 1].flatMap((s) => [-1, 1].flatMap((t) => [1, 2].map((q) => CHAIN[0].map((x, j) => 1.35 * (s * x + t * CHAIN[q][j]))))), [1.2, -1, 1.82]], [-0.34, -1, 0.56], 28, 0.8, 0.84), fov: 28,
         label: T('The Jordan chain in 3D. Drag to turn the view; drag the gold handle to move x.', '3D のジョルダン鎖。ドラッグで視点が回り、金色のハンドルをドラッグすると x が動きます。'),
         init(S) {
           st.flat = false; const THREE = S.THREE;
-          S.floor({ size: 7, n: 14, z: -2.5 });
+          S.floor({ size: 5, n: 10, z: -2 });
           st.chainArrows = CHAIN.map((w) => S.arrow([0, 0, 0], w, { c: 'muted', r: 0.022 }));
-          st.chainLabs = CHAIN.map((w, i) => S.label(tx`\(v_${i + 1}\)`, w.map((x) => x * 1.12), { math: true, small: true, c: 'muted' }));
+          st.chainLabs = CHAIN.map((w, i) => S.label(tx`\(v_${i + 1}\)`, w.map((x, j) => x * (i ? 1.16 : 1) + (i ? 0 : [0.05, 0, -0.42][j])), { small: true, c: 'muted', align: 'middle', to: w }));
           st.line = S.tube([[0, 0, -1], [0, 0, 1]], { r: 0.03, c: 'c3' });
           st.sheet = S.surface((u, w) => [u, w, 0], { u: [-1, 1], v: [-1, 1], nu: 2, nv: 2, c: 'c3', opacity: 0.2 });
-          st.lineLab = S.label('', [0, 0, 0], { math: true, small: true, c: 'c3', dy: 14 });
-          st.sheetLab = S.label('', [0, 0, 0], { math: true, small: true, c: 'c3' });
+          st.lineLab = S.label('', [0, 0, 0], { small: true, c: 'c3', align: 'middle', to: [0, 0, 0] });
+          st.sheetLab = S.label('', [0, 0, 0], { small: true, c: 'c3', align: 'middle', to: [0, 0, 0] });
           const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(36 * 3), 3));
           st.cell = new THREE.Mesh(geo, S.mat('c1', { opacity: 0.3 })); st.cell.castShadow = false; S.add(st.cell);
           st.cellEdges = S.lines(CUBE_E.map(() => [[0, 0, 0], [0, 0, 0]]), { c: 'c1', opacity: 0.95, w: 1.8 });
           st.arr = [0, 1, 2].map((g) => S.arrow([0, 0, 0], [0, 0, 1], { c: GTONE[g], r: g ? 0.035 : 0.045 }));
-          st.arrLab = [0, 1, 2].map((g) => S.label([tx`\(x\)`, tx`\(Nx\)`, tx`\(N^2x\)`][g], [0, 0, 0], { math: true, c: GTONE[g], dy: g ? 0 : -18 }));
+          st.arrLab = [0, 1, 2].map((g) => S.label([tx`\(x\)`, tx`\(Nx\)`, tx`\(N^2x\)`][g], [0, 0, 0], { c: GTONE[g], align: 'middle', to: [0, 0, 0] }));
           st.hdl = S.handle(toSpace(c), { c: 'hl', r: 0.09, facing: true, onDrag: (q) => {
             const cc = toChain([q.x, q.y, q.z]).map((x) => clamp(r1(x), -1.5, 1.5));
             ctx.set('c1', cc[0], true); ctx.set('c2', cc[1], true); ctx.set('c3', cc[2]);
@@ -381,15 +394,15 @@
           const v1 = CHAIN[0], other = blk === 0 ? CHAIN[1] : CHAIN[2];
           st.line.visible = blk < 2; st.sheet.visible = blk < 2; st.lineLab.show(blk < 2); st.sheetLab.show(blk < 2);
           if (blk < 2) {
-            st.line.update([v1.map((x) => -2.1 * x), v1.map((x) => 2.1 * x)]);
-            st.sheet.update((u, w) => v1.map((x, j) => 1.45 * (u * x + w * other[j])));
-            st.lineLab.set(v1.map((x) => -1.75 * x), blk === 0 ? tx`\(\ker N\)` : tx`\(\operatorname{im}N\)`);
-            st.sheetLab.set(v1.map((x, j) => 1.45 * (-x + other[j])), blk === 0 ? tx`\(\ker N^2\)` : tx`\(\ker N\)`);
+            st.line.update([v1.map((x) => -1.7 * x), v1.map((x) => 1.7 * x)]);
+            st.sheet.update((u, w) => v1.map((x, j) => 1.35 * (u * x + w * other[j])));
+            st.lineLab.point(v1.map((x) => -1.5 * x)).set(v1.map((x, j) => -1.5 * x + [0, 0, -0.5][j]), blk === 0 ? tx`\(\ker N\)` : tx`\(\operatorname{im}N\)`);
+            st.sheetLab.point(v1.map((x, j) => 1.35 * (0.86 * x + 0.86 * other[j]))).set(v1.map((x, j) => 1.35 * (0.9 * x + other[j]) + [0, 0, blk ? 0.16 : 0.42][j]), blk === 0 ? tx`\(\ker N^2\)` : tx`\(\ker N\)`);
           }
           // the vectors of the chain through x
           [0, 1, 2].forEach((g) => {
             const p = toSpace(applyNk(blk, cu.c, g)), on = Math.hypot(...p) > 1e-6;
-            st.arr[g].set([0, 0, 0], p); st.arr[g].visible = on; st.arrLab[g].set(p.map((x) => x * 1.08)); st.arrLab[g].show(on);
+            st.arr[g].set([0, 0, 0], p); st.arr[g].visible = on; const l = Math.hypot(...p) || 1; st.arrLab[g].point(p).set(p.map((x, j) => x + (x / l) * 0.12 + [0, 0, 0.2][j])); st.arrLab[g].show(on);
           });
           st.hdl.at(toSpace(cu.c));
           // the unit cell under N^k, tweened from the last power shown
@@ -418,14 +431,14 @@
     const sc = Math.log1p(vmax) || 1;
     drawMatrix(f, Hj, 15, n * cs + 2, cs, { tone: (i, k, x) => (x > 0 ? 'pos' : x < 0 ? 'neg' : null), fo: (i, k, x) => 0.12 + 0.62 * Math.log1p(Math.abs(x)) / sc });
     st.hb.replaceChildren();
-    const sizes = H.map((Mk) => Math.log10(1 + Math.max(...Mk.flat().map(Math.abs)))), ymax = Math.max(1, ...sizes) * 1.18;
+    const sizes = H.map((Mk) => Math.log10(1 + Math.max(...Mk.flat().map(Math.abs)))), ymax = Math.max(0.5, ...sizes) * 1.24;
     const g = L.fig(st.hb, { x: [-0.6, d + 0.6], y: [0, ymax], aspect: 0.7, maxH: 300, xlabel: tx`\(j\)`, ylabel: tx`\(\log_{10}(1+\max|h_{ik}|)\)`, ticksX: L.seq(d + 1, (i) => [i, String(i)]) });
     sizes.forEach((s, i) => {
       if (i > j) { g.rect(i - 0.32, 0, 0.64, s, { c: 'muted', fill: 'muted', fo: 0.08, w: 0.6, dash: '3 2' }); return; }
       const tone = i === j ? 'hl' : 'c1';
       if (s > 1e-9) g.rect(i - 0.32, 0, 0.64, s, { c: tone, fill: tone, fo: i === j ? 0.6 : 0.35, w: 1 });
     });
-    if (j === d) g.text(d, sizes[d], sizes[d] < 1e-9 ? tx`\(=0\)` : T('not 0', '0 でない'), { c: sizes[d] < 1e-9 ? 'c3' : 'c2', dy: -22, anchor: 'end', small: true });
+    if (j === d) g.text(d, sizes[d], sizes[d] < 1e-9 ? tx`\(=0\)` : T('not 0', '0 でない'), { c: sizes[d] < 1e-9 ? 'c3' : 'c2', dy: -5, small: true });
   }
 
   D['cnf-minpoly'] = {
@@ -455,9 +468,9 @@
       const f = L.fig(g1, { x: [lo, hi], y: [-1.35, 1.4], aspect: 0.62, maxH: 330, xlabel: tx`\(t\)`, ticksY: [[-1, '−1'], [0, '0'], [1, '1']] });
       f.hline(0, { c: 'muted', w: 1 });
       jd.forEach((e, i) => {
-        f.vline(e.lam, { c: 'muted', w: 0.8, dash: '3 3' });
-        f.text(e.lam, 1.24, tx`\(${facTeX(e.lam, chiF[i][1])}\)`, { c: 'c1', small: true, dy: 4 });
-        f.text(e.lam, -1.2, tx`\(${facTeX(e.lam, mF[i][1])}\)`, { c: 'c2', small: true, dy: 4 });
+        f.seg([e.lam, -1.04], [e.lam, 1.06], { c: 'muted', w: 0.8, dash: '3 3' });
+        f.text(e.lam, 1.24, tx`\(${facTeX(e.lam, chiF[i][1])}\)`, { c: 'c1', small: true, dy: 9 });
+        f.text(e.lam, -1.2, tx`\(${facTeX(e.lam, mF[i][1])}\)`, { c: 'c2', small: true, dy: 9 });
       });
       f.line(L.sample(lo, hi, 300, (t) => [t, peval(chi, t) / sc]), { c: 'c1', w: 2.4 });
       f.line(L.sample(lo, hi, 300, (t) => [t, peval(m, t) / sm]), { c: 'c2', w: 2.2, dash: chiF.every((x, i) => x[1] === mF[i][1]) ? '7 5' : false });

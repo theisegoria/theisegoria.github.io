@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const tx = String.raw;
   const L = window.Lab, T = L.T, fmt = L.fmt, D = window.LabDefs = window.LabDefs || {};
   const PI = Math.PI;
 
@@ -219,6 +220,43 @@
   (window.LabModels = window.LabModels || {})['structural-mechanics'] = M;
 
   /* ---------------- shared pieces ---------------- */
+  // a camera along direction dir, set back and centered so that the points fill the given share of the frame (on a phone the frame is taller)
+  function fitView(pts, dir, fov, aspect, fill = 0.86) {
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
+    const n = unit(dir), r = unit(cross([0, 0, 1], n)), u = cross(n, r), asp = window.innerWidth <= 600 ? Math.max(aspect, 0.8) : aspect, ty = Math.tan(fov * Math.PI / 360), txx = ty / asp;
+    let c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), d = 3 * Math.max(...pts.map((p) => Math.hypot(...p.map((x, i) => x - c[i]))), 1e-3);
+    for (let k = 0; k < 60; k++) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const q = p.map((x, i) => x - c[i]), z = Math.max(0.05 * d, d - dot(q, n)), X = dot(q, r) / (z * txx), Y = dot(q, u) / (z * ty); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const cx = (x0 + x1) / 2 * d * txx, cy = (y0 + y1) / 2 * d * ty; c = c.map((x, i) => x + 0.8 * (r[i] * cx + u[i] * cy));
+      d *= 1 + 0.8 * (Math.max(x1 - x0, y1 - y0) / 2 / fill - 1);
+    }
+    return { camera: c.map((x, i) => x + n[i] * d), target: c };
+  }
+  // several parts as one mesh, so a fitting costs one draw call
+  function merged(S, geos, mat) {
+    const TH = S.THREE, parts = geos.map((g) => (g.index ? g.toNonIndexed() : g)), n = parts.reduce((s, g) => s + g.attributes.position.count, 0), pos = new Float32Array(3 * n), nor = new Float32Array(3 * n), out = new TH.BufferGeometry();
+    let k = 0; for (const g of parts) { pos.set(g.attributes.position.array, k); nor.set(g.attributes.normal.array, k); k += g.attributes.position.array.length; }
+    out.setAttribute('position', new TH.BufferAttribute(pos, 3)); out.setAttribute('normal', new TH.BufferAttribute(nor, 3));
+    const m = new TH.Mesh(out, mat); m.castShadow = m.receiveShadow = true; return m;
+  }
+  /* A support as it is built: two cheek plates that hold a cross pin, on a bolted base plate, or for a roller on a nest of
+     rollers. The origin is the center of the pin (axis along y), h its height above the seat, s the half-width of the foot,
+     gap the clear width between the cheeks, t their thickness. */
+  function bearing(S, { h, s, gap, t, roller = false }) {
+    const TH = S.THREE, rt = s * 0.6, rp = s * 0.27, tb = h * 0.11, R = h * 0.13, foot = -h + (roller ? 2 * R + 2 * tb : tb), wy = gap / 2 + t + s * 0.35;
+    const cheek = (y) => {
+      const a = Math.atan2(s * 0.9 - rt, -foot), q = new TH.Shape(); q.moveTo(-s * 0.9, foot); q.lineTo(-rt * Math.cos(a), rt * Math.sin(a)); q.absarc(0, 0, rt, PI - a, a, true); q.lineTo(s * 0.9, foot); q.closePath();
+      const g = new TH.ExtrudeGeometry(q, { depth: t, bevelEnabled: false, curveSegments: 24 }); g.translate(0, 0, -y - t / 2); g.rotateX(PI / 2); return g;
+    };
+    const box = (x, y, z, px, py, pz) => new TH.BoxGeometry(x, y, z).translate(px, py, pz), cyl = (r, l, x, y, z, seg = 40) => new TH.CylinderGeometry(r, r, l, seg).translate(x, y, z);
+    const dark = [cheek(gap / 2 + t / 2), cheek(-gap / 2 - t / 2), box(2.3 * s, 2 * wy, tb, 0, 0, foot - tb / 2)], bright = [cyl(rp, gap + 2.7 * t, 0, 0, 0)];
+    if (roller) { for (const x of [-0.72, 0, 0.72]) bright.push(cyl(R, 1.9 * wy, x * s, 0, foot - tb - R)); dark.push(box(2.9 * s, 2 * wy, tb, 0, 0, -h + tb / 2)); }
+    else for (const x of [-1, 1]) for (const y of [-1, 1]) bright.push(new TH.CylinderGeometry(s * 0.11, s * 0.11, tb * 0.9, 6).rotateX(PI / 2).translate(x * s * 1.02, y * (wy - s * 0.16), foot + tb * 0.4));
+    const g = new TH.Group(); g.add(merged(S, dark, S.mat('#5a626b', { metal: 0.6, rough: 0.46, coat: 0.25 })), merged(S, bright, S.mat('#c9ced3', { metal: 1, rough: 0.24, coat: 0.2 })));
+    return S.add(g);
+  }
+  const CONCRETE = { c: '#b6b2a8', rough: 0.92, coat: 0 };
   function frame(ctx, caps) {
     const st = ctx.state;
     if (st.frame && st.frame.isConnected) return st;
@@ -239,25 +277,26 @@
   const forceColour = (S, f, fmax) => { const t = Math.min(1, Math.abs(f) / (fmax || 1)); return S.cmap.div(-Math.sign(f) * Math.pow(t, 0.42)); };
 
   /* ---------------- 1. truss bridge ---------------- */
+  const nt = (s) => '\\(' + s.replace(/([A-Z])(\d+)/g, '$1_{$2}') + '\\)';   // L3U4 as mathematics
   D['truss-bridge'] = {
     three: true,
     render(ctx, v) {
       const st = frame(ctx, [
-        T('A truss bridge from a few steel bars pinned at the joints. Each bar carries only a push or a pull along its length: blue bars are in tension, orange in compression, and a bar is drawn as thick as its force needs. Drag the gold load along the deck and the forces redistribute.', 'ピンで留めた細い鋼の棒だけでできたトラス橋です。どの棒も長さの方向の押しか引きだけを受け持ちます。青い棒は引張、橙の棒は圧縮で、棒は力に応じた太さで描かれます。金色の荷重を床版に沿ってドラッグすると、力が配り直されます。'),
+        T(tx`A truss bridge from a few steel bars pinned at the joints. Each bar carries only a push or a pull along its length: blue bars are in tension, orange in compression, and a bar is drawn as thick as its force needs. The load is a steel block whose size is its true size for the weight \(P\). Drag it along the deck and the forces redistribute.`, tx`ピンで留めた細い鋼の棒だけでできたトラス橋です。どの棒も長さの方向の押しか引きだけを受け持ちます。青い棒は引張、橙の棒は圧縮で、棒は力に応じた太さで描かれます。荷重は鋼の塊で、重さ \(P\) に見合う実際の大きさで描いています。床版に沿ってドラッグすると、力が配り直されます。`),
         T('The side elevation with the forces in kN. Hover a bar to read its force. Pick a joint: its member forces and the load or reaction acting there must add to zero, which is the force polygon below.', '側面図に力を kN で示しています。棒の上にカーソルを置くとその力が読めます。節点を選ぶと、その節点に働く棒の力と荷重または反力の合計がゼロになります。それが下の力の多角形です。'),
       ]);
       const type = Math.round(v.type), n = Math.round(v.n), h = v.h;
       const g = trussGeom(type, n, h), J = g.nodes.length;
       const jsel = Math.min(Math.round(v.joint), J - 1);
       if (!st.polyHost || !st.polyHost.isConnected) { st.elev = L.h('div', '', st.c2); st.capPoly = L.h('p', 'lab-cap', st.c2, ''); st.poly = L.h('div', '', st.c2); }
-      st.capPoly.textContent = T('Force polygon at joint ', '節点の力の多角形：') + nodeName(g, jsel) + T('. Each arrow is a force acting on the joint; laid head to tail they close.', '。矢印はこの節点に働く力で、頭と尾をつなぐと閉じます。');
+      L.setText(st.capPoly, T(tx`Force polygon at joint ${nt(nodeName(g, jsel))}, in kN. Each arrow is a force acting on the joint; laid head to tail they close.`, tx`節点 ${nt(nodeName(g, jsel))} の力の多角形（kN）です。矢印はこの節点に働く力で、頭と尾をつなぐと閉じます。`));
       st.polyHost = st.poly;
-      const W = 5, X0 = TL / 2;
+      const W = 5, X0 = TL / 2, ROAD = 0.25, VIEW = [0.3, -1, 0.42], box3 = (hh) => [-1, 1].flatMap((sx) => [-1, 1].flatMap((sy) => [[sx * (X0 + 2), sy * (W / 2 + 0.9), -3.6], [sx * (X0 + 2), sy * (W / 2 + 0.9), ROAD], [sx * X0 * 0.7, sy * W / 2, hh], [sx * 7, 0, Math.max(hh + 2.9, 4.4)]]));
       const tops = g.nodes.map((q, k) => k).filter((k) => k > n);
       const draw2d = (sol, x) => {
         st.elev.replaceChildren(); st.poly.replaceChildren(); st.leg.replaceChildren();
         const fmax = Math.max(1e-9, ...sol.F.map(Math.abs));
-        const f = L.fig(st.elev, { x: [-3.9, TL + 3.9], y: [-2.1, h + 3.4], equal: true, axes: false, grid: false, maxH: 300 });
+        const f = L.fig(st.elev, { x: [-2.6, TL + 2.6], y: [-3.4, h + 4.3], equal: true, axes: false, grid: false, maxH: 300 });
         f.poly([[-0.7, -1], [0.7, -1], [0, -0.05]], { c: 'muted', fill: true, fo: 0.35 });
         f.poly([[TL - 0.7, -1.4], [TL + 0.7, -1.4], [TL, -0.45]], { c: 'muted', fill: true, fo: 0.35 });
         f.circle(TL, -0.95, 0.4, { c: 'muted', fill: true, fo: 0.3 });
@@ -270,7 +309,7 @@
         const pj = g.nodes[jsel];
         f.circle(pj[0], pj[1], 0.85, { c: 'hl', w: 2.4, fill: false });
         const bits = jointForces(g, sol, jsel).filter((q) => Math.hypot(...q.vec) > 1e-6 * fmax + 1e-9);
-        f.text(pj[0], pj[1] - 1.55, nodeName(g, jsel), { anchor: 'middle', small: true, math: true });
+        { const end = jsel === 0 ? -1 : jsel === n ? 1 : 0; f.text(pj[0] + end * 1.1, pj[1] + (end ? 0.1 : jsel > n ? 1.2 : -1.2), nt(nodeName(g, jsel)), { anchor: end < 0 ? 'end' : end > 0 ? 'start' : 'middle', small: true, dy: end ? 0 : jsel > n ? 0 : 9 }); }
         f.hover((hx, hz) => {
           let best = null, bd = 0.9;
           g.mem.forEach(([a, b], c) => {
@@ -279,28 +318,29 @@
           });
           return best === null ? null : { x: hx, y: hz, text: memName(g, best) + '  ' + (sol.F[best] > 0.005 ? T('tension ', '引張 ') : sol.F[best] < -0.005 ? T('compression ', '圧縮 ') : T('no force ', '力なし ')) + fmt(Math.abs(sol.F[best]), 1) + ' kN' };
         });
-        if (sol.P > 0) f.arrow([x, h + 2.9], [x, 0.4], { c: 'hl', w: 3 });
-        f.text(x, h + 3.15, sol.P > 0 ? 'P = ' + fmt(sol.P, 0) + ' kN' : '', { anchor: 'middle', small: true });
+        if (sol.P > 0) f.arrow([x, h + 2.7], [x, 0.7], { c: 'hl', w: 3 });
+        if (sol.P > 0) f.text(Math.min(TL - 0.6, Math.max(0.6, x)), h + 3.1, tx`\(P=${fmt(sol.P, 0)}\) kN`, { anchor: 'middle', small: true });
         f.handle(x, 0, { c: 'hl', label: T('load position', '荷重の位置'), axis: 'x', bounds: [0, TL, 0, 0], snap: 0.1, onDrag: (nx) => ctx.set('x', nx) });
-        f.text(-1.7, -0.9, T('pin', 'ピン'), { anchor: 'end', small: true }); f.text(TL + 1.7, -0.9, T('roller', 'ローラー'), { anchor: 'start', small: true });
+        f.text(0, -1.15, T('pin', 'ピン'), { anchor: 'middle', small: true, dy: 14 }); f.text(TL, -1.55, T('roller', 'ローラー'), { anchor: 'middle', small: true, dy: 14 });
         // force polygon
-        if (!bits.length) { const pf0 = L.fig(st.poly, { x: [-1, 1], y: [-1, 1], equal: true, axes: false, grid: false, maxH: 270 }); pf0.text(0, 0, T('no force on this joint', 'この節点には力が働いていません'), { anchor: 'middle', small: true }); }
+        if (!bits.length) { const pf0 = L.fig(st.poly, { x: [-1, 1], y: [-0.35, 0.35], equal: true, axes: false, grid: false, maxH: 270 }); pf0.text(0, 0, T('no force on this joint', 'この節点には力が働いていません'), { anchor: 'middle', small: true }); }
         const sorted = bits.slice().sort((p, q) => Math.atan2(p.vec[1], p.vec[0]) - Math.atan2(q.vec[1], q.vec[0]));
         const big = Math.max(1, ...sorted.map((q) => Math.hypot(...q.vec)));
         let cx = 0, cz = 0; const pts = [[0, 0]];
         sorted.forEach((q) => { cx += q.vec[0]; cz += q.vec[1]; pts.push([cx, cz]); });
         const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
         const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-        const span = Math.max(x1 - x0, z1 - z0, big * 0.6), pad = span * 0.2;
-        const mxp = (x0 + x1) / 2, mzp = (z0 + z1) / 2;
-        const pf = !bits.length ? null : L.fig(st.poly, { x: [mxp - span / 2 - pad, mxp + span / 2 + pad], y: [mzp - span / 2 - pad, mzp + span / 2 + pad], equal: true, axes: false, grid: false, maxH: 270 });
+        // the polygon takes the middle of the column and leaves each side room for a label
+        const Wp = Math.max(260, st.poly.clientWidth || 300), kp = Math.min((Wp - 176) / Math.max(x1 - x0, big * 0.25), 170 / Math.max(z1 - z0, big * 0.25)), hx = (Wp - 22) / 2 / kp, hz = Math.max(46, (z1 - z0) * kp / 2 + 26) / kp;
+        const mxp = (x0 + x1) / 2, mzp = (z0 + z1) / 2, cenx = pts.slice(0, -1).reduce((s, q) => s + q[0], 0) / sorted.length, cenz = pts.slice(0, -1).reduce((s, q) => s + q[1], 0) / sorted.length;
+        const pf = !bits.length ? null : L.fig(st.poly, { x: [mxp - hx, mxp + hx], y: [mzp - hz, mzp + hz], equal: true, axes: false, grid: false, maxH: 260 });
         sorted.forEach((q, i) => {
-          const a = pts[i], b = pts[i + 1];
-          const col = q.kind === 'member' ? (q.f > 0 ? 'c1' : 'c2') : q.kind === 'load' ? 'hl' : 'c3';
+          const a = pts[i], b = pts[i + 1], col = q.kind === 'member' ? (q.f > 0 ? 'c1' : 'c2') : q.kind === 'load' ? 'hl' : 'c3';
           pf.arrow(a, b, { c: col, w: 3 });
-          const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-          const lab = q.kind === 'member' ? q.name + ' ' + (q.f > 0 ? '+' : '−') + fmt(Math.abs(q.f), 1) : q.kind === 'load' ? 'P ' + fmt(Math.hypot(dx, dz), 1) : T('reaction ', '反力 ') + fmt(Math.hypot(dx, dz), 1);
-          pf.text((a[0] + b[0]) / 2 - dz / l * span * 0.08, (a[1] + b[1]) / 2 + dx / l * span * 0.08, lab, { anchor: 'middle', small: true, c: col });
+          const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          let nx = -dz / l, nz = dx / l; if (nx * (m[0] - cenx) + nz * (m[1] - cenz) < -1e-9 * big) { nx = -nx; nz = -nz; }   // outward
+          const lab = q.kind === 'member' ? nt(q.name) + ' ' + (q.f > 0 ? '+' : '−') + fmt(Math.abs(q.f), 1) : q.kind === 'load' ? tx`\(P\) ` + fmt(l, 1) : T('reaction ', '反力 ') + fmt(l, 1);
+          pf.text(m[0] + nx * 12 / kp, m[1] + nz * 11 / kp, lab, { anchor: nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle', small: true, c: col, dy: Math.abs(nx) > 0.4 ? 4 - 5 * nz : nz > 0 ? -1 : 11 });
         });
         if (pf) pf.dot(0, 0, { c: 'ink', r: 3 });
         L.legend(st.leg, [{ c: 'c1', label: T('tension (the bar pulls on its joints)', '引張（棒が節点を引く）') }, { c: 'c2', label: T('compression (the bar pushes on its joints)', '圧縮（棒が節点を押す）') }, { c: 'muted', label: T('no force', '力なし') }, { kind: 'dot', c: 'hl', label: T('load and its position', '荷重とその位置') }]);
@@ -308,11 +348,11 @@
         const xm = TL / 2, Mmid = trussMoment(g, sol, xm);
         ctx.readout([
           { k: T('reaction at the pin / roller', 'ピン / ローラーの反力'), v: fmt(sol.Ray, 1) + ' / ' + fmt(sol.Rby, 1) + ' kN', tone: 'key' },
-          { k: T('largest tension', '最大の引張'), v: memName(g, iMax) + ' ' + fmt(sol.F[iMax], 1) + ' kN', tone: 'key' },
-          { k: T('largest compression', '最大の圧縮'), v: memName(g, iMin) + ' ' + fmt(sol.F[iMin], 1) + ' kN', tone: 'key' },
+          { k: T('largest tension', '最大の引張'), v: nt(memName(g, iMax)) + ' ' + fmt(sol.F[iMax], 1) + ' kN', tone: 'key' },
+          { k: T('largest compression', '最大の圧縮'), v: nt(memName(g, iMin)) + ' ' + fmt(sol.F[iMin], 1) + ' kN', tone: 'key' },
           { k: T('moment at mid-span ÷ height', '中央のモーメント ÷ 高さ'), v: fmt(Mmid / h, 1) + ' kN' },
           { k: T('members + 3 = 2 × joints', '棒の数 + 3 = 2 × 節点数'), v: `${g.mem.length} + 3 = 2 × ${J}`, tone: 'good' },
-        ], T('A chord carries the beam moment of its section divided by the truss height, M/h, so a taller truss needs less steel in its chords. The diagonals carry the shear.', '弦材は、その断面のはりとしてのモーメントをトラスの高さで割った M/h を受け持つので、高いトラスほど弦材の鋼が少なくて済みます。斜材はせん断力を受け持ちます。'));
+        ], T(tx`A chord carries the beam moment of its section divided by the truss height, \(M/h\), so a taller truss needs less steel in its chords. The diagonals carry the shear.`, tx`弦材は、その断面のはりとしてのモーメントをトラスの高さで割った \(M/h\) を受け持つので、高いトラスほど弦材の鋼が少なくて済みます。斜材はせん断力を受け持ちます。`));
       };
       const build3d = (S) => {
         const key = type + '|' + n;
@@ -353,12 +393,13 @@
             if (kind.type === 'floor') place(m, [kind.i * g.s - X0, -W / 2, 0], [kind.i * g.s - X0, W / 2, 0], 0.09);
             else place(m, [g.nodes[kind.k][0] - X0, -W / 2, h], [g.nodes[kind.k][0] - X0, W / 2, h], 0.06);
           });
+          const e = Math.cbrt(Math.max(8, sol.P) / (9.81 * 7.85)), top = ROAD + 0.2 + e;   // edge of a steel cube of weight P (kN), density 7850 kg/m³
+          st.block.scale.setScalar(e / st.hdl.scale.x); st.block.position.z = (0.2 + e / 2 - 0.5) / st.hdl.scale.x; st.skid.scale.set(e / st.hdl.scale.x, e / st.hdl.scale.x, 1 / st.hdl.scale.x); st.skid.position.z = -0.5 / st.hdl.scale.x;
+          if (st.hFit !== h) { const first = st.hFit === undefined; st.hFit = h; if (!first) { const c = S.camera.position, q = S.controls.target, w = fitView(box3(h), [c.x - q.x, c.y - q.y, c.z - q.z], 28, 0.7); S.look(w.camera, w.target); const w0 = fitView(box3(h), VIEW, 28, 0.7), keep = S.camera.position.clone(), kt = S.controls.target.clone(); S.look(w0.camera, w0.target, true); S.look(keep, kt); } }
           st.pts.update(g.nodes.flatMap((p) => [[p[0] - X0, -W / 2, p[1]], [p[0] - X0, W / 2, p[1]]]));
-          st.load.set([x - X0, 0, h + 3.4], sol.P > 0 ? [0, 0, -(2.9 + 0.001)] : [0, 0, 0]);
+          { const z1 = Math.max(h + 2, top + 1.8); st.load.set([x - X0, 0, z1], sol.P > 0 ? [0, 0, top + 0.02 - z1] : [0, 0, 0]); st.lab.set([x - X0, 0, z1 + 0.25], sol.P > 0 ? tx`\(P=${fmt(sol.P, 0)}\) kN` : ''); }
           st.load.visible = sol.P > 0;
-          st.hdl.at([x - X0, 0, 0.1]);
-          st.hdl.userData.handle.plane = [[0, 0, 1], [0, 0, 0.1]];
-          st.lab.set([x - X0, 0, h + 3.7], sol.P > 0 ? 'P = ' + fmt(sol.P, 0) + ' kN' : '');
+          st.hdl.at([x - X0, 0, ROAD + 0.5]);
           S.invalidate();
         }
         draw2d(sol, x);
@@ -373,22 +414,28 @@
       }
       st.xFinal = v.x;
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.7, maxH: 500, camera: [9, -34, 17], target: [0, 0, 2.4], fov: 30,
+        host: st.v3, aspect: 0.7, maxH: 500, ...fitView(box3(h), VIEW, 28, 0.7), fov: 28,
         init(S) {
-          st.flat = false; st.S = S; st.tkey = null; st.grp = null;
-          S.floor({ size: 22, n: 22, z: -3.4 });
-          const THREE = S.THREE;
-          const slab = S.box([TL, W, 0.16], [0, 0, -0.18], { c: 'muted', opacity: 0.3 });
-          slab.castShadow = false;
-          for (const sgn of [-1, 1]) S.box([2.2, W + 1.4, 2.8], [sgn * (TL / 2 + 0.7), 0, -2.0], { c: 'muted', rough: 0.7, coat: 0.1 });
-          for (const sgn of [-1, 1]) for (const yy of [-W / 2, W / 2]) {
-            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.7, 24), S.mat('ink', { rough: 0.3, metal: 0.6 }));
-            cone.rotation.x = PI / 2; cone.position.set(sgn * TL / 2, yy, -0.4); cone.castShadow = true; S.add(cone);
+          st.flat = false; st.S = S; st.tkey = null; st.grp = null; st.hFit = h; S.backdrop();
+          S.floor({ size: 22, n: 22, z: -3.6 });
+          const THREE = S.THREE, dark = S.mat('#3b4148', { metal: 0.5, rough: 0.5 });
+          S.box([TL - 0.1, W - 1.1, 0.16], [0, 0, ROAD - 0.08], CONCRETE);                       // the deck slab, on the floor beams
+          for (const sgn of [-1, 1]) {
+            S.box([2.9, W + 1.8, 2.6], [sgn * (X0 + 0.55), 0, -2.3], CONCRETE);                   // abutment and bearing seat
+            S.box([1.05, W + 1.8, ROAD + 1], [sgn * (X0 + 1.475), 0, (ROAD - 1) / 2], CONCRETE);  // back wall up to the road
+            for (const yy of [-W / 2, W / 2]) bearing(S, { h: 1, s: 0.42, gap: 0.68, t: 0.14, roller: sgn > 0 }).position.set(sgn * X0, yy, 0);
           }
-          st.pts = S.points([[0, 0, 0]], { c: 'ink', r: 0.24, max: 80, rough: 0.25, metal: 0.6 });
-          st.load = S.arrow([0, 0, h + 3.4], [0, 0, -2.9], { c: 'hl', r: 0.14, glow: 0.2 });
+          st.pts = S.points([[0, 0, 0]], { c: '#4a5058', r: 0.24, max: 80, rough: 0.35, metal: 0.6 });
+          st.load = S.arrow([0, 0, h + 3.4], [0, 0, -2.9], { c: 'hl', r: 0.11, glow: 0.2 });
           st.lab = S.label('', [0, 0, h + 3.7], { small: true, align: 'middle' });
-          st.hdl = S.handle([v.x - X0, 0, 0.1], { plane: [[0, 0, 1], [0, 0, 0.1]], bounds: [-X0, X0, -W / 2, W / 2], r: 0.4, onDrag: (q) => { ctx.set('x', Math.round((q.x + X0) * 10) / 10); return [Math.round((q.x + X0) * 10) / 10 - X0, 0, 0.1]; } });
+          st.hdl = S.handle([v.x - X0, 0, ROAD + 0.5], { plane: [[0, 0, 1], [0, 0, ROAD + 0.5]], bounds: [-X0, X0, -W / 2, W / 2], r: 0.4, onDrag: (q) => { ctx.set('x', Math.round((q.x + X0) * 10) / 10); return [Math.round((q.x + X0) * 10) / 10 - X0, 0, ROAD + 0.5]; } });
+          // the handle is the load itself: a cast steel test weight with lifting eyes, on a low trolley
+          st.hdl.material.visible = false; st.hdl.castShadow = false; st.hdl.children[0].visible = false;
+          const k = 0.86, sq = new THREE.Shape(); sq.moveTo(-k / 2, -k / 2); sq.lineTo(k / 2, -k / 2); sq.lineTo(k / 2, k / 2); sq.lineTo(-k / 2, k / 2); sq.closePath();
+          const body = new THREE.ExtrudeGeometry(sq, { depth: k, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 4 }).translate(0, 0, -k / 2);
+          st.block = merged(S, [body, ...[-0.22, 0.22].map((yy) => new THREE.TorusGeometry(0.1, 0.028, 12, 28, PI).rotateX(PI / 2).translate(0, yy, 0.49))], S.mat('hl', { rough: 0.34, metal: 0.35, coat: 0.6 }));
+          st.skid = merged(S, [new THREE.BoxGeometry(1.02, 0.9, 0.05).translate(0, 0, 0.17), ...[-0.34, 0.34].flatMap((xx) => [-0.36, 0.36].map((yy) => new THREE.CylinderGeometry(0.075, 0.075, 0.12, 28).translate(xx, yy, 0.075)))], dark);
+          st.hdl.add(st.block, st.skid);
         },
         update() { paint(st.anim && st.anim.t < 5.5 && st.anim.t > 0.01 ? TL * (st.anim.t / 5.5) : v.x); },
         fallback() { st.flat = true; st.v3.replaceChildren(); L.h('p', 'lab-cap', st.v3, T('Your browser has no 3D graphics; the elevation on the right carries every force.', 'このブラウザでは 3D 表示ができません。右の側面図に力のすべてがあります。')); paint(v.x); },
@@ -403,8 +450,8 @@
     three: true,
     render(ctx, v) {
       const st = frame(ctx, [
-        T('A steel beam, 6 m long, shaded by its bending stress: orange fibers are squeezed, blue ones stretched, and the gray line down the middle (the neutral axis) does neither. Cross-sections stay flat and square to the bent axis, which is the Euler–Bernoulli assumption. Drag the gold load; the deflection is exaggerated by the factor shown.', '長さ 6 m の鋼のはりを曲げ応力で塗り分けています。橙の繊維は縮み、青の繊維は伸び、中央の灰色の線（中立軸）はどちらでもありません。断面は平らなまま、曲がった軸に直交しつづけます。これがオイラー・ベルヌーイの仮定です。金色の荷重をドラッグしてください。たわみは表示の倍率で誇張しています。'),
-        T('Shear V is the slope of the moment M, and M is the second derivative of the deflection times EI. Drag the dot on the moment diagram to cut the beam where you like.', 'せん断力 V はモーメント M の傾きで、M はたわみの二階微分に EI をかけたものです。モーメント図の点をドラッグすると、好きな位置ではりを切断できます。'),
+        T('A steel beam, 6 m long, shaded by its bending stress: orange fibers are squeezed, blue ones stretched, and the gray line down the middle (the neutral axis) does neither. Cross-sections stay flat and square to the bent axis, which is the Euler–Bernoulli assumption. Drag the gold ball to move the load; the deflection is exaggerated by the factor shown.', '長さ 6 m の鋼のはりを曲げ応力で塗り分けています。橙の繊維は縮み、青の繊維は伸び、中央の灰色の線（中立軸）はどちらでもありません。断面は平らなまま、曲がった軸に直交しつづけます。これがオイラー・ベルヌーイの仮定です。金色の球をドラッグすると荷重が動きます。たわみは表示の倍率で誇張しています。'),
+        T(tx`Shear \(V\) is the slope of the moment \(M\), and \(M\) is \(EI\) times the curvature, the second derivative of the deflection. Drag the dot on the moment diagram to cut the beam where you like.`, tx`せん断力 \(V\) はモーメント \(M\) の傾きで、\(M\) は曲率（たわみの二階微分）に \(EI\) をかけたものです。モーメント図の点をドラッグすると、好きな位置ではりを切断できます。`),
       ]);
       const sup = Math.round(v.sup), hh = v.h, I = secI(hh), EI = E_STEEL * I;
       const bm = beamSolve(sup, v.P, v.a, v.w, EI);
@@ -421,20 +468,20 @@
         const xs = []; for (let i = 0; i <= 120; i++) xs.push(BL * i / 120);
         const vpts = []; xs.forEach((x) => { if (Math.abs(x - v.a) < 1e-9) vpts.push([x, bm.V(x, -1)], [x, bm.V(x, 1)]); else vpts.push([x, bm.V(x, 1)]); });
         if (!xs.some((x) => Math.abs(x - v.a) < 1e-9)) { const k = vpts.findIndex((p) => p[0] > v.a); const at = k < 0 ? vpts.length : k; vpts.splice(at, 0, [v.a, bm.V(v.a, -1)], [v.a, bm.V(v.a, 1)]); }
-        const pad = (a) => Math.max(1, a * 1.5);
-        const fv = L.fig(st.vHost, { x: [0, BL], y: [-pad(ex.V), pad(ex.V)], aspect: 0.3, maxH: 150, xlabel: '', ylabel: 'V (kN)' });
+        const pad = (a) => Math.max(1, a * 1.3);
+        const fv = L.fig(st.vHost, { x: [0, BL], y: [-pad(ex.V), 1.35 * pad(ex.V)], aspect: 0.32, maxH: 150, xlabel: '', ylabel: 'V (kN)' });
         fv.hline(0, { c: 'ink', w: 1, op: 0.5 });
         fv.area(vpts, { base: 0, c: 'c3', fo: 0.22 }); fv.line(vpts, { c: 'c3', w: 2.2 });
         fv.vline(cutx, { c: 'hl', w: 1.2, dash: true });
         const mp = xs.map((x) => [x, bm.M(x)]);
-        const fm = L.fig(st.mHost, { x: [0, BL], y: [-pad(ex.M), pad(ex.M)], aspect: 0.3, maxH: 150, xlabel: '', ylabel: 'M (kN·m)' });
+        const fm = L.fig(st.mHost, { x: [0, BL], y: [-pad(ex.M), 1.35 * pad(ex.M)], aspect: 0.32, maxH: 150, xlabel: '', ylabel: 'M (kN·m)' });
         fm.hline(0, { c: 'ink', w: 1, op: 0.5 });
         fm.area(mp, { base: 0, c: 'c2', fo: 0.22 }); fm.line(mp, { c: 'c2', w: 2.2 });
         fm.vline(cutx, { c: 'hl', w: 1.2, dash: true });
         fm.handle(cutx, Mc, { c: 'hl', label: T('cut here', 'ここで切断'), axis: 'x', bounds: [0, BL, -1e9, 1e9], snap: 0.05, onDrag: (nx) => ctx.set('cut', nx) });
         const yp = xs.map((x) => [x, bm.y(x) * 1000]);
         const yl = Math.max(0.05, ex.y * 1000 * 1.3);
-        const fy = L.fig(st.yHost, { x: [0, BL], y: [yl, -yl], aspect: 0.3, maxH: 150, xlabel: 'x (m)', ylabel: T('deflection (mm)', 'たわみ（mm）') });
+        const fy = L.fig(st.yHost, { x: [0, BL], y: [yl, -0.75 * yl], aspect: 0.32, maxH: 150, xlabel: 'x (m)', ylabel: T('deflection (mm)', 'たわみ（mm）') });
         fy.hline(0, { c: 'ink', w: 1, op: 0.5 });
         fy.line(yp, { c: 'c1', w: 2.2 });
         fy.vline(cutx, { c: 'hl', w: 1.2, dash: true });
@@ -442,7 +489,7 @@
         const half = hh / 2;
         const tauMax = 1.5 * Math.abs(Vc) / (BEAM_B * hh / 1000) / 1000;
         const sx = Math.max(sigC, tauMax, 0.5) * 1.35;
-        const fs = L.fig(st.sHost, { x: [-sx, sx], y: [-half * 1.18, half * 1.18], aspect: 0.5, maxH: 210, xlabel: T('stress at the cut (MPa), across the depth in mm', '切断面の応力（MPa）、横軸が高さ方向（mm）'), ylabel: '' });
+        const fs = L.fig(st.sHost, { x: [-sx, sx], y: [-half * 1.2, half * 1.6], aspect: 0.5, maxH: 210, xlabel: T('stress on the cut section (MPa)', '切断面の応力（MPa）'), ylabel: T('height above the neutral axis (mm)', '中立軸からの高さ（mm）') });
         const sTop = -Math.sign(Mc) * sigC, sBot = Math.sign(Mc) * sigC;   // sagging: the top face is squeezed
         fs.rect(-sx, -half, 2 * sx, hh, { c: 'muted', fill: true, fo: 0.07, nostroke: true });
         fs.vline(0, { c: 'ink', w: 1.2, dash: true, op: 0.7 });
@@ -450,45 +497,45 @@
         fs.poly([[0, 0], [0, -half], [sBot, -half]], { c: sBot <= 0 ? 'c2' : 'c1', fill: true, fo: 0.32 });
         const pts = L.sample(-half, half, 40, (y) => [(1 - (2 * y / hh) ** 2) * tauMax, y]);
         fs.line(pts, { c: 'c3', w: 2.2 });
-        if (sigC > 0.01) { fs.text(sTop, half, (sTop < 0 ? '−' : '+') + fmt(sigC, 1) + ' MPa', { anchor: sTop < 0 ? 'end' : 'start', small: true, dy: 14 }); fs.text(sBot, -half, (sBot < 0 ? '−' : '+') + fmt(sigC, 1) + ' MPa', { anchor: sBot < 0 ? 'end' : 'start', small: true, dy: -6 }); }
-        fs.text(sx * 0.97, 0, T('neutral axis', '中立軸'), { anchor: 'end', small: true, dy: -6 });
-        L.legend(st.leg, [{ c: 'c3', label: T('shear V; at the cut also the shear stress τ, parabolic', 'せん断力 V。切断面ではせん断応力 τ（放物線）も') }, { c: 'c2', label: T('moment M; the stress σ = M y / I is the shaded triangle', 'モーメント M。応力 σ = M y / I は塗った三角形') }, { c: 'c1', label: T('deflection y (down is positive)', 'たわみ y（下向きが正）') }, { kind: 'dot', c: 'hl', label: T('the section you are looking at', '見ている断面') }]);
+        if (sigC > 0.01) { const lab = (s) => (s < 0 ? '−' : '+') + fmt(sigC, 1) + ' MPa'; fs.text(-Math.sign(sTop) * sx * 0.04, half, T('top face ', '上面 ') + lab(sTop), { anchor: sTop < 0 ? 'start' : 'end', small: true, dy: 15 }); fs.text(-Math.sign(sBot) * sx * 0.04, -half, T('bottom face ', '下面 ') + lab(sBot), { anchor: sBot < 0 ? 'start' : 'end', small: true, dy: -7 }); }
+        fs.text(sx * 0.97, 0, T('neutral axis', '中立軸'), { anchor: 'end', small: true, dy: sBot > 0 ? -6 : 16 });
+        L.legend(st.leg, [{ c: 'c3', label: T(tx`shear \(V\); at the cut also the shear stress \(\tau\), parabolic`, tx`せん断力 \(V\)。切断面ではせん断応力 \(\tau\)（放物線）も`) }, { c: 'c2', label: T(tx`moment \(M\)`, tx`モーメント \(M\)`) }, { kind: 'fill', c: 'c2', label: T(tx`bending stress \(\sigma=My/I\), squeezed`, tx`曲げ応力 \(\sigma=My/I\)、圧縮側`) }, { kind: 'fill', c: 'c1', label: T('the same, stretched', '同、引張側') }, { c: 'c1', label: T(tx`deflection \(y\) (down is positive)`, tx`たわみ \(y\)（下向きが正）`) }, { kind: 'dot', c: 'hl', label: T('the section you are looking at', '見ている断面') }]);
         const fl = ex.y > 0 ? BL / ex.y : Infinity;
         ctx.readout([
-          { k: T('reactions at x = 0 and L', 'x = 0 と L の反力'), v: fmt(bm.R0, 1) + ' and ' + fmt(bm.RL, 1) + ' kN', tone: 'key' },
-          { k: T('largest |M|', '|M| の最大'), v: fmt(ex.M, 1) + ' kN·m', tone: 'key' },
-          { k: T('largest deflection', '最大たわみ'), v: fmt(ex.y * 1000, 2) + ' mm' + (Number.isFinite(fl) ? ' (L/' + fmt(fl, 0) + ')' : ''), tone: 'key' },
+          { k: T(tx`reactions at \(x=0\) and \(L\)`, tx`\(x=0\) と \(L\) の反力`), v: fmt(bm.R0, 1) + T(' and ', '、') + fmt(bm.RL, 1) + ' kN', tone: 'key' },
+          { k: T(tx`largest \(|M|\)`, tx`\(|M|\) の最大`), v: fmt(ex.M, 1) + ' kN·m', tone: 'key' },
+          { k: T('largest deflection', '最大たわみ'), v: fmt(ex.y * 1000, 2) + ' mm' + (Number.isFinite(fl) ? tx` (\(L/${fmt(fl, 0)}\))` : ''), tone: 'key' },
           { k: T('largest bending stress', '最大の曲げ応力'), v: fmt(sigMax, 1) + ' MPa', tone: sigMax > 160 ? 'warn' : undefined },
-          { k: T('at the cut: M, V', '切断面の M, V'), v: fmt(Mc, 1) + ' kN·m, ' + fmt(Vc, 1) + ' kN' },
-          { k: 'EI', v: fmt(EI, 0) + ' kN·m²' },
+          { k: T(tx`at the cut: \(M,V\)`, tx`切断面の \(M,V\)`), v: fmt(Mc, 1) + ' kN·m, ' + fmt(Vc, 1) + ' kN' },
+          { k: tx`\(EI\)`, v: tx`${fmt(EI, 0)} \(\mathrm{kN\,m^2}\)` },
           { k: T('deflection drawn exaggerated', '図でのたわみの誇張'), v: '× ' + fmt(scale, 0) },
-        ], T('Depth matters cubically: I = b h³ / 12, so a beam twice as deep deflects an eighth as much under the same load, and has a quarter of the stress.', '高さは三乗で効きます。I = b h³ / 12 なので、高さが二倍のはりは同じ荷重でたわみが八分の一、応力が四分の一になります。'));
+        ], T(tx`Depth matters cubically: \(I=bh^3/12\), so a beam twice as deep deflects an eighth as much under the same load, and has a quarter of the stress.`, tx`高さは三乗で効きます。\(I=bh^3/12\) なので、高さが二倍のはりは同じ荷重でたわみが八分の一、応力が四分の一になります。`));
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 0.62, maxH: 440, camera: [3.4, -8.6, 3.4], target: [3, 0, -0.05], fov: 30,
+        host: st.v3, aspect: 0.54, maxH: 440, ...fitView([-0.45, BL + 0.45].flatMap((x) => [[x, -0.7, -1.2], [x, 0.7, -1.2], [x, -0.6, 0.3], [x * 0.7 + 0.9, 0, 1.5]]), [0.1, -1, 0.3], 26, 0.54, 0.88), fov: 26,
         init(S) {
           st.flat = false;
           const THREE = S.THREE;
-          S.floor({ size: 7.5, n: 15, z: -1.25 });
+          S.floor({ size: 7.5, n: 15, z: -1.2 });
           const mk = () => S.surface((u, w) => [u, 0, 0], { u: [0, BL], v: [-1, 1], nu: NU, nv: 6, c: 'c1', colour: () => S.colour('muted'), rough: 0.4, coat: 0.5 });
           st.faces = { front: mk(), back: mk(), top: mk(), bottom: mk(), capL: mk(), capR: mk() };
           st.axis = S.lines([[[0, 0, 0], [1, 0, 0]]], { c: 'ink', opacity: 0.55, w: 2 });
           st.stations = S.lines([[[0, 0, 0], [0, 0, 0.1]]], { c: 'ink', opacity: 0.4, w: 1.2 });
           st.cutRing = S.lines([[[0, 0, 0], [0, 0, 0.1]]], { c: 'hl', opacity: 1, w: 3 });
-          st.cutLab = S.label(T('cut', '切断面'), [0, 0, 0], { small: true, align: 'middle' });
-          st.wallL = S.box([0.4, 1.4, 1.5], [-0.2, 0, 0], { c: 'muted', rough: 0.7, coat: 0.1 });
-          st.wallR = S.box([0.4, 1.4, 1.5], [BL + 0.2, 0, 0], { c: 'muted', rough: 0.7, coat: 0.1 });
-          const cone = () => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.4, 24), S.mat('ink', { rough: 0.3, metal: 0.6 })); m.rotation.x = PI / 2; m.castShadow = true; S.add(m); return m; };
-          st.pinL = cone(); st.pinR = cone();
-          st.rollR = S.sphere([BL, 0, -0.5], 0.1, { c: 'ink' });
-          st.pAr = S.arrow([0, 0, 1], [0, 0, -0.7], { c: 'hl', r: 0.07, glow: 0.2 });
+          st.cutLab = S.label(T('cut', '切断面'), [0, 0, 0], { small: true, align: 'middle', to: [0, 0, 0] }); st.naLab = S.label(T('neutral axis', '中立軸'), [0, 0, 0], { small: true, align: 'middle', to: [0, 0, 0] });
+          st.wallL = S.box([0.42, 1.2, 1.85], [-0.21, 0, -0.275], CONCRETE); st.wallR = S.box([0.42, 1.2, 1.85], [BL + 0.21, 0, -0.275], CONCRETE);
+          // the pins pass through the neutral axis, which is where the theory holds the beam; each bearing stands on a concrete pier
+          const seat = -0.52, bear = (roller) => bearing(S, { h: -seat, s: 0.16, gap: BEAM_B + 0.03, t: 0.045, roller });
+          st.pinL = bear(false); st.pinR = bear(false); st.rollR = bear(true); st.pinR.position.x = st.rollR.position.x = BL;
+          st.pierL = S.box([0.56, 0.62, seat + 1.2], [0, 0, (seat - 1.2) / 2], CONCRETE); st.pierR = S.box([0.56, 0.62, seat + 1.2], [BL, 0, (seat - 1.2) / 2], CONCRETE);
+          st.pAr = S.arrow([0, 0, 1], [0, 0, -0.7], { c: 'hl', r: 0.045, glow: 0.2 });
           st.pLab = S.label('', [0, 0, 1], { small: true, align: 'middle' });
-          st.udl = Array.from({ length: 13 }, (_, i) => S.arrow([i * BL / 12, 0, 1], [0, 0, -0.5], { c: 'c4', r: 0.035 }));
+          st.udl = Array.from({ length: 13 }, (_, i) => S.arrow([i * BL / 12, 0, 1], [0, 0, -0.5], { c: 'c4', r: 0.022 }));
           st.udlLine = S.lines([[[0, 0, 1], [BL, 0, 1]]], { c: 'c4', opacity: 0.9, w: 2 });
-          st.hdl = S.handle([v.a, 0, 0.3], { plane: [[0, 0, 1], [0, 0, 0.3]], bounds: [0, BL, -0.7, 0.7], r: 0.16, onDrag: (q) => { const a = Math.round(q.x * 10) / 10; ctx.set('a', a); return [a, 0, st.hdlZ ?? 0.3]; } });
+          st.hdl = S.handle([v.a, 0, 0.3], { plane: [[0, 0, 1], [0, 0, 0.3]], bounds: [0, BL, -0.7, 0.7], r: 0.1, onDrag: (q) => { const a = Math.round(q.x * 10) / 10; ctx.set('a', a); return [a, 0, st.hdlZ ?? 0.3]; } });
         },
         update(S) {
-          const hz = hh / 1000, top = hz / 2 + 0.05;
+          const hz = hh / 1000, top = hz / 2 + 0.012;
           const sc = scale, b2 = BEAM_B / 2;
           const idx = (u) => Math.max(0, Math.min(NU, Math.round(u / BL * NU)));
           const pos = (xi, eta, yy) => { const q = grid[idx(xi)]; return [q.x + sc * eta * q.th, yy, eta - sc * q.y]; };
@@ -506,19 +553,17 @@
           st.stations.update(segs);
           const cp = (e, yy) => pos(cutx, e, yy), e2 = hz / 2 + 0.01;
           st.cutRing.update([[cp(-e2, -b2 - 0.01), cp(e2, -b2 - 0.01)], [cp(e2, -b2 - 0.01), cp(e2, b2 + 0.01)], [cp(e2, b2 + 0.01), cp(-e2, b2 + 0.01)], [cp(-e2, b2 + 0.01), cp(-e2, -b2 - 0.01)]]);
-          st.cutLab.set(cp(e2, 0).map((q, i) => (i === 2 ? q + 0.25 : q)));
+          { const c = cp(e2, 0); st.cutLab.set([c[0] + (Math.abs(cutx - v.a) < 0.5 ? 0.45 : 0), 0, c[2] + (v.w > 0 ? 0.72 : 0.42)]).point(c); const xn = BL * (cutx > 0.62 * BL ? 0.3 : 0.79), a = pos(xn, 0, -b2 - 0.004); st.naLab.set([a[0], a[1] - 0.2, a[2] - hz / 2 - 0.42]).point(a); }
           st.wallL.visible = sup === 0 || sup === 2 || sup === 3; st.wallR.visible = sup === 2;
-          st.pinL.visible = sup === 1; st.pinR.visible = sup === 1 || sup === 3; st.rollR.visible = sup === 1 || sup === 3;
-          st.pinL.position.set(0, 0, -hz / 2 - 0.2); st.pinR.position.set(BL, 0, -hz / 2 - 0.2 - 0.1);
-          st.rollR.at([BL, 0, -hz / 2 - 0.47]);
+          st.pinL.visible = st.pierL.visible = sup === 1; st.rollR.visible = st.pierR.visible = sup === 1 || sup === 3; st.pinR.visible = false;
           // loads
           const ap = pos(v.a, top, 0);
           const aTop = ap[2];
-          st.hdlZ = aTop + 0.04;
-          st.pAr.visible = v.P > 0; st.pAr.set([ap[0], 0, aTop + 0.95], [0, 0, -0.85]);
-          st.pLab.set([ap[0], 0, aTop + 1.05], v.P > 0 ? fmt(v.P, 0) + ' kN' : '');
-          st.hdl.at([ap[0], 0, aTop + 0.04]);
-          st.hdl.userData.handle.plane = [[0, 0, 1], [0, 0, aTop + 0.04]];
+          st.hdlZ = aTop + (v.P > 0 ? 0.95 : 0.1);   // the ball rides on the tail of the arrow
+          st.pAr.set([ap[0], 0, aTop + 0.9], [0, 0, v.P > 0 ? -0.9 : 0]);
+          st.pLab.set([ap[0], 0, st.hdlZ + 0.14], v.P > 0 ? tx`\(P=${fmt(v.P, 0)}\) kN` : '');
+          st.hdl.at([ap[0], 0, st.hdlZ]);
+          st.hdl.userData.handle.plane = [[0, 0, 1], [0, 0, st.hdlZ]];
           const have = v.w > 0;
           st.udl.forEach((a, i) => { const x = BL * i / 12, q = pos(x, hz / 2, 0); a.visible = have; if (have) a.set([q[0], 0, q[2] + 0.55], [0, 0, -0.5]); });
           st.udlLine.visible = have;
@@ -537,8 +582,8 @@
     three: true,
     render(ctx, v) {
       const st = frame(ctx, [
-        T('A steel tube loaded along its axis. The lowest load at which it can bow sideways is the Euler load; the shape it bows into is the first mode. Change how the ends are held, then add a rigid lateral brace and drag it up and down: the bowed shape, and the load, change completely. The deflection shown is a fixed small amplitude, because linear theory only fixes the shape.', '軸方向に荷重を受ける鋼管です。横に反りうる最小の荷重がオイラー荷重で、そのときの反りの形が第一モードです。端の支え方を変え、さらに剛な横の支えを加えて上下にドラッグしてください。反りの形も荷重もすっかり変わります。線形理論では形しか決まらないので、表示のたわみは小さな一定の振幅です。'),
-        T('Above: the first three mode shapes of this column (the chosen one is thick). Below: how the lowest buckling load, in units of the pinned–pinned Euler load, depends on where the brace sits. Drag the point.', '上：この柱の最初の三つのモードの形（選んだものが太線）。下：最小の座屈荷重が、支えの位置でどう変わるかを、両端ピンのオイラー荷重を単位にして示します。点をドラッグしてください。'),
+        T(tx`A steel tube loaded along its axis in a test frame. The lowest load at which it can bow sideways is the Euler load; the shape it bows into is the first mode. Change how the ends are held, then add a rigid lateral brace and drag it up and down: the bowed shape, and the load, change completely. The deflection is drawn at one fixed amplitude, because linear theory only fixes the shape, and the tube thicker than it is.`, tx`試験機の枠の中で軸方向に荷重を受ける鋼管です。横に反りうる最小の荷重がオイラー荷重で、そのときの反りの形が第一モードです。端の支え方を変え、さらに剛な横の支えを加えて上下にドラッグしてください。反りの形も荷重もすっかり変わります。線形理論では形しか決まらないので、たわみは一定の振幅で描いています。管は実際より太く描いています。`),
+        T(tx`Above: the first three mode shapes of this column (the chosen one is thick). Below: how the lowest buckling load, in units of the pinned–pinned Euler load \(P_E\), depends on where the brace sits. Drag the point.`, tx`上：この柱の最初の三つのモードの形（選んだものが太線）。下：最小の座屈荷重が、支えの位置でどう変わるかを、両端ピンのオイラー荷重 \(P_E\) を単位にして示します。点をドラッグしてください。`),
       ]);
       const bc = Math.round(v.bc), braced = Math.round(v.brace) === 1, b = braced ? v.bh : null, mode = Math.round(v.mode), len = v.len;
       const kaps = colKappas(bc, b, 3);
@@ -558,15 +603,15 @@
         if (!st.mHost || !st.mHost.isConnected) { st.mHost = L.h('div', '', st.c2); st.kHost = L.h('div', '', st.c2); }
         st.mHost.replaceChildren(); st.kHost.replaceChildren(); st.leg.replaceChildren();
         if (st.flat) { st.v3.replaceChildren(); L.h('p', 'lab-cap', st.v3, T('Your browser has no 3D graphics; the mode shapes below carry the picture.', 'このブラウザでは 3D 表示ができません。下のモードの形が図を担います。')); }
-        const fm = L.fig(st.mHost, { x: [-1.35, 1.35], y: [0, 1.04], aspect: 0.7, maxH: 300, xlabel: T('lateral deflection, relative to its peak', '横方向のたわみ（ピークに対する比）'), ylabel: T('height z / L', '高さ z / L') });
+        const fm = L.fig(st.mHost, { x: [-1.35, 1.35], y: [0, 1.16], aspect: 0.7, maxH: 300, xlabel: T('lateral deflection, relative to its peak', '横方向のたわみ（ピークに対する比）'), ylabel: T(tx`height \(z/L\)`, tx`高さ \(z/L\)`) });
         fm.vline(0, { c: 'muted', w: 1, dash: true });
-        const cc = ['c1', 'c3', 'c4'];
+        const cc = ['c1', 'c3', 'c4'], times = (k) => { const q = fmt((k / PI) ** 2, 3); return q === '1' ? '' : q + '\\,'; };
         shapes.forEach((s, i) => fm.line(L.sample(0, 1, 160, (xi) => [s(xi), xi]), { c: cc[i], w: i + 1 === mode ? 3.4 : 1.4, op: i + 1 === mode ? 1 : 0.55 }));
         if (braced) { fm.hline(v.bh, { c: 'hl', w: 2, dash: true }); fm.text(1.3, v.bh, T('brace', '支え'), { anchor: 'end', small: true, dy: -5 }); }
-        L.legend(st.leg, kaps.map((k, i) => ({ c: cc[i], label: T(`mode ${i + 1}: P = ${fmt((k / PI) ** 2, 3)} × pinned–pinned Euler load`, `モード ${i + 1}：P = 両端ピンのオイラー荷重の ${fmt((k / PI) ** 2, 3)} 倍`) })).concat([{ kind: 'dot', c: 'hl', label: T('brace (a rigid lateral support)', '支え（剛な横の支え）') }]));
+        L.legend(st.leg, kaps.map((k, i) => ({ c: cc[i], label: T(tx`mode ${i + 1}: \(P=${times(k)}P_E\)`, tx`モード ${i + 1}：\(P=${times(k)}P_E\)`) })).concat([{ kind: 'dot', c: 'hl', label: T('brace (a rigid lateral support)', '支え（剛な横の支え）') }]));
         const pts = st.curves.pts.filter((p) => Number.isFinite(p[1]));
-        const top = Math.max(1.2, ...pts.map((p) => p[1])) * 1.12;
-        const fk = L.fig(st.kHost, { x: [0, 1], y: [0, top], aspect: 0.62, maxH: 260, xlabel: T('brace height z / L', '支えの高さ z / L'), ylabel: T('lowest P / pinned–pinned Euler load', '最小の P ÷ 両端ピンのオイラー荷重') });
+        const top = Math.max(1.2, ...pts.map((p) => p[1])) * 1.24;
+        const fk = L.fig(st.kHost, { x: [0, 1], y: [0, top], aspect: 0.62, maxH: 260, xlabel: T(tx`brace height \(z/L\)`, tx`支えの高さ \(z/L\)`), ylabel: T(tx`lowest \(P/P_E\)`, tx`最小の \(P/P_E\)`) });
         fk.hline(st.curves.base, { c: 'muted', w: 1.4, dash: true });
         fk.text(0.98, st.curves.base, T('no brace', '支えなし'), { anchor: 'end', small: true, dy: -5 });
         fk.line(pts, { c: 'c2', w: 2.6 });
@@ -574,39 +619,39 @@
         fk.handle(v.bh, cur, { c: braced ? 'hl' : 'muted', label: T('brace height', '支えの高さ'), bounds: [0.05, 0.95, 0, 1e9], axis: 'x', snap: 0.01, onDrag: (nx) => { ctx.set('brace', 1, true); ctx.set('bh', nx); } });
         const gain = braced ? (kaps[0] / PI) ** 2 / st.curves.base : 1;
         ctx.readout([
-          { k: T(`P${mode} (critical load, mode ${mode})`, `P${mode}（モード ${mode} の限界荷重）`), v: fmt(Pn, 1) + ' kN', tone: 'key' },
-          { k: T('Euler load, pinned–pinned', 'オイラー荷重（両端ピン）'), v: fmt(PE, 1) + ' kN' },
-          { k: T('effective length factor K', '有効長さ係数 K'), v: fmt(Kn, 3), tone: 'key' },
-          { k: T('slenderness KL / r', '細長比 KL / r'), v: fmt(lam, 0) },
+          { k: T(tx`\(P_${mode}\) (critical load, mode ${mode})`, tx`\(P_${mode}\)（モード ${mode} の限界荷重）`), v: fmt(Pn, 1) + ' kN', tone: 'key' },
+          { k: T(tx`\(P_E\), Euler load, pinned–pinned`, tx`\(P_E\)、オイラー荷重（両端ピン）`), v: fmt(PE, 1) + ' kN' },
+          { k: T(tx`effective length factor \(K\)`, tx`有効長さ係数 \(K\)`), v: fmt(Kn, 3), tone: 'key' },
+          { k: T(tx`slenderness \(KL/r\)`, tx`細長比 \(KL/r\)`), v: fmt(lam, 0) },
           { k: T('stress at buckling', '座屈時の応力'), v: fmt(sig, 0) + ' MPa', tone: sig > 250 ? 'warn' : undefined },
-          braced ? { k: T('gain from the brace', '支えによる増加'), v: '× ' + fmt(gain, 2), tone: 'good' } : { k: T('first mode K', '第一モードの K'), v: fmt(K1, 3) },
-        ], sig > TUBE.sy / 1e6 ? T(`The tube would yield at 250 MPa before it buckled, so Euler's formula does not apply here: the column is stocky (KL/r below ${fmt(lamC, 0)}) and fails by crushing.`, `この管は座屈する前に 250 MPa で降伏するので、オイラーの式は当てはまりません。柱は太短く（KL/r が ${fmt(lamC, 0)} 未満）、圧壊で壊れます。`)
-          : T('Critical load is P = κ² EI / L², where κ is the n-th root of the end-condition equation; the effective length is KL = πL / κ.', '限界荷重は P = κ² EI / L² で、κ は端の条件の式の第 n 根です。有効長さは KL = πL / κ です。'));
+          braced ? { k: T('gain from the brace', '支えによる増加'), v: '× ' + fmt(gain, 2), tone: 'good' } : { k: T(tx`first mode \(K\)`, tx`第一モードの \(K\)`), v: fmt(K1, 3) },
+        ], sig > TUBE.sy / 1e6 ? T(tx`The tube would yield at 250 MPa before it buckled, so Euler's formula does not apply here: the column is stocky (\(KL/r\) below ${fmt(lamC, 0)}) and fails by crushing.`, tx`この管は座屈する前に 250 MPa で降伏するので、オイラーの式は当てはまりません。柱は太短く（\(KL/r\) が ${fmt(lamC, 0)} 未満）、圧壊で壊れます。`)
+          : T(tx`The critical load is \(P=\kappa^2EI/L^2\), where \(\kappa\) is the \(n\)-th root of the end-condition equation; the effective length is \(KL=\pi L/\kappa\).`, tx`限界荷重は \(P=\kappa^2EI/L^2\) で、\(\kappa\) は端の条件の式の第 \(n\) 根です。有効長さは \(KL=\pi L/\kappa\) です。`));
       };
       L.view3d(ctx, v, {
-        host: st.v3, aspect: 1.1, maxH: 640, camera: [6.6, -8.2, 3.3], target: [0, 0, 1.75], fov: 32,
+        host: st.v3, aspect: 1.1, maxH: 640, ...fitView([[-1.15, -0.45, -0.42], [1.15, -0.45, -0.42], [1.15, 0.45, -0.42], [-1.15, 0.45, -0.42], [-1.05, 0, H + 0.6], [1.05, 0, H + 0.6], [0, 0, H + 1.42]], [0.42, -1, 0.24], 27, 1.1, 0.9), fov: 27,
         init(S) {
           st.flat = false;
-          const THREE = S.THREE;
-          S.floor({ size: 2.6, n: 13, z: -0.25 });
-          st.col = S.tube([[0, 0, 0], [0, 0, 1]], { c: 'c1', r: 0.055, rough: 0.3, metal: 0.6, coat: 0.6, n: 60 });
-          st.ghost = [0, 1, 2].map((i) => S.polyline([[0, 0, 0], [0, 0, 1]], { c: ['c1', 'c3', 'c4'][i], opacity: 0.0, w: 1.6 }));
-          const blockM = () => S.mat('muted', { rough: 0.5, metal: 0.4 });
-          st.baseBlock = S.box([0.8, 0.8, 0.25], [0, 0, -0.125], { c: 'muted', rough: 0.6, coat: 0.2 });
-          st.baseCone = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.28, 24), S.mat('ink', { rough: 0.3, metal: 0.6 }));
-          st.baseCone.rotation.x = PI / 2; st.baseCone.position.set(0, 0, -0.14); st.baseCone.castShadow = true; S.add(st.baseCone);
-          st.topBlock = S.box([0.8, 0.8, 0.25], [0, 0, H + 0.125], { c: 'muted', rough: 0.6, coat: 0.2 });
-          st.topCone = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.28, 24), S.mat('ink', { rough: 0.3, metal: 0.6 }));
-          st.topCone.rotation.x = -PI / 2; st.topCone.position.set(0, 0, H + 0.14); st.topCone.castShadow = true; S.add(st.topCone);
-          st.cap = S.box([0.34, 0.34, 0.05], [0, 0, H + 0.025], { c: 'ink', rough: 0.3, metal: 0.6 });
-          st.load = S.arrow([0, 0, H + 1.15], [0, 0, -0.95], { c: 'hl', r: 0.05, glow: 0.2 });
-          st.pLab = S.label('', [0.1, 0, H + 1.2], { small: true });
-          st.ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.028, 12, 36), S.mat('hl', { rough: 0.3, metal: 0.5 }));
+          const THREE = S.THREE, cast = { c: '#4d555e', metal: 0.5, rough: 0.5, coat: 0.25 }, steel = { c: '#c3c9ce', metal: 1, rough: 0.26, coat: 0.2 };
+          S.floor({ size: 2.6, n: 13, z: -0.42 });
+          st.col = S.tube([[0, 0, 0], [0, 0, 1]], { c: 'c1', r: 0.06, radial: 28, rough: 0.3, metal: 0.55, coat: 0.6, n: 60 });
+          st.ghost = [0, 1, 2].map((i) => S.polyline([[0, 0, 0], [0, 0, 1]], { c: ['c1', 'c3', 'c4'][i], opacity: 0.0, w: 1.8 }));
+          // the test frame: a base, two posts, and a crosshead that slides on them and keeps the top of the column in line
+          S.box([2.3, 0.9, 0.12], [0, 0, -0.36], cast);
+          S.add(merged(S, [-1, 1].map((s) => new THREE.CylinderGeometry(0.045, 0.045, H + 0.85, 28).rotateX(PI / 2).translate(s * 0.95, 0, (H + 0.25) / 2)), S.mat(steel.c, steel)));
+          st.head = S.add(merged(S, [new THREE.BoxGeometry(2.1, 0.3, 0.16).translate(0, 0, H + 0.38), ...[-1, 1].map((s) => new THREE.CylinderGeometry(0.085, 0.085, 0.3, 32).rotateX(PI / 2).translate(s * 0.95, 0, H + 0.38))], S.mat(cast.c, cast)));
+          // a pinned end turns on a cross pin; a clamped end is welded to a stiff stool
+          st.baseCone = bearing(S, { h: 0.3, s: 0.13, gap: 0.15, t: 0.04 }); st.topCone = bearing(S, { h: 0.3, s: 0.13, gap: 0.15, t: 0.04 }); st.topCone.rotation.x = PI; st.topCone.position.z = H;
+          const stool = (z, s) => S.add(merged(S, [new THREE.BoxGeometry(0.3, 0.3, 0.05).translate(0, 0, z - s * 0.025), new THREE.BoxGeometry(0.36, 0.05, 0.22).translate(0, 0, z - s * 0.16), new THREE.BoxGeometry(0.05, 0.36, 0.22).translate(0, 0, z - s * 0.16), new THREE.BoxGeometry(0.42, 0.42, 0.035).translate(0, 0, z - s * 0.2825)], S.mat(cast.c, cast)));
+          st.baseBlock = stool(0, 1); st.topBlock = stool(H, -1);
+          st.cap = S.box([0.3, 0.3, 0.05], [0, 0, H + 0.025], cast);
+          st.load = S.arrow([0, 0, H + 1.15], [0, 0, -0.95], { c: 'hl', r: 0.04, glow: 0.2 });
+          st.pLab = S.label('', [0.1, 0, H + 1.2], { small: true, align: 'middle' });
+          st.ring = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.026, 20, 48), S.mat('hl', { rough: 0.3, metal: 0.5 }));
           st.ring.castShadow = true; S.add(st.ring);
-          st.strutL = S.box([0.8, 0.05, 0.05], [-0.55, 0, 1], { c: 'muted', metal: 0.5 }); st.strutR = S.box([0.8, 0.05, 0.05], [0.55, 0, 1], { c: 'muted', metal: 0.5 });
-          st.postL = S.box([0.12, 0.5, 0.5], [-0.98, 0, 1], { c: 'muted', rough: 0.7 }); st.postR = S.box([0.12, 0.5, 0.5], [0.98, 0, 1], { c: 'muted', rough: 0.7 });
-          st.hdl = S.handle([0.34, 0, v.bh * H], { plane: [[0, 1, 0], [0, 0, 0]], bounds: [0.34, 0.34, -1, 1, 0.05 * H, 0.95 * H], r: 0.075, onDrag: (q) => { const nb = Math.round(Math.min(0.95, Math.max(0.05, q.z / H)) * 100) / 100; ctx.set('brace', 1, true); ctx.set('bh', nb); return [0.34, 0, nb * H]; } });
-          st.hdl.labelItem = S.label(T('drag the brace', '支えをドラッグ'), [0.34, 0, v.bh * H], { small: true });
+          st.strut = S.add(merged(S, [-1, 1].flatMap((s) => [new THREE.BoxGeometry(0.8, 0.045, 0.045).translate(s * 0.505, 0, 0), new THREE.CylinderGeometry(0.075, 0.075, 0.13, 32).rotateX(PI / 2).translate(s * 0.95, 0, 0)]), S.mat(steel.c, steel)));
+          st.hdl = S.handle([0.95, -0.12, v.bh * H], { plane: [[0, 1, 0], [0, -0.12, 0]], bounds: [0.95, 0.95, -1, 1, 0.05 * H, 0.95 * H], r: 0.07, onDrag: (q) => { const nb = Math.round(Math.min(0.95, Math.max(0.05, q.z / H)) * 100) / 100; ctx.set('brace', 1, true); ctx.set('bh', nb); return [0.95, -0.12, nb * H]; } });
+          st.hdl.labelItem = S.label(T('brace: drag', '支え：ドラッグ'), [1.06, -0.12, v.bh * H], { small: true, dx: 4, dy: 8 });
         },
         update(S) {
           const w = shapes[Math.min(mode, shapes.length) - 1] || (() => 0);
@@ -617,13 +662,13 @@
           const e = ENDS[bc];
           st.baseBlock.visible = e[0] === 'f'; st.baseCone.visible = e[0] === 'p';
           st.topBlock.visible = e[1] === 'f'; st.topCone.visible = e[1] === 'p';
-          st.cap.position.set(top[0], 0, H + 0.025); st.load.set([top[0], 0, H + 1.15], [0, 0, -0.95]);
-          st.pLab.set([top[0] + 0.1, 0, H + 1.2], 'P = ' + fmt(Pn, 0) + ' kN');
+          const held = e[1] === 'p' || e[1] === 'f', zt = held ? H + 0.46 : H + 0.05, xt = held ? 0 : top[0];
+          st.head.visible = held; st.cap.visible = !held; st.cap.position.set(top[0], 0, H + 0.025);
+          st.load.set([xt, 0, zt + 0.8], [0, 0, -0.8]); st.pLab.set([xt, 0, zt + 0.86], tx`\(P_${mode}=${fmt(Pn, 0)}\) kN`);
           const zb = v.bh * H;
-          [st.ring, st.strutL, st.strutR, st.postL, st.postR].forEach((m) => { m.visible = braced; });
-          st.ring.position.set(0, 0, zb); st.strutL.position.set(-0.55, 0, zb); st.strutR.position.set(0.55, 0, zb); st.postL.position.set(-0.98, 0, zb); st.postR.position.set(0.98, 0, zb);
-          st.hdl.at([0.34, 0, zb]); st.hdl.setColour(braced ? 'hl' : 'muted');
-          st.hdl.labelItem.set([0.34, 0, zb]);
+          st.ring.visible = st.strut.visible = braced; st.ring.position.set(0, 0, zb); st.strut.position.set(0, 0, zb);
+          st.hdl.at([0.95, -0.12, zb]); st.hdl.setColour(braced ? 'hl' : 'muted');
+          st.hdl.labelItem.set([1.06, -0.12, zb]);
           S.invalidate();
           draw2d();
         },
