@@ -15,7 +15,7 @@ import * as THREE from '/vendor/three/r186/build/three.module.js';
 // colours are used exactly as the stylesheet gives them (sRGB), like the SVG above
 THREE.ColorManagement.enabled = false;
 
-const GROUPS = ['foundations', 'analysis', 'geometry', 'applications', 'physics', 'engineering'];
+const GROUPS = ['foundations', 'analysis', 'geometry', 'applications', 'physics', 'engineering', 'physiology'];
 const MAXG = 12;          // nebula slots
 const N = 1100;           // motes
 

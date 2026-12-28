@@ -6,7 +6,7 @@ HTML directly, commit, push, and GitHub Pages publishes it.
 ## Home page, Software, Research and the PDF reader
 
 The home pages carry, in this order: Ben's bio with the portrait beside it, the
-encyclopedia (six subject tiles, then "Newest entries" as rows), Software, a
+encyclopedia (seven subject tiles, then "Newest entries" as rows), Software, a
 compact Research list and one support panel. The focus is the encyclopedia and
 the software. The header reads Encyclopedia, Software, Research, Sheets, then
 search, the theme button and the language link; the wordmark is the way home.
@@ -102,7 +102,7 @@ boxes, and figures given room.
   start on the same line, the left edge of `--grid`. Narrower blocks are set to
   the left, never centered.
 - **Rows or tiles.** A catalogue is a list of rows (`.section.is-rows`, small
-  figure on the left). Tiles (`.section.is-tiles`) are only for the six subjects
+  figure on the left). Tiles (`.section.is-tiles`) are only for the seven subjects
   on the home page.
 - **Buttons.** Ink on surface. The Ko-fi button is the only filled one.
 - **Support** goes in the footer and in the panels on the home page and the hub.
@@ -352,7 +352,7 @@ checked.
 
 `tools/math-encyclopedia.json` is the one list of encyclopedia entries, in
 reading order, each with a group (foundations, analysis, geometry,
-applications, physics, engineering). `python3 tools/build-math-hub.py` writes the `<main>`
+applications, physics, engineering, physiology). `python3 tools/build-math-hub.py` writes the `<main>`
 of both hubs from it, so an entry appears once and every group has a jump
 link; `--check` reports a stale hub. Every entry also carries a `part`, its
 short subgroup (names and order in `GROUP_PARTS` and `PHYSICS_PARTS` in the

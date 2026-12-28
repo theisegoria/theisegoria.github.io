@@ -25,6 +25,7 @@ GROUPS = [
     ('applications', 'Probability, computation, and reference', '確率・計算・参考資料'),
     ('physics', 'Physics', '物理'),
     ('engineering', 'Engineering: machines, devices and flight', '工学：機械・機器・飛行'),
+    ('physiology', 'Physiology: how the body works', '生理学：体のしくみ'),
 ]
 # Physics is long enough to read in parts. Each physics entry carries a `part`
 # (one of these keys) in the JSON; the hub shows one section per non-empty part,
@@ -78,6 +79,13 @@ GROUP_PARTS = {
         ('flight', 'Flight and space', '飛行と宇宙'),
         ('machines', 'Machines, structures and power', '機械・構造・動力'),
     ],
+    'physiology': [
+        ('cells', 'Cells, nerve and muscle', '細胞・神経・筋'),
+        ('circulation', 'Heart and circulation', '心臓と循環'),
+        ('breathing', 'Breathing and blood gases', '呼吸と血液ガス'),
+        ('fluids', 'Kidney and body fluids', '腎臓と体液'),
+        ('control', 'Digestion, hormones and control', '消化・ホルモン・調節'),
+    ],
     'physics': PHYSICS_PARTS,
 }
 ATLAS = [('topology', 'Topology', '位相空間'), ('metric', 'Metric spaces', '距離空間'), ('real', 'Real analysis', '実解析'),
@@ -109,7 +117,7 @@ def support_band(ja):
 THUMBS = ROOT / 'assets/thumbs'
 # the entry whose figure stands for each subject on the home page
 FACE = {'foundations': 'cellular-automata', 'analysis': 'fractal-geometry', 'geometry': 'hyperbolic-geometry',
-        'applications': 'complex-systems', 'physics': 'particle-physics', 'engineering': 'bicycles'}
+        'applications': 'complex-systems', 'physics': 'particle-physics', 'engineering': 'bicycles', 'physiology': 'electrocardiogram'}
 
 
 def thumb(e, ja=False):
@@ -184,8 +192,8 @@ def main_html(ja):
     search_label = '百科事典を検索' if ja else 'Search the encyclopedia'
     out = ['<main id="main"><section class="hero encyclopedia-intro">',
            f'<h1>{"数学百科事典" if ja else "Math encyclopedia"}</h1>',
-           '<p class="lede">' + (f'集合から関数空間、そして物理と工学まで。{count}件の解説と実験を分野別に探せます。' if ja else
-                                 f'From sets to spaces of functions, and on into physics and engineering. {count} explainers and experiments, by subject.') + '</p>',
+           '<p class="lede">' + (f'集合から関数空間、そして物理、工学、生理学まで。{count}件の解説と実験を分野別に探せます。' if ja else
+                                 f'From sets to spaces of functions, and on into physics, engineering and physiology. {count} explainers and experiments, by subject.') + '</p>',
            '<div class="hub-tools"><label class="hub-search"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg>'
            f'<input type="search" data-open-search placeholder="{search_label}" aria-label="{search_label}" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>'
            f'<a class="hub-graph" href="{courses}">{"コース" if ja else "Courses"} &rarr;</a>'

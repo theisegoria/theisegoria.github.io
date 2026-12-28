@@ -33,13 +33,13 @@
   const listRoot = $('.kg-list');
   const legend = $('.kg-legend');
 
-  const GROUPS = ['foundations', 'analysis', 'geometry', 'applications', 'physics', 'engineering'];
+  const GROUPS = ['foundations', 'analysis', 'geometry', 'applications', 'physics', 'engineering', 'physiology'];
   const T = ja ? {
-    groups: { foundations: '基礎', analysis: '解析', geometry: '幾何', applications: '応用', physics: '物理', engineering: '工学' },
+    groups: { foundations: '基礎', analysis: '解析', geometry: '幾何', applications: '応用', physics: '物理', engineering: '工学', physiology: '生理学' },
     buildsOn: '前提とするトピック', leadsTo: 'このトピックを前提とする', related: '関連するトピック', earlier: 'さらに前の前提',
     open: 'トピックを開く', none: 'なし', all: 'すべての分野',
     topics: n => `${n}件のトピック`, matches: n => n ? `${n}件が一致` : '一致するトピックはない',
-    overTitle: '六つの分野とそのつながり',
+    overTitle: '七つの分野とそのつながり',
     overCopy: 'それぞれの枠が一つの分野で、トピックは前提となるものが上に来る順に並んでいる。トピックにポインターを合わせるとそのつながりが描かれ、クリックすると、何を前提とし何に続くかが見える。分野名をクリックすると、その分野の前提関係の地図が開く。',
     subjects: '分野', matrix: '分野どうしのつながり',
     matrixNote: '各マスは二つの分野の間のつながりの数で、対角線は分野の中のつながりの数である。',
@@ -63,11 +63,11 @@
     zoomIn: '拡大', zoomOut: '縮小', zoomReset: '表示を元に戻す', crumbs: '階層', inTopics: n => `${n}件`,
     sep: '、'
   } : {
-    groups: { foundations: 'Foundations', analysis: 'Analysis', geometry: 'Geometry', applications: 'Applications', physics: 'Physics', engineering: 'Engineering' },
+    groups: { foundations: 'Foundations', analysis: 'Analysis', geometry: 'Geometry', applications: 'Applications', physics: 'Physics', engineering: 'Engineering', physiology: 'Physiology' },
     buildsOn: 'Builds on', leadsTo: 'Leads to', related: 'Related', earlier: 'Earlier prerequisites',
     open: 'Open topic', none: 'None', all: 'All subjects',
     topics: n => `${n} topics`, matches: n => n ? `${n} ${n === 1 ? 'match' : 'matches'}` : 'No matching topic',
-    overTitle: 'Six subjects and how they connect',
+    overTitle: 'Seven subjects and how they connect',
     overCopy: 'Each panel is a subject, and its topics are listed so that what comes first sits above what builds on it. Point at a topic to draw its connections; click it to see what it builds on and what it leads to. Click a subject name to open its prerequisite map.',
     subjects: 'Subjects', matrix: 'Connections between subjects',
     matrixNote: 'Each cell counts the connections between two subjects; the diagonal counts those inside one.',
@@ -402,6 +402,7 @@
     'antikythera-mechanism': ['difference-engine', 'astrodynamics', 'watch-oscillators'],
     'piano-action': ['violins', 'acoustics', 'keyboard-switches'],
     'roller-coasters': ['non-inertial-frames', 'calculus-of-variations', 'friction'],
+    'electrocardiogram': ['heart-lung-machines', 'blood-flow', 'vector-calculus'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -700,6 +701,7 @@
     'antikythera-mechanism': ['gears-mechanisms', 'continued-fractions'],
     'piano-action': ['linear-waves', 'linkages'],
     'roller-coasters': ['classical-mechanics', 'differential-geometry'],
+    'electrocardiogram': ['electrostatics', 'neuron-biophysics', 'linear-algebra'], // Vectors and the dot product, electric potential, the action potential
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
