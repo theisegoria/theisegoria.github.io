@@ -182,7 +182,7 @@
     const g = L.fig(st.g3, { x: [0, 1.6], y: [-0.1, 0.02], aspect: 0.62, maxH: 260, xlabel: T(tx`cutoff \(\varepsilon\)`, tx`切断 \(\varepsilon\)`), ylabel: tx`\(\sum n e^{-\varepsilon n}-\varepsilon^{-2}\)`, ticksY: [[-0.1, '−0.10'], [-1 / 12, '−1/12'], [-0.05, '−0.05'], [0, '0']] });
     g.hline(-1 / 12, { c: 'c2', dash: '5 4', w: 1.4 }); g.hline(0, { c: 'muted', w: 1 });
     g.line(L.sample(0.02, 1.6, 120, (e) => [e, regSum(e) - 1 / (e * e)]), { c: 'c3', w: 2.4 });
-    g.hover((x) => (x > 0.02 ? { x, y: regSum(x) - 1 / (x * x), text: tx`\(\varepsilon=${fmt(x, 2)}\): \(${fmt(regSum(x), 1)}-${fmt(1 / (x * x), 1)}=${fmt(regSum(x) - 1 / (x * x), 4)}\)` } : null));
+    g.hover((x) => (x > 0.02 ? { x, y: regSum(x) - 1 / (x * x), text: `ε = ${fmt(x, 2)}: ${fmt(regSum(x), 1)} − ${fmt(1 / (x * x), 1)} = ${fmt(regSum(x) - 1 / (x * x), 4)}` } : null));
     return P;
   }
   function buildPlates(S, st) {

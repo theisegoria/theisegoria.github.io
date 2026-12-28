@@ -226,7 +226,7 @@
       const C = L.fig(ctx.host, { x: [-W, W], y: [0, 1.08], aspect: 0.3, maxH: 180, xlabel: tx`\(\theta_x\) (mrad)`, ylabel: tx`\(I/I_0\)` });
       C.line(L.sample(-W, W, 1200, (x) => [x, amp(x, 0) ** 2]), { c: 'c2', w: 2.4 });
       if (z0 < W) { C.vline(z0, { c: 'ink', dash: '4 3', w: 1.2 }); C.vline(-z0, { c: 'ink', dash: '4 3', w: 1.2 }); }
-      C.hover((x) => ({ x, text: tx`\(\theta_x=${fmt(x, 3)}\), \(I/I_0=${fmt(amp(x, 0) ** 2, 3)}\)` }));
+      C.hover((x) => ({ x, text: `θₓ = ${fmt(x, 3)}, I/I₀ = ${fmt(amp(x, 0) ** 2, 3)}` }));
       const lf = lobeFraction(shape);
       ctx.readout([
         { k: T(tx`first zero \(\theta_1\) (\(${['\\lambda/a', '5\\lambda/a', '1.22\\lambda/a', '1.06\\lambda/a', '\\lambda/2a'][shape]}\))`, tx`最初の零点 \(\theta_1\)（\(${['\\lambda/a', '5\\lambda/a', '1.22\\lambda/a', '1.06\\lambda/a', '\\lambda/2a'][shape]}\)）`), v: tx`\(${fmt(z0, 4)}\ \mathrm{mrad}\)`, tone: 'key' },

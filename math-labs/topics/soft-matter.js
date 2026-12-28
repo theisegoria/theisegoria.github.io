@@ -196,7 +196,7 @@
       f.vline(1e9 / k, { c: 'muted', w: 1, dash: '2 3' });
       f.text(1e9 / k, bot, tx`\(\kappa^{-1}\)`, { small: true, anchor: "start", dx: 4, dy: -6, c: 'muted', layer: 'main' });
       if (bar.v > 0.05 && bar.h * 1e9 < 19) { f.dot(bar.h * 1e9, bar.v, { c: 'hl', r: 5 }); f.text(bar.h * 1e9, bar.v, T('barrier', '障壁'), { small: true, anchor: 'start', dx: 8, dy: -6, layer: 'main' }); }
-      f.hover((h) => (h < 0.3 || h > 20 ? null : { x: h, y: clamp(vt(h), bot, top), text: tx`\(h=${fmt(h, 2)}\) nm, \(V=${fmt(vt(h), 2)}\,kT\)` }));
+      f.hover((h) => (h < 0.3 || h > 20 ? null : { x: h, y: clamp(vt(h), bot, top), text: `h = ${fmt(h, 2)} nm, V = ${fmt(vt(h), 2)} kT` }));
       L.h('p', 'lab-cap', c2, T(tx`Fuchs stability ratio \(W\), the factor by which the barrier slows doublet formation, against salt concentration for 1:1, 2:2 and 3:3 salts at the same surface potential. Each curve plunges to \(W\approx1\) at its critical coagulation concentration (dashed). Drag the gold point.`, tx`障壁が二量体の形成を遅らせる割合であるフックスの安定度比 \(W\) を、同じ表面電位での 1:1、2:2、3:3 塩の濃度に対して描いています。どの曲線も臨界凝集濃度（破線）で \(W\approx1\) まで急落します。金色の点をドラッグしてください。`));
       const g = L.fig(c2, { x: [-1, 3], y: [-0.5, WMAX], aspect: 0.72, maxH: 400, xlabel: T(tx`salt \(c\) (mM)`, tx`塩濃度 \(c\)（mM）`), ylabel: tx`\(\log_{10}W\)`, ticksX: [[-1, '0.1'], [0, '1'], [1, '10'], [2, "100"]] });
       [1, 2, 3].forEach((zz, i) => {

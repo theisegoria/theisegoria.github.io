@@ -506,7 +506,7 @@
     flush();
     f.hline(0, { c: 'muted', w: 1 });
     E.conj.forEach((z, k) => { if (Math.abs(z[1]) < 1e-9) f.dot(z[0], 0, { c: k === 0 ? 'hl' : 'c2', r: k === 0 ? 6.5 : 5 }); });
-    f.hover((x) => ({ x, y: mf(x), text: tx`\(m_\alpha(${x.toFixed(2)})=${mf(x).toFixed(3)}\)` }));
+    f.hover((x) => ({ x, y: mf(x), text: `m(${L.fmt(x, 2)}) = ${L.fmt(mf(x), 3)}` }));
 
     L.setText(st.cap3, T(tx`All three conjugates \(a+b\theta_k+c\theta_k^2\) in the complex plane, one for each root \(\theta_k\) of \(${C.tex}\): the roots of \(m_\alpha\).${E.deg === 1 ? ' For rational \\(\\alpha\\) they coincide.' : ''}`, tx`\(${C.tex}\) の根 \(\theta_k\) ごとの共役 \(a+b\theta_k+c\theta_k^2\) を複素平面に描いています。これが \(m_\alpha\) の根です。${E.deg === 1 ? '\\(\\alpha\\) が有理数なら三つは一致します。' : ''}`));
     const hy = Math.max(0.9, 1.6 * Math.max(...E.conj.map((z) => Math.abs(z[1]))));

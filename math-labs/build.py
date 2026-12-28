@@ -3577,9 +3577,20 @@ def lede_of(t,lang):
  if h:return h['description_ja' if lang else 'description']
  return re.split(r'(?<=[.。])\s',t['description'][lang],maxsplit=1)[0]
 def head_of(title,lang):return re.split('[：]' if lang else '[:]',title)[0].strip()
+PLAIN_TEX={r'\mathbb Z':'ℤ',r'\mathbb Q':'ℚ',r'\mathbb F':'𝔽',r'\Theta':'Θ',r'\beta':'β',r'\gamma':'γ',r'\chi':'χ',r'\neq':'≠',r'\sum':'∑ '}
+def plain_math(s):
+ # "Before you begin" and the contents list are plain text (math-notation.js skips them): write \( \) there as symbols.
+ def one(m):
+  x=m[1]
+  for k,v in PLAIN_TEX.items():x=x.replace(k,v)
+  x=re.sub(r'\^(\d)',lambda d:'⁰¹²³⁴⁵⁶⁷⁸⁹'[int(d[1])],x);x=re.sub(r'_(\d)',lambda d:'₀₁₂₃₄₅₆₇₈₉'[int(d[1])],x)
+  x=re.sub(r'\s*([-+=≠])\s*',lambda o:f" {'−' if o[1]=='-' else o[1]} ",x).replace(',',', ')
+  if re.search(r'[\\^_{}]',x):raise SystemExit(f'no plain form for {m[0]} in: {s}')
+  return x
+ return re.sub(r'\\\((.+?)\\\)',one,s)
 def prereq_html(t,lang,prefix):
  # Link a prerequisite to its encyclopedia entry when its wording names that entry, or the graph lists it.
- text=html.escape(t['prerequisite'][lang]);done=set()
+ text=html.escape(plain_math(t['prerequisite'][lang]));done=set()
  named={head_of(e['title_ja' if lang else 'title'],lang):e for e in HUB if e['route'].strip('/')!=t['slug']}
  listed={s for s in PREREQ_G.get(t['slug'],[])}
  for name,e in sorted(named.items(),key=lambda kv:-len(kv[0])):
@@ -3604,7 +3615,7 @@ for t in D:
   sections=[]
   for l in t['labs']:sections.append(experiment_html(l,lang,len(sections)+1))
   # Contents: a numbered list of plain links (the number sits outside the link); a rail on wide screens.
-  toc=''.join(f'<li><a href="#{l["id"]}">{esc(NUMBERED.sub("",l["title"][lang]))}</a></li>' for l in t['labs'])
+  toc=''.join(f'<li><a href="#{l["id"]}">{esc(plain_math(NUMBERED.sub("",l["title"][lang])))}</a></li>' for l in t['labs'])
   method=('予想してから操作し、各実験の練習問題で理解を確かめてください。練習問題は三つの難易度で毎回新しく生成されます。グラフは数式の図示であり、証明ではありません。' if ja else 'Predict, manipulate, then test yourself: every experiment ends with practice questions that are generated fresh at three levels. Graphs illustrate the mathematics; they do not replace a proof.')
   toc_html=f'<nav class="lesson-toc" data-spy aria-labelledby="toc-h"><p class="label" id="toc-h">{"この項目の内容" if ja else "In this entry"}</p><ol>{toc}</ol><p class="method">{method}</p></nav>'
   lede=lede_of(t,lang);full=t['description'][lang]

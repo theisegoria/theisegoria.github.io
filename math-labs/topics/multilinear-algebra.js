@@ -421,7 +421,7 @@
     g.line(ys, { c: 'c1', w: 2.4 });
     if (c.comp) g.line(ys2, { c: 'c2', w: 2, dash: '6 4' });
     c.zeros.forEach((z) => g.dot(z, 0, { c: 'ink', r: 4, hollow: true, layer: 'main' }));
-    g.hover((x) => (x >= 0 && x <= 1 ? { x, y: pathDet(c.A, x), text: tx`\(t=${nt(x, 2)}\): \(\det A_t=${nt(pathDet(c.A, x), 3)}\)` } : null));
+    g.hover((x) => (x >= 0 && x <= 1 ? { x, y: pathDet(c.A, x), text: `t = ${L.fmt(x, 2)}: det Aₜ = ${L.fmt(pathDet(c.A, x), 3)}` } : null));
     const leg = [{ c: 'c1', label: tx`\(\det A_t\)` }];
     if (c.comp) leg.push({ c: 'c2', dash: true, label: tx`\(\det(BA_t)=\det B\,\det A_t\)` });
     leg.push({ c: 'hl', kind: 'dot', label: T('the current point of the path', '道の現在の点') });
