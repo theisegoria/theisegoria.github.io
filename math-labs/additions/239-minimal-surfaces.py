@@ -40,8 +40,8 @@ The circular neck, of length \(2\pi\), has nowhere to go but up: it opens into a
 
 長さ \(2\pi\) の円形の首は、上へ向かうほかありません。半径 \(\cos\theta\) で \(2\pi\sin\theta\) だけ上るらせんに開き、最後は軸上の線分になります。""",
  [('The family','曲面の族',r"\begin{aligned}X_\theta&=\cos\theta\begin{pmatrix}\cosh v\cos u\\\cosh v\sin u\\v\end{pmatrix}\\&\quad{}+\sin\theta\begin{pmatrix}\sinh v\sin u\\-\sinh v\cos u\\u\end{pmatrix}\end{aligned}"),
-  ('Metric, for every \\(\\theta\\)','計量（どの \\(\\theta\\) でも）',r"ds^2=\cosh^2v\,(du^2+dv^2)"),
-  ('Normal, for every \\(\\theta\\)','法線（どの \\(\\theta\\) でも）',r"N=\frac{(\cos u,\ \sin u,\ -\sinh v)}{\cosh v}"),
+  ('Metric, for every θ','計量（どの θ でも）',r"ds^2=\cosh^2v\,(du^2+dv^2)"),
+  ('Normal, for every θ','法線（どの θ でも）',r"N=\frac{(\cos u,\ \sin u,\ -\sinh v)}{\cosh v}"),
   ('Curvatures','曲率',r"\begin{aligned}H&=0\\K&=-\frac1{\cosh^4v}\end{aligned}"),
   ('Normal curvature','法曲率',r"\kappa_n(\varphi)=-\frac{\cos(2\varphi+\theta)}{\cosh^2v}")],
  r"Take \(\theta=60^\circ\) and look at the neck, \(v=0\). It has become a helix of radius \(\cos60^\circ=\tfrac12\) that climbs \(2\pi\sin60^\circ\approx5.44\). Its length is \(\sqrt{(2\pi\cdot\tfrac12)^2+(2\pi\cdot0.866)^2}=2\pi\), the length of the original circle. The curvature along it is \(K=-1\) before, during and after.",

@@ -68,7 +68,7 @@ Knowing the shape of the singularity tells us how to operate on it: cut the neck
 
 特異点の形がわかれば、手術のしかたもわかります。首を切り、2 つの端をふさぎ、それぞれの部分で流れを再開します。これが手術で、これによって流れを最後まで追うことができます。図では、その後 2 つの球の部分がそれぞれ丸い点へ縮みます。小さい方が先です。""",
  [('Mean curvature flow','平均曲率流',r"\frac{\partial X}{\partial t}=\Delta X=-H\,n"),
-  ('A profile \\(r(x,t)\\) turned round the axis','軸のまわりに回した輪郭 \\(r(x,t)\\)',r"r_t=\frac{r_{xx}}{1+r_x^2}-\frac1r"),
+  ('A profile r(x, t) turned round the axis','軸のまわりに回した輪郭 r(x, t)',r"r_t=\frac{r_{xx}}{1+r_x^2}-\frac1r"),
   ('Sphere','球面',r"R^2=R_0^2-4t"),
   ('Cylinder','円柱',r"r^2=r_0^2-2t"),
   ('Limit at the pinch','くびれでの極限',r"\frac{r}{\sqrt{2(T-t)}}\to1")],
@@ -102,7 +102,7 @@ So the neck that snapped under mean curvature flow now opens. Mean curvature see
  [('Ricci flow of a surface','曲面のリッチ流',r"\frac{\partial g}{\partial t}=-2K\,g"),
   ('Curvature','曲率',r"\frac{\partial K}{\partial t}=\Delta K+2K^2"),
   ('Area of a sphere','球面の面積',r"\begin{aligned}\frac{dA}{dt}&=-2\int K\,dA\\&=-8\pi\end{aligned}"),
-  ('In the coordinate \\(dy=ds/\\rho\\)','座標 \\(dy=ds/\\rho\\) では',r"\begin{aligned}g&=\rho^2(dy^2+d\phi^2)\\\partial_t(\rho^2)&=\partial_y^2\log\rho^2\end{aligned}")],
+  ('In the coordinate y','座標 y では',r"\begin{aligned}dy&=\frac{ds}\rho\\g&=\rho^2(dy^2+d\phi^2)\\\partial_t(\rho^2)&=\partial_y^2\log\rho^2\end{aligned}")],
  r"A round sphere of radius \(R\) has \(K=1/R^2\), so \(\partial_t(R^2)=-2\) and \(R^2=R_0^2-2t\): it is gone at \(t=R_0^2/2\). The general formula agrees, \(T=A_0/8\pi=4\pi R_0^2/8\pi\). Under mean curvature flow the same sphere lasts half as long, \(R_0^2/4\).",
  r"半径 \(R\) の丸い球面では \(K=1/R^2\) なので \(\partial_t(R^2)=-2\)、つまり \(R^2=R_0^2-2t\) で、\(t=R_0^2/2\) に消えます。一般の式 \(T=A_0/8\pi=4\pi R_0^2/8\pi\) と一致します。同じ球面でも、平均曲率流での寿命はその半分の \(R_0^2/4\) です。",
  r"The motion in space that you see is not part of the flow; it is only the way the changed surface happens to sit. With the area held constant, the largest and smallest curvatures need not move toward each other at every moment, although both end at the average. The slider stops at \(t/T=0.9975\), just before the surface vanishes, and the graphs leave out a small cap at each pole, where the computation is least accurate.",

@@ -28,8 +28,8 @@ P 波は、音と同じように進む向きに沿って押したり引いたり
 
 表面波は立体ではなく面に広がるので、遠くへ行っても弱まりにくい波です。浅い地震から遠く離れた所の記録では、表面波が最も大きくなります。""",
  [('P speed','P 波の速さ',r"\alpha=\sqrt{\frac{\lambda+2\mu}{\rho}}"),('S speed','S 波の速さ',r"\beta=\sqrt{\frac{\mu}{\rho}}"),
-  ('Rayleigh speed \\(c\\)','レイリー波の速さ \\(c\\)',r"\begin{aligned}&\Bigl(2-\frac{c^2}{\beta^2}\Bigr)^2\\&\quad{}=4\sqrt{1-\frac{c^2}{\alpha^2}}\sqrt{1-\frac{c^2}{\beta^2}}\end{aligned}"),
-  ('Love speed \\(c\\)','ラブ波の速さ \\(c\\)',r"\begin{aligned}&\tan(kHp)=\frac{\mu_2q}{\mu_1p}\\&p=\sqrt{c^2/\beta_1^2-1}\\&q=\sqrt{1-c^2/\beta_2^2}\end{aligned}")],
+  ('Rayleigh speed c','レイリー波の速さ c',r"\begin{aligned}&\Bigl(2-\frac{c^2}{\beta^2}\Bigr)^2\\&\quad{}=4\sqrt{1-\frac{c^2}{\alpha^2}}\sqrt{1-\frac{c^2}{\beta^2}}\end{aligned}"),
+  ('Love speed c','ラブ波の速さ c',r"\begin{aligned}&\tan(kHp)=\frac{\mu_2q}{\mu_1p}\\&p=\sqrt{c^2/\beta_1^2-1}\\&q=\sqrt{1-c^2/\beta_2^2}\end{aligned}")],
  r'In the firm ground here the S speed is 400 m/s and the P speed \(\sqrt3\times400=693\) m/s. The Rayleigh wave travels at \(0.919\times400=368\) m/s for every wavelength. With a wavelength of 80 m its loops turn the other way below \(0.193\times80=15.4\) m. A Love wave of the same length, in 15 m of soil with an S speed of 200 m/s, travels at 290 m/s; at 40 m it slows to 233 m/s, because the shorter wave feels mostly the soil.',
  r'ここでの硬い地盤では、S 波の速さは 400 m/s、P 波の速さは \(\sqrt3\times400=693\) m/s です。レイリー波は、どの波長でも \(0.919\times400=368\) m/s で進みます。波長 80 m のとき、\(0.193\times80=15.4\) m より深いところで輪の回る向きが逆になります。同じ波長のラブ波は、S 波の速さが 200 m/s で厚さ 15 m の土があるとき、290 m/s で進みます。波長 40 m では 233 m/s に下がります。短い波ほど、主に土の影響を受けるからです。',
  r'The ground has \(\lambda=\mu\), a common approximation for rock, and loses no energy. The P and S waves are plane waves in the body of the rock; at a free surface they would reflect and partly change into each other. The motion is exaggerated enormously: in a real wave the ground moves by a tiny fraction of a wavelength. Real ground has many layers, so its Rayleigh waves also travel at speeds that depend on wavelength.',
