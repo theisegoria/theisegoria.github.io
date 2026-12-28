@@ -97315,5 +97315,973 @@
         "url": "https://ecg.utah.edu/lesson/3"
       }
     ]
+  },
+  {
+    "slug": "ruled-surfaces",
+    "title": [
+      "Ruled surfaces: curved shapes made of straight lines",
+      "線織面：まっすぐな線でできた曲面"
+    ],
+    "description": [
+      "Hold a straight stick and move it through the air. The surface it sweeps out is called a ruled surface: through every one of its points passes a straight line that lies entirely in the surface. Cylinders and cones are ruled, and so are a spiral staircase, a saddle-shaped roof and the waisted cooling tower of a power station.\n\nAny such surface can be written as \\(X(u,v)=\\alpha(u)+v\\,\\delta(u)\\): a curve \\(\\alpha\\) along which the stick is carried, and a direction \\(\\delta\\) in which it points. The straight lines are the rulings. Along a ruling the surface does not bend at all, and that one fact fixes the sign of its curvature: the Gaussian curvature of a ruled surface is never positive.\n\nThere are two kinds. On some, the tangent plane stays the same all along each ruling. Then \\(K=0\\), and the surface can be unrolled onto a table without stretching or tearing. These are the developable surfaces, the ones that can be made from paper or sheet metal: cylinders, cones, and the surfaces swept by the tangent lines of a curve in space. On all the others the tangent plane turns as you walk along a ruling, \\(K\\) is negative, and no flat sheet will fit.\n\nBuilders like both kinds. A developable surface can be cut from flat stock. The other kind can be framed with straight beams, even though the surface curves in two directions. In 1896 Vladimir Shukhov covered this idea in steel with a water tower whose waist is made of straight rods.\n\nThe experiments twist two rings joined by strings, unroll three sheets of paper, and carry a flat plate along a beam of a saddle roof.",
+      "まっすぐな棒を持って空中で動かします。棒が通った跡の面を線織面といいます。面のどの点にも、面の中にすっかり含まれる直線が通っています。円柱と円錐は線織面で、らせん階段、鞍形の屋根、発電所のくびれた冷却塔もそうです。\n\nこのような曲面はどれも \\(X(u,v)=\\alpha(u)+v\\,\\delta(u)\\) と書けます。\\(\\alpha\\) は棒を運ぶ曲線、\\(\\delta\\) は棒の向きです。まっすぐな線を母線といいます。母線に沿って曲面はまったく曲がらず、この 1 つの事実だけで曲率の符号が決まります。線織面のガウス曲率は決して正になりません。\n\n線織面には 2 種類あります。一方では、各母線に沿って接平面がずっと同じです。このとき \\(K=0\\) で、伸ばしたり裂いたりせずに机の上へ広げられます。これが可展面で、紙や板金で作れる曲面です。円柱、円錐、そして空間曲線の接線が描く曲面がこれにあたります。もう一方では、母線に沿って進むと接平面が回り、\\(K\\) は負で、平らな紙はぴったり合いません。\n\n建築ではどちらも役に立ちます。可展面は平らな材料から切り出せます。もう一方は、2 つの方向に曲がった面でありながら、まっすぐな梁で骨組みを作れます。1896 年にウラジーミル・シューホフは、まっすぐな鋼の棒だけでくびれた形の給水塔を建てました。\n\nここでの実験では、ひもでつないだ 2 つの輪をねじり、3 種類の紙を広げ、鞍形の屋根の梁に沿って平らな板を動かします。"
+    ],
+    "group": "geometry",
+    "prerequisite": [
+      "Curves and surfaces in space: tangent planes, first and second fundamental forms, Gaussian curvature; quadric surfaces",
+      "空間内の曲線と曲面（接平面、第一・第二基本形式、ガウス曲率）、二次曲面"
+    ],
+    "source": "T. Shifrin · Differential Geometry: A First Course in Curves and Surfaces, section 2.1",
+    "url": "https://www.math.uga.edu/sites/default/files/inline-files/ShifrinDiffGeo.pdf",
+    "labs": [
+      {
+        "id": "rs-hyperboloid",
+        "title": [
+          "1. Twist two rings and straight strings become a waist",
+          "1. 輪をねじると、まっすぐなひもがくびれを作る"
+        ],
+        "body": [
+          "Join two equal rings by upright strings and you have a cylinder. Turn the upper ring and every string leans over. Each one is still perfectly straight, yet together they now outline a surface with a narrow waist.\n\nTry: Press Twist it, or drag the gold knob, then switch the strings to both sets.\n\nFollow one string. Its ends lie on circles of radius \\(1\\) and it turns through the angle \\(\\tau\\) on its way up. Its middle is the midpoint of two points of the circle that are \\(\\tau\\) apart, seen from above, so it lies at distance \\(\\cos\\tfrac\\tau2\\) from the axis. That is the waist. At height \\(z\\) the string has moved sideways from there by \\(2z\\sin(\\tau/2)/H\\), at a right angle to the radius, so by Pythagoras its distance \\(\\rho\\) from the axis satisfies \\(\\rho^2=a^2+(2z\\sin\\tfrac\\tau2/H)^2\\).\n\nThat is the equation of a hyperbola turned round the axis: the hyperboloid of one sheet. The angle of the string does not appear in \\(\\rho\\), only its square does, so strings leaning the other way lie in the same surface. Through every point pass two straight lines, one from each set.\n\nThe two sets brace each other. A lattice of straight rods along both is stiff, which is what Shukhov used in his towers. The same surface carries motion between two shafts that do not meet: two such hyperboloids can roll on each other, touching along a common straight line.",
+          "同じ大きさの輪 2 つを縦のひもでつなぐと円柱になります。上の輪を回すと、どのひもも傾きます。1 本 1 本はまっすぐなままなのに、全体では細いくびれのある曲面が現れます。\n\n試す：「ねじる」を押すか金色のつまみをドラッグし、次にひもを両方の組に切り替えてください。\n\n1 本のひもを追ってみます。両端は半径 \\(1\\) の円の上にあり、上へ行くまでに角 \\(\\tau\\) だけ回ります。ひもの中央は、上から見て \\(\\tau\\) だけ離れた円周上の 2 点の中点なので、軸からの距離は \\(\\cos\\tfrac\\tau2\\) です。これがくびれの半径です。高さ \\(z\\) では、ひもはそこから半径に直角な向きへ \\(2z\\sin(\\tau/2)/H\\) だけ横に動いています。したがって軸からの距離 \\(\\rho\\) は、三平方の定理により \\(\\rho^2=a^2+(2z\\sin\\tfrac\\tau2/H)^2\\) を満たします。\n\nこれは双曲線を軸のまわりに回した曲面、一葉双曲面の方程式です。\\(\\rho\\) にはひもの傾きの 2 乗だけが現れるので、逆向きに傾いたひもも同じ曲面の上にあります。どの点にも、それぞれの組から 1 本ずつ、2 本の直線が通ります。\n\n2 つの組は互いに支え合います。両方に沿ってまっすぐな棒を格子に組むと丈夫になり、シューホフの塔はこれを使っています。また、交わらない 2 本の軸の間で回転を伝えるときにも同じ曲面が現れます。2 つの双曲面は、共通の直線に沿って接しながら転がり合うことができます。"
+        ],
+        "formula": [
+          [
+            "Waist and shape",
+            "くびれと形",
+            "\\begin{aligned}a&=\\cos\\tfrac\\tau2\\\\c&=\\frac H{2\\tan(\\tau/2)}\\end{aligned}"
+          ],
+          [
+            "The surface",
+            "曲面",
+            "\\frac{x^2+y^2}{a^2}-\\frac{z^2}{c^2}=1"
+          ],
+          [
+            "Length of a string",
+            "ひもの長さ",
+            "\\ell=\\sqrt{H^2+4\\sin^2\\tfrac\\tau2}"
+          ],
+          [
+            "Volume between the rings",
+            "輪の間の体積",
+            "V=\\frac{\\pi H}3\\,(2a^2+1)"
+          ],
+          [
+            "Gaussian curvature",
+            "ガウス曲率",
+            "K=\\frac{-c^2}{\\bigl(c^2+(1+a^2/c^2)\\,z^2\\bigr)^2}"
+          ]
+        ],
+        "example": [
+          "Take \\(H=2\\) and \\(\\tau=100^\\circ\\). The waist is \\(a=\\cos50^\\circ=0.6428\\) and \\(c=1/\\tan50^\\circ=0.8391\\). Check the ring at \\(z=1\\): \\(a^2(1+1/c^2)=0.4132\\cdot2.4203=1.0000\\), as it must be. A string is \\(\\sqrt{4+4\\cdot0.5868}=2.519\\) long, against \\(2\\) before the twist, so the strings have to stretch or the rings have to come closer.",
+          "\\(H=2\\)、\\(\\tau=100^\\circ\\) とします。くびれは \\(a=\\cos50^\\circ=0.6428\\)、\\(c=1/\\tan50^\\circ=0.8391\\) です。\\(z=1\\) の輪で確かめると \\(a^2(1+1/c^2)=0.4132\\cdot2.4203=1.0000\\) で、たしかに半径 \\(1\\) になります。ひもの長さは \\(\\sqrt{4+4\\cdot0.5868}=2.519\\) で、ねじる前は \\(2\\) でした。ひもが伸びるか、輪が近づくかしなければなりません。"
+        ],
+        "caution": [
+          "The strings here are elastic and the rings are held at a fixed distance. With strings that cannot stretch, the upper ring would come down as it turns, by \\(H\\to\\sqrt{\\ell^2-4\\sin^2(\\tau/2)}\\). The waist radius \\(\\cos(\\tau/2)\\) is the same in both cases, but \\(c\\) is not. Cooling towers follow a hyperboloid only closely; engineers adjust the profile.",
+          "ここではひもに伸びるゴムを使い、輪の間隔を固定しています。伸びないひもなら、上の輪は回るにつれて \\(H\\to\\sqrt{\\ell^2-4\\sin^2(\\tau/2)}\\) のように下がります。くびれの半径 \\(\\cos(\\tau/2)\\) はどちらでも同じですが、\\(c\\) は変わります。冷却塔の形は双曲面に近いだけで、設計ではさらに調整されます。"
+        ],
+        "question": [
+          "Why do strings leaning to the left lie in the same surface as strings leaning to the right?",
+          "左に傾いたひもと右に傾いたひもが同じ曲面の上にあるのはなぜですか？"
+        ],
+        "answer": [
+          "The distance from the axis at height \\(z\\) depends only on the square of the sideways shift, so both sets give the same circle at every height.",
+          "高さ \\(z\\) での軸からの距離は横へのずれの 2 乗だけで決まるので、どちらの組もすべての高さで同じ円を描くからです。"
+        ],
+        "params": [
+          [
+            "tau",
+            "Twist \\(\\tau\\) (°)",
+            "ねじれ角 \\(\\tau\\)（°）",
+            0,
+            180,
+            1,
+            100
+          ],
+          [
+            "H",
+            "Distance between the rings \\(H\\)",
+            "輪の間隔 \\(H\\)",
+            0.8,
+            3,
+            0.05,
+            2
+          ],
+          [
+            "n",
+            "Strings in a set",
+            "1 組のひもの数",
+            12,
+            60,
+            2,
+            36
+          ],
+          [
+            "fam",
+            "Strings",
+            "ひも",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "one set",
+                "1 組"
+              ],
+              [
+                "the other",
+                "もう 1 組"
+              ],
+              [
+                "both",
+                "両方"
+              ]
+            ]
+          ]
+        ],
+        "source": "T. Shifrin · Differential Geometry: A First Course in Curves and Surfaces, section 2.1",
+        "url": "https://www.math.uga.edu/sites/default/files/inline-files/ShifrinDiffGeo.pdf"
+      },
+      {
+        "id": "rs-developable",
+        "title": [
+          "2. The ones you can make from paper",
+          "2. 紙で作れる曲面"
+        ],
+        "body": [
+          "A sheet of paper can be bent but not stretched. Whatever shape it takes, each point lies on a straight line of the sheet that has stayed straight, and along that line the tangent plane is the same everywhere. Such surfaces are called developable.\n\nTry: Press Unroll it for each of the three sheets and watch the length of the orange line, which is measured on the bent sheet at every step.\n\nThe first two sheets are familiar. A rectangle becomes a cylinder. A sector of a circle becomes a cone, and if the cone has slant length \\(s\\) and base radius \\(r\\), the angle of the sector must be \\(360^\\circ\\,r/s\\), since its arc has to wrap round the base circle.\n\nThe third is the general case. Take any curve in space and draw all its tangent lines. They fill a surface with the curve as a sharp edge. With \\(u\\) the length along the curve and \\(v\\) the distance along the tangent, \\(X=\\alpha(u)+v\\,\\alpha^\\prime(u)\\), and the lengths on this surface contain the curvature \\(\\kappa\\) of the curve but not its torsion.\n\nSo change the torsion and keep the curvature, and nothing on the sheet is stretched. A helix with \\(\\kappa=1.25\\) can be flattened into an arc of a circle of the same curvature, of radius \\(0.8\\), and the sheet of its tangents flattens with it. That is what the slider does. Apart from planes, every small piece of a smooth developable surface, away from special lines, is one of these three: cylinder, cone or tangent surface.",
+          "紙は曲げられますが、伸ばすことはできません。どんな形に曲げても、紙の各点はまっすぐなまま残った線の上にあり、その線に沿って接平面はずっと同じです。このような曲面を可展面といいます。\n\n試す：3 種類の紙それぞれで「広げる」を押し、曲げた紙の上で毎回測っているオレンジの線の長さに注目してください。\n\n最初の 2 つはおなじみです。長方形は円柱になります。扇形は円錐になり、母線の長さが \\(s\\)、底面の半径が \\(r\\) なら、扇形の弧が底面の円をちょうど一周するので、中心角は \\(360^\\circ\\,r/s\\) です。\n\n3 つ目が一般の場合です。空間の曲線をとり、その接線をすべて引きます。接線は、曲線を鋭い縁とする曲面を埋めつくします。\\(u\\) を曲線に沿った長さ、\\(v\\) を接線に沿った距離として \\(X=\\alpha(u)+v\\,\\alpha^\\prime(u)\\) と書くと、この曲面上の長さには曲線の曲率 \\(\\kappa\\) は現れますが、捩率は現れません。\n\nしたがって曲率を保ったまま捩率を変えれば、紙はどこも伸び縮みしません。\\(\\kappa=1.25\\) のらせんは、同じ曲率をもつ半径 \\(0.8\\) の円弧に平らにでき、接線の描く面も一緒に平らになります。スライダーはこれを行っています。平面を別にすれば、滑らかな可展面の小さな部分は、特別な線を除いて、円柱、円錐、接線曲面の 3 つのどれかです。"
+        ],
+        "formula": [
+          [
+            "Tangent surface",
+            "接線曲面",
+            "X(u,v)=\\alpha(u)+v\\,\\alpha^\\prime(u)"
+          ],
+          [
+            "Its lengths, free of torsion",
+            "長さ（捩率を含まない）",
+            "\\begin{aligned}ds^2&=(1+\\kappa^2v^2)\\,du^2\\\\&\\quad{}+2\\,du\\,dv+dv^2\\end{aligned}"
+          ],
+          [
+            "Curvature of a helix",
+            "らせんの曲率",
+            "\\kappa=\\frac r{r^2+h^2}"
+          ],
+          [
+            "Angle of the sector of a cone",
+            "円錐の展開図の中心角",
+            "\\Phi=360^\\circ\\cdot\\frac rs"
+          ],
+          [
+            "Developable",
+            "可展面の条件",
+            "\\det(\\alpha^\\prime,\\delta,\\delta^\\prime)=0\\iff K=0"
+          ]
+        ],
+        "example": [
+          "The helix here has radius \\(r=0.64\\) and climbs \\(h=0.32\\) per radian, so \\(\\kappa=0.64/(0.4096+0.1024)=1.25\\). One turn is \\(2\\pi\\sqrt{r^2+h^2}=4.496\\) long. Laid flat it becomes an arc of radius \\(0.8\\) and angle \\(4.496/0.8=5.620\\) radians, which is \\(322^\\circ\\). The gap of \\(38^\\circ\\) is what the climb used up.",
+          "このらせんは半径 \\(r=0.64\\)、1 ラジアンあたりの上りが \\(h=0.32\\) なので、\\(\\kappa=0.64/(0.4096+0.1024)=1.25\\) です。一巻きの長さは \\(2\\pi\\sqrt{r^2+h^2}=4.496\\) です。平らにすると半径 \\(0.8\\)、中心角 \\(4.496/0.8=5.620\\) ラジアン、つまり \\(322^\\circ\\) の円弧になります。足りない \\(38^\\circ\\) は、上るために使われた分です。"
+        ],
+        "caution": [
+          "Ruled does not mean developable. The surface of the first experiment and the roof of the third are made of straight lines, yet neither can be flattened. The test is whether the tangent plane stays put along each line. Real paper also has thickness and creases near the sharp edge, where the bending \\(\\tau/(\\kappa v)\\) grows without bound.",
+          "線織面なら可展面というわけではありません。1 番目の実験の曲面も 3 番目の屋根もまっすぐな線でできていますが、どちらも平らにはできません。見分け方は、各直線に沿って接平面が変わらないかどうかです。また本物の紙には厚みがあり、曲がり \\(\\tau/(\\kappa v)\\) が限りなく強くなる鋭い縁の近くでは折れてしまいます。"
+        ],
+        "question": [
+          "Why can the helix be flattened without stretching the sheet of its tangent lines?",
+          "らせんを平らにしても、接線の描く面が伸び縮みしないのはなぜですか？"
+        ],
+        "answer": [
+          "The metric of the tangent surface contains only the curvature \\(\\kappa\\) of the curve. Letting the torsion go to zero at constant \\(\\kappa\\) changes no length.",
+          "接線曲面の計量には曲線の曲率 \\(\\kappa\\) しか含まれません。\\(\\kappa\\) を一定にして捩率を \\(0\\) にしても、長さは何も変わらないからです。"
+        ],
+        "params": [
+          [
+            "kind",
+            "Sheet",
+            "紙",
+            0,
+            2,
+            1,
+            2,
+            [
+              [
+                "Cylinder",
+                "円柱"
+              ],
+              [
+                "Cone",
+                "円錐"
+              ],
+              [
+                "Tangents of a helix",
+                "らせんの接線"
+              ]
+            ]
+          ],
+          [
+            "s",
+            "Unrolled (0 rolled, 1 flat)",
+            "広げた割合（0 は丸めた状態、1 は平ら）",
+            0,
+            1,
+            0.01,
+            0
+          ],
+          [
+            "a",
+            "Point: which line",
+            "点の位置：どの線か",
+            0.02,
+            0.98,
+            0.01,
+            0.76
+          ],
+          [
+            "b",
+            "Point: place along the line",
+            "点の位置：線のどこか",
+            0.04,
+            1,
+            0.01,
+            0.6
+          ]
+        ],
+        "source": "T. Shifrin · Differential Geometry: A First Course in Curves and Surfaces, section 2.1",
+        "url": "https://www.math.uga.edu/sites/default/files/inline-files/ShifrinDiffGeo.pdf"
+      },
+      {
+        "id": "rs-saddle",
+        "title": [
+          "3. A saddle roof from straight beams",
+          "3. まっすぐな梁で作る鞍形の屋根"
+        ],
+        "body": [
+          "Raise two opposite corners of a square roof and lower the other two. The surface \\(z=hxy\\) that joins them curves up along one diagonal and down along the other. Yet if you hold \\(x\\) fixed, \\(z\\) is proportional to \\(y\\): a straight line. Hold \\(y\\) fixed and the same is true.\n\nTry: Slide the steel plate along the gold beam and read its angle, then raise the corner and do it again.\n\nSo the roof can be framed with two sets of straight beams. The surface is the hyperbolic paraboloid, and the sets of lines are its two families of rulings. Félix Candela built restaurants and churches in Mexico from thin concrete shells of this shape, cast on forms of straight boards.\n\nNow walk along one beam. The tangent plane contains the beam all the way, but it swings round it. At the middle of the beam it contains the direction of the other beams there, and after a distance \\(s\\) it has turned by the angle \\(\\varphi\\) with \\(\\tan\\varphi=s/p\\). The length \\(p\\) says how lazily it turns: at \\(s=p\\) it has done exactly \\(45^\\circ\\), and along the whole infinite line it would do \\(180^\\circ\\).\n\nMichel Chasles found in the 1830s that this law holds on every ruled surface that is not developable, with some \\(p\\) for each ruling. The curvature follows from it: \\(K=-p^2/(p^2+s^2)^2\\). It is strongest where the plane turns fastest, and it fades but never reaches zero.",
+          "正方形の屋根の向かい合う 2 つの角を上げ、残りの 2 つを下げます。これらをつなぐ曲面 \\(z=hxy\\) は、一方の対角線に沿って上へ、もう一方に沿って下へ曲がっています。ところが \\(x\\) を固定すると \\(z\\) は \\(y\\) に比例するので、直線です。\\(y\\) を固定しても同じです。\n\n試す：鋼の板を金色の梁に沿って滑らせて角度を読み、次に角を上げてもう一度試してください。\n\nしたがって、この屋根は 2 組のまっすぐな梁で骨組みを作れます。この曲面が双曲放物面で、2 組の直線がその 2 つの母線族です。フェリックス・キャンデラは、まっすぐな板で組んだ型枠にコンクリートを打ち、この形の薄い殻でメキシコにレストランや教会を建てました。\n\nでは 1 本の梁に沿って歩いてみます。接平面はどこでもこの梁を含みますが、梁のまわりに回っていきます。梁の中央では、そこを通るもう一方の梁の向きを含みます。そこから距離 \\(s\\) だけ進むと、\\(\\tan\\varphi=s/p\\) で決まる角 \\(\\varphi\\) だけ回っています。長さ \\(p\\) は回り方のゆるやかさを表します。\\(s=p\\) でちょうど \\(45^\\circ\\)、限りなく長い直線全体では \\(180^\\circ\\) 回ります。\n\n1830 年代にミシェル・シャールは、可展面でないどの線織面でも、母線ごとに決まる \\(p\\) についてこの法則が成り立つことを見つけました。曲率もここから \\(K=-p^2/(p^2+s^2)^2\\) と決まります。接平面が最も速く回るところで最も強く、遠ざかると弱まりますが、決して \\(0\\) にはなりません。"
+        ],
+        "formula": [
+          [
+            "The roof",
+            "屋根",
+            "z=h\\,x\\,y"
+          ],
+          [
+            "Twist length of the beam \\(x=x_0\\)",
+            "梁 \\(x=x_0\\) のねじれの長さ",
+            "p=\\frac1h+h\\,x_0^2"
+          ],
+          [
+            "Turn of the tangent plane",
+            "接平面の回転",
+            "\\tan\\varphi=\\frac sp"
+          ],
+          [
+            "Curvature along the beam",
+            "梁に沿った曲率",
+            "K=-\\frac{p^2}{(p^2+s^2)^2}"
+          ],
+          [
+            "The same at a point",
+            "点での値",
+            "K=-\\frac{h^2}{\\bigl(1+h^2(x^2+y^2)\\bigr)^2}"
+          ]
+        ],
+        "example": [
+          "With \\(h=0.8\\) and the beam \\(x_0=0.3\\), \\(p=1.25+0.8\\cdot0.09=1.322\\). The point \\(y=0.5\\) lies \\(s=0.5\\sqrt{1+0.24^2}=0.5142\\) along the beam. The plate has turned by \\(\\arctan(0.5142/1.322)=21.25^\\circ\\), and \\(K=-1.7477/(1.7477+0.2644)^2=-0.4317\\). The second formula gives the same: \\(0.64/(1+0.64\\cdot0.34)^2=0.4317\\).",
+          "\\(h=0.8\\)、梁 \\(x_0=0.3\\) では \\(p=1.25+0.8\\cdot0.09=1.322\\) です。点 \\(y=0.5\\) は梁の中央から \\(s=0.5\\sqrt{1+0.24^2}=0.5142\\) のところにあります。板は \\(\\arctan(0.5142/1.322)=21.25^\\circ\\) 回り、\\(K=-1.7477/(1.7477+0.2644)^2=-0.4317\\) です。2 つ目の式でも \\(0.64/(1+0.64\\cdot0.34)^2=0.4317\\) となり、一致します。"
+        ],
+        "caution": [
+          "The middle of a beam is where \\(y=0\\) here; on a general ruled surface the point from which \\(s\\) is measured, where the plane turns fastest, has to be found first. It is called the striction point. A roof also has to carry its weight: along one diagonal the shell acts as an arch, along the other as a hanging cable, and both push on the edges.",
+          "ここでは梁の中央は \\(y=0\\) ですが、一般の線織面では、\\(s\\) を測る起点となる点、つまり接平面が最も速く回る点をまず見つける必要があります。これを狭窄点といいます。また屋根は重さを支えなければなりません。一方の対角線に沿って殻はアーチとして、もう一方に沿って吊り橋の綱として働き、どちらも縁を押します。"
+        ],
+        "question": [
+          "Where along a beam has the tangent plane turned by exactly \\(45^\\circ\\)?",
+          "梁に沿って接平面がちょうど \\(45^\\circ\\) 回るのはどこですか？"
+        ],
+        "answer": [
+          "At the distance \\(s=p\\) from the middle, because \\(\\tan45^\\circ=1\\).",
+          "\\(\\tan45^\\circ=1\\) なので、中央から \\(s=p\\) だけ離れた点です。"
+        ],
+        "params": [
+          [
+            "h",
+            "Height of the raised corners \\(h\\)",
+            "上げた角の高さ \\(h\\)",
+            0,
+            1.2,
+            0.05,
+            0.8
+          ],
+          [
+            "x0",
+            "Which beam, \\(x_0\\)",
+            "梁の位置 \\(x_0\\)",
+            -1,
+            1,
+            0.05,
+            0.3
+          ],
+          [
+            "y",
+            "Plate: place along the beam \\(y\\)",
+            "板の位置：梁の上の \\(y\\)",
+            -1,
+            1,
+            0.05,
+            0.5
+          ],
+          [
+            "fam",
+            "Beams",
+            "梁",
+            0,
+            2,
+            1,
+            2,
+            [
+              [
+                "one set",
+                "1 組"
+              ],
+              [
+                "the other",
+                "もう 1 組"
+              ],
+              [
+                "both",
+                "両方"
+              ]
+            ]
+          ]
+        ],
+        "source": "T. Shifrin · Differential Geometry: A First Course in Curves and Surfaces, section 2.1",
+        "url": "https://www.math.uga.edu/sites/default/files/inline-files/ShifrinDiffGeo.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "rainbows-halos",
+    "title": [
+      "Rainbows and halos: angles written on the sky",
+      "虹と暈：空に描かれる角度"
+    ],
+    "description": [
+      "Stand with the Sun behind you and rain in front, and a colored arc appears at an angle of about \\(42^\\circ\\) from the shadow of your head. On another day thin, high cloud covers the Sun, and a pale ring surrounds it at \\(22^\\circ\\). Both angles are always the same. They are not properties of the cloud or the place but of two shapes, the sphere and the hexagon, and of how strongly water and ice bend light.\n\nA raindrop sends light in every direction, and so does an ice crystal. What makes a bow or a ring is that the angle through which light is turned has a smallest value. Near a smallest value a small change in where the ray enters hardly changes where it leaves, so rays pile up at that one angle and the sky is brightest there. The mathematics is that of a minimum, \\(D^\\prime=0\\).\n\nColor comes in because the refractive index of water and ice is a little larger for violet light than for red. Each color has its own angle, and the arcs of the different colors lie side by side.\n\nRené Descartes found the angle of the bow in 1637 by following many rays through one drop by hand. The experiments here do the same: rays through a drop, the bow as seen from a field, a hill and an aircraft, and sixty thousand ice crystals that fall every which way or lie flat in the air.",
+      "太陽を背にして雨の方を向くと、自分の頭の影から約 \\(42^\\circ\\) のところに色のついた弧が現れます。別の日には、薄く高い雲が太陽にかかり、\\(22^\\circ\\) のところに淡い輪ができます。どちらの角度もいつも同じです。雲や場所によって決まるのではなく、球と六角形という 2 つの形と、水や氷が光を曲げる強さで決まるからです。\n\n雨粒は光をあらゆる方向へ送ります。氷の結晶も同じです。それでも弧や輪ができるのは、光の曲がる角度に最小値があるからです。最小値の近くでは、光線の入る場所が少し変わっても出ていく向きはほとんど変わりません。そのため光線がその角度に集まり、空はそこで最も明るくなります。数学でいえば、極小の条件 \\(D^\\prime=0\\) です。\n\n色がつくのは、水と氷の屈折率が赤い光より紫の光でわずかに大きいからです。色ごとに角度が違い、それぞれの弧が並んで見えます。\n\nルネ・デカルトは 1637 年に、1 つの水滴を通る多数の光線を手で計算し、虹の角度を求めました。ここでの実験も同じことをします。水滴を通る光線、野原と丘と飛行機から見た虹、そして、あらゆる向きに、または水平に落ちる 6 万個の氷の結晶を通る光線です。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Refraction and reflection, Snell’s law; the minimum of a function; angles in space",
+      "屈折と反射、スネルの法則、関数の極小、空間の角度"
+    ],
+    "source": "R. Stull · Practical Meteorology, chapter 22, Atmospheric Optics",
+    "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch22-Optics.pdf",
+    "labs": [
+      {
+        "id": "rh-drop",
+        "title": [
+          "1. Through one drop, and why 42 degrees",
+          "1. 水滴の中の光と 42° の理由"
+        ],
+        "body": [
+          "Sunlight enters a round drop, bends, reflects from the back wall and bends again on the way out. The only thing that differs from ray to ray is how far from the middle it enters. Call that height \\(b\\), with the radius of the drop as \\(1\\).\n\nTry: Drag the gold knob slowly from the middle of the drop to its edge, and watch the outgoing ray swing out to \\(42^\\circ\\) and come back.\n\nAt the surface \\(\\sin i=b\\) and, by Snell's law, \\(\\sin r=b/n\\). Entering and leaving each turn the ray by \\(i-r\\), and the reflection turns it by \\(180^\\circ-2r\\). The sum is \\(D=180^\\circ+2i-4r\\), so the ray leaves at \\(180^\\circ-D=4r-2i\\) from the direction away from the Sun.\n\nThis angle grows with \\(b\\), reaches a largest value, and falls again. At the turning point many neighboring rays leave together, and that is the bow. Setting the derivative to zero gives \\(\\cos i=\\sqrt{(n^2-1)/3}\\). For red light it happens at \\(b=0.86\\) and the angle is \\(42.3^\\circ\\); for violet, with its larger index, \\(40.4^\\circ\\).\n\nLight that reflects twice makes the second bow. Its angle has a smallest value instead of a largest one, \\(50.5^\\circ\\) for red, so its colors run the other way and the sky between the two bows gets no light from either. This darker band is named after Alexander of Aphrodisias, who described it around the year 200.",
+          "太陽の光は丸い水滴に入って曲がり、奥の壁で反射し、出るときにまた曲がります。光線ごとに違うのは、中心からどれだけ離れて入るかだけです。水滴の半径を \\(1\\) として、この高さを \\(b\\) とします。\n\n試す：金色のつまみを水滴の中央から縁までゆっくり動かし、出ていく光線が \\(42^\\circ\\) まで開いてから戻るようすを見てください。\n\n表面では \\(\\sin i=b\\) で、スネルの法則から \\(\\sin r=b/n\\) です。入るときと出るときに光線はそれぞれ \\(i-r\\) だけ曲がり、反射で \\(180^\\circ-2r\\) だけ曲がります。合計は \\(D=180^\\circ+2i-4r\\) なので、光線は太陽と反対の方向から \\(180^\\circ-D=4r-2i\\) の角度で出ていきます。\n\nこの角度は \\(b\\) とともに大きくなり、最大値に達してから小さくなります。折り返しのところでは、隣り合う多くの光線がそろって出ていきます。これが虹です。微分を \\(0\\) とおくと \\(\\cos i=\\sqrt{(n^2-1)/3}\\) が得られます。赤い光では \\(b=0.86\\) で起こり、角度は \\(42.3^\\circ\\) です。屈折率の大きい紫の光では \\(40.4^\\circ\\) です。\n\n2 回反射した光は副虹を作ります。こちらの角度には最大値ではなく最小値があり、赤で \\(50.5^\\circ\\) です。そのため色の順が逆になり、2 つの虹の間の空にはどちらの光も届きません。この暗い帯は、200 年ごろにこれを記したアフロディシアスのアレクサンドロスにちなんで名づけられています。"
+        ],
+        "formula": [
+          [
+            "Snell’s law at the surface",
+            "表面でのスネルの法則",
+            "\\sin i=b,\\qquad \\sin r=\\frac bn"
+          ],
+          [
+            "Total turn, \\(k\\) reflections",
+            "全体の曲がり（反射 \\(k\\) 回）",
+            "D=2(i-r)+k\\,(180^\\circ-2r)"
+          ],
+          [
+            "Turning ray",
+            "折り返す光線",
+            "\\cos i=\\sqrt{\\frac{n^2-1}{k\\,(k+2)}}"
+          ],
+          [
+            "Main bow, from the antisolar point",
+            "主虹の角度（対日点から）",
+            "\\theta_1=4r-2i"
+          ],
+          [
+            "Second bow",
+            "副虹の角度",
+            "\\theta_2=180^\\circ+2i-6r"
+          ]
+        ],
+        "example": [
+          "For red light, \\(n=1.3315\\). The turning ray has \\(\\cos i=\\sqrt{0.77289/3}=0.50757\\), so \\(i=59.50^\\circ\\) and \\(b=\\sin i=0.8616\\). Inside, \\(\\sin r=0.8616/1.3315=0.6471\\) gives \\(r=40.32^\\circ\\). The bow stands at \\(4\\cdot40.32^\\circ-2\\cdot59.50^\\circ=42.3^\\circ\\). For violet, \\(n=1.3446\\) gives \\(40.4^\\circ\\): the bow is \\(1.9^\\circ\\) wide.",
+          "赤い光では \\(n=1.3315\\) です。折り返す光線は \\(\\cos i=\\sqrt{0.77289/3}=0.50757\\) なので、\\(i=59.50^\\circ\\)、\\(b=\\sin i=0.8616\\) です。中では \\(\\sin r=0.8616/1.3315=0.6471\\) から \\(r=40.32^\\circ\\) です。虹の角度は \\(4\\cdot40.32^\\circ-2\\cdot59.50^\\circ=42.3^\\circ\\) となります。紫では \\(n=1.3446\\) から \\(40.4^\\circ\\) で、虹の幅は \\(1.9^\\circ\\) です。"
+        ],
+        "caution": [
+          "Rays are a good picture for drops of rain, which are a millimeter or so across. In fog the drops are so small that light spreads out as a wave, the colors overlap, and the bow turns broad and white. Large drops are also flattened as they fall, which changes the bow slightly. The brightness here counts rays and the light lost at each surface, not the wave ripples just inside the bow.",
+          "光線の考え方は、直径 1 ミリ前後の雨粒にはよく合います。霧の粒はとても小さく、光が波として広がるため、色が重なって幅の広い白い虹になります。大きな雨粒は落ちるときに平たくなり、虹が少し変わります。ここでの明るさは、光線の数と各表面で失われる光を数えたもので、虹のすぐ内側にできる波の縞は含みません。"
+        ],
+        "question": [
+          "Why is the sky brighter inside the main bow than just outside it?",
+          "主虹の内側の空が、すぐ外側より明るいのはなぜですか？"
+        ],
+        "answer": [
+          "Light that is reflected once leaves at every angle from \\(0^\\circ\\) up to about \\(42^\\circ\\), and at none beyond it.",
+          "1 回反射した光は \\(0^\\circ\\) から約 \\(42^\\circ\\) までのすべての角度に出ていきますが、それより外には出ていかないからです。"
+        ],
+        "params": [
+          [
+            "b",
+            "Height of entry \\(b\\)",
+            "入る高さ \\(b\\)",
+            0,
+            0.995,
+            0.005,
+            0.86
+          ],
+          [
+            "k",
+            "Reflections inside",
+            "中での反射",
+            1,
+            2,
+            1,
+            1,
+            [
+              [
+                "one",
+                "1 回"
+              ],
+              [
+                "two",
+                "2 回"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "Color, wavelength (µm)",
+            "色（波長、µm）",
+            0.4,
+            0.7,
+            0.01,
+            0.7
+          ],
+          [
+            "show",
+            "Show",
+            "表示",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "one ray",
+                "光線 1 本"
+              ],
+              [
+                "a beam",
+                "光の束"
+              ],
+              [
+                "the cone",
+                "円錐"
+              ]
+            ]
+          ]
+        ],
+        "source": "R. Stull · Practical Meteorology, chapter 22, Atmospheric Optics",
+        "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch22-Optics.pdf"
+      },
+      {
+        "id": "rh-sky",
+        "title": [
+          "2. Where the bow stands in the sky",
+          "2. 虹は空のどこに見えるか"
+        ],
+        "body": [
+          "Every drop in the sky sends out its own cone of red light and its own cone of violet. You see a drop shine red only if your eye happens to lie on its red cone, that is, if the drop stands \\(42.3^\\circ\\) away from the point opposite the Sun. All such drops together form a circle round the shadow of your head.\n\nTry: Drag the Sun down to the horizon and then up past \\(42^\\circ\\), and compare the field with the aircraft.\n\nOn level ground most of that circle is hidden. The point opposite the Sun is as far below the horizon as the Sun is above it, so the top of the bow stands at \\(42.3^\\circ-h\\). A low Sun gives a tall bow. At sunset it is a half circle. With the Sun higher than \\(42.3^\\circ\\) there is no bow to be seen from flat ground, which is why summer rainbows come in the morning and late afternoon.\n\nWhat hides the rest is only the ground. From a hilltop you look down into rain that fills a valley, and the arc continues below the horizon. From an aircraft nothing is in the way and the rainbow is a full ring, with the shadow of the aircraft at its center.\n\nThe bow has no place. Two people side by side see light from different drops, and nobody can walk to its foot.",
+          "空の雨粒はどれも、赤い光の円錐と紫の光の円錐を 1 つずつ送り出しています。ある雨粒が赤く光って見えるのは、あなたの目がその赤い円錐の上にあるとき、つまり雨粒が太陽の反対側の点から \\(42.3^\\circ\\) 離れているときだけです。そのような雨粒を集めると、頭の影を中心とする円になります。\n\n試す：太陽を地平線まで下げ、次に \\(42^\\circ\\) より高く上げて、野原と飛行機を比べてください。\n\n平らな地面の上では、この円の大部分が隠れます。太陽の反対側の点は、太陽が地平線の上にあるのと同じ角度だけ下にあるので、虹の頂上の高さは \\(42.3^\\circ-h\\) です。太陽が低いほど虹は高くなり、日没には半円になります。太陽が \\(42.3^\\circ\\) より高いと、平らな地面からは虹が見えません。夏の虹が朝と夕方に現れるのはこのためです。\n\n残りを隠しているのは地面だけです。丘の上から谷に降る雨を見下ろすと、弧は地平線の下まで続きます。飛行機からは何もさえぎるものがなく、虹は完全な輪になり、その中心に飛行機の影があります。\n\n虹には場所がありません。並んで立つ 2 人は別々の雨粒の光を見ていて、虹のふもとまで歩いていくことは誰にもできません。"
+        ],
+        "formula": [
+          [
+            "Top of the bow",
+            "虹の頂上",
+            "\\text{top}=\\theta-h"
+          ],
+          [
+            "Direction at the angle \\(\\omega\\) round the bow",
+            "虹に沿った角 \\(\\omega\\) の方向",
+            "\\begin{aligned}\\sin(\\text{height})&=\\cos h\\sin\\theta\\cos\\omega\\\\&\\quad{}-\\sin h\\cos\\theta\\end{aligned}"
+          ],
+          [
+            "Share of the circle above level ground",
+            "平らな地面の上に見える割合",
+            "\\frac1\\pi\\arccos\\frac{\\tan h}{\\tan\\theta}"
+          ],
+          [
+            "Angles for red light",
+            "赤い光の角度",
+            "\\theta_1=42.3^\\circ,\\qquad\\theta_2=50.5^\\circ"
+          ]
+        ],
+        "example": [
+          "The Sun stands at \\(h=20^\\circ\\). The top of the main bow is at \\(42.3^\\circ-20^\\circ=22.3^\\circ\\), and the top of the second at \\(50.5^\\circ-20^\\circ=30.5^\\circ\\). On flat ground the visible share is \\(\\arccos(0.36397/0.90987)/\\pi=\\arccos(0.4000)/\\pi=0.369\\): a little over a third of the circle. From the hilltop, with 25° of downward view, it is \\(59\\%\\).",
+          "太陽の高さが \\(h=20^\\circ\\) のとき、主虹の頂上は \\(42.3^\\circ-20^\\circ=22.3^\\circ\\)、副虹の頂上は \\(50.5^\\circ-20^\\circ=30.5^\\circ\\) です。平らな地面の上で見える割合は \\(\\arccos(0.36397/0.90987)/\\pi=\\arccos(0.4000)/\\pi=0.369\\) で、円の 3 分の 1 を少し超えます。25° 下まで見下ろせる丘の上からは \\(59\\%\\) です。"
+        ],
+        "caution": [
+          "The computed sky shows rain everywhere at equal strength. A real shower covers only part of the view, so often one leg of the bow is bright and the rest is missing. Rain close to you shows a bow too, even below the horizon: watch the spray of a garden hose. The brightness against the background is a choice of this picture and depends on the weather.",
+          "計算した空では、雨がどこにも同じ強さで降っています。本物のにわか雨は視野の一部だけを覆うので、虹の片足だけが明るく、残りが見えないこともよくあります。近くの水滴も虹を見せ、それは地平線の下にも現れます。庭のホースのしぶきで確かめられます。背景に対する明るさはこの図で選んだもので、実際には天気によって変わります。"
+        ],
+        "question": [
+          "The Sun is 30 degrees above the horizon. How high is the top of the main bow?",
+          "太陽の高さが 30 度のとき、主虹の頂上の高さはいくらですか？"
+        ],
+        "answer": [
+          "\\(42.3^\\circ-30^\\circ=12.3^\\circ\\).",
+          "\\(42.3^\\circ-30^\\circ=12.3^\\circ\\) です。"
+        ],
+        "params": [
+          [
+            "h",
+            "Height of the Sun (°)",
+            "太陽の高さ（°）",
+            0,
+            60,
+            1,
+            20
+          ],
+          [
+            "view",
+            "You are",
+            "いる場所",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "in a field",
+                "野原"
+              ],
+              [
+                "on a hilltop",
+                "丘の上"
+              ],
+              [
+                "in an aircraft",
+                "飛行機"
+              ]
+            ]
+          ]
+        ],
+        "source": "R. Stull · Practical Meteorology, chapter 22, Atmospheric Optics",
+        "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch22-Optics.pdf"
+      },
+      {
+        "id": "rh-halo",
+        "title": [
+          "3. Ice crystals: rings and sun dogs",
+          "3. 氷の結晶が作る輪と幻日"
+        ],
+        "body": [
+          "High, thin clouds are made of small ice crystals, and most of them are six-sided prisms. A ray that enters one side and leaves through the side after next has passed through a wedge of \\(60^\\circ\\). A ray that uses the flat end and a side has passed through one of \\(90^\\circ\\).\n\nTry: Turn the crystal until the bend is smallest, then lower the wobble to a few degrees and watch the ring break up into two bright spots.\n\nA wedge bends light least when the ray crosses it symmetrically. Then \\(r=A/2\\) inside, and the bend is \\(2\\arcsin(n\\sin\\frac A2)-A\\). For ice this is \\(21.7^\\circ\\) with \\(A=60^\\circ\\) and \\(45.3^\\circ\\) with \\(A=90^\\circ\\). Crystals lying every which way send light at all larger angles, never at smaller ones. So a ring appears with a sharp, reddish inner edge and a dark sky inside it.\n\nFlat plates behave differently. Like falling leaves, they settle with their large faces level, and then only their upright sides can act as the wedge. The ring thins out and its light gathers left and right of the Sun, at the Sun's own height: the sun dogs. The light passes the plate at a slant, which works like a larger index, so the dogs drift away from the ring as the Sun climbs.\n\nThe picture of the sky is computed, not drawn: each ray is followed through a whole prism until it comes out. With flat plates and the Sun below about \\(32^\\circ\\), a small bright arc also appears high above the Sun. Nobody put it there. It is light that enters the top of a plate and leaves through a side, the circumzenithal arc.",
+          "高いところの薄い雲は小さな氷の結晶でできていて、その多くは六角柱です。1 つの側面から入り、1 つ飛ばした側面から出る光線は、\\(60^\\circ\\) のくさびを通ったことになります。平らな端の面と側面を使う光線は、\\(90^\\circ\\) のくさびを通っています。\n\n試す：曲がりが最も小さくなるまで結晶を回し、次に揺れを数度まで下げて、輪が 2 つの明るい点に分かれるようすを見てください。\n\nくさびは、光線が左右対称に通るときに光を最も小さく曲げます。このとき中では \\(r=A/2\\) で、曲がりは \\(2\\arcsin(n\\sin\\frac A2)-A\\) です。氷では \\(A=60^\\circ\\) で \\(21.7^\\circ\\)、\\(A=90^\\circ\\) で \\(45.3^\\circ\\) になります。あらゆる向きの結晶は、これより大きいすべての角度へ光を送りますが、小さい角度へは決して送りません。そのため、くっきりした赤みのある内縁と、その内側の暗い空をもつ輪が現れます。\n\n平らな板状の結晶は違うふるまいをします。落ち葉のように広い面を水平にして落ちるので、くさびとして働けるのは立った側面だけです。輪は薄れ、光は太陽の左右、太陽と同じ高さに集まります。これが幻日です。光は板を斜めに通り、屈折率が大きくなったのと同じ効果が出るので、太陽が高くなるほど幻日は輪から離れていきます。\n\n空の図は描いたものではなく、計算したものです。光線を 1 本ずつ、角柱から出るまで追いかけています。板状の結晶で太陽が約 \\(32^\\circ\\) より低いときには、太陽のずっと上に小さな明るい弧も現れます。わざと描いたのではありません。板の上面から入って側面から出た光で、環天頂アークといいます。"
+        ],
+        "formula": [
+          [
+            "Through a wedge of angle \\(A\\)",
+            "角 \\(A\\) のくさびを通る光",
+            "D=i+e-A"
+          ],
+          [
+            "Least bend",
+            "最小の曲がり",
+            "D_{\\min}=2\\arcsin\\!\\Bigl(n\\sin\\frac A2\\Bigr)-A"
+          ],
+          [
+            "Light gets through only if",
+            "光が通り抜ける条件",
+            "n\\sin\\frac A2\\le1"
+          ],
+          [
+            "Index for a slanting ray",
+            "斜めの光線に対する屈折率",
+            "n_h=\\frac{\\sqrt{n^2-\\sin^2h}}{\\cos h}"
+          ]
+        ],
+        "example": [
+          "Take red light in ice, \\(n=1.3078\\). For the \\(60^\\circ\\) wedge, \\(n\\sin30^\\circ=0.6539\\) and \\(\\arcsin0.6539=40.84^\\circ\\), so \\(D_{\\min}=81.67^\\circ-60^\\circ=21.67^\\circ\\). For \\(90^\\circ\\), \\(n\\sin45^\\circ=0.9247\\), \\(\\arcsin0.9247=67.63^\\circ\\), and \\(D_{\\min}=45.26^\\circ\\). For faces at \\(120^\\circ\\), \\(n\\sin60^\\circ=1.13>1\\): no light gets through two neighboring sides.",
+          "氷の中の赤い光では \\(n=1.3078\\) です。\\(60^\\circ\\) のくさびでは \\(n\\sin30^\\circ=0.6539\\)、\\(\\arcsin0.6539=40.84^\\circ\\) なので、\\(D_{\\min}=81.67^\\circ-60^\\circ=21.67^\\circ\\) です。\\(90^\\circ\\) では \\(n\\sin45^\\circ=0.9247\\)、\\(\\arcsin0.9247=67.63^\\circ\\) で、\\(D_{\\min}=45.26^\\circ\\) です。\\(120^\\circ\\) をなす隣り合う側面では \\(n\\sin60^\\circ=1.13>1\\) となり、光は通り抜けられません。"
+        ],
+        "caution": [
+          "Never look at the Sun to find a halo: cover it with a building or your hand. The crystals here are perfect prisms, short ones for the random case and thin plates for the flat one. Real clouds mix shapes, sizes and wobbles, and long columns that float level add more arcs. The brightness is compressed so that faint and strong parts show together.",
+          "暈を探すときに太陽を直接見てはいけません。建物や手で太陽を隠してください。ここでの結晶は完全な角柱で、向きがばらばらの場合は短い柱、水平の場合は薄い板にしています。本物の雲ではいろいろな形、大きさ、揺れ方が混ざり、水平に浮かぶ長い柱はさらに別の弧を加えます。明るさは、弱い部分と強い部分が一緒に見えるように縮めてあります。"
+        ],
+        "question": [
+          "Why is the inner edge of the ring red?",
+          "輪の内縁が赤いのはなぜですか？"
+        ],
+        "answer": [
+          "Ice has its smallest refractive index for red light, so red has the smallest least bend and reaches closest to the Sun.",
+          "氷の屈折率は赤い光で最も小さいので、赤の最小の曲がりが最も小さく、太陽に最も近いところまで届くからです。"
+        ],
+        "params": [
+          [
+            "faces",
+            "Faces used",
+            "使う面",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "two sides, 60°",
+                "側面どうし 60°"
+              ],
+              [
+                "top and side, 90°",
+                "上面と側面 90°"
+              ]
+            ]
+          ],
+          [
+            "i",
+            "Angle of incidence \\(i\\) (°)",
+            "入射角 \\(i\\)（°）",
+            5,
+            89,
+            0.5,
+            41
+          ],
+          [
+            "h",
+            "Height of the Sun (°)",
+            "太陽の高さ（°）",
+            0,
+            50,
+            1,
+            15
+          ],
+          [
+            "w",
+            "Wobble of the crystals (°; 90: every which way)",
+            "結晶の揺れ（°、90 はあらゆる向き）",
+            1,
+            90,
+            1,
+            90
+          ]
+        ],
+        "source": "R. Stull · Practical Meteorology, chapter 22, Atmospheric Optics",
+        "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch22-Optics.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "wankel-engines",
+    "title": [
+      "The Wankel engine: a triangle turning in a pinched oval",
+      "ヴァンケルエンジン：くびれた楕円の中で回る三角形"
+    ],
+    "description": [
+      "Most engines turn an up-and-down motion into a rotation. Felix Wankel wanted one in which nothing goes up and down. In his engine a rounded triangle turns inside a housing shaped like a pinched oval. Its three corners stay on the wall the whole time, and the three spaces between the triangle and the wall grow and shrink twice while the triangle turns once.\n\nThose three spaces do what the cylinder of a piston engine does: draw in the mixture, compress it, burn it, push it out. There are no valves and no connecting rods. The corners of the triangle open and close holes in the wall, and an off-center disc on the shaft is the crank.\n\nThe first test engine of this kind ran in 1957 at NSU in Germany, and the layout with a fixed housing that was later built in cars, developed by Hanns Dieter Paschke, ran in 1958. Mazda built such engines for decades. The one shown here has the proportions of Mazda's 13B, with \\(654\\) cubic centimeters swept by each space of each rotor.\n\nEverything about the engine follows from one curve. The first experiment takes the engine apart, the second draws the curve with a rolling gear and shows how its proportions limit the engine, and the third follows the pressure in the gas to the pull on the shaft.",
+      "ほとんどのエンジンは、往復運動を回転に変えています。フェリクス・ヴァンケルは、往復するもののないエンジンを作ろうとしました。彼のエンジンでは、丸みのある三角形が、くびれた楕円の形をしたハウジングの中で回ります。3 つの角はいつも壁に接していて、三角形と壁の間の 3 つの空間は、三角形が 1 回転する間に 2 回ずつ膨らんでは縮みます。\n\nこの 3 つの空間が、ピストンエンジンのシリンダーと同じ仕事をします。混合気を吸い込み、圧縮し、燃やし、押し出します。バルブもコネクティングロッドもありません。三角形の角が壁の穴を開閉し、軸についた中心のずれた円板がクランクの役目をします。\n\nこの種の最初の試験エンジンは 1957 年にドイツの NSU で動きました。のちに自動車に使われた、ハウジングを固定する形式はハンス・ディーター・パシュケが開発し、1958 年に動きました。マツダは何十年にもわたってこのエンジンを作りました。ここに示すのはマツダ 13B と同じ寸法のもので、ローター 1 個の各空間の排気量は \\(654\\) 立方センチメートルです。\n\nこのエンジンのすべては 1 本の曲線から決まります。1 番目の実験ではエンジンを開いて中を見ます。2 番目では転がる歯車で曲線を描き、その割合がエンジンをどう制約するかを調べます。3 番目ではガスの圧力から軸を回す力までをたどります。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Circles and angles, parametric curves; the four strokes of a piston engine; pressure and work",
+      "円と角度、媒介変数で表された曲線、ピストンエンジンの 4 行程、圧力と仕事"
+    ],
+    "source": "D. H. Nash · Rotary Engine Geometry, Mathematics Magazine 50 (1977)",
+    "url": "https://www.academia.edu/47756017/Rotary_Engine_Geometry",
+    "labs": [
+      {
+        "id": "wk-engine",
+        "title": [
+          "1. Four strokes at three faces",
+          "1. 3 つの面で進む 4 つの行程"
+        ],
+        "body": [
+          "Look at the rotor's three faces. Each one closes off its own space, and at any moment the three spaces are at different points of the cycle. While one draws in fresh mixture, the next is compressing and the third is burning or pushing out.\n\nTry: Press Run it and follow one color round the housing, then switch to one chamber and watch it take \\(1080^\\circ\\) of shaft for the whole cycle.\n\nThe shaft turns three times while the rotor turns once. That follows from the gears. The ring gear in the rotor has \\(3\\) teeth for every \\(2\\) on the fixed gear, and it rolls round the fixed gear without slipping. While the center of the rotor goes once round, the rotor itself falls back by two thirds of a turn and so advances by one third.\n\nA face points up, down and sideways as the rotor turns, and its space is largest when it faces a long end of the housing and smallest when it faces a narrow side. With \\(\\theta\\) the direction of the face, the volume goes like \\(\\cos2\\theta\\): two swellings per turn of the rotor, which is exactly what four strokes need.\n\nEach face fires once per turn of the rotor, so there is one power stroke for every turn of the shaft. A single-cylinder four-stroke engine has one for every two turns. That is why a small Wankel engine gives so much power for its size.",
+          "ローターの 3 つの面を見てください。それぞれが自分の空間を区切っていて、どの瞬間にも 3 つの空間は別々の段階にあります。1 つが新しい混合気を吸い込む間に、次の空間は圧縮し、3 つ目は燃焼か排気をしています。\n\n試す：「回す」を押して 1 つの色を目で追い、次に 1 室だけの表示に切り替えて、全行程に軸の \\(1080^\\circ\\) がかかることを確かめてください。\n\nローターが 1 回転する間に、軸は 3 回転します。これは歯車から決まります。ローターの内歯車の歯数は固定歯車の \\(3/2\\) 倍で、固定歯車のまわりを滑らずに転がります。ローターの中心が 1 周する間に、ローター自身は 3 分の 2 回転だけ遅れるので、差し引き 3 分の 1 回転だけ進みます。\n\nローターが回ると面の向きが変わります。面がハウジングの長い方の端を向くとき空間は最も大きく、狭い側を向くとき最も小さくなります。面の向きを \\(\\theta\\) とすると、体積は \\(\\cos2\\theta\\) に従って変わります。ローター 1 回転に 2 回の膨らみがあり、4 行程にちょうど必要な回数です。\n\nどの面もローター 1 回転に 1 回点火するので、膨張行程は軸 1 回転に 1 回あります。単気筒の 4 ストロークエンジンでは 2 回転に 1 回です。小さなヴァンケルエンジンが大きさのわりに力を出すのはこのためです。"
+        ],
+        "formula": [
+          [
+            "Rotor and shaft",
+            "ローターと軸",
+            "\\text{rotor angle}=\\frac\\alpha3"
+          ],
+          [
+            "Direction of face \\(k\\)",
+            "面 \\(k\\) の向き",
+            "\\theta_k=\\frac{\\alpha+2\\pi k+\\pi}3"
+          ],
+          [
+            "Volume of its space",
+            "その空間の体積",
+            "V_k=V_{\\min}+\\frac{V_s}2\\,(1+\\cos2\\theta_k)"
+          ],
+          [
+            "Swept volume",
+            "排気量",
+            "V_s=3\\sqrt3\\,e\\,(R+a)\\,b"
+          ]
+        ],
+        "example": [
+          "The 13B has \\(e=15\\) mm, \\(R=103\\) mm, seals with a tip radius \\(a=2\\) mm and a rotor \\(b=80\\) mm wide. So \\(V_s=3\\sqrt3\\cdot15\\cdot105\\cdot80=654{,}700\\) mm³ \\(=654.7\\) cm³. Two rotors make the \\(1.3\\) liters on the badge. In two turns of the shaft, though, the engine takes in four such volumes, \\(2.6\\) liters, as much as a \\(2.6\\) liter piston engine does.",
+          "13B では \\(e=15\\) mm、\\(R=103\\) mm、シール先端の半径 \\(a=2\\) mm、ローターの幅 \\(b=80\\) mm です。したがって \\(V_s=3\\sqrt3\\cdot15\\cdot105\\cdot80=654{,}700\\) mm³ \\(=654.7\\) cm³ です。ローター 2 個で、カタログにある \\(1.3\\) リットルになります。ただし軸が 2 回転する間にこの体積を 4 回吸い込むので、吸気量は \\(2.6\\) リットルで、\\(2.6\\) リットルのピストンエンジンと同じです。"
+        ],
+        "caution": [
+          "The strokes are colored here as if each began and ended exactly at the largest or smallest volume. In a real engine the edges of the ports decide, and intake and exhaust overlap for a while. Many engines also take in the mixture through the side plates instead of the outer wall. The law for the volume is exact for sharp corners and good to about a tenth of a percent with rounded seals.",
+          "ここでは、各行程が最大・最小の体積でちょうど切り替わるように色を分けています。実際のエンジンでは吸排気口の縁の位置で決まり、吸気と排気がしばらく重なります。また、外側の壁ではなく側面の板から混合気を吸い込むエンジンも多くあります。体積の式は、角がとがっている場合は正確で、丸いシールの場合も誤差は約 0.1 パーセントです。"
+        ],
+        "question": [
+          "The shaft turns 6000 times a minute. How many power strokes a minute does one rotor give?",
+          "軸が毎分 6000 回転しています。1 つのローターの膨張行程は毎分何回ですか？"
+        ],
+        "answer": [
+          "\\(6000\\): one per turn of the shaft. The rotor itself turns only \\(2000\\) times a minute.",
+          "\\(6000\\) 回です。軸 1 回転に 1 回起こります。ローター自身は毎分 \\(2000\\) 回転しかしていません。"
+        ],
+        "params": [
+          [
+            "al",
+            "Shaft angle \\(\\alpha\\) (°)",
+            "軸の角度 \\(\\alpha\\)（°）",
+            0,
+            1080,
+            5,
+            60
+          ],
+          [
+            "show",
+            "Show",
+            "表示",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "all chambers",
+                "3 室すべて"
+              ],
+              [
+                "one chamber",
+                "1 室だけ"
+              ],
+              [
+                "the gears",
+                "歯車"
+              ]
+            ]
+          ]
+        ],
+        "source": "D. H. Nash · Rotary Engine Geometry, Mathematics Magazine 50 (1977)",
+        "url": "https://www.academia.edu/47756017/Rotary_Engine_Geometry"
+      },
+      {
+        "id": "wk-trochoid",
+        "title": [
+          "2. The curve and the triangle",
+          "2. 曲線と三角形"
+        ],
+        "body": [
+          "Fix a gear of radius \\(2e\\) and let a ring of inner radius \\(3e\\) roll round it. Weld an arm of length \\(R\\) to the ring and put a pen on its end. The pen draws a closed curve with two gentle dents: an epitrochoid. That is the shape of the housing.\n\nTry: Press Draw it, then make the throw \\(e\\) larger and watch the waist deepen, the seal lean further and the highest compression fall.\n\nOne pen would do, but three pens \\(120^\\circ\\) apart all draw the same curve, one behind the other. So a triangle with corners at the pens can turn with all three corners on the wall. Its sides are then bulged out as far as they can go without touching: they are the shape that the curve itself sweeps clear, seen from the rotor.\n\nOnly the ratio \\(K=R/e\\) matters for the shape. A small \\(K\\) gives deep dents and a large swept volume for the size, but the seal at the corner then leans far from square, up to \\(\\arcsin(3/K)\\), first to one side and then to the other. It must slide on the wall at that lean. A large \\(K\\) is easy on the seal and allows a high compression, but the engine becomes large for what it sweeps.\n\nThe engines that were built lie near \\(K=7\\). There the lean stays under \\(26^\\circ\\), and the shape alone could compress about eighteenfold. A pocket cut into each face brings that down to the nine or ten that gasoline can bear.",
+          "半径 \\(2e\\) の歯車を固定し、内側の半径が \\(3e\\) の輪をそのまわりに転がします。輪に長さ \\(R\\) の腕をつけ、先にペンを置きます。ペンは、2 か所がゆるやかにくぼんだ閉じた曲線を描きます。エピトロコイドです。これがハウジングの形になります。\n\n試す：「描く」を押し、次に偏心 \\(e\\) を大きくして、くびれが深くなり、シールの傾きが増え、最大の圧縮比が下がるようすを見てください。\n\nペンは 1 本でも足りますが、\\(120^\\circ\\) ずつ離した 3 本のペンは、前後して同じ曲線を描きます。したがって、ペンの位置を角とする三角形は、3 つの角をすべて壁につけたまま回れます。辺は、壁に触れない範囲でできるだけ外へ膨らませてあります。ローターから見て、曲線自身が通り過ぎたあとに残る形です。\n\n形を決めるのは比 \\(K=R/e\\) だけです。\\(K\\) が小さいと、くぼみが深く、大きさのわりに排気量が大きくなりますが、角のシールは壁に垂直な向きから最大 \\(\\arcsin(3/K)\\) まで、左右交互に大きく傾きます。シールは傾いたまま壁の上を滑らなければなりません。\\(K\\) が大きいとシールは楽で圧縮比も高くできますが、排気量のわりにエンジンが大きくなります。\n\n実際に作られたエンジンは \\(K=7\\) の近くにあります。傾きは \\(26^\\circ\\) 以下に収まり、形だけなら約 18 倍まで圧縮できます。それぞれの面にくぼみをつけて、ガソリンに合う 9 から 10 まで下げています。"
+        ],
+        "formula": [
+          [
+            "Path of a corner",
+            "角の描く曲線",
+            "\\begin{aligned}x&=e\\cos\\alpha+R\\cos\\tfrac\\alpha3\\\\y&=e\\sin\\alpha+R\\sin\\tfrac\\alpha3\\end{aligned}"
+          ],
+          [
+            "Height and width inside",
+            "内側の高さと幅",
+            "2(R+e+a),\\qquad 2(R-e+a)"
+          ],
+          [
+            "Greatest lean of a seal",
+            "シールの最大の傾き",
+            "\\varphi_{\\max}=\\arcsin\\frac{3e}R"
+          ],
+          [
+            "Point where the gears touch",
+            "歯車の接点",
+            "-2e\\,(\\cos\\alpha,\\ \\sin\\alpha)"
+          ]
+        ],
+        "example": [
+          "For \\(e=15\\) and \\(R=103\\), \\(K=6.87\\) and \\(\\varphi_{\\max}=\\arcsin(45/103)=25.9^\\circ\\). Inside, the housing is \\(2(103+15+2)=240\\) mm high and \\(2(103-15+2)=180\\) mm wide. Making the throw \\(e=17\\) would add \\(13\\%\\) to the swept volume, but the seals would lean by \\(29.7^\\circ\\) and the highest compression ratio would fall from \\(17.9\\) to \\(15.8\\).",
+          "\\(e=15\\)、\\(R=103\\) では \\(K=6.87\\)、\\(\\varphi_{\\max}=\\arcsin(45/103)=25.9^\\circ\\) です。ハウジングの内側は高さ \\(2(103+15+2)=240\\) mm、幅 \\(2(103-15+2)=180\\) mm です。偏心を \\(e=17\\) にすると排気量は \\(13\\%\\) 増えますが、シールの傾きは \\(29.7^\\circ\\) になり、最大の圧縮比は \\(17.9\\) から \\(15.8\\) に下がります。"
+        ],
+        "caution": [
+          "The compression ratio in the graph is a limit of geometry for sharp corners and no clearance. The gears here only keep the rotor in step: the force of the gas goes through the disc on the shaft, not through the teeth. In the figure the pen stands for the center of the rounded tip of a seal, and the wall lies a tip radius \\(a\\) outside its path.",
+          "グラフの圧縮比は、角がとがっていてすき間がない場合の幾何学的な上限です。歯車はローターの向きを保つだけで、ガスの力は歯ではなく軸の円板を通して伝わります。図のペンはシールの丸い先端の中心を表し、壁はその道筋から先端の半径 \\(a\\) だけ外側にあります。"
+        ],
+        "question": [
+          "What is the greatest lean of the seal when \\(K=6\\)?",
+          "\\(K=6\\) のとき、シールの最大の傾きはいくらですか？"
+        ],
+        "answer": [
+          "\\(\\arcsin(3/6)=30^\\circ\\).",
+          "\\(\\arcsin(3/6)=30^\\circ\\) です。"
+        ],
+        "params": [
+          [
+            "R",
+            "Arm of the rotor \\(R\\) (mm)",
+            "ローターの腕の長さ \\(R\\)（mm）",
+            80,
+            130,
+            1,
+            103
+          ],
+          [
+            "e",
+            "Throw of the shaft \\(e\\) (mm)",
+            "軸の偏心 \\(e\\)（mm）",
+            5,
+            17,
+            0.5,
+            15
+          ],
+          [
+            "b",
+            "Width \\(b\\) (mm)",
+            "幅 \\(b\\)（mm）",
+            40,
+            100,
+            1,
+            80
+          ],
+          [
+            "a",
+            "Tip radius of the seal \\(a\\) (mm)",
+            "シール先端の半径 \\(a\\)（mm）",
+            0,
+            5,
+            0.5,
+            2
+          ]
+        ],
+        "source": "D. H. Nash · Rotary Engine Geometry, Mathematics Magazine 50 (1977)",
+        "url": "https://www.academia.edu/47756017/Rotary_Engine_Geometry"
+      },
+      {
+        "id": "wk-cycle",
+        "title": [
+          "3. Pressure, torque and lost heat",
+          "3. 圧力、トルク、逃げる熱"
+        ],
+        "body": [
+          "Gas that is squeezed pushes back harder. While a space shrinks the shaft has to work on it; after ignition the pressure is several times higher at the same volume, and the gas gives back more than it took. The difference is the area of the loop in the diagram.\n\nTry: Press Run it with one rotor, then with two and three, and watch how the torque curve smooths out.\n\nIn the ideal cycle no heat leaves the gas on the way. With a compression ratio \\(r\\), the part of the heat that becomes work is \\(1-r^{-0.4}\\), whatever the amount of fuel. At \\(r=9\\) that is \\(58\\%\\).\n\nHow does pressure turn the shaft? The rotor sits on a disc whose center is off the axis by \\(e\\), and the push on a face, times that offset, is the torque. It is easier to count work: in a small turn \\(d\\alpha\\) the gas does the work \\(p\\,dV\\), so the torque is the sum of \\((p-p_0)\\,dV/d\\alpha\\) over the three spaces.\n\nA real Wankel engine reaches far less than the ideal, and one reason is visible in the figure. At ignition the gas lies in a long, flat, curved space with about twice the wall area of a piston chamber of the same volume. The walls are cooled, heat flows into them, and the flame dies near them, which leaves fuel unburned. This is the price for an engine with so few moving parts.",
+          "押し縮められた気体は、より強く押し返します。空間が縮む間、軸は気体に仕事をしなければなりません。点火のあとは同じ体積でも圧力が数倍になり、気体は受け取った以上の仕事を返します。その差が、図の輪の面積です。\n\n試す：まずローター 1 個で「回す」を押し、次に 2 個、3 個にして、トルクの曲線がなめらかになるようすを見てください。\n\n理想的なサイクルでは、途中で熱が気体から逃げません。圧縮比を \\(r\\) とすると、熱のうち仕事になる割合は、燃料の量によらず \\(1-r^{-0.4}\\) です。\\(r=9\\) では \\(58\\%\\) です。\n\n圧力はどのように軸を回すのでしょうか。ローターは、中心が軸から \\(e\\) だけずれた円板にはまっていて、面を押す力にこのずれを掛けたものがトルクになります。仕事で数える方が簡単です。軸がわずかに \\(d\\alpha\\) だけ回る間に気体は \\(p\\,dV\\) の仕事をするので、トルクは 3 つの空間についての \\((p-p_0)\\,dV/d\\alpha\\) の和です。\n\n実際のヴァンケルエンジンの効率は理想よりずっと低く、その理由の 1 つが図に見えています。点火のとき、気体は長く平たい曲がった空間にあり、壁の面積は同じ体積のピストン式の約 2 倍です。壁は冷やされているので熱が流れ込み、壁の近くでは炎が消えて燃料が燃え残ります。これが、動く部品がこれほど少ないエンジンの代償です。"
+        ],
+        "formula": [
+          [
+            "Ideal efficiency",
+            "理想的な効率",
+            "\\eta=1-r^{\\,1-\\gamma},\\qquad\\gamma=1.4"
+          ],
+          [
+            "Compression and expansion",
+            "圧縮と膨張",
+            "p\\,V^\\gamma=\\text{constant}"
+          ],
+          [
+            "Torque of one rotor",
+            "ローター 1 個のトルク",
+            "M=\\sum_{k=1}^3(p_k-p_0)\\,\\frac{dV_k}{d\\alpha}"
+          ],
+          [
+            "Rate of change of a volume",
+            "体積の変化率",
+            "\\frac{dV_k}{d\\alpha}=-\\frac{V_s}3\\sin2\\theta_k"
+          ],
+          [
+            "Mean torque of \\(N\\) rotors",
+            "ローター \\(N\\) 個の平均トルク",
+            "\\bar M=\\frac{N\\,W}{2\\pi}"
+          ]
+        ],
+        "example": [
+          "Take \\(r=9\\) with the intake at \\(1\\) bar and \\(300\\) K. Compression gives \\(9^{1.4}=21.7\\) bar and \\(300\\cdot9^{0.4}=722\\) K. If burning adds \\(1800\\) K at constant volume, the pressure rises to \\(21.7\\cdot2522/722=75.7\\) bar. The loop has the area \\(W=646\\) J. One rotor does this once per turn of the shaft, so the mean torque is \\(646/2\\pi=103\\) N·m.",
+          "\\(r=9\\)、吸気を \\(1\\) バール、\\(300\\) K とします。圧縮すると \\(9^{1.4}=21.7\\) バール、\\(300\\cdot9^{0.4}=722\\) K になります。燃焼で体積一定のまま \\(1800\\) K 上がるとすると、圧力は \\(21.7\\cdot2522/722=75.7\\) バールになります。輪の面積は \\(W=646\\) J です。1 個のローターは軸 1 回転に 1 回これを行うので、平均トルクは \\(646/2\\pi=103\\) N·m です。"
+        ],
+        "caution": [
+          "This is the ideal cycle: instant burning, no heat loss, no friction, no leaks past the seals. Measured engines reach roughly half of the ideal efficiency or less. The rise of \\(1800\\) K is a round number of the size found in gasoline engines. The comparison of wall areas uses a flat piston chamber with equal bore and stroke, and leaves out the pocket in the rotor.",
+          "これは理想的なサイクルです。燃焼は一瞬で、熱の損失も摩擦もシールからの漏れもありません。実測の効率は理想の半分程度か、それ以下です。\\(1800\\) K の温度上昇は、ガソリンエンジンで見られる大きさに合わせた切りのよい数です。壁面積の比較では、内径と行程が等しいピストンの平らな燃焼室を使い、ローターのくぼみは無視しています。"
+        ],
+        "question": [
+          "Why do two rotors run more smoothly than one?",
+          "ローターが 2 個だと 1 個よりなめらかに回るのはなぜですか？"
+        ],
+        "answer": [
+          "They are set half a turn apart, so one is in its power stroke while the other is compressing. The gaps in the torque of one are filled by the other.",
+          "半回転ずらして取りつけてあるので、一方が圧縮している間にもう一方が膨張行程にあり、トルクの谷を互いに埋め合うからです。"
+        ],
+        "params": [
+          [
+            "r",
+            "Compression ratio \\(r\\)",
+            "圧縮比 \\(r\\)",
+            7,
+            11,
+            0.1,
+            9
+          ],
+          [
+            "load",
+            "Throttle: intake pressure (bar)",
+            "スロットル：吸気圧（バール）",
+            0.3,
+            1,
+            0.05,
+            1
+          ],
+          [
+            "N",
+            "Rotors",
+            "ローターの数",
+            1,
+            3,
+            1,
+            2,
+            [
+              [
+                "1",
+                "1 個"
+              ],
+              [
+                "2",
+                "2 個"
+              ],
+              [
+                "3",
+                "3 個"
+              ]
+            ]
+          ],
+          [
+            "al",
+            "Shaft angle \\(\\alpha\\) (°)",
+            "軸の角度 \\(\\alpha\\)（°）",
+            0,
+            1080,
+            5,
+            150
+          ]
+        ],
+        "source": "D. H. Nash · Rotary Engine Geometry, Mathematics Magazine 50 (1977)",
+        "url": "https://www.academia.edu/47756017/Rotary_Engine_Geometry"
+      }
+    ]
   }
 ]

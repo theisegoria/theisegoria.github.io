@@ -403,6 +403,10 @@
     'piano-action': ['violins', 'acoustics', 'keyboard-switches'],
     'roller-coasters': ['non-inertial-frames', 'calculus-of-variations', 'friction'],
     'electrocardiogram': ['heart-lung-machines', 'blood-flow', 'vector-calculus'],
+    // Three new topics (December 28, 2026)
+    'ruled-surfaces': ['minimal-surfaces', 'projective-geometry', 'origami-mathematics'],
+    'rainbows-halos': ['asymptotic-methods', 'polarization-coherence', 'crystal-diffraction'],
+    'wankel-engines': ['thermodynamics', 'turbochargers', 'linkages'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -702,6 +706,10 @@
     'piano-action': ['linear-waves', 'linkages'],
     'roller-coasters': ['classical-mechanics', 'differential-geometry'],
     'electrocardiogram': ['electrostatics', 'neuron-biophysics', 'linear-algebra'], // Vectors and the dot product, electric potential, the action potential
+    // Three new topics (December 28, 2026)
+    'ruled-surfaces': ['differential-geometry', 'bilinear-forms'],
+    'rainbows-halos': ['optics', 'em-waves-in-media'],
+    'wankel-engines': ['piston-engines', 'gears-mechanisms'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();
