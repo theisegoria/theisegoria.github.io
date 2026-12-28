@@ -229,7 +229,8 @@ def home_section(page, ja):
     for g, en, j in groups:
         items = [e for e in DATA if e['group'] == g]
         names = [re.split('[:：]', e['title_ja' if ja else 'title'])[0].strip() for e in items]
-        d = ('・'.join(names[:3]) + 'ほか') if ja else (', '.join(names[:3]) + ', and more')
+        more = len(names) > 3
+        d = ('・'.join(names[:3]) + ('ほか' if more else '')) if ja else (', '.join(names[:3]) + (', and more' if more else ''))
         face = next((e for e in items if e['route'].strip('/') == FACE.get(g)), None) or next((e for e in items if (THUMBS / (e['route'].strip('/').replace('/', '-') + '.webp')).exists()), items[0])
         cards.append(f'<a href="{prefix}/math-encyclopedia/#{g}">{thumb(face, ja)}<span class="t">{esc(j if ja else en)}</span><span class="d">{esc(d)}</span></a>')
     n = len(groups)
