@@ -173,6 +173,11 @@
       if(!over)e.style.fontSize='13px';
     }
   }
-  function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}}
+  /* A reader who is following a course (assets/courses.js) gets its bar on the course's entry pages. Nobody else loads it. */
+  function course(){
+    if(!localStorage.getItem('isegoria.course')||window.self!==window.top||document.querySelector('script[src^="/assets/courses.js"]'))return;
+    const s=document.createElement('script');s.src='/assets/courses.js';document.head.append(s);
+  }
+  function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}try{course()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

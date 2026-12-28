@@ -371,6 +371,25 @@ the six newest entries by their `added` timestamp in the JSON. `integrate.py`
 stamps new kit topics; give a hand-added standalone entry an `added` value too,
 or it will never appear there. Do not hand-edit the block.
 
+## Courses
+
+`/math-encyclopedia/courses/` puts existing entries in teaching order: a list of courses, one page per course,
+and their Japanese editions. `tools/courses.json` is the one hand-written source (texts, `needs`, units of entry
+routes, `work` for the machines under "See it at work"); `python3 tools/build-courses.py` writes the pages,
+`courses.json` beside them and any missing sitemap URL. Then run `update-library.py`, `site-shell.py`,
+`track-pages.py` as usual.
+
+- **Order.** An entry may not come before something it builds on. The builder reads `PREREQ` in
+  `math-labs/graph.js` and stops with an error when a course breaks that. A prerequisite from outside the course and
+  the courses it needs is named on the step. `loose` lists prerequisites the entry's own page does not ask for.
+- **A new entry** joins a course by adding its route to a unit. The builder prints the entries that are in no course.
+  Rerun it after any change to an entry's title, description, figure or practice sets.
+- **Progress** is in the reader's browser only, in `assets/courses.js`: an entry is done when it is ticked
+  (`isegoria.courses.done`) or when each of its practice sets has a correct answer (`isegoria.practice.stats.<id>`).
+  Renaming a practice id loses readers' progress on it.
+- **The course bar** on an entry page appears only while the reader is following a course (`isegoria.course`);
+  `site-shell.js` loads the script then and not otherwise.
+
 ## Catalogue figures: light and dark
 
 Every encyclopedia entry has two figures, `assets/thumbs/<slug>.webp` and

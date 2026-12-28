@@ -1,0 +1,1849 @@
+{
+ "loose": {
+  "/ordinary-differential-equations/": [
+   "/complex-analysis/"
+  ],
+  "/linear-operators/": [
+   "/ordinary-differential-equations/"
+  ],
+  "/galois-theory/": [
+   "/complex-analysis/"
+  ],
+  "/group-theory/": [
+   "/number-theory/"
+  ],
+  "/continued-fractions/": [
+   "/dynamical-systems/"
+  ],
+  "/murrays-law/": [
+   "/optimization/"
+  ],
+  "/approximation-theory/": [
+   "/functional-analysis/",
+   "/numerical-analysis/"
+  ],
+  "/regular-polytopes/": [
+   "/group-actions/"
+  ],
+  "/linkages/": [
+   "/gears-mechanisms/"
+  ],
+  "/crystal-diffraction/": [
+   "/group-theory/",
+   "/symmetry-tilings/"
+  ],
+  "/angular-momentum-spin/": [
+   "/lie-groups/"
+  ],
+  "/variational-wkb/": [
+   "/asymptotic-methods/"
+  ],
+  "/density-matrix-decoherence/": [
+   "/statistical-mechanics/"
+  ],
+  "/mean-value-taylor/": [
+   "/limits-continuity/"
+  ],
+  "/topological-matter/": [
+   "/fibre-bundles/"
+  ],
+  "/magnetic-fusion/": [
+   "/nuclear-physics/"
+  ],
+  "/probability-inference/": [
+   "/combinatorics/"
+  ],
+  "/landmark-experiments/": [
+   "/nuclear-physics/"
+  ],
+  "/neuron-biophysics/": [
+   "/partial-differential-equations/"
+  ],
+  "/optimal-transport/": [
+   "/measure-theory/"
+  ]
+ },
+ "courses": [
+  {
+   "id": "proof-and-sets",
+   "track": "mathematics",
+   "level": "start",
+   "title": "Proof, sets and logic",
+   "title_ja": "証明・集合・論理",
+   "description": "How mathematicians write things down and settle an argument, then how large infinity can be and what proof itself can reach.",
+   "description_ja": "数学の書き方と論じ方から始め、無限の大きさ、そして証明そのものの限界へ進みます。",
+   "needs": [],
+   "face": "/proofs/",
+   "units": [
+    {
+     "title": "The language",
+     "title_ja": "数学の言葉",
+     "note": "Sets come first because every later definition is written in them; proof and finite counting follow.",
+     "note_ja": "後の定義はすべて集合の言葉で書かれるので、まず集合を学び、続いて証明と有限の対象の数え方へ進みます。",
+     "entries": [
+      "/set-theory/",
+      "/proofs/",
+      "/discrete-math/"
+     ]
+    },
+    {
+     "title": "Order and infinity",
+     "title_ja": "順序と無限",
+     "note": "Two ways to compare: which element comes first, and which set is larger.",
+     "note_ja": "どの元が先に来るか、どの集合が大きいか。比べ方の二つの見方です。",
+     "entries": [
+      "/order-theory/",
+      "/ordinals-cardinals/"
+     ]
+    },
+    {
+     "title": "What proof can reach",
+     "title_ja": "証明が届く範囲",
+     "note": "A Turing machine makes “procedure” exact, and then some questions turn out to have none.",
+     "note_ja": "チューリング機械で「手続き」を厳密にすると、手続きの存在しない問いが見えてきます。",
+     "entries": [
+      "/logic-computability/",
+      "/first-order-logic/"
+     ]
+    }
+   ],
+   "work": [
+    "/difference-engine/"
+   ]
+  },
+  {
+   "id": "calculus",
+   "track": "mathematics",
+   "level": "start",
+   "title": "Calculus",
+   "title_ja": "微積分",
+   "description": "Limits, derivatives and integrals in one variable, then the same three ideas in the plane and in space.",
+   "description_ja": "一変数の極限・微分・積分を学び、同じ三つの考えを平面と空間へ広げます。",
+   "needs": [],
+   "face": "/calculus/",
+   "units": [
+    {
+     "title": "One variable",
+     "title_ja": "一変数",
+     "note": "The fundamental theorem joins derivatives to integrals; series and Taylor polynomials then turn functions into sums.",
+     "note_ja": "微分積分学の基本定理が微分と積分を結び、級数とテイラー多項式が関数を和に書き換えます。",
+     "entries": [
+      "/calculus/",
+      "/sequences-series/",
+      "/inequalities/",
+      "/mean-value-taylor/"
+     ]
+    },
+    {
+     "title": "Vectors and matrices",
+     "title_ja": "ベクトルと行列",
+     "note": "In several variables the derivative is a matrix, so linear algebra comes before it.",
+     "note_ja": "多変数の微分は行列になるので、先に線形代数を見ておきます。",
+     "entries": [
+      "/linear-algebra/"
+     ]
+    },
+    {
+     "title": "Several variables",
+     "title_ja": "多変数",
+     "note": "Fields and flux give the pictures; the derivative as a linear map and the Jacobian make them exact.",
+     "note_ja": "場と流束で直観をつかみ、線形写像としての微分とヤコビアンでそれを厳密にします。",
+     "entries": [
+      "/vector-calculus/",
+      "/multivariable-differentiation/",
+      "/multiple-integrals/",
+      "/explore/jacobians-wronskians-hessians.html"
+     ]
+    }
+   ],
+   "work": [
+    "/roller-coasters/",
+    "/car-suspension/"
+   ]
+  },
+  {
+   "id": "linear-algebra",
+   "track": "mathematics",
+   "level": "start",
+   "title": "Linear algebra",
+   "title_ja": "線形代数",
+   "description": "Vectors, maps and the directions a map leaves alone, from the first matrix to Jordan form and quaternions.",
+   "description_ja": "ベクトルと写像、そして写像が向きを変えない方向。最初の行列からジョルダン標準形と四元数までを扱います。",
+   "needs": [],
+   "face": "/linear-algebra/",
+   "units": [
+    {
+     "title": "Maps and measurements",
+     "title_ja": "写像と計量",
+     "note": "A matrix is a map written in a basis; a bilinear form is what lets you speak of length and angle.",
+     "note_ja": "行列は基底で書いた写像であり、双線形形式があって初めて長さと角度を語れます。",
+     "entries": [
+      "/linear-algebra/",
+      "/bilinear-forms/"
+     ]
+    },
+    {
+     "title": "The structure of one map",
+     "title_ja": "一つの写像の構造",
+     "note": "When eigenvectors run short, Jordan and rational canonical forms say exactly what is left.",
+     "note_ja": "固有ベクトルが足りないとき、残りの構造を正確に述べるのがジョルダン標準形と有理標準形です。",
+     "entries": [
+      "/linear-operators/",
+      "/canonical-forms/"
+     ]
+    },
+    {
+     "title": "Products of spaces",
+     "title_ja": "空間の積",
+     "note": "Tensors and quaternions extend the same algebra to volumes and to rotations.",
+     "note_ja": "テンソルと四元数は、同じ代数を体積と回転へ広げます。",
+     "entries": [
+      "/multilinear-algebra/",
+      "/quaternions/"
+     ]
+    }
+   ],
+   "work": [
+    "/robot-kinematics/",
+    "/structural-mechanics/"
+   ]
+  },
+  {
+   "id": "real-analysis",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Real analysis",
+   "title_ja": "実解析",
+   "description": "Calculus done again with every step justified, from the completeness of the line to spaces whose points are functions.",
+   "description_ja": "微積分のすべての段階に根拠を与え直します。数直線の完備性から、関数を点とする空間までを扱います。",
+   "needs": [
+    "proof-and-sets",
+    "calculus"
+   ],
+   "face": "/real-numbers/",
+   "units": [
+    {
+     "title": "The line",
+     "title_ja": "数直線",
+     "note": "Every theorem here rests on one property: a bounded set of reals has a least upper bound.",
+     "note_ja": "ここでの定理はすべて、有界な実数の集合には上限があるという一つの性質に支えられています。",
+     "entries": [
+      "/sequences-series/",
+      "/real-numbers/"
+     ]
+    },
+    {
+     "title": "Functions on the line",
+     "title_ja": "数直線上の関数",
+     "note": "Continuity on a closed interval gives extreme values, then the mean value theorem, then the integral.",
+     "note_ja": "閉区間上の連続性から最大値・最小値、平均値の定理、そして積分が得られます。",
+     "entries": [
+      "/limits-continuity/",
+      "/mean-value-taylor/",
+      "/uniform-convergence/"
+     ]
+    },
+    {
+     "title": "Beyond the line",
+     "title_ja": "数直線の先へ",
+     "note": "Distance is all that convergence needs, and the Riemann integral has limits of its own.",
+     "note_ja": "収束に必要なのは距離だけです。そしてリーマン積分にも限界があります。",
+     "entries": [
+      "/metric-spaces/",
+      "/analysis-atlas/",
+      "/lebesgue-vs-riemann/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "complex-analysis",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Complex analysis",
+   "title_ja": "複素解析",
+   "description": "One derivative in the complex plane forces infinitely many, and with them come contour integrals, conformal maps and the zeta function.",
+   "description_ja": "複素平面では一度微分できれば何度でも微分できます。そこから線積分、等角写像、ゼータ関数へ進みます。",
+   "needs": [
+    "calculus"
+   ],
+   "face": "/complex-analysis/",
+   "units": [
+    {
+     "title": "Holomorphic functions",
+     "title_ja": "正則関数",
+     "note": "Cauchy’s formula is the center: residues, Laurent series and real integrals all follow from it.",
+     "note_ja": "中心にあるのはコーシーの積分公式です。留数もローラン級数も実積分の計算も、ここから導かれます。",
+     "entries": [
+      "/complex-analysis/"
+     ]
+    },
+    {
+     "title": "Maps",
+     "title_ja": "写像",
+     "note": "A holomorphic function preserves angles, so it carries solutions of Laplace’s equation from one region to another.",
+     "note_ja": "正則関数は角度を保つので、ラプラス方程式の解をある領域から別の領域へ移せます。",
+     "entries": [
+      "/conformal-maps/",
+      "/explore/mobius-schwarzian.html",
+      "/harmonic-functions/"
+     ]
+    },
+    {
+     "title": "Special functions and surfaces",
+     "title_ja": "特殊関数と曲面",
+     "note": "Continuation takes a function past the region where its formula converges, and sometimes onto a surface with many sheets.",
+     "note_ja": "解析接続は、公式が収束する範囲の外へ、ときには何枚もの葉をもつ曲面の上へ関数を延ばします。",
+     "entries": [
+      "/gamma-beta/",
+      "/asymptotic-methods/",
+      "/riemann-zeta/",
+      "/riemann-surfaces/"
+     ]
+    }
+   ],
+   "work": [
+    "/aerodynamics/",
+    "/crossovers-filters/"
+   ]
+  },
+  {
+   "id": "differential-equations",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Differential equations",
+   "title_ja": "微分方程式",
+   "description": "Equations for change: solving them, reading their pictures when they cannot be solved, and then waves and heat.",
+   "description_ja": "変化を記述する方程式を扱います。解き方、解けないときの図の読み方、そして波と熱へ進みます。",
+   "needs": [
+    "calculus",
+    "linear-algebra"
+   ],
+   "face": "/dynamical-systems/",
+   "units": [
+    {
+     "title": "Equations you can solve",
+     "title_ja": "解ける方程式",
+     "note": "Linear equations have a complete theory, and an existence theorem says when a solution is there to find.",
+     "note_ja": "線形方程式には完全な理論があり、存在定理は探すべき解がいつあるかを教えてくれます。",
+     "entries": [
+      "/ordinary-differential-equations/",
+      "/explore/integrating-factors.html",
+      "/ode-existence/"
+     ]
+    },
+    {
+     "title": "Equations you can only draw",
+     "title_ja": "図で読む方程式",
+     "note": "Most nonlinear equations have no formula, but the shape of their solutions can still be classified.",
+     "note_ja": "非線形方程式の多くに解の公式はありませんが、解の形は分類できます。",
+     "entries": [
+      "/dynamical-systems/",
+      "/catastrophe-theory/",
+      "/mathematical-biology/"
+     ]
+    },
+    {
+     "title": "Partial differential equations",
+     "title_ja": "偏微分方程式",
+     "note": "Fourier series come first because separating variables turns heat and waves into sums of modes.",
+     "note_ja": "変数分離によって熱と波はモードの和になるので、フーリエ級数を先に学びます。",
+     "entries": [
+      "/fourier-analysis/",
+      "/partial-differential-equations/",
+      "/special-functions/",
+      "/green-functions/",
+      "/nonlinear-waves/"
+     ]
+    }
+   ],
+   "work": [
+    "/watch-oscillators/",
+    "/room-acoustics/"
+   ]
+  },
+  {
+   "id": "groups-and-symmetry",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Groups and symmetry",
+   "title_ja": "群と対称性",
+   "description": "The algebra of symmetry, from the turns of a cube to the continuous groups used in physics.",
+   "description_ja": "対称性の代数です。立方体の回転から始め、物理で使われる連続群まで進みます。",
+   "needs": [
+    "proof-and-sets",
+    "linear-algebra"
+   ],
+   "face": "/group-theory/",
+   "units": [
+    {
+     "title": "Groups and what they act on",
+     "title_ja": "群とその作用",
+     "note": "A group is understood through what it moves, so actions follow at once.",
+     "note_ja": "群は何を動かすかを通して理解できるので、すぐに作用へ進みます。",
+     "entries": [
+      "/group-theory/",
+      "/group-actions/",
+      "/twisty-cube-group/"
+     ]
+    },
+    {
+     "title": "Symmetric figures",
+     "title_ja": "対称な図形",
+     "note": "The same few theorems classify wallpaper patterns and the regular solids.",
+     "note_ja": "同じいくつかの定理が、壁紙模様と正多面体を分類します。",
+     "entries": [
+      "/symmetry-tilings/",
+      "/regular-polytopes/"
+     ]
+    },
+    {
+     "title": "Building blocks",
+     "title_ja": "構成要素",
+     "note": "Simple groups are the pieces that cannot be divided further; free groups are where no relation holds at all.",
+     "note_ja": "単純群はそれ以上分けられない部品であり、自由群は関係式が一つもない群です。",
+     "entries": [
+      "/simple-groups/",
+      "/free-groups/"
+     ]
+    },
+    {
+     "title": "Groups as matrices",
+     "title_ja": "行列としての群",
+     "note": "Representations turn group questions into linear algebra, and Lie groups let the symmetry vary smoothly.",
+     "note_ja": "表現は群の問いを線形代数に変え、リー群では対称性がなめらかに変化します。",
+     "entries": [
+      "/representation-theory/",
+      "/lie-groups/",
+      "/root-systems/",
+      "/category-theory/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "rings-and-fields",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Rings, fields and Galois theory",
+   "title_ja": "環・体・ガロア理論",
+   "description": "What makes factorization work, why the quintic has no formula, and how equations become geometry.",
+   "description_ja": "素因数分解が成り立つ理由、五次方程式に解の公式がない理由、そして方程式が図形になる仕組みを学びます。",
+   "needs": [
+    "groups-and-symmetry"
+   ],
+   "face": "/galois-theory/",
+   "units": [
+    {
+     "title": "Rings",
+     "title_ja": "環",
+     "note": "Ideals repair unique factorization where it fails for numbers.",
+     "note_ja": "数の一意分解が破れるところを、イデアルが修復します。",
+     "entries": [
+      "/explore/structure-before-algebra.html",
+      "/ring-theory/",
+      "/factorization-domains/"
+     ]
+    },
+    {
+     "title": "Fields",
+     "title_ja": "体",
+     "note": "Each new root enlarges the field, and the symmetries of that enlargement form a group.",
+     "note_ja": "根を加えるたびに体は大きくなり、その拡大の対称性は群になります。",
+     "entries": [
+      "/field-extensions/",
+      "/galois-theory/",
+      "/algebraic-number-theory/"
+     ]
+    },
+    {
+     "title": "Modules and varieties",
+     "title_ja": "加群と多様体",
+     "note": "Modules are linear algebra over a ring; with commutative algebra they describe curves and surfaces.",
+     "note_ja": "加群は環上の線形代数であり、可換環論とともに曲線と曲面を記述します。",
+     "entries": [
+      "/modules/",
+      "/commutative-algebra/",
+      "/algebraic-varieties/",
+      "/cubic-surfaces/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "number-theory",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Number theory",
+   "title_ja": "数論",
+   "description": "The integers, from clock arithmetic to elliptic curves and the distribution of the primes.",
+   "description_ja": "整数の世界です。時計の算術から楕円曲線、素数の分布までを扱います。",
+   "needs": [
+    "proof-and-sets",
+    "calculus"
+   ],
+   "face": "/number-theory/",
+   "units": [
+    {
+     "title": "Congruences",
+     "title_ja": "合同式",
+     "note": "Clock arithmetic settles which numbers have square roots modulo a prime.",
+     "note_ja": "時計の算術によって、素数を法として平方根をもつ数が決まります。",
+     "entries": [
+      "/number-theory/",
+      "/quadratic-reciprocity/"
+     ]
+    },
+    {
+     "title": "Approximation and equations",
+     "title_ja": "近似と方程式",
+     "note": "The best fractions near a number also solve equations in integers.",
+     "note_ja": "ある数に近い最良の分数は、整数の方程式の解も与えます。",
+     "entries": [
+      "/continued-fractions/",
+      "/diophantine-equations/",
+      "/geometry-of-numbers/",
+      "/p-adic-numbers/"
+     ]
+    },
+    {
+     "title": "Curves and codes",
+     "title_ja": "曲線と暗号",
+     "note": "Points on a cubic curve form a group, and that group protects messages.",
+     "note_ja": "三次曲線上の点は群をなし、その群が通信を守ります。",
+     "entries": [
+      "/elliptic-curves/",
+      "/cryptography/"
+     ]
+    },
+    {
+     "title": "Primes and modular forms",
+     "title_ja": "素数とモジュラー形式",
+     "note": "Here complex analysis counts primes, so the course on it is worth taking first.",
+     "note_ja": "ここでは複素解析で素数を数えます。先に複素解析のコースを見ておくとよいでしょう。",
+     "entries": [
+      "/algebraic-number-theory/",
+      "/riemann-zeta/",
+      "/primes-in-progressions/",
+      "/modular-forms/"
+     ]
+    }
+   ],
+   "work": [
+    "/antikythera-mechanism/"
+   ]
+  },
+  {
+   "id": "combinatorics-and-graphs",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Combinatorics and graphs",
+   "title_ja": "組合せ論とグラフ",
+   "description": "Counting without listing, networks, and the order that must appear in any large enough structure.",
+   "description_ja": "並べ上げずに数える方法、ネットワーク、そして十分大きな構造に必ず現れる秩序を扱います。",
+   "needs": [
+    "proof-and-sets"
+   ],
+   "face": "/graph-theory/",
+   "units": [
+    {
+     "title": "Counting",
+     "title_ja": "数え上げ",
+     "note": "The basic rules, then the networks they are most often applied to.",
+     "note_ja": "基本の規則を学び、それが最もよく使われるネットワークへ進みます。",
+     "entries": [
+      "/explore/counting-probability.html",
+      "/graph-theory/"
+     ]
+    },
+    {
+     "title": "Generating functions",
+     "title_ja": "母関数",
+     "note": "A sequence becomes the coefficients of one function, and its growth can be read from that function.",
+     "note_ja": "数列を一つの関数の係数とみなすと、その増え方を関数から読み取れます。",
+     "entries": [
+      "/combinatorics/",
+      "/integer-partitions/"
+     ]
+    },
+    {
+     "title": "Structure",
+     "title_ja": "構造",
+     "note": "Large graphs cannot avoid patterns, and their eigenvalues show how well they hold together.",
+     "note_ja": "大きなグラフは規則性を避けられず、その固有値はつながりの強さを示します。",
+     "entries": [
+      "/ramsey-theory/",
+      "/spectral-graph-theory/"
+     ]
+    }
+   ],
+   "work": [
+    "/pin-tumbler-locks/"
+   ]
+  },
+  {
+   "id": "topology",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Topology",
+   "title_ja": "位相幾何",
+   "description": "What survives stretching: compactness, surfaces, loops, knots and holes counted by algebra.",
+   "description_ja": "引き伸ばしても変わらないものを学びます。コンパクト性、曲面、ループ、結び目、そして代数で数える穴です。",
+   "needs": [
+    "real-analysis",
+    "groups-and-symmetry"
+   ],
+   "face": "/surfaces/",
+   "units": [
+    {
+     "title": "Spaces",
+     "title_ja": "空間",
+     "note": "Open sets replace distance, and gluing builds the surfaces used in the rest of the course.",
+     "note_ja": "距離の代わりに開集合を使い、貼り合わせによってこのコースで使う曲面を作ります。",
+     "entries": [
+      "/metric-spaces/",
+      "/point-set-topology/",
+      "/surfaces/"
+     ]
+    },
+    {
+     "title": "Loops and holes",
+     "title_ja": "ループと穴",
+     "note": "Loops form a group and holes have ranks, so algebra can tell two spaces apart.",
+     "note_ja": "ループは群をなし、穴には階数があります。だから代数で二つの空間を見分けられます。",
+     "entries": [
+      "/fundamental-group/",
+      "/algebraic-topology/",
+      "/knot-theory/"
+     ]
+    },
+    {
+     "title": "Homology",
+     "title_ja": "ホモロジー",
+     "note": "Homology makes counting holes systematic, and Morse theory reads the count from a height function.",
+     "note_ja": "ホモロジーは穴の数え方を体系にし、モース理論は高さ関数からその数を読み取ります。",
+     "entries": [
+      "/homology/",
+      "/morse-theory/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "geometry",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Geometry",
+   "title_ja": "幾何",
+   "description": "Euclid’s plane, then what changes when parallels meet, never meet, or meet at infinity.",
+   "description_ja": "ユークリッドの平面から始め、平行線が交わる場合、交わらない場合、無限遠で交わる場合に何が変わるかを見ます。",
+   "needs": [
+    "proof-and-sets",
+    "linear-algebra"
+   ],
+   "face": "/hyperbolic-geometry/",
+   "units": [
+    {
+     "title": "Euclid",
+     "title_ja": "ユークリッド幾何",
+     "note": "Constructions and measurement, with proofs short enough to hold in your head.",
+     "note_ja": "作図と計量です。頭の中で追える長さの証明から始めます。",
+     "entries": [
+      "/euclidean-geometry/",
+      "/explore/geometry-mensuration.html",
+      "/cone-dimensions/"
+     ]
+    },
+    {
+     "title": "Other geometries",
+     "title_ja": "さまざまな幾何",
+     "note": "Change the parallel postulate and the angle sum of a triangle changes with it.",
+     "note_ja": "平行線公準を変えると、三角形の内角の和も変わります。",
+     "entries": [
+      "/projective-geometry/",
+      "/spherical-geometry/",
+      "/hyperbolic-geometry/"
+     ]
+    },
+    {
+     "title": "Shapes and mechanisms",
+     "title_ja": "図形と機構",
+     "note": "Solids, tilings, hinges and folds: geometry you can hold.",
+     "note_ja": "多面体、タイル張り、リンク、折り紙。手に取れる幾何です。",
+     "entries": [
+      "/regular-polytopes/",
+      "/symmetry-tilings/",
+      "/linkages/",
+      "/origami-mathematics/"
+     ]
+    },
+    {
+     "title": "Convexity and chance",
+     "title_ja": "凸性と確率",
+     "note": "Convex bodies have separating planes, and random lines can measure them.",
+     "note_ja": "凸体には分離平面があり、ランダムな直線でその大きさを測れます。",
+     "entries": [
+      "/convex-geometry/",
+      "/integral-geometry/"
+     ]
+    }
+   ],
+   "work": [
+    "/umbrellas/",
+    "/gears-mechanisms/",
+    "/masonry-arches/"
+   ]
+  },
+  {
+   "id": "probability",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Probability and random processes",
+   "title_ja": "確率と確率過程",
+   "description": "From counting outcomes to random paths in continuous time.",
+   "description_ja": "場合の数から始め、連続時間のランダムな経路までを扱います。",
+   "needs": [
+    "calculus",
+    "linear-algebra"
+   ],
+   "face": "/probability-inference/",
+   "units": [
+    {
+     "title": "Chance",
+     "title_ja": "確率",
+     "note": "Counting gives the first probabilities; the limit theorems say what a large sample must do.",
+     "note_ja": "最初の確率は数え上げから得られ、極限定理は大きな標本のふるまいを決めます。",
+     "entries": [
+      "/explore/counting-probability.html",
+      "/probability-inference/",
+      "/limit-theorems/"
+     ]
+    },
+    {
+     "title": "Chains and arrivals",
+     "title_ja": "連鎖と到着",
+     "note": "The next step depends only on the present one, or on nothing at all.",
+     "note_ja": "次の一歩が現在だけで決まる場合と、何にもよらない場合を扱います。",
+     "entries": [
+      "/markov-chains/",
+      "/poisson-processes/"
+     ]
+    },
+    {
+     "title": "Continuous time",
+     "title_ja": "連続時間",
+     "note": "Random walks become Brownian motion, which needs a calculus of its own.",
+     "note_ja": "ランダムウォークはブラウン運動になり、そこには独自の微積分が必要です。",
+     "entries": [
+      "/martingales/",
+      "/stochastic-processes/",
+      "/stochastic-calculus/",
+      "/random-matrices/"
+     ]
+    }
+   ],
+   "work": [
+    "/fluctuations-brownian-motion/",
+    "/data-storage/"
+   ]
+  },
+  {
+   "id": "statistics",
+   "track": "mathematics",
+   "level": "core",
+   "title": "Statistics and learning",
+   "title_ja": "統計と学習",
+   "description": "Drawing conclusions from data, and saying honestly how sure you are.",
+   "description_ja": "データから結論を引き出し、その確かさを正直に述べる方法を学びます。",
+   "needs": [
+    "probability",
+    "linear-algebra"
+   ],
+   "face": "/statistics-inference/",
+   "units": [
+    {
+     "title": "Inference",
+     "title_ja": "推測",
+     "note": "A confidence interval describes the method, not the one interval in front of you.",
+     "note_ja": "信頼区間が述べているのは方法の性質であり、目の前の一つの区間ではありません。",
+     "entries": [
+      "/statistics-inference/",
+      "/statistical-estimation/",
+      "/measurement-uncertainty/"
+     ]
+    },
+    {
+     "title": "Models",
+     "title_ja": "モデル",
+     "note": "Least squares is a projection, and learning adds the question of how flexible a model should be.",
+     "note_ja": "最小二乗は射影です。学習では、モデルをどこまで柔軟にするかという問いが加わります。",
+     "entries": [
+      "/linear-models/",
+      "/optimization/",
+      "/statistical-learning/"
+     ]
+    },
+    {
+     "title": "Information and simulation",
+     "title_ja": "情報とシミュレーション",
+     "note": "Entropy measures what the data can tell you; sampling answers what no formula can.",
+     "note_ja": "エントロピーはデータが語れる量を測り、サンプリングは公式のない問いに答えます。",
+     "entries": [
+      "/information-theory/",
+      "/monte-carlo-methods/"
+     ]
+    }
+   ],
+   "work": [
+    "/landmark-experiments/"
+   ]
+  },
+  {
+   "id": "measure-theory",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Measure theory",
+   "title_ja": "測度論",
+   "description": "An integral that survives limits, and what it makes possible: fractal dimension, long-run averages and moving mass.",
+   "description_ja": "極限に耐える積分と、それが可能にするもの。フラクタル次元、長時間平均、質量の輸送を扱います。",
+   "needs": [
+    "real-analysis"
+   ],
+   "face": "/measure-theory/",
+   "units": [
+    {
+     "title": "The Lebesgue integral",
+     "title_ja": "ルベーグ積分",
+     "note": "Slice the range instead of the domain, and limits can pass inside the integral.",
+     "note_ja": "定義域ではなく値域を切り分けると、極限を積分の中へ入れられます。",
+     "entries": [
+      "/lebesgue-vs-riemann/",
+      "/lebesgue-integration/",
+      "/lebesgue-integration/lab.html",
+      "/measure-theory/"
+     ]
+    },
+    {
+     "title": "Measures at work",
+     "title_ja": "測度の応用",
+     "note": "Dimension, averages along an orbit, and the cheapest way to move one distribution onto another.",
+     "note_ja": "次元、軌道に沿った平均、ある分布を別の分布へ最も安く移す方法を扱います。",
+     "entries": [
+      "/fractal-geometry/",
+      "/ergodic-theory/",
+      "/pushforward-pullback/",
+      "/optimal-transport/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "functional-analysis",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Functional and Fourier analysis",
+   "title_ja": "関数解析とフーリエ解析",
+   "description": "Linear algebra in infinitely many dimensions, with waves as the basis.",
+   "description_ja": "無限次元の線形代数です。基底には波を使います。",
+   "needs": [
+    "real-analysis",
+    "linear-algebra"
+   ],
+   "face": "/functional-analysis/",
+   "units": [
+    {
+     "title": "Spaces of functions",
+     "title_ja": "関数空間",
+     "note": "In infinite dimensions the unit ball is no longer compact, and that is where the new theorems start.",
+     "note_ja": "無限次元では単位球がコンパクトでなくなり、そこから新しい定理が始まります。",
+     "entries": [
+      "/functional-analysis/",
+      "/banach-spaces/",
+      "/linear-operators/",
+      "/hilbert-spaces/"
+     ]
+    },
+    {
+     "title": "Fourier analysis",
+     "title_ja": "フーリエ解析",
+     "note": "Series for periodic functions, the transform for the rest, and distributions for what is not a function.",
+     "note_ja": "周期関数には級数、それ以外には変換、関数でないものには超関数を使います。",
+     "entries": [
+      "/fourier-analysis/",
+      "/fourier-transform/",
+      "/distributions/",
+      "/wavelets/"
+     ]
+    },
+    {
+     "title": "Approximation",
+     "title_ja": "近似",
+     "note": "How close a polynomial can come, and where to sample.",
+     "note_ja": "多項式でどこまで近づけるか、どこで標本を取るかを考えます。",
+     "entries": [
+      "/approximation-theory/"
+     ]
+    }
+   ],
+   "work": [
+    "/ct-scanners/",
+    "/mri-scanners/"
+   ]
+  },
+  {
+   "id": "differential-geometry",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Differential geometry",
+   "title_ja": "微分幾何",
+   "description": "Curvature, from a bent wire to manifolds and the shapes they flow into.",
+   "description_ja": "曲率を学びます。曲げた針金から多様体、そしてその変形までを扱います。",
+   "needs": [
+    "calculus",
+    "linear-algebra"
+   ],
+   "face": "/differential-geometry/",
+   "units": [
+    {
+     "title": "Curves and surfaces",
+     "title_ja": "曲線と曲面",
+     "note": "Gauss found that curvature can be measured from inside the surface.",
+     "note_ja": "ガウスは、曲率が曲面の内側から測れることを見いだしました。",
+     "entries": [
+      "/differential-geometry/",
+      "/calculus-of-variations/",
+      "/minimal-surfaces/"
+     ]
+    },
+    {
+     "title": "Manifolds and tensors",
+     "title_ja": "多様体とテンソル",
+     "note": "Coordinates are a choice, so the objects that matter are the ones that do not depend on it.",
+     "note_ja": "座標は選び方にすぎないので、大切なのはその選び方によらない対象です。",
+     "entries": [
+      "/smooth-manifolds/",
+      "/tensor-calculus/",
+      "/differential-forms/",
+      "/pushforward-pullback/"
+     ]
+    },
+    {
+     "title": "Curved spaces",
+     "title_ja": "曲がった空間",
+     "note": "Connections, symmetry groups and flows bring in algebra, topology and heat.",
+     "note_ja": "接続、対称性の群、流れを通して、代数・位相・熱が加わります。",
+     "entries": [
+      "/riemannian-geometry/",
+      "/lie-groups/",
+      "/fibre-bundles/",
+      "/geometric-flows/"
+     ]
+    }
+   ],
+   "work": [
+    "/roller-coasters/"
+   ]
+  },
+  {
+   "id": "numerical-methods",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Numerical methods",
+   "title_ja": "数値計算",
+   "description": "Getting an answer from a machine, and knowing how wrong it is.",
+   "description_ja": "計算機で答えを求め、その誤差の大きさを知る方法を学びます。",
+   "needs": [
+    "calculus",
+    "linear-algebra",
+    "differential-equations"
+   ],
+   "face": "/numerical-analysis/",
+   "units": [
+    {
+     "title": "Rounding and solving",
+     "title_ja": "丸め誤差と求解",
+     "note": "Every number is rounded, so the order of the operations matters.",
+     "note_ja": "数はすべて丸められるので、計算の順序が結果を左右します。",
+     "entries": [
+      "/numerical-analysis/",
+      "/numerical-linear-algebra/"
+     ]
+    },
+    {
+     "title": "Curves from points",
+     "title_ja": "点から曲線へ",
+     "note": "Fitting a smooth curve without the wiggles.",
+     "note_ja": "余計な振動を出さずに、なめらかな曲線を当てはめます。",
+     "entries": [
+      "/approximation-theory/",
+      "/splines/",
+      "/explore/scharr-gradient.html"
+     ]
+    },
+    {
+     "title": "Equations and simulation",
+     "title_ja": "方程式とシミュレーション",
+     "note": "Grids for fields, random numbers for averages, and small steps for atoms.",
+     "note_ja": "場には格子、平均には乱数、原子には小さな時間刻みを使います。",
+     "entries": [
+      "/numerical-pdes/",
+      "/monte-carlo-methods/",
+      "/molecular-dynamics/"
+     ]
+    }
+   ],
+   "work": [
+    "/difference-engine/",
+    "/ct-scanners/"
+   ]
+  },
+  {
+   "id": "optimization-and-control",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Optimization, games and control",
+   "title_ja": "最適化・ゲーム・制御",
+   "description": "Choosing well: alone, against an opponent, and while the system is moving.",
+   "description_ja": "よい選択の数学です。一人の場合、相手がいる場合、対象が動いている場合を扱います。",
+   "needs": [
+    "calculus",
+    "linear-algebra",
+    "probability"
+   ],
+   "face": "/optimization/",
+   "units": [
+    {
+     "title": "Finding the best",
+     "title_ja": "最適点を探す",
+     "note": "Convexity is what guarantees that a local best is the best.",
+     "note_ja": "局所的な最適が全体の最適であることを保証するのが凸性です。",
+     "entries": [
+      "/optimization/",
+      "/convex-geometry/",
+      "/linear-programming/"
+     ]
+    },
+    {
+     "title": "Best paths and plans",
+     "title_ja": "最適な経路と計画",
+     "note": "Here the unknown is a whole curve, or a way of moving mass.",
+     "note_ja": "ここで求めるのは一つの曲線全体や、質量の動かし方です。",
+     "entries": [
+      "/calculus-of-variations/",
+      "/optimal-transport/"
+     ]
+    },
+    {
+     "title": "Opponents and feedback",
+     "title_ja": "相手とフィードバック",
+     "note": "Games answer an opponent; control answers the system itself.",
+     "note_ja": "ゲーム理論は相手に、制御理論は対象そのものに応答します。",
+     "entries": [
+      "/game-theory/",
+      "/control-theory/"
+     ]
+    }
+   ],
+   "work": [
+    "/noise-cancelling/",
+    "/hydraulic-excavators/"
+   ]
+  },
+  {
+   "id": "computation-and-information",
+   "track": "mathematics",
+   "level": "further",
+   "title": "Computation and information",
+   "title_ja": "計算と情報",
+   "description": "What can be computed, how fast, and how much a message can carry.",
+   "description_ja": "何が計算でき、どれだけ速く計算でき、通信がどれだけの情報を運べるかを学びます。",
+   "needs": [
+    "proof-and-sets",
+    "probability"
+   ],
+   "face": "/automata-languages/",
+   "units": [
+    {
+     "title": "Machines",
+     "title_ja": "計算の機械",
+     "note": "From finite automata to the problems no program can solve, and those that are only slow.",
+     "note_ja": "有限オートマトンから、どのプログラムでも解けない問題、解けるが時間のかかる問題へ進みます。",
+     "entries": [
+      "/logic-computability/",
+      "/automata-languages/",
+      "/computational-complexity/",
+      "/algorithms/",
+      "/computational-geometry/"
+     ]
+    },
+    {
+     "title": "Messages",
+     "title_ja": "通信",
+     "note": "Compress to the entropy, add redundancy against noise, then keep the message secret.",
+     "note_ja": "エントロピーまで圧縮し、雑音に備えて冗長性を加え、そして内容を秘密にします。",
+     "entries": [
+      "/information-theory/",
+      "/coding-theory/",
+      "/cryptography/"
+     ]
+    },
+    {
+     "title": "Simple rules, large behavior",
+     "title_ja": "単純な規則と大きなふるまい",
+     "note": "Local rules with no plan can still organize a whole system.",
+     "note_ja": "計画のない局所的な規則でも、全体に秩序が生まれます。",
+     "entries": [
+      "/cellular-automata/",
+      "/complex-systems/"
+     ]
+    }
+   ],
+   "work": [
+    "/microprocessors/",
+    "/data-storage/"
+   ]
+  },
+  {
+   "id": "classical-mechanics",
+   "track": "physics",
+   "level": "start",
+   "title": "Classical mechanics",
+   "title_ja": "古典力学",
+   "description": "Forces, energy and rotation: enough mechanics to explain a bicycle, a gyroscope and a bending beam.",
+   "description_ja": "力、エネルギー、回転を学びます。自転車、ジャイロスコープ、曲がる梁を説明できるところまで進みます。",
+   "needs": [
+    "calculus"
+   ],
+   "face": "/rigid-body-dynamics/",
+   "units": [
+    {
+     "title": "Motion",
+     "title_ja": "運動",
+     "note": "Checking units first catches mistakes before any equation is solved.",
+     "note_ja": "先に次元を確かめれば、方程式を解く前に間違いに気づけます。",
+     "entries": [
+      "/dimensional-analysis/",
+      "/classical-mechanics/"
+     ]
+    },
+    {
+     "title": "Friction and oscillation",
+     "title_ja": "摩擦と振動",
+     "note": "Two forces met everywhere: one that resists motion and one that pulls back.",
+     "note_ja": "どこにでも現れる二つの力、動きを妨げる力と引き戻す力です。",
+     "entries": [
+      "/friction/",
+      "/vibration-resonance/"
+     ]
+    },
+    {
+     "title": "Rotation and solids",
+     "title_ja": "回転と固体",
+     "note": "Turning frames add apparent forces; turning bodies add angular momentum; real bodies also bend.",
+     "note_ja": "回転する座標系では見かけの力が、回転する物体では角運動量が加わり、現実の物体は変形もします。",
+     "entries": [
+      "/non-inertial-frames/",
+      "/rigid-body-dynamics/",
+      "/continuum-mechanics/"
+     ]
+    }
+   ],
+   "work": [
+    "/bicycles/",
+    "/roller-coasters/",
+    "/gears-mechanisms/",
+    "/washing-machines/"
+   ]
+  },
+  {
+   "id": "electromagnetism",
+   "track": "physics",
+   "level": "start",
+   "title": "Electricity and magnetism",
+   "title_ja": "電磁気学",
+   "description": "Charges and currents, then the fields that leave them behind and travel as light and radio.",
+   "description_ja": "電荷と電流から始め、それらを離れて光や電波として進む場へと進みます。",
+   "needs": [
+    "calculus",
+    "classical-mechanics"
+   ],
+   "face": "/electromagnetism/",
+   "units": [
+    {
+     "title": "Charges and currents",
+     "title_ja": "電荷と電流",
+     "note": "Fields first, then the methods for finding them, then the same laws inside a circuit.",
+     "note_ja": "まず場を学び、その求め方、そして同じ法則が回路の中ではたらく様子を見ます。",
+     "entries": [
+      "/electromagnetism/",
+      "/electrostatics/",
+      "/circuits/"
+     ]
+    },
+    {
+     "title": "Fields in matter",
+     "title_ja": "物質中の場",
+     "note": "Materials respond to a field, which slows, bends and absorbs a wave.",
+     "note_ja": "物質は場に応答し、波を遅らせ、曲げ、吸収します。",
+     "entries": [
+      "/fields-in-matter/",
+      "/em-waves-in-media/",
+      "/polarization-coherence/",
+      "/waveguides-transmission-lines/"
+     ]
+    },
+    {
+     "title": "Radiation",
+     "title_ja": "放射",
+     "note": "An accelerated charge radiates, and relativity shows that electric and magnetic fields are one object.",
+     "note_ja": "加速する電荷は放射します。相対論は、電場と磁場が一つのものであることを示します。",
+     "entries": [
+      "/special-relativity/",
+      "/radiation-antennas/",
+      "/relativistic-electrodynamics/"
+     ]
+    }
+   ],
+   "work": [
+    "/electric-motors/",
+    "/power-transformers/",
+    "/induction-cooktops/",
+    "/microwave-ovens/"
+   ]
+  },
+  {
+   "id": "waves-and-optics",
+   "track": "physics",
+   "level": "start",
+   "title": "Waves and optics",
+   "title_ja": "波と光学",
+   "description": "Vibration that travels: strings, sound, earthquakes and light.",
+   "description_ja": "伝わる振動を学びます。弦、音、地震、光を扱います。",
+   "needs": [
+    "calculus",
+    "classical-mechanics"
+   ],
+   "face": "/interference-diffraction/",
+   "units": [
+    {
+     "title": "Waves",
+     "title_ja": "波",
+     "note": "Any wave is a sum of simple ones, so Fourier series come right after the first oscillator.",
+     "note_ja": "どんな波も単純な波の和なので、最初の振動子のすぐ後にフーリエ級数を学びます。",
+     "entries": [
+      "/vibration-resonance/",
+      "/fourier-analysis/",
+      "/partial-differential-equations/",
+      "/linear-waves/"
+     ]
+    },
+    {
+     "title": "Sound and the ground",
+     "title_ja": "音と大地",
+     "note": "The same wave equation in air, in the ear and in rock.",
+     "note_ja": "同じ波動方程式が、空気、耳、岩石の中ではたらきます。",
+     "entries": [
+      "/acoustics/",
+      "/hearing/",
+      "/seismology/"
+     ]
+    },
+    {
+     "title": "Light",
+     "title_ja": "光",
+     "note": "Rays explain lenses; waves explain why no lens is perfectly sharp.",
+     "note_ja": "レンズは光線で説明でき、どのレンズにも解像の限界がある理由は波で説明できます。",
+     "entries": [
+      "/optics/",
+      "/interference-diffraction/",
+      "/fourier-optics/",
+      "/laser-physics/"
+     ]
+    }
+   ],
+   "work": [
+    "/violins/",
+    "/piano-action/",
+    "/camera-lenses/",
+    "/space-telescopes/"
+   ]
+  },
+  {
+   "id": "thermal-physics",
+   "track": "physics",
+   "level": "core",
+   "title": "Heat and statistical physics",
+   "title_ja": "熱と統計物理",
+   "description": "From engines and boiling water to why the many-particle world behaves so predictably.",
+   "description_ja": "熱機関や沸騰する水から始め、多数の粒子の世界がなぜ予測どおりにふるまうのかを学びます。",
+   "needs": [
+    "calculus",
+    "probability",
+    "classical-mechanics"
+   ],
+   "face": "/statistical-mechanics/",
+   "units": [
+    {
+     "title": "Heat",
+     "title_ja": "熱",
+     "note": "The laws of thermodynamics hold without knowing what matter is made of.",
+     "note_ja": "熱力学の法則は、物質が何でできているかを知らなくても成り立ちます。",
+     "entries": [
+      "/thermodynamics/",
+      "/heat-transfer/",
+      "/phase-transitions/",
+      "/planetary-climate/"
+     ]
+    },
+    {
+     "title": "Statistics of many particles",
+     "title_ja": "多粒子の統計",
+     "note": "Counting states recovers thermodynamics and explains why magnets order at one temperature.",
+     "note_ja": "状態を数えると熱力学が導かれ、磁石がある温度で秩序をもつ理由もわかります。",
+     "entries": [
+      "/statistical-mechanics/",
+      "/kinetic-theory/",
+      "/magnetism-ising/",
+      "/critical-phenomena/"
+     ]
+    },
+    {
+     "title": "Fluctuations",
+     "title_ja": "ゆらぎ",
+     "note": "At small scales the noise is no longer averaged away, and cells make use of it.",
+     "note_ja": "小さなスケールでは雑音が平均で消えず、細胞はそれを利用しています。",
+     "entries": [
+      "/fluctuations-brownian-motion/",
+      "/molecular-motors/",
+      "/soft-matter/"
+     ]
+    }
+   ],
+   "work": [
+    "/stirling-engines/",
+    "/piston-engines/",
+    "/pressure-cookers/",
+    "/jet-engines/"
+   ]
+  },
+  {
+   "id": "analytical-mechanics",
+   "track": "physics",
+   "level": "core",
+   "title": "Analytical mechanics and chaos",
+   "title_ja": "解析力学とカオス",
+   "description": "Mechanics rewritten as one principle, which leads to conservation laws, chaos and field theory.",
+   "description_ja": "力学を一つの原理から書き直します。そこから保存則、カオス、場の理論が得られます。",
+   "needs": [
+    "classical-mechanics",
+    "differential-equations"
+   ],
+   "face": "/hamiltonian-mechanics/",
+   "units": [
+    {
+     "title": "Least action",
+     "title_ja": "最小作用",
+     "note": "One integral replaces every force diagram, and each symmetry gives a conserved quantity.",
+     "note_ja": "一つの積分が力の図すべてに代わり、対称性の一つ一つが保存量を与えます。",
+     "entries": [
+      "/calculus-of-variations/",
+      "/lagrangian-mechanics/",
+      "/hamiltonian-mechanics/",
+      "/canonical-transformations/"
+     ]
+    },
+    {
+     "title": "Chaos",
+     "title_ja": "カオス",
+     "note": "Exact laws do not guarantee a forecast: three bodies are already enough.",
+     "note_ja": "法則が厳密でも予測できるとは限りません。三体でもう十分です。",
+     "entries": [
+      "/nonlinear-oscillators-chaos/",
+      "/three-body-problem/"
+     ]
+    },
+    {
+     "title": "Fields",
+     "title_ja": "場",
+     "note": "Let the number of coordinates become infinite and mechanics becomes field theory.",
+     "note_ja": "座標の数を無限にすると、力学は場の理論になります。",
+     "entries": [
+      "/linear-waves/",
+      "/classical-field-theory/"
+     ]
+    }
+   ],
+   "work": [
+    "/watch-oscillators/",
+    "/astrodynamics/"
+   ]
+  },
+  {
+   "id": "quantum-mechanics",
+   "track": "physics",
+   "level": "core",
+   "title": "Quantum mechanics",
+   "title_ja": "量子力学",
+   "description": "Wavefunctions, spin and the hydrogen atom, then real atoms, molecules and quantum information.",
+   "description_ja": "波動関数、スピン、水素原子を学び、現実の原子、分子、量子情報へ進みます。",
+   "needs": [
+    "linear-algebra",
+    "differential-equations",
+    "classical-mechanics"
+   ],
+   "face": "/hydrogen-atom/",
+   "units": [
+    {
+     "title": "The rules",
+     "title_ja": "規則",
+     "note": "States are vectors and measurements are operators; spin shows this in only two dimensions.",
+     "note_ja": "状態はベクトル、測定は演算子です。スピンはそれをわずか二次元で示します。",
+     "entries": [
+      "/quantum-mechanics/",
+      "/quantum-mechanics-ii/",
+      "/angular-momentum-spin/"
+     ]
+    },
+    {
+     "title": "Atoms",
+     "title_ja": "原子",
+     "note": "Hydrogen can be solved exactly, and every other atom is measured against it.",
+     "note_ja": "水素原子は厳密に解け、ほかの原子はすべてそれを基準に理解されます。",
+     "entries": [
+      "/hydrogen-atom/",
+      "/atomic-physics/",
+      "/molecular-physics/"
+     ]
+    },
+    {
+     "title": "Methods",
+     "title_ja": "方法",
+     "note": "What to do when there is no exact solution, which is nearly always.",
+     "note_ja": "厳密解がないとき、つまりほとんどの場合にどうするかを学びます。",
+     "entries": [
+      "/variational-wkb/",
+      "/time-dependent-perturbation/",
+      "/scattering-theory/"
+     ]
+    },
+    {
+     "title": "Information and cold atoms",
+     "title_ja": "量子情報と冷却原子",
+     "note": "Entanglement can be put to work until the surroundings destroy it.",
+     "note_ja": "もつれは、環境がそれを壊すまで利用できます。",
+     "entries": [
+      "/quantum-information/",
+      "/density-matrix-decoherence/",
+      "/laser-physics/",
+      "/cold-atoms/"
+     ]
+    }
+   ],
+   "work": [
+    "/mri-scanners/",
+    "/led-lighting/"
+   ]
+  },
+  {
+   "id": "relativity",
+   "track": "physics",
+   "level": "core",
+   "title": "Relativity",
+   "title_ja": "相対論",
+   "description": "Space and time as one geometry, from moving clocks to black holes.",
+   "description_ja": "空間と時間を一つの幾何として学びます。動く時計からブラックホールまでを扱います。",
+   "needs": [
+    "calculus",
+    "linear-algebra",
+    "classical-mechanics"
+   ],
+   "face": "/black-holes/",
+   "units": [
+    {
+     "title": "Flat spacetime",
+     "title_ja": "平らな時空",
+     "note": "Everything follows from one fact: light has the same speed for everyone.",
+     "note_ja": "光の速さは誰にとっても同じであるという一つの事実から、すべてが導かれます。",
+     "entries": [
+      "/special-relativity/",
+      "/relativistic-kinematics/"
+     ]
+    },
+    {
+     "title": "The geometry you need",
+     "title_ja": "必要な幾何",
+     "note": "Gravity is curvature, so curvature comes first.",
+     "note_ja": "重力は曲率なので、先に曲率を学びます。",
+     "entries": [
+      "/differential-geometry/",
+      "/tensor-calculus/"
+     ]
+    },
+    {
+     "title": "Curved spacetime",
+     "title_ja": "曲がった時空",
+     "note": "Light bends, time slows and space itself carries waves.",
+     "note_ja": "光は曲がり、時間は遅れ、空間そのものが波を伝えます。",
+     "entries": [
+      "/general-relativity/",
+      "/gravitational-waves/",
+      "/black-holes/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "fluids-and-plasmas",
+   "track": "physics",
+   "level": "core",
+   "title": "Fluids and plasmas",
+   "title_ja": "流体とプラズマ",
+   "description": "Flow in pipes, over wings, around the planet and inside a fusion machine.",
+   "description_ja": "管の中、翼のまわり、地球規模、そして核融合装置の中の流れを扱います。",
+   "needs": [
+    "calculus",
+    "classical-mechanics"
+   ],
+   "face": "/turbulence/",
+   "units": [
+    {
+     "title": "Flow",
+     "title_ja": "流れ",
+     "note": "The balance of inertia and viscosity decides whether a flow is smooth or turbulent.",
+     "note_ja": "慣性と粘性のつり合いが、流れがなめらかか乱れるかを決めます。",
+     "entries": [
+      "/fluid-dynamics/",
+      "/viscous-flow/",
+      "/turbulence/"
+     ]
+    },
+    {
+     "title": "Air, sea and shocks",
+     "title_ja": "大気・海・衝撃波",
+     "note": "Wings, weather and waves that steepen until they break.",
+     "note_ja": "翼、天気、そして切り立って砕ける波を扱います。",
+     "entries": [
+      "/aerodynamics/",
+      "/geophysical-fluids/",
+      "/nonlinear-waves/"
+     ]
+    },
+    {
+     "title": "Charged fluids",
+     "title_ja": "電荷をもつ流体",
+     "note": "A plasma feels magnetic fields, which is how one can be held without walls.",
+     "note_ja": "プラズマは磁場の力を受けます。だから壁なしで閉じ込められます。",
+     "entries": [
+      "/plasma-physics/",
+      "/magnetic-fusion/",
+      "/astrophysical-fluids/"
+     ]
+    }
+   ],
+   "work": [
+    "/wind-turbines/",
+    "/ship-stability/",
+    "/hydro-turbines/",
+    "/espresso-machines/"
+   ]
+  },
+  {
+   "id": "condensed-matter",
+   "track": "physics",
+   "level": "further",
+   "title": "Solids and condensed matter",
+   "title_ja": "固体と物性",
+   "description": "Why some crystals conduct, some block, and a few carry current with no loss at all.",
+   "description_ja": "電流を通す結晶、通さない結晶、そしてまったく損失なく流す結晶がある理由を学びます。",
+   "needs": [
+    "quantum-mechanics",
+    "thermal-physics"
+   ],
+   "face": "/crystal-diffraction/",
+   "units": [
+    {
+     "title": "Crystals",
+     "title_ja": "結晶",
+     "note": "A repeating lattice allows some wavelengths and forbids others, for X-rays and for electrons.",
+     "note_ja": "繰り返す格子は、X線にも電子にも、許す波長と禁じる波長を生みます。",
+     "entries": [
+      "/quantum-many-body/",
+      "/solid-state-physics/",
+      "/crystal-diffraction/"
+     ]
+    },
+    {
+     "title": "Heat and current",
+     "title_ja": "熱と電流",
+     "note": "Vibrations carry heat, and electrons carry charge.",
+     "note_ja": "振動が熱を運び、電子が電荷を運びます。",
+     "entries": [
+      "/phonons-heat-capacity/",
+      "/electrons-in-metals/",
+      "/semiconductor-physics/"
+     ]
+    },
+    {
+     "title": "Ordered and topological matter",
+     "title_ja": "秩序相とトポロジカル物質",
+     "note": "When particles act together, new laws appear that no single particle obeys.",
+     "note_ja": "粒子が協力してふるまうと、一つの粒子にはない新しい法則が現れます。",
+     "entries": [
+      "/magnetism-ising/",
+      "/superconductivity/",
+      "/topological-matter/"
+     ]
+    }
+   ],
+   "work": [
+    "/microprocessors/",
+    "/switching-converters/",
+    "/quartz-resonators/"
+   ]
+  },
+  {
+   "id": "quantum-fields",
+   "track": "physics",
+   "level": "further",
+   "title": "Quantum fields",
+   "title_ja": "場の量子論",
+   "description": "Quantum mechanics with relativity added, where particles are created and destroyed.",
+   "description_ja": "量子力学に相対論を加えると、粒子は生まれ、消えるようになります。",
+   "needs": [
+    "quantum-mechanics",
+    "analytical-mechanics",
+    "relativity"
+   ],
+   "face": "/feynman-diagrams/",
+   "units": [
+    {
+     "title": "Two new languages",
+     "title_ja": "二つの新しい言葉",
+     "note": "A sum over paths, and operators that count particles.",
+     "note_ja": "経路の和と、粒子を数える演算子です。",
+     "entries": [
+      "/path-integrals/",
+      "/quantum-many-body/",
+      "/second-quantization/"
+     ]
+    },
+    {
+     "title": "Relativistic particles",
+     "title_ja": "相対論的な粒子",
+     "note": "Dirac’s equation asks for antiparticles, and diagrams organize what happens when particles meet.",
+     "note_ja": "ディラック方程式は反粒子を要求し、粒子が出会うときの過程は図で整理できます。",
+     "entries": [
+      "/representation-theory/",
+      "/dirac-equation/",
+      "/feynman-diagrams/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "nuclear-and-particle",
+   "track": "physics",
+   "level": "further",
+   "title": "Nuclear and particle physics",
+   "title_ja": "原子核と素粒子",
+   "description": "The nucleus, the machines that take it apart, and the particles found inside.",
+   "description_ja": "原子核、それを調べる装置、そして中に見つかった粒子を扱います。",
+   "needs": [
+    "quantum-mechanics",
+    "relativity",
+    "electromagnetism"
+   ],
+   "face": "/particle-physics/",
+   "units": [
+    {
+     "title": "The nucleus",
+     "title_ja": "原子核",
+     "note": "A liquid drop is a surprisingly good model of which nuclei last.",
+     "note_ja": "どの原子核が安定かは、液滴の模型で驚くほどよく説明できます。",
+     "entries": [
+      "/nuclear-physics/"
+     ]
+    },
+    {
+     "title": "Making and seeing particles",
+     "title_ja": "粒子をつくり、見る",
+     "note": "Energy and momentum are conserved, so tracks are enough to weigh a particle.",
+     "note_ja": "エネルギーと運動量は保存するので、飛跡から粒子の質量がわかります。",
+     "entries": [
+      "/relativistic-kinematics/",
+      "/particles-in-matter/",
+      "/particle-accelerators/"
+     ]
+    },
+    {
+     "title": "The standard model",
+     "title_ja": "標準模型",
+     "note": "Symmetry groups sort the particles, and neutrinos change type as they fly.",
+     "note_ja": "対称性の群が粒子を分類し、ニュートリノは飛びながら種類を変えます。",
+     "entries": [
+      "/lie-groups/",
+      "/particle-physics/",
+      "/quark-model/",
+      "/neutrino-oscillations/"
+     ]
+    }
+   ],
+   "work": [
+    "/nuclear-reactors/",
+    "/ct-scanners/"
+   ]
+  },
+  {
+   "id": "astrophysics-and-cosmology",
+   "track": "physics",
+   "level": "further",
+   "title": "Astrophysics and cosmology",
+   "title_ja": "宇宙物理と宇宙論",
+   "description": "Orbits, stars and what they leave behind, then galaxies and the first minutes of the universe.",
+   "description_ja": "軌道、星とその残骸を学び、銀河と宇宙の最初の数分へ進みます。",
+   "needs": [
+    "thermal-physics",
+    "relativity"
+   ],
+   "face": "/galaxies-dark-matter/",
+   "units": [
+    {
+     "title": "Orbits and stars",
+     "title_ja": "軌道と星",
+     "note": "A star is a balance between gravity and pressure, and its fuel decides how long that lasts.",
+     "note_ja": "星は重力と圧力のつり合いであり、燃料がその長さを決めます。",
+     "entries": [
+      "/astrodynamics/",
+      "/nuclear-physics/",
+      "/stellar-astrophysics/"
+     ]
+    },
+    {
+     "title": "What stars leave behind",
+     "title_ja": "星の残すもの",
+     "note": "When the fuel ends, quantum pressure or nothing at all holds the remnant up.",
+     "note_ja": "燃料が尽きると、残骸を支えるのは量子的な圧力か、あるいは何もありません。",
+     "entries": [
+      "/compact-objects/",
+      "/astrophysical-fluids/"
+     ]
+    },
+    {
+     "title": "The universe",
+     "title_ja": "宇宙",
+     "note": "Rotation curves need unseen mass, and the oldest light records the early universe.",
+     "note_ja": "回転曲線は見えない質量を必要とし、最も古い光が初期宇宙を記録しています。",
+     "entries": [
+      "/cosmology/",
+      "/galaxies-dark-matter/",
+      "/early-universe/"
+     ]
+    }
+   ],
+   "work": [
+    "/space-telescopes/",
+    "/rocket-engines/"
+   ]
+  },
+  {
+   "id": "experiment-and-simulation",
+   "track": "physics",
+   "level": "further",
+   "title": "Experiment and simulation",
+   "title_ja": "実験とシミュレーション",
+   "description": "How a number gets its error bar, and what to do when the theory cannot be solved by hand.",
+   "description_ja": "数値の誤差がどう決まるか、理論を手で解けないときにどうするかを学びます。",
+   "needs": [
+    "statistics",
+    "quantum-mechanics",
+    "thermal-physics"
+   ],
+   "face": "/landmark-experiments/",
+   "units": [
+    {
+     "title": "In the laboratory",
+     "title_ja": "実験室で",
+     "note": "A measurement without an uncertainty cannot disagree with anything.",
+     "note_ja": "不確かさのない測定値は、何とも食い違いようがありません。",
+     "entries": [
+      "/measurement-uncertainty/",
+      "/landmark-experiments/"
+     ]
+    },
+    {
+     "title": "In the computer",
+     "title_ja": "計算機で",
+     "note": "Three ways to simulate: step an equation, draw at random, or follow every atom.",
+     "note_ja": "シミュレーションの三つの方法です。方程式を刻む、乱数を引く、すべての原子を追う。",
+     "entries": [
+      "/numerical-analysis/",
+      "/monte-carlo-methods/",
+      "/molecular-dynamics/"
+     ]
+    }
+   ],
+   "work": []
+  },
+  {
+   "id": "physics-of-life",
+   "track": "physics",
+   "level": "further",
+   "title": "Physics of living things",
+   "title_ja": "生命の物理",
+   "description": "The body as a physical system: vessels, nerves, ears and the motors inside a cell.",
+   "description_ja": "体を物理の対象として見ます。血管、神経、耳、そして細胞の中のモーターを扱います。",
+   "needs": [
+    "fluids-and-plasmas",
+    "electromagnetism",
+    "thermal-physics"
+   ],
+   "face": "/neuron-biophysics/",
+   "units": [
+    {
+     "title": "Circulation",
+     "title_ja": "循環",
+     "note": "A vessel’s resistance depends on the fourth power of its radius, which shapes the whole tree.",
+     "note_ja": "血管の抵抗は半径の四乗に反比例し、それが血管の枝分かれ全体の形を決めます。",
+     "entries": [
+      "/viscous-flow/",
+      "/murrays-law/",
+      "/blood-flow/"
+     ]
+    },
+    {
+     "title": "Signals",
+     "title_ja": "信号",
+     "note": "A nerve is a cable that boosts its own signal; the ear is a frequency analyzer.",
+     "note_ja": "神経は自ら信号を増幅するケーブルであり、耳は周波数を分ける装置です。",
+     "entries": [
+      "/neuron-biophysics/",
+      "/acoustics/",
+      "/hearing/"
+     ]
+    },
+    {
+     "title": "Cells and populations",
+     "title_ja": "細胞と集団",
+     "note": "Thermal noise drives molecular motors, and simple equations describe whole populations.",
+     "note_ja": "熱雑音が分子モーターを動かし、簡単な方程式が集団全体を記述します。",
+     "entries": [
+      "/molecular-motors/",
+      "/mathematical-biology/"
+     ]
+    }
+   ],
+   "work": [
+    "/heart-lung-machines/",
+    "/ct-scanners/",
+    "/mri-scanners/"
+   ]
+  }
+ ]
+}

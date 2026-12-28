@@ -179,6 +179,7 @@ def main_html(ja):
     esc = html.escape
     count = len(DATA)
     graph = '/ja/math-encyclopedia/graph.html' if ja else '/math-encyclopedia/graph.html'
+    courses = '/ja/math-encyclopedia/courses/' if ja else '/math-encyclopedia/courses/'
     # Page head: h1, lede, then a real search field and the graph link on one line. Ko-fi lives in the panel at the bottom.
     search_label = '百科事典を検索' if ja else 'Search the encyclopedia'
     out = ['<main id="main"><section class="hero encyclopedia-intro">',
@@ -187,6 +188,7 @@ def main_html(ja):
                                  f'From sets to spaces of functions, and on into physics and engineering. {count} explainers and experiments, by subject.') + '</p>',
            '<div class="hub-tools"><label class="hub-search"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4" stroke-linecap="round"/></svg>'
            f'<input type="search" data-open-search placeholder="{search_label}" aria-label="{search_label}" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>'
+           f'<a class="hub-graph" href="{courses}">{"コース" if ja else "Courses"} &rarr;</a>'
            f'<a class="hub-graph" href="{graph}">{"知識グラフ" if ja else "Knowledge graph"} &rarr;</a></div></section>',
            f'<nav class="ig-page-nav math-hub-nav" aria-label="{"このページの目次" if ja else "On this page"}">']
     groups = [g for g in GROUPS if any(e['group'] == g[0] for e in DATA)]
