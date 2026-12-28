@@ -100,7 +100,7 @@ Michel Chasles found in the 1830s that this law holds on every ruled surface tha
 
 1830 年代にミシェル・シャールは、可展面でないどの線織面でも、母線ごとに決まる \(p\) についてこの法則が成り立つことを見つけました。曲率もここから \(K=-p^2/(p^2+s^2)^2\) と決まります。接平面が最も速く回るところで最も強く、遠ざかると弱まりますが、決して \(0\) にはなりません。""",
  [('The roof','屋根',r"z=h\,x\,y"),
-  ('Twist length of the beam \\(x=x_0\\)','梁 \\(x=x_0\\) のねじれの長さ',r"p=\frac1h+h\,x_0^2"),
+  ('Twist length of the beam x = x₀','梁 x = x₀ のねじれの長さ',r"p=\frac1h+h\,x_0^2"),
   ('Turn of the tangent plane','接平面の回転',r"\tan\varphi=\frac sp"),
   ('Curvature along the beam','梁に沿った曲率',r"K=-\frac{p^2}{(p^2+s^2)^2}"),
   ('The same at a point','点での値',r"K=-\frac{h^2}{\bigl(1+h^2(x^2+y^2)\bigr)^2}")],

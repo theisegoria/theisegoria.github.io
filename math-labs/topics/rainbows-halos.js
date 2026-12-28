@@ -121,10 +121,10 @@
     render(ctx, v) {
       const st = ctx.state, k = Math.round(v.k), show = Math.round(v.show), lam = clamp(v.lam, 0.4, 0.7), b = clamp(v.b, 0, 0.995), n = nWater(lam); frame(ctx);
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, col = lamRGB(lam), B = Math.sin(bowI(n, k)), sg = k === 2 ? -1 : 1, th = bowAngle(b, n, k), thB = bow(n, k);
-      L.setText(st.cap1, [
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, [
         T(tx`One ray of sunlight meets a falling drop of water, enters, reflects ${k === 1 ? 'once' : 'twice'} inside and leaves again. The dashed line points away from the Sun. ${flat ? '' : 'Drag the gold knob to move the ray.'}`, tx`太陽の光線 1 本が水滴に入り、中で ${k} 回反射して出ていきます。破線は太陽と反対の方向です。${flat ? '' : '金色のつまみで光線を動かせます。'}`),
         T(tx`A whole beam of one color meets the drop, with equal spacing between the rays. On the way out they crowd together at one angle. The gold ray is the one that turns back.`, tx`1 色の光の束が等しい間隔で水滴に入ります。出ていく光線は 1 つの角度に集まります。金色の光線が折り返しの光線です。`),
-        T(tx`The drop is round, so the crowded direction is a whole cone about the line through the Sun and the drop. An eye anywhere on this cone sees the drop shine in this color.`, tx`水滴は丸いので、光線が集まる方向は、太陽と水滴を結ぶ線のまわりの円錐になります。この円錐の上に目があれば、水滴がこの色に光って見えます。`)][show]);
+        T(tx`The drop is round, so the crowded direction is a whole cone about the line through the Sun and the drop. An eye anywhere on this cone sees the drop shine in this color.`, tx`水滴は丸いので、光線が集まる方向は、太陽と水滴を結ぶ線のまわりの円錐になります。この円錐の上に目があれば、水滴がこの色に光って見えます。`)][show]); })();
       L.setText(st.cap2, T(tx`Angle between the outgoing ray and the direction away from the Sun, for every place of entry, for red (0.70 µm) and violet (0.40 µm) light. Both curves turn back: that is the bow. Drag the point.`, tx`光線が入る高さごとに、出ていく光線と太陽の反対方向との角度を、赤（0.70 µm）と紫（0.40 µm）について表したものです。どちらの曲線も折り返し、そこが虹になります。点をドラッグできます。`));
       L.setText(st.cap3, T(tx`How bright a curtain of rain looks at each angle from the point opposite the Sun: red, violet, and below the color that all sunlight gives together. The Sun's disc, ${SUN}° wide, blurs the edges.`, tx`太陽の反対側の点からの角度ごとの、雨の幕の明るさです。赤と紫の線、その下は太陽光全体が作る色です。直径 ${SUN}° の太陽の円盤が縁をぼかしています。`));
       const lo = k === 1 ? 0 : 0, hi = k === 1 ? 50 : 180;
@@ -172,7 +172,7 @@
           st.arc.visible = ok; st.al.show(ok); if (ok) { st.arc.update(L.seq(41, (i) => { const f = (ang * i) / 40; return [X - ra * Math.cos(f), 0, dz * ra * Math.sin(f)]; })); st.al.set([X - (ra + 0.22) * Math.cos(ang * 0.5), 0, dz * (ra + 0.22) * Math.sin(ang * 0.5)], `\\(${nt(deg(ang), 1)}^\\circ\\)`); }
           st.eye.show(back).set([e[0] + (end[0] - e[0]) * 0.72 - 0.45, 0, e[1] + (end[1] - e[1]) * 0.72 + (dz < 0 ? 0.2 : -0.1)]); st.kn.at([-2.4, 0, c.sg * c.b]); st.kn.visible = c.show === 0; st.sun.set([-3.1, 0, c.sg > 0 ? 1.2 : 0.35]); S.invalidate();
         },
-        fallback() { st.flat = true; flatDraw(); },
+        fallback() { st.flat = true; st.capA(); flatDraw(); },
       });
     },
   };
@@ -185,7 +185,7 @@
       const st = ctx.state, h = rad(clamp(v.h, 0, 60)), view = Math.round(v.view), dip = DIP[view]; frame(ctx, true);
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, nr = nWater(0.7), nv = nWater(0.4), r1 = bow(nr, 1), v1 = bow(nv, 1), r2 = bow(nr, 2), v2 = bow(nv, 2);
       const where = [T('on a flat field', '平らな野原'), T('on a hilltop, looking 25° down into a valley', '丘の上で、谷を 25° 下まで見下ろせる場所'), T('in an aircraft above the rain', '雨の上を飛ぶ飛行機の中')][view];
-      L.setText(st.cap1, T(tx`You stand ${where}, with the Sun behind you. The gold line runs from the Sun through your eye to the shadow of your head. Every drop that sends you red light lies on the cone at 42° round that line. ${flat ? '' : 'Drag the Sun.'}`, tx`あなたは${where}にいて、太陽は背中側にあります。金色の線は太陽から目を通り、頭の影へ向かう線です。赤い光を届ける水滴はどれも、この線から 42° 開いた円錐の上にあります。${flat ? '' : '太陽をドラッグできます。'}`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`You stand ${where}, with the Sun behind you. The gold line runs from the Sun through your eye to the shadow of your head. Every drop that sends you red light lies on the cone at 42° round that line. ${flat ? '' : 'Drag the Sun.'}`, tx`あなたは${where}にいて、太陽は背中側にあります。金色の線は太陽から目を通り、頭の影へ向かう線です。赤い光を届ける水滴はどれも、この線から 42° 開いた円錐の上にあります。${flat ? '' : '太陽をドラッグできます。'}`)); })();
       L.setText(st.cap2, T(tx`What you see, looking away from the Sun. The colors are computed from the refractive index of water, not painted; the bow is drawn stronger than an average one. ${view === 0 && deg(h) > 8 ? 'The point opposite the Sun lies below the ground.' : 'The gold dot marks the point opposite the Sun.'}`, tx`太陽と反対の方を見たときの景色です。色は塗ったものではなく、水の屈折率から計算したものです（虹は普通より濃く描いています）。${view === 0 && deg(h) > 8 ? '太陽の反対側の点は地面の下にあります。' : '金色の点は太陽の反対側の点です。'}`));
       L.setText(st.cap3, T(tx`Height of the top of the bow above the horizon against the height of the Sun. Above 42.3° a person on level ground sees no main bow at all. Drag the point.`, tx`太陽の高さに対する、虹の頂上の地平線からの高さです。太陽が 42.3° より高いと、平らな地面の上では主虹はまったく見えません。点をドラッグできます。`));
       { st.g2.replaceChildren(); const y0 = view === 0 ? -8 : view === 1 ? -32 : -SKYW, y1 = 58, f = L.fig(st.g2, { x: [-SKYW, SKYW], y: [y0, y1], equal: true, maxH: phone ? 300 : 430, grid: false, xlabel: view === 2 ? T('degrees from the point opposite the Sun', '太陽の反対側の点からの角度（°）') : T('left and right (°); height up the side', '左右の角度（°）。縦は高さ（°）') });
@@ -238,7 +238,7 @@
           st.lb[0].set([E[0], 0, st.man.visible ? st.man.position.z : E[2]]); st.lb[1].show(!!ts).set(add(E, mul(A, len)), c.view === 2 ? T('shadow of the aircraft', '飛行機の影') : T('shadow of your head', '頭の影')); st.lb[2].show(F1 > 0.01).set(add(E, mul(unit(add(A, dir(c.r1, 0))), 1.35)));
           S._floorZ = zg - 0.03; S.fitStage?.(); S.invalidate();
         },
-        fallback() { st.flat = true; st.v3.replaceChildren(); const f = L.fig(st.v3, { x: [-3.4, 4.6], y: [-0.7, 3.6], equal: true, axes: false, grid: false, maxH: 380 }), d = (t) => [Math.cos(t - h), Math.sin(t - h)]; f.seg([-3.4, 0], [4.6, 0], { c: 'ink', w: 2 }); const E = [0, 0.5]; f.seg([E[0] - 3 * Math.cos(h), E[1] + 3 * Math.sin(h)], h > 0.02 ? [0.5 / Math.tan(h), 0] : [4.6, 0.5], { c: 'hl', w: 2 }); f.dot(E[0] - 3 * Math.cos(h), Math.min(3.4, E[1] + 3 * Math.sin(h)), { c: 'hl', r: 11 }); f.dot(E[0], E[1], { c: 'ink', r: 6 }); for (const [t, c] of [[r1, 'c2'], [v1, 'c4'], [r2, 'c2'], [v2, 'c4']]) if (t > h) { const q = d(t); f.seg(E, [E[0] + 3.6 * q[0], E[1] + 3.6 * q[1]], { c, w: 2.2 }); } },
+        fallback() { st.flat = true; st.capA(); st.v3.replaceChildren(); const f = L.fig(st.v3, { x: [-3.4, 4.6], y: [-0.7, 3.6], equal: true, axes: false, grid: false, maxH: 380 }), d = (t) => [Math.cos(t - h), Math.sin(t - h)]; f.seg([-3.4, 0], [4.6, 0], { c: 'ink', w: 2 }); const E = [0, 0.5]; f.seg([E[0] - 3 * Math.cos(h), E[1] + 3 * Math.sin(h)], h > 0.02 ? [0.5 / Math.tan(h), 0] : [4.6, 0.5], { c: 'hl', w: 2 }); f.dot(E[0] - 3 * Math.cos(h), Math.min(3.4, E[1] + 3 * Math.sin(h)), { c: 'hl', r: 11 }); f.dot(E[0], E[1], { c: 'ink', r: 6 }); for (const [t, c] of [[r1, 'c2'], [v1, 'c4'], [r2, 'c2'], [v2, 'c4']]) if (t > h) { const q = d(t); f.seg(E, [E[0] + 3.6 * q[0], E[1] + 3.6 * q[1]], { c, w: 2.2 }); } },
       });
     },
   };
@@ -250,8 +250,8 @@
     render(ctx, v) {
       const st = ctx.state, pick = Math.round(v.faces), A = pick ? PI / 2 : PI / 3, inc = rad(clamp(v.i, 5, 89)), h = rad(clamp(v.h, 0, 50)), wob = clamp(v.w, 1, 90); frame(ctx);
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, nr = nIce(0.65), nv = nIce(0.4), d0 = devIce(inc, nr, A), dm = devMin(nr, A);
-      L.setText(st.cap1, pick ? T(tx`A ray of sunlight enters the flat top of an ice crystal and leaves through a side face. The two faces make an angle of \(90^\circ\). ${flat ? '' : 'Drag the gold knob to turn the crystal.'}`, tx`太陽の光線が氷の結晶の平らな上面から入り、側面から出ます。2 つの面のなす角は \(90^\circ\) です。${flat ? '' : '金色のつまみで結晶を回せます。'}`)
-        : T(tx`An ice crystal is a six-sided prism. A ray of sunlight enters one side face, skips the next and leaves through the one after. Those two faces make an angle of \(60^\circ\). ${flat ? '' : 'Drag the gold knob to turn the crystal.'}`, tx`氷の結晶は六角柱です。太陽の光線は 1 つの側面から入り、隣を 1 つ飛ばした側面から出ます。この 2 つの面のなす角は \(60^\circ\) です。${flat ? '' : '金色のつまみで結晶を回せます。'}`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, pick ? T(tx`A ray of sunlight enters the flat top of an ice crystal and leaves through a side face. The two faces make an angle of \(90^\circ\). ${flat ? '' : 'Drag the gold knob to turn the crystal.'}`, tx`太陽の光線が氷の結晶の平らな上面から入り、側面から出ます。2 つの面のなす角は \(90^\circ\) です。${flat ? '' : '金色のつまみで結晶を回せます。'}`)
+        : T(tx`An ice crystal is a six-sided prism. A ray of sunlight enters one side face, skips the next and leaves through the one after. Those two faces make an angle of \(60^\circ\). ${flat ? '' : 'Drag the gold knob to turn the crystal.'}`, tx`氷の結晶は六角柱です。太陽の光線は 1 つの側面から入り、隣を 1 つ飛ばした側面から出ます。この 2 つの面のなす角は \(60^\circ\) です。${flat ? '' : '金色のつまみで結晶を回せます。'}`)); })();
       L.setText(st.cap2, T(tx`How far the ray is bent aside, against its angle of incidence. The curve has a lowest point, and near it a turn of the crystal hardly changes the direction. Drag the point.`, tx`入射角に対する、光線の曲がる角度です。曲線には最も低い点があり、その近くでは結晶が回っても向きがほとんど変わりません。点をドラッグできます。`));
       L.setText(st.cap3, wob > 88 ? T(tx`The sky round the Sun, ${FOV}° to each side: 60,000 crystals lying every which way, each traced ray by ray. The dashed circles are at 21.7° and 45.3°.`, tx`太陽のまわりの空（左右 ${FOV}° まで）です。あらゆる向きの 6 万個の結晶に光線を通しました。破線の円は 21.7° と 45.3° です。`) : T(tx`The same sky when the crystals are plates that fall flat and wobble by about ${Math.round(wob)}°. Dashed: 21.7° and 45.3° from the Sun.`, tx`平らな板状の結晶が水平に落ち、約 ${Math.round(wob)}° だけ揺れているときの空です。破線は太陽から 21.7° と 45.3° の円です。`));
       const ti = iTIR(nr, A);
@@ -313,7 +313,7 @@
           if (ok) { const a = Math.atan2(t.out[1], t.out[0]); st.dash.update(L.seq(12, (i) => [P3([t.X[0] + i * 0.2, t.X[1]]), P3([t.X[0] + i * 0.2 + 0.1, t.X[1]])])); st.arc.update(L.seq(31, (i) => P3([t.X[0] + 1.35 * Math.cos((a * i) / 30), t.X[1] + 1.35 * Math.sin((a * i) / 30)]))); st.al.set(P3([t.X[0] + 1.66 * Math.cos(a * 0.42), t.X[1] + 1.66 * Math.sin(a * 0.42)]), `\\(${nt(deg(c.d0), 1)}^\\circ\\)`); }
           st.k0 = PI / 2 + 0.35; const ka = st.k0 + c.inc; st.kn.setPlane([0, 0, 1], [0, 0, 0]); st.kn.at([1.45 * Math.cos(ka), 1.45 * Math.sin(ka), 0]); st.sl.set([-2.45, t.P[1] + 0.16, 0]); S._floorZ = c.pick ? -1.25 : -HX - 0.08; S.fitStage?.(); S.invalidate();
         },
-        fallback() { st.flat = true; st.v3.replaceChildren(); const c = st.pp, f = L.fig(st.v3, { x: [-3, 3.2], y: [-1.7, 1.7], equal: true, axes: false, grid: false, maxH: 380 }), t = trace(c, c.nr); f.poly(poly(c).map((p) => t.rot(p)), { c: 'c1', fillOp: 0.12, w: 2 }); f.seg([-3, t.P[1]], t.P, { c: 'hl', w: 2.6 }); if (t.X) { f.seg(t.P, t.X, { c: 'c2', w: 2.2 }); if (t.out) f.arrow(t.X, [t.X[0] + 2 * t.out[0], t.X[1] + 2 * t.out[1]], { c: 'c2', w: 2.4 }); } },
+        fallback() { st.flat = true; st.capA(); st.v3.replaceChildren(); const c = st.pp, f = L.fig(st.v3, { x: [-3, 3.2], y: [-1.7, 1.7], equal: true, axes: false, grid: false, maxH: 380 }), t = trace(c, c.nr); f.poly(poly(c).map((p) => t.rot(p)), { c: 'c1', fillOp: 0.12, w: 2 }); f.seg([-3, t.P[1]], t.P, { c: 'hl', w: 2.6 }); if (t.X) { f.seg(t.P, t.X, { c: 'c2', w: 2.2 }); if (t.out) f.arrow(t.X, [t.X[0] + 2 * t.out[0], t.X[1] + 2 * t.out[1]], { c: 'c2', w: 2.4 }); } },
       });
     },
   };

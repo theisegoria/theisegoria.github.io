@@ -108,8 +108,8 @@
       const st = ctx.state, H = clamp(v.H, 0.8, 3), n = Math.round(v.n), fam = Math.round(v.fam), tau = rad(clamp(v.tau, 0, 180));
       frame(ctx); st.tau = tau;
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560;
-      L.setText(st.cap1, T(tx`Two equal steel rings joined by \(${n}\) taut elastic strings${fam === 2 ? ' in each of two sets' : ''}. ${flat ? 'Every string is straight.' : 'Drag the gold knob to turn the upper ring. Every string stays straight; only their arrangement makes the waist, marked in gold.'} The ring radius is the unit of length.`,
-        tx`同じ大きさの鋼の輪 2 つを、ぴんと張った \(${n}\) 本のゴムひも${fam === 2 ? '（2 組）' : ''}でつないだものです。${flat ? 'どのひももまっすぐです。' : '金色のつまみをドラッグすると上の輪が回ります。どのひももまっすぐなままで、並び方だけがくびれを作ります。金色の線がくびれの円です。'}輪の半径を長さの単位としています。`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`Two equal steel rings joined by \(${n}\) taut elastic strings${fam === 2 ? ' in each of two sets' : ''}. ${flat ? 'Every string is straight.' : 'Drag the gold knob to turn the upper ring. Every string stays straight; only their arrangement makes the waist, marked in gold.'} The ring radius is the unit of length.`,
+        tx`同じ大きさの鋼の輪 2 つを、ぴんと張った \(${n}\) 本のゴムひも${fam === 2 ? '（2 組）' : ''}でつないだものです。${flat ? 'どのひももまっすぐです。' : '金色のつまみをドラッグすると上の輪が回ります。どのひももまっすぐなままで、並び方だけがくびれを作ります。金色の線がくびれの円です。'}輪の半径を長さの単位としています。`)); })();
       L.setText(st.cap2, T(tx`The model cut through its axis. The curve is the hyperbola \(x^2/a^2-z^2/c^2=1\); the thin lines are the strings seen from the side. Dashed: the cone that the surface approaches.`,
         tx`模型を軸を通る平面で切った断面です。曲線は双曲線 \(x^2/a^2-z^2/c^2=1\) で、細い線は横から見たひもです。破線は、曲面が遠くで近づいていく円錐です。`));
       L.setText(st.cap3, T(tx`Radius of the waist, \(\cos(\tau/2)\), against the twist. Drag the point. At \(180^\circ\) all strings meet in one point and the surface has become a double cone.`,
@@ -124,7 +124,7 @@
         for (const s of [-1, 1]) f.seg([-1, (s * H) / 2], [1, (s * H) / 2], { c: 'muted', w: 4 });
       };
       const drawWaist = () => {
-        st.g3.replaceChildren(); const t = st.tau, f = L.fig(st.g3, { x: [0, 180], y: [0, 1.08], aspect: 0.72, maxH: 340, xlabel: tx`\(\tau\) (°)`, ylabel: tx`\(a\)`, ticksX: [0, 45, 90, 135, 180].map((x) => [x, String(x)]) });
+        st.g3.replaceChildren(); const t = st.tau, f = L.fig(st.g3, { x: [0, 180], y: [0, 1.08], pad: (st.g3.clientWidth || 900) < 560 ? { l: 38, r: 18, t: 14, b: 44 } : null, aspect: 0.72, maxH: 340, xlabel: tx`\(\tau\) (°)`, ylabel: tx`\(a\)`, ticksX: [0, 45, 90, 135, 180].map((x) => [x, String(x)]) });
         f.line(L.sample(0, 180, 120, (d) => [d, waist(rad(d))]), { c: 'c1', w: 2.8 }); f.vline(deg(t), { c: 'hl', w: 1.3, dash: '3 3' });
         f.handle(deg(t), waist(t), { c: 'hl', r: 8, bounds: [0, 180, 0, 1], label: T('twist of the upper ring', '上の輪のねじれ'), onDrag: (x) => ctx.set('tau', x) });
       };
@@ -171,7 +171,7 @@
           st.kn = S.handle([1.2, 0, 1], { c: 'hl', r: 0.085, plane: [[0, 0, 1], [0, 0, 1]], onDrag: (q) => { let b = Math.atan2(q.y, q.x); if (b < -0.6) b = PI / 2; const t = clamp(2 * b, 0, PI); st.anim?.stop(); ctx.set('tau', Math.round(deg(t))); return [1.16 * Math.cos(t / 2), 1.16 * Math.sin(t / 2), st.top.position.z]; } });
         },
         update() { apply(); },
-        fallback() { st.flat = true; drawFlat(); },
+        fallback() { st.flat = true; st.capA(); drawFlat(); },
       });
     },
   };
@@ -193,8 +193,8 @@
       const st = ctx.state, kind = clamp(Math.round(v.kind), 0, 2), a0 = clamp(v.a, 0.02, 0.98), b0 = clamp(v.b, 0.04, 1);
       frame(ctx); st.s = clamp(v.s, 0, 1); st.k2 = { kind, a0, b0 };
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560;
-      L.setText(st.cap1, T([tx`A sheet of paper rolled into a cylinder.`, tx`A sheet cut as a sector of \(216^\circ\) and rolled into a cone with its tip cut off.`, tx`All the tangent lines of a helix, each drawn from the point where it touches. The helix, in violet, is a sharp edge of the sheet.`][kind] + (flat ? '' : tx` The straight lines are printed on the sheet. The steel plate is the tangent plane at the gold point: drag the point along its line and the plate does not turn.`),
-        [tx`紙を丸めた円柱です。`, tx`\(216^\circ\) の扇形に切った紙を丸めた、先のない円錐です。`, tx`らせんのすべての接線を、接点から描いたものです。紫のらせんは紙の鋭い縁になっています。`][kind] + (flat ? '' : tx`まっすぐな線は紙に印刷されています。鋼の板は金色の点での接平面です。点を線に沿ってドラッグしても、板は回りません。`)));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T([tx`A sheet of paper rolled into a cylinder.`, tx`A sheet cut as a sector of \(216^\circ\) and rolled into a cone with its tip cut off.`, tx`All the tangent lines of a helix, each drawn from the point where it touches. The helix, in violet, is a sharp edge of the sheet.`][kind] + (flat ? '' : tx` The straight lines are printed on the sheet. The steel plate is the tangent plane at the gold point: drag the point along its line and the plate does not turn.`),
+        [tx`紙を丸めた円柱です。`, tx`\(216^\circ\) の扇形に切った紙を丸めた、先のない円錐です。`, tx`らせんのすべての接線を、接点から描いたものです。紫のらせんは紙の鋭い縁になっています。`][kind] + (flat ? '' : tx`まっすぐな線は紙に印刷されています。鋼の板は金色の点での接平面です。点を線に沿ってドラッグしても、板は回りません。`))); })();
       L.setText(st.cap2, T([tx`The same sheet laid flat: a rectangle. Drag the gold point.`, tx`The same sheet laid flat: a sector. Its angle is \(360^\circ\) times the sine of half the opening of the cone. Drag the gold point.`, tx`The same sheet laid flat. The helix has become an arc of a circle of radius \(1/\kappa=0.8\), and its tangents have stayed tangents. Drag the gold point.`][kind],
         [tx`同じ紙を平らに広げた長方形です。金色の点をドラッグできます。`, tx`同じ紙を平らに広げた扇形です。中心角は、円錐の半頂角の正弦の \(360^\circ\) 倍です。金色の点をドラッグできます。`, tx`同じ紙を平らに広げたものです。らせんは半径 \(1/\kappa=0.8\) の円弧になり、接線は接線のままです。金色の点をドラッグできます。`][kind]));
       L.setText(st.cap3, T(tx`How sharply the sheet bends across the straight line, at each place along it. Along the line it does not bend at all, so the product of the two curvatures is \(K=0\).${kind === 2 ? ' At the edge the bending grows without bound.' : ''}`,
@@ -251,7 +251,7 @@
           st.h = S.handle([0, 0, 0], { c: 'hl', r: 0.07, plane: [[0, 0, 1], [0, 0, 0]], onDrag: (q) => { const G = st.G, { a0: a } = st.k2, A = G(a, 0), B = G(a, 1), d = sub(B, A), b = clamp(dot(sub([q.x, q.y, q.z], A), d) / dot(d, d), 0.04, 1); ctx.set('b', b); return add(A, mul(d, b)); } });
         },
         update() { apply(); },
-        fallback() { st.flat = true; drawFlat(); },
+        fallback() { st.flat = true; st.capA(); drawFlat(); },
       });
     },
   };
@@ -264,8 +264,8 @@
       const st = ctx.state, h = clamp(v.h, 0, 1.2), x0 = clamp(v.x0, -1, 1), y0 = clamp(v.y, -1, 1), fam = Math.round(v.fam);
       frame(ctx); st.c3 = { h, x0, y0, fam }; st.ah.replaceChildren();
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, p = pOf(h, x0), s0 = sOf(h, x0, y0), Kp = sadK(h, x0, y0), tn = turnAt(h, x0, y0);
-      L.setText(st.cap1, T(tx`A roof over a square room, two corners high and two low, held up by straight timber beams. ${flat ? '' : tx`Drag the gold knob on the corner to raise it, and slide the steel plate along the gold beam: it stays tangent to the roof, and it turns as it goes. `}The half side of the square is the unit of length.`,
-        tx`正方形の部屋を覆う屋根で、2 つの角が高く 2 つの角が低く、まっすぐな木の梁で支えられています。${flat ? '' : '角の金色のつまみをドラッグすると角が上がります。鋼の板を金色の梁に沿って滑らせると、屋根に接したまま向きが回っていきます。'}正方形の半辺を長さの単位としています。`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`A roof over a square room, two corners high and two low, held up by straight timber beams. ${flat ? '' : tx`Drag the gold knob on the corner to raise it, and slide the steel plate along the gold beam: it stays tangent to the roof, and it turns as it goes. `}The half side of the square is the unit of length.`,
+        tx`正方形の部屋を覆う屋根で、2 つの角が高く 2 つの角が低く、まっすぐな木の梁で支えられています。${flat ? '' : '角の金色のつまみをドラッグすると角が上がります。鋼の板を金色の梁に沿って滑らせると、屋根に接したまま向きが回っていきます。'}正方形の半辺を長さの単位としています。`)); })();
       L.setText(st.cap2, T(tx`Angle through which the tangent plane has turned at each place on the gold beam, counted from its middle. The beam ends at the dashed lines, but the formula goes on: the whole infinite line would turn the plane by \(180^\circ\).`,
         tx`金色の梁の各点で接平面が回った角を、梁の中央から測ったものです。梁は破線のところで終わりますが、式はその先も続きます。限りなく長い直線なら、接平面は全部で \(180^\circ\) 回ります。`));
       L.setText(st.cap3, T(tx`Curvature \(K\) along the same beam. It is strongest where the plane turns fastest, at the middle, and never positive.`, tx`同じ梁に沿った曲率 \(K\) です。接平面が最も速く回る中央で最も強く、正になることはありません。`));
@@ -303,7 +303,7 @@
           const P = pos(x0, y0, 0.06), N = sadN(h, x0, y0), e1 = unit(sub(pos(x0, 1), pos(x0, -1))), e2 = cross(N, e1), M = new S.THREE.Matrix4().makeBasis(S.V(e1), S.V(e2), S.V(N)); st.pl.quaternion.setFromRotationMatrix(M); st.pl.position.set(...P); st.nr.set(P, mul(N, 0.6));
           st.kc.setPlane([0.6, -0.8, 0], [W3, W3, 0]); st.kc.at([W3, W3, W3 * h + Z0]); st.kp3.setPlane([1, 0, 0], P); st.kp3.at(add(P, mul(N, 0.0))); S.fitStage?.(); S.invalidate();
         },
-        fallback() { st.flat = true; st.v3.replaceChildren(); const f = L.fig(st.v3, { x: [-1.7, 1.7], y: [-1.7, 1.7], equal: true, axes: false, grid: false, maxH: 420 }), q3 = (a) => [a[0] * 0.9 + a[1] * 0.42, a[2] + a[1] * 0.4 - a[0] * 0.16]; const g = L.seq(13, (i) => -1 + i / 6); if (fam !== 1) for (const x of g) f.seg(q3(saddle(h, x, -1)), q3(saddle(h, x, 1)), { c: 'c1', w: 1.8 }); if (fam !== 0) for (const y of g) f.seg(q3(saddle(h, -1, y)), q3(saddle(h, 1, y)), { c: 'c2', w: 1.8 }); f.seg(q3(saddle(h, x0, -1)), q3(saddle(h, x0, 1)), { c: 'hl', w: 4 }); const q = q3(saddle(h, x0, y0)); f.dot(q[0], q[1], { c: 'hl', r: 7, layer: 'main' }); },
+        fallback() { st.flat = true; st.capA(); st.v3.replaceChildren(); const f = L.fig(st.v3, { x: [-1.7, 1.7], y: [-1.7, 1.7], equal: true, axes: false, grid: false, maxH: 420 }), q3 = (a) => [a[0] * 0.9 + a[1] * 0.42, a[2] + a[1] * 0.4 - a[0] * 0.16]; const g = L.seq(13, (i) => -1 + i / 6); if (fam !== 1) for (const x of g) f.seg(q3(saddle(h, x, -1)), q3(saddle(h, x, 1)), { c: 'c1', w: 1.8 }); if (fam !== 0) for (const y of g) f.seg(q3(saddle(h, -1, y)), q3(saddle(h, 1, y)), { c: 'c2', w: 1.8 }); f.seg(q3(saddle(h, x0, -1)), q3(saddle(h, x0, 1)), { c: 'hl', w: 4 }); const q = q3(saddle(h, x0, y0)); f.dot(q[0], q[1], { c: 'hl', r: 7, layer: 'main' }); },
       });
     },
   };

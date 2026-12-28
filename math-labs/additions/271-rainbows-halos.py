@@ -32,7 +32,7 @@ Light that reflects twice makes the second bow. Its angle has a smallest value i
 
 2 回反射した光は副虹を作ります。こちらの角度には最大値ではなく最小値があり、赤で \(50.5^\circ\) です。そのため色の順が逆になり、2 つの虹の間の空にはどちらの光も届きません。この暗い帯は、200 年ごろにこれを記したアフロディシアスのアレクサンドロスにちなんで名づけられています。""",
  [('Snell’s law at the surface','表面でのスネルの法則',r"\sin i=b,\qquad \sin r=\frac bn"),
-  ('Total turn, \\(k\\) reflections','全体の曲がり（反射 \\(k\\) 回）',r"D=2(i-r)+k\,(180^\circ-2r)"),
+  ('Total turn, k reflections','全体の曲がり（反射 k 回）',r"D=2(i-r)+k\,(180^\circ-2r)"),
   ('Turning ray','折り返す光線',r"\cos i=\sqrt{\frac{n^2-1}{k\,(k+2)}}"),
   ('Main bow, from the antisolar point','主虹の角度（対日点から）',r"\theta_1=4r-2i"),
   ('Second bow','副虹の角度',r"\theta_2=180^\circ+2i-6r")],
@@ -64,7 +64,7 @@ The bow has no place. Two people side by side see light from different drops, an
 
 虹には場所がありません。並んで立つ 2 人は別々の雨粒の光を見ていて、虹のふもとまで歩いていくことは誰にもできません。""",
  [('Top of the bow','虹の頂上',r"\text{top}=\theta-h"),
-  ('Direction at the angle \\(\\omega\\) round the bow','虹に沿った角 \\(\\omega\\) の方向',r"\begin{aligned}\sin(\text{height})&=\cos h\sin\theta\cos\omega\\&\quad{}-\sin h\cos\theta\end{aligned}"),
+  ('Direction at the angle ω round the bow','虹に沿った角 ω の方向',r"\begin{aligned}\sin(\text{height})&=\cos h\sin\theta\cos\omega\\&\quad{}-\sin h\cos\theta\end{aligned}"),
   ('Share of the circle above level ground','平らな地面の上に見える割合',r"\frac1\pi\arccos\frac{\tan h}{\tan\theta}"),
   ('Angles for red light','赤い光の角度',r"\theta_1=42.3^\circ,\qquad\theta_2=50.5^\circ")],
  r"The Sun stands at \(h=20^\circ\). The top of the main bow is at \(42.3^\circ-20^\circ=22.3^\circ\), and the top of the second at \(50.5^\circ-20^\circ=30.5^\circ\). On flat ground the visible share is \(\arccos(0.36397/0.90987)/\pi=\arccos(0.4000)/\pi=0.369\): a little over a third of the circle. From the hilltop, with 25° of downward view, it is \(59\%\).",
@@ -93,7 +93,7 @@ The picture of the sky is computed, not drawn: each ray is followed through a wh
 平らな板状の結晶は違うふるまいをします。落ち葉のように広い面を水平にして落ちるので、くさびとして働けるのは立った側面だけです。輪は薄れ、光は太陽の左右、太陽と同じ高さに集まります。これが幻日です。光は板を斜めに通り、屈折率が大きくなったのと同じ効果が出るので、太陽が高くなるほど幻日は輪から離れていきます。
 
 空の図は描いたものではなく、計算したものです。光線を 1 本ずつ、角柱から出るまで追いかけています。板状の結晶で太陽が約 \(32^\circ\) より低いときには、太陽のずっと上に小さな明るい弧も現れます。わざと描いたのではありません。板の上面から入って側面から出た光で、環天頂アークといいます。""",
- [('Through a wedge of angle \\(A\\)','角 \\(A\\) のくさびを通る光',r"D=i+e-A"),
+ [('Through a wedge of angle A','角 A のくさびを通る光',r"D=i+e-A"),
   ('Least bend','最小の曲がり',r"D_{\min}=2\arcsin\!\Bigl(n\sin\frac A2\Bigr)-A"),
   ('Light gets through only if','光が通り抜ける条件',r"n\sin\frac A2\le1"),
   ('Index for a slanting ray','斜めの光線に対する屈折率',r"n_h=\frac{\sqrt{n^2-\sin^2h}}{\cos h}")],

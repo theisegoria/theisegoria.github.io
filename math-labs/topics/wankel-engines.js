@@ -107,8 +107,8 @@
     render(ctx, v) {
       const st = ctx.state, g = REF, show = Math.round(v.show); st.al = rad(clamp(v.al, 0, 1080)); frame(ctx);
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, Vs = displacement(g), Vmin = Vs / 9;
-      L.setText(st.cap1, show === 2 ? T(tx`The gears that keep the rotor in step. The small gear is bolted to the side of the engine and never turns. The ring gear in the rotor rolls round it, and the gold disc, part of the shaft, pushes the rotor round.`, tx`ローターの向きを保つ歯車です。小さい歯車はエンジンの側面に固定され、回りません。ローターの内歯車がそのまわりを転がり、軸の一部である金色の円板がローターを押して回します。`)
-        : T(tx`A Wankel engine with its front cover removed. The rotor's three corners never leave the wall, and each of the three spaces round it goes through all four strokes. ${flat ? '' : 'Drag the gold knob on the shaft, or press Run it.'}`, tx`前のふたを外したヴァンケルエンジンです。ローターの 3 つの角は壁から離れず、まわりの 3 つの空間がそれぞれ 4 つの行程をすべて行います。${flat ? '' : '軸の金色のつまみをドラッグするか、「回す」を押してください。'}`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, show === 2 ? T(tx`The gears that keep the rotor in step. The small gear is bolted to the side of the engine and never turns. The ring gear in the rotor rolls round it, and the gold disc, part of the shaft, pushes the rotor round.`, tx`ローターの向きを保つ歯車です。小さい歯車はエンジンの側面に固定され、回りません。ローターの内歯車がそのまわりを転がり、軸の一部である金色の円板がローターを押して回します。`)
+        : T(tx`A Wankel engine with its front cover removed. The rotor's three corners never leave the wall, and each of the three spaces round it goes through all four strokes. ${flat ? '' : 'Drag the gold knob on the shaft, or press Run it.'}`, tx`前のふたを外したヴァンケルエンジンです。ローターの 3 つの角は壁から離れず、まわりの 3 つの空間がそれぞれ 4 つの行程をすべて行います。${flat ? '' : '軸の金色のつまみをドラッグするか、「回す」を押してください。'}`)); })();
       L.setText(st.cap2, T(tx`Volume of each of the three spaces while the shaft turns three times. Each curve is \(360^\circ\) behind the one before, so one power stroke begins in every turn of the shaft.`, tx`軸が 3 回転する間の、3 つの空間それぞれの体積です。曲線は \(360^\circ\) ずつずれているので、軸が 1 回転するたびに膨張行程が 1 回始まります。`));
       L.setText(st.cap3, T(tx`The same gears seen flat. Ring gear and fixed gear have 3 : 2 teeth. The marks show how far each has turned: the shaft arm goes round three times while the rotor turns once.`, tx`同じ歯車を平面で見た図です。内歯車と固定歯車の歯数の比は 3 : 2 です。印は回った角度を表します。軸の腕が 3 周する間に、ローターは 1 回転します。`));
       const drawV = () => {
@@ -120,10 +120,10 @@
         f.handle(a, 0, { c: 'hl', r: 8, bounds: [0, 1080, 0, 0], label: T('shaft angle', '軸の角度'), onDrag: (x) => { st.anim?.stop(); ctx.set('al', Math.round(x / 5) * 5); } });
       };
       const drawG = () => {
-        st.g3.replaceChildren(); const e = g.e, f = L.fig(st.g3, { x: [-66, 66], y: [-64, 64], equal: true, axes: false, grid: false, maxH: 340 }), c = center(e, st.al), z = 34, off = (p, q) => [p[0] + q[0], p[1] + q[1]];
+        st.g3.replaceChildren(); const e = g.e, f = L.fig(st.g3, { x: [-70, 70], y: [-82, 70], equal: true, axes: false, grid: false, maxH: 360 }), c = center(e, st.al), z = 34, off = (p, q) => [p[0] + q[0], p[1] + q[1]];
         f.poly(gearPts(2 * e, z, 1.5).map(flat2), { c: 'muted', fillOp: 0.28, w: 1.4 }); f.line(gearPts(3 * e, 51, 1.5, true).map((p) => flat2(off(turn(p, st.al / 3), c))), { c: 'c1', w: 1.6, closed: true }); f.line(circ(3 * e + 6, 90).map((p) => flat2(off(p, c))), { c: 'c1', w: 1.4, closed: true, op: 0.7 });
         f.seg(flat2([0, 0]), flat2(c), { c: 'hl', w: 4 }); f.dot(...flat2([0, 0]), { c: 'ink', r: 4 }); f.dot(...flat2(c), { c: 'hl', r: 5 }); const m = off(turn([3 * e + 3, 0], st.al / 3), c); f.dot(...flat2(m), { c: 'c1', r: 5 }); f.dot(...flat2([2 * e - 4, 0]), { c: 'muted', r: 4 }); f.dot(...flat2([-2 * e * cos(st.al), -2 * e * sin(st.al)]), { c: 'c2', r: 5 });
-        f.text(0, -61, T('contact of the gears in orange', 'オレンジ：歯車の接点'), { small: true, c: 'muted' });
+        f.text(0, -77, T('contact of the gears in orange', 'オレンジ：歯車の接点'), { small: true, c: 'muted' });
       };
       const read = () => { const th = faceAngle(0, st.al), s = strokeOf(th);
         ctx.readout([{ k: T('shaft has turned', '軸の回転'), v: `\\(${nt(deg(st.al), 0)}^\\circ\\)`, tone: 'key' }, { k: T('rotor has turned', 'ローターの回転'), v: `\\(${nt(deg(st.al) / 3, 1)}^\\circ\\)`, tone: 'good' }, { k: T('colored curve: stroke', '色つきの曲線：行程'), v: T(STR[s][0], STR[s][1]) }, { k: T('its volume', 'その体積'), v: `\\(${nt(vLaw(g, th, Vmin), 0)}\\) cm³` }, { k: T('swept by each space', '1 つの空間の排気量'), v: `\\(${nt(Vs, 1)}\\) cm³` }],
@@ -157,7 +157,7 @@
           S._floorZ = -(g.R + g.e + 30) * S0;
         },
         update(S) { apply(); S.fitStage?.(); },
-        fallback() { st.flat = true; drawFlat(); },
+        fallback() { st.flat = true; st.capA(); drawFlat(); },
       });
     },
   };
@@ -168,7 +168,7 @@
     render(ctx, v) {
       const st = ctx.state, g = { e: clamp(v.e, 5, 17), R: clamp(v.R, 80, 130), a: clamp(v.a, 0, 5), b: clamp(v.b, 40, 100) }; frame(ctx); if (st.u === undefined) st.u = rad(470); st.g = g;
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, K = g.R / g.e, mx = leanMax(g.e, g.R);
-      L.setText(st.cap1, T(tx`A ring rolls on the outside of a fixed gear, carrying a pen on a long arm. The pen draws the housing of the engine; the rotor's three corners are three such pens. ${flat ? '' : 'Press Draw it, or drag the gold pen to change the length of the arm.'}`, tx`固定した歯車のまわりを輪が転がり、長い腕の先のペンを運びます。ペンの描く線がエンジンのハウジングの形です。ローターの 3 つの角は、このようなペン 3 本にあたります。${flat ? '' : '「描く」を押すか、金色のペンをドラッグして腕の長さを変えてください。'}`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`A ring rolls on the outside of a fixed gear, carrying a pen on a long arm. The pen draws the housing of the engine; the rotor's three corners are three such pens. ${flat ? '' : 'Press Draw it, or drag the gold pen to change the length of the arm.'}`, tx`固定した歯車のまわりを輪が転がり、長い腕の先のペンを運びます。ペンの描く線がエンジンのハウジングの形です。ローターの 3 つの角は、このようなペン 3 本にあたります。${flat ? '' : '「描く」を押すか、金色のペンをドラッグして腕の長さを変えてください。'}`)); })();
       L.setText(st.cap2, T(tx`How far the corner seal leans from standing square on the wall, all the way round. The dashed lines are at \(\arcsin(3e/R)\).`, tx`角のシールが、壁に垂直な向きからどれだけ傾くかを一周にわたって示したものです。破線は \(\arcsin(3e/R)\) の角度です。`));
       L.setText(st.cap3, T(tx`The highest compression ratio that the shape allows, with a rotor that fills the narrow space completely, against \(K=R/e\). A rounder housing, less pinched at the waist, compresses more but sweeps less.`, tx`ローターが狭い空間をできるだけ埋めたときに、この形で得られる最大の圧縮比を \(K=R/e\) に対して示したものです。\(K\) が大きく、くびれの浅い形ほど強く圧縮できますが、排気量は小さくなります。`));
       { st.g2.replaceChildren(); const lim = Math.max(20, Math.ceil(deg(mx) / 10) * 10 + 4), f = L.fig(st.g2, { x: [0, 360], y: [-lim, lim], pad: PAD(st.g2), aspect: 0.74, maxH: 330, xlabel: T('place round the housing (°)', 'ハウジングに沿った位置（°）'), ylabel: T('lean (°)', '傾き（°）'), ticksX: [0, 90, 180, 270, 360].map((q) => [q, String(q)]) }); f.line(L.sample(0, 360, 240, (x) => [x, deg(lean(g.e, g.R, 3 * rad(x)))]), { c: 'c2', w: 2.8 }); for (const s of [-1, 1]) f.hline(s * deg(mx), { c: 'muted', w: 1.2, dash: '5 4' }); st.f2 = f; const x = md(deg(st.u / 3), 360); st.d2 = f.dot(x, deg(lean(g.e, g.R, st.u)), { c: 'hl', r: 6 }); }
@@ -200,7 +200,7 @@
             const tri = mesh(S, plateGeo(S, rotor(G.e, G.R, 60).map(up), [circ(3 * G.e * S0 + 0.12)], -0.1, 0.1), S.mat('#aeb4bb', { opacity: 0.33, rough: 0.5, coat: 0 }), st.ring); tri.castShadow = false; S._floorZ = -(G.R + G.e + 16) * S0; }
           apply(); S.fitStage?.();
         },
-        fallback() { st.flat = true; drawFlat(); },
+        fallback() { st.flat = true; st.capA(); drawFlat(); },
       });
     },
   };
@@ -211,7 +211,7 @@
     render(ctx, v) {
       const st = ctx.state, g = REF, r = clamp(v.r, 7, 11), load = clamp(v.load, 0.3, 1), N = Math.round(v.N); if (st.al === undefined || v.al !== st.vAl) st.al = rad(v.al); st.vAl = v.al; frame(ctx);
       const flat = st.flat || isFlat(), phone = (ctx.host.clientWidth || 900) < 560, Vs = displacement(g), W = workCycle(g, r, load), ph = (j) => (TAU * j) / N, M = (al) => L.seq(N, (j) => torque(g, al + ph(j), r, load)).reduce((s, x) => s + x, 0), mean = (W * N) / TAU, ratio = surfaceRatio(g, r);
-      L.setText(st.cap1, T(tx`${N === 1 ? 'One rotor' : `${N} rotors on one shaft, turned ${360 / N}° against each other`}. The gas in each space is tinted by its pressure, from pale at 1 bar to deep red at the peak. Press Run it, or move the shaft with the slider.`, tx`${N === 1 ? 'ローター 1 個のエンジンです。' : `1 本の軸に ${N} 個のローターを ${360 / N}° ずつずらして取りつけたエンジンです。`}各空間のガスを圧力に応じて色づけしています（1 バールは淡い色、最高圧は濃い赤）。「回す」を押すか、スライダーで軸を動かしてください。`));
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`${N === 1 ? 'One rotor' : `${N} rotors on one shaft, turned ${360 / N}° against each other`}. The gas in each space is tinted by its pressure, from pale at 1 bar to deep red at the peak. Press Run it, or move the shaft with the slider.`, tx`${N === 1 ? 'ローター 1 個のエンジンです。' : `1 本の軸に ${N} 個のローターを ${360 / N}° ずつずらして取りつけたエンジンです。`}各空間のガスを圧力に応じて色づけしています（1 バールは淡い色、最高圧は濃い赤）。「回す」を押すか、スライダーで軸を動かしてください。`)); })();
       L.setText(st.cap2, T(tx`Pressure against volume in one space, for an ideal cycle: compression and expansion without heat loss, and all heat released at the least volume. The dots are the three spaces of the first rotor.`, tx`1 つの空間の圧力と体積の関係です。圧縮と膨張で熱が逃げず、熱がすべて最小の体積で放出される理想的なサイクルです。点は 1 つ目のローターの 3 つの空間です。`));
       L.setText(st.cap3, T(tx`Turning effect on the shaft over one turn of \(360^\circ\). Thin lines: single rotors. Dashed: the mean. More rotors give more torque and a smoother pull.`, tx`軸が \(360^\circ\) 回る間のトルクです。細い線は各ローター、破線は平均です。ローターを増やすと、トルクが大きく、なめらかになります。`));
       const pk = cyclePV(PI / 2 + 1e-6, r, load).p, PMAX = 110;
@@ -237,7 +237,7 @@
           const sh = mesh(S, new TH.CylinderGeometry(0.36, 0.36, 12.6, 64), steel(S)); sh.position.y = 3.9; st.sh = sh; S._floorZ = -(g.R + g.e + 26) * S0;
         },
         update(S) { const y1 = (N - 1) * 4.1; st.sh.scale.y = (y1 + 4.4) / 12.6; st.sh.position.y = y1 / 2 + 0.2; const t = S.controls.target, d = y1 / 2 - t.y; if (Math.abs(d) > 0.01) { t.y += d; S.camera.position.y += d; S.controls.update(); } apply(); S.fitStage?.(); },
-        fallback() { st.flat = true; drawFlat(); },
+        fallback() { st.flat = true; st.capA(); drawFlat(); },
       });
     },
   };

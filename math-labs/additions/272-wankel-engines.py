@@ -32,7 +32,7 @@ Each face fires once per turn of the rotor, so there is one power stroke for eve
 
 どの面もローター 1 回転に 1 回点火するので、膨張行程は軸 1 回転に 1 回あります。単気筒の 4 ストロークエンジンでは 2 回転に 1 回です。小さなヴァンケルエンジンが大きさのわりに力を出すのはこのためです。""",
  [('Rotor and shaft','ローターと軸',r"\text{rotor angle}=\frac\alpha3"),
-  ('Direction of face \\(k\\)','面 \\(k\\) の向き',r"\theta_k=\frac{\alpha+2\pi k+\pi}3"),
+  ('Direction of face k','面 k の向き',r"\theta_k=\frac{\alpha+2\pi k+\pi}3"),
   ('Volume of its space','その空間の体積',r"V_k=V_{\min}+\frac{V_s}2\,(1+\cos2\theta_k)"),
   ('Swept volume','排気量',r"V_s=3\sqrt3\,e\,(R+a)\,b")],
  r"The 13B has \(e=15\) mm, \(R=103\) mm, seals with a tip radius \(a=2\) mm and a rotor \(b=80\) mm wide. So \(V_s=3\sqrt3\cdot15\cdot105\cdot80=654{,}700\) mm³ \(=654.7\) cm³. Two rotors make the \(1.3\) liters on the badge. In two turns of the shaft, though, the engine takes in four such volumes, \(2.6\) liters, as much as a \(2.6\) liter piston engine does.",
@@ -95,7 +95,7 @@ A real Wankel engine reaches far less than the ideal, and one reason is visible 
   ('Compression and expansion','圧縮と膨張',r"p\,V^\gamma=\text{constant}"),
   ('Torque of one rotor','ローター 1 個のトルク',r"M=\sum_{k=1}^3(p_k-p_0)\,\frac{dV_k}{d\alpha}"),
   ('Rate of change of a volume','体積の変化率',r"\frac{dV_k}{d\alpha}=-\frac{V_s}3\sin2\theta_k"),
-  ('Mean torque of \\(N\\) rotors','ローター \\(N\\) 個の平均トルク',r"\bar M=\frac{N\,W}{2\pi}")],
+  ('Mean torque of N rotors','ローター N 個の平均トルク',r"\bar M=\frac{N\,W}{2\pi}")],
  r"Take \(r=9\) with the intake at \(1\) bar and \(300\) K. Compression gives \(9^{1.4}=21.7\) bar and \(300\cdot9^{0.4}=722\) K. If burning adds \(1800\) K at constant volume, the pressure rises to \(21.7\cdot2522/722=75.7\) bar. The loop has the area \(W=646\) J. One rotor does this once per turn of the shaft, so the mean torque is \(646/2\pi=103\) N·m.",
  r"\(r=9\)、吸気を \(1\) バール、\(300\) K とします。圧縮すると \(9^{1.4}=21.7\) バール、\(300\cdot9^{0.4}=722\) K になります。燃焼で体積一定のまま \(1800\) K 上がるとすると、圧力は \(21.7\cdot2522/722=75.7\) バールになります。輪の面積は \(W=646\) J です。1 個のローターは軸 1 回転に 1 回これを行うので、平均トルクは \(646/2\pi=103\) N·m です。",
  r"This is the ideal cycle: instant burning, no heat loss, no friction, no leaks past the seals. Measured engines reach roughly half of the ideal efficiency or less. The rise of \(1800\) K is a round number of the size found in gasoline engines. The comparison of wall areas uses a flat piston chamber with equal bore and stroke, and leaves out the pocket in the rotor.",
