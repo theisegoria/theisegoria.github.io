@@ -407,6 +407,9 @@
     'ruled-surfaces': ['minimal-surfaces', 'projective-geometry', 'origami-mathematics'],
     'rainbows-halos': ['asymptotic-methods', 'polarization-coherence', 'crystal-diffraction'],
     'wankel-engines': ['thermodynamics', 'turbochargers', 'linkages'],
+    'kalman-filters': ['linear-models', 'satellite-navigation', 'stochastic-processes'],
+    'seasons-eclipses': ['antikythera-mechanism', 'planetary-climate'],
+    'satellite-navigation': ['general-relativity', 'kalman-filters', 'quartz-resonators'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -710,6 +713,9 @@
     'ruled-surfaces': ['differential-geometry', 'bilinear-forms'],
     'rainbows-halos': ['optics', 'em-waves-in-media'],
     'wankel-engines': ['piston-engines', 'gears-mechanisms'],
+    'kalman-filters': ['probability-inference', 'linear-algebra', 'control-theory'],
+    'seasons-eclipses': ['classical-mechanics', 'spherical-geometry'],
+    'satellite-navigation': ['astrodynamics', 'linear-algebra'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();

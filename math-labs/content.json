@@ -98283,5 +98283,829 @@
         "url": "https://www.academia.edu/47756017/Rotary_Engine_Geometry"
       }
     ]
+  },
+  {
+    "slug": "kalman-filters",
+    "title": [
+      "Kalman filters: tracking what you cannot see directly",
+      "カルマンフィルター：直接見えないものを追いかける"
+    ],
+    "description": [
+      "A drone does not know where it is. It has a rough idea from a moment ago, a rule for how it moves, and a satellite fix that is wrong by a few meters. None of the three is good enough alone. The Kalman filter combines them, step after step, and always knows how unsure it still is.\n\nThe idea needs only two facts. The first is that two uncertain answers to the same question combine into one that is more certain than either, with the more precise answer counting for more. The second is that uncertainty grows while nobody is looking, because things move in ways the rule does not foresee.\n\nSo the filter breathes. It predicts, and its cloud of possible positions swells. It measures, and the cloud shrinks. How far it moves toward a new measurement is set by a single number or matrix, the gain, and for a system that stays the same the gain settles to a constant.\n\nRudolf Kálmán published the method in 1960, and it soon guided spacecraft to the Moon. The experiments here fuse a camera with a radar, follow a drone through missing fixes, and let you choose the gain yourself and pay for a bad choice.",
+      "ドローンは自分の位置を知りません。わかっているのは、少し前の大まかな位置、動き方の規則、そして数メートルずれているかもしれない衛星測位だけです。どれも 1 つでは足りません。カルマンフィルターは、この 3 つを一歩ごとに組み合わせ、自分がまだどれだけ不確かかもいつも把握しています。\n\n必要な考え方は 2 つだけです。1 つ目は、同じ問いに対する不確かな答えが 2 つあれば、合わせた答えはどちらよりも確かになり、精密な方の答えほど重く数えられるということです。2 つ目は、見ていない間に不確かさが増えるということです。物は規則が予想しない動きをするからです。\n\nフィルターは呼吸をするように働きます。予測すると、可能な位置の雲がふくらみます。測定すると、雲が縮みます。新しい測定の方へどれだけ動くかは、利得という 1 つの数または行列で決まります。性質の変わらない系では、利得は一定の値に落ち着きます。\n\nルドルフ・カルマンがこの方法を発表したのは 1960 年で、まもなく宇宙船を月へ導くのに使われました。ここでの実験では、カメラとレーダーの答えを合わせ、測位の途切れるドローンを追い、最後に自分で利得を選んで、選び方が悪いとどうなるかを確かめます。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "Probability and inference: normal distributions and variance; linear algebra: matrices and eigenvectors; control theory helps",
+      "確率と推論（正規分布と分散）、線形代数（行列と固有ベクトル）。制御理論を知っているとさらによくわかります"
+    ],
+    "source": "G. Welch and G. Bishop · An Introduction to the Kalman Filter",
+    "url": "https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html",
+    "labs": [
+      {
+        "id": "kf-fuse",
+        "title": [
+          "1. Two blurry answers make a sharper one",
+          "1. ぼやけた 2 つの答えから、鋭い 1 つの答えへ"
+        ],
+        "body": [
+          "Ask two instruments where a drone is and you get two different answers. Each comes with its own doubt, and the doubt has a shape. A camera sees the direction very well but can hardly judge distance. A radar is the opposite.\n\nTry: Swing the radar round to \\(0^\\circ\\) and then to \\(90^\\circ\\), and watch the gold cloud shrink and stretch.\n\nThe rule for combining them is short. Certainty is the inverse of variance, and certainties add. For one number with standard deviations \\(\\sigma_1\\) and \\(\\sigma_2\\) this gives a combined variance that is smaller than both, and an average in which each reading is weighted by its own certainty. A sensor twice as sharp counts four times as much.\n\nIn space the variance becomes a matrix \\(P\\), whose eigenvectors are the axes of the cloud. The same sentence still holds with matrix inverses. Where one cloud is long and the other thin, the thin one decides. That is why two poor instruments with different weaknesses can beat one good one.\n\nWhat the two cannot repair is a weakness they share. With the radar at \\(90^\\circ\\), its poor direction covers the poor direction of the camera, and the gold cloud stays long there.",
+          "2 つの機器にドローンの位置を尋ねると、違う答えが返ってきます。それぞれの答えには不確かさがあり、その不確かさには形があります。カメラは方向をよく捉えますが、距離はほとんど判断できません。レーダーはその逆です。\n\n試す：レーダーを \\(0^\\circ\\) へ、次に \\(90^\\circ\\) へ回し、金色の雲が縮んだり伸びたりするようすを見てください。\n\n合わせ方の規則は短いものです。確かさは分散の逆数で、確かさは足し算できます。標準偏差が \\(\\sigma_1\\) と \\(\\sigma_2\\) の 1 つの数なら、合わせた分散はどちらよりも小さくなり、答えは、それぞれの読みに自分の確かさの重みをつけた平均になります。2 倍鋭いセンサーは 4 倍重く数えられます。\n\n空間では分散が行列 \\(P\\) になり、その固有ベクトルが雲の軸になります。逆数を逆行列に置き換えれば、同じ規則がそのまま成り立ちます。一方の雲が長く、もう一方が薄い向きでは、薄い方が答えを決めます。弱点の違う 2 つの粗い機器が、1 つの良い機器に勝てるのはこのためです。\n\n2 つでも直せないのは、共通の弱点です。レーダーを \\(90^\\circ\\) に置くと、レーダーの苦手な向きがカメラの苦手な向きに重なり、金色の雲はそこで長いまま残ります。"
+        ],
+        "formula": [
+          [
+            "Certainties add",
+            "確かさは足し算",
+            "\\frac1{\\sigma^2}=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}"
+          ],
+          [
+            "Combined answer",
+            "合わせた答え",
+            "x=\\sigma^2\\left(\\frac{x_1}{\\sigma_1^2}+\\frac{x_2}{\\sigma_2^2}\\right)"
+          ],
+          [
+            "Clouds in space",
+            "空間の雲",
+            "P^{-1}=P_1^{-1}+P_2^{-1}"
+          ],
+          [
+            "Their center",
+            "その中心",
+            "x=P\\left(P_1^{-1}x_1+P_2^{-1}x_2\\right)"
+          ]
+        ],
+        "example": [
+          "A camera gives \\(x_1=11\\) m with \\(\\sigma_1=2\\) m, a radar \\(x_2=9\\) m with \\(\\sigma_2=1\\) m. The certainties are \\(0.25\\) and \\(1\\), together \\(1.25\\), so \\(\\sigma=\\sqrt{1/1.25}=0.8944\\) m. The weights are \\(0.25/1.25=0.2\\) and \\(1/1.25=0.8\\), and the answer is \\(0.2\\cdot11+0.8\\cdot9=9.4\\) m.",
+          "カメラの読みが \\(x_1=11\\) m で \\(\\sigma_1=2\\) m、レーダーの読みが \\(x_2=9\\) m で \\(\\sigma_2=1\\) m とします。確かさは \\(0.25\\) と \\(1\\)、合計は \\(1.25\\) なので、\\(\\sigma=\\sqrt{1/1.25}=0.8944\\) m です。重みは \\(0.25/1.25=0.2\\) と \\(1/1.25=0.8\\) で、答えは \\(0.2\\cdot11+0.8\\cdot9=9.4\\) m になります。"
+        ],
+        "caution": [
+          "The rule assumes that the two errors have nothing to do with each other. Two cameras on the same shaking mast err together, and fusing them as if they were independent gives a cloud that is too small. It also assumes that neither instrument is biased. Here each one is taken to be four times sharper in its good direction than in its bad one, a round number for the picture.",
+          "この規則は、2 つの誤差が互いに無関係であることを前提にしています。揺れる同じ柱に取りつけた 2 台のカメラは一緒にずれるので、独立だと考えて合わせると、雲が小さくなりすぎます。どちらの機器にも偏りがないことも前提です。ここでは、どちらの機器も得意な向きが苦手な向きの 4 倍鋭いとしています。図のために選んだ切りのよい数です。"
+        ],
+        "question": [
+          "Two readings are equally sharp. How much sharper is their average?",
+          "同じ鋭さの読みが 2 つあります。平均はどれだけ鋭くなりますか？"
+        ],
+        "answer": [
+          "The variance halves, so the standard deviation shrinks by \\(\\sqrt2\\), to about \\(71\\%\\).",
+          "分散が半分になるので、標準偏差は \\(1/\\sqrt2\\)、およそ \\(71\\%\\) になります。"
+        ],
+        "params": [
+          [
+            "s1",
+            "Camera deviation \\(\\sigma_1\\) (m)",
+            "カメラの標準偏差 \\(\\sigma_1\\)（m）",
+            0.2,
+            3,
+            0.1,
+            2
+          ],
+          [
+            "s2",
+            "Radar deviation \\(\\sigma_2\\) (m)",
+            "レーダーの標準偏差 \\(\\sigma_2\\)（m）",
+            0.2,
+            3,
+            0.1,
+            1
+          ],
+          [
+            "phi",
+            "Angle between the lines of sight \\(\\varphi\\) (°)",
+            "2 つの視線のなす角 \\(\\varphi\\)（°）",
+            0,
+            90,
+            5,
+            60
+          ]
+        ],
+        "source": "G. Welch and G. Bishop · An Introduction to the Kalman Filter",
+        "url": "https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html"
+      },
+      {
+        "id": "kf-track",
+        "title": [
+          "2. Predict, look, correct",
+          "2. 予測し、見て、直す"
+        ],
+        "body": [
+          "A drone flies round a field, and once a second a fix arrives that is wrong by several meters. The filter keeps two things: its best guess of position and speed, and a matrix that says how much to doubt them. It carries both forward in time.\n\nTry: Press Fly and watch the cloud during the missing fixes. Then set them to 0 and see it breathe once a second.\n\nPredicting is easy. The new position is the old one plus speed times time. But an error in the speed turns into a growing error in the position, and the drone may also have turned. So the variance grows, by the known rule \\(FPF^{T}\\) for the first cause and by an extra amount \\(Q\\) for the second.\n\nThen the fix arrives. The filter compares it with its forecast and moves part of the way toward it. That part is the gain \\(K\\): close to \\(1\\) when the forecast is worse than the sensor, close to \\(0\\) when it is better. The speed is corrected as well, although nobody measured it, because the matrix remembers that a position ahead of the forecast goes with a speed that is too low.\n\nWhen the fixes stop, only the prediction is left. The filter flies straight on, the cloud swells, and the first fix after the gap is believed almost completely. A filter that did not track its own doubt could not do that.",
+          "ドローンが野原を回り、1 秒に 1 回、数メートルずれた測位が届きます。フィルターが持つのは 2 つです。位置と速度の最良の見積もりと、それをどれだけ疑うべきかを表す行列です。フィルターはこの 2 つを時間とともに先へ進めます。\n\n試す：「飛ばす」を押し、測位が途切れている間の雲を見てください。次に途切れを 0 にして、雲が 1 秒ごとにふくらんだり縮んだりするようすを見てください。\n\n予測は簡単です。新しい位置は、前の位置に速度と時間の積を足したものです。しかし速度の誤差は、時間とともに大きくなる位置の誤差に変わります。ドローンが曲がったかもしれません。そのため分散は大きくなります。1 つ目の原因による分は規則 \\(FPF^{T}\\) で、2 つ目の原因による分は追加の量 \\(Q\\) で表します。\n\nそこへ測位が届きます。フィルターはそれを予測と比べ、測位の方へ途中まで動きます。その割合が利得 \\(K\\) です。予測がセンサーより悪ければ \\(1\\) に近く、良ければ \\(0\\) に近くなります。速度は誰も測っていませんが、これも直されます。予測より先に進んでいたなら速度の見積もりが小さすぎた、という関係を行列が覚えているからです。\n\n測位が止まると、残るのは予測だけです。フィルターはまっすぐ進むと考え、雲はふくらみ、途切れの後の最初の測位はほとんどそのまま信じられます。自分の不確かさを把握していなければ、こうはできません。"
+        ],
+        "formula": [
+          [
+            "Predict",
+            "予測",
+            "x^-=Fx"
+          ],
+          [
+            "Doubt grows",
+            "不確かさが増える",
+            "P^-=FPF^{T}+Q"
+          ],
+          [
+            "Gain",
+            "利得",
+            "K=P^-H^{T}\\left(HP^-H^{T}+R\\right)^{-1}"
+          ],
+          [
+            "Correct",
+            "修正",
+            "x=x^-+K\\left(z-Hx^-\\right)"
+          ],
+          [
+            "Doubt shrinks",
+            "不確かさが減る",
+            "P=(I-KH)\\,P^-"
+          ],
+          [
+            "Steady motion, one axis",
+            "等速運動（1 つの軸）",
+            "F=\\begin{pmatrix}1&T\\\\0&1\\end{pmatrix},\\quad H=\\begin{pmatrix}1&0\\end{pmatrix}"
+          ]
+        ],
+        "example": [
+          "Position is known to \\(1\\) m and speed to \\(0.5\\) m/s, independently. After \\(T=4\\) s without a fix, and with no acceleration, the variance of the position is \\(1^2+0.5^2\\cdot4^2=5\\ \\mathrm{m^2}\\), a deviation of \\(2.2361\\) m. A fix with \\(R=4\\ \\mathrm{m^2}\\) now arrives. The gain is \\(5/(5+4)=0.5556\\), and the variance drops to \\((1-0.5556)\\cdot5=2.222\\ \\mathrm{m^2}\\), a deviation of \\(1.49\\) m.",
+          "位置が \\(1\\) m、速度が \\(0.5\\) m/s の標準偏差で、互いに独立にわかっているとします。加速がなく、測位のないまま \\(T=4\\) 秒たつと、位置の分散は \\(1^2+0.5^2\\cdot4^2=5\\ \\mathrm{m^2}\\)、標準偏差は \\(2.2361\\) m です。ここで \\(R=4\\ \\mathrm{m^2}\\) の測位が届きます。利得は \\(5/(5+4)=0.5556\\) で、分散は \\((1-0.5556)\\cdot5=2.222\\ \\mathrm{m^2}\\)、標準偏差は \\(1.49\\) m に下がります。"
+        ],
+        "caution": [
+          "The filter is only as honest as the \\(Q\\) and \\(R\\) it is given. With \\(Q\\) too small it is sure of itself and wrong, as the error graph shows. It also assumes linear rules and bell-shaped errors. For a turning car or a camera angle the rules are bent, and engineers then use the extended or the unscented form of the filter. The drone, its path and its noise are simulated here, with vertical fixes 1.6 times worse than horizontal ones.",
+          "フィルターの正直さは、与えられた \\(Q\\) と \\(R\\) で決まります。\\(Q\\) が小さすぎると、自信をもって間違えます。ずれのグラフで確かめられます。また、規則が線形で、誤差が釣り鐘形であることも前提です。曲がる車やカメラの角度では規則が線形ではないので、拡張カルマンフィルターや無香カルマンフィルターを使います。ここでのドローン、経路、誤差はどれも模擬したもので、垂直方向の測位は水平方向の 1.6 倍ずれるとしています。"
+        ],
+        "question": [
+          "Why does the filter correct the speed when only the position is measured?",
+          "測っているのは位置だけなのに、フィルターが速度も直すのはなぜですか？"
+        ],
+        "answer": [
+          "After a prediction, errors in position and speed are linked: a speed that is too low leaves the forecast behind. The matrix \\(P^-\\) holds that link, and the gain uses it.",
+          "予測の後では、位置の誤差と速度の誤差が結びついています。速度が小さすぎれば、予測は遅れます。行列 \\(P^-\\) がこの結びつきを持っていて、利得がそれを使うからです。"
+        ],
+        "params": [
+          [
+            "q",
+            "Expected maneuvers, \\(\\log_{10}q\\)",
+            "予想する動きの激しさ \\(\\log_{10}q\\)",
+            -2,
+            1.5,
+            0.1,
+            0
+          ],
+          [
+            "r",
+            "Noise of the fixes, \\(\\log_{10}r\\) (m)",
+            "測位の誤差 \\(\\log_{10}r\\)（m）",
+            -0.3,
+            1,
+            0.1,
+            0.5
+          ],
+          [
+            "gap",
+            "Missed fixes in a row",
+            "続けて欠ける測位の数",
+            0,
+            12,
+            1,
+            4
+          ]
+        ],
+        "source": "G. Welch and G. Bishop · An Introduction to the Kalman Filter",
+        "url": "https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html"
+      },
+      {
+        "id": "kf-gain",
+        "title": [
+          "3. How much to believe the sensor",
+          "3. センサーをどれだけ信じるか"
+        ],
+        "body": [
+          "Strip the filter to its core: one number that drifts at random, and one noisy reading at every step. The filter moves a fixed part \\(K\\) of the way toward each reading. Everything depends on choosing that part well.\n\nTry: Drag the gold point to \\(1\\), then almost to \\(0\\), and compare the gold track with the black one.\n\nWith \\(K=1\\) the filter copies the sensor and keeps all its noise. With a small \\(K\\) the track is smooth, but it arrives late, because it hardly listens. Between them lies a best gain, and its place depends on one ratio only: how fast the quantity drifts, \\(Q\\), against how noisy the sensor is, \\(R\\).\n\nThe Kalman filter finds this gain by itself. It starts knowing nothing, so its first gain is almost \\(1\\). Each step then adds \\(Q\\) to its variance and removes a share \\(K\\) of it. After a few steps the two balance. Writing the balance down gives a quadratic equation, and its positive root is the steady state on the right.\n\nThe bottom of the error curve is flat. That is good news for engineers: a gain that is a little off costs almost nothing, while one that is far off costs a great deal.",
+          "フィルターを芯だけにしてみましょう。でたらめに漂う数が 1 つあり、毎回、誤差のある読みが 1 つ届きます。フィルターは、読みの方へ決まった割合 \\(K\\) だけ動きます。すべてはこの割合の選び方で決まります。\n\n試す：金色の点を \\(1\\) まで、次にほとんど \\(0\\) まで動かし、金色の線と黒い線を比べてください。\n\n\\(K=1\\) では、フィルターはセンサーを写すだけで、雑音もすべて残ります。\\(K\\) が小さいと線はなめらかですが、読みをほとんど聞かないので遅れて到着します。その間に最良の利得があり、その位置は 1 つの比だけで決まります。量の漂う速さ \\(Q\\) と、センサーの雑音の強さ \\(R\\) の比です。\n\nカルマンフィルターは、この利得を自分で見つけます。最初は何も知らないので、最初の利得はほとんど \\(1\\) です。その後は 1 回ごとに、分散に \\(Q\\) が加わり、割合 \\(K\\) が取り除かれます。数回でこの 2 つがつり合います。つり合いの条件を書くと二次方程式になり、その正の解が、右のグラフの落ち着く値です。\n\n誤差の曲線の谷底は平らです。これは技術者にとって良い知らせです。利得が少しずれてもほとんど損はなく、大きくずれたときだけ大きな損になります。"
+        ],
+        "formula": [
+          [
+            "Balance of the variance",
+            "分散のつり合い",
+            "P^-=\\frac{P^-R}{P^-+R}+Q"
+          ],
+          [
+            "Steady variance before a look",
+            "測定前の分散",
+            "P^-=\\tfrac12\\left(Q+\\sqrt{Q^2+4QR}\\right)"
+          ],
+          [
+            "Steady gain",
+            "落ち着いた利得",
+            "K=\\frac{P^-}{P^-+R}"
+          ],
+          [
+            "Ratio for a wanted gain",
+            "望む利得を与える比",
+            "\\frac QR=\\frac{K^2}{1-K}"
+          ],
+          [
+            "Error with a fixed gain",
+            "利得を固定したときの誤差",
+            "\\frac{(1-K)^2Q+K^2R}{1-(1-K)^2}"
+          ]
+        ],
+        "example": [
+          "Let \\(Q=1\\) and \\(R=4\\). Then \\(P^-=\\tfrac12(1+\\sqrt{1+16})=2.5616\\) and \\(K=2.5616/6.5616=0.3904\\). The error that remains is \\(KR=1.5616\\), against \\(4\\) for a single reading. Check the ratio: \\(0.3904^2/(1-0.3904)=0.25=Q/R\\).",
+          "\\(Q=1\\)、\\(R=4\\) とします。\\(P^-=\\tfrac12(1+\\sqrt{1+16})=2.5616\\)、\\(K=2.5616/6.5616=0.3904\\) です。残る誤差は \\(KR=1.5616\\) で、読み 1 回だけの場合の \\(4\\) よりずっと小さくなります。比を確かめると、\\(0.3904^2/(1-0.3904)=0.25=Q/R\\) です。"
+        ],
+        "caution": [
+          "The settled gain is the best constant one only if \\(Q\\) and \\(R\\) really stay the same. After a gap in the readings, or when the sensor suddenly gets worse, the full filter changes its gain for a while and then returns. The track above is one random example, so over 80 steps your gain may by luck do slightly better than the best one. The curve is the average over the long run.",
+          "落ち着いた利得が最良の一定値になるのは、\\(Q\\) と \\(R\\) が本当に変わらないときだけです。読みが途切れた後や、センサーが急に悪くなったときには、本来のフィルターは利得をしばらく変えてから元に戻します。上の線は乱数による 1 つの例なので、80 回の間では、あなたの利得がたまたま最良の利得より少し良くなることもあります。曲線の方は長い目で見た平均です。"
+        ],
+        "question": [
+          "The sensor becomes much noisier. Should the gain go up or down?",
+          "センサーの雑音がずっと強くなりました。利得は上げるべきですか、下げるべきですか？"
+        ],
+        "answer": [
+          "Down: the readings say less, so the filter should lean more on its own prediction.",
+          "下げるべきです。読みから得られる情報が減るので、フィルターは自分の予測をより重く見るべきです。"
+        ],
+        "params": [
+          [
+            "q",
+            "Drift, \\(\\log_{10}Q\\)",
+            "漂い \\(\\log_{10}Q\\)",
+            -2,
+            2,
+            0.1,
+            0
+          ],
+          [
+            "r",
+            "Sensor noise, \\(\\log_{10}R\\)",
+            "センサーの雑音 \\(\\log_{10}R\\)",
+            -2,
+            2,
+            0.1,
+            0.6
+          ],
+          [
+            "k",
+            "Your gain \\(K\\)",
+            "あなたの利得 \\(K\\)",
+            0.02,
+            1,
+            0.01,
+            0.12
+          ]
+        ],
+        "source": "G. Welch and G. Bishop · An Introduction to the Kalman Filter",
+        "url": "https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html"
+      }
+    ]
+  },
+  {
+    "slug": "seasons-eclipses",
+    "title": [
+      "Earth, Moon and Sun: seasons, phases and eclipses",
+      "地球と月と太陽：季節、満ち欠け、食"
+    ],
+    "description": [
+      "Three round bodies and one lamp explain a surprising amount of daily life: why July is cold in Melbourne and hot in Tokyo, why the Moon is sometimes a sickle, and why the Sun now and then goes dark at noon for a few minutes.\n\nNothing here needs forces. It is all geometry: which way an axis points, which half of a ball is lit, and whether three points stand in line. The same reasoning let people predict eclipses more than two thousand years ago, long before anyone knew what holds the Moon up.\n\nThree misunderstandings are common, and each experiment clears one away. The seasons do not come from the distance to the Sun. The phases of the Moon are not the shadow of the Earth. And eclipses do not come every month, because the path of the Moon is tilted by about five degrees.\n\nThe last experiment holds every new Moon from 2026 to 2030, with its true date, and finds which of them bring an eclipse and where on the Earth the shadow falls.",
+      "3 つの丸い天体と 1 つの明かりだけで、日々の多くのことが説明できます。7 月にメルボルンが寒く東京が暑いわけ、月がときどき細い鎌の形になるわけ、そして、まれに真昼の太陽が数分間だけ暗くなるわけです。\n\nここでは力を考える必要はありません。すべて幾何の話です。軸がどちらを向いているか、球のどちらの半分が照らされているか、3 つの点が一直線に並ぶかどうかです。月を支えているものが何かわかるよりずっと前、2 千年以上も昔の人々が、同じ考え方で食を予測していました。\n\nよくある誤解が 3 つあり、実験が 1 つずつそれを解きます。季節は太陽までの距離で決まるのではありません。月の満ち欠けは地球の影ではありません。そして、月の道が約 5 度傾いているので、食は毎月は起こりません。\n\n最後の実験には、2026 年から 2030 年までのすべての新月が、実際の日付とともに入っています。どの新月が日食になり、影が地球のどこに落ちるかがわかります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Classical mechanics: circular motion; spherical geometry: angles on a sphere; sine and cosine",
+      "古典力学（円運動）、球面幾何（球面上の角度）、三角関数"
+    ],
+    "source": "NASA Goddard Space Flight Center · Periodicity of Solar Eclipses",
+    "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html",
+    "labs": [
+      {
+        "id": "ec-seasons",
+        "title": [
+          "1. A tilted spin makes the year",
+          "1. 傾いた回転が 1 年を作る"
+        ],
+        "body": [
+          "The axis of the Earth leans by \\(23.44^\\circ\\), and it leans the same way all year. In June the northern half is turned toward the Sun, in December the southern half. Nothing about the axis changes. Only the direction to the Sun does.\n\nTry: Play a year at latitude \\(-37.8^\\circ\\), Melbourne. Then set the tilt to \\(0\\) and play it again.\n\nWhat counts for a town is the declination \\(\\delta\\), the latitude at which the Sun stands overhead that day. It swings between \\(-23.44^\\circ\\) and \\(+23.44^\\circ\\). At noon the Sun stands \\(90^\\circ-|\\varphi-\\delta|\\) high. A town goes round its circle of latitude once a day, and the edge of night cuts that circle into a long part and a short part. Their ratio is the length of the day.\n\nA summer day is warm for both reasons at once: the Sun shines longer, and it stands higher, so each square meter catches more light. In midsummer the poles, with sunlight around the clock, even receive more in a day than the equator.\n\nThe distance to the Sun plays a small part only. The Earth is nearest to the Sun in early January, in the middle of the northern winter.",
+          "地球の自転軸は \\(23.44^\\circ\\) 傾いていて、1 年中同じ方向に傾いたままです。6 月には北半球が、12 月には南半球が太陽の方を向きます。軸は何も変わりません。変わるのは太陽の方向だけです。\n\n試す：緯度 \\(-37.8^\\circ\\)（メルボルン）で 1 年を再生してください。次に傾きを \\(0\\) にして、もう一度再生してください。\n\n町にとって大事なのは赤緯 \\(\\delta\\)、つまりその日に太陽が真上に来る緯度です。\\(-23.44^\\circ\\) と \\(+23.44^\\circ\\) の間を行き来します。正午の太陽の高さは \\(90^\\circ-|\\varphi-\\delta|\\) です。町は 1 日に 1 回、緯度の円を回り、昼と夜の境目がその円を長い部分と短い部分に分けます。その比が昼の長さです。\n\n夏の日が暖かい理由は 2 つあり、同時に働きます。日の照る時間が長いことと、太陽が高いので 1 平方メートルが受ける光が多いことです。夏至のころの極では一日中日が照るので、1 日に受ける光は赤道よりも多くなります。\n\n太陽までの距離の影響はわずかです。地球が太陽に最も近づくのは 1 月の初め、北半球の真冬です。"
+        ],
+        "formula": [
+          [
+            "Sun and tilt",
+            "太陽の赤緯",
+            "\\sin\\delta=\\sin\\varepsilon\\,\\sin\\lambda"
+          ],
+          [
+            "Height at noon",
+            "正午の高さ",
+            "90^\\circ-|\\varphi-\\delta|"
+          ],
+          [
+            "Half the day, as an angle",
+            "昼の半分（角度）",
+            "\\cos H=-\\tan\\varphi\\,\\tan\\delta"
+          ],
+          [
+            "Length of the day",
+            "昼の長さ",
+            "\\frac{24}{\\pi}\\,H\\ \\text{h}"
+          ],
+          [
+            "Mean sunlight",
+            "平均の日光",
+            "\\begin{aligned}\\frac{S}{\\pi}\\bigl(&H\\sin\\varphi\\sin\\delta\\\\&+\\cos\\varphi\\cos\\delta\\sin H\\bigr)\\end{aligned}"
+          ]
+        ],
+        "example": [
+          "Melbourne lies at \\(\\varphi=-37.8^\\circ\\). At the December solstice \\(\\delta=-23.4^\\circ\\), so \\(\\cos H=-\\tan(-37.8^\\circ)\\tan(-23.4^\\circ)=-0.3357\\) and \\(H=109.6^\\circ\\). The day lasts \\(24\\cdot109.6/180=14.62\\) hours. In June the sign flips, \\(H=70.4^\\circ\\), and the day has \\(9.38\\) hours. At noon the Sun stands \\(90^\\circ-14.4^\\circ=75.6^\\circ\\) high in December and \\(90^\\circ-61.2^\\circ=28.8^\\circ\\) in June.",
+          "メルボルンの緯度は \\(\\varphi=-37.8^\\circ\\) です。12 月の至では \\(\\delta=-23.4^\\circ\\) なので、\\(\\cos H=-\\tan(-37.8^\\circ)\\tan(-23.4^\\circ)=-0.3357\\)、\\(H=109.6^\\circ\\) です。昼は \\(24\\cdot109.6/180=14.62\\) 時間続きます。6 月には符号が逆になり、\\(H=70.4^\\circ\\) で昼は \\(9.38\\) 時間です。正午の太陽の高さは、12 月が \\(90^\\circ-14.4^\\circ=75.6^\\circ\\)、6 月が \\(90^\\circ-61.2^\\circ=28.8^\\circ\\) です。"
+        ],
+        "caution": [
+          "The times here take the Sun as a point and leave out the air. Real tables count from the first to the last edge of the disc, and the air lifts the Sun by about half a degree near the horizon, so real days are several minutes longer. The sunlight is for the top of the air, with \\(S=1361\\ \\mathrm{W/m^2}\\); the small change with distance, about \\(3\\%\\) either way, is left out. The hottest weeks come later than the solstice, because land and sea take time to warm.",
+          "ここでの時間は、太陽を点とみなし、空気を無視したものです。実際の暦では太陽の縁が出てから縁が沈むまでを数え、地平線の近くでは空気が太陽を約 0.5 度持ち上げて見せるので、本当の昼は数分長くなります。日光の強さは大気の上での値で、\\(S=1361\\ \\mathrm{W/m^2}\\) としています。距離による約 \\(3\\%\\) の増減は省いています。最も暑い時期が至より遅れるのは、陸と海が温まるのに時間がかかるからです。"
+        ],
+        "question": [
+          "Where on the Earth are day and night equally long on every date?",
+          "どの日でも昼と夜の長さが等しいのは、地球のどこですか？"
+        ],
+        "answer": [
+          "On the equator: with \\(\\varphi=0\\) the formula gives \\(\\cos H=0\\), so \\(H=90^\\circ\\) and the day has 12 hours.",
+          "赤道です。\\(\\varphi=0\\) なら \\(\\cos H=0\\)、\\(H=90^\\circ\\) となり、昼はいつも 12 時間です。"
+        ],
+        "params": [
+          [
+            "d",
+            "Day of the year",
+            "1 年の何日目か",
+            1,
+            365,
+            1,
+            172
+          ],
+          [
+            "lat",
+            "Latitude \\(\\varphi\\) (°)",
+            "緯度 \\(\\varphi\\)（°）",
+            -90,
+            90,
+            0.1,
+            -37.8
+          ],
+          [
+            "eps",
+            "Tilt of the axis \\(\\varepsilon\\) (°)",
+            "軸の傾き \\(\\varepsilon\\)（°）",
+            0,
+            45,
+            0.1,
+            23.4
+          ]
+        ],
+        "source": "NASA Goddard Space Flight Center · Periodicity of Solar Eclipses",
+        "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html"
+      },
+      {
+        "id": "ec-phases",
+        "title": [
+          "2. Half lit, all month",
+          "2. 1 か月ずっと、半分だけ照らされる"
+        ],
+        "body": [
+          "The Moon has no light of its own. The Sun always lights exactly one half of it, except during an eclipse. As the Moon goes round us we see that lit half from different sides: all of it at full Moon, none of it at new Moon, and half of it in between.\n\nTry: Drag the Moon once round and watch the dashed line. Where is the Moon when it meets the star again, and where is the Sun?\n\nCall the angle between Sun and Moon in the sky \\(\\psi\\). The lit share of the disc is \\(\\tfrac12(1-\\cos\\psi)\\). It changes slowly near new and full Moon and quickly near the quarters. The angle also gives the time: a full Moon stands opposite the Sun and rises when the Sun sets, and a Moon in its first quarter rises around noon.\n\nAgainst the stars the Moon needs \\(27.32\\) days for one turn. But the month from new Moon to new Moon is \\(29.53\\) days, because in the meantime the Earth has moved on and the Sun stands in a new direction. The Moon must turn \\(27^\\circ\\) more to catch up. Rates subtract, not times.\n\nIn the southern half of the world the same Moon hangs upside down, and the waxing sickle opens the other way.",
+          "月は自分では光りません。食のときを除いて、太陽はいつも月のちょうど半分を照らしています。月が私たちのまわりを回るにつれて、その照らされた半分をいろいろな側から見ることになります。満月ではすべてが、新月ではまったく見えず、その中間では半分が見えます。\n\n試す：月をゆっくり 1 周させ、破線を見てください。月が再び同じ恒星の方向に来たとき、太陽はどこにありますか。\n\n空での太陽と月の間の角を \\(\\psi\\) とします。円盤の照らされた割合は \\(\\tfrac12(1-\\cos\\psi)\\) です。新月と満月の近くではゆっくり変わり、半月の近くでは速く変わります。この角度は時刻も教えてくれます。満月は太陽の反対側にあるので日の入りのころに昇り、上弦の月は正午ごろに昇ります。\n\n恒星に対しては、月は \\(27.32\\) 日で 1 周します。しかし新月から次の新月までは \\(29.53\\) 日です。その間に地球が進み、太陽の方向が変わっているからです。月は追いつくまでにあと \\(27^\\circ\\) 回らなければなりません。引き算をするのは周期ではなく、回る速さです。\n\n南半球では、同じ月が上下逆さまに見え、満ちていく鎌の向きも逆になります。"
+        ],
+        "formula": [
+          [
+            "Lit share of the disc",
+            "照らされた割合",
+            "\\tfrac12\\,(1-\\cos\\psi)"
+          ],
+          [
+            "Month of phases",
+            "満ち欠けの周期",
+            "\\frac1{T_{\\text{syn}}}=\\frac1{27.3217}-\\frac1{365.256}"
+          ],
+          [
+            "Angle from the Sun",
+            "太陽からの角度",
+            "\\psi=360^\\circ\\,\\frac{t}{T_{\\text{syn}}}"
+          ]
+        ],
+        "example": [
+          "The Moon gains \\(1/27.3217-1/365.256=0.0338632\\) turns a day on the Sun, so \\(T_{\\text{syn}}=29.5306\\) days. Seven days after new Moon \\(\\psi=360^\\circ\\cdot7/29.5306=85.3^\\circ\\), and the lit share is \\(\\tfrac12(1-\\cos85.3^\\circ)=0.459\\): just short of a half Moon.",
+          "月は 1 日に \\(1/27.3217-1/365.256=0.0338632\\) 周ずつ太陽に対して進むので、\\(T_{\\text{syn}}=29.5306\\) 日です。新月から 7 日後には \\(\\psi=360^\\circ\\cdot7/29.5306=85.3^\\circ\\) で、照らされた割合は \\(\\tfrac12(1-\\cos85.3^\\circ)=0.459\\) です。半月にわずかに足りません。"
+        ],
+        "caution": [
+          "The Moon is drawn on a circle at a steady speed. Its real path is a little oval, and it runs faster when it is near, so a phase can come more than half a day earlier or later than here. The tilt of its path is left out as well; that is the subject of the next experiment. The time of rising is for a day in spring or autumn and changes with your latitude.",
+          "ここでは、月が円の上を一定の速さで回るとしています。実際の道は少しつぶれた楕円で、近いときほど速く動くので、月の形になる時刻はここでの値から半日以上ずれることがあります。道の傾きも省いています。それは次の実験で扱います。月の出の時刻は春分や秋分のころの目安で、緯度によって変わります。"
+        ],
+        "question": [
+          "Can you see a full Moon at noon?",
+          "正午に満月を見ることはできますか？"
+        ],
+        "answer": [
+          "No. A full Moon stands opposite the Sun, so at noon it is below the horizon, except near the poles.",
+          "できません。満月は太陽の反対側にあるので、極の近くを除けば、正午には地平線の下にあります。"
+        ],
+        "params": [
+          [
+            "day",
+            "Days since new Moon",
+            "新月からの日数",
+            0,
+            59,
+            0.1,
+            7
+          ],
+          [
+            "view",
+            "You look from",
+            "見る場所",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "space",
+                "宇宙"
+              ],
+              [
+                "the Earth",
+                "地球"
+              ],
+              [
+                "the Moon",
+                "月"
+              ]
+            ]
+          ]
+        ],
+        "source": "NASA Goddard Space Flight Center · Periodicity of Solar Eclipses",
+        "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html"
+      },
+      {
+        "id": "ec-eclipse",
+        "title": [
+          "3. Why not every month",
+          "3. なぜ毎月は起こらないのか"
+        ],
+        "body": [
+          "At every new Moon the Moon passes between the Earth and the Sun, and still most new Moons bring no eclipse. Its path is tilted by \\(5.145^\\circ\\) against the path of the Earth. At the distance of the Moon that small angle is more than five Earth radii, so the shadow usually passes above or below us.\n\nTry: Set the tilt to \\(0\\) and count the eclipses in the left graph. Then put it back to \\(5.15\\).\n\nOnly near the two crossing points of the paths, the nodes, does the shadow reach the Earth. The Sun passes a node about every 173 days, and that opens a season of five weeks in which every new Moon brings an eclipse of the Sun somewhere.\n\nWhat you see then depends on a coincidence. The Sun is 400 times as wide as the Moon and 400 times as far away, so both look half a degree wide. The full shadow is a cone about \\(374\\) thousand kilometers long, close to the distance of the Moon itself. When the Moon is near, the tip reaches the ground and draws a dark track a few hundred kilometers wide at most. When it is far, the tip ends in space and a bright ring is left.\n\nAfter 223 months the whole pattern returns almost exactly. This is the saros, and it is how eclipses were first predicted.",
+          "新月のたびに月は地球と太陽の間を通りますが、ほとんどの新月では日食は起こりません。月の道は地球の道に対して \\(5.145^\\circ\\) 傾いています。月の距離では、このわずかな角度が地球の半径の 5 倍を超える高さになるので、影はたいてい地球の上か下を通り過ぎます。\n\n試す：傾きを \\(0\\) にして、左のグラフで日食の数を数えてください。それから \\(5.15\\) に戻してください。\n\n影が地球に届くのは、2 つの道が交わる点、交点の近くだけです。太陽は約 173 日ごとに交点を通り、そのたびに約 5 週間の「食の季節」が開きます。その間の新月は、必ずどこかで日食になります。\n\nそのとき何が見えるかは、ある偶然で決まります。太陽の幅は月の約 400 倍で、距離も約 400 倍です。そのためどちらも約 0.5 度の大きさに見えます。本影は長さ約 \\(374\\) 千 km の円錐で、月までの距離とほとんど同じです。月が近ければ先端が地面に届き、幅がせいぜい数百 km の暗い帯を描きます。月が遠ければ先端は宇宙で終わり、明るい輪が残ります。\n\n223 か月たつと、この並びがほとんどそのまま戻ってきます。これをサロスといい、昔の人々はこれを使って食を予測しました。"
+        ],
+        "formula": [
+          [
+            "Length of the full shadow",
+            "本影の長さ",
+            "\\frac{r_M\\,d}{R_\\odot-r_M}"
+          ],
+          [
+            "Shadow and tilt (F: angle from the node)",
+            "影の外れ（F は交点からの角）",
+            "\\gamma\\approx5.2\\,\\sin F"
+          ],
+          [
+            "Touches the Earth if",
+            "地球に触れる条件",
+            "|\\gamma|<1.54"
+          ],
+          [
+            "Saros",
+            "サロス",
+            "\\begin{aligned}223\\cdot29.530589&=6585.32\\\\242\\cdot27.212221&=6585.36\\end{aligned}"
+          ]
+        ],
+        "example": [
+          "The distance from the Sun to the Moon at new Moon is \\(d=149{,}598-384=149{,}214\\) thousand km. With \\(r_M=1.737\\) and \\(R_\\odot=695.7\\) the full shadow is \\(1.7374\\cdot149{,}214/(695.7-1.7374)=373.6\\) thousand km long. The surface of the Earth is \\(384.4-6.4=378\\) thousand km behind an average Moon: the tip falls short, and a ring is left. On August 2, 2027 the Moon stands at \\(357\\) thousand km, the ground is \\(351\\) behind it, and the eclipse is total over Luxor.",
+          "新月のとき、太陽から月までの距離は \\(d=149{,}598-384=149{,}214\\) 千 km です。\\(r_M=1.737\\)、\\(R_\\odot=695.7\\) とすると、本影の長さは \\(1.7374\\cdot149{,}214/(695.7-1.7374)=373.6\\) 千 km です。平均的な距離の月から地表までは \\(384.4-6.4=378\\) 千 km なので、先端は届かず、輪が残ります。2027 年 8 月 2 日には月は \\(357\\) 千 km にあり、地表までは \\(351\\) 千 km なので、ルクソールの空で皆既日食になります。"
+        ],
+        "caution": [
+          "Never look at the Sun without a proper eclipse filter, even when only a thin sickle is left. The dates and places are computed with short formulas from Jean Meeus's Astronomical Algorithms. For 2021 to 2030 they give the same 22 solar eclipses as NASA's list, with times within about a minute; places are good to a few degrees, so use NASA's maps to plan a journey. When you change the distance or the tilt, the date stays but the eclipse is no longer the real one. Radii are from NASA's fact sheets.",
+          "太陽が細い鎌の形になっていても、専用の日食グラスなしで太陽を見てはいけません。日付と場所は、ジャン・メーウスの Astronomical Algorithms にある短い式で計算しています。2021 年から 2030 年までについては NASA の一覧と同じ 22 回の日食になり、時刻の差は 1 分ほどです。場所には数度のずれがあるので、旅行の計画には NASA の地図を使ってください。距離や傾きを変えると、日付はそのままでも、実際の食とは違うものになります。半径は NASA の資料の値です。"
+        ],
+        "question": [
+          "Why is there never an eclipse of the Sun at full Moon?",
+          "満月のときに日食が起こらないのはなぜですか？"
+        ],
+        "answer": [
+          "At full Moon the Moon stands on the far side of the Earth, away from the Sun, so it cannot cover the Sun. It can only enter the shadow of the Earth: an eclipse of the Moon.",
+          "満月のとき、月は地球をはさんで太陽の反対側にあるので、太陽を隠すことはできません。地球の影に入ることはあり、それが月食です。"
+        ],
+        "params": [
+          [
+            "n",
+            "New Moon, counted from January 2026",
+            "2026 年 1 月から数えた新月",
+            0,
+            61,
+            1,
+            19
+          ],
+          [
+            "dist",
+            "Distance of the Moon (thousand km)",
+            "月までの距離（千 km）",
+            356,
+            407,
+            1,
+            357
+          ],
+          [
+            "inc",
+            "Tilt of its path (°)",
+            "道の傾き（°）",
+            0,
+            10,
+            0.05,
+            5.15
+          ],
+          [
+            "view",
+            "Show",
+            "表示",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "the month",
+                "1 か月"
+              ],
+              [
+                "the shadow",
+                "地球上の影"
+              ],
+              [
+                "true scale",
+                "本当の縮尺"
+              ]
+            ]
+          ]
+        ],
+        "source": "NASA Goddard Space Flight Center · Periodicity of Solar Eclipses",
+        "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html"
+      }
+    ]
+  },
+  {
+    "slug": "satellite-navigation",
+    "title": [
+      "Satellite navigation: where four clocks agree",
+      "衛星測位：4 つの時計が一致する場所"
+    ],
+    "description": [
+      "Your phone finds its place on the Earth by listening. Far above you, two dozen satellites or more of each navigation system repeat a very dull message: who I am, where I am, and what time it is. The phone never answers. It only compares the times.\n\nLight covers 300 meters in a millionth of a second, so everything depends on clocks. The satellites carry atomic clocks. The phone carries a cheap quartz clock that is wrong by far more than a millionth of a second. The first experiment shows the trick that makes this harmless: one more satellite, and the phone's own clock error becomes just another unknown to solve for.\n\nThe second experiment asks how good the answer is. That depends on the sky you can see, and it explains why a map jumps between tall buildings.\n\nThe third looks at the clocks themselves. In orbit they do not tick at the rate they have on the ground, for two reasons that Einstein found. Left alone, the error would grow by more than eleven kilometers a day.",
+      "スマートフォンは、耳を澄ますだけで自分の位置を知ります。はるか上空では、測位システムごとに 24 機以上の衛星が、とても単調な知らせを繰り返しています。自分が誰か、どこにいるか、今は何時か、です。スマートフォンは返事をしません。時刻を比べるだけです。\n\n光は 100 万分の 1 秒で 300 メートル進みます。だから、すべては時計にかかっています。衛星には原子時計が載っています。スマートフォンの中にあるのは安い水晶時計で、100 万分の 1 秒よりずっと大きく狂っています。最初の実験では、それを無害にする工夫を見ます。衛星を 1 機増やせば、自分の時計の狂いも、解くべき未知数の 1 つになるのです。\n\n2 つ目の実験では、答えがどれだけ正確かを考えます。それは見えている空によって決まります。高い建物の間で地図の位置が飛ぶ理由もわかります。\n\n3 つ目では時計そのものを見ます。軌道の上の時計は、地上と同じ速さでは進みません。理由は 2 つあり、どちらもアインシュタインが見つけました。放っておくと、誤差は 1 日に 11 キロメートル以上も増えていきます。"
+    ],
+    "group": "engineering",
+    "prerequisite": [
+      "Astrodynamics: circular orbits; linear algebra: least squares, inverse matrices",
+      "軌道力学（円軌道）、線形代数（最小二乗法、逆行列）"
+    ],
+    "source": "Neil Ashby · Relativity in the Global Positioning System",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894",
+    "labs": [
+      {
+        "id": "gn-ranging",
+        "title": [
+          "1. Spheres from a stopwatch",
+          "1. ストップウォッチから球面へ"
+        ],
+        "body": [
+          "A signal that left a satellite at a known time and arrives \\(67\\) milliseconds later has come \\(20{,}200\\) kilometers. So you stand somewhere on a sphere of that radius around the satellite. A second satellite gives a second sphere, and a third leaves two points, one of them far out in space.\n\nThat would be enough if your own clock were right. It is not. If it runs ahead by \\(\\delta t\\), every delay looks too long by the same amount, and every sphere is too large by \\(c\\,\\delta t\\). One millionth of a second makes \\(300\\) meters.\n\nTry: Drag the point in the right graph until the colored rings meet. Then set the number of satellites to \\(3\\) and look at the graph again.\n\nWith four satellites the wrong clock betrays itself: no point lies on all the spheres. There is only one correction that makes them meet. The receiver does not search for it by hand. It treats the clock error as a fourth unknown beside the three coordinates and solves four equations at once.\n\nThe equations are not linear, so the receiver starts with a guess, often the center of the Earth, and improves it by Newton's method. Five or six steps are enough. As a gift, your cheap clock is now right to a small fraction of a millionth of a second.",
+          "決まった時刻に衛星を出た信号が \\(67\\) ミリ秒後に届いたなら、\\(20{,}200\\) キロメートル進んできたことになります。つまり、あなたは衛星を中心とするその半径の球面のどこかにいます。2 機目の衛星から 2 つ目の球面が、3 機目からは 2 つの点が決まり、そのうち 1 つは宇宙のはるか遠くにあります。\n\n自分の時計が正しければ、これで十分です。しかし正しくはありません。時計が \\(\\delta t\\) だけ進んでいると、どの遅れも同じだけ長く見え、どの球面も \\(c\\,\\delta t\\) だけ大きくなります。100 万分の 1 秒で \\(300\\) メートルです。\n\n試す：右のグラフの点を、色の輪が 1 点に集まるまで動かしてください。次に衛星の数を \\(3\\) にして、もう一度グラフを見てください。\n\n衛星が 4 機あれば、時計の狂いは隠せません。すべての球面の上にある点がなくなるからです。球面が 1 点で交わる修正は 1 つしかありません。受信機はそれを手で探すわけではなく、時計の誤差を 3 つの座標に並ぶ 4 つ目の未知数とみなし、4 つの方程式をまとめて解きます。\n\n方程式は線形ではないので、受信機はまず地球の中心などを仮の答えとし、ニュートン法で近づけていきます。5、6 回で十分です。おまけに、安い時計も 100 万分の 1 秒よりずっと細かく合います。"
+        ],
+        "formula": [
+          [
+            "Measured range",
+            "測った距離",
+            "\\rho_i=|\\mathbf x-\\mathbf s_i|+c\\,\\delta t"
+          ],
+          [
+            "Speed of light",
+            "光の速さ",
+            "c=299.792458\\ \\mathrm{m}/\\mu\\mathrm{s}"
+          ],
+          [
+            "One Newton step",
+            "ニュートン法の 1 回分",
+            "\\begin{pmatrix}\\Delta\\mathbf x\\\\c\\,\\Delta t\\end{pmatrix}=(G^{T}G)^{-1}G^{T}\\Delta\\rho"
+          ],
+          [
+            "Rows of G (u: direction to the satellite)",
+            "G の行（u は衛星の方向）",
+            "(-\\mathbf u_i^{T},\\ 1)"
+          ]
+        ],
+        "example": [
+          "A satellite straight overhead is \\(26{,}560-6371=20{,}189\\) km away, so its signal takes \\(20{,}189/299{,}792=0.06734\\) s. Now take a simple world with one dimension: satellites at \\(0\\) and \\(50{,}000\\) km, you in between. You measure \\(20{,}324\\) km to the first and \\(29{,}724\\) km to the second. Together that is \\(50{,}048\\) km, \\(48\\) too many, so each range is \\(24\\) km too long. You stand at \\(20{,}300\\) km, and your clock runs \\(24/0.299792=80\\) millionths of a second ahead.",
+          "真上の衛星までの距離は \\(26{,}560-6371=20{,}189\\) km なので、信号は \\(20{,}189/299{,}792=0.06734\\) 秒かかります。次に、1 次元の簡単な世界を考えます。衛星は \\(0\\) km と \\(50{,}000\\) km にあり、あなたはその間にいます。1 つ目まで \\(20{,}324\\) km、2 つ目まで \\(29{,}724\\) km と測りました。合計は \\(50{,}048\\) km で \\(48\\) km 多すぎるので、どちらも \\(24\\) km ずつ長すぎます。あなたは \\(20{,}300\\) km の地点にいて、時計は \\(24/0.299792=80\\) マイクロ秒進んでいます。"
+        ],
+        "caution": [
+          "The Earth is taken as a ball that stands still, and the signals as straight lines through empty space. Real receivers also allow for the turning of the Earth while the signal is on its way, about \\(30\\) to \\(40\\) meters at the equator, and for the delay in the air: some meters to tens of meters in the ionosphere and about \\(2\\) to \\(3\\) meters straight up in the lower air. A real cheap clock can be off by much more than \\(200\\) millionths of a second; the equations do not mind.",
+          "地球は止まっている球、信号は真空の中のまっすぐな線としています。実際の受信機は、信号が届くまでの間に地球が回ること（赤道で約 \\(30\\) から \\(40\\) メートル）や、空気の中での遅れも考えに入れます。遅れは電離層で数メートルから数十メートル、下層の大気では真上の方向で約 \\(2\\) から \\(3\\) メートルです。本物の安い時計は \\(200\\) マイクロ秒よりずっと大きく狂うこともありますが、方程式には影響しません。"
+        ],
+        "question": [
+          "A phone measures times only. How can it show the right time to a millionth of a second with a cheap clock?",
+          "スマートフォンの時計は安いのに、100 万分の 1 秒まで正しい時刻を知ることができるのはなぜですか？"
+        ],
+        "answer": [
+          "Because the clock error is one of the four unknowns. When the position is found, the error of the clock is found with it.",
+          "時計の誤差が 4 つの未知数の 1 つだからです。位置が求まると、時計の誤差も同時に求まります。"
+        ],
+        "params": [
+          [
+            "dt",
+            "Clock runs ahead by \\(\\delta t\\) (µs)",
+            "時計の進み \\(\\delta t\\)（µs）",
+            -200,
+            200,
+            1,
+            80
+          ],
+          [
+            "n",
+            "Satellites",
+            "衛星の数",
+            3,
+            8,
+            1,
+            4
+          ]
+        ],
+        "source": "Neil Ashby · Relativity in the Global Positioning System",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894"
+      },
+      {
+        "id": "gn-dop",
+        "title": [
+          "2. Good skies, bad skies",
+          "2. 良い空、悪い空"
+        ],
+        "body": [
+          "Every measured range is a little wrong, by a few meters. What that does to your position depends on where the satellites stand. If they are spread over the whole sky, their errors check each other. If they crowd together in one corner, a small error of range slides the answer a long way.\n\nEngineers put this into one number, the dilution of precision. Multiply it by the error of a range and you get the error of the place. It depends only on directions, so you can compute it before you measure anything. Below \\(2\\) is very good, and above \\(6\\) you should not trust the map.\n\nTry: Choose the street and look at the shape of the cloud from above. Then drag the satellites together overhead and watch the cloud turn into a spike.\n\nHeight is nearly always worse than the place on the map. There are satellites on all sides of you, but none below your feet, because the Earth is in the way. So an error of the clock and an error of height look almost alike, and the equations can hardly tell them apart.\n\nIn a street the walls hide both sides of the sky. What is left lies along the street, so you know well how far you have come along it, and badly on which side you walk. That is why the map sometimes puts you on the wrong sidewalk.",
+          "測った距離には、どれも数メートルの誤差があります。それが位置にどう響くかは、衛星がどこにあるかで決まります。空全体に散らばっていれば、誤差は互いに打ち消し合います。片隅に固まっていると、距離のわずかな誤差で答えが大きくずれます。\n\n技術者はこれを精度低下率という 1 つの数で表します。距離の誤差にこの数を掛けると、位置の誤差になります。方向だけで決まるので、測る前に計算できます。\\(2\\) より小さければとても良く、\\(6\\) を超えたら地図を信用しないほうがよいでしょう。\n\n試す：「街路」を選び、雲の形を上から見てください。次に、衛星を真上に集めて、雲が細長く伸びるようすを見てください。\n\n高さは、地図の上の位置よりもたいてい不正確です。衛星はあなたのまわりのどの方向にもありますが、足の下には 1 機もありません。地球がさえぎっているからです。そのため時計の誤差と高さの誤差はよく似た影響を与え、方程式ではほとんど区別できません。\n\n街路では、壁が空の両側を隠します。残る衛星は道に沿って並ぶので、道に沿ってどこまで来たかはよくわかりますが、道のどちら側を歩いているかはよくわかりません。地図がときどき反対側の歩道を示すのは、このためです。"
+        ],
+        "formula": [
+          [
+            "Geometry matrix",
+            "幾何の行列",
+            "Q=(G^{T}G)^{-1}"
+          ],
+          [
+            "Dilution of precision",
+            "精度低下率",
+            "\\text{PDOP}=\\sqrt{Q_{11}+Q_{22}+Q_{33}}"
+          ],
+          [
+            "On the map, in height",
+            "水平方向と高さ",
+            "\\text{HDOP}=\\sqrt{Q_{11}+Q_{22}},\\ \\ \\text{VDOP}=\\sqrt{Q_{33}}"
+          ],
+          [
+            "Error of the position",
+            "位置の誤差",
+            "\\sigma_{\\text{pos}}=\\sigma\\cdot\\text{PDOP}"
+          ]
+        ],
+        "example": [
+          "Take one satellite straight overhead and three on the horizon, \\(120^\\circ\\) apart. Then \\(G^TG\\) has the entries \\(1.5\\) and \\(1.5\\) for east and north, and \\(\\begin{pmatrix}1&-1\\\\-1&4\\end{pmatrix}\\) for height and clock. The inverse gives \\(Q_{11}=Q_{22}=\\tfrac23\\) and \\(Q_{33}=\\tfrac43\\). So \\(\\text{PDOP}=\\sqrt{8/3}=1.633\\), and with a range error of \\(3\\) m the place is good to \\(3\\cdot1.633=4.9\\) m.",
+          "真上に 1 機、地平線上に \\(120^\\circ\\) おきに 3 機の衛星があるとします。\\(G^TG\\) は、東と北について \\(1.5\\) と \\(1.5\\)、高さと時計について \\(\\begin{pmatrix}1&-1\\\\-1&4\\end{pmatrix}\\) となります。逆行列から \\(Q_{11}=Q_{22}=\\tfrac23\\)、\\(Q_{33}=\\tfrac43\\) です。よって \\(\\text{PDOP}=\\sqrt{8/3}=1.633\\) となり、距離の誤差が \\(3\\) m なら、位置の誤差は \\(3\\cdot1.633=4.9\\) m です。"
+        ],
+        "caution": [
+          "All ranges get the same error here, and the errors are independent of each other. Real signals from low satellites pass through more air and are worse, which is why receivers use a mask angle. In a street there is a second trouble that the figure leaves out: signals that arrive only after a bounce off a wall, and so come from too far away. The cloud is one standard deviation. The true place lies inside it only about one time in five, and inside a cloud three times as large about \\(97\\) times in a hundred.",
+          "ここでは、どの距離にも同じ大きさの、互いに無関係な誤差があるとしています。実際には、低い衛星の信号は厚い空気を通るので誤差が大きく、受信機がマスク角を設けるのはそのためです。街路にはもう 1 つ、この図では省いた問題があります。壁で反射してから届き、実際より遠くから来たように見える信号です。雲は標準偏差 1 つ分です。本当の位置がこの中にあるのは約 5 回に 1 回で、3 倍の大きさの雲なら 100 回のうち約 \\(97\\) 回です。"
+        ],
+        "question": [
+          "You add a fifth satellite in a poor place, low and close to another one. Can that make the dilution of precision worse?",
+          "5 機目の衛星を、低くてほかの衛星に近い、あまり良くない場所に加えました。精度低下率が悪くなることはありますか？"
+        ],
+        "answer": [
+          "No. One more row only adds to \\(G^TG\\), so no entry on the diagonal of its inverse can grow. A satellite harms only if its own range error is large.",
+          "ありません。行が 1 つ増えると \\(G^TG\\) は大きくなるだけなので、逆行列の対角成分が増えることはありません。害になるのは、その衛星の距離の誤差が大きいときだけです。"
+        ],
+        "params": [
+          [
+            "mask",
+            "Mask angle (°)",
+            "マスク角（°）",
+            0,
+            60,
+            5,
+            5
+          ],
+          [
+            "sig",
+            "Error of one range \\(\\sigma\\) (m)",
+            "距離 1 つの誤差 \\(\\sigma\\)（m）",
+            0.5,
+            10,
+            0.5,
+            3
+          ],
+          [
+            "place",
+            "You stand",
+            "立つ場所",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "in a field",
+                "野原"
+              ],
+              [
+                "beside a tower",
+                "高い建物の横"
+              ],
+              [
+                "in a street",
+                "街路"
+              ]
+            ]
+          ]
+        ],
+        "source": "Neil Ashby · Relativity in the Global Positioning System",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894"
+      },
+      {
+        "id": "gn-clocks",
+        "title": [
+          "3. Einstein in your pocket",
+          "3. ポケットの中のアインシュタイン"
+        ],
+        "body": [
+          "Two effects change the rate of a clock in orbit. Seen from the ground, a clock that moves runs slow. A satellite of the American system flies at \\(3.9\\) km/s, and its clock loses \\(7.2\\) millionths of a second a day.\n\nA clock high up, where gravity is weaker, runs fast. At \\(20{,}200\\) km above the ground it gains \\(45.8\\) millionths of a second a day. Height wins, and together the clock gains \\(38.6\\).\n\nTry: Drag the orbit inward until the gold hand stands still. How high is the satellite then?\n\nA space station in a low orbit is so fast that its clocks lose time. Farther out they gain. In between, at a radius of \\(9545\\) km, about half an Earth radius above the ground, the two effects cancel.\n\nThe gain sounds tiny. But light goes \\(11.6\\) km in \\(38.6\\) millionths of a second, and it would add up day after day. The engineers' answer is simple: before launch, the clocks are set to tick too slowly by \\(4.46\\) parts in ten billion. In orbit they then keep the time of the ground. A smaller wobble stays, because no orbit is a perfect circle, and your phone works that out by itself.",
+          "軌道の上の時計は、2 つの理由で進み方が変わります。地上から見ると、動いている時計は遅れます。アメリカの測位衛星は秒速 \\(3.9\\) km で飛ぶので、時計は 1 日に \\(7.2\\) マイクロ秒遅れます。\n\n重力の弱い高いところにある時計は、速く進みます。地上から \\(20{,}200\\) km の高さでは、1 日に \\(45.8\\) マイクロ秒進みます。高さの効果のほうが大きく、合わせて \\(38.6\\) マイクロ秒進みます。\n\n試す：金色の針が止まるまで、軌道を内側へ動かしてください。そのとき衛星はどれだけの高さにありますか。\n\n低い軌道の宇宙ステーションはとても速いので、時計は遅れます。遠い軌道では進みます。その間の、半径 \\(9545\\) km、地上から地球の半径の約半分の高さで、2 つの効果が打ち消し合います。\n\nわずかな進みに思えます。しかし光は \\(38.6\\) マイクロ秒で \\(11.6\\) km 進み、それが毎日積み重なっていきます。技術者の答えは単純です。打ち上げる前に、時計を 100 億分の \\(4.46\\) だけ遅く進むように調整しておくのです。すると軌道の上で、地上の時刻と合います。軌道は完全な円ではないので小さな揺れが残りますが、それはスマートフォンが自分で計算します。"
+        ],
+        "formula": [
+          [
+            "Rate against the ground",
+            "地上に対する進み方",
+            "\\frac{\\Delta f}{f}=\\Phi_0-\\frac{3GM}{2ac^2}"
+          ],
+          [
+            "Ground potential over c²",
+            "地上のポテンシャル（c² で割る）",
+            "\\Phi_0=6.9693\\cdot10^{-10}"
+          ],
+          [
+            "Orbital speed",
+            "軌道の速さ",
+            "v=\\sqrt{GM/a}"
+          ],
+          [
+            "No gain at",
+            "進みがなくなる半径",
+            "a=\\frac{3GM}{2c^2\\Phi_0}=9545\\ \\mathrm{km}"
+          ],
+          [
+            "Wobble of an oval orbit",
+            "楕円軌道による揺れ",
+            "\\frac{2e\\sqrt{GMa}}{c^2}"
+          ]
+        ],
+        "example": [
+          "For \\(a=26{,}560\\) km, \\(\\dfrac{GM}{ac^2}=1.6698\\cdot10^{-10}\\). Height gives \\(6.9693-1.6698=5.2995\\) and speed gives \\(-0.8349\\), both in units of \\(10^{-10}\\). The sum is \\(4.4646\\cdot10^{-10}\\). A day has \\(86{,}400\\) seconds, so the clock gains \\(38.57\\) µs, and light covers \\(0.299792\\cdot38.57=11.56\\) km in that time.",
+          "\\(a=26{,}560\\) km では \\(\\dfrac{GM}{ac^2}=1.6698\\cdot10^{-10}\\) です。\\(10^{-10}\\) を単位にすると、高さの効果は \\(6.9693-1.6698=5.2995\\)、速さの効果は \\(-0.8349\\) で、合計は \\(4.4646\\cdot10^{-10}\\) です。1 日は \\(86{,}400\\) 秒なので、時計は \\(38.57\\) µs 進み、その間に光は \\(0.299792\\cdot38.57=11.56\\) km 進みます。"
+        ],
+        "caution": [
+          "The figure shows the error of one measured distance. If all satellite clocks drifted by exactly the same amount, the unknown clock error of your phone would soak up most of it. But the satellites must agree with each other and with the ground, where their orbits are worked out, so the drift has to go. Real systems also upload fresh corrections from the ground, usually once a day or more often. The formula holds for circular orbits and treats clocks on the ground as resting at sea level on the turning Earth.",
+          "図が示すのは、測った距離 1 つの誤差です。もしすべての衛星の時計がまったく同じだけ進むなら、その大部分はスマートフォンの時計の未知の誤差に吸収されます。しかし衛星どうし、また軌道を計算する地上との間で時刻が合っていなければならないので、ずれは取り除く必要があります。実際のシステムでは、地上からも 1 日に 1 回以上、新しい補正が送られます。式は円軌道の場合のもので、地上の時計は、自転する地球の海面の高さに静止しているとしています。"
+        ],
+        "question": [
+          "Clocks on a mountain and at the beach: which one runs faster?",
+          "山の上の時計と海辺の時計では、どちらが速く進みますか？"
+        ],
+        "answer": [
+          "The one on the mountain, by about \\(9\\) billionths of a second a day for each kilometer of height. Atomic clocks can measure that easily.",
+          "山の上の時計です。高さ 1 キロメートルにつき、1 日に約 10 億分の \\(9\\) 秒速く進みます。原子時計なら簡単に測れます。"
+        ],
+        "params": [
+          [
+            "a",
+            "Orbit radius \\(a\\) (km)",
+            "軌道の半径 \\(a\\)（km）",
+            6600,
+            45000,
+            10,
+            26560
+          ],
+          [
+            "hrs",
+            "Hours without correction",
+            "直さない時間（時間）",
+            0,
+            24,
+            0.5,
+            24
+          ]
+        ],
+        "source": "Neil Ashby · Relativity in the Global Positioning System",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894"
+      }
+    ]
   }
 ]
