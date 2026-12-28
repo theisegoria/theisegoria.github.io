@@ -78,7 +78,7 @@ When the fixes stop, only the prediction is left. The filter flies straight on, 
 L('kf-gain','3. How much to believe the sensor','3. センサーをどれだけ信じるか',
  r"""Strip the filter to its core: one number that drifts at random, and one noisy reading at every step. The filter moves a fixed part \(K\) of the way toward each reading. Everything depends on choosing that part well.
 
-Try: Drag the gold point to \(1\), then almost to \(0\), and compare the gold track with the black one.
+Try: Drag the gold point to \(1\), then almost to \(0\), and compare the gold track with the thinnest line, which is the truth.
 
 With \(K=1\) the filter copies the sensor and keeps all its noise. With a small \(K\) the track is smooth, but it arrives late, because it hardly listens. Between them lies a best gain, and its place depends on one ratio only: how fast the quantity drifts, \(Q\), against how noisy the sensor is, \(R\).
 
@@ -87,7 +87,7 @@ The Kalman filter finds this gain by itself. It starts knowing nothing, so its f
 The bottom of the error curve is flat. That is good news for engineers: a gain that is a little off costs almost nothing, while one that is far off costs a great deal.""",
  r"""フィルターを芯だけにしてみましょう。でたらめに漂う数が 1 つあり、毎回、誤差のある読みが 1 つ届きます。フィルターは、読みの方へ決まった割合 \(K\) だけ動きます。すべてはこの割合の選び方で決まります。
 
-試す：金色の点を \(1\) まで、次にほとんど \(0\) まで動かし、金色の線と黒い線を比べてください。
+試す：金色の点を \(1\) まで、次にほとんど \(0\) まで動かし、金色の線を、本当の値を表すいちばん細い線と比べてください。
 
 \(K=1\) では、フィルターはセンサーを写すだけで、雑音もすべて残ります。\(K\) が小さいと線はなめらかですが、読みをほとんど聞かないので遅れて到着します。その間に最良の利得があり、その位置は 1 つの比だけで決まります。量の漂う速さ \(Q\) と、センサーの雑音の強さ \(R\) の比です。
 
