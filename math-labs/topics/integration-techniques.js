@@ -69,8 +69,8 @@
       const us = k ? [0, 0.5, 1] : L.ticks(0, umax, 5).filter((u) => u <= umax); for (const u of us) w.text(ux(u), 0, String(+u.toFixed(2)), { dy: 18, small: true, c: 'muted' });
       const sum = Q.reduce((a, s) => a + s.area, 0), ex = S.F(S.g(b));
       ctx.readout([
-        { k: T('gold strip, left: width × height', '金色の短冊（左）：幅 × 高さ'), v: m(tx`${nt(q.x1 - q.x0)}\times${q.hx < -0.0005 ? `(${nt(q.hx)})` : nt(q.hx)}`) },
-        { k: T('right: width × height', '右：幅 × 高さ'), v: m(tx`${q.u1 < q.u0 ? `(${nt(q.u1 - q.u0)})` : nt(q.u1 - q.u0)}\times${nt(q.hu)}`) },
+        { k: T('gold strip, first graph: width × height', '金色の短冊（1 つ目のグラフ）：幅 × 高さ'), v: m(tx`${nt(q.x1 - q.x0)}\times${q.hx < -0.0005 ? `(${nt(q.hx)})` : nt(q.hx)}`) },
+        { k: T('second graph: width × height', '2 つ目のグラフ：幅 × 高さ'), v: m(tx`${q.u1 < q.u0 ? `(${nt(q.u1 - q.u0)})` : nt(q.u1 - q.u0)}\times${nt(q.hu)}`) },
         { k: T('area of both', 'どちらの面積も'), v: m(nt(q.area, 4)), tone: 'key' },
         { k: T('all strips', '短冊の合計'), v: m(nt(sum, 4)) },
         { k: T(tx`exact, \(u\) from \(0\) to \(${nt(S.g(b), 2)}\)`, tx`正確な値（\(u\) は \(0\) から \(${nt(S.g(b), 2)}\)）`), v: m(nt(ex, 4)), tone: 'key' },

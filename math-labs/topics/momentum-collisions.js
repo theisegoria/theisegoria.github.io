@@ -246,7 +246,7 @@
       const st = ctx.state, b = clamp(v.b, -0.95, 0.95), e = clamp(v.e, 0.5, 1), k = clamp(Math.round(v.ball), 0, 2), m2 = BALL[k], q = glance(b, e, m2), phone = phoneOf(ctx);
       frame(ctx); st.t = clamp(v.t, -200, 200) / 1000;
       const nm = T(...[['object ball', '的球'], ['steel ball', '鋼の球'], ['wooden ball', '木の球']][k]);
-      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`Part of a pool table, photographed every \(40\) milliseconds. The white cue ball arrives at \(2\ \mathrm{m/s}\).${flat ? '' : ' Drag to look round.'}`, tx`ビリヤード台の一部を \(40\) ミリ秒ごとに写した図です。白い手球は \(2\ \mathrm{m/s}\) で当たります。${flat ? '' : 'ドラッグで見回せます。'}`)); })();
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, T(tx`Part of a pool table, photographed every \(40\) milliseconds. The ${flat ? 'blue' : 'white'} cue ball arrives at \(2\ \mathrm{m/s}\).${flat ? '' : ' Drag to look round.'}`, tx`ビリヤード台の一部を \(40\) ミリ秒ごとに写した図です。${flat ? '青い' : '白い'}手球は \(2\ \mathrm{m/s}\) で当たります。${flat ? '' : 'ドラッグで見回せます。'}`)); })();
       L.setText(st.cap2, T('The moment of contact from above. Drag the cue ball up or down to change the offset.', '当たる瞬間を真上から見た図です。手球を上下にドラッグすると、ずれが変わります。'));
       L.setText(st.cap3, T('Momentum before and just after, tip to tail, in units of the momentum that came in. The end of the orange arrow always lies on the circle.', '衝突の前と直後の運動量をつないだ図です。入ってきた運動量を 1 とします。橙色の矢印の先は、いつも円の上にあります。'));
       const side = () => {
