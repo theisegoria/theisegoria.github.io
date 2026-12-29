@@ -178,6 +178,32 @@
     if(!localStorage.getItem('isegoria.course')||window.self!==window.top||document.querySelector('script[src^="/assets/courses.js"]'))return;
     const s=document.createElement('script');s.src='/assets/courses.js';document.head.append(s);
   }
+  /* A formula is an inline box, and browsers allow a line break after a box even before a comma. So the last piece of an
+     inline formula and the punctuation behind it share a no-wrap <ig-tie>. A long formula still breaks between its own
+     pieces: <ig-run> holds its first pieces beside the tie. Runs on every formula, whichever script typeset it. */
+  function tie(){
+    const END=/^(?:[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]*['’\/\u2010\u2011-][A-Za-z](?![A-Za-z])|[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]+|(?:st|nd|rd|th|s)(?![A-Za-z]))/;
+    const OFF='.katex-display,.ig-latex-display,.pr-mw,.ig-canvas-math,svg',WRAP=/^(SPAN|EM|STRONG|B|I|A|VAR|LABEL|SMALL|MARK)$/,made=new WeakMap();
+    const after=(e)=>{let n=e.nextSibling;while(n&&((n.nodeType===3&&!n.data)||n.nodeType===8))n=n.nextSibling;while(n&&n.nodeType===1&&n.matches('.ig-math-copy'))n=n.firstChild;return n&&n.nodeType===3?n:null};
+    const undo=(w)=>{const {unit,mark}=made.get(w);w.before(unit,mark);w.remove()};
+    function one(k){
+      for(let w;(w=k.closest('ig-run,ig-tie'));){if(w.parentElement?.matches('ig-run'))w=w.parentElement;const d=made.get(w);if(!d||d.k===k||d.last===k)return;undo(w)}
+      if(k.closest(OFF))return;
+      let u=k;while(u.parentElement&&WRAP.test(u.parentElement.tagName)&&u.parentElement.childNodes.length===1)u=u.parentElement;
+      let n=after(u);if(!u.nextSibling&&/^(EM|STRONG|B|I)$/.test(u.parentElement?.tagName))n=after(u.parentElement);const m=n&&END.exec(n.data);if(!m||u.querySelectorAll('.katex').length>1)return;
+      const mark=document.createTextNode(m[0]),t=document.createElement('ig-tie'),pieces=k.querySelectorAll('.katex-html>.base');t.setAttribute('data-ig-no-math','');n.data=n.data.slice(m[0].length);
+      if(pieces.length<2||k.querySelector('.katex-html>:not(.base)')){u.before(t);t.append(u,mark);made.set(t,{unit:u,mark,k});return}
+      const r=document.createElement('ig-run'),last=u.cloneNode(true);for(const e of [last,...last.querySelectorAll('[id]')])e.removeAttribute('id');
+      last.querySelector('.katex-mathml')?.remove();last.querySelector('.katex-html').replaceChildren(pieces[pieces.length-1]);
+      if(u.matches('.ig-latex'))r.className='ig-latex-run';u.before(r);t.append(last,mark);r.append(u,t);made.set(r,{unit:u,mark,k,last:last.matches('.katex')?last:last.querySelector('.katex')});
+    }
+    const o=new MutationObserver((list)=>{
+      const seen=new Set();for(const c of list)for(const n of c.addedNodes)if(n.nodeType===1&&n.namespaceURI==='http://www.w3.org/1999/xhtml'){if(n.matches('.katex'))seen.add(n);else for(const k of n.getElementsByClassName('katex'))seen.add(k)}
+      if(!seen.size)return;for(const k of seen)if(k.isConnected)try{one(k)}catch{}o.takeRecords();
+    });
+    o.observe(document.documentElement,{childList:true,subtree:true});
+  }
+  if(/[?&]tie=1\b/.test(location.search))try{tie()}catch{}
   function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}try{course()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
