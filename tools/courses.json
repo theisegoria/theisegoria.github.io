@@ -1,8 +1,5 @@
 {
  "loose": {
-  "/ordinary-differential-equations/": [
-   "/complex-analysis/"
-  ],
   "/linear-operators/": [
    "/ordinary-differential-equations/"
   ],
@@ -129,6 +126,7 @@
      "note_ja": "微分積分学の基本定理が微分と積分を結び、級数とテイラー多項式が関数を和に書き換えます。",
      "entries": [
       "/calculus/",
+      "/integration-techniques/",
       "/sequences-series/",
       "/inequalities/",
       "/mean-value-taylor/"
@@ -137,9 +135,10 @@
     {
      "title": "Vectors and matrices",
      "title_ja": "ベクトルと行列",
-     "note": "In several variables the derivative is a matrix, so linear algebra comes before it.",
-     "note_ja": "多変数の微分は行列になるので、先に線形代数を見ておきます。",
+     "note": "In several variables the derivative is a matrix, so linear algebra comes before it, and it starts with solving systems of equations.",
+     "note_ja": "多変数の微分は行列になるので、先に線形代数を見ておきます。まず連立方程式の解き方からです。",
      "entries": [
+      "/linear-systems/",
       "/linear-algebra/"
      ]
     },
@@ -175,9 +174,10 @@
     {
      "title": "Maps and measurements",
      "title_ja": "写像と計量",
-     "note": "A matrix is a map written in a basis; a bilinear form is what lets you speak of length and angle.",
-     "note_ja": "行列は基底で書いた写像であり、双線形形式があって初めて長さと角度を語れます。",
+     "note": "Solving systems comes first. A matrix is then a map written in a basis; a bilinear form is what lets you speak of length and angle.",
+     "note_ja": "まず連立方程式を解きます。そのうえで見ると、行列は基底で書いた写像であり、双線形形式があって初めて長さと角度を語れます。",
      "entries": [
+      "/linear-systems/",
       "/linear-algebra/",
       "/bilinear-forms/"
      ]
@@ -273,9 +273,10 @@
     {
      "title": "Holomorphic functions",
      "title_ja": "正則関数",
-     "note": "Cauchy’s formula is the center: residues, Laurent series and real integrals all follow from it.",
-     "note_ja": "中心にあるのはコーシーの積分公式です。留数もローラン級数も実積分の計算も、ここから導かれます。",
+     "note": "Begin with the arithmetic of the plane. Cauchy’s formula is then the center: residues, Laurent series and real integrals all follow from it.",
+     "note_ja": "平面の上の計算から始めます。中心にあるのはコーシーの積分公式です。留数もローラン級数も実積分の計算も、ここから導かれます。",
      "entries": [
+      "/complex-numbers/",
       "/complex-analysis/"
      ]
     },
@@ -328,6 +329,7 @@
      "note": "Linear equations have a complete theory, and an existence theorem says when a solution is there to find.",
      "note_ja": "線形方程式には完全な理論があり、存在定理は探すべき解がいつあるかを教えてくれます。",
      "entries": [
+      "/complex-numbers/",
       "/ordinary-differential-equations/",
       "/explore/integrating-factors.html",
       "/ode-existence/"
@@ -720,6 +722,7 @@
      "entries": [
       "/explore/counting-probability.html",
       "/probability-inference/",
+      "/joint-distributions/",
       "/limit-theorems/"
      ]
     },
@@ -1130,7 +1133,8 @@
      "note_ja": "先に次元を確かめれば、方程式を解く前に間違いに気づけます。",
      "entries": [
       "/dimensional-analysis/",
-      "/classical-mechanics/"
+      "/classical-mechanics/",
+      "/momentum-collisions/"
      ]
     },
     {
@@ -1179,12 +1183,14 @@
     {
      "title": "Charges and currents",
      "title_ja": "電荷と電流",
-     "note": "Fields first, then the methods for finding them, then the same laws inside a circuit.",
-     "note_ja": "まず場を学び、その求め方、そして同じ法則が回路の中ではたらく様子を見ます。",
+     "note": "Fields first, then the methods for finding them, then the same laws inside a circuit, and at the end all of them as one system.",
+     "note_ja": "まず場を学び、その求め方、そして同じ法則が回路の中ではたらく様子を見ます。最後に、すべてを 1 つの方程式系にまとめます。",
      "entries": [
       "/electromagnetism/",
       "/electrostatics/",
-      "/circuits/"
+      "/magnetostatics/",
+      "/circuits/",
+      "/maxwell-equations/"
      ]
     },
     {

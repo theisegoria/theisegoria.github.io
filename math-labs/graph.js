@@ -410,6 +410,13 @@
     'kalman-filters': ['linear-models', 'satellite-navigation', 'stochastic-processes'],
     'seasons-eclipses': ['antikythera-mechanism', 'planetary-climate'],
     'satellite-navigation': ['general-relativity', 'kalman-filters', 'quartz-resonators'],
+    'complex-numbers': ['fourier-transform', 'quaternions', 'circuits', 'vibration-resonance'],
+    'linear-systems': ['numerical-linear-algebra', 'circuits', 'linear-models'],
+    'integration-techniques': ['gamma-beta', 'suspension-bridges', 'numerical-analysis', 'special-functions'],
+    'joint-distributions': ['statistics-inference', 'linear-models', 'measurement-uncertainty', 'martingales', 'kalman-filters'],
+    'momentum-collisions': ['rigid-body-dynamics', 'kinetic-theory', 'relativistic-kinematics', 'rocket-engines', 'scattering-theory'],
+    'magnetostatics': ['electrostatics', 'superconductivity', 'electric-motors', 'power-transformers', 'mri-scanners'],
+    'maxwell-equations': ['linear-waves', 'radiation-antennas', 'em-waves-in-media', 'relativistic-electrodynamics', 'circuits'],
   };
   // Topics named in each topic's own prerequisite line (content.json "prerequisite").
   const PREREQ = {
@@ -479,7 +486,7 @@
     'railway-wheelsets': ['rigid-body-dynamics', 'friction'],
     'relativistic-electrodynamics': ['special-relativity', 'radiation-antennas', 'tensor-calculus'],
     'tower-cranes': ['classical-mechanics', 'structural-mechanics'],
-    'complex-analysis': ['vector-calculus', 'sequences-series'],
+    'complex-analysis': ['complex-numbers', 'vector-calculus', 'sequences-series'],
     'homology': ['algebraic-topology', 'modules'],
     'classical-field-theory': ['lagrangian-mechanics', 'linear-waves', 'calculus-of-variations'],
     'banach-spaces': ['metric-spaces', 'functional-analysis'],
@@ -623,7 +630,7 @@
     'root-systems': ['linear-algebra', 'group-theory', 'lie-groups'], // Inner products and reflections, groups, Lie groups
     'integer-partitions': ['combinatorics', 'number-theory'],        // Counting, generating series
     'vector-calculus': ['calculus', 'linear-algebra'],               // Partial derivatives and multiple integrals, vectors
-    'ordinary-differential-equations': ['calculus', 'linear-algebra', 'complex-analysis'], // Derivatives and integrals, eigenvalues, complex numbers
+    'ordinary-differential-equations': ['calculus', 'linear-algebra', 'complex-numbers'], // Derivatives and integrals, eigenvalues, complex numbers
     'special-functions': ['ordinary-differential-equations', 'partial-differential-equations', 'fourier-analysis'], // Linear ODEs, separation of variables, orthogonal expansions
     'linear-operators': ['linear-algebra', 'ordinary-differential-equations'], // Matrices and eigenvalues, linear systems
     'sequences-series': ['calculus'],                                // Limits, derivatives and integrals
@@ -716,6 +723,12 @@
     'kalman-filters': ['probability-inference', 'linear-algebra', 'control-theory'],
     'seasons-eclipses': ['classical-mechanics', 'spherical-geometry'],
     'satellite-navigation': ['astrodynamics', 'linear-algebra'],
+    'linear-algebra': ['linear-systems'],
+    'integration-techniques': ['calculus'],
+    'joint-distributions': ['probability-inference', 'multiple-integrals'],
+    'momentum-collisions': ['classical-mechanics'],
+    'magnetostatics': ['electromagnetism', 'vector-calculus'],
+    'maxwell-equations': ['magnetostatics', 'vector-calculus'],
   };
 
   let topics = [], bySlug = new Map(), edges = [], drawn = [], pairs = new Map();

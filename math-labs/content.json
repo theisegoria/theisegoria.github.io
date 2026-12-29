@@ -99107,5 +99107,2253 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894"
       }
     ]
+  },
+  {
+    "slug": "complex-numbers",
+    "title": [
+      "Complex numbers: arithmetic that turns the plane",
+      "複素数：平面を回す算術"
+    ],
+    "description": [
+      "Every number you have used so far sits on a line. Multiplying by \\(2\\) stretches the line, and multiplying by \\(-1\\) turns it half way round, so that every number lands on the opposite side of zero. That second fact holds the idea of this entry. If \\(-1\\) is a half turn, there ought to be a number that makes a quarter turn. Do it twice and you have a half turn, so its square is \\(-1\\).\n\nA quarter turn takes you off the line, so the numbers have to fill a plane. Call the number that makes the quarter turn \\(i\\) and draw it one step above zero. Every point of the plane is then \\(a+bi\\): go \\(a\\) steps to the right and \\(b\\) steps up. These are the complex numbers. You add them as you add arrows. You multiply them with the ordinary rules of algebra, and whenever \\(i^2\\) turns up you replace it by \\(-1\\).\n\nThe word imaginary is an old insult that stuck. A complex number is as real as a point on a map. It is simply a number with a length and a direction, and this is why it appears wherever something turns or swings: in alternating current, in sound, in the waves of quantum mechanics.\n\nNothing more is needed later. With this one new number every polynomial equation has a solution, which is false on the line, where even \\(x^2+1=0\\) has none.\n\nThe experiments multiply two numbers and watch the plane turn, follow \\(e^{it}\\) round a circle and along a coil of wire, and look for the roots of a number as the low points of a landscape.",
+      "これまで使ってきた数は、すべて 1 本の直線の上に並んでいます。\\(2\\) を掛けると直線は伸び、\\(-1\\) を掛けると半回転して、どの数も \\(0\\) の反対側へ移ります。この項目の考え方は、この 2 つ目の事実に含まれています。\\(-1\\) が半回転なら、4 分の 1 回転させる数もあるはずです。それを 2 回行えば半回転なので、その数の 2 乗は \\(-1\\) です。\n\n4 分の 1 回転すると直線から外れるので、数は平面を埋めなければなりません。4 分の 1 回転させる数を \\(i\\) と呼び、\\(0\\) の 1 つ上に描きます。すると平面のどの点も \\(a+bi\\) と書けます。右へ \\(a\\)、上へ \\(b\\) 進んだ点です。これが複素数です。足し算は矢印の足し算と同じです。掛け算は普通の計算規則に従い、\\(i^2\\) が出てきたら \\(-1\\) に置き換えます。\n\n「虚数」という名前は、昔の人が疑ってつけたものがそのまま残っただけです。複素数は地図の上の点と同じくらい確かなものです。長さと向きをもつ数なので、何かが回ったり揺れたりするところには必ず現れます。交流、音、量子力学の波がその例です。\n\nこの先、新しい数を付け加える必要はありません。この 1 つの数を加えるだけで、どの多項式の方程式にも解があります。直線の上ではそうはいかず、\\(x^2+1=0\\) にさえ解がありません。\n\nここでの実験では、2 つの数を掛けて平面が回る様子を見て、\\(e^{it}\\) を円の上と針金のらせんの上で追い、ある数の累乗根を地形の低いところとして探します。"
+    ],
+    "group": "analysis",
+    "prerequisite": [
+      "Coordinates in the plane, sine and cosine, and the rules of algebra",
+      "平面の座標、正弦と余弦、文字式の計算規則"
+    ],
+    "source": "R. Feynman · The Feynman Lectures on Physics, Volume I, chapter 22: Algebra",
+    "url": "https://www.feynmanlectures.caltech.edu/I_22.html",
+    "labs": [
+      {
+        "id": "cn-multiply",
+        "title": [
+          "1. Multiplying turns and stretches",
+          "1. 掛け算は回転と拡大"
+        ],
+        "body": [
+          "Pick two complex numbers and multiply them. The answer can be worked out by ordinary algebra, but there is a quicker way to see where it lands: add the two angles and multiply the two lengths.\n\nTry: Drag the blue point \\(z\\) onto \\(i\\), straight above zero, and watch what happens to the orange point and to the little house.\n\nStart with \\(z=i\\). It sends \\(1\\) to \\(i\\) and \\(i\\) to \\(i^2=-1\\). Each of these is a quarter turn to the left, and because multiplication respects addition, every other point makes the same quarter turn. A general \\(z=a+bi\\) sends \\(1\\) to \\(z\\) itself. So the arrow from \\(0\\) to \\(1\\), which has length \\(1\\) and points right, is turned through the angle of \\(z\\) and stretched by the length of \\(z\\). Every other arrow is treated in the same way.\n\nThis is why the two shaded triangles always have the same shape. The first has its corners at \\(0\\), \\(1\\) and \\(z\\). Multiply all three corners by \\(w\\) and you get \\(0\\), \\(w\\) and \\(zw\\).\n\nThe length \\(|z|\\) is found by Pythagoras. The mirror image \\(\\bar z=a-bi\\) has the same length and the opposite angle, so \\(z\\bar z\\) has angle zero: it is the real number \\(|z|^2\\). That is how to divide. Multiply above and below by \\(\\bar w\\), and the denominator becomes an ordinary number.",
+          "複素数を 2 つ選んで掛けます。答えは普通の計算でも求まりますが、どこに来るかはもっと早くわかります。2 つの角を足し、2 つの長さを掛ければよいのです。\n\n試す：青い点 \\(z\\) を \\(0\\) の真上の \\(i\\) までドラッグし、オレンジの点と小さな家がどう動くかを見てください。\n\nまず \\(z=i\\) とします。\\(1\\) は \\(i\\) に、\\(i\\) は \\(i^2=-1\\) に移ります。どちらも左への 4 分の 1 回転です。掛け算は足し算を保つので、ほかの点もすべて同じように 4 分の 1 回転します。一般の \\(z=a+bi\\) は \\(1\\) を \\(z\\) 自身に移します。つまり、長さ \\(1\\) で右を向いた \\(0\\) から \\(1\\) への矢印は、\\(z\\) の角だけ回り、\\(z\\) の長さだけ伸びます。ほかの矢印も同じように回って伸びます。\n\n影をつけた 2 つの三角形がいつも同じ形なのはこのためです。1 つ目の頂点は \\(0\\)、\\(1\\)、\\(z\\) です。3 つの頂点に \\(w\\) を掛けると \\(0\\)、\\(w\\)、\\(zw\\) になります。\n\n長さ \\(|z|\\) は三平方の定理で求まります。鏡に映した \\(\\bar z=a-bi\\) は長さが同じで角の符号が逆なので、\\(z\\bar z\\) の角は \\(0\\)、つまり実数 \\(|z|^2\\) です。割り算はこれを使います。分母と分子に \\(\\bar w\\) を掛ければ、分母は普通の数になります。"
+        ],
+        "formula": [
+          [
+            "By algebra",
+            "計算で",
+            "\\begin{aligned}&(a+bi)(c+di)\\\\&\\quad{}=(ac-bd)+(ad+bc)\\,i\\end{aligned}"
+          ],
+          [
+            "Lengths multiply",
+            "長さは掛け算",
+            "|zw|=|z|\\,|w|"
+          ],
+          [
+            "Angles add",
+            "角は足し算",
+            "\\arg(zw)=\\arg z+\\arg w"
+          ],
+          [
+            "Mirror image",
+            "共役",
+            "z\\bar z=a^2+b^2=|z|^2"
+          ],
+          [
+            "Dividing",
+            "割り算",
+            "\\frac zw=\\frac{z\\,\\bar w}{|w|^2}"
+          ]
+        ],
+        "example": [
+          "Take \\(z=1.2+0.9i\\) and \\(w=0.8-0.6i\\). By algebra, \\(zw=(0.96+0.54)+(-0.72+0.72)i=1.5\\). By geometry, \\(|z|=1.5\\) and \\(|w|=1\\), so the length is \\(1.5\\). The angles are \\(36.87^\\circ\\) and \\(-36.87^\\circ\\) and add to zero. The product lies on the real line, at \\(1.5\\).",
+          "\\(z=1.2+0.9i\\)、\\(w=0.8-0.6i\\) とします。計算すると \\(zw=(0.96+0.54)+(-0.72+0.72)i=1.5\\) です。図形で考えると、\\(|z|=1.5\\)、\\(|w|=1\\) なので長さは \\(1.5\\) です。角は \\(36.87^\\circ\\) と \\(-36.87^\\circ\\) で、足すと \\(0\\) です。積は実数の直線の上の \\(1.5\\) にあります。"
+        ],
+        "caution": [
+          "Angles are only fixed up to whole turns, so \\(\\arg z+\\arg w\\) may leave the usual range from \\(-180^\\circ\\) to \\(180^\\circ\\) and has to be brought back by \\(360^\\circ\\). A calculator's \\(\\arctan(b/a)\\) gives the wrong angle whenever \\(a<0\\): check in which quarter of the plane the point lies. And there is no order: neither \\(i>0\\) nor \\(i<0\\) can be true, so only lengths can be compared.",
+          "角は 1 回転の違いを区別しないので、\\(\\arg z+\\arg w\\) は普通の範囲 \\(-180^\\circ\\) から \\(180^\\circ\\) を出ることがあり、そのときは \\(360^\\circ\\) だけ戻します。電卓の \\(\\arctan(b/a)\\) は、\\(a<0\\) のとき正しい角になりません。点が平面のどの 4 分の 1 にあるかを確かめてください。また、複素数に大小はありません。\\(i>0\\) も \\(i<0\\) も成り立たないので、比べられるのは長さだけです。"
+        ],
+        "question": [
+          "What does multiplying by \\(i\\) four times do?",
+          "\\(i\\) を 4 回掛けるとどうなりますか？"
+        ],
+        "answer": [
+          "Four quarter turns make a full turn, so nothing has changed: \\(i^4=1\\).",
+          "4 分の 1 回転を 4 回行うと 1 回転なので、元に戻ります。\\(i^4=1\\) です。"
+        ],
+        "params": [
+          [
+            "a",
+            "\\(z\\): real part",
+            "\\(z\\) の実部",
+            -2,
+            2,
+            0.05,
+            1.2
+          ],
+          [
+            "b",
+            "\\(z\\): imaginary part",
+            "\\(z\\) の虚部",
+            -2,
+            2,
+            0.05,
+            0.7
+          ],
+          [
+            "c",
+            "\\(w\\): real part",
+            "\\(w\\) の実部",
+            -2,
+            2,
+            0.05,
+            0.9
+          ],
+          [
+            "d",
+            "\\(w\\): imaginary part",
+            "\\(w\\) の虚部",
+            -2,
+            2,
+            0.05,
+            1
+          ]
+        ],
+        "source": "R. Feynman · The Feynman Lectures on Physics, Volume I, chapter 22: Algebra",
+        "url": "https://www.feynmanlectures.caltech.edu/I_22.html"
+      },
+      {
+        "id": "cn-euler",
+        "title": [
+          "2. Euler's formula: a circle drawn by an exponential",
+          "2. オイラーの公式：指数関数が描く円"
+        ],
+        "body": [
+          "The function \\(e^{t}\\) grows at a rate equal to its own size. Now let the rate be \\(i\\) times its size instead. What moves like that?\n\nTry: Slide the time \\(t\\) forward and compare the bead on the wire with its two shadows. Then lower the number of steps \\(n\\) to \\(4\\).\n\nMultiplying by \\(i\\) is a quarter turn, so the velocity \\(i\\,z\\) of the point is always at a right angle to the arrow from \\(0\\) to \\(z\\). A point that only ever moves sideways to its own arrow keeps its distance from \\(0\\). It runs round a circle. It starts at \\(1\\), its speed is \\(|z|=1\\), and so after the time \\(t\\) it has gone a distance \\(t\\) along the unit circle. The point at that place is \\(\\cos t+i\\sin t\\).\n\nYou can also take the exponential apart. Interest paid \\(n\\) times gives \\((1+x/n)^n\\), which approaches \\(e^x\\). With \\(x=it\\) each payment is one small step sideways. The steps in the figure form a chain of similar triangles. With few steps the chain spirals outward, and with many it hugs the circle.\n\nPull the circle out along a time axis and it becomes a coil. Seen from above, the coil is a cosine; seen from the side, it is a sine. If the rate also has a real part \\(\\sigma\\), the coil narrows or widens as \\(e^{\\sigma t}\\). A ringing bell and a swinging door behave like this, so \\(e^{(\\sigma+i\\omega)t}\\) is the natural language of everything that oscillates and dies away.",
+          "関数 \\(e^{t}\\) は、自分の大きさに等しい速さで増えます。では、速さが自分の \\(i\\) 倍だとしたら、どんな動きになるでしょうか。\n\n試す：時刻 \\(t\\) を進めて、針金の上の玉とその 2 つの影を比べてください。次に、歩数 \\(n\\) を \\(4\\) まで減らしてください。\n\n\\(i\\) を掛けることは 4 分の 1 回転なので、点の速度 \\(i\\,z\\) は、\\(0\\) から \\(z\\) への矢印といつも直角です。矢印に対して横にしか動かない点は、\\(0\\) からの距離を変えません。つまり円の上を回ります。出発点は \\(1\\)、速さは \\(|z|=1\\) なので、時刻 \\(t\\) には単位円に沿って長さ \\(t\\) だけ進んでいます。そこにある点が \\(\\cos t+i\\sin t\\) です。\n\n指数関数を細かく分けて見ることもできます。利子を \\(n\\) 回に分けてつけると \\((1+x/n)^n\\) となり、これは \\(e^x\\) に近づきます。\\(x=it\\) なら、1 回分の利子は横への小さな一歩です。図の歩みは、相似な三角形の連なりになります。歩数が少ないと外へ広がるらせんになり、多いと円にぴったり沿います。\n\n円を時間の軸に沿って引き伸ばすと、コイルになります。上から見れば余弦、横から見れば正弦です。速さに実部 \\(\\sigma\\) もあれば、コイルは \\(e^{\\sigma t}\\) のように細くなったり太くなったりします。鳴っている鐘や揺れる扉の動きがこれです。\\(e^{(\\sigma+i\\omega)t}\\) は、振動しながら消えていくものを表す自然な言葉です。"
+        ],
+        "formula": [
+          [
+            "Euler's formula",
+            "オイラーの公式",
+            "e^{it}=\\cos t+i\\sin t"
+          ],
+          [
+            "Polar form",
+            "極形式",
+            "z=|z|\\,e^{i\\arg z}"
+          ],
+          [
+            "In small steps",
+            "小さな歩みで",
+            "e^{it}=\\lim_{n\\to\\infty}\\Bigl(1+\\frac{it}n\\Bigr)^n"
+          ],
+          [
+            "Cosine and sine back again",
+            "余弦と正弦に戻す",
+            "\\begin{aligned}\\cos t&=\\tfrac12\\bigl(e^{it}+e^{-it}\\bigr)\\\\\\sin t&=\\tfrac1{2i}\\bigl(e^{it}-e^{-it}\\bigr)\\end{aligned}"
+          ],
+          [
+            "Adding angles",
+            "加法定理",
+            "e^{i(s+t)}=e^{is}e^{it}"
+          ]
+        ],
+        "example": [
+          "At \\(t=\\pi/3\\) the point is \\(\\cos60^\\circ+i\\sin60^\\circ=0.5+0.8660i\\). With \\(n=4\\) steps the product is \\((1+i\\,\\pi/12)^4\\). Each factor has length \\(\\sqrt{1+0.0685}=1.0337\\) and angle \\(\\arctan0.2618=14.67^\\circ\\), so the chain ends at length \\(1.0337^4=1.1418\\) and angle \\(58.68^\\circ\\). With \\(40\\) steps the length is \\(1.0138\\) and the angle \\(59.99^\\circ\\).",
+          "\\(t=\\pi/3\\) では、点は \\(\\cos60^\\circ+i\\sin60^\\circ=0.5+0.8660i\\) です。\\(n=4\\) 歩なら積は \\((1+i\\,\\pi/12)^4\\) です。1 つの因子の長さは \\(\\sqrt{1+0.0685}=1.0337\\)、角は \\(\\arctan0.2618=14.67^\\circ\\) なので、終点の長さは \\(1.0337^4=1.1418\\)、角は \\(58.68^\\circ\\) です。\\(40\\) 歩なら長さ \\(1.0138\\)、角 \\(59.99^\\circ\\) になります。"
+        ],
+        "caution": [
+          "The angle in \\(e^{it}\\) is measured in radians. In degrees the formula is false, because then the point would not move at unit speed. Also, \\(e^{it}\\) repeats after \\(2\\pi\\), so a complex number has infinitely many logarithms, \\(\\ln|z|+i(\\arg z+2\\pi k)\\), and rules such as \\((e^{a})^{b}=e^{ab}\\) can fail when the exponents are complex.",
+          "\\(e^{it}\\) の角はラジアンで測ります。度で測ると、点の速さが \\(1\\) にならないので公式は成り立ちません。また \\(e^{it}\\) は \\(2\\pi\\) ごとに同じ値に戻るため、複素数の対数は \\(\\ln|z|+i(\\arg z+2\\pi k)\\) と無数にあります。\\((e^{a})^{b}=e^{ab}\\) のような規則は、指数が複素数だと成り立たないことがあります。"
+        ],
+        "question": [
+          "What is \\(e^{i\\pi}+1\\)?",
+          "\\(e^{i\\pi}+1\\) はいくつですか？"
+        ],
+        "answer": [
+          "After the time \\(\\pi\\) the point has gone half way round, to \\(-1\\). So the sum is \\(0\\).",
+          "時刻 \\(\\pi\\) に点は半周して \\(-1\\) に着きます。したがって和は \\(0\\) です。"
+        ],
+        "params": [
+          [
+            "t",
+            "Time \\(t\\)",
+            "時刻 \\(t\\)",
+            0,
+            12.56,
+            0.02,
+            2.1
+          ],
+          [
+            "s",
+            "Growth rate \\(\\sigma\\)",
+            "増える割合 \\(\\sigma\\)",
+            -0.3,
+            0.05,
+            0.01,
+            0
+          ],
+          [
+            "n",
+            "Steps \\(n\\)",
+            "歩数 \\(n\\)",
+            1,
+            40,
+            1,
+            6
+          ]
+        ],
+        "source": "R. Feynman · The Feynman Lectures on Physics, Volume I, chapter 22: Algebra",
+        "url": "https://www.feynmanlectures.caltech.edu/I_22.html"
+      },
+      {
+        "id": "cn-roots",
+        "title": [
+          "3. The roots of a number stand on a circle",
+          "3. 累乗根は円の上に並ぶ"
+        ],
+        "body": [
+          "Which numbers have the cube \\(1\\)? On the line there is one answer, \\(1\\) itself. In the plane there are three, and they stand at the corners of an equilateral triangle.\n\nTry: Drag the orange point \\(a\\) once all the way round zero and follow the gold root. It does not come home.\n\nTo find the solutions of \\(z^n=a\\), use lengths and angles. The length of \\(z\\) has to be the ordinary root \\(\\sqrt[n]{|a|}\\). The angle of \\(z\\), taken \\(n\\) times, has to agree with the angle of \\(a\\), but only up to full turns. So \\(\\arg z=(\\arg a+360^\\circ k)/n\\), and the values \\(k=0,1,\\dots,n-1\\) give \\(n\\) different directions, spaced evenly.\n\nThe landscape shows the same thing without any formula. Its height above the point \\(z\\) is \\(|z^n-a|\\), the distance by which \\(z\\) misses. The surface never dips below zero and touches it only at the roots, so a marble let go on the slope rolls into one of them. There are no other hollows: from any other point some direction leads down. The same argument works for every polynomial, and it is the heart of the proof that each of them has a root.\n\nFor \\(a=1\\) the roots are the powers of one number, \\(\\omega=e^{2\\pi i/n}\\). Their sum is zero, because turning the whole figure by one step does not change it, and only the centre stays put. This cancelling is what makes the Fourier transform work.",
+          "3 乗すると \\(1\\) になる数はいくつあるでしょうか。直線の上では \\(1\\) だけです。平面には 3 つあり、正三角形の頂点に並んでいます。\n\n試す：オレンジの点 \\(a\\) を \\(0\\) のまわりにちょうど 1 周ドラッグし、金色の根を目で追ってください。元の場所には戻りません。\n\n\\(z^n=a\\) の解は、長さと角で求めます。\\(z\\) の長さは普通の累乗根 \\(\\sqrt[n]{|a|}\\) でなければなりません。\\(z\\) の角を \\(n\\) 倍したものは \\(a\\) の角に一致しますが、1 回転の違いは許されます。したがって \\(\\arg z=(\\arg a+360^\\circ k)/n\\) で、\\(k=0,1,\\dots,n-1\\) が等間隔の \\(n\\) 個の向きを与えます。\n\n地形を見れば、式を使わなくても同じことがわかります。点 \\(z\\) での高さは \\(|z^n-a|\\)、つまり \\(z\\) がどれだけ外れているかです。面は \\(0\\) より下には行かず、\\(0\\) に触れるのは根のところだけです。斜面でビー玉を放すと、どれかの根に転がり込みます。ほかにくぼみはありません。根以外のどの点からも、必ず下る向きがあるからです。同じ議論はどの多項式にも使え、多項式には必ず根があるという定理の証明の核心になっています。\n\n\\(a=1\\) なら、根はすべて 1 つの数 \\(\\omega=e^{2\\pi i/n}\\) の累乗です。和は \\(0\\) です。図全体を 1 つ分だけ回しても変わらず、動かない点は中心しかないからです。フーリエ変換がうまくいくのは、この打ち消しのおかげです。"
+        ],
+        "formula": [
+          [
+            "The roots",
+            "累乗根",
+            "\\begin{aligned}z_k&=\\sqrt[n]{|a|}\\;e^{i(\\arg a+2\\pi k)/n}\\\\k&=0,1,\\dots,n-1\\end{aligned}"
+          ],
+          [
+            "Roots of unity",
+            "1 の累乗根",
+            "\\omega^k=e^{2\\pi ik/n}"
+          ],
+          [
+            "They cancel",
+            "和は 0",
+            "1+\\omega+\\dots+\\omega^{n-1}=0"
+          ],
+          [
+            "Factors",
+            "因数分解",
+            "z^n-a=\\prod_{k=0}^{n-1}(z-z_k)"
+          ]
+        ],
+        "example": [
+          "Solve \\(z^3=8i\\). The length is \\(\\sqrt[3]8=2\\). The angle of \\(8i\\) is \\(90^\\circ\\), so the angles are \\(30^\\circ\\), \\(150^\\circ\\) and \\(270^\\circ\\). The roots are \\(\\sqrt3+i\\), \\(-\\sqrt3+i\\) and \\(-2i\\). They add to zero. Check the last one: \\((-2i)^3=-8i^3=8i\\).",
+          "\\(z^3=8i\\) を解きます。長さは \\(\\sqrt[3]8=2\\) です。\\(8i\\) の角は \\(90^\\circ\\) なので、根の角は \\(30^\\circ\\)、\\(150^\\circ\\)、\\(270^\\circ\\) です。根は \\(\\sqrt3+i\\)、\\(-\\sqrt3+i\\)、\\(-2i\\) で、和は \\(0\\) です。最後の根を確かめると \\((-2i)^3=-8i^3=8i\\) です。"
+        ],
+        "caution": [
+          "The sign \\(\\sqrt{\\phantom a}\\) means one chosen root, and in the plane no choice works everywhere. Drag \\(a\\) once round zero and the two square roots have changed places. This is why \\(\\sqrt a\\sqrt b=\\sqrt{ab}\\) can fail: \\(\\sqrt{-1}\\sqrt{-1}=-1\\), but \\(\\sqrt{(-1)(-1)}=1\\). In the figure the heights are squeezed, so that the steep outer slopes stay in the frame. The places of the low points are exact.",
+          "記号 \\(\\sqrt{\\phantom a}\\) は根のうちの 1 つを選んだものですが、平面全体でうまくいく選び方はありません。\\(a\\) を \\(0\\) のまわりに 1 周させると、2 つの平方根は入れ替わっています。\\(\\sqrt a\\sqrt b=\\sqrt{ab}\\) が成り立たないことがあるのはこのためです。\\(\\sqrt{-1}\\sqrt{-1}=-1\\) ですが、\\(\\sqrt{(-1)(-1)}=1\\) です。図では、外側の急な斜面が枠に収まるように高さを縮めています。低いところの位置は正確です。"
+        ],
+        "question": [
+          "How many fourth roots does \\(-16\\) have, and is any of them real?",
+          "\\(-16\\) の 4 乗根はいくつありますか。実数のものはありますか？"
+        ],
+        "answer": [
+          "Four, of length \\(2\\), at \\(45^\\circ\\), \\(135^\\circ\\), \\(225^\\circ\\) and \\(315^\\circ\\). None lies on the real line.",
+          "長さ \\(2\\)、角 \\(45^\\circ\\)、\\(135^\\circ\\)、\\(225^\\circ\\)、\\(315^\\circ\\) の 4 つです。実数の直線の上にあるものはありません。"
+        ],
+        "params": [
+          [
+            "n",
+            "Which root, \\(n\\)",
+            "何乗根か、\\(n\\)",
+            2,
+            8,
+            1,
+            3
+          ],
+          [
+            "r",
+            "Length of \\(a\\)",
+            "\\(a\\) の長さ",
+            0.1,
+            2,
+            0.05,
+            1
+          ],
+          [
+            "g",
+            "Angle of \\(a\\) (°)",
+            "\\(a\\) の角（°）",
+            -180,
+            360,
+            1,
+            0
+          ]
+        ],
+        "source": "R. Feynman · The Feynman Lectures on Physics, Volume I, chapter 22: Algebra",
+        "url": "https://www.feynmanlectures.caltech.edu/I_22.html"
+      }
+    ]
+  },
+  {
+    "slug": "linear-systems",
+    "title": [
+      "Solving linear systems: row reduction, pivots and rank",
+      "連立一次方程式を解く：行基本変形、ピボット、階数"
+    ],
+    "description": [
+      "Three coffees and two cakes cost \\(19\\). One coffee and two cakes cost \\(13\\). What does a coffee cost? Take the second bill from the first: the cakes cancel, two coffees cost \\(6\\), and one costs \\(3\\). That is the whole method of this entry. Combine the equations so that the unknowns disappear one after another.\n\nDone in a fixed order, it is called Gaussian elimination, and it solves any number of equations in any number of unknowns. Only three moves are needed: add a multiple of one equation to another, multiply an equation by a number other than zero, and swap two equations. Each of them can be undone, so none of them changes which numbers solve the system.\n\nThe letters never change, so there is no need to write them. Keep the numbers in a table, one row for each equation, with the right sides behind a bar. Working through the table column by column, you find a leading number in most rows, called a pivot. The number of pivots is the rank, and it answers the two questions you can ask about any system. Is there a solution? Is it the only one?\n\nThis is worth learning well. Nearly every large computation, from the forces in a bridge to a weather forecast, ends in a system like this, often with millions of unknowns.\n\nThe experiments tilt three planes in space until their common point can be read off, step through a table of numbers, and build a target out of three arrows.",
+      "コーヒー 3 杯とケーキ 2 個で \\(19\\)、コーヒー 1 杯とケーキ 2 個で \\(13\\) です。コーヒーはいくらでしょうか。1 つ目の代金から 2 つ目の代金を引くとケーキが消え、コーヒー 2 杯で \\(6\\)、1 杯は \\(3\\) です。この項目の方法はこれがすべてです。式を組み合わせて、未知数を 1 つずつ消していきます。\n\nこれを決まった順序で行うのがガウスの消去法で、式や未知数がいくつあっても解けます。必要な操作は 3 つだけです。ある式の何倍かを別の式に足す、式に \\(0\\) でない数を掛ける、2 つの式を入れ替える、です。どの操作も元に戻せるので、解はどの操作でも変わりません。\n\n文字はずっと同じなので、書く必要はありません。1 つの式を 1 行として数だけを表に並べ、右辺を縦線の後ろに置きます。列ごとに順に進めると、多くの行に先頭の数が見つかります。これをピボットといいます。ピボットの個数が階数で、どの連立方程式についても 2 つの問いに答えてくれます。解はあるのか。解はただ 1 つか。\n\nこれはしっかり身につける価値があります。橋にかかる力から天気予報まで、大きな計算のほとんどは最後にこのような連立方程式になり、未知数が何百万個になることもあります。\n\nここでの実験では、空間の 3 つの平面を傾けて共通の点を読み取り、数の表を 1 段ずつ変形し、3 本の矢印から目標の点を組み立てます。"
+    ],
+    "group": "foundations",
+    "prerequisite": [
+      "Solving one equation in one unknown, and points in space given by three coordinates",
+      "未知数が 1 つの方程式の解き方、3 つの座標で表す空間の点"
+    ],
+    "source": "J. Hefferon · Linear Algebra, chapter One: Linear Systems",
+    "url": "https://hefferon.net/linearalgebra/",
+    "labs": [
+      {
+        "id": "ls-planes",
+        "title": [
+          "1. Three planes, and what elimination does to them",
+          "1. 3 つの平面と、消去で起こること"
+        ],
+        "body": [
+          "An equation such as \\(x+y+z=1\\) is a flat sheet in space: the points whose coordinates fit it form a plane. To solve three equations is to find the points that lie on three sheets at once.\n\nTry: Move the step slider from \\(0\\) to the end and watch the gold ball. Then switch the third equation to the sum of the first two and slide its right side \\(d\\).\n\nTwo sheets that are not parallel meet along a line, and the third usually cuts that line in one point. Now replace the second equation by the second minus the first. A point that fits both old equations fits the new one, so the new sheet still passes through the line where the first two met. It has swung about that line like a page about the spine of a book. The common point has not moved.\n\nEach step swings one sheet until it runs parallel to one more axis. At the end the three sheets stand square to the axes. Divide each row by its leading number and they read \\(x=1\\), \\(y=1\\), \\(z=-1\\). The solution was there from the start. Elimination turned the sheets until it could be read off.\n\nTwo things can go wrong, and you can see both. If the third equation is the sum of the first two on the left side, its sheet runs parallel to the line where they meet. If the right sides add up as well, the sheet contains that line and every point of it is a solution. If they do not, the three sheets close off a tunnel and have no point in common.",
+          "\\(x+y+z=1\\) のような式は、空間の平らな板を表します。座標がこの式に合う点の全体は平面になります。3 つの式を解くとは、3 枚の板の上に同時にある点を探すことです。\n\n試す：段階のスライダーを \\(0\\) から最後まで動かし、金色の玉を見てください。次に、3 番目の式を「初めの 2 つの和」に切り替え、右辺 \\(d\\) を動かしてください。\n\n平行でない 2 枚の板は直線で交わり、3 枚目はふつうその直線を 1 点で切ります。ここで 2 番目の式を「2 番目から 1 番目を引いた式」に取り替えます。元の 2 つの式に合う点は新しい式にも合うので、新しい板は、初めの 2 枚が交わっていた直線をやはり通ります。本のページが背のまわりに回るように、板はその直線のまわりに回ったのです。共通の点は動いていません。\n\n1 段ごとに、1 枚の板がもう 1 つの軸と平行になるまで回ります。最後には 3 枚の板が軸に垂直に立ちます。それぞれの行を先頭の数で割れば、\\(x=1\\)、\\(y=1\\)、\\(z=-1\\) と読めます。解は初めからそこにありました。消去は、それが読み取れるところまで板を回したのです。\n\nうまくいかない場合は 2 つあり、どちらも目で見えます。3 番目の式の左辺が初めの 2 つの和なら、その板は 2 枚が交わる直線と平行になります。右辺も和になっていれば、板はその直線を含み、直線の上のすべての点が解です。和になっていなければ、3 枚の板はトンネルを囲み、共通の点はありません。"
+        ],
+        "formula": [
+          [
+            "One plane",
+            "1 枚の平面",
+            "a_1x+a_2y+a_3z=d"
+          ],
+          [
+            "Adding a multiple of a row",
+            "ある行の何倍かを足す",
+            "R_i\\;\\to\\;R_i-m\\,R_j"
+          ],
+          [
+            "The factor that clears a number",
+            "数を消すための倍率",
+            "m=\\frac{a_{ij}}{a_{jj}}"
+          ],
+          [
+            "Nothing in common",
+            "共通の点なし",
+            "0\\,x+0\\,y+0\\,z=c\\neq0"
+          ]
+        ],
+        "example": [
+          "The system is \\(x+y+z=1\\), \\(x-y+2z=-2\\), \\(2x+y-z=4\\). Taking the first row once from the second and twice from the third leaves \\(-2y+z=-3\\) and \\(-y-3z=2\\). Half of the first of these taken from the other gives \\(-3.5z=3.5\\), so \\(z=-1\\). Then \\(-2y-1=-3\\) gives \\(y=1\\), and \\(x=1-1+1=1\\).",
+          "連立方程式は \\(x+y+z=1\\)、\\(x-y+2z=-2\\)、\\(2x+y-z=4\\) です。1 行目を 2 行目から 1 倍、3 行目から 2 倍引くと、\\(-2y+z=-3\\) と \\(-y-3z=2\\) が残ります。後の式から前の式の半分を引くと \\(-3.5z=3.5\\) となり、\\(z=-1\\) です。すると \\(-2y-1=-3\\) から \\(y=1\\)、さらに \\(x=1-1+1=1\\) です。"
+        ],
+        "caution": [
+          "The step is safe because it can be undone: add the same multiple back. Multiplying a row by zero cannot be undone, and it would throw an equation away. Replacing two rows at once, each by the other's old version, is also a mistake: change one row at a time. The sheets go on for ever. Only the part inside the cube is drawn, so a common point can lie outside the picture.",
+          "この操作は、同じ倍数を足し戻せば元に戻せるので安全です。行に \\(0\\) を掛けると元に戻せず、式を 1 つ捨てることになります。2 つの行を、互いの古い行を使って同時に取り替えるのも誤りです。1 行ずつ変えてください。板は限りなく続きます。図に描いているのは立方体の内側だけなので、共通の点が図の外にあることもあります。"
+        ],
+        "question": [
+          "Why does the gold point stay where it is during every step?",
+          "どの段階でも金色の点が動かないのはなぜですか？"
+        ],
+        "answer": [
+          "A point that satisfies both rows satisfies any combination of them, and the old row can be recovered from the new one. So the two systems have exactly the same solutions.",
+          "2 つの行をどちらも満たす点は、その組み合わせも満たします。逆に、新しい行から古い行を取り戻せます。したがって 2 つの連立方程式の解はまったく同じです。"
+        ],
+        "params": [
+          [
+            "k",
+            "Step",
+            "段階",
+            0,
+            6,
+            0.1,
+            0
+          ],
+          [
+            "dep",
+            "Third equation",
+            "3 番目の式",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "its own",
+                "独立な式"
+              ],
+              [
+                "sum of the first two",
+                "初めの 2 つの和"
+              ]
+            ]
+          ],
+          [
+            "d",
+            "Right side \\(d\\) of the third equation",
+            "3 番目の式の右辺 \\(d\\)",
+            -4,
+            6,
+            0.5,
+            4
+          ]
+        ],
+        "source": "J. Hefferon · Linear Algebra, chapter One: Linear Systems",
+        "url": "https://hefferon.net/linearalgebra/"
+      },
+      {
+        "id": "ls-reduce",
+        "title": [
+          "2. The table, its pivots and the free unknowns",
+          "2. 数の表、ピボット、自由な未知数"
+        ],
+        "body": [
+          "Write only the numbers. Then elimination becomes a routine that a machine can carry out, and you can follow it one row at a time.\n\nTry: Choose the chemical equation and step to the end. The column of \\(x_4\\) then tells you how many molecules of each kind are needed.\n\nGo through the columns from left to right. In each one, look among the rows not yet used for a number that is not zero, and bring that row up if necessary. This is the pivot. Divide its row so that the pivot becomes \\(1\\), and use it to clear every other number in its column. If all the numbers left in a column are zero, there is no pivot, and you move on to the next column. What you reach in the end is called the reduced row echelon form, and every system has exactly one.\n\nNow read the answer. An unknown whose column has a pivot is fixed by its row. An unknown without a pivot is free: choose it as you like and the others follow. So the number of free unknowns is the number of columns minus the rank.\n\nA row that reads \\(0=0\\) says that one of the equations repeated what the others had said. A row that reads \\(0=1\\) says that they contradict each other. There is no third kind of trouble. That is why a linear system has no solution, one solution or infinitely many, and never exactly two.",
+          "数だけを書くと、消去は機械にもできる決まった手順になり、1 行ずつ追っていけます。\n\n試す：化学反応式を選び、最後まで進めてください。\\(x_4\\) の列から、それぞれの分子がいくつ必要かがわかります。\n\n列を左から右へ順に見ていきます。それぞれの列で、まだ使っていない行の中から \\(0\\) でない数を探し、必要ならその行を上へ移します。これがピボットです。その行を割ってピボットを \\(1\\) にし、それを使って同じ列のほかの数をすべて消します。残りの数がすべて \\(0\\) なら、その列にピボットはなく、次の列へ進みます。最後に得られる形を行簡約階段形といい、どの連立方程式にもちょうど 1 つあります。\n\nでは答えを読みます。ピボットのある列の未知数は、その行で値が決まります。ピボットのない列の未知数は自由です。好きな値を選べば、ほかの未知数がそれに従います。したがって、自由な未知数の個数は列の数から階数を引いたものです。\n\n\\(0=0\\) となった行は、式の 1 つがほかの式の繰り返しだったことを表します。\\(0=1\\) となった行は、式が互いに矛盾していることを表します。これ以外の困ったことは起こりません。だから連立一次方程式の解は、ないか、1 つか、無数にあるかのどれかで、ちょうど 2 つということはありません。"
+        ],
+        "formula": [
+          [
+            "The table",
+            "数の表",
+            "\\left[\\begin{array}{ccc|c}a_{11}&\\cdots&a_{1n}&b_1\\\\\\vdots&&\\vdots&\\vdots\\\\a_{m1}&\\cdots&a_{mn}&b_m\\end{array}\\right]"
+          ],
+          [
+            "Rank",
+            "階数",
+            "r=\\text{number of pivots}"
+          ],
+          [
+            "Free unknowns",
+            "自由な未知数",
+            "\\text{free}=n-r"
+          ],
+          [
+            "Solvable exactly when",
+            "解がある条件",
+            "\\operatorname{rank}[A]=\\operatorname{rank}[A\\,|\\,b]"
+          ]
+        ],
+        "example": [
+          "Burning propane: \\(x_1\\,\\mathrm{C_3H_8}+x_2\\,\\mathrm{O_2}\\to x_3\\,\\mathrm{CO_2}+x_4\\,\\mathrm{H_2O}\\). Counting atoms gives \\(3x_1=x_3\\) for carbon, \\(8x_1=2x_4\\) for hydrogen and \\(2x_2=2x_3+x_4\\) for oxygen. Three pivots, four unknowns, so one is free. The table ends with \\(x_1=\\tfrac14x_4\\), \\(x_2=\\tfrac54x_4\\), \\(x_3=\\tfrac34x_4\\). Taking \\(x_4=4\\) gives whole numbers: \\(1,5,3,4\\).",
+          "プロパンの燃焼は \\(x_1\\,\\mathrm{C_3H_8}+x_2\\,\\mathrm{O_2}\\to x_3\\,\\mathrm{CO_2}+x_4\\,\\mathrm{H_2O}\\) です。原子を数えると、炭素から \\(3x_1=x_3\\)、水素から \\(8x_1=2x_4\\)、酸素から \\(2x_2=2x_3+x_4\\) となります。ピボットは 3 つ、未知数は 4 つなので、1 つが自由です。表の最後は \\(x_1=\\tfrac14x_4\\)、\\(x_2=\\tfrac54x_4\\)、\\(x_3=\\tfrac34x_4\\) です。\\(x_4=4\\) とすれば整数になり、\\(1,5,3,4\\) です。"
+        ],
+        "caution": [
+          "Count pivots after the reduction, not before: a table may look full and still have a small rank. Compare the rank with the number of unknowns to see whether a solution is unique, and with the rank of the table including the last column to see whether there is one at all. On a computer, numbers are rounded, so programs choose the largest available number in the column as the pivot. A pivot close to zero would magnify every rounding error.",
+          "ピボットは、変形の前ではなく後で数えます。表が数で埋まっていても、階数は小さいことがあります。解がただ 1 つかどうかは階数と未知数の個数を比べ、解があるかどうかは最後の列も含めた表の階数と比べます。計算機では数が丸められるので、プログラムは列の中で使える最も大きな数をピボットに選びます。\\(0\\) に近いピボットを使うと、丸め誤差がすべて拡大されるからです。"
+        ],
+        "question": [
+          "A system has five unknowns and its table has rank three. What can its solutions look like?",
+          "未知数が 5 つで、表の階数が 3 の連立方程式があります。解はどのようになりますか？"
+        ],
+        "answer": [
+          "If there is a solution at all, two unknowns can be chosen freely, so there are infinitely many. If the last column adds a pivot, there is none.",
+          "解があるなら、2 つの未知数を自由に選べるので、解は無数にあります。最後の列がピボットを増やすなら、解はありません。"
+        ],
+        "params": [
+          [
+            "sys",
+            "System",
+            "連立方程式",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "one solution",
+                "解が 1 つ"
+              ],
+              [
+                "chemical equation",
+                "化学反応式"
+              ],
+              [
+                "road traffic",
+                "道路の交通量"
+              ],
+              [
+                "contradiction",
+                "矛盾する式"
+              ]
+            ]
+          ],
+          [
+            "k",
+            "Step",
+            "段階",
+            0,
+            12,
+            1,
+            0
+          ]
+        ],
+        "source": "J. Hefferon · Linear Algebra, chapter One: Linear Systems",
+        "url": "https://hefferon.net/linearalgebra/"
+      },
+      {
+        "id": "ls-columns",
+        "title": [
+          "3. Reaching a target with three arrows",
+          "3. 3 本の矢印で目標に届く"
+        ],
+        "body": [
+          "Read the same system by columns instead of rows. The unknowns are now amounts: how much of each arrow do you need, laid end to end, to arrive at the point \\(b\\)?\n\nTry: Slide \\(q\\) towards \\(0\\), so that the third arrow sinks into the plane of the other two, and watch how much of it is needed.\n\nThe equations \\(a_{11}x_1+a_{12}x_2+a_{13}x_3=b_1\\) and the two below it say \\(x_1a_1+x_2a_2+x_3a_3=b\\), where \\(a_1,a_2,a_3\\) are the columns of the table. As long as the three arrows do not lie in one plane, every point of space can be reached, in exactly one way. The rank is \\(3\\).\n\nIf the third arrow lies in the plane of the first two, it adds no new direction. The rank is \\(2\\). A target off the plane cannot be reached at all, and that is the row \\(0=1\\) seen from the other side. A target on the plane can be reached in many ways, because some of the third arrow can always be traded for the other two. That trade is the free unknown.\n\nBetween the two cases something happens that matters in practice. When \\(q\\) is small but not zero there is still exactly one answer, but it uses huge amounts that nearly cancel. A tiny error in \\(b\\) then changes the answer a great deal. Engineers call such a system ill-conditioned.",
+          "同じ連立方程式を、行ではなく列で読んでみます。未知数は量になります。それぞれの矢印をどれだけ使って継ぎ足せば、点 \\(b\\) に着くでしょうか。\n\n試す：\\(q\\) を \\(0\\) に近づけて 3 本目の矢印をほかの 2 本の平面へ沈め、その矢印がどれだけ必要になるかを見てください。\n\n\\(a_{11}x_1+a_{12}x_2+a_{13}x_3=b_1\\) と、その下の 2 つの式は、\\(x_1a_1+x_2a_2+x_3a_3=b\\) と同じです。\\(a_1,a_2,a_3\\) は表の列です。3 本の矢印が 1 つの平面にのっていなければ、空間のどの点にも、ちょうど 1 通りの方法で届きます。階数は \\(3\\) です。\n\n3 本目の矢印が初めの 2 本の平面にのっていれば、新しい向きは増えません。階数は \\(2\\) です。平面から外れた目標には決して届きません。これは \\(0=1\\) の行を別の側から見たものです。平面の上の目標には何通りもの方法で届きます。3 本目の矢印の一部を、いつでもほかの 2 本と交換できるからです。この交換が自由な未知数です。\n\n2 つの場合の間では、実用上大切なことが起こります。\\(q\\) が小さくても \\(0\\) でなければ答えはちょうど 1 つですが、ほとんど打ち消し合う大きな量を使うことになります。すると \\(b\\) のわずかな誤差で答えが大きく変わります。このような連立方程式を悪条件といいます。"
+        ],
+        "formula": [
+          [
+            "By columns",
+            "列で読む",
+            "x_1a_1+x_2a_2+x_3a_3=b"
+          ],
+          [
+            "The third arrow",
+            "3 本目の矢印",
+            "a_3=-\\tfrac12a_1+\\tfrac12a_2+q\\,n"
+          ],
+          [
+            "How much of it",
+            "必要な量",
+            "x_3=\\frac{n\\cdot b}{q}"
+          ],
+          [
+            "The trade when q = 0",
+            "q = 0 のときの交換",
+            "\\tfrac12a_1-\\tfrac12a_2+a_3=0"
+          ]
+        ],
+        "example": [
+          "Take \\(a_1=(1.4,0,0)\\), \\(a_2=(0.4,1.4,0)\\) and \\(n=(0,0,1)\\), with \\(q=0.8\\) and \\(b=(1,1,0.6)\\). The height is reached by the third arrow alone: \\(x_3=0.6/0.8=0.75\\). What is left is \\(b-0.75a_3=(1.375,0.475,0)\\), so \\(x_2=0.475/1.4=0.3393\\) and \\(x_1=(1.375-0.4\\cdot0.3393)/1.4=0.8852\\). At \\(q=0.05\\) the same target needs \\(x_3=12\\).",
+          "\\(a_1=(1.4,0,0)\\)、\\(a_2=(0.4,1.4,0)\\)、\\(n=(0,0,1)\\)、\\(q=0.8\\)、\\(b=(1,1,0.6)\\) とします。高さは 3 本目の矢印だけで決まるので \\(x_3=0.6/0.8=0.75\\) です。残りは \\(b-0.75a_3=(1.375,0.475,0)\\) なので、\\(x_2=0.475/1.4=0.3393\\)、\\(x_1=(1.375-0.4\\cdot0.3393)/1.4=0.8852\\) です。\\(q=0.05\\) では、同じ目標に \\(x_3=12\\) が必要です。"
+        ],
+        "caution": [
+          "The rank counts directions, not arrows. Three arrows in a plane have rank \\(2\\), and three arrows along one line have rank \\(1\\). The rank of the columns always equals the rank of the rows, although the two pictures look so different. And a determinant that is small does not by itself mean trouble: scale all the arrows down and it shrinks, while the angles between them, which are what matter, stay the same.",
+          "階数が数えるのは矢印の本数ではなく向きの数です。1 つの平面にのった 3 本の矢印の階数は \\(2\\)、1 本の直線にのった 3 本なら \\(1\\) です。見た目はまったく違いますが、列の階数と行の階数はいつも等しくなります。また、行列式が小さいだけでは悪条件とはいえません。矢印をすべて縮めると行列式は小さくなりますが、大切な互いの角度は変わらないからです。"
+        ],
+        "question": [
+          "Why is a target on the plane reached in infinitely many ways when \\(q=0\\)?",
+          "\\(q=0\\) のとき、平面の上の目標に無数の方法で届くのはなぜですか？"
+        ],
+        "answer": [
+          "The three arrows then satisfy \\(\\tfrac12a_1-\\tfrac12a_2+a_3=0\\). Any multiple of this closed loop can be added to one solution without moving the end point.",
+          "このとき 3 本の矢印は \\(\\tfrac12a_1-\\tfrac12a_2+a_3=0\\) を満たします。この閉じた輪の何倍を 1 つの解に足しても、終点は動かないからです。"
+        ],
+        "params": [
+          [
+            "q",
+            "Third arrow out of the plane, \\(q\\)",
+            "3 本目の矢印の平面からの高さ \\(q\\)",
+            -1.2,
+            1.2,
+            0.05,
+            0.8
+          ],
+          [
+            "b1",
+            "Target \\(b_1\\)",
+            "目標 \\(b_1\\)",
+            -1.5,
+            1.5,
+            0.05,
+            1
+          ],
+          [
+            "b2",
+            "Target \\(b_2\\)",
+            "目標 \\(b_2\\)",
+            -1.5,
+            1.5,
+            0.05,
+            1
+          ],
+          [
+            "b3",
+            "Target \\(b_3\\)",
+            "目標 \\(b_3\\)",
+            -1.2,
+            1.2,
+            0.05,
+            0.6
+          ]
+        ],
+        "source": "J. Hefferon · Linear Algebra, chapter One: Linear Systems",
+        "url": "https://hefferon.net/linearalgebra/"
+      }
+    ]
+  },
+  {
+    "slug": "integration-techniques",
+    "title": [
+      "Techniques of integration: substitution, parts and partial fractions",
+      "積分の技法：置換、部分積分、部分分数"
+    ],
+    "description": [
+      "To differentiate, you follow rules, and they always work. Integration has no such rules. You are handed the answer of a differentiation and asked for the question. Still, a few methods settle most of the integrals you will meet, and each of them is a rule of differentiation read backwards.\n\nSubstitution is the chain rule backwards: change the variable, and a tangled integral becomes a plain one. Integration by parts is the product rule backwards: it trades one integral for another that may be easier. Partial fractions is algebra: any fraction of two polynomials splits into a few simple pieces, and each piece integrates to a power, a logarithm or an arctangent.\n\nA picture goes with each method, and I think the pictures are worth more than the formulas. In the first, thin strips are stretched and squashed without changing their areas. In the second, a curve cuts a rectangle in two. In the third, a wild-looking graph turns out to be two simple graphs added together.\n\nThe last experiment uses all this on something you can touch. A chain hangs between two posts. How long is it? Measure it with short straight pieces and let the pieces shrink, and the length becomes an integral. For a hanging chain that integral comes out exactly.",
+      "微分には規則があり、それに従えば必ずできます。積分にはそのような規則がありません。微分の答えを渡されて、もとの問題を当てるようなものです。それでも、いくつかの方法で、出会う積分のほとんどは片づきます。どの方法も、微分の規則を逆向きに読んだものです。\n\n置換積分は合成関数の微分を逆に読んだものです。変数を取り替えると、込み入った積分が簡単な積分に変わります。部分積分は積の微分を逆に読んだもので、ある積分を、より易しいかもしれない別の積分と交換します。部分分数分解は代数です。多項式どうしの分数は必ずいくつかの簡単な部分に分かれ、それぞれの積分は、べき、対数、逆正接になります。\n\nどの方法にも絵があり、式よりも絵のほうが役に立つと私は思います。1 つ目では、細い短冊を伸ばしたり縮めたりしても面積が変わりません。2 つ目では、曲線が長方形を 2 つに分けます。3 つ目では、複雑に見えるグラフが、簡単なグラフ 2 つの和だとわかります。\n\n最後の実験では、これらを手で触れられるものに使います。2 本の柱の間に鎖が垂れています。長さはどれだけでしょうか。短いまっすぐな部分で測り、部分をどんどん短くすると、長さは積分になります。垂れた鎖では、その積分がぴったり求まります。"
+    ],
+    "group": "analysis",
+    "prerequisite": [
+      "Derivatives, the chain and product rules, and the integral as an area",
+      "微分、合成関数と積の微分の規則、面積としての積分"
+    ],
+    "source": "OpenStax · Calculus Volume 2, chapter 3: Techniques of Integration",
+    "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction",
+    "labs": [
+      {
+        "id": "it-substitution",
+        "title": [
+          "1. Substitution: the same strips in new clothes",
+          "1. 置換積分：同じ短冊を別の姿で"
+        ],
+        "body": [
+          "Look at \\(\\int e^{-x^2}\\,2x\\,dx\\). The part \\(x^2\\) sits inside, and its derivative \\(2x\\) stands outside as a factor. Whenever you see that pair, call the inside \\(u\\), and the integral becomes \\(\\int e^{-u}\\,du\\), which you can do at once.\n\nTry: Drag the gold point along the left graph and compare the two gold strips. Then choose \\(\\sin^2x\\,\\cos x\\) and slide the upper end past \\(\\pi/2\\).\n\nWhy is this allowed? Cut the area on the left into thin strips of equal width \\(\\Delta x\\). Moving from \\(x\\) to \\(u=g(x)\\) stretches each strip sideways by the slope \\(g'(x)\\) at that place. The height drops by the same factor, because \\(g'(x)\\) has been taken out of it. Width times height stays what it was. Every strip keeps its area, so the total does too.\n\nThe ends change as well. When \\(x\\) runs from \\(0\\) to \\(b\\), \\(u\\) runs from \\(g(0)\\) to \\(g(b)\\), and those are the new limits. If \\(g\\) turns round on the way, some strips are laid down backwards and cancel others. You need not worry about them: only the two ends count.\n\nThe third example runs the idea in reverse. To find \\(\\int\\sqrt{1-u^2}\\,du\\), put \\(u=\\sin x\\). The root becomes \\(\\cos x\\), and what is left is \\(\\int\\cos^2x\\,dx\\). This is called a trigonometric substitution.",
+          "\\(\\int e^{-x^2}\\,2x\\,dx\\) を見てください。\\(x^2\\) が内側にあり、その微分 \\(2x\\) が外側に掛かっています。この組を見つけたら、内側を \\(u\\) と置きます。すると積分は \\(\\int e^{-u}\\,du\\) になり、すぐに計算できます。\n\n試す：左のグラフに沿って金色の点をドラッグし、2 つの金色の短冊を比べてください。次に \\(\\sin^2x\\,\\cos x\\) を選び、上端を \\(\\pi/2\\) の先まで動かしてください。\n\nなぜこれでよいのでしょうか。左の面積を、同じ幅 \\(\\Delta x\\) の細い短冊に切ります。\\(x\\) から \\(u=g(x)\\) へ移ると、どの短冊もその場所の傾き \\(g'(x)\\) の分だけ横に伸びます。高さは同じ倍率で縮みます。高さから \\(g'(x)\\) が取り除かれたからです。幅と高さの積は変わりません。どの短冊も面積を保つので、合計も変わりません。\n\n両端も変わります。\\(x\\) が \\(0\\) から \\(b\\) まで動くとき、\\(u\\) は \\(g(0)\\) から \\(g(b)\\) まで動き、これが新しい上端と下端になります。\\(g\\) が途中で折り返すと、逆向きに置かれた短冊がほかの短冊を打ち消します。気にする必要はありません。大切なのは両端だけです。\n\n3 つ目の例は、この考えを逆に使っています。\\(\\int\\sqrt{1-u^2}\\,du\\) を求めるには \\(u=\\sin x\\) と置きます。根号は \\(\\cos x\\) になり、残るのは \\(\\int\\cos^2x\\,dx\\) です。これを三角関数による置換といいます。"
+        ],
+        "formula": [
+          [
+            "Substitution",
+            "置換積分",
+            "\\int_a^b f(g(x))\\,g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du"
+          ],
+          [
+            "What replaces dx",
+            "dx の置き換え",
+            "u=g(x),\\qquad du=g'(x)\\,dx"
+          ],
+          [
+            "One strip",
+            "短冊 1 本",
+            "\\Delta u\\approx g'(x)\\,\\Delta x"
+          ],
+          [
+            "Trigonometric substitution",
+            "三角関数による置換",
+            "\\begin{aligned}&u=\\sin x:\\\\&\\sqrt{1-u^2}\\,du=\\cos^2x\\,dx\\end{aligned}"
+          ]
+        ],
+        "example": [
+          "Take \\(\\int_0^{1.5}2x\\,e^{-x^2}dx\\). With \\(u=x^2\\) and \\(du=2x\\,dx\\) the limits \\(0\\) and \\(1.5\\) become \\(0\\) and \\(2.25\\). So the integral is \\(\\int_0^{2.25}e^{-u}du=1-e^{-2.25}=0.8946\\). There was no need to go back to \\(x\\).",
+          "\\(\\int_0^{1.5}2x\\,e^{-x^2}dx\\) を求めます。\\(u=x^2\\)、\\(du=2x\\,dx\\) とすると、両端の \\(0\\) と \\(1.5\\) は \\(0\\) と \\(2.25\\) になります。したがって積分は \\(\\int_0^{2.25}e^{-u}du=1-e^{-2.25}=0.8946\\) です。\\(x\\) に戻る必要はありませんでした。"
+        ],
+        "caution": [
+          "The factor \\(g'(x)\\) has to be there. \\(\\int e^{-x^2}dx\\) looks simpler than the example, but nothing outside matches the inside, and no combination of familiar functions gives its antiderivative. A missing constant is harmless: write \\(x\\,dx=\\tfrac12\\,du\\). And change the limits together with the variable. Old limits on a new variable are the most common mistake.",
+          "因数 \\(g'(x)\\) がなければなりません。\\(\\int e^{-x^2}dx\\) は例より簡単に見えますが、内側に合うものが外側になく、なじみのある関数の組み合わせではその原始関数を書けません。定数が足りないだけなら問題はなく、\\(x\\,dx=\\tfrac12\\,du\\) と書けます。また、変数といっしょに両端も変えてください。新しい変数に古い両端を残すのが、最もよくある間違いです。"
+        ],
+        "question": [
+          "Why do the strips past \\(x=\\pi/2\\) cancel earlier ones when \\(u=\\sin x\\)?",
+          "\\(u=\\sin x\\) のとき、\\(x=\\pi/2\\) より先の短冊が前の短冊を打ち消すのはなぜですか？"
+        ],
+        "answer": [
+          "There the sine is falling, so \\(du\\) is negative. The strips cover values of \\(u\\) that were covered on the way up, with the opposite sign.",
+          "そこでは正弦が減っているので \\(du\\) が負になります。短冊は、増えるときに通った \\(u\\) の値を、反対の符号でもう一度覆います。"
+        ],
+        "params": [
+          [
+            "ex",
+            "Integral",
+            "積分",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "\\(2x\\,e^{-x^2}\\)",
+                "\\(2x\\,e^{-x^2}\\)"
+              ],
+              [
+                "\\(\\sin^2x\\,\\cos x\\)",
+                "\\(\\sin^2x\\,\\cos x\\)"
+              ],
+              [
+                "\\(\\sqrt{1-\\sin^2x}\\,\\cos x\\)",
+                "\\(\\sqrt{1-\\sin^2x}\\,\\cos x\\)"
+              ]
+            ]
+          ],
+          [
+            "b",
+            "Upper end \\(b\\)",
+            "上端 \\(b\\)",
+            0.1,
+            3.1,
+            0.05,
+            1.5
+          ],
+          [
+            "n",
+            "Number of strips",
+            "短冊の数",
+            2,
+            24,
+            1,
+            10
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 2, chapter 3: Techniques of Integration",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction"
+      },
+      {
+        "id": "it-parts",
+        "title": [
+          "2. Integration by parts: two halves of a rectangle",
+          "2. 部分積分：長方形を 2 つに分ける"
+        ],
+        "body": [
+          "Draw a point whose coordinates are two functions, \\(u(x)\\) across and \\(v(x)\\) up. As \\(x\\) grows it traces a curve, and at each moment it is the corner of a rectangle with area \\(u\\,v\\).\n\nTry: Drag the gold point and watch how the curve divides the rectangle. Then look at the logarithm, where the second piece is as simple as an area can be.\n\nThe curve cuts the rectangle in two. The piece below the curve is \\(\\int v\\,du\\), a sum of thin upright strips. The piece to its left is \\(\\int u\\,dv\\), a sum of thin flat strips. Together they fill the rectangle, so \\(\\int u\\,dv=uv-\\int v\\,du\\). That is integration by parts.\n\nIt helps when the second integral is easier than the first. In \\(\\int x\\cos x\\,dx\\), choose \\(u=x\\) and \\(dv=\\cos x\\,dx\\). Then \\(du\\) is just \\(dx\\), the factor \\(x\\) has gone, and what remains is \\(\\int\\sin x\\,dx\\). So let \\(u\\) be the factor that gets simpler when you differentiate it, such as \\(x\\), \\(x^2\\) or \\(\\ln x\\).\n\nYou may choose any \\(v\\) with the right derivative. For \\(\\int\\ln(1+x)\\,dx\\) the choice \\(v=1+x\\) instead of \\(v=x\\) makes the second integral \\(\\int1\\,dx\\).",
+          "横の座標が \\(u(x)\\)、縦の座標が \\(v(x)\\) である点を描きます。\\(x\\) が増えると点は曲線を描き、どの瞬間にも、面積 \\(u\\,v\\) の長方形の角になっています。\n\n試す：金色の点をドラッグして、曲線が長方形をどう分けるかを見てください。次に対数を選ぶと、2 つ目の部分がとても簡単な面積になります。\n\n曲線は長方形を 2 つに分けます。曲線の下の部分は \\(\\int v\\,du\\) で、細い縦の短冊の和です。左の部分は \\(\\int u\\,dv\\) で、細い横の短冊の和です。合わせると長方形になるので、\\(\\int u\\,dv=uv-\\int v\\,du\\) です。これが部分積分です。\n\n2 つ目の積分が初めの積分より易しいときに役立ちます。\\(\\int x\\cos x\\,dx\\) では \\(u=x\\)、\\(dv=\\cos x\\,dx\\) とします。すると \\(du\\) はただの \\(dx\\) で、因数 \\(x\\) が消え、残るのは \\(\\int\\sin x\\,dx\\) です。ですから、\\(x\\)、\\(x^2\\)、\\(\\ln x\\) のように、微分すると簡単になる因数を \\(u\\) に選びます。\n\n\\(v\\) は、微分が合っていれば何でもかまいません。\\(\\int\\ln(1+x)\\,dx\\) では、\\(v=x\\) のかわりに \\(v=1+x\\) を選ぶと、2 つ目の積分は \\(\\int1\\,dx\\) になります。"
+        ],
+        "formula": [
+          [
+            "Product rule, read backwards",
+            "積の微分を逆に読む",
+            "u\\,v'=(u\\,v)'-u'\\,v"
+          ],
+          [
+            "Integration by parts",
+            "部分積分",
+            "\\int_a^b u\\,dv=\\Bigl[u\\,v\\Bigr]_a^b-\\int_a^b v\\,du"
+          ],
+          [
+            "First example",
+            "1 つ目の例",
+            "\\begin{aligned}\\int x\\cos x\\,dx&=x\\sin x-\\int\\sin x\\,dx\\\\&=x\\sin x+\\cos x+C\\end{aligned}"
+          ],
+          [
+            "Logarithm",
+            "対数",
+            "\\int\\ln x\\,dx=x\\ln x-x+C"
+          ]
+        ],
+        "example": [
+          "For \\(\\int_0^{1.5}x\\cos x\\,dx\\) take \\(u=x\\) and \\(v=\\sin x\\). The rectangle has area \\(1.5\\,\\sin1.5=1.4962\\). The piece under the curve is \\(\\int_0^{1.5}\\sin x\\,dx=1-\\cos1.5=0.9293\\). What is left is the answer, \\(1.4962-0.9293=0.5670\\).",
+          "\\(\\int_0^{1.5}x\\cos x\\,dx\\) では \\(u=x\\)、\\(v=\\sin x\\) とします。長方形の面積は \\(1.5\\,\\sin1.5=1.4962\\) です。曲線の下の部分は \\(\\int_0^{1.5}\\sin x\\,dx=1-\\cos1.5=0.9293\\) です。残りが答えで、\\(1.4962-0.9293=0.5670\\) です。"
+        ],
+        "caution": [
+          "The wrong choice makes matters worse. With \\(u=\\cos x\\) and \\(dv=x\\,dx\\) the example turns into an integral with \\(x^2\\) in it. If that happens, go back and swap the roles. In the figure \\(u\\) starts at \\(0\\), so the lower end adds nothing. In general subtract \\(u(a)\\,v(a)\\) as well, which removes a small rectangle in the corner.",
+          "選び方を間違えると、かえって難しくなります。\\(u=\\cos x\\)、\\(dv=x\\,dx\\) とすると、例の積分は \\(x^2\\) を含む積分に変わります。そうなったら戻って、役割を入れ替えてください。図では \\(u\\) が \\(0\\) から始まるので、下端は何も足しません。一般には \\(u(a)\\,v(a)\\) も引きます。隅の小さな長方形を取り除くことにあたります。"
+        ],
+        "question": [
+          "Both \\(v=x\\) and \\(v=1+x\\) have the derivative \\(1\\). Why do they give the same answer?",
+          "\\(v=x\\) も \\(v=1+x\\) も微分は \\(1\\) です。同じ答えになるのはなぜですか？"
+        ],
+        "answer": [
+          "Adding a constant \\(c\\) to \\(v\\) adds \\(c\\,u\\) to the product \\(uv\\) and also \\(\\int c\\,du=c\\,u\\) to the integral that is taken away. The two cancel.",
+          "\\(v\\) に定数 \\(c\\) を足すと、積 \\(uv\\) に \\(c\\,u\\) が加わり、引かれる積分にも \\(\\int c\\,du=c\\,u\\) が加わります。2 つは打ち消し合います。"
+        ],
+        "params": [
+          [
+            "ex",
+            "Integral",
+            "積分",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "\\(x\\cos x\\)",
+                "\\(x\\cos x\\)"
+              ],
+              [
+                "\\(\\ln(1+x)\\)",
+                "\\(\\ln(1+x)\\)"
+              ],
+              [
+                "\\(x\\,e^{-x}\\)",
+                "\\(x\\,e^{-x}\\)"
+              ]
+            ]
+          ],
+          [
+            "b",
+            "Upper end \\(b\\)",
+            "上端 \\(b\\)",
+            0.2,
+            3,
+            0.05,
+            1.5
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 2, chapter 3: Techniques of Integration",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction"
+      },
+      {
+        "id": "it-partial",
+        "title": [
+          "3. Partial fractions: one graph from two",
+          "3. 部分分数：2 つのグラフから 1 つのグラフ"
+        ],
+        "body": [
+          "You know how to add \\(\\frac{2}{x-1}\\) and \\(\\frac{-1}{x+2}\\): bring them over one denominator and get \\(\\frac{x+5}{(x-1)(x+2)}\\). Partial fractions goes the other way. It takes the finished fraction apart, because the pieces are easy to integrate and the whole is not.\n\nTry: Drag the two poles towards each other and watch the pieces grow. Then slide \\(d\\) below \\(0\\), where the poles leave the line.\n\nThe figure shows \\(\\frac{x-c}{x^2-d}\\). For positive \\(d\\) the denominator is zero at \\(r\\) and at \\(-r\\), where \\(r=\\sqrt d\\). These places are called poles. Close to one of them its own piece is huge and the other is not, so the amount belonging to that pole can be read off there. Cover up the factor \\(x-r\\) in the fraction and put \\(x=r\\) into what remains: that is \\(A\\). Each piece integrates to a logarithm.\n\nWhen the poles merge at \\(d=0\\), the pieces turn into \\(\\frac1x\\) and \\(\\frac{-c}{x^2}\\). A double pole always needs both kinds. When \\(d\\) is negative, no real number makes the denominator zero, and it cannot be split. Write \\(d=-q^2\\). The piece with \\(x\\) on top integrates to a logarithm, and the one with a constant on top to an arctangent.\n\nEvery fraction of polynomials comes apart into pieces of these three kinds. So every one of them can be integrated.",
+          "\\(\\frac{2}{x-1}\\) と \\(\\frac{-1}{x+2}\\) の足し算はご存じでしょう。通分すると \\(\\frac{x+5}{(x-1)(x+2)}\\) になります。部分分数分解はその逆です。できあがった分数をばらばらにします。全体の積分は難しくても、部分の積分は易しいからです。\n\n試す：2 つの極を近づけて、それぞれの部分が大きくなるようすを見てください。次に \\(d\\) を \\(0\\) より小さくすると、極が直線から離れます。\n\n図は \\(\\frac{x-c}{x^2-d}\\) です。\\(d\\) が正なら、\\(r=\\sqrt d\\) として、分母は \\(r\\) と \\(-r\\) で \\(0\\) になります。この場所を極といいます。極のそばでは、その極の部分だけが非常に大きくなり、もう一方は大きくなりません。だから、その極の量をそこで読み取れます。分数の因数 \\(x-r\\) を隠し、残りに \\(x=r\\) を入れた値が \\(A\\) です。どちらの部分も積分すると対数になります。\n\n\\(d=0\\) で極が 1 つになると、2 つの部分は \\(\\frac1x\\) と \\(\\frac{-c}{x^2}\\) に変わります。2 重の極には、必ずこの 2 種類が必要です。\\(d\\) が負なら、分母を \\(0\\) にする実数はなく、これ以上分けられません。\\(d=-q^2\\) と書きます。分子が \\(x\\) の部分の積分は対数に、分子が定数の部分の積分は逆正接になります。\n\n多項式どうしの分数は、どれもこの 3 種類の部分に分かれます。ですから、どれも積分できます。"
+        ],
+        "formula": [
+          [
+            "Two poles",
+            "2 つの極",
+            "\\frac{x-c}{(x-r)(x+r)}=\\frac{A}{x-r}+\\frac{B}{x+r}"
+          ],
+          [
+            "The amounts",
+            "それぞれの量",
+            "A=\\frac{r-c}{2r},\\qquad B=\\frac{r+c}{2r}"
+          ],
+          [
+            "One double pole",
+            "2 重の極",
+            "\\frac{x-c}{x^2}=\\frac1x-\\frac{c}{x^2}"
+          ],
+          [
+            "No real pole",
+            "実の極なし",
+            "\\int\\frac{dx}{x^2+q^2}=\\frac1q\\arctan\\frac xq+C"
+          ]
+        ],
+        "example": [
+          "Take \\(\\frac{x+5}{(x-1)(x+2)}\\). Cover \\(x-1\\) and put \\(x=1\\): \\(A=\\frac{6}{3}=2\\). Cover \\(x+2\\) and put \\(x=-2\\): \\(B=\\frac{3}{-3}=-1\\). So the integral is \\(2\\ln|x-1|-\\ln|x+2|+C\\), and from \\(2\\) to \\(4\\) it is \\(2\\ln3-\\ln\\frac64=\\ln6=1.7918\\).",
+          "\\(\\frac{x+5}{(x-1)(x+2)}\\) を分けます。\\(x-1\\) を隠して \\(x=1\\) を入れると \\(A=\\frac{6}{3}=2\\) です。\\(x+2\\) を隠して \\(x=-2\\) を入れると \\(B=\\frac{3}{-3}=-1\\) です。したがって積分は \\(2\\ln|x-1|-\\ln|x+2|+C\\) で、\\(2\\) から \\(4\\) までなら \\(2\\ln3-\\ln\\frac64=\\ln6=1.7918\\) です。"
+        ],
+        "caution": [
+          "The numerator must have a lower degree than the denominator. If it does not, divide first and split only the remainder. Covering up a factor gives the amount for a simple pole; at a double pole it gives only the amount of the squared piece. And never integrate across a pole: the area there is infinite, although the formula with logarithms will happily return a number.",
+          "分子の次数は分母より低くなければなりません。そうでなければ、先に割り算をして、余りだけを分けます。因数を隠す方法で量が求まるのは 1 重の極です。2 重の極では、2 乗の部分の量だけが求まります。また、極をまたいで積分してはいけません。そこでは面積が無限大ですが、対数の式は平気で数を返してしまいます。"
+        ],
+        "question": [
+          "As the poles come together, \\(A\\) and \\(B\\) grow without limit. Why does the fraction itself stay tame away from them?",
+          "極が近づくと \\(A\\) と \\(B\\) は限りなく大きくなります。それでも、極から離れたところで分数の値が大きくならないのはなぜですか？"
+        ],
+        "answer": [
+          "The two amounts have opposite signs and always add up to \\(1\\). Away from the poles the two pieces nearly cancel, and what remains tends to \\(\\frac1x-\\frac c{x^2}\\).",
+          "2 つの量は符号が反対で、和はいつも \\(1\\) です。極から離れたところでは 2 つの部分がほとんど打ち消し合い、残りは \\(\\frac1x-\\frac c{x^2}\\) に近づきます。"
+        ],
+        "params": [
+          [
+            "d",
+            "Constant \\(d\\) in \\(x^2-d\\)",
+            "\\(x^2-d\\) の定数 \\(d\\)",
+            -4,
+            4,
+            0.05,
+            1
+          ],
+          [
+            "c",
+            "Zero of the numerator, \\(c\\)",
+            "分子の零点 \\(c\\)",
+            -3,
+            3,
+            0.1,
+            2
+          ],
+          [
+            "x",
+            "Place \\(x\\) to compare",
+            "比べる場所 \\(x\\)",
+            -5,
+            5,
+            0.1,
+            3
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 2, chapter 3: Techniques of Integration",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction"
+      },
+      {
+        "id": "it-arc",
+        "title": [
+          "4. Arc length: how long is a hanging chain?",
+          "4. 弧の長さ：垂れた鎖はどれだけ長いか"
+        ],
+        "body": [
+          "A chain hangs between two posts. You cannot lay a ruler along it, but you can measure it piece by piece. Put pins in the chain, join them with straight rods and add up the rods.\n\nTry: Start with one piece, then use more and watch the shortfall. After that let the chain sag further.\n\nEach rod is the long side of a right triangle with sides \\(\\Delta x\\) and \\(\\Delta y\\), so its length is \\(\\sqrt{\\Delta x^2+\\Delta y^2}\\). Take \\(\\Delta x\\) outside the root and it reads \\(\\sqrt{1+(\\Delta y/\\Delta x)^2}\\,\\Delta x\\). As the pieces shrink, \\(\\Delta y/\\Delta x\\) becomes the slope \\(y'\\) and the sum becomes an integral. The root tells you how many meters of chain lie above each meter of ground.\n\nMost such integrals cannot be done exactly, because the root gets in the way. The hanging chain is a lucky exception. Its shape, called a catenary, is \\(y=a\\cosh(x/a)\\), where \\(\\cosh t=\\tfrac12(e^t+e^{-t})\\). The slope is \\(\\sinh(x/a)\\), with \\(\\sinh t=\\tfrac12(e^t-e^{-t})\\). Since \\(1+\\sinh^2t=\\cosh^2t\\), the root disappears, and the substitution \\(t=x/a\\) finishes the job.\n\nA small \\(a\\) means a deep sag. A nearly tight chain has a large \\(a\\), and then it is hardly longer than the gap between the posts.",
+          "2 本の柱の間に鎖が垂れています。定規をあてることはできませんが、部分に分けて測ることはできます。鎖のところどころにピンを刺し、まっすぐな棒で結び、棒の長さを足します。\n\n試す：1 本の棒から始めて数を増やし、不足がどう変わるかを見てください。その後、鎖をもっと深く垂らしてください。\n\nどの棒も、2 辺が \\(\\Delta x\\) と \\(\\Delta y\\) の直角三角形の斜辺なので、長さは \\(\\sqrt{\\Delta x^2+\\Delta y^2}\\) です。\\(\\Delta x\\) を根号の外に出すと \\(\\sqrt{1+(\\Delta y/\\Delta x)^2}\\,\\Delta x\\) となります。部分を短くしていくと \\(\\Delta y/\\Delta x\\) は傾き \\(y'\\) に、和は積分になります。根号の値は、地面 1 メートルの上に鎖が何メートルあるかを表します。\n\n根号がじゃまをするので、この種の積分はほとんどぴったり求まりません。垂れた鎖は幸運な例外です。その形は懸垂線（カテナリー）と呼ばれ、\\(\\cosh t=\\tfrac12(e^t+e^{-t})\\) を使って \\(y=a\\cosh(x/a)\\) と書けます。傾きは \\(\\sinh(x/a)\\) で、\\(\\sinh t=\\tfrac12(e^t-e^{-t})\\) です。\\(1+\\sinh^2t=\\cosh^2t\\) なので根号が消え、\\(t=x/a\\) と置換すれば終わりです。\n\n\\(a\\) が小さいほど深く垂れます。ぴんと張った鎖では \\(a\\) が大きく、長さは柱の間隔とほとんど変わりません。"
+        ],
+        "formula": [
+          [
+            "One straight piece",
+            "まっすぐな部分 1 本",
+            "\\sqrt{\\Delta x^2+\\Delta y^2}"
+          ],
+          [
+            "Arc length",
+            "弧の長さ",
+            "L=\\int_a^b\\sqrt{1+y'(x)^2}\\;dx"
+          ],
+          [
+            "Hanging chain",
+            "垂れた鎖",
+            "y=a\\cosh\\frac xa,\\qquad y'=\\sinh\\frac xa"
+          ],
+          [
+            "Its length between −h and h",
+            "−h から h までの長さ",
+            "L=\\int_{-h}^{h}\\cosh\\frac xa\\,dx=2a\\sinh\\frac ha"
+          ]
+        ],
+        "example": [
+          "The posts are \\(2\\,\\mathrm m\\) apart, so \\(h=1\\), and let \\(a=1\\). The chain sags by \\(\\cosh1-1=0.543\\) meters and its length is \\(2\\sinh1=2.3504\\) meters. Four straight pieces give \\(2.3322\\), short by \\(18\\) mm. Eight give \\(2.3459\\), short by \\(4.5\\) mm, a quarter of that.",
+          "柱の間隔は \\(2\\,\\mathrm m\\) なので \\(h=1\\) で、\\(a=1\\) とします。鎖は \\(\\cosh1-1=0.543\\) メートルだけ垂れ、長さは \\(2\\sinh1=2.3504\\) メートルです。まっすぐな部分 4 本では \\(2.3322\\) で \\(18\\) mm 足りません。8 本では \\(2.3459\\) で、不足は \\(4.5\\) mm、つまり 4 分の 1 です。"
+        ],
+        "caution": [
+          "Adding up only the steps \\(\\Delta x\\) gives the gap between the posts, however fine the steps are. The slope has to be in the sum. The straight pieces must also have both ends on the curve: a staircase of level and upright steps can hug the chain as closely as you like and still be too long. The chain here is drawn with links of about \\(6\\) cm, and the curve runs through their middles.",
+          "\\(\\Delta x\\) だけを足すと、どんなに細かくしても柱の間隔にしかなりません。和には傾きが必要です。また、まっすぐな部分の両端は曲線の上になければなりません。水平と垂直の段からなる階段は、鎖にいくらでも近づけられますが、長すぎるままです。図の鎖の輪は約 \\(6\\) cm で、曲線はその中心を通ります。"
+        ],
+        "question": [
+          "Why are the straight pieces never longer than the chain?",
+          "まっすぐな部分の合計が鎖より長くならないのはなぜですか？"
+        ],
+        "answer": [
+          "Between two pins the straight rod is the shortest way. The chain takes a detour in every piece, so each rod is at most as long as its part of the chain.",
+          "2 本のピンの間では、まっすぐな棒が最短の道です。鎖はどの部分でも回り道をするので、どの棒も、対応する鎖の部分より長くなりません。"
+        ],
+        "params": [
+          [
+            "sag",
+            "Sag in the middle (m)",
+            "中央のたるみ (m)",
+            0.04,
+            0.8,
+            0.02,
+            0.54
+          ],
+          [
+            "n",
+            "Number of straight pieces",
+            "まっすぐな部分の数",
+            1,
+            16,
+            1,
+            4
+          ]
+        ],
+        "source": "OpenStax · Calculus Volume 2, chapter 3: Techniques of Integration",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction"
+      }
+    ]
+  },
+  {
+    "slug": "joint-distributions",
+    "title": [
+      "Random variables together: joint density, covariance and conditional expectation",
+      "確率変数を組で考える：同時密度、共分散、条件付き期待値"
+    ],
+    "description": [
+      "You know how to describe one uncertain number. Its density is a curve, and the area under the curve between two values is the probability of landing between them. But the interesting questions are usually about two numbers at once. Do tall parents have tall children? If the first bus is late, will the second one be late too?\n\nTwo curves cannot answer that. The heights of parents have a curve and the heights of children have a curve, and neither says who belongs to whom. What you need is one object that holds the pairs. For two numbers it is a surface over a plane, called the joint density, and probabilities are volumes under it.\n\nEverything else in this entry is read off that surface. Add it up in one direction and you get back the curve of a single number. Cut it open at a known value and you see what remains uncertain about the other. The average of what remains is the conditional expectation, and it is the best forecast you can make from what you know.\n\nCovariance and correlation are more modest. They boil the whole surface down to one number that says how far the two quantities rise and fall together. That number is useful and easy to misread, so it gets an experiment of its own.\n\nThe experiments cut open a hill of probability, build a covariance out of rectangles, and share out the wood of 36 blocks that stand for the rolls of two dice.",
+      "不確かな数が 1 つなら、その表し方はもう知っています。密度は曲線で、2 つの値の間の面積が、その間に入る確率です。けれども、面白い問いの多くは 2 つの数を同時に扱います。背の高い親の子は背が高いのでしょうか。1 本目のバスが遅れたら、2 本目も遅れるのでしょうか。\n\n2 本の曲線ではこれに答えられません。親の身長にも子の身長にも曲線がありますが、どちらも、誰が誰の子かを教えてくれないからです。必要なのは、組をまるごと記録する 1 つのものです。数が 2 つなら、それは平面の上の曲面で、同時密度といいます。確率はその下の体積です。\n\nこの項目のほかの内容は、すべてこの曲面から読み取れます。一方の向きに足し合わせると、1 つの数だけの曲線に戻ります。わかった値のところで切り開くと、もう一方の数についてまだ不確かなことが見えます。その平均が条件付き期待値で、知っていることからできる最もよい予想です。\n\n共分散と相関係数は、もっと控えめなものです。曲面全体を 1 つの数にまとめ、2 つの量がどれだけ一緒に増減するかを表します。便利ですが読み違えやすいので、実験を 1 つあてます。\n\nここでの実験では、確率の山を切り開き、長方形から共分散を組み立て、2 つのサイコロの目を表す 36 本の角材の木を分け合います。"
+    ],
+    "group": "applications",
+    "prerequisite": [
+      "The density of one random variable, its mean and variance, and areas as integrals",
+      "1 つの確率変数の密度、平均と分散、積分で求める面積"
+    ],
+    "source": "H. Pishro-Nik · Introduction to Probability, Statistics, and Random Processes, chapter 5",
+    "url": "https://www.probabilitycourse.com/chapter5/5_1_0_joint_distributions.php",
+    "labs": [
+      {
+        "id": "jd-surface",
+        "title": [
+          "1. Cutting open a joint density",
+          "1. 同時密度を切り開く"
+        ],
+        "body": [
+          "Two uncertain numbers \\(X\\) and \\(Y\\) are described by a surface over the plane. Where the surface is high, pairs \\((x,y)\\) are likely. The volume under all of it is \\(1\\), and the volume above a region is the probability that the pair falls there.\n\nTry: Play the sweep for each of the three surfaces and watch the green curve. For the hill, set \\(\\rho\\) to \\(0\\) and sweep again.\n\nSuppose you learn that \\(X=x\\). Only the pairs on one line are still possible, so cut the surface along that line. The cut face shows which values of \\(Y\\) are likely now. Its area is not \\(1\\), so it is not yet a density. Divide it by its area and it becomes one: the conditional density of \\(Y\\) given \\(x\\).\n\nThe area you divided by has a meaning too. It is the height of the density of \\(X\\) at \\(x\\), drawn on the back wall. It adds up all the ways in which \\(X\\) can equal \\(x\\), whatever \\(Y\\) does. A curve obtained this way is called a marginal density, because in a table it is what you would write in the margin.\n\nIf every cut gives the same green curve, then knowing \\(X\\) tells you nothing about \\(Y\\). The two are independent, and the surface is simply the product of its two wall curves. In every other case something is learned. The hill moves and narrows the forecast. The slab comes from drawing two random numbers and calling the larger one \\(X\\). The two humps are two groups of people mixed together.",
+          "2 つの不確かな数 \\(X\\) と \\(Y\\) は、平面の上の曲面で表されます。曲面が高いところほど、組 \\((x,y)\\) は起こりやすくなります。曲面の下の全体積は \\(1\\) で、ある範囲の上の体積が、組がその範囲に入る確率です。\n\n試す：3 つの曲面のそれぞれで切り口を動かし、緑の曲線を見てください。「山」では \\(\\rho\\) を \\(0\\) にして、もう一度動かしてください。\n\n\\(X=x\\) だとわかったとします。起こりうる組は 1 本の直線の上だけになるので、その直線に沿って曲面を切ります。切り口は、いま \\(Y\\) のどの値が起こりやすいかを示しています。面積が \\(1\\) ではないので、まだ密度ではありません。面積で割ると密度になります。これが、\\(x\\) を知ったときの \\(Y\\) の条件付き密度です。\n\n割るのに使った面積にも意味があります。奥の壁に描いた \\(X\\) の密度の、\\(x\\) での高さです。\\(Y\\) が何であっても、\\(X\\) が \\(x\\) になる場合をすべて足し合わせたものです。こうして得られる曲線を周辺密度といいます。表なら余白に書き込む数だからです。\n\nどこで切っても緑の曲線が同じなら、\\(X\\) を知っても \\(Y\\) については何もわかりません。2 つは独立で、曲面は壁の 2 本の曲線の積になります。そうでなければ、必ず何かがわかります。「山」では予想が動き、幅が狭くなります。「板」は、でたらめな数を 2 つ選び、大きいほうを \\(X\\) としたものです。「2 つの山」は、2 つの集団が混ざったものです。"
+        ],
+        "formula": [
+          [
+            "Probability is volume",
+            "確率は体積",
+            "P\\big((X,Y)\\in A\\big)=\\iint_A f(x,y)\\,dx\\,dy"
+          ],
+          [
+            "Marginal density",
+            "周辺密度",
+            "f_X(x)=\\int f(x,y)\\,dy"
+          ],
+          [
+            "Conditional density",
+            "条件付き密度",
+            "f_{Y\\mid X}(y\\mid x)=\\frac{f(x,y)}{f_X(x)}"
+          ],
+          [
+            "Independent exactly when",
+            "独立である条件",
+            "f(x,y)=f_X(x)\\,f_Y(y)"
+          ]
+        ],
+        "example": [
+          "Draw two numbers between \\(0\\) and \\(6\\) at random and call the larger one \\(X\\) and the smaller one \\(Y\\). Every pair with \\(y<x\\) is equally likely, and these pairs fill a triangle of area \\(18\\), so \\(f=\\tfrac1{18}\\) there. Now suppose \\(X=4\\). The cut runs from \\(y=0\\) to \\(y=4\\) and has area \\(f_X(4)=\\tfrac4{18}\\approx0.222\\). Dividing gives the constant density \\(\\tfrac14\\), so \\(P(Y<1\\mid X=4)=\\tfrac14\\). Without knowing \\(X\\) the chance is \\(1-(\\tfrac56)^2=\\tfrac{11}{36}\\approx0.306\\).",
+          "\\(0\\) から \\(6\\) までの数をでたらめに 2 つ選び、大きいほうを \\(X\\)、小さいほうを \\(Y\\) とします。\\(y<x\\) となる組はどれも同じ起こりやすさで、面積 \\(18\\) の三角形をつくるので、そこで \\(f=\\tfrac1{18}\\) です。いま \\(X=4\\) だとします。切り口は \\(y=0\\) から \\(y=4\\) までで、面積は \\(f_X(4)=\\tfrac4{18}\\approx0.222\\) です。割ると一定の密度 \\(\\tfrac14\\) になるので、\\(P(Y<1\\mid X=4)=\\tfrac14\\) です。\\(X\\) を知らなければ、確率は \\(1-(\\tfrac56)^2=\\tfrac{11}{36}\\approx0.306\\) です。"
+        ],
+        "caution": [
+          "The height of the surface is not a probability. It is probability per unit area, it can be larger than \\(1\\), and a single point always has probability \\(0\\). That is also why “given \\(X=x\\)” needs care: the event itself has probability \\(0\\), and the cut stands for the limit of ever thinner strips around \\(x\\). Finally, the two wall curves do not determine the surface. For the hill they stay the same whatever \\(\\rho\\) is. The hill also goes on beyond the square, but on each axis only about \\(0.3\\) percent lies outside.",
+          "曲面の高さは確率ではありません。面積あたりの確率なので \\(1\\) を超えることもあり、1 つの点の確率はいつも \\(0\\) です。「\\(X=x\\) のとき」という言い方に注意が要るのもこのためです。そのことが起こる確率は \\(0\\) なので、切り口は、\\(x\\) のまわりの細い帯をどんどん狭くした極限を表します。また、壁の 2 本の曲線から曲面は決まりません。「山」では、\\(\\rho\\) が何であっても壁の曲線は同じです。なお「山」は正方形の外にも続いていますが、それぞれの軸で外にあるのは約 \\(0.3\\) パーセントだけです。"
+        ],
+        "question": [
+          "The two wall curves of the hill do not change when you move \\(\\rho\\). What does that tell you?",
+          "「山」では \\(\\rho\\) を動かしても壁の 2 本の曲線が変わりません。ここから何がわかりますか？"
+        ],
+        "answer": [
+          "Knowing how \\(X\\) behaves alone and how \\(Y\\) behaves alone does not tell you how they behave together. The link between them is only in the joint density.",
+          "\\(X\\) だけのふるまいと \\(Y\\) だけのふるまいを知っていても、2 つが組としてどうふるまうかはわかりません。2 つの結びつきは、同時密度にしか書かれていないのです。"
+        ],
+        "params": [
+          [
+            "shape",
+            "Surface",
+            "曲面",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "hill",
+                "山"
+              ],
+              [
+                "slab: larger and smaller",
+                "板：大きい数と小さい数"
+              ],
+              [
+                "two groups",
+                "2 つの山"
+              ]
+            ]
+          ],
+          [
+            "x",
+            "Known value \\(x\\)",
+            "わかった値 \\(x\\)",
+            0.2,
+            5.8,
+            0.1,
+            3.8
+          ],
+          [
+            "r",
+            "Correlation \\(\\rho\\) of the hill",
+            "「山」の相関係数 \\(\\rho\\)",
+            -0.8,
+            0.8,
+            0.1,
+            0.6
+          ]
+        ],
+        "source": "H. Pishro-Nik · Introduction to Probability, Statistics, and Random Processes, chapter 5",
+        "url": "https://www.probabilitycourse.com/chapter5/5_1_0_joint_distributions.php"
+      },
+      {
+        "id": "jd-rectangles",
+        "title": [
+          "2. Covariance, one rectangle at a time",
+          "2. 長方形で見る共分散"
+        ],
+        "body": [
+          "Do two quantities go up together? Mark the mean of each one, and the picture splits into four quarters. A point in the upper right or lower left has both values on the same side of their means. A point in one of the other two quarters has them on opposite sides.\n\nTry: Drag the gold point from the upper right to the lower right and watch the covariance. Then switch to the U shape.\n\nTurn this into a number. Each point spans a rectangle with the center of the cloud, with sides \\(x-\\mu_X\\) and \\(y-\\mu_Y\\). Count its area as plus if the two agree and as minus if they do not. The average of these signed areas is the covariance.\n\nAn area has units. Measure \\(y\\) in pounds instead of kilograms and every rectangle grows by \\(2.2\\), though nothing about the relationship has changed. To get rid of this, divide by the spread of each quantity. The result is the correlation \\(\\rho\\). It has no units and always lies between \\(-1\\) and \\(1\\), and it reaches the ends only when all the points lie on one line.\n\nThe U shape and the ring show what the number misses. There the plus and minus areas cancel and the correlation is \\(0\\), yet knowing \\(x\\) tells you a lot about \\(y\\). Correlation measures how well a straight line describes the cloud. Independence is a much stronger statement: it says that knowing one number changes nothing at all about the other.",
+          "2 つの量は一緒に増えるのでしょうか。それぞれの平均に印をつけると、図は 4 つの部分に分かれます。右上か左下の点では、2 つの値がどちらも平均の同じ側にあります。残りの 2 つの部分の点では、反対側にあります。\n\n試す：金色の点を右上から右下へドラッグし、共分散を見てください。次に「U 字」に切り替えてください。\n\nこれを数にします。各点は、点の集まりの中心とのあいだに、辺が \\(x-\\mu_X\\) と \\(y-\\mu_Y\\) の長方形を張ります。2 つが同じ側ならその面積を正、反対側なら負として数えます。この符号つきの面積の平均が共分散です。\n\n面積には単位があります。\\(y\\) をキログラムのかわりにポンドで測ると、関係は何も変わっていないのに、どの長方形も \\(2.2\\) 倍になります。これを避けるには、それぞれの量の標準偏差で割ります。結果が相関係数 \\(\\rho\\) です。単位がなく、いつも \\(-1\\) と \\(1\\) の間にあり、両端の値になるのは、すべての点が 1 本の直線にのるときだけです。\n\n「U 字」と「輪」は、この数が見落とすものを示しています。正と負の面積が打ち消し合って相関係数は \\(0\\) ですが、\\(x\\) を知れば \\(y\\) について多くのことがわかります。相関係数が測るのは、点の集まりが直線でどれだけよく表せるかです。独立はもっとずっと強い主張で、一方の数を知ってももう一方については何も変わらない、ということです。"
+        ],
+        "formula": [
+          [
+            "Covariance",
+            "共分散",
+            "\\operatorname{Cov}(X,Y)=E\\big[(X-\\mu_X)(Y-\\mu_Y)\\big]"
+          ],
+          [
+            "A shorter way to compute it",
+            "計算しやすい形",
+            "\\operatorname{Cov}(X,Y)=E[XY]-\\mu_X\\mu_Y"
+          ],
+          [
+            "Correlation",
+            "相関係数",
+            "\\rho=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\,\\sigma_Y},\\qquad -1\\le\\rho\\le1"
+          ],
+          [
+            "Changing the units",
+            "単位を変える",
+            "\\operatorname{Cov}(aX+b,\\,cY+d)=ac\\operatorname{Cov}(X,Y)"
+          ],
+          [
+            "One direction only",
+            "一方向だけの関係",
+            "\\text{independent}\\;\\Rightarrow\\;\\operatorname{Cov}(X,Y)=0"
+          ]
+        ],
+        "example": [
+          "Take the four points \\((1,2)\\), \\((2,1)\\), \\((3,5)\\), \\((4,4)\\). The means are \\(2.5\\) and \\(3\\). The rectangles have signed areas \\((-1.5)(-1)=1.5\\), \\((-0.5)(-2)=1\\), \\((0.5)(2)=1\\) and \\((1.5)(1)=1.5\\). They add up to \\(5\\), so the covariance is \\(5/4=1.25\\). The variances are \\(1.25\\) and \\(2.5\\), so \\(\\rho=1.25/\\sqrt{1.25\\cdot2.5}\\approx0.71\\).",
+          "4 つの点 \\((1,2)\\)、\\((2,1)\\)、\\((3,5)\\)、\\((4,4)\\) をとります。平均は \\(2.5\\) と \\(3\\) です。長方形の符号つきの面積は \\((-1.5)(-1)=1.5\\)、\\((-0.5)(-2)=1\\)、\\((0.5)(2)=1\\)、\\((1.5)(1)=1.5\\) です。合計は \\(5\\) なので、共分散は \\(5/4=1.25\\) です。分散は \\(1.25\\) と \\(2.5\\) なので、\\(\\rho=1.25/\\sqrt{1.25\\cdot2.5}\\approx0.71\\) です。"
+        ],
+        "caution": [
+          "A strong correlation does not say that one quantity causes the other. Ice cream sales and sunburns rise together because both follow the sun. A correlation of zero does not say that there is no relationship, only that there is no straight-line one. And always look at the points: a single one far away can create a correlation or destroy it. When the covariance is estimated from a sample, people often divide by \\(n-1\\) instead of \\(n\\).",
+          "相関が強くても、一方がもう一方の原因だとはいえません。アイスクリームの売り上げと日焼けが一緒に増えるのは、どちらも日差しに従うからです。相関係数が \\(0\\) でも、関係がないとはいえません。直線的な関係がないだけです。そして、必ず点そのものを見てください。遠くの 1 点だけで、相関が生まれることも消えることもあります。標本から共分散を推定するときは、\\(n\\) のかわりに \\(n-1\\) で割ることもよくあります。"
+        ],
+        "question": [
+          "Let \\(X\\) be \\(-1\\), \\(0\\) or \\(1\\) with equal chances and \\(Y=X^2\\). Are they correlated? Are they independent?",
+          "\\(X\\) は \\(-1\\)、\\(0\\)、\\(1\\) を同じ確率でとり、\\(Y=X^2\\) とします。2 つに相関はありますか。独立ですか？"
+        ],
+        "answer": [
+          "They are uncorrelated, since \\(E[XY]=E[X^3]=0\\) and \\(E[X]=0\\). They are not independent, since \\(X\\) determines \\(Y\\) completely.",
+          "\\(E[XY]=E[X^3]=0\\) で \\(E[X]=0\\) なので、相関はありません。しかし \\(X\\) から \\(Y\\) が完全に決まるので、独立ではありません。"
+        ],
+        "params": [
+          [
+            "kind",
+            "Points",
+            "点の並び",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "along a line",
+                "直線に沿う"
+              ],
+              [
+                "U shape",
+                "U 字"
+              ],
+              [
+                "ring",
+                "輪"
+              ]
+            ]
+          ],
+          [
+            "r",
+            "Correlation \\(\\rho\\) of the first cloud",
+            "「直線に沿う」の相関係数 \\(\\rho\\)",
+            -1,
+            1,
+            0.05,
+            0.7
+          ],
+          [
+            "c",
+            "Stretch \\(y\\) by",
+            "\\(y\\) を引き伸ばす倍率",
+            0.5,
+            1.5,
+            0.1,
+            1
+          ]
+        ],
+        "source": "H. Pishro-Nik · Introduction to Probability, Statistics, and Random Processes, chapter 5",
+        "url": "https://www.probabilitycourse.com/chapter5/5_1_0_joint_distributions.php"
+      },
+      {
+        "id": "jd-dice",
+        "title": [
+          "3. Conditional expectation: sharing out the wood",
+          "3. 条件付き期待値：木を分け合う"
+        ],
+        "body": [
+          "Roll two dice and let \\(Y\\) be the total. On average it is \\(7\\). But suppose you see that the first die shows \\(5\\). Now you would forecast \\(8.5\\). The average of \\(Y\\) taken only over the rolls that are still possible is the conditional expectation of \\(Y\\), given what you know.\n\nTry: Play the sharing. The wood first levels out inside each group, then across the whole tray.\n\nThere are 36 equally likely rolls, and each one has a block of wood as tall as its value of \\(Y\\). Being told something about the roll splits the blocks into groups. Averaging inside a group means sharing its wood out until its blocks are level. The level is \\(E[Y\\mid X=x]\\).\n\nNow share again, across all the groups. The final level is the mean of \\(Y\\), and it could not be anything else, since no wood was added or lost. So you may average in stages, group by group first, and the result is right as long as each group counts with its probability. That is the law of total expectation. It often solves a problem that looks hopeless in one step.\n\nThe scatter of the heights also splits in two. Leveling inside the groups removes the variance that is left when you know the group. Leveling the rest removes the variance of the forecasts themselves. Together they make up the whole variance of \\(Y\\). Good information is information that puts most of it into the second part.",
+          "2 つのサイコロを振り、\\(Y\\) を目の和とします。平均は \\(7\\) です。では、1 つ目のサイコロが \\(5\\) だと見えたとします。予想は \\(8.5\\) に変わるはずです。まだ起こりうる目だけについてとった \\(Y\\) の平均を、知っていることのもとでの \\(Y\\) の条件付き期待値といいます。\n\n試す：木を分け合う動きを再生してください。まずそれぞれのグループの中が平らになり、次に盆の全体が平らになります。\n\n同じ確率で起こる目の出方は 36 通りあり、それぞれに、\\(Y\\) の値と同じ高さの角材が立っています。目について何かを知ると、角材はグループに分かれます。グループの中で平均をとるとは、木を分け合ってグループの角材を同じ高さにすることです。その高さが \\(E[Y\\mid X=x]\\) です。\n\n今度は、すべてのグループの間で分け合います。最後の高さは \\(Y\\) の平均です。木は増えも減りもしていないので、ほかの値にはなりえません。だから、まずグループごと、次に全体というように段階を分けて平均してもよく、それぞれのグループをその確率の重みで数えれば正しい結果になります。これが全期待値の法則です。一度に解くのは無理そうな問題も、これで解けることがよくあります。\n\n高さの散らばりも 2 つに分かれます。グループの中を平らにすると、グループを知ってもなお残る分散が消えます。残りを平らにすると、予想そのものの分散が消えます。この 2 つを合わせると \\(Y\\) の分散全体になります。よい情報とは、その大部分を 2 つ目に回せる情報です。"
+        ],
+        "formula": [
+          [
+            "Conditional expectation",
+            "条件付き期待値",
+            "E[Y\\mid X=x]=\\sum_y y\\,P(Y=y\\mid X=x)"
+          ],
+          [
+            "With a density",
+            "密度の場合",
+            "E[Y\\mid X=x]=\\int y\\,f_{Y\\mid X}(y\\mid x)\\,dy"
+          ],
+          [
+            "Averaging in stages",
+            "段階を分けた平均",
+            "E[Y]=\\sum_x E[Y\\mid X=x]\\,P(X=x)"
+          ],
+          [
+            "The variance in two parts",
+            "2 つに分けた分散",
+            "\\begin{aligned}\\operatorname{Var}Y={}&E\\big[\\operatorname{Var}(Y\\mid X)\\big]\\\\&{}+\\operatorname{Var}\\big(E[Y\\mid X]\\big)\\end{aligned}"
+          ]
+        ],
+        "example": [
+          "Let \\(Y\\) be the larger of the two dice and suppose the first one shows \\(4\\). If the second shows \\(1\\) to \\(4\\), the larger is \\(4\\). Otherwise it is \\(5\\) or \\(6\\). So \\(E[Y\\mid X=4]=\\tfrac{4\\cdot4+5+6}6=4.5\\). The six group means are \\(3.5\\), \\(3.667\\), \\(4\\), \\(4.5\\), \\(5.167\\) and \\(6\\). Their average is \\(\\tfrac{161}{36}\\approx4.472\\), the mean of the larger die over all 36 rolls.",
+          "\\(Y\\) を 2 つの目の大きいほうとし、1 つ目が \\(4\\) だとします。2 つ目が \\(1\\) から \\(4\\) なら大きいほうは \\(4\\) で、そうでなければ \\(5\\) か \\(6\\) です。したがって \\(E[Y\\mid X=4]=\\tfrac{4\\cdot4+5+6}6=4.5\\) です。6 つのグループの平均は \\(3.5\\)、\\(3.667\\)、\\(4\\)、\\(4.5\\)、\\(5.167\\)、\\(6\\) です。その平均は \\(\\tfrac{161}{36}\\approx4.472\\) で、36 通り全体での大きいほうの目の平均と一致します。"
+        ],
+        "caution": [
+          "\\(E[Y\\mid X=x]\\) is a number for each \\(x\\). Written without a value, \\(E[Y\\mid X]\\) is itself a random variable, because it depends on what \\(X\\) turns out to be. When the groups have different sizes, weight them. With the smaller number known, the group for \\(1\\) has eleven rolls and the group for \\(6\\) has only one, and the plain average of the six group means would be wrong. The leveled blocks are a picture of averaging: nobody expects a roll of \\(8.5\\). It is the best forecast in one exact sense: no other rule based on \\(X\\) has a smaller mean squared error.",
+          "\\(E[Y\\mid X=x]\\) は、\\(x\\) ごとに決まる数です。値を書かない \\(E[Y\\mid X]\\) は、\\(X\\) が何になるかで変わるので、それ自体が確率変数です。グループの大きさが違うときは重みをつけます。小さいほうの目を知る場合、\\(1\\) のグループには 11 通り、\\(6\\) のグループには 1 通りしかないので、6 つの平均を単純に平均すると誤りになります。平らにした角材は平均を絵にしたものです。\\(8.5\\) という目が出ると言っているのではありません。最もよい予想だというのは、\\(X\\) をもとにしたどの予想よりも 2 乗誤差の平均が小さい、という意味です。"
+        ],
+        "question": [
+          "Why does averaging the group means, each with its probability, always give the overall mean?",
+          "グループの平均をそれぞれの確率で平均すると、いつも全体の平均になるのはなぜですか？"
+        ],
+        "answer": [
+          "A group mean times the probability of the group is the group's share of the full sum. Adding the shares gives back the full sum. In the picture, sharing out wood never changes how much there is.",
+          "グループの平均にグループの確率を掛けると、全体の和のうちそのグループの分になります。それをすべて足せば全体の和に戻ります。図でいえば、木を分け合っても、木の量は変わらないということです。"
+        ],
+        "params": [
+          [
+            "y",
+            "Value",
+            "\\(Y\\) の値",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "total",
+                "目の和"
+              ],
+              [
+                "larger die",
+                "大きいほうの目"
+              ],
+              [
+                "product",
+                "目の積"
+              ]
+            ]
+          ],
+          [
+            "g",
+            "You are told",
+            "知らされること",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "first die",
+                "1 つ目の目"
+              ],
+              [
+                "odd or even first die",
+                "1 つ目が奇数か偶数か"
+              ],
+              [
+                "smaller number",
+                "小さいほうの目"
+              ]
+            ]
+          ],
+          [
+            "x",
+            "Which group is gold",
+            "金色のグループ",
+            1,
+            6,
+            1,
+            5
+          ],
+          [
+            "t",
+            "Sharing: 1 inside groups, 2 everywhere",
+            "分け合い：1 でグループ内、2 で全体",
+            0,
+            2,
+            0.05,
+            0
+          ]
+        ],
+        "source": "H. Pishro-Nik · Introduction to Probability, Statistics, and Random Processes, chapter 5",
+        "url": "https://www.probabilitycourse.com/chapter5/5_1_0_joint_distributions.php"
+      }
+    ]
+  },
+  {
+    "slug": "momentum-collisions",
+    "title": [
+      "Momentum and collisions: center of mass, elastic and inelastic",
+      "運動量と衝突：質量中心、弾性衝突と非弾性衝突"
+    ],
+    "description": [
+      "Stand on a frozen pond and throw your heavy bag forward. You slide backward. Nothing pushed you except the bag, and it pushed you exactly as hard, and for exactly as long, as you pushed it. So whatever amount of motion the bag received in one direction, you received in the other.\n\nThat amount of motion is called momentum. It is mass times velocity, and it has a direction. A push that lasts for a while changes it by force times time. When two bodies push on each other, one gains what the other loses, and the sum stays the same.\n\nThis makes momentum the right tool for a collision. The forces in a crash are large, brief and hard to know. The total momentum before and after does not depend on them. If you know what came in, you already know a good part of what must come out.\n\nIt is not everything, though. Two gliders can bounce apart or stick together with the same total momentum. What differs is the kinetic energy that is left. A collision that loses none is called elastic. In every other collision some of it turns into heat, sound and dents.\n\nThe experiments throw a spinning hammer and follow its balance point, let two gliders meet on an air track, and send a cue ball past the middle of another ball.",
+      "凍った池の上に立って、重いかばんを前へ投げてみます。体は後ろへ滑ります。体を押したのはかばんだけで、かばんは、こちらが押したのとちょうど同じ強さで、ちょうど同じ時間だけ押し返してきました。だから、かばんが一方の向きに受け取った運動の量と同じだけ、体は反対向きに受け取ります。\n\nこの運動の量を運動量といいます。質量と速度の積で、向きをもちます。しばらく続く力は、力と時間の積だけ運動量を変えます。2 つの物体が押し合うとき、一方が得た分をもう一方が失うので、合計は変わりません。\n\nだから、衝突を考えるには運動量が役に立ちます。衝突の力は大きく、一瞬で、くわしく知るのは困難です。しかし衝突の前後の運動量の合計は、その力によりません。入ってきたものがわかれば、出ていくもののかなりの部分がもうわかっています。\n\nただし、それだけですべては決まりません。2 台の滑走体は、合計の運動量が同じでも、はね返ることも、くっつくこともあります。違うのは残る運動エネルギーです。運動エネルギーがまったく失われない衝突を弾性衝突といいます。それ以外の衝突では、一部が熱や音やへこみに変わります。\n\nここでの実験では、回りながら飛ぶハンマーのつり合いの点を追い、エアトラックの上で 2 台の滑走体を衝突させ、手球を別の球の中心からずらして当てます。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Speed, force and Newton's second law; kinetic energy; adding arrows",
+      "速さ、力、ニュートンの第 2 法則、運動エネルギー、矢印の足し算"
+    ],
+    "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. I, ch. 10: Conservation of Momentum",
+    "url": "https://www.feynmanlectures.caltech.edu/I_10.html",
+    "labs": [
+      {
+        "id": "mc-hammer",
+        "title": [
+          "1. The center of mass of a thrown hammer",
+          "1. 投げたハンマーの質量中心"
+        ],
+        "body": [
+          "Throw a hammer so that it tumbles, and every part of it draws a complicated curve. Yet one point moves as simply as a thrown stone. It is the point where the hammer would balance on your finger.\n\nTry: Slide through the flight and watch the gold ball. Then choose \"slips off at the top\" and see whether the gold ball notices.\n\nTo find the point, average the positions of all the parts, each weighted by its mass. For two parts it divides the line between them so that the heavier part is nearer. This is the center of mass. The momentum of the whole hammer is simply its total mass times the velocity of this point.\n\nNow think of the forces. The wood pulls on the steel and the steel pulls on the wood, but these pulls come in equal and opposite pairs, so they cancel in the sum. Only the forces from outside are left. Here that is gravity, and so the center of mass falls along a parabola, whatever the hammer does around it.\n\nThe right-hand graph shows the same thing in numbers. The head and the handle trade momentum all the time, and each curve wiggles. Their sum is a straight line that falls by \\(mg\\) every second.\n\nIf the head comes off, nothing outside has changed. Each piece flies on along its own parabola, and the center of mass of the two continues along the old one.",
+          "ハンマーを回しながら投げると、どの部分も複雑な曲線を描きます。それなのに、ただ 1 つの点だけは、投げた石と同じ単純な動きをします。指にのせたときにつり合う点です。\n\n試す：時刻のスライダーを動かし、金色の玉を見てください。次に「頂点で抜ける」を選び、金色の玉に変化があるか確かめてください。\n\nこの点を求めるには、すべての部分の位置を、それぞれの質量で重みをつけて平均します。2 つの部分なら、その点は 2 つを結ぶ線を、重い方に近いところで分けます。これが質量中心です。ハンマー全体の運動量は、全体の質量にこの点の速度を掛けたものにほかなりません。\n\n次に力を考えます。木は鋼を引き、鋼は木を引きますが、これらは大きさが等しく向きが反対の組になっているので、合計すると打ち消し合います。残るのは外からの力だけです。ここではそれは重力なので、ハンマーがそのまわりで何をしていても、質量中心は放物線を描いて落ちます。\n\n右のグラフは、同じことを数で表したものです。頭と柄はたえず運動量をやり取りし、それぞれの曲線は波打ちます。合計は一直線で、毎秒 \\(mg\\) ずつ減ります。\n\n頭が抜けても、外からの力は何も変わりません。それぞれの部分は自分の放物線を描いて飛び、2 つを合わせた質量中心は元の放物線をそのまま進みます。"
+        ],
+        "formula": [
+          [
+            "Center of mass",
+            "質量中心",
+            "\\mathbf r_c=\\frac{m_1\\mathbf r_1+m_2\\mathbf r_2}{m_1+m_2}"
+          ],
+          [
+            "Total momentum",
+            "運動量の合計",
+            "\\mathbf P=m_1\\mathbf v_1+m_2\\mathbf v_2=m\\,\\mathbf v_c"
+          ],
+          [
+            "Only outside forces count",
+            "外からの力だけが効く",
+            "\\frac{d\\mathbf P}{dt}=\\mathbf F_{\\text{outside}}"
+          ],
+          [
+            "In flight",
+            "飛んでいる間",
+            "\\mathbf r_c(t)=\\mathbf r_0+\\mathbf v_0t+\\tfrac12\\mathbf g\\,t^2"
+          ]
+        ],
+        "example": [
+          "The handle has a mass of \\(0.119\\) kg, with its own center \\(14.0\\) cm from its end. The steel head has \\(0.6\\) kg and sits \\(31.2\\) cm from the end. The center of mass lies \\((0.119\\cdot14.0+0.6\\cdot31.2)/0.719=28.4\\) cm from the end, close under the head. Thrown at \\(4.5\\ \\mathrm{m/s}\\), \\(60^\\circ\\) above the horizontal, it starts with an upward velocity of \\(3.90\\ \\mathrm{m/s}\\). It is back at its starting height after \\(2\\cdot3.90/9.81=0.79\\) s.",
+          "柄の質量は \\(0.119\\) kg で、柄だけの中心は端から \\(14.0\\) cm です。鋼の頭は \\(0.6\\) kg で、端から \\(31.2\\) cm のところにあります。質量中心は端から \\((0.119\\cdot14.0+0.6\\cdot31.2)/0.719=28.4\\) cm、頭のすぐ近くです。水平から \\(60^\\circ\\) 上向きに \\(4.5\\ \\mathrm{m/s}\\) で投げると、はじめの上向きの速度は \\(3.90\\ \\mathrm{m/s}\\) です。元の高さに戻るのは \\(2\\cdot3.90/9.81=0.79\\) 秒後です。"
+        ],
+        "caution": [
+          "The center of mass need not lie inside the material: for a ring it is the empty middle. The parabola holds as long as gravity is the only outside force. Air resistance is left out here, which is fair for a hammer and wrong for a sheet of paper. The hammer turns about the axis square to handle and head, the one with the largest moment of inertia, because about that axis the spin is steady. If one piece lands first, the ground pushes on it, and the common center of mass leaves the old parabola.",
+          "質量中心は、材料の中にあるとは限りません。輪の質量中心は、何もない真ん中です。放物線になるのは、外からの力が重力だけのときです。ここでは空気抵抗を無視しています。ハンマーならよい近似ですが、紙には当てはまりません。ハンマーは柄にも頭にも垂直な軸のまわりに回っています。慣性モーメントが最大の軸で、このときの回転は安定です。先に一方が着地すると地面がそれを押すので、共通の質量中心は元の放物線から外れます。"
+        ],
+        "question": [
+          "The head slips off in flight. Why does the center of mass not change its path?",
+          "飛んでいる間に頭が抜けても、質量中心の道筋が変わらないのはなぜですか？"
+        ],
+        "answer": [
+          "The forces between head and handle are equal and opposite, so they add nothing to the total momentum. Gravity still pulls on both pieces with \\(mg\\) in total, so the center of mass keeps the same acceleration and the same velocity.",
+          "頭と柄が及ぼし合う力は大きさが等しく向きが反対なので、運動量の合計を変えません。重力は 2 つを合わせてこれまでどおり \\(mg\\) で引くので、質量中心の加速度も速度も変わりません。"
+        ],
+        "params": [
+          [
+            "t",
+            "Moment of the flight",
+            "飛んでいる間の時点",
+            0,
+            1,
+            0.01,
+            0.42
+          ],
+          [
+            "spin",
+            "Spin (turns per second)",
+            "回転（1 秒あたりの回転数）",
+            0,
+            3,
+            0.25,
+            2
+          ],
+          [
+            "M",
+            "Mass of the head (kg)",
+            "頭の質量 (kg)",
+            0.2,
+            1,
+            0.05,
+            0.6
+          ],
+          [
+            "brk",
+            "The head",
+            "ハンマーの頭",
+            0,
+            1,
+            1,
+            0,
+            [
+              [
+                "stays on",
+                "抜けない"
+              ],
+              [
+                "slips off at the top",
+                "頂点で抜ける"
+              ]
+            ]
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. I, ch. 18-1: The center of mass",
+        "url": "https://www.feynmanlectures.caltech.edu/I_18.html"
+      },
+      {
+        "id": "mc-track",
+        "title": [
+          "2. Head-on: from bouncing to sticking",
+          "2. 正面衝突：はね返りからくっつきまで"
+        ],
+        "body": [
+          "An air track blows air through rows of small holes, so its gliders float and hardly any friction is left. Let one glider run into another and look closely at the few hundredths of a second in which they touch.\n\nTry: Lower \\(e\\) from \\(1\\) to \\(0\\) and compare the two graphs. One of the totals never changes.\n\nWhile the bumpers are squeezed, each glider pushes on the other with the same force. The blue momentum curve falls by exactly as much as the orange one rises. The sum is a horizontal line at every moment of the contact, for a spring and for a lump of clay alike.\n\nKinetic energy behaves differently. It always drops while the bumpers are being squeezed. At the moment of greatest compression both gliders move at the same velocity, that of the center of mass. A good spring then gives all the energy back. Clay gives nothing back, and the gliders stay together.\n\nThe number \\(e\\) says how much of the closing speed returns as separating speed. It is called the coefficient of restitution: \\(1\\) for a perfectly elastic collision, \\(0\\) when the bodies stick. Together with the total momentum it settles both final velocities.\n\nThe dashed line in the energy graph can never be crossed. That energy belongs to the motion of the center of mass, which no force between the gliders can touch. Only the rest can turn into heat, and it is all lost when \\(e=0\\).",
+          "エアトラックは、小さな穴の列から空気を吹き出して滑走体を浮かせるので、摩擦がほとんどありません。1 台をもう 1 台にぶつけ、触れ合っている百分の数秒間をくわしく見てみます。\n\n試す：\\(e\\) を \\(1\\) から \\(0\\) へ下げ、2 つのグラフを比べてください。合計の一方は決して変わりません。\n\nバンパーが縮んでいる間、2 台は同じ大きさの力で押し合います。青い運動量の曲線が下がる分だけ、橙色の曲線が上がります。だから合計は、触れているどの瞬間にも水平な直線です。ばねでも粘土のかたまりでも同じです。\n\n運動エネルギーは違います。バンパーが縮んでいく間は必ず減ります。最も縮んだ瞬間、2 台は同じ速度、つまり質量中心の速度で動いています。そのあと、よいばねはエネルギーをすべて返します。粘土は何も返さず、2 台はくっついたままです。\n\n近づく速さのうち、どれだけが離れる速さとして戻るかを表す数が \\(e\\) で、反発係数といいます。完全な弾性衝突なら \\(1\\)、くっつくなら \\(0\\) です。運動量の合計とこの数とで、衝突後の 2 つの速度が決まります。\n\nエネルギーのグラフの破線を下回ることはありません。それは質量中心の運動がもつエネルギーで、滑走体どうしの力では変えられないからです。熱になりうるのは残りの部分だけで、\\(e=0\\) ならそのすべてが失われます。"
+        ],
+        "formula": [
+          [
+            "Momentum",
+            "運動量",
+            "m_1u_1+m_2u_2=m_1v_1+m_2v_2"
+          ],
+          [
+            "Coefficient of restitution",
+            "反発係数",
+            "v_2-v_1=e\\,(u_1-u_2)"
+          ],
+          [
+            "Velocity of the center of mass",
+            "質量中心の速度",
+            "V=\\frac{m_1u_1+m_2u_2}{m_1+m_2}"
+          ],
+          [
+            "Final velocities",
+            "衝突後の速度",
+            "\\begin{aligned}v_1&=V-\\frac{m_2\\,e\\,(u_1-u_2)}{m_1+m_2}\\\\v_2&=V+\\frac{m_1\\,e\\,(u_1-u_2)}{m_1+m_2}\\end{aligned}"
+          ],
+          [
+            "Energy lost",
+            "失われるエネルギー",
+            "Q=\\frac{1-e^2}{2}\\,\\frac{m_1m_2}{m_1+m_2}(u_1-u_2)^2"
+          ]
+        ],
+        "example": [
+          "A glider of \\(0.2\\) kg runs at \\(0.8\\ \\mathrm{m/s}\\) into one of \\(0.4\\) kg at rest. The total momentum is \\(0.16\\ \\mathrm{kg\\,m/s}\\), so \\(V=0.16/0.6=0.267\\ \\mathrm{m/s}\\). With \\(e=1\\) the velocities become \\(v_1=0.267-\\tfrac23\\cdot0.8=-0.267\\) and \\(v_2=0.267+\\tfrac13\\cdot0.8=0.533\\ \\mathrm{m/s}\\): the light glider bounces back. Both before and after, the kinetic energy is \\(64\\) mJ. With \\(e=0\\) both move on at \\(0.267\\ \\mathrm{m/s}\\) and only \\(21.3\\) mJ are left.",
+          "\\(0.2\\) kg の滑走体が \\(0.8\\ \\mathrm{m/s}\\) で、止まっている \\(0.4\\) kg の滑走体に当たります。運動量の合計は \\(0.16\\ \\mathrm{kg\\,m/s}\\) なので、\\(V=0.16/0.6=0.267\\ \\mathrm{m/s}\\) です。\\(e=1\\) なら、\\(v_1=0.267-\\tfrac23\\cdot0.8=-0.267\\)、\\(v_2=0.267+\\tfrac13\\cdot0.8=0.533\\ \\mathrm{m/s}\\) となり、軽い方がはね返ります。運動エネルギーは前も後も \\(64\\) mJ です。\\(e=0\\) なら 2 台とも \\(0.267\\ \\mathrm{m/s}\\) で進み、残るのは \\(21.3\\) mJ だけです。"
+        ],
+        "caution": [
+          "Velocities to the left are negative, and forgetting the sign is the usual mistake. A collision that is not elastic does not lose momentum, only kinetic energy. The bumpers here are modeled as springs of \\(800\\ \\mathrm{N/m}\\), soft enough for the contact to last some tens of milliseconds, and they stay dented by the amount that \\(e\\) requires. Real bumpers differ in detail, and \\(e\\) usually falls a little at higher speed. The final velocities do not depend on such details, only on \\(e\\).",
+          "左向きの速度は負です。符号を忘れるのがよくある間違いです。弾性衝突でない衝突でも、失われるのは運動エネルギーだけで、運動量は失われません。ここではバンパーを \\(800\\ \\mathrm{N/m}\\) のばねとしています。触れている時間が数十ミリ秒になる柔らかさで、\\(e\\) に応じた分だけへこんだまま残ります。実際のバンパーは細かい点が違い、\\(e\\) は速いほど少し下がるのがふつうです。それでも衝突後の速度は、そうした細かい点にはよらず、\\(e\\) だけで決まります。"
+        ],
+        "question": [
+          "Two equal gliders collide, one of them at rest, with \\(e=1\\). What happens?",
+          "同じ質量の 2 台が、一方が止まった状態で \\(e=1\\) の衝突をします。何が起こりますか？"
+        ],
+        "answer": [
+          "They exchange velocities. The moving glider stops dead and the other leaves with its full speed. That is the only way to keep both the momentum and the kinetic energy without passing through each other.",
+          "速度が入れ替わります。動いていた方はぴたりと止まり、もう一方が同じ速さで出ていきます。すり抜けずに運動量と運動エネルギーの両方を保つには、これしかありません。"
+        ],
+        "params": [
+          [
+            "m1",
+            "First glider (kg)",
+            "1 台目の質量 (kg)",
+            0.1,
+            0.6,
+            0.05,
+            0.2
+          ],
+          [
+            "m2",
+            "Second glider (kg)",
+            "2 台目の質量 (kg)",
+            0.1,
+            0.6,
+            0.05,
+            0.4
+          ],
+          [
+            "u1",
+            "First velocity (m/s)",
+            "1 台目の速度 (m/s)",
+            0,
+            0.8,
+            0.05,
+            0.8
+          ],
+          [
+            "u2",
+            "Second velocity (m/s)",
+            "2 台目の速度 (m/s)",
+            -0.6,
+            0.4,
+            0.05,
+            0
+          ],
+          [
+            "e",
+            "Restitution \\(e\\)",
+            "反発係数 \\(e\\)",
+            0,
+            1,
+            0.05,
+            1
+          ],
+          [
+            "t",
+            "Time after first contact (ms)",
+            "触れてからの時間 (ms)",
+            -20,
+            90,
+            1,
+            20
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. I, ch. 10: Conservation of Momentum",
+        "url": "https://www.feynmanlectures.caltech.edu/I_10.html"
+      },
+      {
+        "id": "mc-pool",
+        "title": [
+          "3. A glancing hit, and the right angle of pool",
+          "3. かすめる衝突と、ビリヤードの直角"
+        ],
+        "body": [
+          "Most hits are not head-on. A cue ball that strikes another ball off center sends it away at an angle and goes off to the other side itself. The rule that pool players learn follows from momentum alone.\n\nTry: Drag the cue ball in the left figure. Then change the other ball to steel or to wood and look at the angle again.\n\nSmooth balls can push on each other only straight through the point where they touch, that is, along the line joining their centers. So the struck ball must leave along that line. The offset \\(b\\) alone decides the direction, not the speed and not the masses.\n\nThe cue ball keeps the part of its velocity that points across the line of centers, because no force acted that way. Along the line it gives up most of its motion. For equal masses and a perfectly elastic hit it gives up all of it, as in the head-on case. What is left points across the line. The two balls separate at a right angle.\n\nThe momentum triangle says it in one picture. The two momenta after the hit add up, tip to tail, to the one before. The corner where they meet lies on a circle. When that circle has the incoming momentum as its diameter, the corner is a right angle, by the old theorem about the angle in a semicircle. A heavier ball makes the circle larger and the angle wider. A lighter one does the opposite.",
+          "たいていの衝突は正面衝突ではありません。手球が別の球の中心を外して当たると、相手は斜めに飛び出し、手球自身は反対側へそれます。ビリヤードをする人が覚える規則は、運動量だけから導けます。\n\n試す：左の図の手球をドラッグしてください。次に相手を鋼の球や木の球に替え、もう一度角度を見てください。\n\nなめらかな球は、触れた点をまっすぐ通る向き、つまり中心どうしを結ぶ線の向きにしか押し合えません。だから、当てられた球は必ずこの線に沿って出ていきます。向きを決めるのはずれ \\(b\\) だけで、速さも質量も関係しません。\n\n手球の速度のうち、中心線を横切る向きの成分はそのまま残ります。その向きには力がはたらかないからです。中心線の向きの成分は、ほとんどを相手に渡します。質量が等しく完全な弾性衝突なら、正面衝突のときと同じように全部渡します。残るのは中心線に垂直な成分だけなので、2 つの球は直角に分かれます。\n\n運動量の三角形なら、これが 1 枚の図でわかります。衝突後の 2 つの運動量をつなぐと、衝突前の運動量になります。2 つがつながる角は、ある円の上にあります。入ってきた運動量がちょうどその円の直径なら、半円に対する円周角の定理によって、この角は直角です。重い球なら円は大きくなり、2 つの道の角は広がります。軽い球ならその逆です。"
+        ],
+        "formula": [
+          [
+            "Direction of the struck ball",
+            "当てられた球の向き",
+            "\\sin\\varphi=\\frac{b}{2R}"
+          ],
+          [
+            "Its speed",
+            "その速さ",
+            "v_2=\\frac{(1+e)\\,m_1}{m_1+m_2}\\,u\\cos\\varphi"
+          ],
+          [
+            "What the cue ball keeps",
+            "手球に残る運動量",
+            "m_1\\mathbf v_1=m_1\\mathbf u-m_2\\mathbf v_2"
+          ],
+          [
+            "Equal masses, e = 1",
+            "質量が等しく e = 1",
+            "\\mathbf v_1\\cdot\\mathbf v_2=0"
+          ]
+        ],
+        "example": [
+          "The cue ball comes at \\(2\\ \\mathrm{m/s}\\) and is half a ball off center, so \\(\\sin\\varphi=0.5\\) and \\(\\varphi=30^\\circ\\). With \\(e=1\\) the object ball leaves at \\(2\\cos30^\\circ=1.73\\ \\mathrm{m/s}\\) and the cue ball at \\(2\\sin30^\\circ=1.00\\ \\mathrm{m/s}\\), \\(60^\\circ\\) to the other side. Together that is \\(90^\\circ\\). Real balls have \\(e\\) near \\(0.95\\): then \\(v_2=1.69\\ \\mathrm{m/s}\\) and the angle is \\(87.5^\\circ\\).",
+          "手球が \\(2\\ \\mathrm{m/s}\\) で、中心から球半分だけずれて当たるとします。\\(\\sin\\varphi=0.5\\) なので \\(\\varphi=30^\\circ\\) です。\\(e=1\\) なら、的球は \\(2\\cos30^\\circ=1.73\\ \\mathrm{m/s}\\) で、手球は \\(2\\sin30^\\circ=1.00\\ \\mathrm{m/s}\\) で、反対側へ \\(60^\\circ\\) の向きに出ます。合わせて \\(90^\\circ\\) です。実際の球の \\(e\\) は \\(0.95\\) ほどで、このとき \\(v_2=1.69\\ \\mathrm{m/s}\\)、角度は \\(87.5^\\circ\\) です。"
+        ],
+        "caution": [
+          "In the controls \\(b\\) is measured in ball diameters, so \\(b=0.5\\) is a half-ball hit. The right angle belongs to a cue ball that is not rolling when it hits. A cue ball that rolls keeps its forward spin, and the cloth then bends its path forward, so the final angle is smaller. The friction between the two balls, which turns the path of the object ball by a few degrees at most, is left out. The friction of the cloth is included: it slows the balls and sets them rolling, but it does not change their directions.",
+          "操作では \\(b\\) を球の直径を 1 として測っているので、\\(b=0.5\\) は半分ずれた当たりです。直角になるのは、当たる瞬間に手球が転がっていない場合です。転がっている手球には前向きの回転が残り、クロスとの摩擦で道が前へ曲がるので、最終的な角度は小さくなります。球どうしの摩擦は無視しています。これは的球の道を、大きくても数度変えるだけです。クロスとの摩擦は入れてあります。球は遅くなって転がり始めますが、向きは変わりません。"
+        ],
+        "question": [
+          "The cue ball has the same mass as the other ball and hits it exactly in the middle, with \\(e=1\\). Where is the right angle?",
+          "質量の等しい球の真ん中に \\(e=1\\) で当てると、直角はどこにありますか？"
+        ],
+        "answer": [
+          "There is none, because the cue ball stops and has no direction. The triangle has shrunk to a line: all the momentum goes to the struck ball.",
+          "直角はありません。手球は止まり、向きがなくなるからです。三角形は 1 本の線につぶれ、運動量はすべて当てられた球に移ります。"
+        ],
+        "params": [
+          [
+            "b",
+            "Offset \\(b\\) (ball diameters)",
+            "ずれ \\(b\\)（球の直径を 1 とする）",
+            -0.95,
+            0.95,
+            0.05,
+            0.5
+          ],
+          [
+            "ball",
+            "The other ball",
+            "相手の球",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "pool ball, 0.17 kg",
+                "同じ球、0.17 kg"
+              ],
+              [
+                "steel, 0.77 kg",
+                "鋼、0.77 kg"
+              ],
+              [
+                "wood, 0.07 kg",
+                "木、0.07 kg"
+              ]
+            ]
+          ],
+          [
+            "e",
+            "Restitution \\(e\\)",
+            "反発係数 \\(e\\)",
+            0.5,
+            1,
+            0.01,
+            0.95
+          ],
+          [
+            "t",
+            "Time after the hit (ms)",
+            "当たってからの時間 (ms)",
+            -200,
+            200,
+            5,
+            130
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. I, ch. 10: Conservation of Momentum",
+        "url": "https://www.feynmanlectures.caltech.edu/I_10.html"
+      }
+    ]
+  },
+  {
+    "slug": "magnetostatics",
+    "title": [
+      "Magnetostatics: Biot-Savart, Ampère’s law and the vector potential",
+      "静磁気学：ビオ・サバールの法則、アンペールの法則、ベクトルポテンシャル"
+    ],
+    "description": [
+      "Lay a wire over a compass and switch on a current. The needle turns, and it turns to stand across the wire, not along it. Hans Christian Ørsted saw this in 1820, and it was the first sign that electricity and magnetism belong together. A current makes a magnetic field that runs round the wire in circles.\n\nThis entry is about steady currents, which do not change with time. Their field stays still, so the subject is called magnetostatics. The question is always the same: here is a wire with a known current, so how strong is the field at this point, and which way does it point?\n\nThere are three ways to answer, and each has an experiment. You can cut the wire into short pieces and add up what each contributes. That is the law of Biot and Savart, and it always works. You can walk once round a closed path and add up the field along it. That is Ampère's law, and when the wire is simple enough it gives the answer in one line. Or you can first find another field, the vector potential, whose curl is the magnetic field.\n\nFields here are given in microteslas. The Earth's field is about \\(50\\ \\mathrm{\\mu T}\\), a good one to compare with. A household cable carrying \\(10\\) amperes makes about \\(100\\ \\mathrm{\\mu T}\\) at a distance of \\(2\\) cm from a single wire.",
+      "方位磁針の上に導線を渡して電流を流すと、針が回ります。しかも、導線に沿うのではなく、横切る向きに止まります。1820 年にハンス・クリスティアン・エルステッドが見つけたこの現象は、電気と磁気がつながっていることの最初のしるしでした。電流は、導線のまわりを円を描いて回る磁場をつくります。\n\nこの項目で扱うのは、時間とともに変わらない定常電流です。磁場も変わらないので、静磁気学と呼ばれます。問いはいつも同じです。電流のわかっている導線があるとき、この点の磁場はどれだけ強く、どちらを向いているでしょうか。\n\n答え方は 3 つあり、それぞれに実験があります。1 つ目は、導線を短い小片に切り、それぞれの寄与を足し合わせる方法です。これがビオ・サバールの法則で、いつでも使えます。2 つ目は、閉じた経路を 1 周しながら、経路に沿った磁場を足していく方法です。これがアンペールの法則で、導線の形が単純なら 1 行で答えが出ます。3 つ目は、回転をとると磁場になる別の場、ベクトルポテンシャルを先に求める方法です。\n\n磁場の単位にはマイクロテスラを使います。地磁気はおよそ \\(50\\ \\mathrm{\\mu T}\\) で、比べる目安になります。\\(10\\) アンペアを流す家庭用ケーブルの導線 1 本は、\\(2\\) cm 離れた所におよそ \\(100\\ \\mathrm{\\mu T}\\) の磁場をつくります。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Vectors and the cross product, integrals as sums of small pieces, and electric current",
+      "ベクトルと外積、小さな部分の和としての積分、電流"
+    ],
+    "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. II, chapters 13 and 14",
+    "url": "https://www.feynmanlectures.caltech.edu/II_14.html",
+    "labs": [
+      {
+        "id": "ms-biot-savart",
+        "title": [
+          "1. A field built from pieces of wire",
+          "1. 導線の小片から組み立てる磁場"
+        ],
+        "body": [
+          "Every short piece of a wire adds a little to the field at a point. The amount is simple: twice the current adds twice as much, and at twice the distance the piece adds a quarter. The direction is the unusual part. It is at right angles both to the piece and to the line from the piece to the point.\n\nTry: Press “Add the pieces” and watch the teal chain grow. Then drag the gold point to the middle of the loop and do it again.\n\nTo find that direction, point the fingers of your right hand along the current and bend them towards the point. Your thumb shows which way the piece pushes a compass needle. The cross product in the formula says the same thing. A piece that points straight at the gold point adds nothing at all.\n\nThe contributions are arrows, so you add them end to end. That is the teal chain, and the gold arrow from its start to its end is the field. Close to a straight wire all the pieces push the same way and the chain is straight. For a loop the chain bends, because each piece sits somewhere else and pushes in a slightly different direction.\n\nWind the wire into a coil and the pieces help each other inside. The same \\(5\\) amperes that give about \\(100\\ \\mathrm{\\mu T}\\) in the middle of one turn give about ten times as much in the middle of these twelve. Outside the coil the near and the far side of each turn work against each other, and little is left.",
+          "導線の短い小片は、どれも 1 つの点の磁場に少しずつ寄与します。大きさは単純です。電流が 2 倍なら寄与も 2 倍、距離が 2 倍なら寄与は 4 分の 1 です。変わっているのは向きです。小片にも、小片から点へ引いた線にも垂直になります。\n\n試す：「小片を足す」を押して、青緑の鎖が伸びていくようすを見てください。次に金色の点を輪の中心へ動かして、もう一度試してください。\n\n向きを知るには、右手の指を電流の向きにそろえ、点の方へ曲げます。そのときの親指の向きが、小片が方位磁針を押す向きです。公式の外積は、これと同じことを表しています。まっすぐ金色の点を向いている小片は、何も加えません。\n\n寄与は矢印なので、つなげて足します。それが青緑の鎖で、始点から終点へ引いた金色の矢印が磁場です。まっすぐな導線のそばでは、どの小片も同じ向きに働くので鎖はまっすぐです。輪では、小片ごとに場所が違い、向きも少しずつ違うので、鎖は曲がります。\n\n導線を巻いてコイルにすると、内側では小片どうしが助け合います。1 巻きの中心でおよそ \\(100\\ \\mathrm{\\mu T}\\) をつくる \\(5\\) アンペアが、この 12 回巻きの中心ではおよそ 10 倍の磁場をつくります。コイルの外では、各巻きの近い側と遠い側が逆向きに働き、ほとんど残りません。"
+        ],
+        "formula": [
+          [
+            "One short piece",
+            "短い小片 1 つ",
+            "d\\mathbf B=\\frac{\\mu_0I}{4\\pi}\\,\\frac{d\\boldsymbol\\ell\\times\\hat{\\mathbf r}}{r^2}"
+          ],
+          [
+            "A straight piece of wire",
+            "まっすぐな導線",
+            "B=\\frac{\\mu_0I}{4\\pi d}\\,(\\sin\\theta_1+\\sin\\theta_2)"
+          ],
+          [
+            "On the axis of a loop",
+            "輪の軸の上",
+            "B=\\frac{\\mu_0IR^2}{2\\,(R^2+z^2)^{3/2}}"
+          ],
+          [
+            "Inside a long coil",
+            "長いコイルの中",
+            "B=\\mu_0nI"
+          ],
+          [
+            "The constant",
+            "定数",
+            "\\mu_0\\approx4\\pi\\times10^{-7}\\ \\mathrm{T\\,m/A}"
+          ]
+        ],
+        "example": [
+          "One turn with radius \\(R=3\\) cm carries \\(5\\) A. At its center every piece is \\(3\\) cm away and pushes straight along the axis, so the lengths simply add up to \\(2\\pi R\\): \\(B=\\mu_0I/(2R)=(4\\pi\\times10^{-7}\\cdot5)/0.06=104.7\\ \\mathrm{\\mu T}\\), about twice the Earth's field. On the axis \\(4\\) cm above the center, each piece is \\(5\\) cm away and only the share \\(3/5\\) of its push points along the axis. The field falls by the factor \\((3/5)^3=0.216\\) to \\(22.6\\ \\mathrm{\\mu T}\\).",
+          "半径 \\(R=3\\) cm の 1 巻きに \\(5\\) A を流します。中心では、どの小片も \\(3\\) cm の距離にあり、まっすぐ軸の向きに働くので、長さがそのまま足されて \\(2\\pi R\\) になります。\\(B=\\mu_0I/(2R)=(4\\pi\\times10^{-7}\\cdot5)/0.06=104.7\\ \\mathrm{\\mu T}\\) で、地磁気のおよそ 2 倍です。中心から軸に沿って \\(4\\) cm 上では、どの小片も \\(5\\) cm の距離にあり、軸の向きに残るのは \\(3/5\\) だけです。磁場は \\((3/5)^3=0.216\\) 倍の \\(22.6\\ \\mathrm{\\mu T}\\) になります。"
+        ],
+        "caution": [
+          "A single piece cannot carry a steady current on its own: the charge has to come from somewhere and go somewhere. Only the sum over a closed circuit is the real field. The straight wire here leaves out the rest of its circuit, which is taken to be far away. The wires are treated as thin lines, so the gold point is kept \\(3\\) mm away from their middle.",
+          "小片 1 つだけに定常電流が流れることはありません。電荷はどこかから来て、どこかへ出ていくからです。実際の磁場になるのは、閉じた回路全体にわたる和だけです。ここでのまっすぐな導線では、回路の残りの部分は遠くにあるとして省いています。また、導線を細い線として計算しているので、金色の点は導線の中心から \\(3\\) mm 以上離しています。"
+        ],
+        "question": [
+          "Why does the field at the center of the loop point along the axis, although no piece of the wire does?",
+          "輪の中心の磁場は軸の向きです。どの小片も軸の向きではないのに、なぜでしょうか？"
+        ],
+        "answer": [
+          "Each push is at right angles to its piece and to the line from the piece to the center. Both of these lie in the plane of the loop, so the only direction left is the axis.",
+          "どの寄与も、小片にも、小片から中心へ引いた線にも垂直です。この 2 つはどちらも輪の面の中にあるので、残る向きは軸だけです。"
+        ],
+        "params": [
+          [
+            "shape",
+            "Wire",
+            "導線",
+            0,
+            2,
+            1,
+            1,
+            [
+              [
+                "straight",
+                "まっすぐ"
+              ],
+              [
+                "one loop",
+                "1 巻き"
+              ],
+              [
+                "coil",
+                "コイル"
+              ]
+            ]
+          ],
+          [
+            "I",
+            "Current \\(I\\) (A)",
+            "電流 \\(I\\) (A)",
+            1,
+            10,
+            0.5,
+            5
+          ],
+          [
+            "s",
+            "How far along the wire",
+            "導線に沿ってどこまで",
+            0,
+            1,
+            0.01,
+            0.7
+          ],
+          [
+            "x",
+            "Point, \\(x\\) (cm)",
+            "点の \\(x\\) (cm)",
+            -1.5,
+            5,
+            0.1,
+            1.5
+          ],
+          [
+            "z",
+            "Point, height \\(z\\) (cm)",
+            "点の高さ \\(z\\) (cm)",
+            -5,
+            5,
+            0.1,
+            1.5
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. II, chapters 13 and 14",
+        "url": "https://www.feynmanlectures.caltech.edu/II_14.html"
+      },
+      {
+        "id": "ms-ampere",
+        "title": [
+          "2. Once round the current",
+          "2. 電流のまわりを 1 周する"
+        ],
+        "body": [
+          "Now go the other way about it. Do not ask for the field at one point. Walk along a closed path, and at every step multiply the length of the step by the part of the field that points along it. Add everything up until you are back where you started.\n\nTry: Drag the gold ball so that the path moves about the first rod, then off it, then round both rods. Change the shape as well.\n\nThe total does not care about the shape of the path, its size or its position. It is \\(\\mu_0\\) times the current that passes through the path, and nothing else. A path that goes round no current gives zero, even in a strong field. This is Ampère's law. Turn your right hand so that the fingers follow the path: currents along the thumb count as positive, and currents the other way as negative.\n\nWhy should that be? Round one straight wire the field falls off as \\(1/r\\), while a circle grows as \\(r\\), so every circle collects the same amount. A step straight outwards collects nothing, because the field runs across it. Any path is made of small steps along circles and steps outwards, so only the angle counts, and once round is always one full turn.\n\nThe law is always true for steady currents, but it gives you the field only when symmetry helps. Round a single long rod the field must be equally strong all along a circle, so you can divide the total by the length of the circle. That also works inside the rod, where only part of the current is enclosed.",
+          "今度は逆の方向から考えます。1 点の磁場をたずねるのをやめて、閉じた経路に沿って歩きます。1 歩ごとに、歩幅に、その向きの磁場の成分を掛けます。出発点に戻るまで、これをすべて足します。\n\n試す：金色の玉をドラッグして、経路を 1 本目の棒のまわりで動かし、棒から外し、2 本とも囲んでみてください。形も変えてください。\n\n合計は、経路の形にも、大きさにも、位置にもよりません。経路の内側を通る電流の \\(\\mu_0\\) 倍で、それだけです。電流を囲まない経路では、磁場が強くても合計は 0 です。これがアンペールの法則です。右手の指を経路の向きにそろえたとき、親指の向きの電流を正、逆向きの電流を負と数えます。\n\nなぜこうなるのでしょうか。1 本のまっすぐな導線のまわりでは、磁場は \\(1/r\\) で弱まり、円周は \\(r\\) に比例して長くなるので、どの円でも集まる量は同じです。まっすぐ外へ向かう 1 歩では、磁場が横切るだけなので何も集まりません。どんな経路も、円に沿う小さな歩みと外へ向かう歩みからできています。だから効くのは角度だけで、1 周すれば必ずちょうど 1 回転です。\n\nこの法則は定常電流ならいつも成り立ちますが、磁場そのものが求まるのは対称性があるときだけです。長い棒が 1 本なら、円の上のどこでも磁場の強さは等しいはずなので、合計を円周の長さで割ればよいのです。これは棒の中でも使えます。そこでは、囲まれるのは電流の一部だけです。"
+        ],
+        "formula": [
+          [
+            "Ampère’s law",
+            "アンペールの法則",
+            "\\oint\\mathbf B\\cdot d\\boldsymbol\\ell=\\mu_0\\,I_{\\text{in}}"
+          ],
+          [
+            "Outside a long wire",
+            "長い導線の外",
+            "B=\\frac{\\mu_0I}{2\\pi r}"
+          ],
+          [
+            "Inside a rod of radius a",
+            "半径 a の棒の中",
+            "B=\\frac{\\mu_0I\\,r}{2\\pi a^2}"
+          ],
+          [
+            "At every point",
+            "各点での形",
+            "\\nabla\\times\\mathbf B=\\mu_0\\,\\mathbf j"
+          ]
+        ],
+        "example": [
+          "A rod with radius \\(0.5\\) cm carries \\(10\\) A. On a circle of radius \\(2\\) cm the field is the same all the way round, so \\(B\\cdot2\\pi\\cdot0.02=4\\pi\\times10^{-7}\\cdot10\\) and \\(B=100\\ \\mathrm{\\mu T}\\). The total for this circle, and for every other path once round the rod, is \\(12.57\\ \\mathrm{\\mu T\\,m}\\). At the surface of the rod the field is \\(400\\ \\mathrm{\\mu T}\\). Halfway to its middle only a quarter of the current is enclosed by a circle half as long, which gives \\(200\\ \\mathrm{\\mu T}\\).",
+          "半径 \\(0.5\\) cm の棒に \\(10\\) A が流れています。半径 \\(2\\) cm の円の上では磁場の強さがどこでも等しいので、\\(B\\cdot2\\pi\\cdot0.02=4\\pi\\times10^{-7}\\cdot10\\) から \\(B=100\\ \\mathrm{\\mu T}\\) です。この円での合計は \\(12.57\\ \\mathrm{\\mu T\\,m}\\) で、棒を 1 周するほかのどの経路でも同じです。棒の表面では \\(400\\ \\mathrm{\\mu T}\\) です。中心までの半分の所では、囲む電流が 4 分の 1、円周が半分になるので、\\(200\\ \\mathrm{\\mu T}\\) です。"
+        ],
+        "caution": [
+          "A total of zero does not mean that the field is zero on the path. And the field on the path is made by all the currents, also those outside it. They change the field at every step, but over the whole path their share cancels. If the current is not steady, for example while a capacitor is charging, the law needs one more term, which Maxwell added.",
+          "合計が 0 でも、経路の上の磁場が 0 とはかぎりません。また、経路の上の磁場は、外側の電流も含めたすべての電流がつくります。外側の電流は 1 歩ごとの磁場を変えますが、1 周すると打ち消し合います。コンデンサーを充電しているときのように電流が定常でない場合は、マクスウェルが加えたもう 1 つの項が必要です。"
+        ],
+        "question": [
+          "A cable holds two wires that carry the same current in opposite directions. What does a path round the whole cable collect?",
+          "ケーブルの中に、同じ大きさの電流が逆向きに流れる 2 本の導線があります。ケーブル全体を囲む経路では、合計はいくらになりますか？"
+        ],
+        "answer": [
+          "Zero, because the currents through the path add up to zero. This is why a clamp meter shows nothing when it is closed round a whole lamp cord, and has to be put round one wire.",
+          "0 です。経路を貫く電流の和が 0 だからです。クランプメーターを電気スタンドのコード全体にはさんでも何も表示されず、1 本だけにはさむ必要があるのはこのためです。"
+        ],
+        "params": [
+          [
+            "I1",
+            "Current \\(I_1\\), left rod (A)",
+            "左の棒の電流 \\(I_1\\) (A)",
+            -20,
+            20,
+            1,
+            10
+          ],
+          [
+            "I2",
+            "Current \\(I_2\\), right rod (A)",
+            "右の棒の電流 \\(I_2\\) (A)",
+            -20,
+            20,
+            1,
+            -6
+          ],
+          [
+            "path",
+            "Path",
+            "経路",
+            0,
+            2,
+            1,
+            0,
+            [
+              [
+                "circle",
+                "円"
+              ],
+              [
+                "square",
+                "正方形"
+              ],
+              [
+                "uneven",
+                "いびつな形"
+              ]
+            ]
+          ],
+          [
+            "R",
+            "Size of the path (cm)",
+            "経路の大きさ (cm)",
+            0.3,
+            4,
+            0.1,
+            1.6
+          ],
+          [
+            "cx",
+            "Path center, \\(x\\) (cm)",
+            "経路の中心の \\(x\\) (cm)",
+            -4,
+            4,
+            0.1,
+            -2
+          ],
+          [
+            "cy",
+            "Path center, \\(y\\) (cm)",
+            "経路の中心の \\(y\\) (cm)",
+            -2.5,
+            2.5,
+            0.1,
+            -0.3
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. II, chapters 13 and 14",
+        "url": "https://www.feynmanlectures.caltech.edu/II_14.html"
+      },
+      {
+        "id": "ms-potential",
+        "title": [
+          "3. The vector potential, where there is no field",
+          "3. ベクトルポテンシャル：磁場のない所にもある場"
+        ],
+        "body": [
+          "Magnetic field lines have no ends: as much flux leaves any closed surface as enters it. In formulas, the divergence of \\(\\mathbf B\\) is zero. Whenever that is so, \\(\\mathbf B\\) can be written as the curl of another field. That field is called the vector potential \\(\\mathbf A\\).\n\nTry: Drag the ring until it goes round the coil, then off to one side. Compare the total round the ring with the flux through it.\n\nIt is often easier to find than \\(\\mathbf B\\) itself, because every piece of wire adds to \\(\\mathbf A\\) in its own direction, with no cross product. Near a wire \\(\\mathbf A\\) runs along with the current. Round a coil the current goes in circles, so \\(\\mathbf A\\) does too.\n\nStokes' theorem gives its meaning: the total of \\(\\mathbf A\\) round a closed ring is the magnetic flux through the ring. Now take a long coil. All its flux is inside, and outside \\(\\mathbf B\\) is zero. But a ring drawn outside, round the coil, still has all that flux passing through it. So \\(\\mathbf A\\) cannot be zero there. It runs round the coil and falls off as \\(1/r\\).\n\nIs that only a trick of calculation? For the force on a charge, yes: only \\(\\mathbf B\\) counts. But if the current changes, \\(\\mathbf A\\) changes too, and a voltage appears in the ring although no field ever touched it. In quantum mechanics an electron that passes outside such a coil arrives with a shifted phase, which was measured after Aharonov and Bohm pointed it out in 1959.",
+          "磁力線には端がありません。どんな閉じた面でも、出ていく磁束と入ってくる磁束は同じです。式で書くと、\\(\\mathbf B\\) の発散は 0 です。そのようなとき、\\(\\mathbf B\\) は必ず別の場の回転として書けます。その場をベクトルポテンシャル \\(\\mathbf A\\) といいます。\n\n試す：輪をドラッグしてコイルを囲ませ、次に横へ外してください。輪に沿った合計と、輪を貫く磁束を比べてみてください。\n\n\\(\\mathbf A\\) は \\(\\mathbf B\\) より求めやすいことがよくあります。導線の小片が、外積なしに、それ自身の向きに寄与するからです。導線の近くでは \\(\\mathbf A\\) は電流と同じ向きです。コイルでは電流が円を描くので、\\(\\mathbf A\\) も円を描きます。\n\n意味を与えるのはストークスの定理です。閉じた輪に沿った \\(\\mathbf A\\) の合計は、輪を貫く磁束に等しくなります。ここで長いコイルを考えます。磁束はすべて中にあり、外では \\(\\mathbf B\\) は 0 です。しかし、外側でコイルを囲む輪は、やはりその磁束の全部に貫かれています。したがって、そこで \\(\\mathbf A\\) は 0 ではありえません。コイルのまわりを回り、\\(1/r\\) で弱まります。\n\nこれは計算上の工夫にすぎないのでしょうか。電荷が受ける力については、そのとおりです。効くのは \\(\\mathbf B\\) だけです。しかし電流が変化すると \\(\\mathbf A\\) も変化し、磁場が一度も触れていない輪に電圧が生じます。さらに量子力学では、このようなコイルの外を通った電子の位相がずれます。1959 年にアハラノフとボームが指摘し、その後の実験で測定されました。"
+        ],
+        "formula": [
+          [
+            "The potential gives the field",
+            "磁場との関係",
+            "\\mathbf B=\\nabla\\times\\mathbf A"
+          ],
+          [
+            "Total round a ring",
+            "輪に沿った合計",
+            "\\oint\\mathbf A\\cdot d\\boldsymbol\\ell=\\Phi"
+          ],
+          [
+            "From the pieces of wire",
+            "導線の小片から",
+            "\\mathbf A=\\frac{\\mu_0I}{4\\pi}\\oint\\frac{d\\boldsymbol\\ell}{r}"
+          ],
+          [
+            "Inside a long coil",
+            "長いコイルの中",
+            "A=\\frac{B\\,r}{2}"
+          ],
+          [
+            "Outside a long coil",
+            "長いコイルの外",
+            "A=\\frac{B\\,a^2}{2r}=\\frac{\\Phi}{2\\pi r}"
+          ]
+        ],
+        "example": [
+          "A long coil has \\(10\\) turns per cm, radius \\(a=1.2\\) cm and a current of \\(3\\) A. Inside, \\(B=\\mu_0nI=4\\pi\\times10^{-7}\\cdot1000\\cdot3=3.77\\ \\mathrm{mT}\\). The flux is \\(B\\cdot\\pi a^2=3.77\\times10^{-3}\\cdot4.524\\times10^{-4}=1.705\\ \\mathrm{\\mu Wb}\\). At \\(r=3\\) cm there is no field, but \\(A=\\Phi/(2\\pi r)=9.05\\ \\mathrm{\\mu T\\,m}\\). If the current is switched off evenly within \\(1\\) ms, a ring round the coil has a voltage of \\(1.705\\ \\mathrm{mV}\\) during that time.",
+          "長いコイルが 1 cm あたり \\(10\\) 回巻きで、半径は \\(a=1.2\\) cm、電流は \\(3\\) A です。中では \\(B=\\mu_0nI=4\\pi\\times10^{-7}\\cdot1000\\cdot3=3.77\\ \\mathrm{mT}\\) です。磁束は \\(B\\cdot\\pi a^2=3.77\\times10^{-3}\\cdot4.524\\times10^{-4}=1.705\\ \\mathrm{\\mu Wb}\\) です。\\(r=3\\) cm では磁場は 0 ですが、\\(A=\\Phi/(2\\pi r)=9.05\\ \\mathrm{\\mu T\\,m}\\) です。電流を \\(1\\) ms の間に一定の割合で 0 にすると、コイルを囲む輪にはその間 \\(1.705\\ \\mathrm{mV}\\) の電圧が生じます。"
+        ],
+        "caution": [
+          "\\(\\mathbf A\\) is not the only field with this curl. Add the gradient of any function and \\(\\mathbf B\\) stays the same, and so does the total round every ring. The arrows here show the usual choice, whose divergence is zero. The experiment uses a coil without end. A real one has a weak field outside, where its flux returns.",
+          "この回転をもつ場は \\(\\mathbf A\\) だけではありません。どんな関数の勾配を足しても \\(\\mathbf B\\) は変わらず、どの輪に沿った合計も変わりません。ここでは、発散が 0 になるふつうの選び方を矢印で示しています。実験では限りなく長いコイルを考えています。実際のコイルでは、磁束が戻ってくるので外にも弱い磁場があります。"
+        ],
+        "question": [
+          "The ring lies wholly outside the coil, beside it. Why is the total round the ring zero, although \\(\\mathbf A\\) is not?",
+          "輪がコイルの横に、完全に外れて置かれています。\\(\\mathbf A\\) は 0 ではないのに、輪に沿った合計が 0 なのはなぜですか？"
+        ],
+        "answer": [
+          "No flux passes through the ring. On the side near the coil the ring runs one way through the arrows, on the far side the other way. Outside the coil the total depends only on the angle through which you have gone round the axis. Both sides cover the same angle, in opposite directions, so they cancel exactly.",
+          "輪を貫く磁束がないからです。コイルに近い側と遠い側では、輪の向きが矢印に対して逆になります。コイルの外では、集まる量は軸のまわりを進んだ角度だけで決まります。近い側と遠い側は同じ角度を逆向きに進むので、ちょうど打ち消し合います。"
+        ],
+        "params": [
+          [
+            "I",
+            "Current \\(I\\) (A)",
+            "電流 \\(I\\) (A)",
+            -5,
+            5,
+            0.5,
+            3
+          ],
+          [
+            "a",
+            "Radius of the coil \\(a\\) (cm)",
+            "コイルの半径 \\(a\\) (cm)",
+            0.8,
+            2,
+            0.1,
+            1.2
+          ],
+          [
+            "R",
+            "Radius of the ring (cm)",
+            "輪の半径 (cm)",
+            0.5,
+            2.5,
+            0.1,
+            2.4
+          ],
+          [
+            "cx",
+            "Ring center, \\(x\\) (cm)",
+            "輪の中心の \\(x\\) (cm)",
+            -4,
+            4,
+            0.1,
+            0.8
+          ],
+          [
+            "cy",
+            "Ring center, \\(y\\) (cm)",
+            "輪の中心の \\(y\\) (cm)",
+            -2,
+            2,
+            0.1,
+            -0.4
+          ]
+        ],
+        "source": "R. P. Feynman, R. B. Leighton, M. Sands · The Feynman Lectures on Physics, Vol. II, chapters 13 and 14",
+        "url": "https://www.feynmanlectures.caltech.edu/II_14.html"
+      }
+    ]
+  },
+  {
+    "slug": "maxwell-equations",
+    "title": [
+      "Maxwell's equations: four laws, one system, and the wave that follows",
+      "マクスウェル方程式：4 つの法則が 1 つになり、波が生まれる"
+    ],
+    "description": [
+      "Rub a balloon and it pulls at your hair. Hold a compass near a wire and the needle turns when the current is switched on. Move a magnet through a coil and a lamp lights up. For a long time these were separate facts about separate things. By 1865 James Clerk Maxwell had gathered them into one set of equations, and when he did, light fell out.\n\nThere are two fields. The electric field \\(\\mathbf E\\) pushes on every charge. The magnetic field \\(\\mathbf B\\) pushes only on charges that move. Each is an arrow at every point of space. The four equations say how these arrows must be arranged, and they do it with two simple questions.\n\nThe first question is asked with a closed box. Does more of the field flow out than in? The second is asked with a closed loop. If you walk once round it, does the field push you along on the whole, or does it cancel? Two questions for two fields make four laws.\n\nThree of the laws were known from experiment. The fourth, as it stood, contradicted the conservation of charge as soon as a current stopped at a capacitor. Maxwell added one term: a changing electric field makes a magnetic field, just as a current does. Since a changing magnetic field already made an electric one, the two could now keep each other going through empty space. He worked out the speed and found that of light.\n\nThe experiments move a box and a loop through four fields, hang a surface between the plates of a capacitor, and shake a sheet of current to send off a pulse.",
+      "風船をこすると髪の毛が引き寄せられます。導線のそばに方位磁針を置いて電流を流すと、針が振れます。コイルの中で磁石を動かすと、電球が光ります。長いあいだ、これらは別々のものについての別々の事実でした。1865 年までにジェームズ・クラーク・マクスウェルがこれらを 1 組の方程式にまとめると、そこから光が出てきました。\n\n場は 2 つあります。電場 \\(\\mathbf E\\) はどの電荷も押します。磁場 \\(\\mathbf B\\) は動いている電荷だけを押します。どちらも、空間のすべての点に 1 本ずつある矢印です。4 つの方程式は、この矢印がどう並ばなければならないかを、2 つの簡単な問いで述べています。\n\n1 つ目の問いは、閉じた箱で尋ねます。出ていく流れは、入ってくる流れより多いでしょうか。2 つ目は、閉じた輪で尋ねます。輪を 1 周歩くと、場は全体として前へ押してくれるでしょうか、それとも打ち消し合うでしょうか。2 つの場に 2 つの問いで、4 つの法則になります。\n\n3 つの法則は実験から知られていました。4 つ目は、元の形のままでは、電流がコンデンサーで途切れたとたんに電荷の保存と矛盾します。マクスウェルは項を 1 つ加えました。変化する電場は、電流と同じように磁場を作る、というものです。変化する磁場が電場を作ることはすでに知られていたので、2 つの場は何もない空間を、互いに支え合いながら進めることになります。その速さを計算すると、光の速さでした。\n\nここでの実験では、箱と輪を 4 つの場の中で動かし、コンデンサーの極板の間に面を垂らし、電流の板を揺らしてパルスを送り出します。"
+    ],
+    "group": "physics",
+    "prerequisite": [
+      "Electric and magnetic fields, Ampère's law, partial derivatives",
+      "電場と磁場、アンペールの法則、偏微分"
+    ],
+    "source": "The Feynman Lectures on Physics, Vol. II, chapter 18: The Maxwell Equations",
+    "url": "https://www.feynmanlectures.caltech.edu/II_18.html",
+    "labs": [
+      {
+        "id": "mx-laws",
+        "title": [
+          "1. A box and a loop: the four laws",
+          "1. 箱と輪：4 つの法則"
+        ],
+        "body": [
+          "Put a small box into a field and add up the flow through its six faces, counting outward as positive. Or lay down a small loop, walk round it counterclockwise, and add up the push along its edges. The sums are called the flux and the circulation.\n\nTry: Drag the box out of the charged ball. The sum falls to zero, although strong field still crosses the faces. Then choose the magnet and look for a place where the sum is not zero.\n\nThe first law, Gauss's law, says that the flux of \\(\\mathbf E\\) out of any box is the charge inside, divided by \\(\\varepsilon_0\\). Charges outside do send field through the box, but every line that enters also leaves. The second law says the same of \\(\\mathbf B\\), with nothing on the right. There is no magnetic charge. Half a magnet in the box does not help: the field that leaves near the north pole has come up through the magnet itself.\n\nThe other two laws are about the loop. Faraday's law says that the circulation of \\(\\mathbf E\\) is the rate at which the magnetic flux through the loop falls. Ampère's law says that the circulation of \\(\\mathbf B\\) is \\(\\mu_0\\) times the current through the loop.\n\nNow shrink the box while it stays inside the source. The sum shrinks too, but the sum divided by the volume settles on a fixed number that belongs to the point. It is called the divergence. For a loop, the sum divided by the area gives the curl. In this form the laws hold at every single point.",
+          "場の中に小さな箱を置き、6 つの面を通る流れを、外向きを正として足し合わせます。あるいは小さな輪を置き、反時計回りに 1 周しながら、辺に沿った押しを足し合わせます。この合計を、それぞれ流束、循環といいます。\n\n試す：箱を、電荷を帯びた球の外へドラッグしてください。面を横切る場はまだ強いのに、合計は \\(0\\) になります。次に磁石を選び、合計が \\(0\\) でない場所を探してください。\n\n1 つ目の法則、ガウスの法則は、どんな箱でも、外へ出る \\(\\mathbf E\\) の流束は中の電荷を \\(\\varepsilon_0\\) で割ったものだといいます。外の電荷も箱の中に場を送りますが、入った力線は必ず出ていきます。2 つ目の法則は \\(\\mathbf B\\) について同じことをいい、右辺は \\(0\\) です。磁荷というものはありません。磁石の半分を箱に入れても同じです。N 極の近くから出る磁場は、磁石の中を通って上がってきたものだからです。\n\n残りの 2 つは輪についての法則です。ファラデーの法則は、\\(\\mathbf E\\) の循環は、輪を貫く磁束が減る速さに等しいといいます。アンペールの法則は、\\(\\mathbf B\\) の循環は、輪を貫く電流の \\(\\mu_0\\) 倍だといいます。\n\nでは、箱を源の中に置いたまま小さくしていきます。合計も小さくなりますが、合計を体積で割ったものは、その点に固有の決まった値に落ち着きます。これを発散といいます。輪の場合、合計を面積で割ったものが回転です。この形にすると、法則は 1 つ 1 つの点で成り立ちます。"
+        ],
+        "formula": [
+          [
+            "Gauss",
+            "ガウス",
+            "\\oint\\mathbf E\\cdot d\\mathbf A=\\frac{Q}{\\varepsilon_0}"
+          ],
+          [
+            "No magnetic charge",
+            "磁荷はない",
+            "\\oint\\mathbf B\\cdot d\\mathbf A=0"
+          ],
+          [
+            "Faraday",
+            "ファラデー",
+            "\\oint\\mathbf E\\cdot d\\boldsymbol\\ell=-\\frac{d\\Phi_B}{dt}"
+          ],
+          [
+            "Ampère, steady currents",
+            "アンペール（定常電流）",
+            "\\oint\\mathbf B\\cdot d\\boldsymbol\\ell=\\mu_0I"
+          ],
+          [
+            "At a single point",
+            "1 つの点で",
+            "\\begin{aligned}\\nabla\\cdot\\mathbf E&=\\rho/\\varepsilon_0\\\\\\nabla\\cdot\\mathbf B&=0\\\\\\nabla\\times\\mathbf E&=-\\partial\\mathbf B/\\partial t\\\\\\nabla\\times\\mathbf B&=\\mu_0\\mathbf J\\end{aligned}"
+          ]
+        ],
+        "example": [
+          "The ball holds \\(10\\) nC in \\(\\tfrac43\\pi(2\\ \\mathrm{cm})^3=33.51\\ \\mathrm{cm^3}\\). A box of side \\(1\\) cm inside it therefore holds \\(10/33.51=0.298\\) nC, and the flux out of it is \\(0.298\\times10^{-9}/(8.854\\times10^{-12})=33.7\\) V m. In the coil the field rises by \\(50\\) T/s. A loop of side \\(2\\) cm round the axis collects \\(50\\times4\\times10^{-4}=0.020\\) Wb/s, so the circulation of \\(\\mathbf E\\) is \\(-20\\) mV. The minus sign means that the push runs clockwise.",
+          "球には体積 \\(\\tfrac43\\pi(2\\ \\mathrm{cm})^3=33.51\\ \\mathrm{cm^3}\\) に \\(10\\) nC の電荷が入っています。中に置いた 1 辺 \\(1\\) cm の箱には \\(10/33.51=0.298\\) nC が入り、外へ出る流束は \\(0.298\\times10^{-9}/(8.854\\times10^{-12})=33.7\\) V m です。コイルの磁場は毎秒 \\(50\\) T ずつ強くなります。軸を囲む 1 辺 \\(2\\) cm の輪には毎秒 \\(50\\times4\\times10^{-4}=0.020\\) Wb が加わるので、\\(\\mathbf E\\) の循環は \\(-20\\) mV です。負の符号は、押しが時計回りであることを表します。"
+        ],
+        "caution": [
+          "A sum of zero does not mean that the field is zero. It means that the faces, or the edges, cancel. The laws fix only these sums: to get the field itself you need all four together, or enough symmetry. And the electric field round the coil is there even where \\(\\mathbf B\\) is zero, outside the windings. A loop out there that does not go round the coil has no circulation, but one that goes round it does.",
+          "合計が \\(0\\) でも、場が \\(0\\) とは限りません。面どうし、辺どうしが打ち消し合っているだけです。法則が決めるのはこの合計だけなので、場そのものを求めるには、4 つの法則を合わせて使うか、十分な対称性が必要です。また、コイルのまわりの電場は、\\(\\mathbf B\\) が \\(0\\) の巻き線の外側にもあります。外側にあってコイルを囲まない輪の循環は \\(0\\) ですが、コイルを囲む輪の循環は \\(0\\) ではありません。"
+        ],
+        "question": [
+          "Why is the flux of \\(\\mathbf B\\) zero even when the box holds only the north half of a magnet?",
+          "箱に磁石の N 極側の半分だけを入れても、\\(\\mathbf B\\) の流束が \\(0\\) なのはなぜですか？"
+        ],
+        "answer": [
+          "The field lines of \\(\\mathbf B\\) are closed. What leaves the box above the pole enters it from below, through the cut across the magnet, where the field is strongest.",
+          "\\(\\mathbf B\\) の力線は閉じているからです。極の上から箱を出ていくものは、磁石を横切る切り口を通って下から入ってきます。そこは磁場が最も強いところです。"
+        ],
+        "params": [
+          [
+            "law",
+            "Law",
+            "法則",
+            0,
+            3,
+            1,
+            0,
+            [
+              [
+                "Gauss",
+                "ガウス"
+              ],
+              [
+                "no magnetic charge",
+                "磁荷なし"
+              ],
+              [
+                "Faraday",
+                "ファラデー"
+              ],
+              [
+                "Ampère",
+                "アンペール"
+              ]
+            ]
+          ],
+          [
+            "x",
+            "Distance from the axis (cm)",
+            "軸からの距離（cm）",
+            0,
+            4.5,
+            0.1,
+            2
+          ],
+          [
+            "s",
+            "Side of the box or loop (cm)",
+            "箱や輪の 1 辺（cm）",
+            0.5,
+            3,
+            0.1,
+            2
+          ]
+        ],
+        "source": "The Feynman Lectures on Physics, Vol. II, chapter 18: The Maxwell Equations",
+        "url": "https://www.feynmanlectures.caltech.edu/II_18.html"
+      },
+      {
+        "id": "mx-displacement",
+        "title": [
+          "2. The gap in the wire, and the missing term",
+          "2. 導線の切れ目と、足りなかった項"
+        ],
+        "body": [
+          "Ampère's law speaks of the current through a loop. But a loop is only a rim, and many surfaces have the same rim: a flat disc, or a deep bag like a butterfly net. If the law is to mean anything, every one of them must give the same answer.\n\nTry: Lower the bag from the flat disc until its base hangs between the plates, and watch the bars. Then make the loop smaller than the plates.\n\nA capacitor breaks the old law. While it charges, current runs down the wire and stops at the upper plate. The flat disc is pierced by the wire, so the current through it is \\(I\\). The bag passes between the plates, where no charge crosses at all, so the current through it is zero. The compass needles on the loop cannot obey both.\n\nBetween the plates something does change. Charge gathers on them, and the electric field in the gap grows. Work out \\(\\varepsilon_0\\) times the rate at which its flux grows and you get exactly \\(I\\). So Maxwell added this quantity to the current. It is called the displacement current, although nothing is displaced in empty space. With it every bag gives the same sum, whether the wire, the plate or the gap supplies it.\n\nThis is not a trick to save one example. Charge is conserved: whatever current runs into a region without leaving it must pile up there, and by Gauss's law the flux out of the region grows at the matching rate. The new term is just what the other laws and the conservation of charge ask for.",
+          "アンペールの法則は、輪を貫く電流について述べています。しかし輪は縁にすぎず、同じ縁をもつ面はたくさんあります。平らな円板でも、虫取り網のような深い袋でもかまいません。法則に意味があるなら、どの面でも同じ答えにならなければなりません。\n\n試す：平らな円板から袋を下げていき、底が極板の間に来るまで、棒グラフを見ていてください。次に、輪を極板より小さくしてみてください。\n\n元の法則はコンデンサーで破綻します。充電中、電流は導線を下り、上の極板で止まります。平らな円板は導線に貫かれるので、通る電流は \\(I\\) です。袋は極板の間を通りますが、そこを横切る電荷はないので、通る電流は \\(0\\) です。輪の上に置いた方位磁針が、この両方に従うことはできません。\n\nしかし、極板の間でも変化は起きています。極板に電荷がたまり、すき間の電場が強くなっていくのです。その流束が増える速さに \\(\\varepsilon_0\\) を掛けると、ちょうど \\(I\\) になります。そこでマクスウェルは、この量を電流に加えました。何もない空間で何かがずれるわけではありませんが、変位電流と呼ばれています。これを加えると、導線、極板、すき間のどこから来るにしても、どの袋でも合計は同じになります。\n\nこれは 1 つの例を救うための小細工ではありません。電荷は保存されます。ある領域に流れ込んだまま出ていかない電流は、そこに電荷としてたまるしかなく、ガウスの法則により、領域から出る流束がそれに見合う速さで増えます。新しい項は、ほかの法則と電荷の保存が求めているものにほかなりません。"
+        ],
+        "formula": [
+          [
+            "Ampère and Maxwell",
+            "アンペールとマクスウェル",
+            "\\oint\\mathbf B\\cdot d\\boldsymbol\\ell=\\mu_0\\!\\left(I+\\varepsilon_0\\frac{d\\Phi_E}{dt}\\right)"
+          ],
+          [
+            "Field in the gap",
+            "すき間の電場",
+            "\\begin{aligned}E&=\\frac{Q}{\\varepsilon_0\\pi R^2}\\\\\\frac{dQ}{dt}&=I\\end{aligned}"
+          ],
+          [
+            "At a single point",
+            "1 つの点で",
+            "\\nabla\\times\\mathbf B=\\mu_0\\mathbf J+\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf E}{\\partial t}"
+          ],
+          [
+            "Between the plates",
+            "極板の間",
+            "B=\\frac{\\mu_0I\\rho}{2\\pi R^2}\\;\\;(\\rho\\le R)"
+          ]
+        ],
+        "example": [
+          "Charge the plates with \\(I=1\\) mA. Their area is \\(\\pi(0.1)^2=0.03142\\ \\mathrm{m^2}\\), so the field in the gap grows by \\(10^{-3}/(8.854\\times10^{-12}\\cdot0.03142)=3.59\\times10^9\\) V/m every second. After \\(1\\) microsecond it is \\(3.59\\) kV/m, and the plates, \\(1\\) cm apart, differ by \\(35.9\\) V. On a loop of radius \\(12\\) cm the magnetic field is \\(2\\times10^{-7}\\cdot10^{-3}/0.12=1.67\\) nT, whichever surface you use. That is about thirty thousand times weaker than the field of the Earth.",
+          "\\(I=1\\) mA で充電します。極板の面積は \\(\\pi(0.1)^2=0.03142\\ \\mathrm{m^2}\\) なので、すき間の電場は毎秒 \\(10^{-3}/(8.854\\times10^{-12}\\cdot0.03142)=3.59\\times10^9\\) V/m ずつ強くなります。\\(1\\) マイクロ秒後には \\(3.59\\) kV/m となり、\\(1\\) cm 離れた極板の電位差は \\(35.9\\) V です。半径 \\(12\\) cm の輪の上の磁場は、どの面を使っても \\(2\\times10^{-7}\\cdot10^{-3}/0.12=1.67\\) nT です。地球の磁場のおよそ 3 万分の 1 です。"
+        ],
+        "caution": [
+          "The displacement current is a changing field and not a flow of charge, so nothing is heated by it in empty space. The numbers here take the plates to be close together, so that the field stays in the gap; near the edge of real plates it bulges out a little. For a smaller loop, part of the current that the bag catches is charge moving outward inside the upper plate.",
+          "変位電流は変化する場であって、電荷の流れではありません。何もない空間を熱することもありません。ここでの数値は、極板どうしが近く、電場がすき間の中に収まっているとしたものです。実際の極板では、縁の近くで電場が少し外へふくらみます。輪が極板より小さいとき、袋を通る電流の一部は、上の極板の中を外へ向かう電荷です。"
+        ],
+        "question": [
+          "A capacitor has been charging for a long time and the current has stopped. What is the displacement current in the gap?",
+          "コンデンサーの充電がすっかり終わり、電流が止まりました。すき間の変位電流はいくらですか？"
+        ],
+        "answer": [
+          "Zero. The electric field in the gap is strong but no longer changing, and only its rate of change counts.",
+          "\\(0\\) です。すき間の電場は強いままですが、もう変化していません。数えられるのは変化の速さだけだからです。"
+        ],
+        "params": [
+          [
+            "b",
+            "How deep the bag hangs",
+            "袋の深さ",
+            0,
+            1,
+            0.01,
+            0.55
+          ],
+          [
+            "rho",
+            "Radius of the loop \\(\\rho\\) (cm)",
+            "輪の半径 \\(\\rho\\)（cm）",
+            2,
+            14,
+            0.5,
+            12
+          ],
+          [
+            "I",
+            "Current \\(I\\) (mA)",
+            "電流 \\(I\\)（mA）",
+            0.2,
+            2,
+            0.1,
+            1
+          ],
+          [
+            "t",
+            "Time since the switch (µs)",
+            "スイッチを入れてからの時間（µs）",
+            0,
+            1,
+            0.01,
+            0.6
+          ]
+        ],
+        "source": "The Feynman Lectures on Physics, Vol. II, chapter 18: The Maxwell Equations",
+        "url": "https://www.feynmanlectures.caltech.edu/II_18.html"
+      },
+      {
+        "id": "mx-wave",
+        "title": [
+          "3. Two curls make a wave",
+          "3. 2 つの回転から波が生まれる"
+        ],
+        "body": [
+          "Take empty space, with no charge and no current. The two box laws now say only that field lines never end. The two loop laws say something livelier: where \\(\\mathbf B\\) changes, \\(\\mathbf E\\) curls, and where \\(\\mathbf E\\) changes, \\(\\mathbf B\\) curls. Each field feeds the other.\n\nTry: Press Play to send a pulse of current through the sheet. Then drag \\(u\\) on the right-hand graph until the two lines meet.\n\nWhile the current flows, a magnetic field appears on both sides of the sheet. Its growth makes an electric field a little further out, whose growth makes a magnetic field further out still. The current stops after a few nanoseconds, but the pulse does not. It has left the sheet and travels alone.\n\nWhy at that speed? Suppose the pulse moves at some speed \\(u\\). A narrow loop lying in its path sees the magnetic flux change as the pulse sweeps over it, and Faraday's law then demands \\(E=uB\\). A loop turned the other way sees the electric flux change, and the last law demands \\(B=\\mu_0\\varepsilon_0uE\\). Both hold only if \\(\\mu_0\\varepsilon_0u^2=1\\).\n\nThe numbers \\(\\varepsilon_0\\) and \\(\\mu_0\\) come from experiments with charged plates and coils on a table. Nothing in them mentions light. Together they give \\(299\\,792\\) kilometers per second. In a clear plastic the electric law contains \\(\\varepsilon_r\\varepsilon_0\\) in place of \\(\\varepsilon_0\\), and the pulse goes slower.",
+          "電荷も電流もない空間を考えます。すると箱の 2 つの法則は、力線がどこでも途切れないというだけになります。輪の 2 つの法則はもっと活発です。\\(\\mathbf B\\) が変化するところでは \\(\\mathbf E\\) が渦を巻き、\\(\\mathbf E\\) が変化するところでは \\(\\mathbf B\\) が渦を巻きます。2 つの場は互いに支え合います。\n\n試す：再生を押して、板に短い電流を流してください。次に右のグラフで、2 本の線が出会うところまで \\(u\\) をドラッグしてください。\n\n電流が流れているあいだ、板の両側に磁場が現れます。磁場が強くなると少し先に電場ができ、電場が強くなるとさらに先に磁場ができます。電流は数ナノ秒で止まりますが、パルスは止まりません。板を離れ、ひとりで進んでいきます。\n\nなぜこの速さなのでしょうか。パルスが速さ \\(u\\) で進むとします。通り道に置いた細い輪は、パルスが通り過ぎるときに磁束の変化を受けるので、ファラデーの法則は \\(E=uB\\) を求めます。向きを変えた輪は電場の流束の変化を受けるので、最後の法則は \\(B=\\mu_0\\varepsilon_0uE\\) を求めます。両方が成り立つのは \\(\\mu_0\\varepsilon_0u^2=1\\) のときだけです。\n\n\\(\\varepsilon_0\\) と \\(\\mu_0\\) の値は、机の上の帯電した板やコイルの実験で決まります。光のことはどこにも出てきません。それなのに、2 つを合わせると毎秒 \\(299\\,792\\) キロメートルになります。透明なプラスチックの中では、電場の法則の \\(\\varepsilon_0\\) が \\(\\varepsilon_r\\varepsilon_0\\) に変わり、パルスは遅くなります。"
+        ],
+        "formula": [
+          [
+            "Faraday along one line",
+            "1 本の直線に沿ったファラデーの法則",
+            "\\frac{\\partial B_y}{\\partial t}=\\frac{\\partial E_z}{\\partial x}"
+          ],
+          [
+            "Ampère and Maxwell",
+            "アンペールとマクスウェル",
+            "\\varepsilon_0\\varepsilon_r\\frac{\\partial E_z}{\\partial t}=\\frac1{\\mu_0}\\frac{\\partial B_y}{\\partial x}"
+          ],
+          [
+            "Put together",
+            "合わせると",
+            "\\frac{\\partial^2E_z}{\\partial t^2}=\\frac1{\\varepsilon_r\\varepsilon_0\\mu_0}\\,\\frac{\\partial^2E_z}{\\partial x^2}"
+          ],
+          [
+            "Speed",
+            "速さ",
+            "v=\\frac1{\\sqrt{\\varepsilon_r\\varepsilon_0\\mu_0}}=\\frac{c}{\\sqrt{\\varepsilon_r}}"
+          ],
+          [
+            "The two fields",
+            "2 つの場の比",
+            "E=vB"
+          ]
+        ],
+        "example": [
+          "\\(\\varepsilon_0\\mu_0=8.854\\times10^{-12}\\cdot1.2566\\times10^{-6}=1.1126\\times10^{-17}\\ \\mathrm{s^2/m^2}\\), and one over its square root is \\(2.998\\times10^8\\) m/s. The current in the sheet reaches \\(1\\) A for every meter of its width. Half of the jump in \\(\\mathbf B\\) falls on each side, so \\(B=\\mu_0/2=0.628\\ \\mathrm{\\mu T}\\), and \\(E=cB=188\\) V/m. In polyethylene, with \\(\\varepsilon_r=2.25\\), the pulse moves at \\(2.998/1.5=2.00\\times10^8\\) m/s and \\(E\\) is \\(126\\) V/m.",
+          "\\(\\varepsilon_0\\mu_0=8.854\\times10^{-12}\\cdot1.2566\\times10^{-6}=1.1126\\times10^{-17}\\ \\mathrm{s^2/m^2}\\) で、その平方根の逆数は \\(2.998\\times10^8\\) m/s です。板の電流は、幅 \\(1\\) m あたり最大 \\(1\\) A になります。\\(\\mathbf B\\) のとびは両側に半分ずつ分かれるので \\(B=\\mu_0/2=0.628\\ \\mathrm{\\mu T}\\)、そして \\(E=cB=188\\) V/m です。\\(\\varepsilon_r=2.25\\) のポリエチレンの中では、パルスは \\(2.998/1.5=2.00\\times10^8\\) m/s で進み、\\(E\\) は \\(126\\) V/m です。"
+        ],
+        "caution": [
+          "In the wave the two fields rise and fall together. One does not wait for the other to vanish, as is often said. They are at right angles to each other and to the direction of travel, and \\(\\mathbf E\\times\\mathbf B\\) points the way the pulse goes, so on the two sides of the sheet \\(\\mathbf B\\) has opposite signs while \\(\\mathbf E\\) has the same. The arrows are not things sticking out into space: each shows the strength at the point where it starts. And this pulse keeps its height only because the sheet is endless. Waves from a small source weaken as they spread.",
+          "波の中で 2 つの場は同時に強くなり、同時に弱くなります。よくいわれるように、一方が消えるのを他方が待つわけではありません。2 つの場は互いに垂直で、進む向きにも垂直です。\\(\\mathbf E\\times\\mathbf B\\) がパルスの進む向きを指すので、板の両側で \\(\\mathbf E\\) の符号は同じ、\\(\\mathbf B\\) の符号は逆になります。矢印は空間に突き出た物ではなく、根元の点での強さを表しています。また、このパルスの高さが変わらないのは、板が限りなく広いからです。小さな源から出る波は、広がるにつれて弱くなります。"
+        ],
+        "question": [
+          "What would be missing from the picture without the term that Maxwell added?",
+          "マクスウェルが加えた項がなければ、この図から何がなくなりますか？"
+        ],
+        "answer": [
+          "The wave. In empty space a changing \\(\\mathbf E\\) would then make no \\(\\mathbf B\\), so nothing could carry the pulse beyond the sheet once the current stopped.",
+          "波がなくなります。何もない空間で \\(\\mathbf E\\) が変化しても \\(\\mathbf B\\) はできず、電流が止まったあとにパルスを先へ運ぶものがなくなるからです。"
+        ],
+        "params": [
+          [
+            "t",
+            "Time (ns)",
+            "時刻（ns）",
+            0,
+            16,
+            0.1,
+            8.5
+          ],
+          [
+            "w",
+            "Length of the current pulse (ns)",
+            "電流パルスの長さ（ns）",
+            0.4,
+            1.2,
+            0.1,
+            0.8
+          ],
+          [
+            "er",
+            "Relative permittivity \\(\\varepsilon_r\\) of the medium",
+            "媒質の比誘電率 \\(\\varepsilon_r\\)",
+            1,
+            9,
+            0.25,
+            1
+          ],
+          [
+            "u",
+            "Trial speed \\(u\\) (\\(10^8\\) m/s)",
+            "試す速さ \\(u\\)（\\(10^8\\) m/s）",
+            0.5,
+            5,
+            0.01,
+            2
+          ]
+        ],
+        "source": "The Feynman Lectures on Physics, Vol. II, chapter 18: The Maxwell Equations",
+        "url": "https://www.feynmanlectures.caltech.edu/II_18.html"
+      }
+    ]
   }
 ]
