@@ -123,7 +123,9 @@ boxes, and figures given room.
   smaller type and no sideways scrolling: rules in `math-labs/KIT.md`, check
   with `tools/check-fit.cjs`. On pages with their own KaTeX, `assets/math-fit.js`
   breaks a long display equation; a table that would scroll sideways on a phone
-  becomes stacked rows (`tables()` in `assets/site-shell.js`).
+  becomes stacked rows (`tables()` in `assets/site-shell.js`). The
+  comma after an inline formula never starts a line (`tie()` in the same file), so
+  a page needs no markup for that.
 - **Sizes to hold.** Touch targets of 44 px, no sideways scrolling at 390 px, and
   one banner, one `main` and one contentinfo landmark on each page.
 

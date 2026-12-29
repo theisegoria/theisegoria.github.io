@@ -182,7 +182,7 @@
      inline formula and the punctuation behind it share a no-wrap <ig-tie>. A long formula still breaks between its own
      pieces: <ig-run> holds its first pieces beside the tie. Runs on every formula, whichever script typeset it. */
   function tie(){
-    const END=/^(?:[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]*['’\/\u2010\u2011-][A-Za-z](?![A-Za-z])|[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]+|(?:st|nd|rd|th|s)(?![A-Za-z]))/;
+    const END=/^(?:[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]*['’\/\u2010\u2011-][A-Za-z]{1,2}(?![A-Za-z])|[,.;:!?)\]}'’”"%…\/、。，．：；！？）］｝」』】〕〉》・ー％\u2010\u2011\u2013-]+|(?:st|nd|rd|th|s)(?![A-Za-z]))/;
     const OFF='.katex-display,.ig-latex-display,.pr-mw,.ig-canvas-math,svg',WRAP=/^(SPAN|EM|STRONG|B|I|A|VAR|LABEL|SMALL|MARK)$/,made=new WeakMap();
     const after=(e)=>{let n=e.nextSibling;while(n&&((n.nodeType===3&&!n.data)||n.nodeType===8))n=n.nextSibling;while(n&&n.nodeType===1&&n.matches('.ig-math-copy'))n=n.firstChild;return n&&n.nodeType===3?n:null};
     const undo=(w)=>{const {unit,mark}=made.get(w);w.before(unit,mark);w.remove()};
@@ -203,7 +203,7 @@
     });
     o.observe(document.documentElement,{childList:true,subtree:true});
   }
-  if(/[?&]tie=1\b/.test(location.search))try{tie()}catch{}
+  try{tie()}catch{}
   function start(){ready();addEventListener('load',()=>{legible();setTimeout(legible,900)});try{mathFit()}catch{}try{tables()}catch{}try{chrome()}catch{}try{pdfs()}catch{}try{search()}catch{}try{speculate()}catch{}try{spy()}catch{}try{course()}catch{}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
