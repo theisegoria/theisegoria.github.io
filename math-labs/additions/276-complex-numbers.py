@@ -89,7 +89,7 @@ To find the solutions of \(z^n=a\), use lengths and angles. The length of \(z\) 
 
 The landscape shows the same thing without any formula. Its height above the point \(z\) is \(|z^n-a|\), the distance by which \(z\) misses. The surface never dips below zero and touches it only at the roots, so a marble let go on the slope rolls into one of them. There are no other hollows: from any other point some direction leads down. The same argument works for every polynomial, and it is the heart of the proof that each of them has a root.
 
-For \(a=1\) the roots are the powers of one number, \(\omega=e^{2\pi i/n}\). Their sum is zero, because turning the whole figure by one step does not change it, and only the centre stays put. This cancelling is what makes the Fourier transform work.""",
+For \(a=1\) the roots are the powers of one number, \(\omega=e^{2\pi i/n}\). Their sum is zero, because turning the whole figure by one step does not change it, and only the center stays put. This canceling is what makes the Fourier transform work.""",
  r"""3 乗すると \(1\) になる数はいくつあるでしょうか。直線の上では \(1\) だけです。平面には 3 つあり、正三角形の頂点に並んでいます。
 
 試す：オレンジの点 \(a\) を \(0\) のまわりにちょうど 1 周ドラッグし、金色の根を目で追ってください。元の場所には戻りません。

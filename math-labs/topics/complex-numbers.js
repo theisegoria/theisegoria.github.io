@@ -154,7 +154,7 @@
       const st = ctx.state, n = Math.round(clamp(v.n, 2, 8)), r = clamp(v.r, 0.1, 2), g = clamp(v.g, -180, 360), a = polar(r, rad(g));
       frame(ctx); st.ah.replaceChildren();
       const phone = (ctx.host.clientWidth || 900) < 560, rr = r ** (1 / n), RZ = L.seq(n, (k) => polar(rr, (rad(g) + TAU * k) / n)), RM = 1.5;
-      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, flat ? T(tx`The plane of \(z\), shaded by the size of \(z^{${n}}-a\): pale where it is small. The ${n} dots are the roots.`, tx`\(z\) の平面を \(z^{${n}}-a\) の大きさで塗り分けた図です。小さいところほど薄い色です。${n} 個の点が根です。`)
+      (st.capA = () => { const flat = st.flat || isFlat(); L.setText(st.cap1, flat ? T(tx`The plane of \(z\), shaded by the size of \(z^{${n}}-a\): the stronger the color, the larger it is. The ${n} dots are the roots.`, tx`\(z\) の平面を \(z^{${n}}-a\) の大きさで塗り分けた図です。色が濃くはっきりしているところほど大きくなります。${n} 個の点が根です。`)
         : T(tx`The height above \(z\) is \(|z^{${n}}-a|\), squeezed so that it fits. Marbles rest at the ${n} low points, which touch zero. The color shows the angle of \(z^{${n}}-a\), and all colors meet at each root.`, tx`\(z\) での高さは \(|z^{${n}}-a|\) で、枠に収まるように縮めてあります。\(0\) に触れる ${n} 個の低いところにビー玉が止まっています。色は \(z^{${n}}-a\) の角で、どの根にもすべての色が集まります。`)); })();
       L.setText(st.cap2, T(tx`The roots seen from above. The gold root is the one with \(k=0\).`, tx`真上から見た根です。金色の根が \(k=0\) の根です。`));
       L.setText(st.cap3, T(tx`The number \(a\). Drag it. Each root moves with \(1/${n}\) of its angle.`, tx`数 \(a\) です。ドラッグできます。根の角は、\(a\) の角の \(1/${n}\) だけ動きます。`));

@@ -126,7 +126,7 @@
       const st = ctx.state, kind = clamp(Math.round(v.kind), 0, 2), r = clamp(v.r, -1, 1), c = clamp(v.c, 0.5, 1.5), key = `${kind}|${r}`; if (st.key !== key) { st.key = key; st.mv = null; }
       const P = cloud(kind, r).map(([x, y]) => [x, c * y]), I = 22; if (st.mv) P[I] = [st.mv[0], st.mv[1] * c]; const s = stats(P);
       const row = L.h('div', 'lab-row', ctx.host), c1 = L.h('div', 'lab-col', row), c2 = L.h('div', 'lab-col', row);
-      L.setText(L.h('p', 'lab-cap', c1), T('Each point and the center of all points span a rectangle. Red ones count as plus, blue ones as minus. Drag the gold point.', '各点と全体の中心が長方形を張ります。赤は正、青は負として数えます。金色の点をドラッグできます。'));
+      L.setText(L.h('p', 'lab-cap', c1), T('Each point and the center of all points span a rectangle. Reddish ones count as plus, bluish ones as minus. Drag the gold point.', '各点と全体の中心が長方形を張ります。赤みの色は正、青みの色は負として数えます。金色の点をドラッグできます。'));
       const f = L.fig(c1, { x: [-3, 3], y: [-3.7, 3.7], aspect: 1, maxH: 440, xlabel: tx`\(x\)`, ylabel: tx`\(y\)` });
       P.forEach(([x, y], i) => { const a = (x - s.mx) * (y - s.my), on = i === I; f.rect(Math.min(x, s.mx), Math.min(y, s.my), Math.abs(x - s.mx), Math.abs(y - s.my), { c: a >= 0 ? 'pos' : 'neg', fill: a >= 0 ? 'pos' : 'neg', fo: on ? 0.3 : 0.085, w: on ? 1.8 : 0.5, layer: 'under' }); });
       f.vline(s.mx, { c: 'ink', w: 1.4 }); f.hline(s.my, { c: 'ink', w: 1.4 }); P.forEach(([x, y], i) => { if (i !== I) f.dot(x, y, { c: (x - s.mx) * (y - s.my) >= 0 ? 'pos' : 'neg', r: 4.2 }); });

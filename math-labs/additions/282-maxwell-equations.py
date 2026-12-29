@@ -82,7 +82,7 @@ This is not a trick to save one example. Charge is conserved: whatever current r
 L('mx-wave','3. Two curls make a wave','3. 2 つの回転から波が生まれる',
  r"""Take empty space, with no charge and no current. The two box laws now say only that field lines never end. The two loop laws say something livelier: where \(\mathbf B\) changes, \(\mathbf E\) curls, and where \(\mathbf E\) changes, \(\mathbf B\) curls. Each field feeds the other.
 
-Try: Press Play to send a pulse of current through the sheet. Then drag \(u\) on the right-hand graph until the two lines meet.
+Try: Press Play to send a pulse of current through the sheet. Then drag \(u\) on the last graph until the two lines meet.
 
 While the current flows, a magnetic field appears on both sides of the sheet. Its growth makes an electric field a little further out, whose growth makes a magnetic field further out still. The current stops after a few nanoseconds, but the pulse does not. It has left the sheet and travels alone.
 
@@ -91,7 +91,7 @@ Why at that speed? Suppose the pulse moves at some speed \(u\). A narrow loop ly
 The numbers \(\varepsilon_0\) and \(\mu_0\) come from experiments with charged plates and coils on a table. Nothing in them mentions light. Together they give \(299\,792\) kilometers per second. In a clear plastic the electric law contains \(\varepsilon_r\varepsilon_0\) in place of \(\varepsilon_0\), and the pulse goes slower.""",
  r"""電荷も電流もない空間を考えます。すると箱の 2 つの法則は、力線がどこでも途切れないというだけになります。輪の 2 つの法則はもっと活発です。\(\mathbf B\) が変化するところでは \(\mathbf E\) が渦を巻き、\(\mathbf E\) が変化するところでは \(\mathbf B\) が渦を巻きます。2 つの場は互いに支え合います。
 
-試す：再生を押して、板に短い電流を流してください。次に右のグラフで、2 本の線が出会うところまで \(u\) をドラッグしてください。
+試す：再生を押して、板に短い電流を流してください。次に最後のグラフで、2 本の線が出会うところまで \(u\) をドラッグしてください。
 
 電流が流れているあいだ、板の両側に磁場が現れます。磁場が強くなると少し先に電場ができ、電場が強くなるとさらに先に磁場ができます。電流は数ナノ秒で止まりますが、パルスは止まりません。板を離れ、ひとりで進んでいきます。
 

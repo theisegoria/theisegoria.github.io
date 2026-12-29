@@ -26,7 +26,7 @@ To find the point, average the positions of all the parts, each weighted by its 
 
 Now think of the forces. The wood pulls on the steel and the steel pulls on the wood, but these pulls come in equal and opposite pairs, so they cancel in the sum. Only the forces from outside are left. Here that is gravity, and so the center of mass falls along a parabola, whatever the hammer does around it.
 
-The right-hand graph shows the same thing in numbers. The head and the handle trade momentum all the time, and each curve wiggles. Their sum is a straight line that falls by \(mg\) every second.
+The momentum graph shows the same thing in numbers. The head and the handle trade momentum all the time, and each curve wiggles. Their sum is a straight line that falls by \(mg\) every second.
 
 If the head comes off, nothing outside has changed. Each piece flies on along its own parabola, and the center of mass of the two continues along the old one.""",
  r"""ハンマーを回しながら投げると、どの部分も複雑な曲線を描きます。それなのに、ただ 1 つの点だけは、投げた石と同じ単純な動きをします。指にのせたときにつり合う点です。
@@ -37,7 +37,7 @@ If the head comes off, nothing outside has changed. Each piece flies on along it
 
 次に力を考えます。木は鋼を引き、鋼は木を引きますが、これらは大きさが等しく向きが反対の組になっているので、合計すると打ち消し合います。残るのは外からの力だけです。ここではそれは重力なので、ハンマーがそのまわりで何をしていても、質量中心は放物線を描いて落ちます。
 
-右のグラフは、同じことを数で表したものです。頭と柄はたえず運動量をやり取りし、それぞれの曲線は波打ちます。合計は一直線で、毎秒 \(mg\) ずつ減ります。
+運動量のグラフは、同じことを数で表したものです。頭と柄はたえず運動量をやり取りし、それぞれの曲線は波打ちます。合計は一直線で、毎秒 \(mg\) ずつ減ります。
 
 頭が抜けても、外からの力は何も変わりません。それぞれの部分は自分の放物線を描いて飛び、2 つを合わせた質量中心は元の放物線をそのまま進みます。""",
  [('Center of mass','質量中心',r"\mathbf r_c=\frac{m_1\mathbf r_1+m_2\mathbf r_2}{m_1+m_2}"),
@@ -91,7 +91,7 @@ The dashed line in the energy graph can never be crossed. That energy belongs to
 L('mc-pool','3. A glancing hit, and the right angle of pool','3. かすめる衝突と、ビリヤードの直角',
  r"""Most hits are not head-on. A cue ball that strikes another ball off center sends it away at an angle and goes off to the other side itself. The rule that pool players learn follows from momentum alone.
 
-Try: Drag the cue ball in the left figure. Then change the other ball to steel or to wood and look at the angle again.
+Try: Drag the cue ball in the view from above. Then change the other ball to steel or to wood and look at the angle again.
 
 Smooth balls can push on each other only straight through the point where they touch, that is, along the line joining their centers. So the struck ball must leave along that line. The offset \(b\) alone decides the direction, not the speed and not the masses.
 
@@ -100,7 +100,7 @@ The cue ball keeps the part of its velocity that points across the line of cente
 The momentum triangle says it in one picture. The two momenta after the hit add up, tip to tail, to the one before. The corner where they meet lies on a circle. When that circle has the incoming momentum as its diameter, the corner is a right angle, by the old theorem about the angle in a semicircle. A heavier ball makes the circle larger and the angle wider. A lighter one does the opposite.""",
  r"""たいていの衝突は正面衝突ではありません。手球が別の球の中心を外して当たると、相手は斜めに飛び出し、手球自身は反対側へそれます。ビリヤードをする人が覚える規則は、運動量だけから導けます。
 
-試す：左の図の手球をドラッグしてください。次に相手を鋼の球や木の球に替え、もう一度角度を見てください。
+試す：真上から見た図の手球をドラッグしてください。次に相手を鋼の球や木の球に替え、もう一度角度を見てください。
 
 なめらかな球は、触れた点をまっすぐ通る向き、つまり中心どうしを結ぶ線の向きにしか押し合えません。だから、当てられた球は必ずこの線に沿って出ていきます。向きを決めるのはずれ \(b\) だけで、速さも質量も関係しません。
 

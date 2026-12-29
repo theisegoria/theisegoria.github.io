@@ -15,18 +15,18 @@ The last experiment uses all this on something you can touch. A chain hangs betw
 L('it-substitution','1. Substitution: the same strips in new clothes','1. 置換積分：同じ短冊を別の姿で',
  r"""Look at \(\int e^{-x^2}\,2x\,dx\). The part \(x^2\) sits inside, and its derivative \(2x\) stands outside as a factor. Whenever you see that pair, call the inside \(u\), and the integral becomes \(\int e^{-u}\,du\), which you can do at once.
 
-Try: Drag the gold point along the left graph and compare the two gold strips. Then choose \(\sin^2x\,\cos x\) and slide the upper end past \(\pi/2\).
+Try: Drag the gold point along the first graph and compare the two gold strips. Then choose \(\sin^2x\,\cos x\) and slide the upper end past \(\pi/2\).
 
-Why is this allowed? Cut the area on the left into thin strips of equal width \(\Delta x\). Moving from \(x\) to \(u=g(x)\) stretches each strip sideways by the slope \(g'(x)\) at that place. The height drops by the same factor, because \(g'(x)\) has been taken out of it. Width times height stays what it was. Every strip keeps its area, so the total does too.
+Why is this allowed? Cut the area in the first graph into thin strips of equal width \(\Delta x\). Moving from \(x\) to \(u=g(x)\) stretches each strip sideways by the slope \(g'(x)\) at that place. The height drops by the same factor, because \(g'(x)\) has been taken out of it. Width times height stays what it was. Every strip keeps its area, so the total does too.
 
 The ends change as well. When \(x\) runs from \(0\) to \(b\), \(u\) runs from \(g(0)\) to \(g(b)\), and those are the new limits. If \(g\) turns round on the way, some strips are laid down backwards and cancel others. You need not worry about them: only the two ends count.
 
 The third example runs the idea in reverse. To find \(\int\sqrt{1-u^2}\,du\), put \(u=\sin x\). The root becomes \(\cos x\), and what is left is \(\int\cos^2x\,dx\). This is called a trigonometric substitution.""",
  r"""\(\int e^{-x^2}\,2x\,dx\) を見てください。\(x^2\) が内側にあり、その微分 \(2x\) が外側に掛かっています。この組を見つけたら、内側を \(u\) と置きます。すると積分は \(\int e^{-u}\,du\) になり、すぐに計算できます。
 
-試す：左のグラフに沿って金色の点をドラッグし、2 つの金色の短冊を比べてください。次に \(\sin^2x\,\cos x\) を選び、上端を \(\pi/2\) の先まで動かしてください。
+試す：1 つ目のグラフに沿って金色の点をドラッグし、2 つの金色の短冊を比べてください。次に \(\sin^2x\,\cos x\) を選び、上端を \(\pi/2\) の先まで動かしてください。
 
-なぜこれでよいのでしょうか。左の面積を、同じ幅 \(\Delta x\) の細い短冊に切ります。\(x\) から \(u=g(x)\) へ移ると、どの短冊もその場所の傾き \(g'(x)\) の分だけ横に伸びます。高さは同じ倍率で縮みます。高さから \(g'(x)\) が取り除かれたからです。幅と高さの積は変わりません。どの短冊も面積を保つので、合計も変わりません。
+なぜこれでよいのでしょうか。1 つ目のグラフの面積を、同じ幅 \(\Delta x\) の細い短冊に切ります。\(x\) から \(u=g(x)\) へ移ると、どの短冊もその場所の傾き \(g'(x)\) の分だけ横に伸びます。高さは同じ倍率で縮みます。高さから \(g'(x)\) が取り除かれたからです。幅と高さの積は変わりません。どの短冊も面積を保つので、合計も変わりません。
 
 両端も変わります。\(x\) が \(0\) から \(b\) まで動くとき、\(u\) は \(g(0)\) から \(g(b)\) まで動き、これが新しい上端と下端になります。\(g\) が途中で折り返すと、逆向きに置かれた短冊がほかの短冊を打ち消します。気にする必要はありません。大切なのは両端だけです。
 
