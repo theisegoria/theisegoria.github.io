@@ -1424,7 +1424,7 @@ Hence
 \end{axis}
 \end{tikzpicture}
 \caption{The proportion of derangements settles onto $1/e$ almost immediately: the
-error is smaller than $1/(n+1)!$, so by $n=7$ it is already correct to five decimals.}
+error is smaller than $1/(n+1)!$, so by $n=7$ it is already correct to four decimals.}
 \end{figure}
 
 \begin{exbox}[The hat-check problem]
@@ -1594,7 +1594,7 @@ $C_n$ counts, among many hundreds of other things:
 
 \begin{ideabox}[Why $\tfrac{1}{n+1}\comb{2n}{n}$]
 Of the $\comb{2n}{n}$ paths from $(0,0)$ to $(n,n)$, the bad ones cross the diagonal.
-Reflect a bad path in the line $y=x+1$ after its first crossing: the endpoint $(n,n)$
+Reflect a bad path in the line $y=x+1$ after it first touches that line: the endpoint $(n,n)$
 becomes $(n-1,n+1)$, and this is a bijection between bad paths and \emph{all} paths to
 $(n-1,n+1)$, of which there are $\comb{2n}{n+1}$. Hence
 \[
@@ -1853,7 +1853,7 @@ red counts in proportion, $3:6$. Priors only matter when they differ.
   \underbrace{\frac{\Prob(E\given H_1)}{\Prob(E \given H_2)}}_{\text{likelihood ratio}} .
 \]
 No normalising constant, no denominator to compute, and evidence multiplies: two
-independent pieces of evidence multiply their likelihood ratios.
+pieces of evidence that are independent under each hypothesis multiply their likelihood ratios.
 \end{thmbox}
 
 \begin{exbox}[Rare events and the base rate]
@@ -2042,7 +2042,7 @@ usual order of operations.}
 \end{figure}
 
 \begin{warnbox}[Linearity is for sums, not products]
-$\E[XY] = \E[X]\E[Y]$ requires independence (or at least zero covariance).
+$\E[XY] = \E[X]\E[Y]$ requires zero covariance, which independence guarantees.
 $\E[X+Y]=\E[X]+\E[Y]$ requires nothing. Likewise $\E[g(X)] \neq g(\E[X])$ in general:
 for convex $g$, Jensen's inequality gives $\E[g(X)] \ge g(\E[X])$. In particular
 $\E[X^2] \ge (\E[X])^2$, with the gap being exactly the variance.
@@ -2472,8 +2472,8 @@ At $n=23$ this exceeds $\tfrac12$; at $n=57$ it exceeds $0.99$.
 \begin{ideabox}[Why $23$ and not $183$]
 Intuition counts \emph{people}; the problem counts \emph{pairs}. With $n$ people there
 are $\comb{n}{2}$ pairs, each matching with probability $1/365$, so the expected number
-of matching pairs is $\comb{n}{2}/365$. This reaches $1$ at $\comb{n}{2}\approx 365$,
-that is $n \approx 27$. Since matches are roughly Poisson,
+of matching pairs is $\comb{n}{2}/365$. This reaches $1$ at $\comb{n}{2}= 365$,
+so it first passes $1$ at $n = 28$. Since matches are roughly Poisson,
 $\Prob(\text{at least one}) \approx 1-\exp\bigl(-\comb{n}{2}/365\bigr)$, which crosses
 $\tfrac12$ at $\comb{n}{2}\approx 365\ln 2 \approx 253$, giving $n\approx 23$.
 \emph{Quadratic growth in $n$ is the whole phenomenon.} The same computation is why hash
@@ -2559,7 +2559,7 @@ independent of $n$.
 \medskip
 \keyw{Banach's matchbox.} Two boxes of $n$ matches, one drawn at random each time; when
 one box is first found empty, the expected number remaining in the other is
-$(2n+1)\dfrac{\comb{2n}{n}}{4^{n}} - 1 \approx 2\sqrt{n/\pi}$. The central binomial
+$(2n+1)\dfrac{\comb{2n}{n}}{4^{n}} - 1 \approx 2\sqrt{n/\pi} - 1$. The central binomial
 coefficient from Section~5 appears again, and again with $\sqrt{\pi}$ in tow.
 \end{panel}
 % ---- end ch13-classics.tex ----
